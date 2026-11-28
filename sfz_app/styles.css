@@ -1190,10 +1190,17 @@ li,
 }
 
 .quiz-filters {
-  padding: 0 clamp(12px, 3vw, 16px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  margin-top: 0.65rem;
+  padding: 0.25rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
   min-width: 0;
+}
+
+.quiz-filters > summary {
+  color: var(--link);
+  font-weight: 600;
 }
 
 .quiz-filters .filter-row {
@@ -1205,6 +1212,9 @@ li,
 }
 
 .exam-stats {
+  position: sticky;
+  top: 62px;
+  z-index: 18;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1213,6 +1223,7 @@ li,
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg-elevated);
+  box-shadow: var(--card-shadow);
 }
 
 .exam-stats p {
@@ -1352,6 +1363,9 @@ li,
 .exam-english-view li,
 .item-question,
 .item-cloze,
+.fallakte-question,
+.item-scenario,
+.item-card p,
 .explanation-panel p,
 .glossary-card p,
 .card > p:not(.milestone) {
@@ -1865,6 +1879,10 @@ button[aria-disabled="true"] {
   .app-header {
     position: relative;
   }
+
+  .exam-stats {
+    top: 4px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2001,6 +2019,21 @@ button[aria-disabled="true"] {
 
   .quiz-nav {
     margin-top: 0.7rem;
+  }
+
+  .exam-nav-bar.exam-nav-sticky {
+    position: sticky;
+    bottom: calc(0.4rem + env(safe-area-inset-bottom));
+    z-index: 15;
+    padding: 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    box-shadow: var(--modal-shadow);
+  }
+
+  .exam-nav-bar.exam-nav-sticky button {
+    flex: 1 1 0;
   }
 
   .exam-actions {

@@ -97,7 +97,7 @@ export async function render(container, ctx) {
   const statsGrid = el("div", { class: "cockpit-grid" });
   statsGrid.appendChild(el("div", { class: "card" }, [
     el("h2", { text: "Gesamtstatistik" }),
-    el("p", { text: `Trefferquote: ${accuracy != null ? accuracy + "%" : "–"} (${correct}/${total} Antworten)` }),
+    el("p", { text: `Trefferquote · beantwortete Aufgaben: ${accuracy != null ? accuracy + "%" : "–"} (${correct}/${total} beantwortet)` }),
     el("p", { text: `Durchschnittliche Sicherheit: ${confidenceText}` }),
     el("p", { text: `Durchschnittliche Bearbeitungszeit: ${formatDuration(avgTime)}` }),
     el("p", { class: "item-hint", text: `Vokabeln als Karteikarte kennengelernt: ${introducedCount}` })
@@ -144,7 +144,7 @@ export async function render(container, ctx) {
   const weekReviewCard = el("div", { class: "card" });
   weekReviewCard.appendChild(el("h2", { text: `Woche ${weekNumber} — Rückblick & Empfehlung` }));
   weekReviewCard.appendChild(el("p", {
-    text: `Trefferquote diese Woche: ${weekActual.accuracy != null ? weekActual.accuracy + "%" : "– (noch keine gewerteten Antworten)"} (${weekActual.totalAnswers} Antworten)`
+    text: `Trefferquote diese Woche · beantwortete Aufgaben: ${weekActual.accuracy != null ? weekActual.accuracy + "%" : "– (noch keine gewerteten Antworten)"} (${weekActual.totalAnswers} beantwortet)`
   }));
   weekReviewCard.appendChild(el("p", {
     text:
