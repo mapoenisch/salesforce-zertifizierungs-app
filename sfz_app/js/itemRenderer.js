@@ -59,6 +59,18 @@ function restoreOptionOrder(options, saved) {
   return shuffle(options);
 }
 
+// Szenariofragen tragen stabile Options-IDs; die Anzeige-Reihenfolge wird pro Sitzung
+// gemischt und im Entwurf persistiert, damit Weiterblättern die Reihenfolge erhält.
+function restoreOptionOrderById(options, savedIds) {
+  const ids = options.map((option) => option.id);
+  if (Array.isArray(savedIds) && savedIds.length === ids.length &&
+      new Set(savedIds).size === ids.length && savedIds.every((id) => ids.includes(id))) {
+    const byId = new Map(options.map((option) => [option.id, option]));
+    return savedIds.map((id) => byId.get(id));
+  }
+  return shuffle(options);
+}
+
 // ---------- Neue Vokabel kennenlernen (Karteikarte, keine Abfrage) ----------
 // Wird nur beim allerersten Kontakt mit einer Vokabel gezeigt (siehe learn.js buildQueue).
 // Keine Antwortoptionen, keine Wertung, keine Sicherheitsabfrage — nur ansehen und weiter.
@@ -511,7 +523,7 @@ function renderQuestion(container, questionContent, opts, startTime, onAnswered,
   const fieldset = el("fieldset", { class: "fall-options" }, [
     el("legend", { class: "visually-hidden", text: "Antwort auswählen" })
   ]);
-  const options = questionContent.options;
+  const options = restoreOptionOrderById(questionContent.options, draft.data.optionOrder);
   const savedSelection = Array.isArray(draft.data.selected) ? draft.data.selected : [];
   const selected = new Set(options.filter((option) => savedSelection.includes(option.id)).map((option) => option.id));
   let answered = false;
@@ -548,7 +560,7 @@ function renderQuestion(container, questionContent, opts, startTime, onAnswered,
       }
       submitBtn.disabled = selected.size === 0;
       error.hidden = true;
-      draft.update({ selected: [...selected] });
+      draft.update({ selected: [...selected], optionOrder: options.map((option) => option.id) });
     });
     fieldset.appendChild(row);
     return { input, row, opt };

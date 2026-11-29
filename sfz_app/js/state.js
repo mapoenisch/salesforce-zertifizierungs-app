@@ -23,7 +23,7 @@ const defaultSettings = {
 const listeners = new Set();
 
 export const state = {
-  content: null, // { vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan }
+  content: null, // { vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest }
   progressByContentId: new Map(),
   activity: [],
   settings: loadSettings(),

@@ -117,6 +117,14 @@ export async function render(container, ctx) {
     text: "Sichert Lernstand und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
   }));
 
+  const manifest = state.content?.manifest;
+  if (manifest?.contentVersion) {
+    dataCard.appendChild(el("p", {
+      class: "item-hint",
+      text: `Inhaltsstand: Version ${manifest.contentVersion} (${manifest.updatedAt || "ohne Datum"})`
+    }));
+  }
+
   const exportBtn = el("button", { class: "primary-btn", text: "Lernstand exportieren", attrs: { type: "button" } });
   const status = el("p", { attrs: { role: "status" } });
   exportBtn.addEventListener("click", async () => {

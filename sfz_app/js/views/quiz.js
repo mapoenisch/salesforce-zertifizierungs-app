@@ -751,6 +751,16 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
     return;
   }
   const optionsByKey = new Map(examQuestions.map(({ key, q }) => [key, new Set(q.options.map((option) => option.id))]));
+  // Anzeige-Reihenfolge der Optionen pro Frage: einmal pro Versuch gemischt und im Entwurf
+  // persistiert, damit eine Fortsetzung dieselbe Reihenfolge zeigt. Verhindert Positionslernen.
+  const optionOrderByKey = new Map();
+  for (const { key, q } of examQuestions) {
+    const ids = q.options.map((option) => option.id);
+    const savedOrder = savedExam?.optionOrders?.[key];
+    const valid = Array.isArray(savedOrder) && savedOrder.length === ids.length &&
+      new Set(savedOrder).size === ids.length && savedOrder.every((id) => ids.includes(id));
+    optionOrderByKey.set(key, valid ? savedOrder : shuffle(ids));
+  }
   const answers = new Map();
   for (const entry of Array.isArray(savedExam?.answers) ? savedExam.answers : []) {
     if (!Array.isArray(entry)) continue;
@@ -828,6 +838,7 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
       deadline,
       current,
       examKeys: examQuestions.map((entry) => entry.key),
+      optionOrders: Object.fromEntries(optionOrderByKey),
       answers: [...answers.entries()].map(([k, set]) => [k, [...set]]),
       timeByKey: [...timeByKey.entries()]
     });
@@ -1014,7 +1025,10 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
     const fieldset = el("fieldset", { class: "fall-options" }, [
       el("legend", { class: "visually-hidden", text: "Antwort auswählen" })
     ]);
-    q.options.forEach((option, idx) => {
+    const optionById = new Map(q.options.map((option) => [option.id, option]));
+    const orderedOptions = (optionOrderByKey.get(key) || q.options.map((option) => option.id))
+      .map((id) => optionById.get(id)).filter(Boolean);
+    orderedOptions.forEach((option, idx) => {
       const input = el("input", {
         class: multi ? "fall-option-input fall-option-checkbox" : "fall-option-input",
         attrs: { type: multi ? "checkbox" : "radio", name: instanceName, value: option.id }
@@ -1196,7 +1210,7 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
     // 4) Detailübersicht
     host.appendChild(el("h2", { text: "Antworten ansehen" }));
     for (const result of [...wrong, ...open, ...graded.filter(({ correct }) => correct)]) {
-      host.appendChild(renderExamReview(result));
+      host.appendChild(renderExamReview(result, optionOrderByKey.get(result.key)));
     }
     focusContent(resultTitle, { page: true });
   }
@@ -1244,7 +1258,7 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
   focusContent(title, { page: true });
 }
 
-function renderExamReview({ q, index, selected, correct }) {
+function renderExamReview({ q, index, selected, correct }, optionOrder = null) {
   const label = !selected.size ? "Unbeantwortet" : correct ? "Richtig" : "Falsch";
   const detail = el("details", { class: "exam-review" });
   detail.appendChild(el("summary", { text: `Frage ${index + 1} · ${label}` }));
@@ -1253,7 +1267,10 @@ function renderExamReview({ q, index, selected, correct }) {
   const deText = q.questionTextDe || q.textDe;
   if (deText) detail.appendChild(el("p", { class: "item-question-de", text: deText, attrs: { lang: "de" } }));
   if (q.germanExplanation) detail.appendChild(el("p", { text: q.germanExplanation }));
-  for (const option of q.options) {
+  const optionById = new Map(q.options.map((option) => [option.id, option]));
+  const orderedOptions = (optionOrder || q.options.map((option) => option.id))
+    .map((id) => optionById.get(id)).filter(Boolean);
+  orderedOptions.forEach((option) => {
     const verdict = option.correct ? "Richtige Option" : "Falsche Option";
     detail.appendChild(el("p", { class: "option-explanation" }, [
       el("strong", { text: option.text, attrs: { lang: "en" } }),
@@ -1261,6 +1278,6 @@ function renderExamReview({ q, index, selected, correct }) {
       el("br"),
       document.createTextNode(option.explanation)
     ]));
-  }
+  });
   return detail;
 }

@@ -2,26 +2,8 @@
 // Wird von app.js erzwungen angezeigt, solange state.settings.certificationPath nicht gesetzt ist.
 
 import { saveSettings } from "../state.js";
+import { getExams } from "../contentLoader.js";
 import { el, clear } from "../utils.js";
-
-const FOUNDATIONS = {
-  name: "Salesforce Certified Platform Foundations",
-  questions: 40,
-  minutes: 70,
-  passing: 62,
-  fee: 75,
-  retakeFee: 0,
-  guide: "https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1"
-};
-const ADMINISTRATOR = {
-  name: "Salesforce Certified Platform Administrator",
-  questions: 60,
-  minutes: 105,
-  passing: 68,
-  fee: 200,
-  retakeFee: 100,
-  guide: "https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1"
-};
 
 const PATHS = [
   {
@@ -30,7 +12,7 @@ const PATHS = [
     subtitle: "Einstieg ohne Salesforce-Vorkenntnisse",
     badge: "Empfohlen für Einsteiger",
     recommended: true,
-    exam: FOUNDATIONS,
+    examKey: "foundations",
     buttonLabel: "Foundations wählen",
     focus: "12 Wochen Foundations · Leseübungen überwiegend B1."
   },
@@ -38,7 +20,7 @@ const PATHS = [
     id: "administrator",
     title: "Administrator",
     subtitle: "Für Lernende mit Foundations-Grundwissen",
-    exam: ADMINISTRATOR,
+    examKey: "administrator",
     buttonLabel: "Administrator wählen",
     focus: "12 Wochen Administrator · B1- & B2-Leseübungen."
   },
@@ -46,7 +28,7 @@ const PATHS = [
     id: "administrator-full",
     title: "Administrator inklusive Foundations",
     subtitle: "Für den Einstieg in beide Themen",
-    exam: ADMINISTRATOR,
+    examKey: "administrator",
     buttonLabel: "Kombi-Pfad wählen",
     focus: "5 Wochen Grundlagen, 7 Wochen Administration · Leseübungen auf B1 und B2."
   }
@@ -54,6 +36,7 @@ const PATHS = [
 
 export async function render(container, ctx) {
   clear(container);
+  const exams = await getExams();
   container.appendChild(el("h1", { text: "Wähle deinen Lernpfad" }));
   container.appendChild(el("p", {
     class: "onboarding-lead",
@@ -77,22 +60,23 @@ export async function render(container, ctx) {
     card.appendChild(el("p", { class: "onboarding-fit", text: path.subtitle }));
     card.appendChild(el("p", { class: "onboarding-focus", text: path.focus }));
     card.appendChild(choose);
-    card.appendChild(examDetails(path.exam));
+    card.appendChild(examDetails(exams[path.examKey]));
     cards.appendChild(card);
   }
   container.appendChild(cards);
 }
 
 function examDetails(exam) {
-  const { name, questions, minutes, passing, fee, retakeFee, guide } = exam;
+  const { name, questions, unscoredQuestions = 0, minutes, passing, fee, retakeFee, guide, experienceNote } = exam;
   const retake = retakeFee ? `${retakeFee} USD` : "kostenlos";
+  const unscored = unscoredQuestions ? ` plus bis zu ${unscoredQuestions} ungewertete` : "";
   const facts = [
-    `${questions} gewertete Multiple-Choice-Fragen plus bis zu fünf ungewertete · ${minutes} Minuten`,
+    `${questions} gewertete Multiple-Choice-Fragen${unscored} · ${minutes} Minuten`,
     `${passing} % Bestehensgrenze in der englischen Prüfung`,
     `${fee} USD Prüfungsgebühr, Wiederholung ${retake} (jeweils ggf. zzgl. Steuern)`,
     "Salesforce nennt keine formale Prüfungsvoraussetzung."
   ];
-  if (exam === ADMINISTRATOR) facts.push("Salesforce empfiehlt mindestens sechs Monate praktische Erfahrung in der Administration.");
+  if (experienceNote) facts.push(experienceNote);
 
   return el("details", { class: "onboarding-details" }, [
     el("summary", { text: "Prüfungsdetails" }),

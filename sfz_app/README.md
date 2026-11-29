@@ -271,7 +271,7 @@ Wichtig für die richtige Einordnung:
 
 - Reines HTML5, modernes CSS und Vanilla JavaScript (ES-Module) — kein Framework, kein Build-Schritt nötig.
 - Persistenz: LocalStorage für Einstellungen, IndexedDB für Lernfortschritt und Aktivitätsprotokoll.
-- Statische JSON-Dateien im Ordner `data/` enthalten sämtliche Lerninhalte (Vokabular, Definitionen, Reading-Passagen, Fragen, Praxisaufgaben, Exam-Domains, Wochenplan).
+- Statische JSON-Dateien im Ordner `data/` enthalten sämtliche Lerninhalte (Vokabular, Definitionen, Reading-Passagen, Fragen, Praxisaufgaben, Exam-Domains, Wochenplan, Prüfungsfakten, Inhalts-Manifest).
 - Responsive Layout für Desktop, Tablet und Smartphone; Dark Mode und Light Mode; durchgängig tastaturbedienbar mit sichtbaren Fokuszuständen.
 - Sichere DOM-Ausgabe ohne ungeprüfte HTML-Injektion von Inhalten (kein `innerHTML` mit dynamischen Nutzerdaten).
 
@@ -301,7 +301,9 @@ salesforce_zertifizierungs_app/
     ├── questions.json
     ├── practice-tasks.json
     ├── exam-domains.json
-    └── weekly-plan.json
+    ├── weekly-plan.json
+    ├── exams.json
+    └── manifest.json
 ```
 
 ---
@@ -321,6 +323,12 @@ Python 3 ist nicht installiert oder war beim Installieren nicht mit "Add python.
 
 **Mein Fortschritt ist nach einem Browser-Update oder dem Leeren des Verlaufs weg.**
 IndexedDB kann beim Löschen von Browserdaten mit entfernt werden. Deshalb vor größeren Änderungen am System immer über Einstellungen → Sicherung exportieren.
+
+**Ich sehe einen leeren Lernstand, obwohl ich schon gelernt habe.**
+Der Lernstand ist an die genaue Browseradresse gebunden (Protokoll, Host und Port). `http://localhost:8000` und `http://127.0.0.1:8000` gelten als verschiedene Adressen, ebenso jeder andere Port. Immer dieselbe Adresse aus dem Startskript verwenden; für einen Wechsel Gerät → Datei exportieren und auf dem anderen Gerät importieren.
+
+**Port 8000 ist belegt und das Startskript bricht ab.**
+Der Trainer ist vermutlich schon im Browser offen, oder ein anderes Programm nutzt den Port. Im ersten Fall `http://localhost:8000` im Browser öffnen. Andernfalls das andere Programm beenden oder den Trainer über die Einstellungen-Sicherung auf einem anderen Gerät weiterführen.
 
 **Ich möchte auf einem zweiten Gerät weiterlernen.**
 Lernstand auf dem ersten Gerät exportieren (Einstellungen → Sicherung → Lernstand exportieren), Datei auf das zweite Gerät übertragen und dort importieren.

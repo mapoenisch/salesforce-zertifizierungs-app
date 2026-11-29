@@ -10,6 +10,26 @@ import { DAILY_DRAFT, newSessionId, readDailyDraft, readDraft, writeDraft } from
 
 const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2 };
 const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
+const PRACTICE_DONE_KEY = "salesforce-trainer-practice-done";
+
+function readDonePracticeTasks() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PRACTICE_DONE_KEY) || "[]");
+    return new Set(Array.isArray(raw) ? raw : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function markPracticeTaskDone(taskId) {
+  const done = readDonePracticeTasks();
+  done.add(taskId);
+  try {
+    localStorage.setItem(PRACTICE_DONE_KEY, JSON.stringify([...done]));
+  } catch {
+    // Ohne Storage bleibt die Aufgabe beim nächsten Anzeigen wieder offen.
+  }
+}
 
 export async function render(container, ctx) {
   clear(container);
@@ -418,11 +438,22 @@ function renderSummary(container, summary, ctx) {
   }
   container.appendChild(summaryCard);
 
+  const doneTasks = readDonePracticeTasks();
   const practiceTasks = shuffle(
-    state.content.practiceTasks.filter((t) => pathCertifications(state.settings.certificationPath).includes(t.certification))
+    state.content.practiceTasks.filter((t) =>
+      pathCertifications(state.settings.certificationPath).includes(t.certification) && !doneTasks.has(t.id))
   ).slice(0, 1);
   if (practiceTasks.length) {
     const task = practiceTasks[0];
+    const doneBtn = el("button", {
+      class: "secondary-btn",
+      text: "Aufgabe erledigt",
+      attrs: { type: "button" }
+    });
+    doneBtn.addEventListener("click", () => {
+      markPracticeTaskDone(task.id);
+      renderSummary(container, summary, ctx);
+    });
     container.appendChild(el("div", { class: "card" }, [
       el("h2", { text: "Optionale Praxisaufgabe" }),
       el("p", { class: "item-hint", text: `${task.title} (${task.estimatedMinutes} Min., ${task.environment})` }),
@@ -434,7 +465,8 @@ function renderSummary(container, summary, ctx) {
           attrs: { href: "https://trailhead.salesforce.com/", target: "_blank", rel: "noopener noreferrer" }
         }),
         document.createTextNode(" (nach Login unter Hands-On Orgs → Launch).")
-      ])
+      ]),
+      doneBtn
     ]));
   }
 

@@ -1,0 +1,114 @@
+// tests/e2e/smoke.mjs — Browser-Smoke-Test der laufenden App (Playwright, Chromium).
+// Deckt den Pflichtpfad ab: Onboarding → Dashboard → Lerneinheit → Mini-Prüfung →
+// JSON-Export → JSON-Import. Läuft gegen einen eigenen lokalen Server auf Port 8123.
+//
+// Aufruf: npm run test:e2e   (nach `npm install` und `npx playwright install chromium`)
+
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const APP_DIR = path.join(ROOT, "sfz_app");
+const PORT = 8123;
+const BASE = `http://127.0.0.1:${PORT}`;
+
+const server = spawn("python3", ["serve.py", String(PORT)], { cwd: APP_DIR, stdio: "ignore" });
+
+async function waitForServer(timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(BASE + "/");
+      if (res.ok) return;
+    } catch {
+      // Server startet noch
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`Lokaler Server auf ${BASE} wurde nicht rechtzeitig bereit.`);
+}
+
+const errors = [];
+let browser;
+
+try {
+  await waitForServer();
+  browser = await chromium.launch();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+  });
+
+  // 1) Onboarding
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.waitForSelector("h1:has-text('Wähle deinen Lernpfad')");
+  await page.locator(".onboarding-choose-btn").first().click();
+  await page.waitForSelector(".active-path-banner", { timeout: 15000 });
+
+  // 2) Dashboard zeigt Lernpfad und Startaktion
+  const banner = await page.locator(".active-path-banner").first().textContent();
+  assert.match(banner, /Foundations/, "Dashboard zeigt nicht den Foundations-Pfad");
+
+  // 3) Lerneinheit startet und zeigt ein Item
+  await page.locator("#nav a.nav-link", { hasText: "Lernen" }).click();
+  await page.waitForSelector(".item-card, .card", { timeout: 15000 });
+  const learnText = await page.locator("#app").textContent();
+  assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
+
+  // 4) Mini-Prüfung: alle Fragen beantworten und abgeben
+  await page.locator("#nav a.nav-link", { hasText: "Prüfung" }).click();
+  await page.waitForSelector("button:has-text('Mini-Prüfung starten')", { timeout: 15000 });
+  await page.locator("button:has-text('Mini-Prüfung starten')").click();
+  await page.waitForSelector(".exam-question", { timeout: 15000 });
+
+  for (let step = 0; step < 25; step += 1) {
+    const done = await page.locator("h1:has-text('ausgewertet'), h1:has-text('Zeit abgelaufen')").count();
+    if (done) break;
+    const option = page.locator(".exam-question .fall-option").first();
+    if (await option.count()) await option.click();
+    const nextBtn = page.locator(".quiz-nav button", { hasText: "Weiter" });
+    if (await nextBtn.isEnabled()) {
+      await nextBtn.click();
+    } else {
+      await page.locator("button:has-text('Abgeben')").click();
+    }
+    await page.waitForTimeout(200);
+  }
+  await page.waitForSelector("h1:has-text('ausgewertet'), h1:has-text('Zeit abgelaufen')", { timeout: 15000 });
+  const resultText = await page.locator("#app").textContent();
+  assert.match(resultText, /\d+ von \d+/, "Mini-Prüfung zeigt kein Ergebnis");
+
+  // 5) Export erzeugt eine JSON-Sicherung
+  await page.locator("#nav a.nav-link", { hasText: "Einstellungen" }).first().click()
+    .catch(() => page.locator("a.header-utility-link").click());
+  await page.waitForSelector("button:has-text('Lernstand exportieren')", { timeout: 15000 });
+  const [download] = await Promise.all([
+    page.waitForEvent("download", { timeout: 15000 }),
+    page.locator("button:has-text('Lernstand exportieren')").click()
+  ]);
+  const backupPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "sfz-e2e-")), "backup.json");
+  await download.saveAs(backupPath);
+  assert.match(download.suggestedFilename(), /^salesforce-lernstand-.*\.json$/, "Unerwarteter Dateiname der Sicherung");
+  const backup = JSON.parse(fs.readFileSync(backupPath, "utf8"));
+  assert.equal(backup.exportVersion, 1, "Sicherung hat unerwartete Version");
+  assert.ok(Array.isArray(backup.learningProgress), "Sicherung enthält keinen Fortschritt");
+
+  // 6) Import der eben erstellten Sicherung läuft mit Vorschau und Bestätigung
+  await page.locator("input[type='file'][accept*='json']").setInputFiles(backupPath);
+  await page.waitForSelector(".modal-overlay", { timeout: 10000 });
+  await page.locator(".modal-overlay button", { hasText: "Lernstand ersetzen" }).click();
+  await page.waitForSelector("text=Lernstand importiert", { timeout: 15000 });
+
+  assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);
+  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Export und Import laufen.");
+} finally {
+  if (browser) await browser.close();
+  server.kill();
+}

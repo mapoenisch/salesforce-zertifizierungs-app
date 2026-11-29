@@ -56,16 +56,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The report respects the org's sharing model, so it only shows records the rep can see.",
-        "correct": true,
-        "explanation": "Reports zeigen standardmäßig nur Datensätze, auf die der ausführende Nutzer laut Sharing-Modell Zugriff hat."
-      },
-      {
         "id": "b",
         "text": "The report type does not support filters at all.",
         "correct": false,
         "explanation": "Report Types unterstützen sehr wohl Filter — das ist nicht die Ursache."
+      },
+      {
+        "id": "a",
+        "text": "The report respects the org's sharing model, so it only shows records the rep can see.",
+        "correct": true,
+        "explanation": "Reports zeigen standardmäßig nur Datensätze, auf die der ausführende Nutzer laut Sharing-Modell Zugriff hat."
       },
       {
         "id": "c",
@@ -99,12 +99,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A dynamic dashboard, running as the logged-in user.",
-        "correct": true,
-        "explanation": "Dynamic Dashboards laufen unter dem jeweils angemeldeten Nutzer, sodass jeder nur seine eigenen Daten sieht."
-      },
-      {
         "id": "b",
         "text": "A dashboard with a fixed running user set to the sales manager.",
         "correct": false,
@@ -115,6 +109,12 @@
         "text": "A joined report as the dashboard source.",
         "correct": false,
         "explanation": "Ein Joined Report kombiniert mehrere Report-Typen, löst aber nicht das Sichtbarkeitsproblem."
+      },
+      {
+        "id": "a",
+        "text": "A dynamic dashboard, running as the logged-in user.",
+        "correct": true,
+        "explanation": "Dynamic Dashboards laufen unter dem jeweils angemeldeten Nutzer, sodass jeder nur seine eigenen Daten sieht."
       },
       {
         "id": "d",
@@ -142,12 +142,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Assign a permission set granting access to the custom object, and remove it after the project ends.",
-        "correct": true,
-        "explanation": "Permission Sets lassen sich unabhängig vom Profil zuweisen und später einfach wieder entfernen, ideal für zeitlich begrenzten, profilübergreifenden Zugriff."
-      },
-      {
         "id": "b",
         "text": "Create a new profile for each department and update it temporarily.",
         "correct": false,
@@ -164,6 +158,12 @@
         "text": "Add all affected users to the same role.",
         "correct": false,
         "explanation": "Rollen steuern primär Datensatzsichtbarkeit über die Hierarchie, nicht objektbezogene CRUD-Rechte."
+      },
+      {
+        "id": "a",
+        "text": "Assign a permission set granting access to the custom object, and remove it after the project ends.",
+        "correct": true,
+        "explanation": "Permission Sets lassen sich unabhängig vom Profil zuweisen und später einfach wieder entfernen, ideal für zeitlich begrenzten, profilübergreifenden Zugriff."
       }
     ],
     "signalWordAnalysis": [
@@ -273,16 +273,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Master-Detail Relationship",
-        "correct": true,
-        "explanation": "Nur Master-Detail-Beziehungen ermöglichen Roll-Up Summary Fields und erzwingen, dass das Kind ohne Elternteil nicht existieren kann."
-      },
-      {
         "id": "b",
         "text": "Lookup Relationship",
         "correct": false,
         "explanation": "Lookup erlaubt Roll-Up Summary Fields nicht und das Kind kann unabhängig existieren."
+      },
+      {
+        "id": "a",
+        "text": "Master-Detail Relationship",
+        "correct": true,
+        "explanation": "Nur Master-Detail-Beziehungen ermöglichen Roll-Up Summary Fields und erzwingen, dass das Kind ohne Elternteil nicht existieren kann."
       },
       {
         "id": "c",
@@ -316,12 +316,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Two record types with separate page layouts and picklist value sets.",
-        "correct": true,
-        "explanation": "Record Types ermöglichen genau diese Trennung von Geschäftsprozessen, Layouts und Picklist-Werten auf demselben Objekt."
-      },
-      {
         "id": "b",
         "text": "Two separate custom objects, one for each deal size.",
         "correct": false,
@@ -332,6 +326,12 @@
         "text": "One validation rule that blocks the wrong picklist value.",
         "correct": false,
         "explanation": "Verhindert falsche Werte, bietet aber keine unterschiedlichen Layouts oder Prozessschritte."
+      },
+      {
+        "id": "a",
+        "text": "Two record types with separate page layouts and picklist value sets.",
+        "correct": true,
+        "explanation": "Record Types ermöglichen genau diese Trennung von Geschäftsprozessen, Layouts und Picklist-Werten auf demselben Objekt."
       },
       {
         "id": "d",
@@ -359,12 +359,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A junction object 'Enrollment' with master-detail relationships to both Student and Course.",
-        "correct": true,
-        "explanation": "Junction Objects sind genau für Many-to-Many-Beziehungen gedacht und können zusätzliche Felder wie Datum oder Note tragen."
-      },
-      {
         "id": "b",
         "text": "A single lookup field on Student pointing to Course.",
         "correct": false,
@@ -381,6 +375,12 @@
         "text": "A record type on the Student object.",
         "correct": false,
         "explanation": "Record Types unterscheiden Prozesse innerhalb eines Objekts, lösen aber keine Many-to-Many-Beziehung."
+      },
+      {
+        "id": "a",
+        "text": "A junction object 'Enrollment' with master-detail relationships to both Student and Course.",
+        "correct": true,
+        "explanation": "Junction Objects sind genau für Many-to-Many-Beziehungen gedacht und können zusätzliche Felder wie Datum oder Note tragen."
       }
     ],
     "signalWordAnalysis": [
@@ -445,16 +445,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A screen flow that collects the input and creates the lead record.",
-        "correct": true,
-        "explanation": "Screen Flows sind für geführte, bildschirmbasierte Nutzereingaben gedacht und funktionieren auch auf mobilen Geräten."
-      },
-      {
         "id": "b",
         "text": "A record-triggered flow that runs after a lead is created.",
         "correct": false,
         "explanation": "Record-Triggered Flows haben keine Bildschirme für Nutzereingaben, sie laufen im Hintergrund."
+      },
+      {
+        "id": "a",
+        "text": "A screen flow that collects the input and creates the lead record.",
+        "correct": true,
+        "explanation": "Screen Flows sind für geführte, bildschirmbasierte Nutzereingaben gedacht und funktionieren auch auf mobilen Geräten."
       },
       {
         "id": "c",
@@ -488,12 +488,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Order of Execution",
-        "correct": true,
-        "explanation": "Die Order of Execution legt fest, dass Validation Rules vor bestimmten automatisierten Aktionen wie Record-Triggered Flows laufen."
-      },
-      {
         "id": "b",
         "text": "Approval Process",
         "correct": false,
@@ -504,6 +498,12 @@
         "text": "Sharing Rule",
         "correct": false,
         "explanation": "Betrifft Sichtbarkeit, nicht die Speicherreihenfolge."
+      },
+      {
+        "id": "a",
+        "text": "Order of Execution",
+        "correct": true,
+        "explanation": "Die Order of Execution legt fest, dass Validation Rules vor bestimmten automatisierten Aktionen wie Record-Triggered Flows laufen."
       },
       {
         "id": "d",
@@ -531,12 +531,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Convert the lead.",
-        "correct": true,
-        "explanation": "Lead Convert erzeugt in einem Schritt Account, Contact und optional eine Opportunity."
-      },
-      {
         "id": "b",
         "text": "Delete the lead and manually create an account.",
         "correct": false,
@@ -553,6 +547,12 @@
         "text": "Add the lead to a campaign.",
         "correct": false,
         "explanation": "Campaigns tracken Marketingaktivitäten, konvertieren aber keinen Lead in Account/Contact."
+      },
+      {
+        "id": "a",
+        "text": "Convert the lead.",
+        "correct": true,
+        "explanation": "Lead Convert erzeugt in einem Schritt Account, Contact und optional eine Opportunity."
       }
     ],
     "signalWordAnalysis": [
@@ -617,16 +617,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A case assignment rule that routes high-priority cases to a Tier 2 queue.",
-        "correct": true,
-        "explanation": "Case Assignment Rules routen Cases automatisch anhand von Kriterien wie Priorität, hier an eine Queue statt eine Einzelperson."
-      },
-      {
         "id": "b",
         "text": "A validation rule requiring the priority field to be filled in.",
         "correct": false,
         "explanation": "Erzwingt nur eine Dateneingabe, weist aber niemandem den Case zu."
+      },
+      {
+        "id": "a",
+        "text": "A case assignment rule that routes high-priority cases to a Tier 2 queue.",
+        "correct": true,
+        "explanation": "Case Assignment Rules routen Cases automatisch anhand von Kriterien wie Priorität, hier an eine Queue statt eine Einzelperson."
       },
       {
         "id": "c",
@@ -660,12 +660,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An auto-response rule for cases.",
-        "correct": true,
-        "explanation": "Auto-Response Rules senden automatisch eine E-Mail-Bestätigung, sobald ein Case über einen definierten Kanal wie Web-to-Case eingeht."
-      },
-      {
         "id": "b",
         "text": "A case escalation rule.",
         "correct": false,
@@ -676,6 +670,12 @@
         "text": "A case assignment rule.",
         "correct": false,
         "explanation": "Assignment Rules weisen den Case einem Besitzer zu, senden aber keine Bestätigungs-E-Mail."
+      },
+      {
+        "id": "a",
+        "text": "An auto-response rule for cases.",
+        "correct": true,
+        "explanation": "Auto-Response Rules senden automatisch eine E-Mail-Bestätigung, sobald ein Case über einen definierten Kanal wie Web-to-Case eingeht."
       },
       {
         "id": "d",
@@ -703,12 +703,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "AppExchange, and most likely a managed package.",
-        "correct": true,
-        "explanation": "AppExchange ist der Marktplatz für Drittanbieter-Apps; kommerzielle Apps mit Updates werden fast immer als Managed Package verteilt."
-      },
-      {
         "id": "b",
         "text": "Setup, and a custom object.",
         "correct": false,
@@ -725,6 +719,12 @@
         "text": "The App Launcher, and a permission set.",
         "correct": false,
         "explanation": "Der App Launcher wechselt zwischen Apps, installiert aber keine neuen."
+      },
+      {
+        "id": "a",
+        "text": "AppExchange, and most likely a managed package.",
+        "correct": true,
+        "explanation": "AppExchange ist der Marktplatz für Drittanbieter-Apps; kommerzielle Apps mit Updates werden fast immer als Managed Package verteilt."
       }
     ],
     "signalWordAnalysis": [
@@ -789,16 +789,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The agent's permissions and the security model of the acting user.",
-        "correct": true,
-        "explanation": "Laut Exam Outline gehört das Prüfen von Agent-Berechtigungen und Sicherheit explizit zu den Administrator-Aufgaben rund um Agentforce."
-      },
-      {
         "id": "b",
         "text": "The dashboard refresh schedule.",
         "correct": false,
         "explanation": "Betrifft Reporting, nicht Agent-Sicherheit."
+      },
+      {
+        "id": "a",
+        "text": "The agent's permissions and the security model of the acting user.",
+        "correct": true,
+        "explanation": "Laut Exam Outline gehört das Prüfen von Agent-Berechtigungen und Sicherheit explizit zu den Administrator-Aufgaben rund um Agentforce."
       },
       {
         "id": "c",
@@ -832,12 +832,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Agent Builder, using its conversation preview.",
-        "correct": true,
-        "explanation": "Agent Builder ist das Werkzeug zum Pflegen von Prompts/Anweisungen und bietet eine Conversation Preview zum leichten Testen."
-      },
-      {
         "id": "b",
         "text": "Schema Builder",
         "correct": false,
@@ -848,6 +842,12 @@
         "text": "Flow Builder",
         "correct": false,
         "explanation": "Flow Builder erstellt Automatisierungsflows, nicht Agent-Prompts."
+      },
+      {
+        "id": "a",
+        "text": "Agent Builder, using its conversation preview.",
+        "correct": true,
+        "explanation": "Agent Builder ist das Werkzeug zum Pflegen von Prompts/Anweisungen und bietet eine Conversation Preview zum leichten Testen."
       },
       {
         "id": "d",
@@ -875,12 +875,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Trailhead",
-        "correct": true,
-        "explanation": "Trailhead ist die kostenlose, offizielle Lernplattform mit Modulen und praktischen Challenges."
-      },
-      {
         "id": "b",
         "text": "AppExchange",
         "correct": false,
@@ -897,6 +891,12 @@
         "text": "Chatter",
         "correct": false,
         "explanation": "Chatter ist ein internes Kollaborationswerkzeug, kein strukturiertes Lernangebot."
+      },
+      {
+        "id": "a",
+        "text": "Trailhead",
+        "correct": true,
+        "explanation": "Trailhead ist die kostenlose, offizielle Lernplattform mit Modulen und praktischen Challenges."
       }
     ],
     "signalWordAnalysis": [
@@ -961,16 +961,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Salesforce Administrator",
-        "correct": true,
-        "explanation": "Administratoren konfigurieren Salesforce vor allem deklarativ: Sicherheit, Automatisierung, Reports."
-      },
-      {
         "id": "b",
         "text": "Salesforce Developer",
         "correct": false,
         "explanation": "Entwickler schreiben typischerweise Code (z. B. Apex), was hier explizit ausgeschlossen wird."
+      },
+      {
+        "id": "a",
+        "text": "Salesforce Administrator",
+        "correct": true,
+        "explanation": "Administratoren konfigurieren Salesforce vor allem deklarativ: Sicherheit, Automatisierung, Reports."
       },
       {
         "id": "c",
@@ -1004,12 +1004,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The App Launcher",
-        "correct": true,
-        "explanation": "Der App Launcher ermöglicht das schnelle Wechseln zwischen verschiedenen Apps innerhalb derselben Org."
-      },
-      {
         "id": "b",
         "text": "Global Search",
         "correct": false,
@@ -1020,6 +1014,12 @@
         "text": "Personal Settings",
         "correct": false,
         "explanation": "Betrifft individuelle Nutzereinstellungen, nicht das App-Wechseln."
+      },
+      {
+        "id": "a",
+        "text": "The App Launcher",
+        "correct": true,
+        "explanation": "Der App Launcher ermöglicht das schnelle Wechseln zwischen verschiedenen Apps innerhalb derselben Org."
       },
       {
         "id": "d",
@@ -1047,12 +1047,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Setup",
-        "correct": true,
-        "explanation": "Setup ist der zentrale Bereich für alle administrativen Anpassungen wie Felder und Layouts."
-      },
-      {
         "id": "b",
         "text": "The App Launcher",
         "correct": false,
@@ -1069,6 +1063,12 @@
         "text": "A dashboard",
         "correct": false,
         "explanation": "Zeigt Daten an, ermöglicht aber keine Systemanpassung."
+      },
+      {
+        "id": "a",
+        "text": "Setup",
+        "correct": true,
+        "explanation": "Setup ist der zentrale Bereich für alle administrativen Anpassungen wie Felder und Layouts."
       }
     ],
     "signalWordAnalysis": [
@@ -1133,16 +1133,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Account and Contact",
-        "correct": true,
-        "explanation": "Account repräsentiert die Firma, Contact die einzelnen Personen darin."
-      },
-      {
         "id": "b",
         "text": "Lead and Case",
         "correct": false,
         "explanation": "Lead ist ein potenzieller Interessent, Case eine Support-Anfrage — beides passt nicht zur Beschreibung."
+      },
+      {
+        "id": "a",
+        "text": "Account and Contact",
+        "correct": true,
+        "explanation": "Account repräsentiert die Firma, Contact die einzelnen Personen darin."
       },
       {
         "id": "c",
@@ -1176,12 +1176,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Data Visibility",
-        "correct": true,
-        "explanation": "Data Visibility beschreibt, welche Datensätze ein Nutzer basierend auf Sharing und Rollen sehen darf."
-      },
-      {
         "id": "b",
         "text": "Data Integrity",
         "correct": false,
@@ -1192,6 +1186,12 @@
         "text": "Data Loader",
         "correct": false,
         "explanation": "Ist ein Werkzeug zum Massenimport/-export, kein Sichtbarkeitskonzept."
+      },
+      {
+        "id": "a",
+        "text": "Data Visibility",
+        "correct": true,
+        "explanation": "Data Visibility beschreibt, welche Datensätze ein Nutzer basierend auf Sharing und Rollen sehen darf."
       },
       {
         "id": "d",
@@ -1219,12 +1219,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A duplicate rule with a matching rule.",
-        "correct": true,
-        "explanation": "Diese Kombination erkennt ähnliche Datensätze und verhindert oder meldet die erneute Anlage."
-      },
-      {
         "id": "b",
         "text": "A dashboard widget.",
         "correct": false,
@@ -1241,6 +1235,12 @@
         "text": "The App Launcher.",
         "correct": false,
         "explanation": "Ein Navigationswerkzeug, keine Datenqualitätslösung."
+      },
+      {
+        "id": "a",
+        "text": "A duplicate rule with a matching rule.",
+        "correct": true,
+        "explanation": "Diese Kombination erkennt ähnliche Datensätze und verhindert oder meldet die erneute Anlage."
       }
     ],
     "signalWordAnalysis": [
@@ -1305,16 +1305,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "AppExchange",
-        "correct": true,
-        "explanation": "Der offizielle Marktplatz für Drittanbieter-Apps und -Komponenten auf der Salesforce-Plattform."
-      },
-      {
         "id": "b",
         "text": "Trailhead",
         "correct": false,
         "explanation": "Trailhead ist die Lernplattform, kein App-Marktplatz."
+      },
+      {
+        "id": "a",
+        "text": "AppExchange",
+        "correct": true,
+        "explanation": "Der offizielle Marktplatz für Drittanbieter-Apps und -Komponenten auf der Salesforce-Plattform."
       },
       {
         "id": "c",
@@ -1348,12 +1348,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "SaaS (Software as a Service)",
-        "correct": true,
-        "explanation": "SaaS bedeutet, dass die Software zentral gehostet und über den Browser genutzt wird, ohne lokale Installation oder eigene Serverwartung."
-      },
-      {
         "id": "b",
         "text": "Multi-Tenancy",
         "correct": false,
@@ -1364,6 +1358,12 @@
         "text": "Custom Object",
         "correct": false,
         "explanation": "Ein Datenmodell-Konzept, hat mit dem Software-Liefermodell nichts zu tun."
+      },
+      {
+        "id": "a",
+        "text": "SaaS (Software as a Service)",
+        "correct": true,
+        "explanation": "SaaS bedeutet, dass die Software zentral gehostet und über den Browser genutzt wird, ohne lokale Installation oder eigene Serverwartung."
       },
       {
         "id": "d",
@@ -1391,12 +1391,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A saved List View",
-        "correct": true,
-        "explanation": "List Views speichern eine gefilterte Sicht auf Datensätze eines Objekts zur schnellen Wiederverwendung."
-      },
-      {
         "id": "b",
         "text": "Global Search",
         "correct": false,
@@ -1413,6 +1407,12 @@
         "text": "Personal Settings",
         "correct": false,
         "explanation": "Personal Settings betreffen individuelle Kontoeinstellungen, nicht gespeicherte Datensatzfilter."
+      },
+      {
+        "id": "a",
+        "text": "A saved List View",
+        "correct": true,
+        "explanation": "List Views speichern eine gefilterte Sicht auf Datensätze eines Objekts zur schnellen Wiederverwendung."
       }
     ],
     "signalWordAnalysis": [
@@ -1477,16 +1477,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Account and Contact",
-        "correct": true,
-        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten — beide sind über eine Lookup-Beziehung verbunden."
-      },
-      {
         "id": "b",
         "text": "Lead and Opportunity",
         "correct": false,
         "explanation": "Leads sind unqualifizierte Interessenten, Opportunities laufende Verkaufschancen — kein Unternehmen-Personen-Paar."
+      },
+      {
+        "id": "a",
+        "text": "Account and Contact",
+        "correct": true,
+        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten — beide sind über eine Lookup-Beziehung verbunden."
       },
       {
         "id": "c",
@@ -1520,12 +1520,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Click on the chart component to drill down into its underlying report.",
-        "correct": true,
-        "explanation": "Dashboard-Komponenten basieren immer auf einem Report; ein Klick führt zu den zugrundeliegenden Datensätzen."
-      },
-      {
         "id": "b",
         "text": "Edit the Dashboard's sharing settings.",
         "correct": false,
@@ -1536,6 +1530,12 @@
         "text": "Create a brand-new report from scratch.",
         "correct": false,
         "explanation": "Unnötig, da die Komponente bereits auf einem bestehenden Report basiert."
+      },
+      {
+        "id": "a",
+        "text": "Click on the chart component to drill down into its underlying report.",
+        "correct": true,
+        "explanation": "Dashboard-Komponenten basieren immer auf einem Report; ein Klick führt zu den zugrundeliegenden Datensätzen."
       },
       {
         "id": "d",
@@ -1563,12 +1563,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A report subscription with a weekly schedule.",
-        "correct": true,
-        "explanation": "Report Subscriptions versenden einen Report automatisch nach einem festgelegten Zeitplan per E-Mail."
-      },
-      {
         "id": "b",
         "text": "A Dynamic Dashboard set to refresh automatically.",
         "correct": false,
@@ -1585,6 +1579,12 @@
         "text": "A new Report Type for pipeline data.",
         "correct": false,
         "explanation": "Ein Report Type definiert, welche Felder/Objekte im Report verfügbar sind, sorgt aber nicht für den automatischen Versand."
+      },
+      {
+        "id": "a",
+        "text": "A report subscription with a weekly schedule.",
+        "correct": true,
+        "explanation": "Report Subscriptions versenden einen Report automatisch nach einem festgelegten Zeitplan per E-Mail."
       }
     ],
     "signalWordAnalysis": [
@@ -1649,16 +1649,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Salesforce Mobile App, which supports limited offline access.",
-        "correct": true,
-        "explanation": "Die Salesforce Mobile App ist für unterwegs konzipiert und unterstützt eingeschränkten Offline-Zugriff auf bereits geladene Datensätze."
-      },
-      {
         "id": "b",
         "text": "Chatter Groups",
         "correct": false,
         "explanation": "Chatter dient der internen Kommunikation, nicht der mobilen Datensatzbearbeitung."
+      },
+      {
+        "id": "a",
+        "text": "The Salesforce Mobile App, which supports limited offline access.",
+        "correct": true,
+        "explanation": "Die Salesforce Mobile App ist für unterwegs konzipiert und unterstützt eingeschränkten Offline-Zugriff auf bereits geladene Datensätze."
       },
       {
         "id": "c",
@@ -1692,12 +1692,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Agent Builder, to define topics and actions.",
-        "correct": true,
-        "explanation": "Agent Builder legt fest, WAS ein Agent leisten darf (Topics, Actions), bevor die Formulierung im Prompt Builder verfeinert wird."
-      },
-      {
         "id": "b",
         "text": "Prompt Builder, to write the exact wording immediately.",
         "correct": false,
@@ -1708,6 +1702,12 @@
         "text": "Flow Builder, to automate the agent's replies.",
         "correct": false,
         "explanation": "Flow Builder automatisiert Prozesse, ist aber nicht das primäre Werkzeug zur Agentenkonfiguration."
+      },
+      {
+        "id": "a",
+        "text": "Agent Builder, to define topics and actions.",
+        "correct": true,
+        "explanation": "Agent Builder legt fest, WAS ein Agent leisten darf (Topics, Actions), bevor die Formulierung im Prompt Builder verfeinert wird."
       },
       {
         "id": "d",
@@ -1735,12 +1735,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Assign a profile per department for baseline access, and use permission sets for the extra individual access.",
-        "correct": true,
-        "explanation": "Profile liefern die abteilungsbasierte Grundausstattung, Permission Sets ergänzen gezielt einzelne Nutzer, ohne das Profil zu verändern."
-      },
-      {
         "id": "b",
         "text": "Create one profile for the whole company and adjust it whenever someone needs more access.",
         "correct": false,
@@ -1757,6 +1751,12 @@
         "text": "Use only role hierarchy for both baseline and extra access.",
         "correct": false,
         "explanation": "Role Hierarchy steuert Datensatzsichtbarkeit, nicht Objekt-/Feldrechte."
+      },
+      {
+        "id": "a",
+        "text": "Assign a profile per department for baseline access, and use permission sets for the extra individual access.",
+        "correct": true,
+        "explanation": "Profile liefern die abteilungsbasierte Grundausstattung, Permission Sets ergänzen gezielt einzelne Nutzer, ohne das Profil zu verändern."
       }
     ],
     "signalWordAnalysis": [
@@ -1822,16 +1822,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Compact Layout",
-        "correct": true,
-        "explanation": "Compact Layouts zeigen eine verkürzte Feldauswahl, unabhängig vom vollständigen Page Layout."
-      },
-      {
         "id": "b",
         "text": "A new Page Layout only",
         "correct": false,
         "explanation": "Steuert die vollständige Detailseite, nicht die verkürzte mobile Kartenansicht."
+      },
+      {
+        "id": "a",
+        "text": "A Compact Layout",
+        "correct": true,
+        "explanation": "Compact Layouts zeigen eine verkürzte Feldauswahl, unabhängig vom vollständigen Page Layout."
       },
       {
         "id": "c",
@@ -1865,12 +1865,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Formula Field",
-        "correct": true,
-        "explanation": "Formula Fields berechnen sich automatisch und sind schreibgeschützt für Nutzer."
-      },
-      {
         "id": "b",
         "text": "A Roll-Up Summary Field",
         "correct": false,
@@ -1881,6 +1875,12 @@
         "text": "A Lookup Field",
         "correct": false,
         "explanation": "Verweist auf einen anderen Datensatz, berechnet aber keine Werte."
+      },
+      {
+        "id": "a",
+        "text": "A Formula Field",
+        "correct": true,
+        "explanation": "Formula Fields berechnen sich automatisch und sind schreibgeschützt für Nutzer."
       },
       {
         "id": "d",
@@ -1914,16 +1914,16 @@
         "explanation": "Beide Bedingungen müssen zunächst als eigene Report-Filter definiert werden."
       },
       {
-        "id": "b",
-        "text": "Filter Logic set to '1 OR 2'.",
-        "correct": true,
-        "explanation": "Filter Logic verknüpft mehrere Filter gezielt mit ODER statt der Standard-UND-Verknüpfung."
-      },
-      {
         "id": "c",
         "text": "A single Bucket Field covering both conditions.",
         "correct": false,
         "explanation": "Bucket Fields gruppieren Werte, ersetzen aber keine ODER-Verknüpfung mehrerer Filter."
+      },
+      {
+        "id": "b",
+        "text": "Filter Logic set to '1 OR 2'.",
+        "correct": true,
+        "explanation": "Filter Logic verknüpft mehrere Filter gezielt mit ODER statt der Standard-UND-Verknüpfung."
       },
       {
         "id": "d",
@@ -1952,12 +1952,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A dedicated Dashboard Folder shared only with the finance team.",
-        "correct": true,
-        "explanation": "Dashboard Folders steuern über ihre Freigabeeinstellungen, wer die enthaltenen Dashboards sehen darf."
-      },
-      {
         "id": "b",
         "text": "A Bucket Field on the underlying report.",
         "correct": false,
@@ -1974,6 +1968,12 @@
         "text": "A new Report Type.",
         "correct": false,
         "explanation": "Bestimmt verfügbare Felder/Objekte, keine Freigabesteuerung für Dashboards."
+      },
+      {
+        "id": "a",
+        "text": "A dedicated Dashboard Folder shared only with the finance team.",
+        "correct": true,
+        "explanation": "Dashboard Folders steuern über ihre Freigabeeinstellungen, wer die enthaltenen Dashboards sehen darf."
       }
     ],
     "signalWordAnalysis": [
@@ -2038,16 +2038,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Decision element with three outcomes.",
-        "correct": true,
-        "explanation": "Decision-Elemente können mehrere Ausgänge/Pfade basierend auf Bedingungen definieren, auch mehr als zwei."
-      },
-      {
         "id": "b",
         "text": "Three separate Assignment elements.",
         "correct": false,
         "explanation": "Assignment-Elemente setzen nur Variablenwerte, sie verzweigen den Ablauf nicht selbst."
+      },
+      {
+        "id": "a",
+        "text": "A Decision element with three outcomes.",
+        "correct": true,
+        "explanation": "Decision-Elemente können mehrere Ausgänge/Pfade basierend auf Bedingungen definieren, auch mehr als zwei."
       },
       {
         "id": "c",
@@ -2081,12 +2081,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Flow",
-        "correct": true,
-        "explanation": "Flow ist das aktuelle, empfohlene Automatisierungswerkzeug; Process Builder gilt wie Workflow Rules als Legacy."
-      },
-      {
         "id": "b",
         "text": "Another Process Builder process",
         "correct": false,
@@ -2097,6 +2091,12 @@
         "text": "A Workflow Rule",
         "correct": false,
         "explanation": "Ebenfalls Legacy, nicht aktuell empfohlen."
+      },
+      {
+        "id": "a",
+        "text": "Flow",
+        "correct": true,
+        "explanation": "Flow ist das aktuelle, empfohlene Automatisierungswerkzeug; Process Builder gilt wie Workflow Rules als Legacy."
       },
       {
         "id": "d",
@@ -2124,12 +2124,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Campaign Influence",
-        "correct": true,
-        "explanation": "Zeigt den relativen Beitrag mehrerer beteiligter Kampagnen zu einer Opportunity."
-      },
-      {
         "id": "b",
         "text": "Lead Scoring",
         "correct": false,
@@ -2146,6 +2140,12 @@
         "text": "Forecasting",
         "correct": false,
         "explanation": "Prognostiziert Umsatz, weist aber keinen Kampagnenbeitrag nach."
+      },
+      {
+        "id": "a",
+        "text": "Campaign Influence",
+        "correct": true,
+        "explanation": "Zeigt den relativen Beitrag mehrerer beteiligter Kampagnen zu einer Opportunity."
       }
     ],
     "signalWordAnalysis": [
@@ -2210,16 +2210,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An Entitlement Process with milestones for first response and resolution.",
-        "correct": true,
-        "explanation": "Entitlement Processes bilden genau vertraglich zugesicherte Service-Level mit Meilensteinen wie Erstantwort und Lösung ab."
-      },
-      {
         "id": "b",
         "text": "A Case Escalation Rule only.",
         "correct": false,
         "explanation": "Eskaliert bei Zeitüberschreitung, bildet aber keine mehrstufigen, vertraglichen Meilensteine ab."
+      },
+      {
+        "id": "a",
+        "text": "An Entitlement Process with milestones for first response and resolution.",
+        "correct": true,
+        "explanation": "Entitlement Processes bilden genau vertraglich zugesicherte Service-Level mit Meilensteinen wie Erstantwort und Lösung ab."
       },
       {
         "id": "c",
@@ -2253,12 +2253,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Custom App for Marketing.",
-        "correct": true,
-        "explanation": "Ein Custom App bündelt genau eine eigene Auswahl von Tabs für ein bestimmtes Team, erreichbar über den App Launcher."
-      },
-      {
         "id": "b",
         "text": "A Global Action.",
         "correct": false,
@@ -2269,6 +2263,12 @@
         "text": "A Compact Layout.",
         "correct": false,
         "explanation": "Betrifft die Feldanzeige auf einem Datensatz, keine App-Struktur."
+      },
+      {
+        "id": "a",
+        "text": "A Custom App for Marketing.",
+        "correct": true,
+        "explanation": "Ein Custom App bündelt genau eine eigene Auswahl von Tabs für ein bestimmtes Team, erreichbar über den App Launcher."
       },
       {
         "id": "d",
@@ -2296,12 +2296,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An Action",
-        "correct": true,
-        "explanation": "Actions sind die konkreten Fähigkeiten eines Agenten, oft verbunden mit einem Flow oder Apex."
-      },
-      {
         "id": "b",
         "text": "A Topic",
         "correct": false,
@@ -2318,6 +2312,12 @@
         "text": "A Profile",
         "correct": false,
         "explanation": "Steuert Zugriffsrechte des zugrundeliegenden Nutzers, ist aber nicht die Fähigkeit selbst."
+      },
+      {
+        "id": "a",
+        "text": "An Action",
+        "correct": true,
+        "explanation": "Actions sind die konkreten Fähigkeiten eines Agenten, oft verbunden mit einem Flow oder Apex."
       }
     ],
     "signalWordAnalysis": [
@@ -2382,16 +2382,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Chatter",
-        "correct": true,
-        "explanation": "Chatter ist Salesforces eingebautes Feed-Werkzeug für genau solche Updates, Kommentare und das Folgen von Themen."
-      },
-      {
         "id": "b",
         "text": "Trailhead",
         "correct": false,
         "explanation": "Eine Lernplattform, kein Kommunikationswerkzeug."
+      },
+      {
+        "id": "a",
+        "text": "Chatter",
+        "correct": true,
+        "explanation": "Chatter ist Salesforces eingebautes Feed-Werkzeug für genau solche Updates, Kommentare und das Folgen von Themen."
       },
       {
         "id": "c",
@@ -2425,12 +2425,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Kanban View",
-        "correct": true,
-        "explanation": "Kanban View zeigt Datensätze als Karten in Statusspalten, verschiebbar per Drag-and-Drop."
-      },
-      {
         "id": "b",
         "text": "List View",
         "correct": false,
@@ -2441,6 +2435,12 @@
         "text": "Related List",
         "correct": false,
         "explanation": "Zeigt verknüpfte Datensätze auf einer Detailseite, kein eigenständiger Statusüberblick."
+      },
+      {
+        "id": "a",
+        "text": "Kanban View",
+        "correct": true,
+        "explanation": "Kanban View zeigt Datensätze als Karten in Statusspalten, verschiebbar per Drag-and-Drop."
       },
       {
         "id": "d",
@@ -2468,12 +2468,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Recently Viewed list view.",
-        "correct": true,
-        "explanation": "Recently Viewed zeigt automatisch zuletzt geöffnete Datensätze, ganz ohne erneute Suche."
-      },
-      {
         "id": "b",
         "text": "Global Search with the exact record name.",
         "correct": false,
@@ -2490,6 +2484,12 @@
         "text": "Personal Settings.",
         "correct": false,
         "explanation": "Betrifft individuelle Kontoeinstellungen, keinen Datensatzverlauf."
+      },
+      {
+        "id": "a",
+        "text": "The Recently Viewed list view.",
+        "correct": true,
+        "explanation": "Recently Viewed zeigt automatisch zuletzt geöffnete Datensätze, ganz ohne erneute Suche."
       }
     ],
     "signalWordAnalysis": [
@@ -2554,16 +2554,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Matrix report",
-        "correct": true,
-        "explanation": "Matrix Reports gruppieren gleichzeitig nach zwei Dimensionen, hier Sales Rep und Monat."
-      },
-      {
         "id": "b",
         "text": "Tabular report",
         "correct": false,
         "explanation": "Zeigt nur eine flache, ungruppierte Liste."
+      },
+      {
+        "id": "a",
+        "text": "Matrix report",
+        "correct": true,
+        "explanation": "Matrix Reports gruppieren gleichzeitig nach zwei Dimensionen, hier Sales Rep und Monat."
       },
       {
         "id": "c",
@@ -2597,12 +2597,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Custom Fiscal Year starting in April.",
-        "correct": true,
-        "explanation": "Custom Fiscal Year erlaubt ein Geschäftsjahr, das nicht am 1. Januar beginnt, und wird genau für solche abweichenden Zeiträume genutzt."
-      },
-      {
         "id": "b",
         "text": "A new Business Hours entry starting in April.",
         "correct": false,
@@ -2613,6 +2607,12 @@
         "text": "A Validation Rule blocking dates before April.",
         "correct": false,
         "explanation": "Verhindert nur bestimmte Dateneingaben, definiert aber kein Geschäftsjahr."
+      },
+      {
+        "id": "a",
+        "text": "A Custom Fiscal Year starting in April.",
+        "correct": true,
+        "explanation": "Custom Fiscal Year erlaubt ein Geschäftsjahr, das nicht am 1. Januar beginnt, und wird genau für solche abweichenden Zeiträume genutzt."
       },
       {
         "id": "d",
@@ -2641,12 +2641,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Business Hours assigned to the case or entitlement.",
-        "correct": true,
-        "explanation": "Business Hours definieren, wann die Uhr für Fristen wie Erstantwort oder Eskalation überhaupt läuft, inklusive Nächten und Wochenenden."
-      },
-      {
         "id": "b",
         "text": "A stricter Validation Rule on the Case object.",
         "correct": false,
@@ -2663,6 +2657,12 @@
         "text": "A Custom Fiscal Year for the support department.",
         "correct": false,
         "explanation": "Fiscal Year betrifft Finanz-/Reportingperioden, nicht Servicezeiten für Cases."
+      },
+      {
+        "id": "a",
+        "text": "Business Hours assigned to the case or entitlement.",
+        "correct": true,
+        "explanation": "Business Hours definieren, wann die Uhr für Fristen wie Erstantwort oder Eskalation überhaupt läuft, inklusive Nächten und Wochenenden."
       }
     ],
     "signalWordAnalysis": [
@@ -2729,16 +2729,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The App Menu visibility for the relevant profiles.",
-        "correct": true,
-        "explanation": "Die App-Sichtbarkeit lässt sich pro Profil im App-Menü steuern, sodass nur berechtigte Profile die App im App Launcher sehen."
-      },
-      {
         "id": "b",
         "text": "The page layout of the Marketing app's main object.",
         "correct": false,
         "explanation": "Page Layouts steuern Felder auf Datensätzen, nicht die Sichtbarkeit einer App im Launcher."
+      },
+      {
+        "id": "a",
+        "text": "The App Menu visibility for the relevant profiles.",
+        "correct": true,
+        "explanation": "Die App-Sichtbarkeit lässt sich pro Profil im App-Menü steuern, sodass nur berechtigte Profile die App im App Launcher sehen."
       },
       {
         "id": "c",
@@ -2772,12 +2772,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The list view's sharing setting, restricted to the specific public group.",
-        "correct": true,
-        "explanation": "List Views können gezielt für bestimmte Rollen, Public Groups oder einzelne Nutzer freigegeben werden, statt für alle sichtbar zu sein."
-      },
-      {
         "id": "b",
         "text": "A new custom object just for this list.",
         "correct": false,
@@ -2788,6 +2782,12 @@
         "text": "A validation rule limiting who can create cases.",
         "correct": false,
         "explanation": "Betrifft die Dateneingabe, nicht die Sichtbarkeit der Listenansicht."
+      },
+      {
+        "id": "a",
+        "text": "The list view's sharing setting, restricted to the specific public group.",
+        "correct": true,
+        "explanation": "List Views können gezielt für bestimmte Rollen, Public Groups oder einzelne Nutzer freigegeben werden, statt für alle sichtbar zu sein."
       },
       {
         "id": "d",
@@ -2815,12 +2815,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Global Action for logging a call, added to the global publisher layout.",
-        "correct": true,
-        "explanation": "Global Actions sind von überall in Salesforce verfügbar, unabhängig vom aktuell geöffneten Objekt."
-      },
-      {
         "id": "b",
         "text": "A new Report Type for calls.",
         "correct": false,
@@ -2837,6 +2831,12 @@
         "text": "A Record Type for the Task object.",
         "correct": false,
         "explanation": "Trennt Prozesse auf einem Objekt, bietet aber keinen globalen Zugriffspunkt."
+      },
+      {
+        "id": "a",
+        "text": "A Global Action for logging a call, added to the global publisher layout.",
+        "correct": true,
+        "explanation": "Global Actions sind von überall in Salesforce verfügbar, unabhängig vom aktuell geöffneten Objekt."
       }
     ],
     "signalWordAnalysis": [
@@ -2901,16 +2901,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "They cannot access standard CRM objects like Opportunities or Campaigns, which are reserved for full Salesforce licenses.",
-        "correct": true,
-        "explanation": "Der Lizenztyp bestimmt, auf welche Standardobjekte ein Nutzer überhaupt zugreifen darf; Platform-Lizenzen schließen klassische CRM-Objekte wie Opportunities aus."
-      },
-      {
         "id": "b",
         "text": "They automatically gain access to every custom and standard object in the org.",
         "correct": false,
         "explanation": "Lizenztypen schränken den Zugriff gerade ein, statt ihn zu erweitern."
+      },
+      {
+        "id": "a",
+        "text": "They cannot access standard CRM objects like Opportunities or Campaigns, which are reserved for full Salesforce licenses.",
+        "correct": true,
+        "explanation": "Der Lizenztyp bestimmt, auf welche Standardobjekte ein Nutzer überhaupt zugreifen darf; Platform-Lizenzen schließen klassische CRM-Objekte wie Opportunities aus."
       },
       {
         "id": "c",
@@ -2944,12 +2944,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Multi-Factor Authentication as part of Identity Verification.",
-        "correct": true,
-        "explanation": "Identity Verification/MFA verlangt einen zweiten Faktor beim Login, insbesondere bei neuen Geräten oder verdächtigen Anmeldungen."
-      },
-      {
         "id": "b",
         "text": "A stricter password-complexity Validation Rule.",
         "correct": false,
@@ -2960,6 +2954,12 @@
         "text": "Login Hours limited to business hours only.",
         "correct": false,
         "explanation": "Login Hours schränken die Zeitfenster für die Anmeldung ein, verlangen aber keinen zweiten Faktor."
+      },
+      {
+        "id": "a",
+        "text": "Multi-Factor Authentication as part of Identity Verification.",
+        "correct": true,
+        "explanation": "Identity Verification/MFA verlangt einen zweiten Faktor beim Login, insbesondere bei neuen Geräten oder verdächtigen Anmeldungen."
       },
       {
         "id": "d",
@@ -2987,12 +2987,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Setup Audit Trail.",
-        "correct": true,
-        "explanation": "Setup Audit Trail protokolliert administrative Konfigurationsänderungen inklusive Nutzer und Zeitstempel."
-      },
-      {
         "id": "b",
         "text": "The Opportunity report.",
         "correct": false,
@@ -3009,6 +3003,12 @@
         "text": "Chatter feed on the Opportunity object.",
         "correct": false,
         "explanation": "Zeigt Aktivitäten zu Datensätzen, keine administrativen Konfigurationsänderungen."
+      },
+      {
+        "id": "a",
+        "text": "Setup Audit Trail.",
+        "correct": true,
+        "explanation": "Setup Audit Trail protokolliert administrative Konfigurationsänderungen inklusive Nutzer und Zeitstempel."
       }
     ],
     "signalWordAnalysis": [
@@ -3073,28 +3073,28 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "The user record cannot be deleted, only deactivated (frozen or marked inactive).",
-        "correct": true,
-        "explanation": "Salesforce erlaubt aus Datenintegritätsgründen kein Löschen von Nutzern; sie werden stattdessen deaktiviert."
-      },
-      {
-        "id": "b",
-        "text": "Ownership of the user's records should be reassigned before or during deactivation.",
-        "correct": true,
-        "explanation": "Datensätze, die dem Nutzer gehören, benötigen weiterhin einen aktiven Owner, deshalb muss die Zuordnung übertragen werden."
-      },
-      {
         "id": "c",
         "text": "Deactivating a user automatically deletes all records they ever owned.",
         "correct": false,
         "explanation": "Datensätze bleiben erhalten; sie werden nicht automatisch gelöscht."
       },
       {
+        "id": "a",
+        "text": "The user record cannot be deleted, only deactivated (frozen or marked inactive).",
+        "correct": true,
+        "explanation": "Salesforce erlaubt aus Datenintegritätsgründen kein Löschen von Nutzern; sie werden stattdessen deaktiviert."
+      },
+      {
         "id": "d",
         "text": "Deactivating a user frees up their username for immediate reuse by anyone.",
         "correct": false,
         "explanation": "Der Username bleibt weiterhin reserviert und ist nicht sofort für eine neue Person nutzbar."
+      },
+      {
+        "id": "b",
+        "text": "Ownership of the user's records should be reassigned before or during deactivation.",
+        "correct": true,
+        "explanation": "Datensätze, die dem Nutzer gehören, benötigen weiterhin einen aktiven Owner, deshalb muss die Zuordnung übertragen werden."
       }
     ],
     "signalWordAnalysis": [
@@ -3123,12 +3123,6 @@
         "explanation": "Die Permission Set Group fasst mehrere Permission Sets zu einer gemeinsam zuweisbaren Einheit zusammen."
       },
       {
-        "id": "b",
-        "text": "A Muting Permission Set applied within that group for the specific user.",
-        "correct": true,
-        "explanation": "Ein Muting Permission Set entzieht gezielt einzelne, sonst durch die Gruppe gewährte Berechtigungen für bestimmte Nutzer."
-      },
-      {
         "id": "c",
         "text": "A separate profile just for that one user.",
         "correct": false,
@@ -3139,6 +3133,12 @@
         "text": "Lowering the organization-wide default for Invoice to Private.",
         "correct": false,
         "explanation": "OWD betrifft Datensatzsichtbarkeit org-weit, nicht das gezielte Entziehen einer CRUD-Berechtigung bei einem Nutzer."
+      },
+      {
+        "id": "b",
+        "text": "A Muting Permission Set applied within that group for the specific user.",
+        "correct": true,
+        "explanation": "Ein Muting Permission Set entzieht gezielt einzelne, sonst durch die Gruppe gewährte Berechtigungen für bestimmte Nutzer."
       }
     ],
     "signalWordAnalysis": [
@@ -3161,16 +3161,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Schema Builder",
-        "correct": true,
-        "explanation": "Schema Builder bietet eine visuelle Oberfläche, um Objekte und ihre Beziehungen per Drag-and-Drop darzustellen und zu erstellen."
-      },
-      {
         "id": "b",
         "text": "Report Builder",
         "correct": false,
         "explanation": "Report Builder erstellt Reports, keine Datenmodell-Diagramme."
+      },
+      {
+        "id": "a",
+        "text": "Schema Builder",
+        "correct": true,
+        "explanation": "Schema Builder bietet eine visuelle Oberfläche, um Objekte und ihre Beziehungen per Drag-and-Drop darzustellen und zu erstellen."
       },
       {
         "id": "c",
@@ -3204,12 +3204,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Deleting the field will break the cross-object formulas and the roll-up summary field, which rely on it.",
-        "correct": true,
-        "explanation": "Das Löschen eines referenzierten Feldes macht abhängige Cross-Object-Formeln und Roll-Up Summary Fields ungültig oder liefert Fehler."
-      },
-      {
         "id": "b",
         "text": "Deleting a lookup field has no effect on formulas or roll-up summaries elsewhere.",
         "correct": false,
@@ -3220,6 +3214,12 @@
         "text": "The field will be automatically recreated if it is referenced elsewhere.",
         "correct": false,
         "explanation": "Salesforce erstellt gelöschte Felder nicht automatisch neu."
+      },
+      {
+        "id": "a",
+        "text": "Deleting the field will break the cross-object formulas and the roll-up summary field, which rely on it.",
+        "correct": true,
+        "explanation": "Das Löschen eines referenzierten Feldes macht abhängige Cross-Object-Formeln und Roll-Up Summary Fields ungültig oder liefert Fehler."
       },
       {
         "id": "d",
@@ -3247,12 +3247,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A controlling/dependent picklist relationship between Country and State.",
-        "correct": true,
-        "explanation": "Bei Controlling/Dependent Picklists filtert die Auswahl im kontrollierenden Feld die verfügbaren Werte im abhängigen Feld."
-      },
-      {
         "id": "b",
         "text": "Two unrelated picklists with no connection.",
         "correct": false,
@@ -3269,6 +3263,12 @@
         "text": "A roll-up summary field on Country.",
         "correct": false,
         "explanation": "Roll-Up Summary Fields aggregieren Zahlen von Kindobjekten, sie filtern keine Picklist-Werte."
+      },
+      {
+        "id": "a",
+        "text": "A controlling/dependent picklist relationship between Country and State.",
+        "correct": true,
+        "explanation": "Bei Controlling/Dependent Picklists filtert die Auswahl im kontrollierenden Feld die verfügbaren Werte im abhängigen Feld."
       }
     ],
     "signalWordAnalysis": [
@@ -3333,16 +3333,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Create a separate Lightning record page and activate it specifically for the phone form factor.",
-        "correct": true,
-        "explanation": "Lightning Record Pages können pro Formfaktor (Desktop/Phone) separat aktiviert werden, sodass mobile Nutzer eine andere Seite sehen als Desktop-Nutzer."
-      },
-      {
         "id": "b",
         "text": "Create a new Record Type for mobile users.",
         "correct": false,
         "explanation": "Record Types steuern Prozesse/Picklist-Werte, nicht die Komponentenanzahl auf der Seite."
+      },
+      {
+        "id": "a",
+        "text": "Create a separate Lightning record page and activate it specifically for the phone form factor.",
+        "correct": true,
+        "explanation": "Lightning Record Pages können pro Formfaktor (Desktop/Phone) separat aktiviert werden, sodass mobile Nutzer eine andere Seite sehen als Desktop-Nutzer."
       },
       {
         "id": "c",
@@ -3376,12 +3376,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Two record types on Lead, each with its own picklist values and page layout.",
-        "correct": true,
-        "explanation": "Record Types bilden unterschiedliche Geschäftsprozesse mit eigenen Picklist-Werten und Layouts auf demselben Objekt ab, auch beim Lead-Objekt."
-      },
-      {
         "id": "b",
         "text": "Two separate custom objects instead of using Lead.",
         "correct": false,
@@ -3392,6 +3386,12 @@
         "text": "A single validation rule enforcing all fields for every Lead.",
         "correct": false,
         "explanation": "Würde beide Prozesse gleich behandeln, statt sie zu unterscheiden."
+      },
+      {
+        "id": "a",
+        "text": "Two record types on Lead, each with its own picklist values and page layout.",
+        "correct": true,
+        "explanation": "Record Types bilden unterschiedliche Geschäftsprozesse mit eigenen Picklist-Werten und Layouts auf demselben Objekt ab, auch beim Lead-Objekt."
       },
       {
         "id": "d",
@@ -3419,12 +3419,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Quick Action for creating a Task.",
-        "correct": true,
-        "explanation": "Quick Actions auf einem Page Layout ermöglichen das schnelle, vorausgefüllte Erstellen verwandter Datensätze direkt vom aktuellen Datensatz aus."
-      },
-      {
         "id": "b",
         "text": "A Global Action visible only on the Home page.",
         "correct": false,
@@ -3441,6 +3435,12 @@
         "text": "A roll-up summary field counting related tasks.",
         "correct": false,
         "explanation": "Zählt nur vorhandene Tasks, erstellt aber keine neuen."
+      },
+      {
+        "id": "a",
+        "text": "A Quick Action for creating a Task.",
+        "correct": true,
+        "explanation": "Quick Actions auf einem Page Layout ermöglichen das schnelle, vorausgefüllte Erstellen verwandter Datensätze direkt vom aktuellen Datensatz aus."
       }
     ],
     "signalWordAnalysis": [
@@ -3505,6 +3505,12 @@
     "type": "multiple-select",
     "options": [
       {
+        "id": "c",
+        "text": "A Warranty Claim record can exist and be saved without ever selecting a Product Registration.",
+        "correct": false,
+        "explanation": "Genau das Gegenteil: Das Master-Detail-Feld ist verpflichtend, ein Kind kann nicht ohne Elternteil existieren."
+      },
+      {
         "id": "a",
         "text": "If a Product Registration record is deleted, its related Warranty Claim records are also deleted.",
         "correct": true,
@@ -3515,12 +3521,6 @@
         "text": "Warranty Claim records inherit their sharing and visibility settings from the related Product Registration record.",
         "correct": true,
         "explanation": "Kindobjekte in einer Master-Detail-Beziehung übernehmen die Sicherheitseinstellungen des Elternobjekts, statt eigene zu haben."
-      },
-      {
-        "id": "c",
-        "text": "A Warranty Claim record can exist and be saved without ever selecting a Product Registration.",
-        "correct": false,
-        "explanation": "Genau das Gegenteil: Das Master-Detail-Feld ist verpflichtend, ein Kind kann nicht ohne Elternteil existieren."
       },
       {
         "id": "d",
@@ -3549,18 +3549,6 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "It can be used from many places in Salesforce, such as the Home page or global search, not tied to one record.",
-        "correct": true,
-        "explanation": "Global Actions sind ortsunabhängig verfügbar, z. B. über die Home Page oder die globale Suche, nicht an einen bestimmten Datensatz gebunden."
-      },
-      {
-        "id": "b",
-        "text": "It typically does not automatically pre-fill a relationship field to a specific parent record, unlike an object-specific action.",
-        "correct": true,
-        "explanation": "Da eine Global Action nicht von einem konkreten Datensatz ausgeht, kann sie den Bezug zu einem Elterndatensatz meist nicht automatisch vorausfüllen."
-      },
-      {
         "id": "c",
         "text": "It only ever appears on the Opportunity object's page layout.",
         "correct": false,
@@ -3571,6 +3559,18 @@
         "text": "It requires Apex code to function.",
         "correct": false,
         "explanation": "Global Actions sind ein deklaratives Feature und benötigen keinen Code."
+      },
+      {
+        "id": "a",
+        "text": "It can be used from many places in Salesforce, such as the Home page or global search, not tied to one record.",
+        "correct": true,
+        "explanation": "Global Actions sind ortsunabhängig verfügbar, z. B. über die Home Page oder die globale Suche, nicht an einen bestimmten Datensatz gebunden."
+      },
+      {
+        "id": "b",
+        "text": "It typically does not automatically pre-fill a relationship field to a specific parent record, unlike an object-specific action.",
+        "correct": true,
+        "explanation": "Da eine Global Action nicht von einem konkreten Datensatz ausgeht, kann sie den Bezug zu einem Elterndatensatz meist nicht automatisch vorausfüllen."
       }
     ],
     "signalWordAnalysis": [
@@ -3593,16 +3593,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A junction object 'Session Assignment' with master-detail relationships to both Speaker and Conference Session.",
-        "correct": true,
-        "explanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen bildet Many-to-Many-Beziehungen ab und kann zusätzliche Felder wie Zeitslot und Raum tragen."
-      },
-      {
         "id": "b",
         "text": "A single lookup field on Speaker pointing to Conference Session.",
         "correct": false,
         "explanation": "Ein einzelnes Lookup-Feld erlaubt jedem Speaker nur eine Session, keine Many-to-Many-Beziehung."
+      },
+      {
+        "id": "a",
+        "text": "A junction object 'Session Assignment' with master-detail relationships to both Speaker and Conference Session.",
+        "correct": true,
+        "explanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen bildet Many-to-Many-Beziehungen ab und kann zusätzliche Felder wie Zeitslot und Raum tragen."
       },
       {
         "id": "c",
@@ -3636,12 +3636,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Roll-Up Summary Field with the COUNT function on Product Registration.",
-        "correct": true,
-        "explanation": "Roll-Up Summary Fields mit COUNT zählen automatisch die Anzahl verwandter Kindobjekte über eine Master-Detail-Beziehung, ohne manuellen Aufwand."
-      },
-      {
         "id": "b",
         "text": "A Formula Field referencing the child records directly.",
         "correct": false,
@@ -3652,6 +3646,12 @@
         "text": "A Lookup Field pointing back to Warranty Claim.",
         "correct": false,
         "explanation": "Lookup-Felder verweisen auf einen einzelnen Datensatz, sie zählen keine Kindobjekte."
+      },
+      {
+        "id": "a",
+        "text": "A Roll-Up Summary Field with the COUNT function on Product Registration.",
+        "correct": true,
+        "explanation": "Roll-Up Summary Fields mit COUNT zählen automatisch die Anzahl verwandter Kindobjekte über eine Master-Detail-Beziehung, ohne manuellen Aufwand."
       },
       {
         "id": "d",
@@ -3679,12 +3679,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Lead Assignment Rule with criteria based on region.",
-        "correct": true,
-        "explanation": "Lead Assignment Rules routen eingehende Leads automatisch anhand definierter Kriterien wie der Region an die passenden Nutzer oder Queues."
-      },
-      {
         "id": "b",
         "text": "A Validation Rule requiring the region field to be filled in.",
         "correct": false,
@@ -3701,6 +3695,12 @@
         "text": "A Sharing Rule based on region.",
         "correct": false,
         "explanation": "Sharing Rules erweitern Sichtbarkeit, sie weisen aber keinen Owner zu."
+      },
+      {
+        "id": "a",
+        "text": "A Lead Assignment Rule with criteria based on region.",
+        "correct": true,
+        "explanation": "Lead Assignment Rules routen eingehende Leads automatisch anhand definierter Kriterien wie der Region an die passenden Nutzer oder Queues."
       }
     ],
     "signalWordAnalysis": [
@@ -3765,16 +3765,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Einstein Opportunity Scoring",
-        "correct": true,
-        "explanation": "Einstein Opportunity Scoring bewertet offene Opportunities anhand historischer Muster nach Abschlusswahrscheinlichkeit."
-      },
-      {
         "id": "b",
         "text": "Einstein Lead Scoring",
         "correct": false,
         "explanation": "Bewertet Leads, nicht bereits bestehende Opportunities."
+      },
+      {
+        "id": "a",
+        "text": "Einstein Opportunity Scoring",
+        "correct": true,
+        "explanation": "Einstein Opportunity Scoring bewertet offene Opportunities anhand historischer Muster nach Abschlusswahrscheinlichkeit."
       },
       {
         "id": "c",
@@ -3808,12 +3808,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Territory Management",
-        "correct": true,
-        "explanation": "Territory Management ordnet Datensatzzugriff automatisch geografischen oder anderen Gebietskriterien zu, unabhängig vom klassischen Owner-Modell."
-      },
-      {
         "id": "b",
         "text": "A single sharing rule based on the record owner's role.",
         "correct": false,
@@ -3824,6 +3818,12 @@
         "text": "Lead Assignment Rules.",
         "correct": false,
         "explanation": "Betreffen die Erstzuweisung von Leads, nicht die laufende Account-/Opportunity-Zugriffsverwaltung nach Gebiet."
+      },
+      {
+        "id": "a",
+        "text": "Territory Management",
+        "correct": true,
+        "explanation": "Territory Management ordnet Datensatzzugriff automatisch geografischen oder anderen Gebietskriterien zu, unabhängig vom klassischen Owner-Modell."
       },
       {
         "id": "d",
@@ -3851,12 +3851,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Campaign Member Status values such as 'Registered' and 'Attended'.",
-        "correct": true,
-        "explanation": "Campaign Member Status erlaubt es, den individuellen Engagement-Grad jedes Kampagnenmitglieds granular zu erfassen."
-      },
-      {
         "id": "b",
         "text": "A separate Campaign for attendees only.",
         "correct": false,
@@ -3873,6 +3867,12 @@
         "text": "A Roll-Up Summary Field on Contact.",
         "correct": false,
         "explanation": "Aggregiert Zahlenwerte, erfasst aber keinen einzelnen Engagement-Status."
+      },
+      {
+        "id": "a",
+        "text": "Campaign Member Status values such as 'Registered' and 'Attended'.",
+        "correct": true,
+        "explanation": "Campaign Member Status erlaubt es, den individuellen Engagement-Grad jedes Kampagnenmitglieds granular zu erfassen."
       }
     ],
     "signalWordAnalysis": [
@@ -3937,16 +3937,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Opportunity Contact Roles",
-        "correct": true,
-        "explanation": "Opportunity Contact Roles erfassen, welche Rolle einzelne Kontakte im Entscheidungsprozess einer Opportunity spielen, z. B. Decision Maker oder Influencer."
-      },
-      {
         "id": "b",
         "text": "A single Primary Contact lookup field only.",
         "correct": false,
         "explanation": "Bildet nur eine Person ab, nicht mehrere unterschiedliche Rollen im Entscheidungsprozess."
+      },
+      {
+        "id": "a",
+        "text": "Opportunity Contact Roles",
+        "correct": true,
+        "explanation": "Opportunity Contact Roles erfassen, welche Rolle einzelne Kontakte im Entscheidungsprozess einer Opportunity spielen, z. B. Decision Maker oder Influencer."
       },
       {
         "id": "c",
@@ -4024,12 +4024,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Case Escalation Rule with a 48-hour time criterion.",
-        "correct": true,
-        "explanation": "Escalation Rules überwachen automatisch, wie lange ein Case offen ist, und lösen bei Überschreitung definierter Fristen eine Aktion wie Neuzuweisung aus."
-      },
-      {
         "id": "b",
         "text": "A Case Assignment Rule that runs only once at case creation.",
         "correct": false,
@@ -4040,6 +4034,12 @@
         "text": "A Validation Rule blocking case updates after 48 hours.",
         "correct": false,
         "explanation": "Würde Updates verhindern, statt automatisch zu eskalieren."
+      },
+      {
+        "id": "a",
+        "text": "A Case Escalation Rule with a 48-hour time criterion.",
+        "correct": true,
+        "explanation": "Escalation Rules überwachen automatisch, wie lange ein Case offen ist, und lösen bei Überschreitung definierter Fristen eine Aktion wie Neuzuweisung aus."
       },
       {
         "id": "d",
@@ -4067,12 +4067,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Two record types on Case, each linked to its own Support Process and page layout.",
-        "correct": true,
-        "explanation": "Ein Support Process definiert die verfügbaren Status-Werte für einen Case-Prozess; kombiniert mit Record Types und eigenen Layouts lassen sich unterschiedliche Case-Typen sauber trennen."
-      },
-      {
         "id": "b",
         "text": "A single validation rule enforcing the same statuses for every case.",
         "correct": false,
@@ -4089,6 +4083,12 @@
         "text": "A single page layout shared by both case types.",
         "correct": false,
         "explanation": "Würde keine unterschiedlichen Felder je Falltyp ermöglichen."
+      },
+      {
+        "id": "a",
+        "text": "Two record types on Case, each linked to its own Support Process and page layout.",
+        "correct": true,
+        "explanation": "Ein Support Process definiert die verfügbaren Status-Werte für einen Case-Prozess; kombiniert mit Record Types und eigenen Layouts lassen sich unterschiedliche Case-Typen sauber trennen."
       }
     ],
     "signalWordAnalysis": [
@@ -4153,16 +4153,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Einstein Case Classification",
-        "correct": true,
-        "explanation": "Einstein Case Classification schlägt basierend auf dem Falltext automatisch passende Feldwerte wie Case Reason oder Case Type vor."
-      },
-      {
         "id": "b",
         "text": "Case Escalation Rules",
         "correct": false,
         "explanation": "Reagieren auf Zeitüberschreitung, klassifizieren aber nicht den Inhalt eines Cases."
+      },
+      {
+        "id": "a",
+        "text": "Einstein Case Classification",
+        "correct": true,
+        "explanation": "Einstein Case Classification schlägt basierend auf dem Falltext automatisch passende Feldwerte wie Case Reason oder Case Type vor."
       },
       {
         "id": "c",
@@ -4196,12 +4196,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Omni-Channel routing based on skills and capacity.",
-        "correct": true,
-        "explanation": "Omni-Channel weist Arbeit automatisch dem am besten geeigneten, verfügbaren Agenten anhand von Skills und aktueller Auslastung zu."
-      },
-      {
         "id": "b",
         "text": "A single shared Queue without routing configuration.",
         "correct": false,
@@ -4212,6 +4206,12 @@
         "text": "A Case Escalation Rule.",
         "correct": false,
         "explanation": "Eskaliert bei Zeitüberschreitung, verteilt aber keine eingehende Arbeit nach Skill/Kapazität."
+      },
+      {
+        "id": "a",
+        "text": "Omni-Channel routing based on skills and capacity.",
+        "correct": true,
+        "explanation": "Omni-Channel weist Arbeit automatisch dem am besten geeigneten, verfügbaren Agenten anhand von Skills und aktueller Auslastung zu."
       },
       {
         "id": "d",
@@ -4239,12 +4239,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A predefined Case Team.",
-        "correct": true,
-        "explanation": "Case Teams definieren feste Rollen, die einem Case als Mitarbeitende hinzugefügt werden, inklusive automatischer Hinzufügung über Vorlagen."
-      },
-      {
         "id": "b",
         "text": "A Chatter Group for the department.",
         "correct": false,
@@ -4261,6 +4255,12 @@
         "text": "A Case Escalation Rule.",
         "correct": false,
         "explanation": "Betrifft zeitbasierte Eskalation, nicht die Zusammenstellung eines Bearbeitungsteams."
+      },
+      {
+        "id": "a",
+        "text": "A predefined Case Team.",
+        "correct": true,
+        "explanation": "Case Teams definieren feste Rollen, die einem Case als Mitarbeitende hinzugefügt werden, inklusive automatischer Hinzufügung über Vorlagen."
       }
     ],
     "signalWordAnalysis": [
@@ -4288,16 +4288,16 @@
         "explanation": "Email-to-Case wandelt eingehende E-Mails automatisch in Case-Datensätze um, ohne manuelles Anlegen."
       },
       {
-        "id": "b",
-        "text": "A Case Assignment Rule with criteria based on the subject line, routing to the correct queue.",
-        "correct": true,
-        "explanation": "Assignment Rules routen die automatisch erstellten Cases anhand von Kriterien wie dem Betreff an die passende Queue."
-      },
-      {
         "id": "c",
         "text": "A Case Escalation Rule.",
         "correct": false,
         "explanation": "Eskaliert bei Zeitüberschreitung, erstellt oder routet aber keine neuen Cases."
+      },
+      {
+        "id": "b",
+        "text": "A Case Assignment Rule with criteria based on the subject line, routing to the correct queue.",
+        "correct": true,
+        "explanation": "Assignment Rules routen die automatisch erstellten Cases anhand von Kriterien wie dem Betreff an die passende Queue."
       },
       {
         "id": "d",
@@ -4369,16 +4369,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Task with a due date three days out.",
-        "correct": true,
-        "explanation": "Tasks sind für To-do-Erinnerungen mit einem Fälligkeitsdatum gedacht, genau wie hier beschrieben."
-      },
-      {
         "id": "b",
         "text": "An Event scheduled for right now.",
         "correct": false,
         "explanation": "Events sind für terminierte Treffen mit Datum/Uhrzeit gedacht, nicht für eine einfache Erinnerung an eine spätere Aufgabe."
+      },
+      {
+        "id": "a",
+        "text": "A Task with a due date three days out.",
+        "correct": true,
+        "explanation": "Tasks sind für To-do-Erinnerungen mit einem Fälligkeitsdatum gedacht, genau wie hier beschrieben."
       },
       {
         "id": "c",
@@ -4412,12 +4412,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An Event with the specified date, time, and invitees.",
-        "correct": true,
-        "explanation": "Events bilden konkrete Termine mit Datum, Uhrzeit und Teilnehmern ab und erscheinen im Kalender aller Eingeladenen."
-      },
-      {
         "id": "b",
         "text": "A Task due next Tuesday.",
         "correct": false,
@@ -4428,6 +4422,12 @@
         "text": "A Chatter post announcing the meeting.",
         "correct": false,
         "explanation": "Informiert nur informell, erscheint aber nicht als Termin im Kalender."
+      },
+      {
+        "id": "a",
+        "text": "An Event with the specified date, time, and invitees.",
+        "correct": true,
+        "explanation": "Events bilden konkrete Termine mit Datum, Uhrzeit und Teilnehmern ab und erscheinen im Kalender aller Eingeladenen."
       },
       {
         "id": "d",
@@ -4455,12 +4455,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Chatter External User, invited only to that specific record's Chatter feed.",
-        "correct": true,
-        "explanation": "Externe Chatter-Nutzer erhalten stark eingeschränkten Zugriff nur auf freigegebene Feeds/Datensätze, ohne vollständige interne Lizenz."
-      },
-      {
         "id": "b",
         "text": "A full internal Salesforce license for the customer.",
         "correct": false,
@@ -4477,6 +4471,12 @@
         "text": "Sharing the organization-wide default for Opportunity with everyone.",
         "correct": false,
         "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für einen externen Gast auf einem Datensatz."
+      },
+      {
+        "id": "a",
+        "text": "A Chatter External User, invited only to that specific record's Chatter feed.",
+        "correct": true,
+        "explanation": "Externe Chatter-Nutzer erhalten stark eingeschränkten Zugriff nur auf freigegebene Feeds/Datensätze, ohne vollständige interne Lizenz."
       }
     ],
     "signalWordAnalysis": [
@@ -4541,16 +4541,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Activate a phone-specific Lightning page for the phone form factor, separate from the desktop activation.",
-        "correct": true,
-        "explanation": "Lightning Pages lassen sich getrennt für den Phone- und Desktop-Formfaktor aktivieren, sodass unterschiedliche Layouts je Gerät angezeigt werden."
-      },
-      {
         "id": "b",
         "text": "Rely on the same Lightning page for both, since Salesforce resizes it automatically with no configuration.",
         "correct": false,
         "explanation": "Ohne separate Aktivierung pro Formfaktor wird nicht automatisch ein anderes Layout je Gerät angezeigt."
+      },
+      {
+        "id": "a",
+        "text": "Activate a phone-specific Lightning page for the phone form factor, separate from the desktop activation.",
+        "correct": true,
+        "explanation": "Lightning Pages lassen sich getrennt für den Phone- und Desktop-Formfaktor aktivieren, sodass unterschiedliche Layouts je Gerät angezeigt werden."
       },
       {
         "id": "c",
@@ -4584,12 +4584,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An Unmanaged Package.",
-        "correct": true,
-        "explanation": "Unmanaged Packages sind nach der Installation vollständig offen und bearbeitbar, ideal für interne, frei anpassbare Vorlagen ohne Update-Mechanismus vom Anbieter."
-      },
-      {
         "id": "b",
         "text": "A Managed Package.",
         "correct": false,
@@ -4600,6 +4594,12 @@
         "text": "A Permission Set Group.",
         "correct": false,
         "explanation": "Bündelt nur Berechtigungen, ist kein Paketierungsformat für Metadaten wie Objekte und Flows."
+      },
+      {
+        "id": "a",
+        "text": "An Unmanaged Package.",
+        "correct": true,
+        "explanation": "Unmanaged Packages sind nach der Installation vollständig offen und bearbeitbar, ideal für interne, frei anpassbare Vorlagen ohne Update-Mechanismus vom Anbieter."
       },
       {
         "id": "d",
@@ -4627,12 +4627,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Salesforce security review of the package.",
-        "correct": true,
-        "explanation": "AppExchange-Listings für andere Kunden erfordern in der Regel eine Sicherheitsprüfung durch Salesforce, bevor sie veröffentlicht werden."
-      },
-      {
         "id": "b",
         "text": "Nothing — any package can be listed immediately without review.",
         "correct": false,
@@ -4649,6 +4643,12 @@
         "text": "Only the creation of a new Permission Set Group.",
         "correct": false,
         "explanation": "Betrifft interne Berechtigungsverwaltung, keinen Veröffentlichungsprozess."
+      },
+      {
+        "id": "a",
+        "text": "A Salesforce security review of the package.",
+        "correct": true,
+        "explanation": "AppExchange-Listings für andere Kunden erfordern in der Regel eine Sicherheitsprüfung durch Salesforce, bevor sie veröffentlicht werden."
       }
     ],
     "signalWordAnalysis": [
@@ -4670,28 +4670,28 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "It can be installed and configured much faster than building equivalent functionality from scratch.",
-        "correct": true,
-        "explanation": "AppExchange-Lösungen sind vorgefertigt und lassen sich deutlich schneller einsetzen als eine komplette Eigenentwicklung."
-      },
-      {
-        "id": "b",
-        "text": "Listed packages have typically gone through a review process, providing some baseline confidence in quality and security.",
-        "correct": true,
-        "explanation": "Öffentlich gelistete AppExchange-Pakete durchlaufen in der Regel eine Prüfung, was ein gewisses Grundvertrauen in Qualität und Sicherheit schafft."
-      },
-      {
         "id": "c",
         "text": "It guarantees the feature will exactly match every internal requirement without any configuration.",
         "correct": false,
         "explanation": "Vorgefertigte Lösungen erfordern in der Regel dennoch Konfiguration und decken selten jede individuelle Anforderung ohne Anpassung ab."
       },
       {
+        "id": "a",
+        "text": "It can be installed and configured much faster than building equivalent functionality from scratch.",
+        "correct": true,
+        "explanation": "AppExchange-Lösungen sind vorgefertigt und lassen sich deutlich schneller einsetzen als eine komplette Eigenentwicklung."
+      },
+      {
         "id": "d",
         "text": "It is always completely free of licensing costs.",
         "correct": false,
         "explanation": "Viele AppExchange-Pakete sind kostenpflichtig; das ist kein pauschaler Vorteil."
+      },
+      {
+        "id": "b",
+        "text": "Listed packages have typically gone through a review process, providing some baseline confidence in quality and security.",
+        "correct": true,
+        "explanation": "Öffentlich gelistete AppExchange-Pakete durchlaufen in der Regel eine Prüfung, was ein gewisses Grundvertrauen in Qualität und Sicherheit schafft."
       }
     ],
     "signalWordAnalysis": [
@@ -4757,16 +4757,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Use the Mass Delete tool (or Data Loader) and then empty the Recycle Bin.",
-        "correct": true,
-        "explanation": "Mass Delete bzw. Data Loader können große Mengen an Datensätzen effizient löschen; ein zusätzliches Leeren des Papierkorbs entfernt sie endgültig."
-      },
-      {
         "id": "b",
         "text": "Delete each Lead individually through the record's Delete button.",
         "correct": false,
         "explanation": "Bei 40.000 Datensätzen völlig ineffizient im Vergleich zu einem Massenwerkzeug."
+      },
+      {
+        "id": "a",
+        "text": "Use the Mass Delete tool (or Data Loader) and then empty the Recycle Bin.",
+        "correct": true,
+        "explanation": "Mass Delete bzw. Data Loader können große Mengen an Datensätzen effizient löschen; ein zusätzliches Leeren des Papierkorbs entfernt sie endgültig."
       },
       {
         "id": "c",
@@ -4800,12 +4800,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Data Export Service with a scheduled weekly export.",
-        "correct": true,
-        "explanation": "Die Data Export Service kann so geplant werden, dass regelmäßig automatisch ein vollständiger Datenexport als Backup erzeugt wird."
-      },
-      {
         "id": "b",
         "text": "A one-time manual export using Data Loader.",
         "correct": false,
@@ -4816,6 +4810,12 @@
         "text": "A Report subscription.",
         "correct": false,
         "explanation": "Versendet nur den Inhalt eines einzelnen Reports, kein vollständiges Datenexport-Backup."
+      },
+      {
+        "id": "a",
+        "text": "The Data Export Service with a scheduled weekly export.",
+        "correct": true,
+        "explanation": "Die Data Export Service kann so geplant werden, dass regelmäßig automatisch ein vollständiger Datenexport als Backup erzeugt wird."
       },
       {
         "id": "d",
@@ -4843,12 +4843,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Data Archival",
-        "correct": true,
-        "explanation": "Data Archival verschiebt selten benötigte, alte Datensätze aus dem aktiven Speicher, während sie bei Bedarf weiterhin zugänglich bleiben."
-      },
-      {
         "id": "b",
         "text": "Mass Delete",
         "correct": false,
@@ -4865,6 +4859,12 @@
         "text": "A Validation Rule.",
         "correct": false,
         "explanation": "Prüft Dateneingaben, verwaltet aber keinen Speicherplatz."
+      },
+      {
+        "id": "a",
+        "text": "Data Archival",
+        "correct": true,
+        "explanation": "Data Archival verschiebt selten benötigte, alte Datensätze aus dem aktiven Speicher, während sie bei Bedarf weiterhin zugänglich bleiben."
       }
     ],
     "signalWordAnalysis": [
@@ -4929,16 +4929,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Block",
-        "correct": true,
-        "explanation": "Die Aktion 'Block' verhindert das Speichern eines Datensatzes vollständig, wenn er die definierten Duplikatkriterien erfüllt."
-      },
-      {
         "id": "b",
         "text": "Alert",
         "correct": false,
         "explanation": "Zeigt nur eine Warnung an, verhindert das Speichern aber nicht — widerspricht 'completely prevent... with no exceptions'."
+      },
+      {
+        "id": "a",
+        "text": "Block",
+        "correct": true,
+        "explanation": "Die Aktion 'Block' verhindert das Speichern eines Datensatzes vollständig, wenn er die definierten Duplikatkriterien erfüllt."
       },
       {
         "id": "c",
@@ -4972,12 +4972,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A fuzzy matching method on the Company field instead of exact matching.",
-        "correct": true,
-        "explanation": "Matching Rules können mit Fuzzy-Matching-Methoden konfiguriert werden, die auch bei leicht abweichender Schreibweise Ähnlichkeiten erkennen."
-      },
-      {
         "id": "b",
         "text": "An exact matching method only.",
         "correct": false,
@@ -4988,6 +4982,12 @@
         "text": "A validation rule requiring one specific spelling.",
         "correct": false,
         "explanation": "Würde nur eine Schreibweise erzwingen, statt Duplikate mit unterschiedlicher Schreibweise zu erkennen."
+      },
+      {
+        "id": "a",
+        "text": "A fuzzy matching method on the Company field instead of exact matching.",
+        "correct": true,
+        "explanation": "Matching Rules können mit Fuzzy-Matching-Methoden konfiguriert werden, die auch bei leicht abweichender Schreibweise Ähnlichkeiten erkennen."
       },
       {
         "id": "d",
@@ -5015,12 +5015,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "'Accounts with or without Opportunities' when defining the object relationship.",
-        "correct": true,
-        "explanation": "Diese Option in Custom Report Types bestimmt, ob auch Elterndatensätze ohne zugehörige Kinddatensätze im Report erscheinen."
-      },
-      {
         "id": "b",
         "text": "'Accounts with Opportunities' only.",
         "correct": false,
@@ -5037,6 +5031,12 @@
         "text": "A joined report instead of a custom report type.",
         "correct": false,
         "explanation": "Unnötig aufwendig, wenn die Standardoption im Custom Report Type genau dies abdeckt."
+      },
+      {
+        "id": "a",
+        "text": "'Accounts with or without Opportunities' when defining the object relationship.",
+        "correct": true,
+        "explanation": "Diese Option in Custom Report Types bestimmt, ob auch Elterndatensätze ohne zugehörige Kinddatensätze im Report erscheinen."
       }
     ],
     "signalWordAnalysis": [
@@ -5101,16 +5101,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Joined Report",
-        "correct": true,
-        "explanation": "Joined Reports können mehrere, auch nicht direkt verbundene Report-Typen als separate Blöcke in einem einzigen Report kombinieren."
-      },
-      {
         "id": "b",
         "text": "A Tabular Report",
         "correct": false,
         "explanation": "Zeigt nur eine flache Liste eines einzelnen Report-Typs, keine Kombination unterschiedlicher Objekte."
+      },
+      {
+        "id": "a",
+        "text": "A Joined Report",
+        "correct": true,
+        "explanation": "Joined Reports können mehrere, auch nicht direkt verbundene Report-Typen als separate Blöcke in einem einzigen Report kombinieren."
       },
       {
         "id": "c",
@@ -5144,12 +5144,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Matrix report",
-        "correct": true,
-        "explanation": "Matrix Reports gruppieren Daten gleichzeitig nach zwei Dimensionen (Zeilen und Spalten) und eignen sich für genau diese Art von Kreuztabelle."
-      },
-      {
         "id": "b",
         "text": "A Summary report",
         "correct": false,
@@ -5160,6 +5154,12 @@
         "text": "A Tabular report",
         "correct": false,
         "explanation": "Zeigt eine flache Liste ohne jegliche Gruppierung."
+      },
+      {
+        "id": "a",
+        "text": "A Matrix report",
+        "correct": true,
+        "explanation": "Matrix Reports gruppieren Daten gleichzeitig nach zwei Dimensionen (Zeilen und Spalten) und eignen sich für genau diese Art von Kreuztabelle."
       },
       {
         "id": "d",
@@ -5187,12 +5187,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Dashboard Filter",
-        "correct": true,
-        "explanation": "Dashboard Filters lassen Betrachter die angezeigten Daten interaktiv einschränken, ohne dass mehrere separate Dashboards nötig sind."
-      },
-      {
         "id": "b",
         "text": "A separate Dynamic Dashboard per region.",
         "correct": false,
@@ -5209,6 +5203,12 @@
         "text": "A Joined Report as the data source.",
         "correct": false,
         "explanation": "Kombiniert Report-Typen, löst aber nicht die interaktive Filterung im Dashboard."
+      },
+      {
+        "id": "a",
+        "text": "A Dashboard Filter",
+        "correct": true,
+        "explanation": "Dashboard Filters lassen Betrachter die angezeigten Daten interaktiv einschränken, ohne dass mehrere separate Dashboards nötig sind."
       }
     ],
     "signalWordAnalysis": [
@@ -5236,12 +5236,6 @@
         "explanation": "OWD als restriktive Basis, erweitert durch Sharing Rules, bestimmt maßgeblich, welche Datensätze ein Nutzer sehen darf."
       },
       {
-        "id": "b",
-        "text": "The rep's position in the role hierarchy.",
-        "correct": true,
-        "explanation": "Die Role Hierarchy kann Sichtbarkeit zusätzlich vererben, abhängig von der Position des Nutzers."
-      },
-      {
         "id": "c",
         "text": "The specific chart type chosen for the report.",
         "correct": false,
@@ -5252,6 +5246,12 @@
         "text": "The font size configured in the report's display settings.",
         "correct": false,
         "explanation": "Rein optische Einstellung ohne jeden Einfluss auf die Sichtbarkeit von Datensätzen."
+      },
+      {
+        "id": "b",
+        "text": "The rep's position in the role hierarchy.",
+        "correct": true,
+        "explanation": "Die Role Hierarchy kann Sichtbarkeit zusätzlich vererben, abhängig von der Position des Nutzers."
       }
     ],
     "signalWordAnalysis": [
@@ -5274,6 +5274,12 @@
     "type": "multiple-select",
     "options": [
       {
+        "id": "c",
+        "text": "Changing the dashboard's chart type to a donut chart.",
+        "correct": false,
+        "explanation": "Betrifft nur die Visualisierung, keine automatische Zustellung der Daten."
+      },
+      {
         "id": "a",
         "text": "A scheduled refresh that keeps the dashboard data current at set times.",
         "correct": true,
@@ -5284,12 +5290,6 @@
         "text": "Subscribing to the dashboard to receive an emailed snapshot on a schedule.",
         "correct": true,
         "explanation": "Durch ein Abonnement erhält der Nutzer automatisch einen Dashboard-Schnappschuss per E-Mail nach Zeitplan, ohne sich einzuloggen."
-      },
-      {
-        "id": "c",
-        "text": "Changing the dashboard's chart type to a donut chart.",
-        "correct": false,
-        "explanation": "Betrifft nur die Visualisierung, keine automatische Zustellung der Daten."
       },
       {
         "id": "d",
@@ -5361,16 +5361,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An After-Save record-triggered Flow.",
-        "correct": true,
-        "explanation": "After-Save-Flows laufen, nachdem der Datensatz gespeichert wurde, und eignen sich für Folgeaktionen wie das Erstellen verwandter Datensätze oder externe Aufrufe."
-      },
-      {
         "id": "b",
         "text": "A Before-Save record-triggered Flow.",
         "correct": false,
         "explanation": "Before-Save-Flows laufen vor dem eigentlichen Speichern und können z. B. keine verlässlichen Folgeaktionen wie das Erstellen verwandter Datensätze mit Bezug auf die bereits gespeicherte ID durchführen."
+      },
+      {
+        "id": "a",
+        "text": "An After-Save record-triggered Flow.",
+        "correct": true,
+        "explanation": "After-Save-Flows laufen, nachdem der Datensatz gespeichert wurde, und eignen sich für Folgeaktionen wie das Erstellen verwandter Datensätze oder externe Aufrufe."
       },
       {
         "id": "c",
@@ -5404,12 +5404,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An Autolaunched Flow",
-        "correct": true,
-        "explanation": "Autolaunched Flows laufen ohne Bildschirm im Hintergrund und lassen sich gezielt von Apex, anderen Flows oder Integrationen mit Input-/Output-Variablen aufrufen."
-      },
-      {
         "id": "b",
         "text": "A Screen Flow",
         "correct": false,
@@ -5420,6 +5414,12 @@
         "text": "A Record-Triggered Flow",
         "correct": false,
         "explanation": "Ist an das Speichern eines Datensatzes gebunden, nicht an einen direkten Aufruf aus Apex ohne Datensatzbezug."
+      },
+      {
+        "id": "a",
+        "text": "An Autolaunched Flow",
+        "correct": true,
+        "explanation": "Autolaunched Flows laufen ohne Bildschirm im Hintergrund und lassen sich gezielt von Apex, anderen Flows oder Integrationen mit Input-/Output-Variablen aufrufen."
       },
       {
         "id": "d",
@@ -5447,12 +5447,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Default Automation User (or running the Flow in system context) can bypass the triggering user's own field-level restrictions for the automation.",
-        "correct": true,
-        "explanation": "Bestimmte Automatisierungen laufen im Systemkontext oder über einen Default Automation User, wodurch sie unabhängig von den individuellen Feldrechten des auslösenden Nutzers zuverlässig ausgeführt werden können."
-      },
-      {
         "id": "b",
         "text": "The Flow always fails if the triggering user lacks field-level access.",
         "correct": false,
@@ -5469,6 +5463,12 @@
         "text": "Sharing Rules automatically grant the missing field permissions.",
         "correct": false,
         "explanation": "Sharing Rules betreffen Datensatzsichtbarkeit, nicht Feldrechte (Field-Level Security)."
+      },
+      {
+        "id": "a",
+        "text": "The Default Automation User (or running the Flow in system context) can bypass the triggering user's own field-level restrictions for the automation.",
+        "correct": true,
+        "explanation": "Bestimmte Automatisierungen laufen im Systemkontext oder über einen Default Automation User, wodurch sie unabhängig von den individuellen Feldrechten des auslösenden Nutzers zuverlässig ausgeführt werden können."
       }
     ],
     "signalWordAnalysis": [
@@ -5533,16 +5533,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Case Escalation Rule.",
-        "correct": true,
-        "explanation": "Escalation Rules sind das speziell dafür vorgesehene native Feature für zeitbasierte Fallverfolgung und -eskalation und gelten als Best Practice gegenüber einer Eigenbau-Lösung."
-      },
-      {
         "id": "b",
         "text": "A custom record-triggered Flow rebuilding the same time-based logic from scratch.",
         "correct": false,
         "explanation": "Technisch möglich, aber unnötiger Mehraufwand, wenn das native Feature Escalation Rule bereits genau dafür vorgesehen ist."
+      },
+      {
+        "id": "a",
+        "text": "A Case Escalation Rule.",
+        "correct": true,
+        "explanation": "Escalation Rules sind das speziell dafür vorgesehene native Feature für zeitbasierte Fallverfolgung und -eskalation und gelten als Best Practice gegenüber einer Eigenbau-Lösung."
       },
       {
         "id": "c",
@@ -5576,12 +5576,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "An Approval Process with two sequential approval steps, each with its own approver.",
-        "correct": true,
-        "explanation": "Approval Processes unterstützen mehrere aufeinanderfolgende Schritte mit jeweils eigenen Genehmigern, genau wie hier beschrieben."
-      },
-      {
         "id": "b",
         "text": "A single approval step with both approvers added simultaneously.",
         "correct": false,
@@ -5592,6 +5586,12 @@
         "text": "Two separate, unrelated approval processes.",
         "correct": false,
         "explanation": "Unnötig komplex und stellt die geforderte Abhängigkeit zwischen den Schritten nicht sauber sicher."
+      },
+      {
+        "id": "a",
+        "text": "An Approval Process with two sequential approval steps, each with its own approver.",
+        "correct": true,
+        "explanation": "Approval Processes unterstützen mehrere aufeinanderfolgende Schritte mit jeweils eigenen Genehmigern, genau wie hier beschrieben."
       },
       {
         "id": "d",
@@ -5619,12 +5619,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "It returns to its previous, unapproved state, and the submitter can revise and resubmit it.",
-        "correct": true,
-        "explanation": "Bei einer Ablehnung kehrt der Datensatz standardmäßig in seinen vorherigen Status zurück, und der Einreicher kann ihn überarbeiten und erneut einreichen."
-      },
-      {
         "id": "b",
         "text": "The record is automatically and permanently deleted.",
         "correct": false,
@@ -5641,6 +5635,12 @@
         "text": "The submitter loses all access to the record.",
         "correct": false,
         "explanation": "Der Zugriff des Einreichers wird durch eine Ablehnung nicht entzogen."
+      },
+      {
+        "id": "a",
+        "text": "It returns to its previous, unapproved state, and the submitter can revise and resubmit it.",
+        "correct": true,
+        "explanation": "Bei einer Ablehnung kehrt der Datensatz standardmäßig in seinen vorherigen Status zurück, und der Einreicher kann ihn überarbeiten und erneut einreichen."
       }
     ],
     "signalWordAnalysis": [
@@ -5662,18 +5662,6 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "Entry Criteria that determine which records enter the approval process.",
-        "correct": true,
-        "explanation": "Entry Criteria legen fest, welche Datensätze überhaupt in den Approval Process eintreten, z. B. Betrag über einem Schwellenwert."
-      },
-      {
-        "id": "b",
-        "text": "At least one approval step with a defined approver.",
-        "correct": true,
-        "explanation": "Ohne mindestens einen Schritt mit definiertem Genehmiger kann der Approval Process keine Freigabeentscheidung durchführen."
-      },
-      {
         "id": "c",
         "text": "A Screen element for data entry.",
         "correct": false,
@@ -5684,6 +5672,18 @@
         "text": "A Record-Triggered Flow running in before-save context.",
         "correct": false,
         "explanation": "Ist ein eigenständiges Automatisierungswerkzeug, keine notwendige Komponente eines Approval Process."
+      },
+      {
+        "id": "a",
+        "text": "Entry Criteria that determine which records enter the approval process.",
+        "correct": true,
+        "explanation": "Entry Criteria legen fest, welche Datensätze überhaupt in den Approval Process eintreten, z. B. Betrag über einem Schwellenwert."
+      },
+      {
+        "id": "b",
+        "text": "At least one approval step with a defined approver.",
+        "correct": true,
+        "explanation": "Ohne mindestens einen Schritt mit definiertem Genehmiger kann der Approval Process keine Freigabeentscheidung durchführen."
       }
     ],
     "signalWordAnalysis": [
@@ -5756,16 +5756,16 @@
         "explanation": "Validation Rules laufen vor dem eigentlichen Speichern und können den Speichervorgang bei Verletzung blockieren."
       },
       {
-        "id": "b",
-        "text": "Before-Save record-triggered Flows run.",
-        "correct": true,
-        "explanation": "Before-Save-Flows laufen ebenfalls vor dem Commit und können Feldwerte des auslösenden Datensatzes anpassen."
-      },
-      {
         "id": "c",
         "text": "After-Save record-triggered Flows run.",
         "correct": false,
         "explanation": "After-Save-Flows laufen erst, nachdem der Datensatz bereits gespeichert wurde."
+      },
+      {
+        "id": "b",
+        "text": "Before-Save record-triggered Flows run.",
+        "correct": true,
+        "explanation": "Before-Save-Flows laufen ebenfalls vor dem Commit und können Feldwerte des auslösenden Datensatzes anpassen."
       },
       {
         "id": "d",
@@ -5837,16 +5837,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "No — a deterministic calculation like this is better handled by a Formula Field or Flow, not a generative AI agent.",
-        "correct": true,
-        "explanation": "Generative KI ist für variable, sprachbasierte Aufgaben gedacht; exakte, deterministische Berechnungen gehören zu den klassischen deklarativen Werkzeugen wie Formula Field oder Flow."
-      },
-      {
         "id": "b",
         "text": "Yes — Agentforce should replace all formulas and Flows for calculations going forward.",
         "correct": false,
         "explanation": "Generative KI ist nicht für exakte, wiederholbare Berechnungen mit garantiert gleichem Ergebnis vorgesehen."
+      },
+      {
+        "id": "a",
+        "text": "No — a deterministic calculation like this is better handled by a Formula Field or Flow, not a generative AI agent.",
+        "correct": true,
+        "explanation": "Generative KI ist für variable, sprachbasierte Aufgaben gedacht; exakte, deterministische Berechnungen gehören zu den klassischen deklarativen Werkzeugen wie Formula Field oder Flow."
       },
       {
         "id": "c",
@@ -5881,12 +5881,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "That specific user's field-level security and object permissions for the Case field in question.",
-        "correct": true,
-        "explanation": "Da der Agent im Sicherheitskontext des zugrunde liegenden Nutzers agiert, verhindern fehlende Feld- oder Objektrechte dieses einen Nutzers die Aktualisierung, selbst wenn die Agent-Konfiguration korrekt ist."
-      },
-      {
         "id": "b",
         "text": "The wording of the agent's conversation preview.",
         "correct": false,
@@ -5897,6 +5891,12 @@
         "text": "The org's fiscal year settings.",
         "correct": false,
         "explanation": "Steht in keinem Zusammenhang mit Feldberechtigungen eines einzelnen Nutzers."
+      },
+      {
+        "id": "a",
+        "text": "That specific user's field-level security and object permissions for the Case field in question.",
+        "correct": true,
+        "explanation": "Da der Agent im Sicherheitskontext des zugrunde liegenden Nutzers agiert, verhindern fehlende Feld- oder Objektrechte dieses einen Nutzers die Aktualisierung, selbst wenn die Agent-Konfiguration korrekt ist."
       },
       {
         "id": "d",
@@ -5924,12 +5924,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A Topic",
-        "correct": true,
-        "explanation": "Topics bündeln zusammengehörige Actions und Anweisungen zu einem klar abgegrenzten Themenbereich innerhalb eines Agenten."
-      },
-      {
         "id": "b",
         "text": "A single Action",
         "correct": false,
@@ -5946,6 +5940,12 @@
         "text": "A Permission Set",
         "correct": false,
         "explanation": "Steuert Zugriffsrechte, keine inhaltliche Gruppierung von Agenten-Fähigkeiten."
+      },
+      {
+        "id": "a",
+        "text": "A Topic",
+        "correct": true,
+        "explanation": "Topics bündeln zusammengehörige Actions und Anweisungen zu einem klar abgegrenzten Themenbereich innerhalb eines Agenten."
       }
     ],
     "signalWordAnalysis": [
@@ -6010,16 +6010,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Yes — this is a well-suited use case, since it involves a high volume of repetitive, data-lookup-based questions that benefit from instant, 24/7 self-service.",
-        "correct": true,
-        "explanation": "Genau für solche Szenarien — hohes Volumen, wiederkehrende Fragen, datenbasierte Antworten, permanente Verfügbarkeit — ist ein Agentforce-Agent ein passender Anwendungsfall."
-      },
-      {
         "id": "b",
         "text": "No — Agentforce can only be used internally by employees, never for customer-facing self-service.",
         "correct": false,
         "explanation": "Agentforce kann durchaus für kundengerichtete Self-Service-Szenarien eingesetzt werden."
+      },
+      {
+        "id": "a",
+        "text": "Yes — this is a well-suited use case, since it involves a high volume of repetitive, data-lookup-based questions that benefit from instant, 24/7 self-service.",
+        "correct": true,
+        "explanation": "Genau für solche Szenarien — hohes Volumen, wiederkehrende Fragen, datenbasierte Antworten, permanente Verfügbarkeit — ist ein Agentforce-Agent ein passender Anwendungsfall."
       },
       {
         "id": "c",
@@ -6053,12 +6053,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Agent Permissions, tied to the security context the agent runs in.",
-        "correct": true,
-        "explanation": "Agent Permissions bestimmen den konkreten Zugriffsrahmen (Datensätze/Felder) eines Agenten zur Laufzeit, unabhängig von der konzeptionellen Definition der Topics/Actions."
-      },
-      {
         "id": "b",
         "text": "Prompt wording alone.",
         "correct": false,
@@ -6069,6 +6063,12 @@
         "text": "The agent's Conversation Preview settings.",
         "correct": false,
         "explanation": "Dient nur dem Testen von Konversationen, steuert keine Zugriffsrechte."
+      },
+      {
+        "id": "a",
+        "text": "Agent Permissions, tied to the security context the agent runs in.",
+        "correct": true,
+        "explanation": "Agent Permissions bestimmen den konkreten Zugriffsrahmen (Datensätze/Felder) eines Agenten zur Laufzeit, unabhängig von der konzeptionellen Definition der Topics/Actions."
       },
       {
         "id": "d",
@@ -6096,28 +6096,28 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "Test the updated behavior with sample conversations in the Conversation Preview.",
-        "correct": true,
-        "explanation": "Die Conversation Preview erlaubt leichtgewichtiges Testen der aktualisierten Formulierungen/Logik, bevor die Änderung live geht."
-      },
-      {
-        "id": "b",
-        "text": "Re-review the agent's permissions and security context to confirm they still match the intended scope.",
-        "correct": true,
-        "explanation": "Da Agenten im Sicherheitskontext des zugrunde liegenden Nutzers handeln, muss vor jeder Veröffentlichung sichergestellt werden, dass Berechtigungen weiterhin dem gewünschten Zugriffsrahmen entsprechen."
-      },
-      {
         "id": "c",
         "text": "Delete the agent's previous version history entirely.",
         "correct": false,
         "explanation": "Unnötig und potenziell riskant; das Löschen der Historie ist kein notwendiger oder empfohlener Schritt vor einer Veröffentlichung."
       },
       {
+        "id": "a",
+        "text": "Test the updated behavior with sample conversations in the Conversation Preview.",
+        "correct": true,
+        "explanation": "Die Conversation Preview erlaubt leichtgewichtiges Testen der aktualisierten Formulierungen/Logik, bevor die Änderung live geht."
+      },
+      {
         "id": "d",
         "text": "Disable Conversation Preview permanently after testing once.",
         "correct": false,
         "explanation": "Es gibt keinen Grund, das Testwerkzeug dauerhaft zu deaktivieren; es bleibt für künftige Updates nützlich."
+      },
+      {
+        "id": "b",
+        "text": "Re-review the agent's permissions and security context to confirm they still match the intended scope.",
+        "correct": true,
+        "explanation": "Da Agenten im Sicherheitskontext des zugrunde liegenden Nutzers handeln, muss vor jeder Veröffentlichung sichergestellt werden, dass Berechtigungen weiterhin dem gewünschten Zugriffsrahmen entsprechen."
       }
     ],
     "signalWordAnalysis": [
@@ -6140,12 +6140,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Customer Relationship Management (CRM) software",
-        "correct": true,
-        "explanation": "CRM-Software zentralisiert alle Kundeninteraktionen an einem Ort, zugänglich für das gesamte Team."
-      },
-      {
         "id": "b",
         "text": "Word processing software",
         "correct": false,
@@ -6162,6 +6156,12 @@
         "text": "An accounting ledger",
         "correct": false,
         "explanation": "Dient der Finanzbuchhaltung, nicht der Erfassung von Kundenkommunikation."
+      },
+      {
+        "id": "a",
+        "text": "Customer Relationship Management (CRM) software",
+        "correct": true,
+        "explanation": "CRM-Software zentralisiert alle Kundeninteraktionen an einem Ort, zugänglich für das gesamte Team."
       }
     ],
     "signalWordAnalysis": [
@@ -6228,16 +6228,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Multi-Tenancy",
-        "correct": true,
-        "explanation": "Multi-Tenancy beschreibt genau diese Architektur: viele Kunden nutzen dieselbe Infrastruktur, ihre Daten bleiben aber logisch getrennt."
-      },
-      {
         "id": "b",
         "text": "SaaS",
         "correct": false,
         "explanation": "SaaS beschreibt das Liefermodell der Software über den Browser, nicht die zugrundeliegende geteilte Infrastrukturarchitektur."
+      },
+      {
+        "id": "a",
+        "text": "Multi-Tenancy",
+        "correct": true,
+        "explanation": "Multi-Tenancy beschreibt genau diese Architektur: viele Kunden nutzen dieselbe Infrastruktur, ihre Daten bleiben aber logisch getrennt."
       },
       {
         "id": "c",
@@ -6272,12 +6272,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Sales Cloud",
-        "correct": true,
-        "explanation": "Sales Cloud ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management."
-      },
-      {
         "id": "b",
         "text": "Service Cloud",
         "correct": false,
@@ -6288,6 +6282,12 @@
         "text": "Marketing Cloud",
         "correct": false,
         "explanation": "Ist auf Marketingautomatisierung ausgerichtet, nicht auf Pipeline-Management."
+      },
+      {
+        "id": "a",
+        "text": "Sales Cloud",
+        "correct": true,
+        "explanation": "Sales Cloud ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management."
       },
       {
         "id": "d",
@@ -6315,12 +6315,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Service Cloud",
-        "correct": true,
-        "explanation": "Service Cloud ist das Salesforce-Produkt speziell für Kundenservice und Case-Management."
-      },
-      {
         "id": "b",
         "text": "Sales Cloud",
         "correct": false,
@@ -6337,6 +6331,12 @@
         "text": "Commerce Cloud",
         "correct": false,
         "explanation": "Ist auf E-Commerce ausgerichtet, nicht auf Support-Fallbearbeitung."
+      },
+      {
+        "id": "a",
+        "text": "Service Cloud",
+        "correct": true,
+        "explanation": "Service Cloud ist das Salesforce-Produkt speziell für Kundenservice und Case-Management."
       }
     ],
     "signalWordAnalysis": [
@@ -6401,16 +6401,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Commerce Cloud",
-        "correct": true,
-        "explanation": "Commerce Cloud ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse."
-      },
-      {
         "id": "b",
         "text": "Sales Cloud",
         "correct": false,
         "explanation": "Ist auf den Vertriebsprozess mit Leads und Opportunities ausgerichtet, nicht auf einen Online-Shop."
+      },
+      {
+        "id": "a",
+        "text": "Commerce Cloud",
+        "correct": true,
+        "explanation": "Commerce Cloud ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse."
       },
       {
         "id": "c",
@@ -6444,12 +6444,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Trailblazer Community",
-        "correct": true,
-        "explanation": "Die Trailblazer Community ist das offizielle Forum/Netzwerk, um sich mit anderen Salesforce-Nutzern auszutauschen."
-      },
-      {
         "id": "b",
         "text": "Setup",
         "correct": false,
@@ -6460,6 +6454,12 @@
         "text": "AppExchange",
         "correct": false,
         "explanation": "Ein App-Marktplatz, kein Diskussionsforum."
+      },
+      {
+        "id": "a",
+        "text": "The Trailblazer Community",
+        "correct": true,
+        "explanation": "Die Trailblazer Community ist das offizielle Forum/Netzwerk, um sich mit anderen Salesforce-Nutzern auszutauschen."
       },
       {
         "id": "d",
@@ -6487,12 +6487,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Salesforce Consultant",
-        "correct": true,
-        "explanation": "Consultants arbeiten meist extern für verschiedene Kunden und planen/implementieren maßgeschneiderte Salesforce-Lösungen."
-      },
-      {
         "id": "b",
         "text": "Salesforce Administrator",
         "correct": false,
@@ -6509,6 +6503,12 @@
         "text": "Data Analyst",
         "correct": false,
         "explanation": "Fokussiert auf Datenauswertung, nicht auf beratende Implementierungsarbeit für mehrere Kunden."
+      },
+      {
+        "id": "a",
+        "text": "Salesforce Consultant",
+        "correct": true,
+        "explanation": "Consultants arbeiten meist extern für verschiedene Kunden und planen/implementieren maßgeschneiderte Salesforce-Lösungen."
       }
     ],
     "signalWordAnalysis": [
@@ -6574,16 +6574,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Business Analyst",
-        "correct": true,
-        "explanation": "Business Analysts sammeln und übersetzen fachliche Anforderungen, bevor die technische Umsetzung beginnt."
-      },
-      {
         "id": "b",
         "text": "Salesforce Developer",
         "correct": false,
         "explanation": "Setzt Anforderungen technisch um, sammelt sie aber nicht primär von den Fachabteilungen."
+      },
+      {
+        "id": "a",
+        "text": "Business Analyst",
+        "correct": true,
+        "explanation": "Business Analysts sammeln und übersetzen fachliche Anforderungen, bevor die technische Umsetzung beginnt."
       },
       {
         "id": "c",
@@ -6617,12 +6617,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Salesforce Architect",
-        "correct": true,
-        "explanation": "Architects treffen übergeordnete technische Entscheidungen zu Systemintegration und Skalierbarkeit."
-      },
-      {
         "id": "b",
         "text": "Salesforce Administrator",
         "correct": false,
@@ -6633,6 +6627,12 @@
         "text": "Business Analyst",
         "correct": false,
         "explanation": "Sammelt fachliche Anforderungen, trifft aber keine technischen Architekturentscheidungen."
+      },
+      {
+        "id": "a",
+        "text": "Salesforce Architect",
+        "correct": true,
+        "explanation": "Architects treffen übergeordnete technische Entscheidungen zu Systemintegration und Skalierbarkeit."
       },
       {
         "id": "d",
@@ -6660,12 +6660,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The app's ratings and reviews on the AppExchange listing",
-        "correct": true,
-        "explanation": "AppExchange-Listings enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten."
-      },
-      {
         "id": "b",
         "text": "The Trailhead leaderboard",
         "correct": false,
@@ -6682,6 +6676,12 @@
         "text": "The company's own dashboard",
         "correct": false,
         "explanation": "Zeigt interne Unternehmensdaten, keine Bewertungen zu Drittanbieter-Apps."
+      },
+      {
+        "id": "a",
+        "text": "The app's ratings and reviews on the AppExchange listing",
+        "correct": true,
+        "explanation": "AppExchange-Listings enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten."
       }
     ],
     "signalWordAnalysis": [
@@ -6709,12 +6709,6 @@
         "explanation": "Ist speziell für Bildungseinrichtungen wie Universitäten konzipiert."
       },
       {
-        "id": "b",
-        "text": "Nonprofit Cloud",
-        "correct": true,
-        "explanation": "Ist speziell für gemeinnützige Organisationen wie ein Obdachlosenheim konzipiert."
-      },
-      {
         "id": "c",
         "text": "Sales Cloud",
         "correct": false,
@@ -6725,6 +6719,12 @@
         "text": "Service Cloud",
         "correct": false,
         "explanation": "Ist ein branchenübergreifendes, allgemeines Serviceprodukt, nicht speziell für Bildung oder Non-Profit."
+      },
+      {
+        "id": "b",
+        "text": "Nonprofit Cloud",
+        "correct": true,
+        "explanation": "Ist speziell für gemeinnützige Organisationen wie ein Obdachlosenheim konzipiert."
       }
     ],
     "signalWordAnalysis": [
@@ -6747,6 +6747,12 @@
     "type": "multiple-select",
     "options": [
       {
+        "id": "c",
+        "text": "Earning a certification guarantees an immediate job offer.",
+        "correct": false,
+        "explanation": "Eine unrealistische Absolutbehauptung — eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
+      },
+      {
         "id": "a",
         "text": "A certification demonstrates verified skills that can support career growth.",
         "correct": true,
@@ -6757,12 +6763,6 @@
         "text": "Some certifications require periodic maintenance modules to stay active.",
         "correct": true,
         "explanation": "Bestimmte Zertifizierungen (z. B. Administrator) erfordern regelmäßige Maintenance, um gültig zu bleiben."
-      },
-      {
-        "id": "c",
-        "text": "Earning a certification guarantees an immediate job offer.",
-        "correct": false,
-        "explanation": "Eine unrealistische Absolutbehauptung — eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
       },
       {
         "id": "d",
@@ -6834,16 +6834,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Personal Settings",
-        "correct": true,
-        "explanation": "Persönliche Angaben wie Zeitzone oder Sprache werden in den Personal Settings des jeweiligen Nutzers geändert."
-      },
-      {
         "id": "b",
         "text": "Setup, under company-wide settings",
         "correct": false,
         "explanation": "Betrifft firmenweite Einstellungen, nicht die individuelle Zeitzone eines einzelnen Nutzers."
+      },
+      {
+        "id": "a",
+        "text": "Personal Settings",
+        "correct": true,
+        "explanation": "Persönliche Angaben wie Zeitzone oder Sprache werden in den Personal Settings des jeweiligen Nutzers geändert."
       },
       {
         "id": "c",
@@ -6877,12 +6877,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Quick Find search box in Setup",
-        "correct": true,
-        "explanation": "Die Quick-Find-Suchleiste innerhalb von Setup ermöglicht das direkte Ansteuern einzelner Konfigurationsseiten."
-      },
-      {
         "id": "b",
         "text": "Global Search",
         "correct": false,
@@ -6893,6 +6887,12 @@
         "text": "The App Launcher",
         "correct": false,
         "explanation": "Wechselt zwischen Apps, nicht zwischen Setup-Seiten."
+      },
+      {
+        "id": "a",
+        "text": "The Quick Find search box in Setup",
+        "correct": true,
+        "explanation": "Die Quick-Find-Suchleiste innerhalb von Setup ermöglicht das direkte Ansteuern einzelner Konfigurationsseiten."
       },
       {
         "id": "d",
@@ -6920,12 +6920,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A custom list view with filters for country and employee count.",
-        "correct": true,
-        "explanation": "Eine List View mit passenden Filterkriterien ist die richtige Lösung für eine wiederverwendbare, eingegrenzte Datensatzliste."
-      },
-      {
         "id": "b",
         "text": "A new custom object for German accounts.",
         "correct": false,
@@ -6942,6 +6936,12 @@
         "text": "A Chatter group for German accounts.",
         "correct": false,
         "explanation": "Dient der Kommunikation, nicht der gefilterten Anzeige von Datensätzen."
+      },
+      {
+        "id": "a",
+        "text": "A custom list view with filters for country and employee count.",
+        "correct": true,
+        "explanation": "Eine List View mit passenden Filterkriterien ist die richtige Lösung für eine wiederverwendbare, eingegrenzte Datensatzliste."
       }
     ],
     "signalWordAnalysis": [
@@ -7006,16 +7006,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Highlights Panel",
-        "correct": true,
-        "explanation": "Das Highlights Panel zeigt die wichtigsten Felder eines Datensatzes kompakt am oberen Rand der Detailseite."
-      },
-      {
         "id": "b",
         "text": "The Utility Bar",
         "correct": false,
         "explanation": "Erscheint am unteren Bildschirmrand für Schnellzugriffs-Werkzeuge, nicht für eine Feldzusammenfassung oben auf dem Datensatz."
+      },
+      {
+        "id": "a",
+        "text": "The Highlights Panel",
+        "correct": true,
+        "explanation": "Das Highlights Panel zeigt die wichtigsten Felder eines Datensatzes kompakt am oberen Rand der Detailseite."
       },
       {
         "id": "c",
@@ -7049,12 +7049,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A global quick action to create a new Task.",
-        "correct": true,
-        "explanation": "Globale Quick Actions ermöglichen das schnelle Anlegen von Datensätzen von praktisch jeder Seite aus."
-      },
-      {
         "id": "b",
         "text": "The Related List on a Contact.",
         "correct": false,
@@ -7065,6 +7059,12 @@
         "text": "The Navigation Bar's tab order.",
         "correct": false,
         "explanation": "Betrifft nur die Reihenfolge der Tabs, kein Anlegen neuer Datensätze."
+      },
+      {
+        "id": "a",
+        "text": "A global quick action to create a new Task.",
+        "correct": true,
+        "explanation": "Globale Quick Actions ermöglichen das schnelle Anlegen von Datensätzen von praktisch jeder Seite aus."
       },
       {
         "id": "d",
@@ -7092,12 +7092,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Mark the report as a Favorite.",
-        "correct": true,
-        "explanation": "Favoriten (Stern-Symbol) speichern häufig genutzte Seiten für einen schnellen, direkten Zugriff von überall."
-      },
-      {
         "id": "b",
         "text": "Add it to a Chatter group.",
         "correct": false,
@@ -7114,6 +7108,12 @@
         "text": "Pin it in the Related List.",
         "correct": false,
         "explanation": "Related Lists gehören zu einzelnen Datensätzen und bieten keinen globalen Schnellzugriff."
+      },
+      {
+        "id": "a",
+        "text": "Mark the report as a Favorite.",
+        "correct": true,
+        "explanation": "Favoriten (Stern-Symbol) speichern häufig genutzte Seiten für einen schnellen, direkten Zugriff von überall."
       }
     ],
     "signalWordAnalysis": [
@@ -7178,16 +7178,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Use the view-toggle control at the top of the list to switch to Kanban.",
-        "correct": true,
-        "explanation": "Ein einfacher Umschalter erlaubt es, dieselbe Liste wahlweise als Tabelle oder als Kanban-Ansicht darzustellen."
-      },
-      {
         "id": "b",
         "text": "Create an entirely new custom object.",
         "correct": false,
         "explanation": "Völlig unnötig — es handelt sich um dieselben Opportunity-Datensätze, nur anders dargestellt."
+      },
+      {
+        "id": "a",
+        "text": "Use the view-toggle control at the top of the list to switch to Kanban.",
+        "correct": true,
+        "explanation": "Ein einfacher Umschalter erlaubt es, dieselbe Liste wahlweise als Tabelle oder als Kanban-Ansicht darzustellen."
       },
       {
         "id": "c",
@@ -7221,12 +7221,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Home page",
-        "correct": true,
-        "explanation": "Die Home Page ist die personalisierte Startseite mit Aufgaben, wichtigen Datensätzen und Assistenten-Widgets."
-      },
-      {
         "id": "b",
         "text": "Setup",
         "correct": false,
@@ -7237,6 +7231,12 @@
         "text": "The App Launcher",
         "correct": false,
         "explanation": "Dient dem Wechseln zwischen Apps, ist keine eigene Übersichtsseite."
+      },
+      {
+        "id": "a",
+        "text": "The Home page",
+        "correct": true,
+        "explanation": "Die Home Page ist die personalisierte Startseite mit Aufgaben, wichtigen Datensätzen und Assistenten-Widgets."
       },
       {
         "id": "d",
@@ -7264,12 +7264,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Split View",
-        "correct": true,
-        "explanation": "Split View zeigt Liste und Datensatzdetails nebeneinander an, ohne dass zwischen separaten Seiten gewechselt werden muss."
-      },
-      {
         "id": "b",
         "text": "Kanban View",
         "correct": false,
@@ -7286,6 +7280,12 @@
         "text": "Personal Settings",
         "correct": false,
         "explanation": "Betrifft individuelle Kontoeinstellungen, keine Listenansicht."
+      },
+      {
+        "id": "a",
+        "text": "Split View",
+        "correct": true,
+        "explanation": "Split View zeigt Liste und Datensatzdetails nebeneinander an, ohne dass zwischen separaten Seiten gewechselt werden muss."
       }
     ],
     "signalWordAnalysis": [
@@ -7307,18 +7307,6 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "Update their display language in Personal Settings.",
-        "correct": true,
-        "explanation": "Personal Settings sind Nutzer-Selbstbedienung und erfordern keine Admin-Rechte."
-      },
-      {
-        "id": "b",
-        "text": "Create their own custom list view with specific filters.",
-        "correct": true,
-        "explanation": "Jeder Nutzer kann eigene List Views mit persönlichen Filtern anlegen, ohne Admin-Rechte."
-      },
-      {
         "id": "c",
         "text": "Create a brand-new custom field on the Opportunity object.",
         "correct": false,
@@ -7329,6 +7317,18 @@
         "text": "Change the organization-wide sharing default for Opportunities.",
         "correct": false,
         "explanation": "Ist eine organisationsweite Sicherheitseinstellung und erfordert Administratorrechte."
+      },
+      {
+        "id": "a",
+        "text": "Update their display language in Personal Settings.",
+        "correct": true,
+        "explanation": "Personal Settings sind Nutzer-Selbstbedienung und erfordern keine Admin-Rechte."
+      },
+      {
+        "id": "b",
+        "text": "Create their own custom list view with specific filters.",
+        "correct": true,
+        "explanation": "Jeder Nutzer kann eigene List Views mit persönlichen Filtern anlegen, ohne Admin-Rechte."
       }
     ],
     "signalWordAnalysis": [
@@ -7438,16 +7438,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Case",
-        "correct": true,
-        "explanation": "Case ist das Standardobjekt für Support-Anfragen bestehender Kunden."
-      },
-      {
         "id": "b",
         "text": "Lead",
         "correct": false,
         "explanation": "Ein Lead ist ein neuer, unqualifizierter Interessent, kein bestehender Kunde mit einem Support-Problem."
+      },
+      {
+        "id": "a",
+        "text": "Case",
+        "correct": true,
+        "explanation": "Case ist das Standardobjekt für Support-Anfragen bestehender Kunden."
       },
       {
         "id": "c",
@@ -7481,12 +7481,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "One Account can be related to many Contacts.",
-        "correct": true,
-        "explanation": "Ein Account kann mit mehreren Contacts verknüpft sein — eine klassische 1-zu-viele-Beziehung."
-      },
-      {
         "id": "b",
         "text": "One Contact can only ever belong to one Account for its entire lifetime.",
         "correct": false,
@@ -7497,6 +7491,12 @@
         "text": "Account and Contact are actually the same object.",
         "correct": false,
         "explanation": "Account und Contact sind zwei getrennte, aber verknüpfte Standardobjekte."
+      },
+      {
+        "id": "a",
+        "text": "One Account can be related to many Contacts.",
+        "correct": true,
+        "explanation": "Ein Account kann mit mehreren Contacts verknüpft sein — eine klassische 1-zu-viele-Beziehung."
       },
       {
         "id": "d",
@@ -7524,12 +7524,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "The Account is related to multiple Opportunity records.",
-        "correct": true,
-        "explanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, je nach Anzahl laufender Geschäfte."
-      },
-      {
         "id": "b",
         "text": "Each deal requires a completely separate Account record.",
         "correct": false,
@@ -7546,6 +7540,12 @@
         "text": "Opportunities cannot be linked to Accounts.",
         "correct": false,
         "explanation": "Widerspricht dem Standard-Datenmodell, in dem Opportunities typischerweise mit einem Account verknüpft sind."
+      },
+      {
+        "id": "a",
+        "text": "The Account is related to multiple Opportunity records.",
+        "correct": true,
+        "explanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, je nach Anzahl laufender Geschäfte."
       }
     ],
     "signalWordAnalysis": [
@@ -7610,16 +7610,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A validation rule requiring the Close Date field.",
-        "correct": true,
-        "explanation": "Validation Rules erzwingen bestimmte Bedingungen (z. B. Pflichtfelder) beim Speichern eines Datensatzes."
-      },
-      {
         "id": "b",
         "text": "A dashboard filter.",
         "correct": false,
         "explanation": "Filtert nur die Anzeige eines Dashboards, verhindert aber nicht das Speichern unvollständiger Datensätze."
+      },
+      {
+        "id": "a",
+        "text": "A validation rule requiring the Close Date field.",
+        "correct": true,
+        "explanation": "Validation Rules erzwingen bestimmte Bedingungen (z. B. Pflichtfelder) beim Speichern eines Datensatzes."
       },
       {
         "id": "c",
@@ -7653,12 +7653,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A lookup from Case to Contact.",
-        "correct": true,
-        "explanation": "Case-Datensätze verweisen typischerweise per Lookup auf den konkreten Contact, der das Problem gemeldet hat."
-      },
-      {
         "id": "b",
         "text": "A lookup from Case to Campaign.",
         "correct": false,
@@ -7669,6 +7663,12 @@
         "text": "A Master-Detail relationship from Case to Report.",
         "correct": false,
         "explanation": "Reports sind keine verknüpfbaren Datensätze mit einem Case, sondern Auswertungswerkzeuge."
+      },
+      {
+        "id": "a",
+        "text": "A lookup from Case to Contact.",
+        "correct": true,
+        "explanation": "Case-Datensätze verweisen typischerweise per Lookup auf den konkreten Contact, der das Problem gemeldet hat."
       },
       {
         "id": "d",
@@ -7696,12 +7696,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Data Visibility, controlled by the org's sharing settings.",
-        "correct": true,
-        "explanation": "Data Visibility bestimmt, welche Datensätze ein Nutzer basierend auf Sharing-Einstellungen und Rollen sehen darf."
-      },
-      {
         "id": "b",
         "text": "Data Integrity.",
         "correct": false,
@@ -7718,6 +7712,12 @@
         "text": "Data Archival.",
         "correct": false,
         "explanation": "Betrifft die Aufbewahrung/Archivierung alter Daten, nicht die Sichtbarkeit zwischen Kollegen."
+      },
+      {
+        "id": "a",
+        "text": "Data Visibility, controlled by the org's sharing settings.",
+        "correct": true,
+        "explanation": "Data Visibility bestimmt, welche Datensätze ein Nutzer basierend auf Sharing-Einstellungen und Rollen sehen darf."
       }
     ],
     "signalWordAnalysis": [
@@ -7782,16 +7782,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A record",
-        "correct": true,
-        "explanation": "Ein Record ist eine einzelne, konkrete Dateninstanz innerhalb eines Objekts, z. B. ein bestimmter Contact."
-      },
-      {
         "id": "b",
         "text": "A field",
         "correct": false,
         "explanation": "Ein Field ist nur eine einzelne Eigenschaft innerhalb eines Records, nicht der gesamte Eintrag."
+      },
+      {
+        "id": "a",
+        "text": "A record",
+        "correct": true,
+        "explanation": "Ein Record ist eine einzelne, konkrete Dateninstanz innerhalb eines Objekts, z. B. ein bestimmter Contact."
       },
       {
         "id": "c",
@@ -7831,16 +7831,16 @@
         "explanation": "Account ist ein Standardobjekt, das bereits ab Werk in jeder Salesforce-Org existiert."
       },
       {
-        "id": "b",
-        "text": "Opportunity",
-        "correct": true,
-        "explanation": "Opportunity ist ein Standardobjekt, das bereits ab Werk in jeder Salesforce-Org existiert."
-      },
-      {
         "id": "c",
         "text": "'Truck Assignment'",
         "correct": false,
         "explanation": "Ein fiktives, unternehmensspezifisches Objekt, das erst als Custom Object angelegt werden müsste."
+      },
+      {
+        "id": "b",
+        "text": "Opportunity",
+        "correct": true,
+        "explanation": "Opportunity ist ein Standardobjekt, das bereits ab Werk in jeder Salesforce-Org existiert."
       },
       {
         "id": "d",
@@ -7869,28 +7869,28 @@
     "type": "multiple-select",
     "options": [
       {
-        "id": "a",
-        "text": "Validation rules",
-        "correct": true,
-        "explanation": "Validation Rules erzwingen korrekt formatierte oder vollständige Eingaben beim Speichern."
-      },
-      {
-        "id": "b",
-        "text": "Duplicate rules",
-        "correct": true,
-        "explanation": "Duplicate Rules erkennen wahrscheinliche Dubletten und verhindern oder melden deren erneute Anlage."
-      },
-      {
         "id": "c",
         "text": "A dashboard",
         "correct": false,
         "explanation": "Visualisiert vorhandene Daten, verhindert aber keine fehlerhaften oder doppelten Eingaben."
       },
       {
+        "id": "a",
+        "text": "Validation rules",
+        "correct": true,
+        "explanation": "Validation Rules erzwingen korrekt formatierte oder vollständige Eingaben beim Speichern."
+      },
+      {
         "id": "d",
         "text": "A report",
         "correct": false,
         "explanation": "Wertet vorhandene Daten aus, verhindert aber keine fehlerhaften oder doppelten Eingaben."
+      },
+      {
+        "id": "b",
+        "text": "Duplicate rules",
+        "correct": true,
+        "explanation": "Duplicate Rules erkennen wahrscheinliche Dubletten und verhindern oder melden deren erneute Anlage."
       }
     ],
     "signalWordAnalysis": [
@@ -7913,12 +7913,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Tabular report",
-        "correct": true,
-        "explanation": "Tabular Reports zeigen Datensätze als einfache, ungruppierte Liste ohne Zwischensummen."
-      },
-      {
         "id": "b",
         "text": "Summary report",
         "correct": false,
@@ -7929,6 +7923,12 @@
         "text": "Matrix report",
         "correct": false,
         "explanation": "Gruppiert nach zwei Dimensionen gleichzeitig, was hier nicht gewünscht ist."
+      },
+      {
+        "id": "a",
+        "text": "Tabular report",
+        "correct": true,
+        "explanation": "Tabular Reports zeigen Datensätze als einfache, ungruppierte Liste ohne Zwischensummen."
       },
       {
         "id": "d",
@@ -7956,12 +7956,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A gauge chart",
-        "correct": true,
-        "explanation": "Gauge Charts eignen sich besonders für die Darstellung des Fortschritts gegenüber einem einzelnen Zielwert."
-      },
-      {
         "id": "b",
         "text": "A bar chart",
         "correct": false,
@@ -7978,6 +7972,12 @@
         "text": "A pie chart comparing five regions",
         "correct": false,
         "explanation": "Vergleicht mehrere Kategorien anteilig, passt nicht zu einem einzelnen Zielwert."
+      },
+      {
+        "id": "a",
+        "text": "A gauge chart",
+        "correct": true,
+        "explanation": "Gauge Charts eignen sich besonders für die Darstellung des Fortschritts gegenüber einem einzelnen Zielwert."
       }
     ],
     "signalWordAnalysis": [
@@ -8042,16 +8042,16 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A scheduled refresh for the dashboard.",
-        "correct": true,
-        "explanation": "Ein geplanter Refresh aktualisiert die Dashboard-Daten automatisch zu festgelegten Zeiten, ohne manuelles Eingreifen."
-      },
-      {
         "id": "b",
         "text": "A new report type.",
         "correct": false,
         "explanation": "Bestimmt verfügbare Felder/Objekte eines Reports, sorgt aber nicht für automatische Aktualisierung."
+      },
+      {
+        "id": "a",
+        "text": "A scheduled refresh for the dashboard.",
+        "correct": true,
+        "explanation": "Ein geplanter Refresh aktualisiert die Dashboard-Daten automatisch zu festgelegten Zeiten, ohne manuelles Eingreifen."
       },
       {
         "id": "c",
@@ -8085,12 +8085,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "A filter on the Amount field.",
-        "correct": true,
-        "explanation": "Ein Filter grenzt die im Report angezeigten Datensätze auf die relevanten Kriterien ein."
-      },
-      {
         "id": "b",
         "text": "A new dashboard.",
         "correct": false,
@@ -8101,6 +8095,12 @@
         "text": "A Related List.",
         "correct": false,
         "explanation": "Zeigt verknüpfte Datensätze auf einer Detailseite, ist kein Filterwerkzeug für Reports."
+      },
+      {
+        "id": "a",
+        "text": "A filter on the Amount field.",
+        "correct": true,
+        "explanation": "Ein Filter grenzt die im Report angezeigten Datensätze auf die relevanten Kriterien ein."
       },
       {
         "id": "d",
@@ -8134,12 +8134,6 @@
         "explanation": "Dashboards basieren immer auf zugrundeliegenden Reports und stellen deren Daten grafisch dar."
       },
       {
-        "id": "b",
-        "text": "A dashboard can include multiple components like charts, gauges, and tables.",
-        "correct": true,
-        "explanation": "Ein Dashboard besteht typischerweise aus mehreren Komponenten unterschiedlicher Diagrammtypen."
-      },
-      {
         "id": "c",
         "text": "Editing a dashboard automatically changes the raw data in the source records.",
         "correct": false,
@@ -8150,6 +8144,12 @@
         "text": "A dashboard replaces the need for reports entirely.",
         "correct": false,
         "explanation": "Dashboards benötigen immer zugrundeliegende Reports als Datenquelle und ersetzen sie nicht."
+      },
+      {
+        "id": "b",
+        "text": "A dashboard can include multiple components like charts, gauges, and tables.",
+        "correct": true,
+        "explanation": "Ein Dashboard besteht typischerweise aus mehreren Komponenten unterschiedlicher Diagrammtypen."
       }
     ],
     "signalWordAnalysis": [
@@ -8172,12 +8172,6 @@
     "type": "single-choice",
     "options": [
       {
-        "id": "a",
-        "text": "Summary report",
-        "correct": true,
-        "explanation": "Summary Reports gruppieren Datensätze entlang einer Dimension und zeigen Zwischensummen je Gruppe."
-      },
-      {
         "id": "b",
         "text": "Tabular report",
         "correct": false,
@@ -8194,6 +8188,12 @@
         "text": "A dashboard",
         "correct": false,
         "explanation": "Ein Dashboard visualisiert Report-Daten grafisch, ist selbst aber kein Report-Format mit Gruppierung."
+      },
+      {
+        "id": "a",
+        "text": "Summary report",
+        "correct": true,
+        "explanation": "Summary Reports gruppieren Datensätze entlang einer Dimension und zeigen Zwischensummen je Gruppe."
       }
     ],
     "signalWordAnalysis": [

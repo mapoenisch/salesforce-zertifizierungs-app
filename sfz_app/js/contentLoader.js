@@ -7,7 +7,9 @@ const files = {
   questions: "data/questions.json",
   practiceTasks: "data/practice-tasks.json",
   examDomains: "data/exam-domains.json",
-  weeklyPlan: "data/weekly-plan.json"
+  weeklyPlan: "data/weekly-plan.json",
+  exams: "data/exams.json",
+  manifest: "data/manifest.json"
 };
 
 const cache = {};
@@ -28,10 +30,12 @@ export const getQuestions = () => loadFile("questions");
 export const getPracticeTasks = () => loadFile("practiceTasks");
 export const getExamDomains = () => loadFile("examDomains");
 export const getWeeklyPlan = () => loadFile("weeklyPlan");
+export const getExams = () => loadFile("exams");
+export const getManifest = () => loadFile("manifest");
 
 /** Lädt alle Content-Dateien parallel vor (für den App-Start). */
 export async function loadAll() {
-  const [vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan] =
+  const [vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest] =
     await Promise.all([
       getVocabulary(),
       getDefinitions(),
@@ -39,9 +43,11 @@ export async function loadAll() {
       getQuestions(),
       getPracticeTasks(),
       getExamDomains(),
-      getWeeklyPlan()
+      getWeeklyPlan(),
+      getExams(),
+      getManifest()
     ]);
-  return { vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan };
+  return { vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest };
 }
 
 /** Baut eine Lookup-Map examDomainId -> Domain-Objekt. */

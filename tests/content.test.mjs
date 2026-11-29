@@ -13,6 +13,8 @@ const readingPassages = load("reading-passages.json");
 const questions = load("questions.json");
 const practiceTasks = load("practice-tasks.json");
 const weeklyPlan = load("weekly-plan.json");
+const exams = load("exams.json");
+const manifest = load("manifest.json");
 
 test("Exam-Domains summieren sich je Zertifizierung auf exakt 100%", () => {
   const sums = new Map();
@@ -59,6 +61,49 @@ test("Vokabeln, Definitionen, Fragen und Reading-Passagen sind strukturell volls
       assert.ok(correctCount >= 1, `Teilfrage ohne richtige Option in ${p.id}`);
     }
   }
+});
+
+test("Richtige Antworten sind über die Optionspositionen verteilt", () => {
+  const all = [
+    ...questions,
+    ...readingPassages.flatMap((p) => p.questions || [])
+  ];
+  const singlePositions = new Map();
+  const multiPairs = new Map();
+  for (const q of all) {
+    const correctIdx = q.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+    if (correctIdx.length === 1) {
+      singlePositions.set(correctIdx[0], (singlePositions.get(correctIdx[0]) || 0) + 1);
+    } else {
+      const key = correctIdx.join(",");
+      multiPairs.set(key, (multiPairs.get(key) || 0) + 1);
+    }
+  }
+  const singleTotal = [...singlePositions.values()].reduce((a, b) => a + b, 0);
+  for (const [pos, count] of singlePositions) {
+    const share = count / singleTotal;
+    assert.ok(share >= 0.15 && share <= 0.4, `Single-Choice-Position ${pos} zu oft richtig: ${share.toFixed(2)}`);
+  }
+  const multiTotal = [...multiPairs.values()].reduce((a, b) => a + b, 0);
+  for (const [pair, count] of multiPairs) {
+    const share = count / multiTotal;
+    assert.ok(share <= 0.4, `Multiple-Select-Kombination ${pair} zu oft richtig: ${share.toFixed(2)}`);
+  }
+});
+
+test("Prüfungsfakten und Inhaltsmanifest sind vollständig und plausibel", () => {
+  for (const key of ["foundations", "administrator"]) {
+    const exam = exams[key];
+    assert.ok(exam, `Fehlende Prüfungsfakten für ${key}`);
+    for (const field of ["name", "questions", "minutes", "passing", "fee", "retakeFee", "guide"]) {
+      assert.ok(exam[field] !== undefined, `Fehlendes Feld ${field} bei ${key}`);
+    }
+    assert.ok(Number.isInteger(exam.questions) && exam.questions > 0, `Ungültige Fragenzahl bei ${key}`);
+    assert.ok(exam.passing > 50 && exam.passing < 100, `Ungültige Bestehensgrenze bei ${key}`);
+    assert.ok(exam.guide.startsWith("https://help.salesforce.com/"), `Guide-Link bei ${key} zeigt nicht auf Salesforce Help`);
+  }
+  assert.ok(manifest.contentVersion, "manifest.json braucht contentVersion");
+  assert.ok(manifest.updatedAt, "manifest.json braucht updatedAt");
 });
 
 test("Wochenplan deckt alle 3 Lernpfade über 12 Wochen vollständig ab", () => {

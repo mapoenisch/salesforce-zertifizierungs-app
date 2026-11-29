@@ -31,4 +31,8 @@ Die App läuft mit HTML, CSS, JavaScript und statischen JSON-Dateien. Sie verwen
 
 Die Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen.
 
-    node --test tests/trainer.test.mjs
+    node --test tests/*.test.mjs
+
+Der Browser-Smoke-Test (Onboarding, Lerneinheit, Mini-Prüfung, Export/Import) braucht einmalig `npm install` und `npx playwright install chromium`, danach:
+
+    npm run test:e2e

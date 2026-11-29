@@ -1,0 +1,23 @@
+{
+  "foundations": {
+    "name": "Salesforce Certified Platform Foundations",
+    "questions": 40,
+    "unscoredQuestions": 5,
+    "minutes": 70,
+    "passing": 62,
+    "fee": 75,
+    "retakeFee": 0,
+    "guide": "https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1"
+  },
+  "administrator": {
+    "name": "Salesforce Certified Platform Administrator",
+    "questions": 60,
+    "unscoredQuestions": 5,
+    "minutes": 105,
+    "passing": 68,
+    "fee": 200,
+    "retakeFee": 100,
+    "guide": "https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1",
+    "experienceNote": "Salesforce empfiehlt mindestens sechs Monate praktische Erfahrung in der Administration."
+  }
+}
