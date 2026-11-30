@@ -46,7 +46,13 @@ echo ""
 echo "Zum Beenden: dieses Fenster schließen oder Strg+C drücken."
 echo ""
 
-# Browser mit kurzer Verzögerung öffnen, damit der Server sicher schon läuft.
-( sleep 1 && open "http://localhost:$PORT" ) &
+# Browser erst öffnen, wenn der Server nachweislich antwortet (max. ca. 10 Sekunden).
+( for _ in $(seq 1 50); do
+    if curl -sf -o /dev/null "http://localhost:$PORT/"; then
+      open "http://localhost:$PORT"
+      break
+    fi
+    sleep 0.2
+  done ) &
 
 python3 serve.py "$PORT"

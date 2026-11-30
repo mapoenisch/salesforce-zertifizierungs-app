@@ -9,6 +9,7 @@ import * as quiz from "./js/views/quiz.js";
 import * as glossary from "./js/views/glossary.js";
 import * as examEnglish from "./js/views/examEnglish.js";
 import * as progress from "./js/views/progress.js";
+import * as practice from "./js/views/practice.js";
 import * as settings from "./js/views/settings.js";
 
 const routes = {
@@ -17,6 +18,7 @@ const routes = {
   "#/learn": learn,
   "#/quiz": quiz,
   "#/glossary": glossary,
+  "#/practice": practice,
   "#/exam-english": examEnglish,
   "#/progress": progress,
   "#/settings": settings
@@ -27,6 +29,7 @@ const navLabels = {
   "#/learn": "Lernen",
   "#/quiz": "Üben & Testen",
   "#/glossary": "Glossar",
+  "#/practice": "Praxis",
   "#/progress": "Fortschritt"
 };
 
@@ -35,6 +38,7 @@ const navIcons = {
   "#/learn": "learn",
   "#/quiz": "quiz",
   "#/glossary": "glossary",
+  "#/practice": "learn",
   "#/progress": "progress"
 };
 

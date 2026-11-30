@@ -47,7 +47,53 @@ export async function loadAll() {
       getExams(),
       getManifest()
     ]);
-  return { vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest };
+  return validateContent({
+    vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest
+  });
+}
+
+/**
+ * Prüft die geladenen JSON-Dateien auf die Felder, die die App tatsächlich benutzt.
+ * Eine strukturell falsche Datei erzeugt so eine klare Diagnose statt eines späteren
+ * stillen Fehlers im Renderer.
+ */
+export function validateContent(content) {
+  const arrays = ["vocabulary", "definitions", "readingPassages", "questions", "practiceTasks", "examDomains", "weeklyPlan"];
+  for (const key of arrays) {
+    if (!Array.isArray(content[key])) throw new Error(`Content-Datei „${key}“: Array erwartet.`);
+  }
+  if (!content.exams || typeof content.exams !== "object") {
+    throw new Error("Content-Datei „exams“: Objekt erwartet.");
+  }
+  if (!content.manifest?.contentVersion) {
+    throw new Error("Content-Datei „manifest“: contentVersion fehlt.");
+  }
+  requireFields(content.vocabulary, "vocabulary", ["id", "certification", "examDomainId", "term", "clozeSentence", "options", "correctOption"]);
+  requireFields(content.definitions, "definitions", ["id", "certification", "examDomainId", "term", "definition"]);
+  requireFields(content.questions, "questions", ["id", "certification", "examDomainId", "questionText", "options"]);
+  requireFields(content.practiceTasks, "practiceTasks", ["id", "certification", "examDomainId", "title", "instructions"]);
+  requireFields(content.examDomains, "examDomains", ["id", "certification", "weightPercent"]);
+  for (const passage of content.readingPassages) {
+    requireFields([passage], "readingPassages", ["id", "certification", "examDomainId", "scenario"]);
+    if (!Array.isArray(passage.questions) || !passage.questions.length) {
+      throw new Error(`Content-Datei „readingPassages“: ${passage.id} hat keine Teilfragen.`);
+    }
+    requireFields(passage.questions, `readingPassages/${passage.id}/questions`, ["id", "text", "options"]);
+  }
+  for (const cert of ["foundations", "administrator"]) {
+    if (!content.exams[cert]) throw new Error(`Content-Datei „exams“: Prüfungsfakten für ${cert} fehlen.`);
+  }
+  return content;
+}
+
+function requireFields(records, name, fields) {
+  for (const record of records) {
+    for (const field of fields) {
+      if (record?.[field] == null) {
+        throw new Error(`Content-Datei „${name}“: Feld „${field}“ fehlt bei ${record?.id || "einem Eintrag"}.`);
+      }
+    }
+  }
 }
 
 /** Baut eine Lookup-Map examDomainId -> Domain-Objekt. */

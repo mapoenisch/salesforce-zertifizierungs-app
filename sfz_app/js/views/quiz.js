@@ -6,21 +6,21 @@ import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, certLabel, disclaimerNote, focusContent, confirmDialog, createSessionChrome } from "../utils.js";
-
-const MINI_EXAM_COUNT = 10;
-const MINI_EXAM_SECONDS = 10 * 60;
-const MIN_EXAM_ITEMS = 3;
+import {
+  MIN_EXAM_ITEMS,
+  MINI_EXAM_COUNT,
+  MINI_EXAM_SECONDS,
+  aggregateExamAnswers,
+  expandExamItems,
+  gradeExamEntries,
+  isExamEligible,
+  reviewPracticeItems,
+  selectExamEntries
+} from "../examSession.js";
+import { allQuizItems, filterPool, summarizeQuizPools } from "../quizPools.js";
 
 function optionLetter(idx) {
   return String.fromCharCode(65 + idx);
-}
-
-function isExamEligible(item) {
-  return item.contentType === "question" || item.contentType === "readingPassage";
-}
-
-function formatQuestionCountLabel(count) {
-  return `${count} Frage${count === 1 ? "" : "n"}`;
 }
 
 const FILTER_KEY_LABELS = {
@@ -47,57 +47,6 @@ const FILTER_VALUE_LABELS = {
 function filterValueLabel(key, value) {
   if (key === "examDomainId") return domainMap().get(value)?.name || value;
   return FILTER_VALUE_LABELS[key]?.[value] || value;
-}
-
-/** Berechnet verfügbare Aufgaben und konkrete Filterhinweise getrennt für Gezielt üben und Mini-Prüfung. */
-export function summarizeQuizPools(items, filters, domains, {
-  progressById = state.progressByContentId,
-  limit = MINI_EXAM_COUNT,
-  defaultFilters = null
-} = {}) {
-  const practicePool = filterPool(items, filters, progressById);
-  const examAll = items.filter(isExamEligible);
-  const examPool = filterPool(examAll, filters, progressById);
-  const examRunnable = examPool.length >= MIN_EXAM_ITEMS;
-  const examHasMultiPart = examPool.length > limit &&
-    examPool.some((item) => (item.content.questions?.length || 1) > 1);
-  const examQuestionCount = !examRunnable
-    ? 0
-    : examPool.length <= limit
-      ? expandExamItems(examPool).length
-      : limit;
-
-  let examReason = "";
-  let examFix = null;
-  if (!examRunnable) {
-    if (filters.format === "vocabulary" || filters.format === "definition") {
-      const fmtName = filters.format === "vocabulary" ? "Vokabel im Kontext" : "Definitions-Matching";
-      examReason = `„${fmtName}“ gibt es nur bei Gezielt üben. Die Mini-Prüfung nutzt Szenario-Fragen und Reading-Passagen.`;
-      const fixedCount = filterPool(examAll, { ...filters, format: "all" }, progressById).length;
-      if (fixedCount >= MIN_EXAM_ITEMS) {
-        examFix = { label: "Format für Mini-Prüfung auf prüfbare Fragen umstellen", patch: { format: "all" } };
-      } else if (defaultFilters) {
-        examFix = { label: "Filter zurücksetzen", patch: { ...defaultFilters } };
-      }
-    } else {
-      examReason = examPool.length === 0
-        ? "Keine Szenario-Fragen oder Reading-Passagen für den aktuellen Filter."
-        : `Nur ${formatQuestionCountLabel(examPool.length)} im aktuellen Filter — für eine Mini-Prüfung sind mindestens ${MIN_EXAM_ITEMS} nötig.`;
-      if (defaultFilters) {
-        examFix = { label: "Filter zurücksetzen", patch: { ...defaultFilters } };
-      }
-    }
-  }
-
-  return {
-    practiceCount: practicePool.length,
-    examEligibleCount: examPool.length,
-    examQuestionCount,
-    examHasMultiPart,
-    examRunnable,
-    examReason,
-    examFix
-  };
 }
 
 let activeExam;
@@ -304,12 +253,11 @@ export async function render(container, ctx) {
       examFixBtn.hidden = !summary.examFix;
       if (summary.examFix) examFixBtn.textContent = summary.examFix.label;
     } else {
-      const qLabel = summary.examHasMultiPart ? `mind. ${summary.examQuestionCount}` : String(summary.examQuestionCount);
-      examMeta.textContent = summary.examEligibleCount > MINI_EXAM_COUNT
-        ? `Verfügbar: ${summary.examEligibleCount} Fragen (Auswahl: ${qLabel})`
-        : `Verfügbar: ${qLabel} von max. ${MINI_EXAM_COUNT} Fragen`;
+      const count = summary.examQuestionCount;
+      const qLabel = `${count} Frage${count === 1 ? "" : "n"}`;
+      examMeta.textContent = `Verfügbar: ${summary.examEligibleCount} prüfbare Fragen · die Mini-Prüfung nutzt genau ${qLabel}`;
       examBtn.disabled = false;
-      examBtn.textContent = `Mini-Prüfung starten (${qLabel} Fragen, ${MINI_EXAM_SECONDS / 60} Min.)`;
+      examBtn.textContent = `Mini-Prüfung starten (${qLabel}, ${MINI_EXAM_SECONDS / 60} Min.)`;
       examHint.hidden = true;
       examHint.textContent = "";
       examFixBtn.hidden = true;
@@ -465,14 +413,14 @@ export async function render(container, ctx) {
 
   examBtn.addEventListener("click", () => {
     const pool = filterPool(allQuizItems().filter(isExamEligible), filters);
-    if (pool.length < MIN_EXAM_ITEMS) {
-      updateCountStatus(`Für eine Mini-Prüfung brauchst du mindestens ${MIN_EXAM_ITEMS} Szenariofragen oder Reading-Passagen.`);
+    if (expandExamItems(pool).length < MIN_EXAM_ITEMS) {
+      updateCountStatus(`Für eine Mini-Prüfung brauchst du mindestens ${MIN_EXAM_ITEMS} Szenariofragen oder Reading-Teilfragen.`);
       formHost.open = true;
       return;
     }
     const isFiltered = Object.keys(defaultFilters).some((key) => filters[key] !== defaultFilters[key]);
     setup.hidden = true;
-    startMiniExam(runHost, selectExamItems(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate, { isFiltered });
+    startMiniExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate, { isFiltered });
   });
 
   if (expired) {
@@ -577,40 +525,6 @@ function selectField(label, filters, key, options) {
   select.addEventListener("change", () => (filters[key] = select.value));
   wrap.appendChild(select);
   return wrap;
-}
-
-function allQuizItems() {
-  const { vocabulary, definitions, readingPassages, questions } = state.content;
-  return [
-    ...vocabulary.map((c) => ({ content: c, contentType: "vocabulary" })),
-    ...definitions.map((c) => ({ content: c, contentType: "definition" })),
-    ...readingPassages.map((c) => ({ content: c, contentType: "readingPassage" })),
-    ...questions.map((c) => ({ content: c, contentType: "question" }))
-  ];
-}
-
-function filterPool(items, filters, progressById = state.progressByContentId) {
-  return items.filter((i) => {
-    const c = i.content;
-    if (filters.certification !== "both" && c.certification !== filters.certification) return false;
-    if (filters.examDomainId !== "all" && c.examDomainId !== filters.examDomainId) return false;
-    if (filters.cefr !== "both" && c.cefr !== filters.cefr) return false;
-    if (filters.format !== "all") {
-      if (filters.format === "readingPassage-single") {
-        if (i.contentType !== "readingPassage" || (c.questions?.length || 0) !== 1) return false;
-      } else if (filters.format === "readingPassage-multi") {
-        if (i.contentType !== "readingPassage" || (c.questions?.length || 0) <= 1) return false;
-      } else if (i.contentType !== filters.format) {
-        return false;
-      }
-    }
-    if (filters.difficulty !== "all" && c.difficulty !== filters.difficulty) return false;
-    const progress = progressById.get(c.id);
-    if (filters.errorStatus === "wrong" && progress?.lastResult !== "incorrect") return false;
-    if (filters.errorStatus === "later" && progress?.flag !== "later") return false;
-    if (filters.errorStatus === "new" && progress) return false;
-    return true;
-  });
 }
 
 // ---------- Freies Üben ----------
@@ -718,80 +632,24 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
   focusContent(heading, { page: true });
 }
 
-/** Verteilt die Plätze nach Exam-Gewicht und füllt bei kleinen Filterpools übrige Plätze auf. */
-export function selectExamItems(pool, domains, limit) {
-  const groups = new Map();
-  for (const item of shuffle(pool)) {
-    const id = item.content.examDomainId;
-    if (!groups.has(id)) groups.set(id, { items: [], weight: domains.get(id)?.weightPercent || 1, used: 0 });
-    groups.get(id).items.push(item);
-  }
-  const entries = [...groups.values()];
-  const totalWeight = entries.reduce((total, group) => total + group.weight, 0);
-  const selection = [];
-  const count = Math.min(limit, pool.length);
-  while (selection.length < count) {
-    const priority = (group) => count * group.weight / totalWeight - group.used;
-    const [next] = entries.filter((group) => group.items.length)
-      .sort((a, b) => priority(b) - priority(a));
-    selection.push(next.items.pop());
-    next.used += 1;
-  }
-  return shuffle(selection);
-}
-
 // ---------- Mini-Prüfung ----------
 
-/** Fächert Reading-Passagen in alle Teilfragen auf, damit keine Teilfrage stillschweigend entfällt. */
-export function expandExamItems(pool) {
-  const expanded = [];
-  for (const item of pool) {
-    if (item.contentType === "readingPassage") {
-      const subQuestions = item.content.questions || [];
-      subQuestions.forEach((q, subIndex) => {
-        expanded.push({
-          item,
-          key: `${item.content.id}#${subIndex}`,
-          q: { ...q, scenario: item.content.scenario, source: item.content }
-        });
-      });
-    } else {
-      expanded.push({ item, key: item.content.id, q: { ...item.content, source: item.content } });
-    }
-  }
-  return expanded;
-}
-
-/** Behält Lernstand-ID und Szenario einer Passage, übt aber nur die betroffenen Teilfragen. */
-export function reviewPracticeItems(entries) {
-  const items = new Map();
-  for (const { item, q } of entries) {
-    const id = item.content.id;
-    if (item.contentType !== "readingPassage") {
-      items.set(id, item);
-      continue;
-    }
-    if (!items.has(id)) {
-      items.set(id, { ...item, content: { ...item.content, questions: [] } });
-    }
-    items.get(id).content.questions.push(q);
-  }
-  return [...items.values()];
-}
-
-function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { isFiltered = false } = {}) {
+function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { isFiltered = false } = {}) {
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
   const examIsFiltered = savedExam ? Boolean(savedExam.isFiltered) : Boolean(isFiltered);
   let examQuestions;
   if (savedExam) {
-    const allExpanded = expandExamItems(
-      allQuizItems().filter(isExamEligible)
-    );
-    const byKey = new Map(allExpanded.map((entry) => [entry.key, entry]));
+    const allExpanded = expandExamItems(allQuizItems().filter(isExamEligible));
+    const byKey = new Map();
+    for (const entry of allExpanded) {
+      byKey.set(entry.key, entry);
+      // Alte Entwürfe speicherten Passagenteilfragen über den Array-Index (`passage#0`).
+      if (entry.legacyKey && entry.legacyKey !== entry.key) byKey.set(entry.legacyKey, entry);
+    }
     examQuestions = savedExam.examKeys.map((k) => byKey.get(k));
   } else {
-    examQuestions = expandExamItems(pool);
+    examQuestions = entries;
   }
   if (!examQuestions.length || examQuestions.some((entry) => !entry)) {
     writeDraft(EXAM_DRAFT, null);
@@ -830,7 +688,8 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
   let current = savedExam && Number.isInteger(savedExam.current)
     ? Math.max(0, Math.min(examQuestions.length - 1, savedExam.current))
     : 0;
-  let questionShownAt = performance.now();
+  let activeSince = performance.now();
+  let hidden = document.hidden;
   let currentKey = examQuestions[current]?.key ?? null;
   let timerHandle;
   let pendingConfirmation;
@@ -972,6 +831,7 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
   activeExam = attempt;
   window.addEventListener("pagehide", saveBeforeLeaving);
   window.addEventListener("storage", onStorageChange);
+  document.addEventListener("visibilitychange", onVisibilityChange);
   host.addEventListener("keydown", onExamKeydown);
 
   function saveBeforeLeaving() {
@@ -980,11 +840,21 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
     return persistExamState();
   }
 
+  function onVisibilityChange() {
+    if (document.hidden) {
+      hidden = true;
+    } else if (hidden) {
+      hidden = false;
+      activeSince = performance.now();
+    }
+  }
+
   function stop() {
     clearInterval(timerHandle);
     pendingConfirmation?.abort();
     window.removeEventListener("pagehide", saveBeforeLeaving);
     window.removeEventListener("storage", onStorageChange);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
     host.removeEventListener("keydown", onExamKeydown);
     if (activeExam === attempt) activeExam = null;
   }
@@ -1030,9 +900,10 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
 
   function recordElapsed() {
     if (currentKey == null) return;
-    const elapsed = Math.max(0, performance.now() - questionShownAt);
+    // Nur aktive Zeit zählen: im Hintergrund verbrachte Zeit gehört nicht zur Antwortzeit.
+    const elapsed = hidden ? 0 : Math.max(0, performance.now() - activeSince);
     timeByKey.set(currentKey, (timeByKey.get(currentKey) || 0) + elapsed);
-    questionShownAt = performance.now();
+    activeSince = performance.now();
   }
 
   function refreshStatus() {
@@ -1054,7 +925,7 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
     current = index;
     const { key, q } = examQuestions[current];
     currentKey = key;
-    questionShownAt = performance.now();
+    activeSince = performance.now();
     const selected = answers.get(key) || new Set();
     const card = el("div", { class: "item-card fallakte exam-question" });
     const heading = el("h2", { class: "fallakte-step exam-question-heading", text: `Frage ${current + 1} von ${examQuestions.length}` });
@@ -1139,33 +1010,19 @@ function startMiniExam(runHost, pool, showSetup, pauseToSetup, savedExam = null,
     host.replaceChildren(calculating);
     focusContent(calculating, { page: true });
 
-    const graded = examQuestions.map(({ item, key, q }, index) => {
-      const selected = answers.get(key) || new Set();
-      const correctIds = q.options.filter((option) => option.correct).map((option) => option.id);
-      const correct = correctIds.length === selected.size && correctIds.every((id) => selected.has(id));
-      return { item, key, q, index, selected, correct };
-    });
+    const graded = gradeExamEntries(examQuestions, answers);
     const answered = graded.filter(({ selected }) => selected.size);
     const wrong = answered.filter(({ correct }) => !correct);
     const open = graded.filter(({ selected }) => !selected.size);
     const correctCount = answered.length - wrong.length;
     let saveError = false;
 
-    const byContentId = new Map();
-    for (const entry of graded) {
-      if (!entry.selected.size) continue;
-      const id = entry.item.content.id;
-      const existing = byContentId.get(id) || { item: entry.item, correct: true, responseTimeMs: 0 };
-      if (!entry.correct) existing.correct = false;
-      existing.responseTimeMs += Math.round(timeByKey.get(entry.key) || 0);
-      byContentId.set(id, existing);
-    }
-
+    const aggregated = aggregateExamAnswers(graded, timeByKey);
     try {
-      if (byContentId.size) {
-        await saveAnswers([...byContentId.values()].map(({ item, correct, responseTimeMs }) => ({
+      if (aggregated.length) {
+        await saveAnswers(aggregated.map(({ item, correct, responseTimeMs, partial, answeredSubquestions, totalSubquestions }) => ({
           item,
-          result: { correct, responseTimeMs },
+          result: { correct, responseTimeMs, partial, answeredSubquestions, totalSubquestions },
           mode: "exam"
         })), `exam:${sessionId}`);
       }

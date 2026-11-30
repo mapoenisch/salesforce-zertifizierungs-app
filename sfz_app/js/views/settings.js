@@ -114,7 +114,7 @@ export async function render(container, ctx) {
   dataCard.appendChild(el("h2", { text: "Sicherung" }));
   dataCard.appendChild(el("p", {
     class: "item-hint",
-    text: "Sichert Lernstand und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
+    text: "Sichert Lernstand, Praxisaufgaben-Status und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
   }));
 
   const manifest = state.content?.manifest;
@@ -158,7 +158,10 @@ export async function render(container, ctx) {
         backup.settingsOnly
           ? "Diese Sicherung enthält nur Einstellungen. Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
           : `Die Sicherung enthält ${backup.progress.length} Fortschrittsdatensätze und ` +
-            `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand und verwirft deine Sitzungsentwürfe.`,
+            `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand, deine Praxisaufgaben und verwirft deine Sitzungsentwürfe.` +
+            (backup.skipped && (backup.skipped.progress || backup.skipped.activity)
+              ? ` ${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten werden übersprungen.`
+              : ""),
         {
           confirmText: backup.settingsOnly ? "Einstellungen übernehmen" : "Lernstand ersetzen",
           cancelText: "Abbrechen",
@@ -179,6 +182,9 @@ export async function render(container, ctx) {
       } else {
         status.textContent = [
           "Lernstand importiert.",
+          backup.skipped && (backup.skipped.progress || backup.skipped.activity)
+            ? `${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten wurden übersprungen.`
+            : "",
           !settingsSaved && "Die Einstellungen konnten nicht übernommen werden.",
           !draftsCleared && "Die Sitzungsentwürfe konnten nicht gelöscht werden."
         ].filter(Boolean).join(" ");
@@ -199,7 +205,7 @@ export async function render(container, ctx) {
   dangerCard.appendChild(el("h2", { text: "Gefahrenzone" }));
   dangerCard.appendChild(el("p", {
     class: "item-hint",
-    text: "Löscht Wiederholungen, Ergebnisse, Statistiken und Sitzungsentwürfe. Darstellung, Lernpfad und Tagesziel bleiben erhalten."
+    text: "Löscht Wiederholungen, Ergebnisse, Statistiken, den Praxisaufgaben-Status und Sitzungsentwürfe. Darstellung, Lernpfad und Tagesziel bleiben erhalten."
   }));
 
   const resetBtn = el("button", { class: "danger-btn", text: "Lernfortschritt löschen", attrs: { type: "button" } });

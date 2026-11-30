@@ -5,6 +5,11 @@ import { belongsToTrainer, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
 import { clearSessionDrafts } from "./sessionDrafts.js";
+import {
+  clearPracticeTaskState,
+  importPracticeTaskState,
+  readDonePracticeTaskIds
+} from "./practiceTasks.js";
 
 const EXPORT_VERSION = 1;
 const TRAINER = "salesforce";
@@ -17,6 +22,7 @@ export async function exportData() {
     trainer: TRAINER,
     exportedAt: new Date().toISOString(),
     settings: state.settings,
+    practiceTaskState: [...readDonePracticeTaskIds()],
     learningProgress: progress,
     activityLog: activity
   };
@@ -56,35 +62,73 @@ export function validateBackup(payload, items) {
   }
 
   const catalog = new Map(items.map((item) => [item.content.id, item]));
-  const progress = validateRecords(payload.learningProgress, catalog, false, payload.trainer == null);
-  const activity = validateRecords(payload.activityLog || [], catalog, true, payload.trainer == null);
+  const progressResult = validateRecords(payload.learningProgress, catalog, false, payload.trainer == null);
+  const activityResult = validateRecords(payload.activityLog || [], catalog, true, payload.trainer == null);
+  const { progress, skipped: skippedProgress } = progressResult;
+  const { activity, skipped: skippedActivity } = activityResult;
+  const skipped = { progress: skippedProgress, activity: skippedActivity };
+  const practiceTaskState = validatePracticeTaskState(payload.practiceTaskState);
+
   if (!progress.length && !activity.length) {
     if (payload.trainer === TRAINER) {
       const settings = validateSettings(payload.settings, false);
-      if (Object.keys(settings).length) return { progress, activity, settings, settingsOnly: true };
+      if (skipped.progress || skipped.activity) {
+        // Entfernte Kataloginhalte werden gemeldet, blockieren den Import aber nicht.
+        return { progress, activity, settings, skipped, practiceTaskState };
+      }
+      if (Object.keys(settings).length) {
+        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
+      }
     }
     throw new Error("Die Sicherung enthält keinen Salesforce-Lernstand. Dein vorhandener Lernstand bleibt erhalten.");
   }
-  return { progress, activity, settings: validateSettings(payload.settings, payload.trainer == null) };
+  return {
+    progress,
+    activity,
+    settings: validateSettings(payload.settings, payload.trainer == null),
+    skipped,
+    practiceTaskState
+  };
 }
 
+function validatePracticeTaskState(state) {
+  if (state == null) return [];
+  if (!Array.isArray(state) || state.some((id) => typeof id !== "string")) {
+    throw new Error("Der Praxisaufgaben-Status in der Sicherung ist ungültig.");
+  }
+  return state;
+}
+
+/**
+ * Filtert Datensätze, deren Inhalt im aktuellen Katalog fehlt (z. B. nach einer
+ * Inhaltsbereinigung) und meldet sie als übersprungen, statt den ganzen Import zu blockieren.
+ */
 function validateRecords(records, catalog, activity, legacy) {
   const ids = new Set();
-  return records.filter((record, index) => {
-    if (legacy && LEGACY_CERTIFICATIONS.includes(record?.certification)) return false;
+  const kept = [];
+  let skipped = 0;
+  records.forEach((record, index) => {
+    if (legacy && LEGACY_CERTIFICATIONS.includes(record?.certification)) return;
 
     const item = catalog.get(record?.contentId);
     const id = activity ? record?.id : record?.contentId;
-    if (!belongsToTrainer(record) || !item || ids.has(id) ||
-        item.contentType !== record.contentType || item.content.certification !== record.certification ||
-        item.content.examDomainId !== record.examDomainId ||
+    const contentMismatch = !item ||
+      item.contentType !== record.contentType ||
+      item.content.certification !== record.certification ||
+      item.content.examDomainId !== record.examDomainId;
+    if (contentMismatch) {
+      skipped += 1;
+      return;
+    }
+    if (!belongsToTrainer(record) || ids.has(id) ||
         !validMeasurements(record) || (activity ? !validActivity(record) : !validProgress(record, item))) {
       const section = activity ? "Aktivitätsprotokoll" : "Fortschritt";
       throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
     }
     ids.add(id);
-    return true;
+    kept.push(record);
   });
+  return { progress: kept, activity: kept, skipped };
 }
 
 function validMeasurements(record) {
@@ -133,21 +177,28 @@ function validateSettings(settings, legacy) {
 }
 
 /** Aufruf erst nach der angezeigten Vorschau und Bestätigung. */
-export async function restoreBackup({ progress, activity, settings, settingsOnly }) {
+export async function restoreBackup({ progress, activity, settings, settingsOnly, practiceTaskState = [] }) {
   let draftsCleared = true;
   if (!settingsOnly) {
-    await replaceLearningData(progress, activity);
-    draftsCleared = clearSessionDrafts();
+    const afterCommit = await replaceLearningData(progress, activity, () => {
+      const cleared = clearSessionDrafts();
+      importPracticeTaskState(practiceTaskState);
+      return { draftsCleared: cleared };
+    });
+    draftsCleared = afterCommit.draftsCleared;
     await refreshLearningData();
   }
   return { settingsSaved: restoreSettings(settings), draftsCleared };
 }
 
 export async function resetAllProgress() {
-  await replaceLearningData([], []);
-  const draftsCleared = clearSessionDrafts();
+  const afterCommit = await replaceLearningData([], [], () => {
+    const cleared = clearSessionDrafts();
+    clearPracticeTaskState();
+    return { draftsCleared: cleared };
+  });
   await refreshLearningData();
-  return { settingsSaved: restoreSettings({ startDate: todayISO() }), draftsCleared };
+  return { settingsSaved: restoreSettings({ startDate: todayISO() }), draftsCleared: afterCommit.draftsCleared };
 }
 
 function restoreSettings(settings) {
