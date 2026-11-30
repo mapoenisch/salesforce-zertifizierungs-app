@@ -41,8 +41,25 @@ export function openDB() {
 
     request.onsuccess = () => migrateLegacyData(request.result).then(() => resolve(request.result), reject);
     request.onerror = (event) => reject(event.target.error);
+  }).catch((error) => {
+    // Ein fehlgeschlagenes Promise darf einen späteren Startversuch im selben Tab nicht blockieren.
+    dbPromise = null;
+    throw error;
   });
   return dbPromise;
+}
+
+const WRITE_LOCK = "salesforce-trainer-db-write";
+
+/**
+ * Serialisiert schreibende Lernstandsvorgänge tabübergreifend, sofern der Browser die
+ * Web Locks API anbietet. Ohne die API bleibt das bisherige Verhalten erhalten.
+ */
+export function withWriteLock(fn) {
+  if (globalThis.navigator?.locks?.request) {
+    return globalThis.navigator.locks.request(WRITE_LOCK, fn);
+  }
+  return Promise.resolve().then(fn);
 }
 
 function promisifyRequest(request) {
@@ -66,6 +83,10 @@ export async function readLearningData() {
 /** Aktualisiert den Stand aus dem jeweils jüngsten Datensatz und protokolliert ihn atomar. */
 export async function updateLearningData(updates, submissionId) {
   if (!updates.length) return;
+  await withWriteLock(() => updateLearningDataUnlocked(updates, submissionId));
+}
+
+async function updateLearningDataUnlocked(updates, submissionId) {
   const db = await openDB();
   const stores = [STORE_PROGRESS, STORE_ACTIVITY];
   if (submissionId) stores.push(STORE_MIGRATIONS);
@@ -83,10 +104,12 @@ export async function updateLearningData(updates, submissionId) {
     request.onsuccess = () => {
       try {
         const change = update.apply(request.result);
-        if (change) {
+        if (change?.delete) {
+          progress.delete(update.contentId);
+        } else if (change?.progress) {
           progress.put(change.progress);
-          if (change.activity) activity.add(change.activity);
         }
+        if (change?.activity) activity.add(change.activity);
         applyNext();
       } catch (error) {
         cause = error;
@@ -162,8 +185,19 @@ async function migrateLegacyData(db) {
   await committed;
 }
 
-/** Ersetzt beide Lernstand-Speicher gemeinsam. */
-export async function replaceLearningData(progress, activity) {
+/**
+ * Ersetzt beide Lernstand-Speicher gemeinsam.
+ * `afterCommit` läuft innerhalb derselben tabübergreifenden Schreibsperre, damit
+ * das Aufräumen von Entwürfen nicht zwischen zwei Lernstandsvorgänge rutscht.
+ */
+export async function replaceLearningData(progress, activity, afterCommit) {
+  return withWriteLock(async () => {
+    await replaceLearningDataUnlocked(progress, activity);
+    return afterCommit?.();
+  });
+}
+
+async function replaceLearningDataUnlocked(progress, activity) {
   const db = await openDB();
   const transaction = db.transaction([STORE_PROGRESS, STORE_ACTIVITY, STORE_MIGRATIONS], "readwrite");
   const committed = commitTransaction(transaction);

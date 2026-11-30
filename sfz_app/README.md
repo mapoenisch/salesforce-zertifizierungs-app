@@ -137,7 +137,7 @@ Eine Einheit läuft in Runden ab: Nach jeder Runde kann man freiwillig weiterler
 Zwei Modi für gezieltes Üben abseits der Tageseinheit:
 
 - **Freies Üben**: beliebig viele Fragen/Übungen nacheinander, mit umfangreichen Filtern (siehe unten) und der Option, einzelne Inhalte als "später wiederholen" zu markieren.
-- **Mini-Prüfung**: Ansage vor dem Start „10 Fragen · 10 Minuten · auf Englisch · keine Pause · Auflösung am Ende". Bis zu zehn Szenariofragen oder Reading-Passagen, nach Exam-Gewichten aus dem Filterpool zusammengestellt. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Prüfung unterbrechen**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
+- **Mini-Prüfung**: Ansage vor dem Start „10 Fragen · 10 Minuten · auf Englisch · keine Pause · Auflösung am Ende". Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus dem Filterpool ausgewählt. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Prüfung unterbrechen**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
 
 Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Mini-Prüfungen speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
@@ -232,8 +232,8 @@ Neue Vokabeln werden beim ersten Kontakt nur als Karteikarte gezeigt (kein Wertu
 |---|---|
 | Fachbegriffe (Vokabular) | 240 |
 | Definitions-Matching-Aufgaben | 110 |
-| Szenariofragen | 190 |
-| Reading-Passagen mit Verständnisfragen | 95 |
+| Szenariofragen | 307 |
+| Reading-Passagen mit Verständnisfragen | 107 (127 Teilfragen) |
 | Praktische Übungsaufgaben (Playground/Developer Edition) | 30 |
 | Exam-Domains (Foundations + Administrator) | 12 |
 

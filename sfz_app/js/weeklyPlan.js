@@ -65,8 +65,10 @@ function computeActual(activity, start, end, certifications) {
   // zählen auf newVocab, aber nicht auf Trefferquote/Antwortenzahl — sie wurden nicht aktiv beantwortet.
   const newVocab = inWeek.filter((a) => a.contentType === "vocabulary" && a.isNew).length;
   const scored = inWeek.filter((a) => typeof a.correct === "boolean");
-  const reviews = scored.filter((a) => !a.isNew).length;
-  const readingExercises = scored.filter((a) => a.contentType === "readingPassage").length;
+  // Partielle Reading-Versuche zählen zur Trefferquote, aber nicht als vollständige
+  // Wiederholung oder Reading-Übung. Sonst könnte eine einzelne Teilfrage ein Wochenziel erfüllen.
+  const reviews = scored.filter((a) => !a.isNew && !a.partial).length;
+  const readingExercises = scored.filter((a) => a.contentType === "readingPassage" && !a.partial).length;
   const correct = scored.filter((a) => a.correct).length;
   const accuracy = scored.length > 0 ? Math.round((correct / scored.length) * 100) : null;
 
@@ -166,6 +168,11 @@ export function buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains 
 
 /**
  * Berechnet einen kompakten Plan-Status ("Im Plan" vs. "X Tage Aufholbedarf") gegen das 12-Wochen-Ziel.
+ *
+ * Der Abschluss setzt die Erfüllung aller drei Teilziele voraus. „Im Plan“ vergleicht jedes
+ * Teilziel einzeln mit seinem erwarteten Anteil; eine Summe kann ein fehlendes Teilziel nicht
+ * mehr verdecken. Nach Woche 12 zählt der aktuelle Nachholstand bis heute, nicht nur bis zum
+ * historischen Planende.
  * @returns {{status: "on-track"|"behind"|"completed", label: string, daysBehind: number}}
  */
 export function computePlanStatus(weeklyPlan, activity, startDateISO, path, certifications, today = new Date()) {
@@ -173,43 +180,58 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
   const elapsedDays = Math.max(0, Math.floor(calendarDay(today) - calendarDay(start)));
   const weekNumber = getCurrentWeekNumber(startDateISO, today);
   const pathWeeks = weeklyPlan.filter((w) => w.certification === path);
-  const totalTarget = pathWeeks.reduce(
-    (sum, w) => sum + w.newVocabTarget + w.reviewsTarget + w.readingExercisesTarget,
-    0
-  );
-  const end = addCalendarDays(start, 12 * 7);
-  const actualStats = computeActual(activity, start, today < end ? addCalendarDays(today, 1) : end, certifications);
-  const actualTotal = actualStats.newVocab + actualStats.reviews + actualStats.readingExercises;
+  const totals = Object.fromEntries(GOAL_METRICS.map(([, actualKey, targetKey]) => [
+    actualKey,
+    pathWeeks.reduce((sum, w) => sum + w[targetKey], 0)
+  ]));
+  // Nachholaktivitäten nach Woche 12 verbessern den Status weiterhin.
+  const actualStats = computeActual(activity, start, addCalendarDays(today, 1), certifications);
+  const actuals = {
+    newVocab: actualStats.newVocab,
+    reviews: actualStats.reviews,
+    readingExercises: actualStats.readingExercises
+  };
+  const allMet = GOAL_METRICS.every(([, actualKey]) => actuals[actualKey] >= totals[actualKey]);
 
-  if (weekNumber > 12 && actualTotal >= totalTarget) {
-    return { status: "completed", label: "Plan-Status: 12-Wochen-Ziel erreicht", daysBehind: 0 };
-  }
-
-  let expectedTotal = 0;
-  for (const w of pathWeeks) {
-    const weekSum = w.newVocabTarget + w.reviewsTarget + w.readingExercisesTarget;
-    if (w.week < weekNumber) {
-      expectedTotal += weekSum;
-    } else if (w.week === weekNumber) {
-      const dayInWeek = (elapsedDays % 7) + 1;
-      // Am ersten Tag der Woche gilt der Tagesanteil erst nach etwas Puffer; ab Tag 2 anteilig.
-      expectedTotal += weekSum * (Math.max(0, dayInWeek - 1) / 7);
+  if (weekNumber > 12) {
+    if (allMet) {
+      return { status: "completed", label: "Plan-Status: 12-Wochen-Ziel erreicht (alle Teilziele)", daysBehind: 0 };
     }
   }
 
-  if (expectedTotal <= 0 || actualTotal >= expectedTotal * 0.9) {
-    return { status: "on-track", label: "Plan-Status: Im Plan", daysBehind: 0 };
+  const expected = { newVocab: 0, reviews: 0, readingExercises: 0 };
+  for (const w of pathWeeks) {
+    let fraction = 0;
+    if (w.week < weekNumber) fraction = 1;
+    else if (w.week === weekNumber) {
+      const dayInWeek = (elapsedDays % 7) + 1;
+      fraction = Math.max(0, dayInWeek - 1) / 7;
+    }
+    if (!fraction) continue;
+    for (const [, actualKey, targetKey] of GOAL_METRICS) {
+      expected[actualKey] += w[targetKey] * fraction;
+    }
+  }
+
+  const onTrack = GOAL_METRICS.every(([, actualKey]) =>
+    expected[actualKey] <= 0 || actuals[actualKey] >= expected[actualKey] * 0.9
+  );
+  if (weekNumber <= 12 && onTrack) {
+    return { status: "on-track", label: "Plan-Status: Im Plan (alle Teilziele)", daysBehind: 0 };
   }
 
   const currentTarget = getWeekTarget(weeklyPlan, Math.min(12, weekNumber), path);
-  const weekSum = currentTarget
-    ? currentTarget.newVocabTarget + currentTarget.reviewsTarget + currentTarget.readingExercisesTarget
-    : Math.max(1, totalTarget / 12);
-  const dailyPace = Math.max(1, weekSum / 7);
-  const daysBehind = Math.max(1, Math.round((expectedTotal - actualTotal) / dailyPace));
+  let daysBehind = 1;
+  for (const [, actualKey, targetKey] of GOAL_METRICS) {
+    const deficit = expected[actualKey] - actuals[actualKey];
+    if (deficit <= 0) continue;
+    const weekSum = currentTarget?.[targetKey] ?? totals[targetKey] / 12;
+    const dailyPace = Math.max(1, weekSum / 7);
+    daysBehind = Math.max(daysBehind, Math.round(deficit / dailyPace));
+  }
   return {
     status: "behind",
-    label: `Plan-Status: ${daysBehind} ${daysBehind === 1 ? "Tag" : "Tage"} Aufholbedarf`,
+    label: `Plan-Status: ${daysBehind} ${daysBehind === 1 ? "Tag" : "Tage"} Aufholbedarf (Stand heute)`,
     daysBehind
   };
 }

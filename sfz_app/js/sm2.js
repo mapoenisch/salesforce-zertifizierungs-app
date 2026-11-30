@@ -47,6 +47,7 @@ export function computeNextProgress(progress, answer, now = new Date()) {
   const q = toQuality(answer.correct, answer.confidence);
   const prevEF = progress.easeFactor ?? 2.5;
   const easeFactor = updateEaseFactor(prevEF, q);
+  const guessed = answer.correct && answer.confidence === 1;
 
   let repetitions = progress.repetitions ?? 0;
   let intervalDays;
@@ -61,6 +62,11 @@ export function computeNextProgress(progress, answer, now = new Date()) {
     repetitions = 0;
     intervalDays = 1;
     flag = "relearn";
+  } else if (guessed) {
+    // Ein geratener Treffer ist kein Beleg für gefestigtes Wissen. Er zählt zur Trefferquote,
+    // verlängert aber weder die Wiederholungsserie noch das Intervall.
+    intervalDays = Math.max(1, Math.min(3, progress.intervalDays || 1));
+    flag = "later";
   } else {
     repetitions = Math.min(Number.MAX_SAFE_INTEGER, repetitions + 1);
     if (repetitions === 1) intervalDays = 1;

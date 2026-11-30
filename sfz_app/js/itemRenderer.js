@@ -24,20 +24,43 @@ function renderItemMetaPills(content, opts = {}) {
  */
 export function renderItem(container, item, { onAnswered, draft: saved = {}, onDraftChange = () => {} }) {
   clear(container);
-  const startTime = performance.now();
+  container.__itemTimerAbort?.abort();
+  const timerAbort = new AbortController();
+  container.__itemTimerAbort = timerAbort;
+
   const { content, contentType } = item;
   const draft = itemDraft(saved, onDraftChange);
+  const baseElapsed = Number(draft.data.elapsedMs) || 0;
+  let accumulated = baseElapsed;
+  let activeSince = performance.now();
+  let hidden = document.hidden;
+  // Aktive Bearbeitungszeit: Pausen und Hintergrundzeit werden nicht mitgezählt,
+  // bereits gespeicherte Zeit aus einem fortgesetzten Entwurf bleibt erhalten.
+  const elapsed = () => accumulated + (hidden ? 0 : performance.now() - activeSince);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (!hidden) {
+        accumulated += performance.now() - activeSince;
+        hidden = true;
+      }
+    } else if (hidden) {
+      hidden = false;
+      activeSince = performance.now();
+    }
+  }, { signal: timerAbort.signal });
+
   const fastTrack = item.introMode && draft.data.fastTracked;
   const finish = fastTrack ? (result) => onAnswered({ ...result, fastTracked: true }) : onAnswered;
 
   if (contentType === "vocabulary" && item.introMode && !fastTrack) {
-    renderVocabularyIntro(container, content, startTime, onAnswered, draft);
-  } else if (contentType === "vocabulary") renderVocabulary(container, content, startTime, finish, draft);
-  else if (contentType === "definition") renderDefinition(container, content, startTime, onAnswered, draft);
-  else if (contentType === "question") renderQuestion(container, content, {}, startTime, onAnswered, draft);
-  else if (contentType === "readingPassage") renderReadingPassage(container, content, startTime, onAnswered, draft);
+    renderVocabularyIntro(container, content, elapsed, onAnswered, draft);
+  } else if (contentType === "vocabulary") renderVocabulary(container, content, elapsed, finish, draft);
+  else if (contentType === "definition") renderDefinition(container, content, elapsed, onAnswered, draft);
+  else if (contentType === "question") renderQuestion(container, content, {}, elapsed, onAnswered, draft);
+  else if (contentType === "readingPassage") renderReadingPassage(container, content, item, elapsed, onAnswered, draft);
   else container.appendChild(el("p", { text: "Unbekannter Inhaltstyp." }));
   if (!container.contains(document.activeElement)) focusContent(container.querySelector("h2"));
+  return { elapsed };
 }
 
 function itemDraft(saved, onChange) {
@@ -77,7 +100,7 @@ function restoreOptionOrderById(options, savedIds) {
 // Die eigentliche, aktiv abgefragte Vokabel-im-Kontext-Übung (renderVocabulary) folgt erst
 // beim nächsten fälligen SM-2-Kontakt.
 
-function renderVocabularyIntro(container, content, startTime, onAnswered, draft) {
+function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
   const card = el("div", { class: "item-card vocab-intro-card" });
   card.appendChild(el("h2", { class: "vocab-intro-term", text: content.term, attrs: { lang: "en" } }));
   const meta = renderItemMetaPills(content, { isIntro: true });
@@ -100,7 +123,7 @@ function renderVocabularyIntro(container, content, startTime, onAnswered, draft)
     "click",
     () => {
       continueBtn.disabled = true;
-      const responseTimeMs = performance.now() - startTime;
+      const responseTimeMs = elapsed();
       onAnswered({ correct: true, confidence: null, responseTimeMs });
     },
     { once: true }
@@ -169,7 +192,7 @@ export function addOptionKeycap(btn, idx) {
   if (idx < 9) btn.prepend(el("kbd", { class: "keycap", text: String(idx + 1), attrs: { "aria-hidden": "true" } }));
 }
 
-function renderVocabulary(container, content, startTime, onAnswered, draft) {
+function renderVocabulary(container, content, elapsed, onAnswered, draft) {
   const card = el("div", { class: "item-card" });
   card.appendChild(el("h2", { class: "item-title", text: "Vokabel im Kontext" }));
   const meta = renderItemMetaPills(content);
@@ -223,7 +246,7 @@ function renderVocabulary(container, content, startTime, onAnswered, draft) {
       b.disabled = true;
       markOptionState(b, b.dataset.option === content.correctOption, !correct && b === chosenBtn);
     });
-    showVocabExplanation(card, content, correct, startTime, onAnswered, draft);
+    showVocabExplanation(card, content, correct, elapsed, onAnswered, draft);
   });
 
   bindItemShortcuts(card, () => ({
@@ -248,7 +271,7 @@ function renderVocabulary(container, content, startTime, onAnswered, draft) {
   }
 }
 
-function showVocabExplanation(card, content, correct, startTime, onAnswered, draft) {
+function showVocabExplanation(card, content, correct, elapsed, onAnswered, draft) {
   const panel = el("div", { class: "explanation-panel" });
   panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig!" : "Nicht ganz." }));
   if (!correct) {
@@ -267,7 +290,7 @@ function showVocabExplanation(card, content, correct, startTime, onAnswered, dra
     ]));
   }
   card.appendChild(panel);
-  appendConfidenceAndContinue(card, content, correct, startTime, onAnswered, {
+  appendConfidenceAndContinue(card, content, correct, elapsed, onAnswered, {
     draft, showConfidence: state.progressByContentId.has(content.id)
   });
 }
@@ -289,7 +312,7 @@ function triggerContinueShortcut(root) {
   return true;
 }
 
-function renderDefinition(container, content, startTime, onAnswered, draft) {
+function renderDefinition(container, content, elapsed, onAnswered, draft) {
   const card = el("div", { class: "item-card" });
   card.appendChild(el("h2", { class: "item-title", text: "Definitions-Matching" }));
   const meta = renderItemMetaPills(content);
@@ -359,7 +382,7 @@ function renderDefinition(container, content, startTime, onAnswered, draft) {
     }
     panel.appendChild(el("p", {}, [el("strong", { text: "Erklärung: " }), document.createTextNode(content.germanExplanation)]));
     card.appendChild(panel);
-    appendConfidenceAndContinue(card, content, correct, startTime, onAnswered, {
+    appendConfidenceAndContinue(card, content, correct, elapsed, onAnswered, {
       draft, showConfidence: state.progressByContentId.has(content.id)
     });
   });
@@ -461,7 +484,7 @@ function renderInteractiveScenario(parent, text) {
   parent.append(scenarioEl, bar);
 }
 
-function renderQuestion(container, questionContent, opts, startTime, onAnswered, draft) {
+function renderQuestion(container, questionContent, opts, elapsed, onAnswered, draft) {
   fallakteCounter += 1;
   const instanceName = `fall-q-${fallakteCounter}`;
   const isMulti = questionContent.type === "multiple-select";
@@ -682,7 +705,7 @@ function renderQuestion(container, questionContent, opts, startTime, onAnswered,
       card.appendChild(bar);
       focusContent(verdict);
     } else {
-      appendConfidenceAndContinue(card, questionContent, correct, startTime, onAnswered, { draft });
+      appendConfidenceAndContinue(card, questionContent, correct, elapsed, onAnswered, { draft });
       focusContent(verdict);
     }
   }
@@ -693,7 +716,7 @@ function renderQuestion(container, questionContent, opts, startTime, onAnswered,
 
 // ---------- Reading-Passage (Szenario + eine oder mehrere Fragen nacheinander) ----------
 
-function renderReadingPassage(container, content, startTime, onAnswered, draft) {
+function renderReadingPassage(container, content, item, elapsed, onAnswered, draft) {
   const wrap = el("div", { class: "item-card" });
   wrap.appendChild(el("h2", { class: "item-title", text: "Szenario lesen und beantworten" }));
   const meta = renderItemMetaPills(content);
@@ -749,7 +772,7 @@ function renderReadingPassage(container, content, startTime, onAnswered, draft) 
         onNumber: (n) => triggerConfidenceShortcut(wrap, n),
         onEnter: () => triggerContinueShortcut(wrap)
       }));
-      appendConfidenceAndContinue(wrap, content, allCorrect, startTime, onAnswered, { draft });
+      appendConfidenceAndContinue(wrap, content, allCorrect, elapsed, onAnswered, { draft, partial: Boolean(item.partialPassage), answeredSubquestions: questions.length, totalSubquestions: item.fullQuestionCount || questions.length });
       return;
     }
     clear(questionHost);
@@ -760,7 +783,7 @@ function renderReadingPassage(container, content, startTime, onAnswered, draft) 
       embedded: true,
       subIndex: index,
       subTotal: questions.length
-    }, startTime, (result) => {
+    }, elapsed, (result) => {
       results.push(result.correct);
       appendRecap(result.correct, index);
       index += 1;
@@ -793,6 +816,11 @@ function formatSm2Preview(existingProgress, correct, confidence, languageSlip = 
       ? "Wiederholung: morgen (Sprachfehler — Intervall bleibt)"
       : `Wiederholung: in ${next.intervalDays} Tagen (Sprachfehler — Intervall bleibt)`;
   }
+  if (correct && confidence === 1) {
+    return next.intervalDays === 1
+      ? "Wiederholung: morgen (geraten — zählt nicht als gefestigt)"
+      : `Wiederholung: in ${next.intervalDays} Tagen (geraten — zählt nicht als gefestigt)`;
+  }
   if (next.flag === "relearn") return "Morgen erneut lernen";
   if (next.intervalDays === 1) {
     return next.flag === "later" ? "Wiederholung: morgen (vorgemerkt)" : "Nächste Wiederholung: morgen";
@@ -800,9 +828,9 @@ function formatSm2Preview(existingProgress, correct, confidence, languageSlip = 
   return `Nächste Wiederholung: in ${next.intervalDays} Tagen`;
 }
 
-function appendConfidenceAndContinue(host, content, correct, startTime, onAnswered, { draft, showConfidence = true }) {
-  const responseTimeMs = draft.data.responseTimeMs ?? performance.now() - startTime;
-  if (!draft.data.checked) draft.update({ checked: true, responseTimeMs });
+function appendConfidenceAndContinue(host, content, correct, elapsed, onAnswered, { draft, showConfidence = true, partial = false, answeredSubquestions = null, totalSubquestions = null }) {
+  const responseTimeMs = draft.data.responseTimeMs ?? elapsed();
+  if (!draft.data.checked) draft.update({ checked: true, responseTimeMs, elapsedMs: elapsed() });
   const existingProgress = content?.id ? state.progressByContentId.get(content.id) || emptyProgress(content, "") : {};
   const wrap = el("div", { class: "confidence-wrap session-action-bar" });
 
@@ -891,7 +919,7 @@ function appendConfidenceAndContinue(host, content, correct, startTime, onAnswer
     "click",
     () => {
       continueBtn.disabled = true;
-      onAnswered({ correct, confidence: chosen, responseTimeMs, languageSlip });
+      onAnswered({ correct, confidence: chosen, responseTimeMs, languageSlip, ...(partial && { partial: true, answeredSubquestions, totalSubquestions }) });
     },
     { once: true }
   );

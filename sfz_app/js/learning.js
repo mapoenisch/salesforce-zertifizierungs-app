@@ -21,34 +21,101 @@ export function dueForPath(certifications, today = todayISO()) {
   return dueItems(items, state.progressByContentId, today);
 }
 
-/** Speichert Antworten als gemeinsamen Fortschritts- und Aktivitätsstand. */
+/**
+ * Speichert Antworten als gemeinsamen Fortschritts- und Aktivitätsstand.
+ *
+ * Partielle Reading-Versuche (nicht alle Teilfragen einer Passage beantwortet) werden nur
+ * als Aktivität protokolliert. Sie erzeugen bewusst keinen SM-2-Fortschritt und können
+ * dadurch weder als „gefestigt“ gelten noch ein vollständiges Reading-Ziel erfüllen.
+ */
 export async function saveAnswers(answers, submissionId) {
   const now = new Date();
-  await updateLearningData(answers.map(({ item, result, mode }) => ({
-    contentId: item.content.id,
-    apply(existing) {
-      if (item.introMode && existing) return null;
-      const base = existing || emptyProgress(item.content, item.contentType);
-      const progress = item.introMode
-        ? introProgress(item.content, item.contentType, now)
-        : { ...base, ...computeNextProgress(base, result, now) };
-      const { contentId, contentType, certification, examDomainId } = progress;
-      return {
-        progress,
-        activity: {
-          contentId, contentType, certification, examDomainId,
-          ts: now.toISOString(),
-          mode,
-          isNew: !existing || (!existing.lastResult && existing.flag === "later" && existing.intervalDays === 0),
-          isIntro: Boolean(item.introMode),
-          correct: progress.lastResult == null ? null : result.correct,
-          confidence: progress.confidence,
-          responseTimeMs: progress.responseTimeMs
+  await updateLearningData(answers.map(({ item, result, mode, partial }) => {
+    const isPartial = Boolean(partial || result.partial);
+    return {
+      contentId: item.content.id,
+      apply(existing) {
+        if (isPartial) {
+          const base = existing || emptyProgress(item.content, item.contentType);
+          return {
+            progress: null,
+            activity: {
+              contentId: base.contentId,
+              contentType: base.contentType,
+              certification: base.certification,
+              examDomainId: base.examDomainId,
+              ts: now.toISOString(),
+              mode,
+              isNew: !existing,
+              isIntro: false,
+              correct: result.correct,
+              confidence: result.confidence ?? null,
+              responseTimeMs: result.responseTimeMs ?? null,
+              partial: true,
+              answeredSubquestions: result.answeredSubquestions ?? null,
+              totalSubquestions: result.totalSubquestions ?? null
+            }
+          };
         }
-      };
-    }
-  })), submissionId);
+        if (item.introMode && existing) return null;
+        const base = existing || emptyProgress(item.content, item.contentType);
+        const progress = item.introMode
+          ? introProgress(item.content, item.contentType, now)
+          : { ...base, ...computeNextProgress(base, result, now) };
+        const { contentId, contentType, certification, examDomainId } = progress;
+        return {
+          progress,
+          activity: {
+            contentId, contentType, certification, examDomainId,
+            ts: now.toISOString(),
+            mode,
+            isNew: !existing || (!existing.lastResult && existing.flag === "later" && existing.intervalDays === 0),
+            isIntro: Boolean(item.introMode),
+            correct: progress.lastResult == null ? null : result.correct,
+            confidence: progress.confidence,
+            responseTimeMs: progress.responseTimeMs
+          }
+        };
+      }
+    };
+  }), submissionId);
   await refreshLearningData();
+}
+
+/**
+ * Reine Abbildung einer Vormerkung. `fallback` ist der leere Fortschritt des Inhalts.
+ * Die vorherige Terminlage wird mitgespeichert, damit das Entfernen den Ausgangszustand
+ * wiederherstellen kann (insbesondere bei zuvor unbekannten Inhalten).
+ */
+export function applyReviewMark(existing, fallback, tomorrow) {
+  if (existing?.flag === "later") return null;
+  const base = existing || fallback;
+  const date = existing?.nextReviewDate;
+  return {
+    progress: {
+      ...base,
+      flag: "later",
+      nextReviewDate: date && date < tomorrow ? date : tomorrow,
+      reviewMarkPrev: existing
+        ? { existed: true, flag: existing.flag ?? null, nextReviewDate: existing.nextReviewDate ?? null }
+        : { existed: false }
+    }
+  };
+}
+
+/** Entfernt eine Vormerkung und stellt den vorherigen Zustand wieder her. */
+export function applyReviewUnmark(existing) {
+  if (!existing || existing.flag !== "later") return null;
+  const prev = existing.reviewMarkPrev;
+  if (prev?.existed === false) return { delete: true };
+  const { reviewMarkPrev, ...rest } = existing;
+  return {
+    progress: {
+      ...rest,
+      flag: prev ? prev.flag ?? null : null,
+      nextReviewDate: prev ? prev.nextReviewDate ?? null : rest.nextReviewDate
+    }
+  };
 }
 
 export async function markForReview(item, now = new Date()) {
@@ -61,15 +128,7 @@ export async function markManyForReview(items, now = new Date()) {
   await updateLearningData(items.map((item) => ({
     contentId: item.content.id,
     apply(existing) {
-      const progress = existing || emptyProgress(item.content, item.contentType);
-      const date = existing?.nextReviewDate;
-      return {
-        progress: {
-          ...progress,
-          flag: "later",
-          nextReviewDate: date && date < tomorrow ? date : tomorrow
-        }
-      };
+      return applyReviewMark(existing, emptyProgress(item.content, item.contentType), tomorrow);
     }
   })));
   await refreshLearningData();
@@ -78,10 +137,7 @@ export async function markManyForReview(items, now = new Date()) {
 export async function unmarkForReview(item) {
   await updateLearningData([{
     contentId: item.content.id,
-    apply(existing) {
-      if (!existing || existing.flag !== "later") return null;
-      return { progress: { ...existing, flag: null } };
-    }
+    apply: (existing) => applyReviewUnmark(existing)
   }]);
   await refreshLearningData();
 }
@@ -115,10 +171,11 @@ export function summarizeActivity(activity, progressById) {
   const ordered = activity.filter((event) => typeof event.correct === "boolean")
     .sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
 
-  for (const { contentId, correct, ts } of ordered) {
+  for (const { contentId, correct, ts, confidence, partial } of ordered) {
     answered.add(contentId);
-    if (!correct) {
-      correctDays.delete(contentId);
+    // Partielle Passagen und „geratene“ Treffer sind kein Beleg für gefestigtes Wissen.
+    if (partial || !correct || confidence === 1) {
+      if (!correct) correctDays.delete(contentId);
       continue;
     }
     const date = new Date(ts);

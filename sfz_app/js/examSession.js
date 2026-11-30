@@ -1,0 +1,159 @@
+// examSession.js — DOM-freie Logik für Auswahl, Aufteilung und Bewertung von Prüfungsaufgaben.
+// Wird von der Mini-Prüfung (views/quiz.js) genutzt und ist unabhängig testbar.
+
+import { shuffle } from "./utils.js";
+
+export const MIN_EXAM_ITEMS = 3;
+export const MINI_EXAM_COUNT = 10;
+export const MINI_EXAM_SECONDS = 10 * 60;
+
+export function isExamEligible(item) {
+  return item.contentType === "question" || item.contentType === "readingPassage";
+}
+
+/**
+ * Fächert Reading-Passagen in ihre Teilfragen auf. Jede Teilfrage erhält einen stabilen
+ * Schlüssel aus Passagen-ID und Teilfragen-ID (nicht aus dem Array-Index), damit ein
+ * gespeicherter Prüfungsentwurf eine Umsortierung der Teilfragen übersteht.
+ */
+export function expandExamItems(pool) {
+  const expanded = [];
+  for (const item of pool) {
+    if (item.contentType === "readingPassage") {
+      const subQuestions = item.content.questions || [];
+      subQuestions.forEach((q, subIndex) => {
+        const stablePart = q.id ? String(q.id) : String(subIndex);
+        expanded.push({
+          item,
+          key: `${item.content.id}#${stablePart}`,
+          legacyKey: `${item.content.id}#${subIndex}`,
+          q: { ...q, scenario: item.content.scenario, source: item.content },
+          subIndex,
+          subTotal: subQuestions.length
+        });
+      });
+    } else {
+      expanded.push({
+        item,
+        key: item.content.id,
+        legacyKey: item.content.id,
+        q: { ...item.content, source: item.content },
+        subIndex: 0,
+        subTotal: 1
+      });
+    }
+  }
+  return expanded;
+}
+
+/**
+ * Verteilt die Plätze nach Exam-Gewicht. Die Zähleinheit ist die einzelne sichtbare Frage,
+ * nicht die übergeordnete Passage: Acht dreiteilige Passagen ergeben 24 Fragen, von denen
+ * genau `limit` ausgewählt werden.
+ */
+export function selectExamEntries(pool, domains, limit) {
+  const entries = expandExamItems(pool);
+  const groups = new Map();
+  for (const entry of shuffle(entries)) {
+    const id = entry.item.content.examDomainId;
+    if (!groups.has(id)) groups.set(id, { items: [], weight: domains.get(id)?.weightPercent || 1, used: 0 });
+    groups.get(id).items.push(entry);
+  }
+  const groupList = [...groups.values()];
+  const totalWeight = groupList.reduce((total, group) => total + group.weight, 0);
+  const selection = [];
+  const count = Math.min(limit, entries.length);
+  while (selection.length < count) {
+    const priority = (group) => count * group.weight / totalWeight - group.used;
+    const [next] = groupList.filter((group) => group.items.length)
+      .sort((a, b) => priority(b) - priority(a));
+    selection.push(next.items.pop());
+    next.used += 1;
+  }
+  return shuffle(selection);
+}
+
+/** Behält Lernstand-ID und Szenario einer Passage, übt aber nur die betroffenen Teilfragen. */
+export function reviewPracticeItems(entries) {
+  const items = new Map();
+  const fullCounts = new Map();
+  for (const { item, q } of entries) {
+    const id = item.content.id;
+    if (item.contentType !== "readingPassage") {
+      items.set(id, item);
+      continue;
+    }
+    if (!items.has(id)) {
+      fullCounts.set(id, item.content.questions?.length || 0);
+      items.set(id, { ...item, content: { ...item.content, questions: [] } });
+    }
+    const target = items.get(id);
+    if (!target.content.questions.some((existing) => existing.id && existing.id === q.id)) {
+      target.content.questions.push(q);
+    }
+  }
+  for (const item of items.values()) {
+    if (item.contentType !== "readingPassage") continue;
+    item.partialPassage = item.content.questions.length < (fullCounts.get(item.content.id) || 0);
+    item.fullQuestionCount = fullCounts.get(item.content.id) || item.content.questions.length;
+  }
+  return [...items.values()];
+}
+
+/** Bewertet jede sichtbare Frage. Unbeantwortete Fragen gelten als nicht richtig. */
+export function gradeExamEntries(entries, answers) {
+  return entries.map(({ item, key, q, subIndex, subTotal }, index) => {
+    const selected = answers.get(key) || new Set();
+    const correctIds = q.options.filter((option) => option.correct).map((option) => option.id);
+    const correct = correctIds.length === selected.size && correctIds.every((id) => selected.has(id));
+    return { item, key, q, index, selected, correct, subIndex, subTotal };
+  });
+}
+
+/**
+ * Fasst bewertete Fragen für den Lernstand zusammen.
+ *
+ * Eine Reading-Passage zählt nur dann als vollständige Passage, wenn alle ihre Teilfragen
+ * in diesem Versuch vorkamen und beantwortet wurden. Sonst entsteht ein ausdrücklich
+ * partieller Aktivitätseintrag ohne SM-2-Fortschritt (siehe learning.saveAnswers).
+ */
+export function aggregateExamAnswers(graded, timeByKey = new Map()) {
+  const groups = new Map();
+  for (const entry of graded) {
+    const id = entry.item.content.id;
+    const isPassage = entry.item.contentType === "readingPassage";
+    if (!groups.has(id)) {
+      groups.set(id, {
+        item: entry.item,
+        isPassage,
+        total: isPassage ? (entry.item.content.questions?.length || 1) : 1,
+        present: 0,
+        answered: 0,
+        allCorrect: true,
+        responseTimeMs: 0
+      });
+    }
+    const group = groups.get(id);
+    group.present += 1;
+    group.responseTimeMs += Math.round(timeByKey.get(entry.key) || 0);
+    if (entry.selected.size) {
+      group.answered += 1;
+      if (!entry.correct) group.allCorrect = false;
+    }
+  }
+
+  const answers = [];
+  for (const group of groups.values()) {
+    if (!group.answered) continue;
+    const complete = group.present === group.total && group.answered === group.total;
+    answers.push({
+      item: group.item,
+      correct: group.allCorrect,
+      responseTimeMs: group.responseTimeMs,
+      partial: !complete,
+      answeredSubquestions: group.answered,
+      totalSubquestions: group.total
+    });
+  }
+  return answers;
+}

@@ -2458,6 +2458,38 @@ button[aria-disabled="true"] {
   }
 }
 
+.practice-domain-card {
+  margin-bottom: 1rem;
+}
+
+.practice-task {
+  border-top: 1px solid var(--border-color, rgba(127, 127, 127, 0.25));
+  padding: 0.85rem 0;
+}
+
+.practice-task:first-of-type {
+  border-top: 0;
+}
+
+.practice-task h3 {
+  margin: 0.35rem 0 0.4rem;
+}
+
+.practice-task-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.practice-task-done {
+  opacity: 0.7;
+}
+
+.practice-task-done h3 {
+  text-decoration: line-through;
+}
+
 @media (forced-colors: active) {
   .fall-option-input {
     appearance: auto;

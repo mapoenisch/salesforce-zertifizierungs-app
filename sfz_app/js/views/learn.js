@@ -7,29 +7,10 @@ import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE } from "../utils.js";
 import { DAILY_DRAFT, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
+import { readDonePracticeTaskIds, setPracticeTaskDone } from "../practiceTasks.js";
 
 const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2 };
 const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
-const PRACTICE_DONE_KEY = "salesforce-trainer-practice-done";
-
-function readDonePracticeTasks() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(PRACTICE_DONE_KEY) || "[]");
-    return new Set(Array.isArray(raw) ? raw : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function markPracticeTaskDone(taskId) {
-  const done = readDonePracticeTasks();
-  done.add(taskId);
-  try {
-    localStorage.setItem(PRACTICE_DONE_KEY, JSON.stringify([...done]));
-  } catch {
-    // Ohne Storage bleibt die Aufgabe beim nächsten Anzeigen wieder offen.
-  }
-}
 
 export async function render(container, ctx) {
   clear(container);
@@ -137,6 +118,7 @@ export async function render(container, ctx) {
     chrome.setHidden(false);
     let index = saved?.index ?? 0;
     let itemDraft = saved?.itemDraft ?? {};
+    let itemElapsed = null;
     let lastStoredRevision = saved?.revision ?? 0;
     let initialized = false;
     let superseded = false;
@@ -174,11 +156,17 @@ export async function render(container, ctx) {
         markSuperseded("Der Entwurf ist in diesem Tab nicht mehr aktuell. Lade die Lerneinheit neu.");
         return false;
       }
+      // Aktive Bearbeitungszeit des offenen Items mitspeichern, damit eine Pause die
+      // gemessene Zeit nicht verkürzt.
+      if (itemElapsed && !itemDraft.responseTimeMs) {
+        itemDraft = { ...itemDraft, elapsedMs: itemElapsed() };
+      }
       const nextRevision = lastStoredRevision + 1;
       const stored = writeDraft(DAILY_DRAFT, {
         date: today,
         startedDate: saved?.startedDate || saved?.date || today,
         path: activePath,
+        contentVersion: state.content?.manifest?.contentVersion || null,
         sessionId,
         ownerId,
         revision: nextRevision,
@@ -214,6 +202,8 @@ export async function render(container, ctx) {
         await finishRound();
         return;
       }
+      // Vor dem Persistieren des nächsten Items gehört die gespeicherte Zeit zum vorherigen.
+      itemElapsed = null;
       if (!persistProgress() && superseded) return;
       const elapsedMin = Math.floor(elapsedMs() / 60000);
       chrome.update(
@@ -249,7 +239,7 @@ export async function render(container, ctx) {
           laterBtn.disabled = false;
         }
       };
-      renderItem(itemHost, current, {
+      const itemHandle = renderItem(itemHost, current, {
         draft: itemDraft,
         onDraftChange(draft) {
           itemDraft = draft;
@@ -298,6 +288,7 @@ export async function render(container, ctx) {
           window.scrollTo(0, 0);
         }
       });
+      itemElapsed = itemHandle.elapsed;
     }
 
     await step();
@@ -462,7 +453,7 @@ function renderSummary(container, summary, ctx) {
   }
   container.appendChild(summaryCard);
 
-  const doneTasks = readDonePracticeTasks();
+  const doneTasks = readDonePracticeTaskIds();
   const practiceTasks = shuffle(
     state.content.practiceTasks.filter((t) =>
       pathCertifications(state.settings.certificationPath).includes(t.certification) && !doneTasks.has(t.id))
@@ -475,8 +466,14 @@ function renderSummary(container, summary, ctx) {
       attrs: { type: "button" }
     });
     doneBtn.addEventListener("click", () => {
-      markPracticeTaskDone(task.id);
+      setPracticeTaskDone(task.id, true);
       renderSummary(container, summary, ctx);
+    });
+    const allTasksBtn = el("button", {
+      class: "secondary-btn",
+      text: "Alle Praxisaufgaben ansehen",
+      attrs: { type: "button" },
+      on: { click: () => ctx.navigate("#/practice") }
     });
     container.appendChild(el("div", { class: "card" }, [
       el("h2", { text: "Optionale Praxisaufgabe" }),
@@ -490,7 +487,7 @@ function renderSummary(container, summary, ctx) {
         }),
         document.createTextNode(" (nach Login unter Hands-On Orgs → Launch).")
       ]),
-      doneBtn
+      el("div", { class: "quiz-actions" }, [doneBtn, allTasksBtn])
     ]));
   }
 

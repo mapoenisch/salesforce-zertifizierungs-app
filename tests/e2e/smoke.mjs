@@ -106,8 +106,16 @@ try {
   await page.locator(".modal-overlay button", { hasText: "Lernstand ersetzen" }).click();
   await page.waitForSelector("text=Lernstand importiert", { timeout: 15000 });
 
+  // 7) Der importierte Lernstand bleibt nach einem Reload in einem frischen Seitenzustand erhalten
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("#nav a.nav-link", { hasText: "Fortschritt" }).click();
+  await page.waitForSelector("text=beantwortete Aufgaben", { timeout: 15000 });
+  const progressText = await page.locator("#app").textContent();
+  assert.match(progressText, /\(\d+\/[1-9]\d* beantwortet\)/,
+    "Fortschritt zeigt nach Import und Reload keine beantworteten Aufgaben");
+
   assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);
-  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Export und Import laufen.");
+  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Export, Import und Persistenz laufen.");
 } finally {
   if (browser) await browser.close();
   server.kill();

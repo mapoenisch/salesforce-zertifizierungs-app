@@ -159,8 +159,22 @@ export async function render(container, ctx) {
     weekReviewCard.appendChild(list);
   }
   weekReviewCard.appendChild(el("p", { class: "milestone" }, [el("strong", { text: "Empfehlung: " }), document.createTextNode(recommendation)]));
-  weekReviewCard.appendChild(el("p", { class: "item-hint", text: "Die Lernreifeanzeige ist ein Indikator für deinen Lernfortschritt, keine Garantie für das Bestehen der Prüfung." }));
+  weekReviewCard.appendChild(el("p", { class: "item-hint", text: "Wochenziel, Trefferquote und Domain-Abdeckung sind Lernindikatoren, keine Garantie für das Bestehen der Prüfung." }));
   overviewPanel.appendChild(weekReviewCard);
+
+  // Lernreife: tatsächlich berechneter Indikator über alle Inhalte des aktiven Pfads.
+  const readinessStats = summarizeActivity(activity, state.progressByContentId);
+  const pathContent = allLearnableContent().filter((item) => certifications.includes(item.content.certification));
+  const masteredCount = pathContent.filter((item) => readinessStats.consolidated.has(item.content.id)).length;
+  const readinessPercent = pathContent.length ? Math.round((masteredCount / pathContent.length) * 100) : 0;
+  overviewPanel.appendChild(el("div", { class: "card" }, [
+    el("h2", { text: "Lernreife-Indikator" }),
+    progressBar(readinessPercent, `Gefestigt: ${masteredCount}/${pathContent.length} Inhalte (${readinessPercent} %)`),
+    el("p", {
+      class: "item-hint",
+      text: "Gefestigt gilt ein Inhalt nach richtigen Antworten an zwei verschiedenen Kalendertagen seit dem letzten Fehler. Der Wert ist ein Lernindikator, keine Bestehensgarantie."
+    })
+  ]));
 
   // Tab 2: Domain-Abdeckung + Schwachpunktanalyse
   const all = allLearnableContent().filter((i) => certifications.includes(i.content.certification));

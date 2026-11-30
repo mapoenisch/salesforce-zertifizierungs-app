@@ -33,8 +33,8 @@ echo.
 echo Zum Beenden: dieses Fenster schliessen oder Strg+C druecken.
 echo.
 
-REM Browser mit kurzer Verzoegerung oeffnen, damit der Server sicher schon laeuft.
-start "" cmd /c "timeout /t 1 >nul & start http://localhost:%PORT%"
+REM Browser erst oeffnen, wenn der Server nachweislich antwortet (max. ca. 50 Sekunden).
+start "" /min cmd /c "for /l %%i in (1,1,50) do (curl -sf -o nul http://localhost:%PORT%/ >nul 2>nul && (start "" http://localhost:%PORT% & exit /b) & ping -n 2 127.0.0.1 >nul)"
 
 REM Python-Befehl ermitteln (python oder py-Launcher) und Server starten.
 where python >nul 2>nul
