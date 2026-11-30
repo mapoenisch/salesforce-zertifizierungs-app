@@ -35,7 +35,7 @@ export async function render(container, ctx) {
   const scoredCount = pathActivity.filter((a) => typeof a.correct === "boolean").length;
   const coldStart = scoredCount === 0;
 
-  container.appendChild(el("h1", { text: "Dashboard" }));
+  container.appendChild(el("h1", { text: "Heute" }));
   const bannerRow = el("div", { class: "dashboard-banner-row" }, [
     el("p", { class: "active-path-banner", text: `Aktiver Lernpfad: ${pathLabel(certification)}` }),
     el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label })
@@ -118,7 +118,9 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
   }));
   heroCard.appendChild(el("h2", { text: "Tagesfokus" }));
 
-  const defaultLabel = `Heutige Einheit starten${dueCount > 0 ? ` (${dueCount} fällig)` : ""}`;
+  const defaultLabel = dueCount === 0
+    ? "Neuen Fall üben"
+    : `Heutige Einheit starten (${dueCount} fällig)`;
   appendDraftResumeControls(heroCard, ctx, dailyDraft, defaultLabel);
 
   const { weak, practiced } = computeWeakDomains(pathActivity, domainMap());
@@ -164,7 +166,7 @@ function renderColdStartHero(ctx, { weekNumber, weekTarget, certification, daily
     text: resumable ? "Mach bei der zuletzt geöffneten Aufgabe weiter." : "Vokabeln, Definitionen und eine Lesefrage – etwa 20 Minuten. Danach siehst du hier deinen Fortschritt."
   }));
 
-  appendDraftResumeControls(card, ctx, dailyDraft, "Heutige Einheit starten");
+  appendDraftResumeControls(card, ctx, dailyDraft, "Ersten Fall starten");
 
   card.appendChild(el("p", {
     class: "item-hint",

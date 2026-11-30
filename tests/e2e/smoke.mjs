@@ -63,7 +63,7 @@ try {
   assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
 
   // 4) Mini-Prüfung: alle Fragen beantworten und abgeben
-  await page.locator("#nav a.nav-link", { hasText: "Prüfung" }).click();
+  await page.locator("#nav a.nav-link", { hasText: "Üben & Testen" }).click();
   await page.waitForSelector("button:has-text('Mini-Prüfung starten')", { timeout: 15000 });
   await page.locator("button:has-text('Mini-Prüfung starten')").click();
   await page.waitForSelector(".exam-question", { timeout: 15000 });

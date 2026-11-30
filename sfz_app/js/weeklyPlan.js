@@ -146,7 +146,7 @@ export function getWeekWeakDomains(activity, startDateISO, weekNumber, certifica
  */
 export function buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains }) {
   if (!weekActual || weekActual.totalAnswers === 0) {
-    return "Diese Woche gab es noch keine gewertete Aktivität. Starte mit der \"Heutigen Einheit\" auf dem Dashboard, um dein Wochenziel nicht zu verpassen.";
+    return "Diese Woche gab es noch keine gewertete Aktivität. Starte mit der \"Heutigen Einheit\" unter ›Heute‹, um dein Wochenziel nicht zu verpassen.";
   }
   const gaps = weekTarget ? GOAL_METRICS
     .filter(([, actual, target]) => weekActual[actual] < weekTarget[target])
@@ -154,7 +154,7 @@ export function buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains 
   if (gaps.length) return `Beim Wochenziel sind noch offen: ${gaps.join(", ")}.`;
   if (weakDomains.length > 0 && weakDomains[0].accuracy < 60) {
     const d = weakDomains[0];
-    return `Größter Schwachpunkt diese Woche: "${d.name}" mit ${d.accuracy}% Trefferquote (${d.total} Antworten). Nutze den Prüfungsmodus mit Filter auf diese Domain für gezieltes Üben.`;
+    return `Größter Schwachpunkt diese Woche: "${d.name}" mit ${d.accuracy}% Trefferquote (${d.total} Antworten). Nutze ›Üben & Testen‹ mit Filter auf diese Domain für gezieltes Üben.`;
   }
   if (weekActual.accuracy != null && weekActual.accuracy < 70) {
     return `Deine Trefferquote liegt diese Woche bei ${weekActual.accuracy}% — etwas unter dem Zielbereich. Wiederhole zuerst als falsch markierte Inhalte, bevor du viele neue Begriffe aufnimmst.`;

@@ -43,7 +43,31 @@ export async function render(container, ctx) {
   const firstQueue = resumed ? resumed.queue : buildQueue();
   if (firstQueue.length === 0) {
     writeDraft(DAILY_DRAFT, null);
-    container.appendChild(el("p", { text: "Für heute gibt es nichts Neues oder Fälliges. Schau später wieder vorbei, oder übe frei im Prüfungsmodus." }));
+    const budgetBlocked = !resumed && buildQueue(999).length > 0;
+    if (budgetBlocked) {
+      const budgetCard = el("div", { class: "card" }, [
+        el("h2", { text: "Zeitbudget zu knapp für die heutige Einheit" }),
+        el("p", {
+          class: "item-hint",
+          text: `Dein Tagesziel von ${state.settings.dailySessionMinutesTarget} Minuten reicht nicht für die fälligen oder neuen Inhalte. Es gibt aber passende Aufgaben — nur außerhalb des Zeitfilters.`
+        })
+      ]);
+      const actions = el("div", { class: "quiz-actions" }, [
+        el("button", {
+          class: "primary-btn", text: "Zeitbudget anpassen", attrs: { type: "button" },
+          on: { click: () => ctx.navigate("#/settings") }
+        }),
+        el("button", {
+          class: "secondary-btn", text: "Ohne Zeitfilter üben", attrs: { type: "button" },
+          on: { click: () => ctx.navigate("#/quiz") }
+        })
+      ]);
+      budgetCard.appendChild(actions);
+      container.appendChild(budgetCard);
+      focusContent(budgetCard.querySelector("h2"), { page: true });
+      return;
+    }
+    container.appendChild(el("p", { text: "Für heute gibt es nichts Neues oder Fälliges. Schau später wieder vorbei, oder übe frei unter ›Üben & Testen‹." }));
     return;
   }
 
@@ -297,7 +321,7 @@ export async function render(container, ctx) {
   await runRound(firstQueue, resumed);
 }
 
-function buildQueue() {
+function buildQueue(minutesOverride) {
   const path = state.settings.certificationPath;
   const certifications = pathCertifications(path);
   const weights = domainWeightMap();
@@ -326,7 +350,7 @@ function buildQueue() {
       .map((item) => ({ ...item, introMode: type === "vocabulary" })));
   }
 
-  return selectSessionItems(due, freshItems, state.settings.dailySessionMinutesTarget);
+  return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
 }
 
 /**
@@ -379,7 +403,7 @@ function showSaveError(host, restart, goHome, message = "Die Antwort konnte nich
   focusContent(error);
   host.appendChild(el("div", { class: "quiz-actions" }, [
     el("button", { class: "primary-btn", text: "Einheit neu laden", attrs: { type: "button" }, on: { click: restart } }),
-    el("button", { class: "secondary-btn", text: "Zurück zum Dashboard", attrs: { type: "button" }, on: { click: goHome } })
+    el("button", { class: "secondary-btn", text: "Zurück zu Heute", attrs: { type: "button" }, on: { click: goHome } })
   ]));
 }
 
@@ -470,7 +494,7 @@ function renderSummary(container, summary, ctx) {
     ]));
   }
 
-  const backBtn = el("button", { class: "primary-btn", text: "Zurück zum Dashboard", attrs: { type: "button" } });
+  const backBtn = el("button", { class: "primary-btn", text: "Zurück zu Heute", attrs: { type: "button" } });
   backBtn.addEventListener("click", () => ctx.navigate("#/dashboard"));
   container.appendChild(backBtn);
   focusContent(container.querySelector("h1"), { page: true });

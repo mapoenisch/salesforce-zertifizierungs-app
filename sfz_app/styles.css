@@ -1772,6 +1772,48 @@ button[aria-disabled="true"] {
   font-weight: 600;
 }
 
+.active-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.active-filter-chips[hidden] {
+  display: none;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.35rem 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.filter-chip-remove {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  min-width: 28px;
+  min-height: 28px;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.filter-chip-remove:hover,
+.filter-chip-remove:focus-visible {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
 .filter-hint {
   margin: 0.35rem 0 0;
   color: var(--text-muted);

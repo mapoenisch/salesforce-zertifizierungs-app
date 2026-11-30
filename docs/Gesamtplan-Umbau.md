@@ -2,6 +2,22 @@
 
 > Überarbeitete Fassung nach der Schwachstellenprüfung. Status: Umsetzungsplan, kein Bericht über bereits implementierte Änderungen.
 
+## 0. Umsetzungsstand (Stand 30.11.2026)
+
+| Plan-Bereich | Stand |
+|---|---|
+| Navigation `Heute · Lernen · Üben & Testen · Glossar · Fortschritt` + Einstellungen pro Ansicht einmal | Umgesetzt (Labels in `app.js`, Settings-Link in Header + Mobile-Nav) |
+| Drei Modi mit getrennten Regeln (Lernen / Gezielt üben / Mini-Test) | Umgesetzt: `learn.js` Tagesrunde, `quiz.js` Üben-Modus mit Filtern, Mini-Prüfung ohne Auflösung bis zum Ende |
+| Pfadwahl mit Empfehlung, Fokus und aufklappbaren Prüfungsdetails | Umgesetzt in `onboarding.js` (Badge „Empfohlen für Einsteiger", `focus`-Zeile, `Prüfungsdetails` zugeklappt) |
+| Start ohne Lerndaten, „Ersten Fall starten" | Umgesetzt: Cold-Start-Hero ohne Kennzahlen, CTA je nach Zustand (Fortsetzen / Ersten Fall / Neuen Fall / Einheit mit Fälligen) |
+| „Heute"-Zustände inkl. Zeitbudget-Fall | Umgesetzt: leere Runde bei zu knappem Tagesbudget zeigt Ursache + „Zeitbudget anpassen" / „Ohne Zeitfilter üben" (`learn.js`) |
+| Fallakte als Erklärformat („Warum diese Antwort?", Sprachnotiz nur bei Bedarf, optionale Praxisaufgabe) | Umgesetzt in `itemRenderer.js`; optionale Praxisaufgabe mit „Aufgabe erledigt"-Markierung |
+| Mini-Test-Ansage und Ergebnisreihenfolge | Umgesetzt: Ansage „10 Fragen · 10 Minuten · auf Englisch · keine Pause · Auflösung am Ende", Auswertung Ergebnis → Beobachtung → nächste Aktion → Detailübersicht |
+| Aktive Filter einzeln entfernbar | Umgesetzt: Filter-Chips mit Einzel-Entfernen in `quiz.js` |
+| Offene/abgelaufene Mini-Test-Versuche | Umgesetzt: Fortsetzen vs. Ergebnis-Aufruf, abgelaufene Versuche nicht als offen (`loadMiniExam`, `expired`) |
+| Persona-Abnahme (Jordan/Alex/Sam), Screenreader- und Sichtprüfung | Nicht automatisch prüfbar — E2E-Smoke (`npm run test:e2e`) deckt Hauptpfad ab; manuelle Abnahme steht aus |
+| Selective Fallakte-Ausweitung auf restlichen Fragenbestand | Teilweise: neue Inhalte aus `Salesforce-Content-Ausbau-final.xlsx` (434 Items) folgen dem Schema; flächendeckende redaktionelle Sichtung bleibt ein Content-Thema |
+
 ## 1. Zielbild und Umfang
 
 Der Trainer wird zur **Prüfungswerkstatt**: Ein konkreter Salesforce-Fall auf Englisch führt zu einer Entscheidung. Die Auflösung erklärt, welches fachliche oder sprachliche Detail entscheidend war. Ein neuer, anders formulierter Fall zeigt, ob die Lernenden diese Unterscheidung selbst anwenden können.
