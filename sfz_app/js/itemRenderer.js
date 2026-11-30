@@ -660,7 +660,7 @@ function renderQuestion(container, questionContent, opts, startTime, onAnswered,
     options.forEach((opt, idx) => {
       details.appendChild(el("p", { class: "option-explanation" }, [
         el("strong", { text: `${opt.correct ? "✓ " : "✗ "}${optionLetter(idx)}. ${opt.text}`, attrs: { lang: "en" } }),
-        document.createTextNode(" – " + opt.explanation)
+        ...(opt.explanation ? [document.createTextNode(" – " + opt.explanation)] : [])
       ]));
     });
     resolution.appendChild(details);

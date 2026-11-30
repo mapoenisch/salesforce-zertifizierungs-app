@@ -23,6 +23,32 @@ function formatQuestionCountLabel(count) {
   return `${count} Frage${count === 1 ? "" : "n"}`;
 }
 
+const FILTER_KEY_LABELS = {
+  certification: "Zertifizierung",
+  examDomainId: "Exam-Domain",
+  cefr: "CEFR",
+  format: "Format",
+  difficulty: "Schwierigkeit",
+  errorStatus: "Fehlerstatus"
+};
+
+const FILTER_VALUE_LABELS = {
+  certification: { both: "Beide Pfade", foundations: "Foundations", administrator: "Administrator" },
+  cefr: { both: "Beide", B1: "B1", B2: "B2" },
+  format: {
+    all: "Alle", vocabulary: "Vokabel im Kontext", definition: "Definitions-Matching",
+    question: "Szenario-Frage", "readingPassage": "Reading-Passage (alle)",
+    "readingPassage-single": "Reading-Passage (einteilig)", "readingPassage-multi": "Reading-Passage (mehrteilig)"
+  },
+  difficulty: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
+  errorStatus: { all: "Alle", wrong: "Nur zuletzt falsch", later: "Vorgemerkt", new: "Nur neue Inhalte" }
+};
+
+function filterValueLabel(key, value) {
+  if (key === "examDomainId") return domainMap().get(value)?.name || value;
+  return FILTER_VALUE_LABELS[key]?.[value] || value;
+}
+
 /** Berechnet verfügbare Aufgaben und konkrete Filterhinweise getrennt für Gezielt üben und Mini-Prüfung. */
 export function summarizeQuizPools(items, filters, domains, {
   progressById = state.progressByContentId,
@@ -156,7 +182,7 @@ export async function render(container, ctx) {
       el("h2", { text: "Mini-Prüfung", attrs: { id: "mode-exam-title" } }),
       el("p", {
         class: "mode-card-text",
-        text: `Bis zu ${MINI_EXAM_COUNT} Szenario- & Reading-Fragen in ${MINI_EXAM_SECONDS / 60} Min. — Auswertung erst am Ende.`
+        text: `${MINI_EXAM_COUNT} Fragen · ${MINI_EXAM_SECONDS / 60} Minuten · auf Englisch · keine Pause · Auflösung am Ende`
       }),
       examMeta,
       examBtn,
@@ -168,10 +194,12 @@ export async function render(container, ctx) {
 
   const filterCard = el("section", { class: "card quiz-filter-card", attrs: { "aria-labelledby": "quiz-filter-title" } });
   const filterCount = el("p", { class: "active-filter-count" });
+  const activeChips = el("div", { class: "active-filter-chips" });
   filterCard.appendChild(el("div", { class: "card-head-row" }, [
     el("h2", { text: "Filter", attrs: { id: "quiz-filter-title" } }),
     filterCount
   ]));
+  filterCard.appendChild(activeChips);
   filterCard.appendChild(el("p", {
     class: "filter-hint",
     text: "Exam-Domain = Prüfungsthema · CEFR = Englisch-Niveau (B1 Grundlagen, B2 komplexer)."
@@ -179,11 +207,31 @@ export async function render(container, ctx) {
   setup.appendChild(filterCard);
 
   function refreshFilterCount() {
-    const active = Object.keys(defaultFilters).filter((key) => filters[key] !== defaultFilters[key]).length;
-    filterCount.textContent = active === 0
+    const activeKeys = Object.keys(defaultFilters).filter((key) => filters[key] !== defaultFilters[key]);
+    filterCount.textContent = activeKeys.length === 0
       ? "Keine Filter aktiv"
-      : `${active} Filter aktiv`;
-    filterCount.classList.toggle("active-filter-count-on", active > 0);
+      : `${activeKeys.length} Filter aktiv`;
+    filterCount.classList.toggle("active-filter-count-on", activeKeys.length > 0);
+
+    clear(activeChips);
+    for (const key of activeKeys) {
+      const chip = el("span", { class: "filter-chip" });
+      chip.appendChild(el("span", { text: `${FILTER_KEY_LABELS[key]}: ${filterValueLabel(key, filters[key])}` }));
+      const removeBtn = el("button", {
+        class: "filter-chip-remove",
+        text: "×",
+        attrs: { type: "button", "aria-label": `Filter ${FILTER_KEY_LABELS[key]} entfernen` }
+      });
+      removeBtn.addEventListener("click", () => {
+        filters[key] = defaultFilters[key];
+        syncPresetChips();
+        syncFiltersUI();
+        updateCountStatus();
+      });
+      chip.appendChild(removeBtn);
+      activeChips.appendChild(chip);
+    }
+    activeChips.hidden = activeKeys.length === 0;
   }
 
   const status = el("p", { class: "quiz-setup-status", attrs: { role: "status" } });

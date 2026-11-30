@@ -108,11 +108,11 @@ Der Lernpfad lässt sich jederzeit in den Einstellungen wechseln, ohne dass bere
 
 ## 4. Funktionsweise und Bereiche der App
 
-### Dashboard
+### Heute (Dashboard)
 
 Startseite mit direktem Zugriff auf die wichtigste Aktion. Zeigt:
 
-- **"Heutige Einheit starten"** als Hauptaktion, inklusive Anzahl fälliger Wiederholungen.
+- Eine zustandsabhängige Hauptaktion: „Einheit fortsetzen“, „Ersten Fall starten“, „Neuen Fall üben“ oder „Heutige Einheit starten (N fällig)“.
 - Fällige Wiederholungen im Überblick.
 - Wochen-Soll vs. Wochen-Ist (neue Vokabeln, Wiederholungen, Reading-Übungen) für die laufende der 12 Wochen.
 - Aktuellen Monatsmeilenstein (Monat 1–3).
@@ -137,11 +137,11 @@ Eine Einheit läuft in Runden ab: Nach jeder Runde kann man freiwillig weiterler
 Zwei Modi für gezieltes Üben abseits der Tageseinheit:
 
 - **Freies Üben**: beliebig viele Fragen/Übungen nacheinander, mit umfangreichen Filtern (siehe unten) und der Option, einzelne Inhalte als "später wiederholen" zu markieren.
-- **Mini-Prüfung**: Bis zu zehn Szenariofragen oder Reading-Passagen, nach Exam-Gewichten aus dem Filterpool zusammengestellt. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Prüfung unterbrechen**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
+- **Mini-Prüfung**: Ansage vor dem Start „10 Fragen · 10 Minuten · auf Englisch · keine Pause · Auflösung am Ende". Bis zu zehn Szenariofragen oder Reading-Passagen, nach Exam-Gewichten aus dem Filterpool zusammengestellt. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Prüfung unterbrechen**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
 
 Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Mini-Prüfungen speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
-**Filteroptionen** im Frage- und Prüfungsmodus sowie im Glossar:
+**Filteroptionen** im Üben-&-Testen-Modus sowie im Glossar. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
 
 - Zertifizierung (bei Lernpfad "Administrator inkl. Foundations": Beide / nur Foundations / nur Administrator)
 - Exam-Domain
@@ -293,7 +293,7 @@ salesforce_zertifizierungs_app/
 │   ├── weeklyPlan.js           12-Wochen-Soll/Ist-Berechnung
 │   ├── exportImport.js         JSON-Export/-Import, Reset
 │   ├── utils.js                Geteilte Hilfsfunktionen
-│   └── views/                  Dashboard, Lernen, Prüfung, Glossar, Prüfungsenglisch, Fortschritt, Einstellungen, Onboarding
+│   └── views/                  Heute, Lernen, Üben & Testen, Glossar, Prüfungsenglisch, Fortschritt, Einstellungen, Onboarding
 └── data/
     ├── vocabulary.json
     ├── definitions.json

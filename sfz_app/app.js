@@ -23,9 +23,9 @@ const routes = {
 };
 
 const navLabels = {
-  "#/dashboard": "Dashboard",
+  "#/dashboard": "Heute",
   "#/learn": "Lernen",
-  "#/quiz": "Prüfung",
+  "#/quiz": "Üben & Testen",
   "#/glossary": "Glossar",
   "#/progress": "Fortschritt"
 };

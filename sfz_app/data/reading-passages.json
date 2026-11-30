@@ -4689,5 +4689,1319 @@
     ],
     "germanExplanation": "Manche Dashboard-Komponenten benötigen gruppierte/summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+  },
+  {
+    "id": "read-adm-exp-a1",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "An open-case report uses filters 1 = High priority, 2 = Critical priority, 3 = EMEA. The director needs counts by owner and a weekly email only when at least 40 cases match.",
+    "scenarioDe": "Ein Bericht nutzt Filter 1 = hohe Priorität, 2 = kritisch, 3 = EMEA. Die Leitung braucht Fallzahlen je Bearbeiter und eine wöchentliche E-Mail nur ab 40 Fällen.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a1-q1",
+        "type": "single-choice",
+        "text": "Which logic returns only High or Critical cases from EMEA?",
+        "questionTextDe": "Welche Logik zeigt nur Fälle aus EMEA mit hoher oder kritischer Priorität?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 AND 2 AND 3",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "(1 AND 3) OR 2",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "(1 OR 2) AND 3",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "1 OR (2 AND 3)",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a1-q2",
+        "type": "multiple-select",
+        "text": "Which two changes meet the breakdown and notification needs? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen liefern Aufschlüsselung und Benachrichtigung? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Group by Case Owner",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Sort by owner with no grouping",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Use conditional highlighting instead of an email subscription",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Set a weekly subscription with Record Count ≥ 40",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a1-q3",
+        "type": "single-choice",
+        "text": "How can a reviewer see the total without scrolling through cases?",
+        "questionTextDe": "Wie prüft man die Gesamtzahl ohne Scrollen durch alle Fälle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hide Detail Rows and retain Grand Total",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Switch the date range to All Time",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Hide Grand Total and sort by priority",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Remove the report filters",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "only",
+      "EMEA",
+      "by owner",
+      "at least 40",
+      "total",
+      "without scrolling"
+    ],
+    "germanExplanation": "EMEA muss für beide Prioritäten gelten. Gruppierung zählt je Bearbeiter. Die Abo-Bedingung steuert den Versand. Ausblenden der Detailzeilen lässt die Gesamtsumme sichtbar.",
+    "source": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&type=5 ; https://help.salesforce.com/s/articleView?id=reports_subscribe_lex.htm&type=5"
+  },
+  {
+    "id": "read-adm-exp-a2",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Inspection records are private. Reviewers have object read permission. They need read-only access to certified-supplier inspections, but not Risk Notes. The admin also needs to identify recent Setup changes.",
+    "scenarioDe": "Inspektionen sind privat. Die Prüfgruppe darf das Objekt lesen und braucht Lesezugriff auf Inspektionen zertifizierter Lieferanten, aber nicht auf Risk Notes. Der Admin muss Setup-Änderungen nachvollziehen.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a2-q1",
+        "type": "multiple-select",
+        "text": "Which two controls meet the record- and field-access requirements? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen erfüllen die Anforderungen an Datensatz- und Feldzugriff? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ensure none of the reviewers’ assignments grants field read access to Risk Notes",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Remove Risk Notes from the page layout only",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Make Inspection public read-only",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Share qualifying records read-only with the reviewer group using criteria-based sharing",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a2-q2",
+        "type": "single-choice",
+        "text": "Why does adding a permission set without the Risk Notes grant not hide the field if an existing set grants it?",
+        "questionTextDe": "Warum verbirgt ein neues Permission Set ohne Feldfreigabe Risk Notes nicht, wenn ein bestehendes Set Zugriff gewährt?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sharing rules grant access to all fields",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Field permissions affect only page layouts",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "The newest set replaces every old assignment",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "The existing grant still applies",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a2-q3",
+        "type": "single-choice",
+        "text": "Which tool shows recent administrative configuration changes?",
+        "questionTextDe": "Welches Werkzeug zeigt kürzliche Konfigurationsänderungen des Admins?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Login History",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Setup Audit Trail",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Session Management",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Field History Tracking",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "certified suppliers",
+      "not Risk Notes",
+      "existing set grants it",
+      "configuration changes"
+    ],
+    "germanExplanation": "Sharing gibt Datensätze frei; Feldsicherheit schützt Risk Notes. Zusätzliche Berechtigungszuweisungen entziehen bestehende Rechte nicht. Der Setup Audit Trail erfasst Änderungen der Konfiguration.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_configure_user_access-hoc"
+  },
+  {
+    "id": "read-adm-exp-a3",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Loan requests should show the current category of a related asset without copying it. A review panel appears only at status Exception. Only the Operations app should use the new page.",
+    "scenarioDe": "Leihanfragen sollen die aktuelle Kategorie der verknüpften Anlage ohne Kopie anzeigen. Der Prüfbereich erscheint nur im Status Exception. Nur Operations soll die neue Seite erhalten.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a3-q1",
+        "type": "single-choice",
+        "text": "Which field design displays the current related category?",
+        "questionTextDe": "Welches Feld zeigt die aktuelle verknüpfte Kategorie?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A cross-object formula referencing the asset category",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "A one-time text import",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "An auto-number field",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "A roll-up counting requests",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a3-q2",
+        "type": "multiple-select",
+        "text": "Which two settings meet the panel and app requirements? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen erfüllen die Anforderungen an Prüfbereich und App? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Enable field history tracking",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Set the new page as the organization-wide default",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Filter component visibility by Status = Exception",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Activate the page for the Operations app",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a3-q3",
+        "type": "single-choice",
+        "text": "Which control also keeps a sensitive field inaccessible in reports?",
+        "questionTextDe": "Welche Einstellung schützt ein sensibles Feld auch in Berichten?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Removing the field from the compact layout",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Using a read-only layout",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Field-Level Security",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Hiding a Lightning component",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      }
+    ],
+    "signalWordAnalysis": [
+      "current",
+      "without copying",
+      "only at Exception",
+      "only Operations",
+      "inaccessible in reports"
+    ],
+    "germanExplanation": "Die Formel liest den aktuellen Wert des verknüpften Datensatzes. Sichtbarkeitsfilter steuern die Komponente; die Aktivierung steuert die App-Zuweisung. Ausblenden auf einer Seite ersetzt keine Feldsicherheit.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage"
+  },
+  {
+    "id": "read-adm-exp-a4",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "When an inspection changes to Failed, Salesforce must set a field before save and create a follow-up task. Editing a comment on an already Failed inspection must not create another task.",
+    "scenarioDe": "Beim Wechsel zu Failed setzt Salesforce vor dem Speichern ein Feld und erstellt eine Folgeaufgabe. Eine Kommentaränderung im unveränderten Status darf keine neue Aufgabe erzeugen.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a4-q1",
+        "type": "single-choice",
+        "text": "Which flow configuration updates the triggering record before save?",
+        "questionTextDe": "Welche Flow-Konfiguration aktualisiert den auslösenden Datensatz vor dem Speichern?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A nightly scheduled flow",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "An after-save flow that saves it again",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Before-save Fast Field Updates",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "A manually launched screen flow",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a4-q2",
+        "type": "multiple-select",
+        "text": "Which two settings create the task only on the status transition? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen erstellen die Aufgabe nur beim Statuswechsel? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Run on update only when the record newly meets Status = Failed",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Run on every edit while Failed",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Use before-save Assignment to insert the task",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Use after-save Create Records for the task",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a4-q3",
+        "type": "single-choice",
+        "text": "Which test pair best verifies the transition logic?",
+        "questionTextDe": "Welches Testpaar prüft die Übergangslogik am besten?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Passed to Failed versus a comment-only edit on an already Failed inspection",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "The unchanged record on two page layouts",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Two records with identical names",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Desktop versus mobile",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      }
+    ],
+    "signalWordAnalysis": [
+      "triggering record",
+      "before save",
+      "create a task",
+      "transition",
+      "test pair",
+      "transition"
+    ],
+    "germanExplanation": "Fast Field Updates aktualisiert das auslösende Objekt im Speichervorgang. After-Save kann andere Datensätze anlegen. Die Startbedingung erkennt den Übergang. Statuswechsel und unveränderter Status sind der Positiv- und Negativfall.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow"
+  },
+  {
+    "id": "read-adm-exp-a5",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A team holds recurring partner webinars. People can register or attend multiple events. On a resulting deal the rep must identify the evaluator and decision maker.",
+    "scenarioDe": "Ein Team hält wiederkehrende Webinare ab. Personen können sich für mehrere Veranstaltungen anmelden und teilnehmen. Beim Deal werden Prüfer und Entscheider festgehalten.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a5-q1",
+        "type": "multiple-select",
+        "text": "Which two choices track participation separately per event? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen erfassen die Teilnahme getrennt je Veranstaltung? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Create a duplicate Lead for every attendance",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Store only the latest status on Contact",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Use a Campaign for each webinar",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Use Registered and Attended as Campaign Member Status values",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a5-q2",
+        "type": "single-choice",
+        "text": "Where should the rep capture the buying roles?",
+        "questionTextDe": "Wo erfasst der Vertrieb die Kaufrollen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lead Assignment Rules",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Account Industry",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Campaign Member Status",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Opportunity Contact Roles",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "separately per event",
+      "buying roles",
+      "deal"
+    ],
+    "germanExplanation": "Kampagne und Mitgliedsstatus bilden die Teilnahme pro Veranstaltung ab. Contact Roles beschreiben die Kontakte je konkretem Deal.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications"
+  },
+  {
+    "id": "read-adm-exp-a6",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Email-to-Case receives hardware requests. New cases must go to the Hardware queue. Open cases must be escalated after a time limit. Customers should get an initial acknowledgment.",
+    "scenarioDe": "Hardwareanfragen kommen per Email-to-Case. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden erhalten eine Bestätigung.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a6-q1",
+        "type": "multiple-select",
+        "text": "Which two rules handle initial routing and overdue escalation? (Choose two.)",
+        "questionTextDe": "Welche zwei Regeln steuern Zuweisung und spätere Eskalation? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lead Assignment Rule",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Case Assignment Rule",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Case Auto-Response Rule",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Case Escalation Rule",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a6-q2",
+        "type": "single-choice",
+        "text": "Which rule sends the initial acknowledgment using a matching template?",
+        "questionTextDe": "Welche Regel sendet die Eingangsbestätigung mit passender Vorlage?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Duplicate Rule",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Case Assignment Rule",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Case Auto-Response Rule",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Case Escalation Rule",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "routing",
+      "overdue",
+      "initial acknowledgment",
+      "template"
+    ],
+    "germanExplanation": "Zuweisung bestimmt den Besitzer; Eskalation reagiert auf das Fallalter. Die Auto-Response Rule sendet die passende Eingangsbestätigung.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/prep-for-service-and-support-applications"
+  },
+  {
+    "id": "read-adm-exp-a7",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A Chatter support group should be discoverable by nonmembers, but only members may read its posts. Eligible users should see Case Priority changes in the record feed.",
+    "scenarioDe": "Nichtmitglieder sollen die Chatter-Gruppe finden, aber keine Beiträge lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a7-q1",
+        "type": "single-choice",
+        "text": "Which Chatter group visibility fits?",
+        "questionTextDe": "Welche Chatter-Gruppensichtbarkeit passt?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Private",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Public",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Unlisted",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Broadcast-only as a visibility setting",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-adm-exp-a7-q2",
+        "type": "multiple-select",
+        "text": "Which two settings put Priority changes in the Case record feed? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen zeigen Prioritätsänderungen im Case-Feed? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Enable only Field History Tracking",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Select Priority as a tracked field",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Make the group Public",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Enable Feed Tracking for Case",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      }
+    ],
+    "signalWordAnalysis": [
+      "discoverable",
+      "only members read",
+      "record feed",
+      "Priority"
+    ],
+    "germanExplanation": "Private Gruppen sind auffindbar; Unlisted-Gruppen regulär nicht. Feed Tracking am Objekt aktivieren und Priority als Feld auswählen.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile"
+  },
+  {
+    "id": "read-adm-exp-a8",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A returns agent should answer policy questions and hand off discretionary exceptions. In testing it invokes the standard return action even for exceptions.",
+    "scenarioDe": "Ein Agent beantwortet Rückgabefragen und soll Kulanzanfragen übergeben. Im Test führt er auch bei Ausnahmen die Standardaktion aus.",
+    "questions": [
+      {
+        "id": "read-adm-exp-a8-q1",
+        "type": "multiple-select",
+        "text": "Which two actions improve selection and verify behavior before activation? (Choose two.)",
+        "questionTextDe": "Welche zwei Schritte verbessern und überprüfen die Aktionsauswahl vor Aktivierung? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Test representative standard and exception requests in the builder preview",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Add actions without updating instructions",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Grant Modify All Data",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Clarify instructions and action descriptions for both scenarios",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-adm-exp-a8-q2",
+        "type": "single-choice",
+        "text": "Which test result proves that the exception boundary works?",
+        "questionTextDe": "Welches Testergebnis belegt die korrekte Behandlung von Ausnahmen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both requests use the same action with different wording",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Both requests receive equally short replies",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "A standard return uses the standard action and an exception is handed off without it",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Exceptions work only with admin rights",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      }
+    ],
+    "signalWordAnalysis": [
+      "wrong action",
+      "before activation",
+      "test result",
+      "exception boundary"
+    ],
+    "germanExplanation": "Präzisere Instruktionen und Tests beider Fälle zeigen, ob die Auswahl passt. Entscheidend sind die tatsächliche Aktion und Weitergabe.",
+    "source": "https://admin.salesforce.com/blog/2026/what-the-salesforce-certified-platform-administrator-exam-update-means-for-admins"
+  },
+  {
+    "id": "read-fnd-exp-f1",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A distributor needs to track deals, handle cases, train new hires, and find a packaged scheduling extension.",
+    "scenarioDe": "Ein Händler möchte Verkaufschancen und Servicefälle erfassen, Personal einarbeiten und eine fertige Terminplanungs-App finden.",
+    "questions": [
+      {
+        "id": "read-fnd-exp-f1-q1",
+        "type": "multiple-select",
+        "text": "Which two products fit deal tracking and case management? (Choose two.)",
+        "questionTextDe": "Welche zwei Produkte passen zu Verkaufschancen und Fallbearbeitung? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tableau for case ownership",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Service Cloud for cases",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Sales Cloud for deals",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Marketing Cloud for cases",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f1-q2",
+        "type": "single-choice",
+        "text": "Where should new hires look for official guided practice?",
+        "questionTextDe": "Wo findet neues Personal offizielle angeleitete Übungen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trailhead modules and projects",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Salesforce Trust",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Setup Audit Trail",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Credential Verification",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f1-q3",
+        "type": "single-choice",
+        "text": "Where should the team look for a packaged extension?",
+        "questionTextDe": "Wo findet das Team eine fertige Erweiterung?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust release calendar",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Role Hierarchy",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Salesforce marketplace listings",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Recycle Bin",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "deals",
+      "cases",
+      "official guided practice",
+      "packaged extension"
+    ],
+    "germanExplanation": "Sales Cloud deckt Deals ab, Service Cloud die Fallbearbeitung. Trailhead bietet Praxisübungen; die Zertifikatsprüfung bestätigt Nachweise. Der Salesforce-Marktplatz listet installierbare Erweiterungen.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate"
+  },
+  {
+    "id": "read-fnd-exp-f2",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Lina opens Sales instead of Service. She needs to switch apps, locate an account and its contacts, and change her own time zone.",
+    "scenarioDe": "Lina öffnet Sales statt Service. Sie muss die App wechseln, einen Account und die Kontakte finden und ihre Zeitzone ändern.",
+    "questions": [
+      {
+        "id": "read-fnd-exp-f2-q1",
+        "type": "single-choice",
+        "text": "How should Lina switch apps if both are available to her?",
+        "questionTextDe": "Wie wechselt Lina die App, wenn ihr beide zur Verfügung stehen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Change the company default",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Edit the Account layout",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Use the App Launcher",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Change her language",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f2-q2",
+        "type": "multiple-select",
+        "text": "Which two steps find the account and its linked contacts? (Choose two.)",
+        "questionTextDe": "Welche zwei Schritte finden Account und Kontakte? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Open the account’s Contacts related list",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Search the account name using Global Search",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Search Setup Quick Find for the customer",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Change the navigation language",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f2-q3",
+        "type": "single-choice",
+        "text": "Where should Lina change only her own time zone?",
+        "questionTextDe": "Wo ändert Lina nur ihre eigene Zeitzone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The account’s Related tab",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Personal Settings from the profile menu",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Company Information",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "App Manager",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "both apps available",
+      "account name",
+      "linked contacts",
+      "only her own"
+    ],
+    "germanExplanation": "Der App Launcher öffnet eine verfügbare App. Global Search findet den Account; die Kontaktliste zeigt die Verknüpfungen. Persönliche Einstellungen ändern keine Vorgaben der Organisation.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+  },
+  {
+    "id": "read-fnd-exp-f3",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A training provider sells workshops to companies. It tracks companies, coordinators and potential deals or renewals separately. Confirmed deal amounts must not be negative.",
+    "scenarioDe": "Ein Schulungsanbieter erfasst Unternehmen, Ansprechpartner und potenzielle Geschäfte getrennt. Bestätigte Geschäfte dürfen keinen negativen Betrag haben.",
+    "questions": [
+      {
+        "id": "read-fnd-exp-f3-q1",
+        "type": "multiple-select",
+        "text": "Which two records represent the company and named coordinator? (Choose two.)",
+        "questionTextDe": "Welche zwei Datensätze bilden Unternehmen und Ansprechperson ab? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "A Case for the company",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "An Opportunity instead of a Contact",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "A Contact linked to the Account",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "An Account for the company",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f3-q2",
+        "type": "single-choice",
+        "text": "Where should separate potential sales and renewals be tracked?",
+        "questionTextDe": "Wo werden separate Verkaufschancen und Verlängerungen erfasst?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Case comments",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "A Contact per sale",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "A replacement Account every year",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Separate Opportunities linked to the same Account",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f3-q3",
+        "type": "single-choice",
+        "text": "What can prevent saving a confirmed deal with a negative amount?",
+        "questionTextDe": "Was verhindert das Speichern eines bestätigten Geschäfts mit negativem Betrag?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A page layout section",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "A Validation Rule",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "A report filter",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "A dashboard refresh",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      }
+    ],
+    "signalWordAnalysis": [
+      "company",
+      "coordinator",
+      "separate",
+      "same company",
+      "prevent saving",
+      "negative"
+    ],
+    "germanExplanation": "Account steht für das Unternehmen, Contact für die Person. Ein Account kann mehrere Opportunities haben. Die Validierungsregel verhindert das Speichern unzulässiger Werte.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+  },
+  {
+    "id": "read-fnd-exp-f4",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "The manager needs current-quarter totals of open opportunities by owner. A rep changes an amount during the meeting, but the dashboard still displays earlier totals.",
+    "scenarioDe": "Die Leitung braucht Summen offener Opportunities je Bearbeiter im aktuellen Quartal. Nach einer Betragsänderung zeigt das Dashboard alte Werte.",
+    "questions": [
+      {
+        "id": "read-fnd-exp-f4-q1",
+        "type": "multiple-select",
+        "text": "Which two report changes produce the requested breakdown? (Choose two.)",
+        "questionTextDe": "Welche zwei Berichtsänderungen liefern die Aufschlüsselung? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Group rows by Opportunity Owner",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Sort by Opportunity Name only",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Filter Close Date to the current quarter",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Duplicate the dashboard component",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-fnd-exp-f4-q2",
+        "type": "single-choice",
+        "text": "What should the viewer try first to update the displayed totals?",
+        "questionTextDe": "Was sollte der Betrachter zuerst tun, um die Summen zu aktualisieren?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Change the Opportunity Record Type",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Recreate the source report",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "Export the dashboard as an image",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Use Dashboard Refresh",
+            "correct": true,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f4-q3",
+        "type": "single-choice",
+        "text": "Where can the rep inspect the individual records behind the metric?",
+        "questionTextDe": "Wo kann der Mitarbeiter die Datensätze hinter der Kennzahl prüfen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The underlying report, if accessible",
+            "correct": true,
+            "explanation": ""
+          },
+          {
+            "id": "b",
+            "text": "Dashboard folder sharing",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "c",
+            "text": "App Launcher",
+            "correct": false,
+            "explanation": ""
+          },
+          {
+            "id": "d",
+            "text": "Dashboard Properties",
+            "correct": false,
+            "explanation": ""
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "current quarter",
+      "by owner",
+      "update displayed totals",
+      "individual records"
+    ],
+    "germanExplanation": "Datumsfilter begrenzt den Zeitraum; Gruppierung fasst je Bearbeiter zusammen. Ein Refresh lädt die Dashboard-Komponenten neu. Der Quellbericht enthält einzelne Zeilen, sofern Zugriff besteht.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
   }
 ]

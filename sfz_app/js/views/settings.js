@@ -40,7 +40,7 @@ export async function render(container, ctx) {
   const pathStatus = el("p", { class: "item-hint settings-goal-status", attrs: { role: "status" } });
   const toDashBtn = el("button", {
     class: "secondary-btn",
-    text: "Zum Dashboard",
+    text: "Zu Heute",
     attrs: { type: "button", hidden: "" },
     on: { click: () => ctx.navigate("#/dashboard") }
   });
