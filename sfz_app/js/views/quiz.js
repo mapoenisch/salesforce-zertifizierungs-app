@@ -935,10 +935,13 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
       heading,
       metaLabel ? el("p", { class: "fallakte-source", text: metaLabel }) : null
     ]));
-    if (q.scenario) card.appendChild(el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } }));
-    card.appendChild(el("p", { class: "fallakte-question", text: q.questionText || q.text, attrs: { lang: "en" } }));
+    const brief = el("div", { class: "fallakte-brief" }, [
+      q.scenario ? el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } }) : null,
+      el("p", { class: "fallakte-question", text: q.questionText || q.text, attrs: { lang: "en" } })
+    ]);
+    const response = el("div", { class: "fallakte-response" });
     const multi = q.type === "multiple-select";
-    if (multi) card.appendChild(el("p", { class: "item-hint", text: "Wähle alle zutreffenden Antworten." }));
+    if (multi) response.appendChild(el("p", { class: "item-hint", text: "Wähle alle zutreffenden Antworten." }));
 
     const instanceName = `exam-q-${current}`;
     const fieldset = el("fieldset", { class: "fall-options" }, [
@@ -980,7 +983,8 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
         el("span", { class: "fall-option-text", text: option.text, attrs: { lang: "en" } })
       ]));
     });
-    card.appendChild(fieldset);
+    response.appendChild(fieldset);
+    card.appendChild(el("div", { class: "fallakte-layout" }, [brief, response]));
     qHost.replaceChildren(card);
     const isLast = current === examQuestions.length - 1;
     prev.disabled = current === 0;
