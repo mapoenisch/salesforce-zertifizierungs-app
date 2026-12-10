@@ -801,12 +801,23 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
   wrap.appendChild(el("div", { class: "fallakte-layout" }, [brief, questionHost]));
   container.appendChild(wrap);
 
+  // Bei genau einer Teilfrage gehören deren Signalwörter mit zur Passage.
+  // Abschlussbereich und Teilfrage-Auswertung müssen daher dasselbe Muster setzen,
+  // sonst entfernt die Auswertung die Markierungen der Teilfrage wieder.
+  const passageSignalAnalysis = questions.length === 1
+    ? [...(content.signalWordAnalysis || []), ...(questions[0]?.signalWordAnalysis || [])]
+    : content.signalWordAnalysis;
+
+  function revealSignals(analysis) {
+    revealScenarioSignals(questions.length === 1 ? passageSignalAnalysis : analysis);
+  }
+
   function next() {
     if (index >= questions.length) {
       const allCorrect = results.every(Boolean);
       clear(questionHost);
       questionHost.hidden = true;
-      revealScenarioSignals(content.signalWordAnalysis);
+      revealSignals(content.signalWordAnalysis);
       const panel = el("div", { class: "fall-resolution" });
       panel.appendChild(el("p", {
         class: allCorrect ? "result-correct" : "result-incorrect",
@@ -838,9 +849,7 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
       disclaimerAlreadyShown: true,
       skipConfidence: true,
       embedded: true,
-      revealScenarioSignals: (analysis) => revealScenarioSignals(questions.length === 1
-        ? [...(content.signalWordAnalysis || []), ...(analysis || [])]
-        : analysis),
+      revealScenarioSignals: revealSignals,
       subIndex: index,
       subTotal: questions.length
     }, elapsed, (result) => {
