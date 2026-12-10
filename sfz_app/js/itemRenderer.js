@@ -425,6 +425,36 @@ function optionLetter(idx) {
   return String.fromCharCode(65 + idx);
 }
 
+function signalWordPattern(analysis = []) {
+  const phrases = new Set();
+  for (const note of analysis) {
+    // Verwende ausformulierte Zitate aus den Lerninhalten. Manche kurze
+    // Sprachhinweise bestehen nur aus dem englischen Ausdruck selbst.
+    const quotes = [...note.matchAll(/"([^"]+)"|„([^“]+)“|“([^”]+)”|‘([^’]+)’|(?<!\p{L})'(.+?)'(?!\p{L})/gu)];
+    for (const quote of quotes) phrases.add(quote.slice(1).find(Boolean));
+    if (!quotes.length) phrases.add(note.trim());
+  }
+  const alternatives = [...phrases].filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return alternatives.length
+    ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join("|")})(?![\\p{L}\\p{N}])`, "giu")
+    : null;
+}
+
+function renderSignalMarks(target, text, pattern) {
+  if (!pattern) return;
+  const matches = [...text.matchAll(pattern)];
+  if (!matches.length) return;
+  let end = 0;
+  const parts = [];
+  for (const match of matches) {
+    parts.push(text.slice(end, match.index), el("mark", { class: "fall-signal-mark", text: match[0] }));
+    end = match.index + match[0].length;
+  }
+  target.replaceChildren(...parts, text.slice(end));
+}
+
 function renderInteractiveScenario(parent, text) {
   const scenarioEl = el("p", { class: "item-scenario", text, attrs: { lang: "en" } });
   const bar = el("div", { class: "scenario-highlight-bar" });
@@ -440,16 +470,22 @@ function renderInteractiveScenario(parent, text) {
   });
 
   let active = false;
+  let pattern = null;
   const markedIndices = new Set();
 
   function renderTokens() {
-    clear(scenarioEl);
     if (!active) {
       scenarioEl.textContent = text;
+      renderSignalMarks(scenarioEl, text, pattern);
       return;
     }
+    clear(scenarioEl);
+    const matches = pattern ? [...text.matchAll(pattern)] : [];
+    let offset = 0;
     const parts = text.split(/(\s+)/);
     parts.forEach((part, idx) => {
+      const start = offset;
+      offset += part.length;
       if (!part) return;
       if (/^\s+$/.test(part)) {
         scenarioEl.appendChild(document.createTextNode(part));
@@ -461,6 +497,9 @@ function renderInteractiveScenario(parent, text) {
         text: part,
         attrs: { type: "button", "aria-pressed": String(isMarked), lang: "en" }
       });
+      if (matches.some((match) => match.index < offset && match.index + match[0].length > start)) {
+        tokenBtn.classList.add("fall-signal-mark");
+      }
       tokenBtn.addEventListener("click", () => {
         if (markedIndices.has(idx)) markedIndices.delete(idx);
         else markedIndices.add(idx);
@@ -482,6 +521,10 @@ function renderInteractiveScenario(parent, text) {
 
   bar.append(toggleBtn, hint);
   parent.append(scenarioEl, bar);
+  return (analysis) => {
+    pattern = signalWordPattern(analysis);
+    renderTokens();
+  };
 }
 
 function renderQuestion(container, questionContent, opts, elapsed, onAnswered, draft) {
@@ -489,30 +532,36 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
   const instanceName = `fall-q-${fallakteCounter}`;
   const isMulti = questionContent.type === "multiple-select";
   const card = el("div", { class: opts.embedded ? "passage-subquestion fallakte-embedded" : "fallakte" });
+  const brief = opts.embedded ? card : el("div", { class: "fallakte-brief" });
+  const response = opts.embedded ? card : el("div", { class: "fallakte-response" });
+  let revealScenarioSignals = opts.revealScenarioSignals;
 
   if (!opts.embedded) {
     const domain = domainMap().get(questionContent.examDomainId);
     const sourceParts = [domain?.name, questionContent.cefr ? `CEFR ${questionContent.cefr}` : ""].filter(Boolean);
     card.appendChild(el("header", { class: "fallakte-head" }, [
-      el("h2", { class: "fallakte-step", text: "Szenario-Frage" }),
+      el("h2", { class: "fallakte-step", text: "Szenariofrage" }),
       sourceParts.length ? el("p", { class: "fallakte-source", text: sourceParts.join(" · ") }) : null
     ]));
+    card.appendChild(el("div", { class: "fallakte-layout" }, [brief, response]));
   } else {
     const headingText = opts.subTotal > 1 ? `Teilfrage ${opts.subIndex + 1} von ${opts.subTotal}` : "Szenario-Frage";
     card.appendChild(el("h3", { class: "fallakte-heading", text: headingText }));
   }
 
   if (!opts.disclaimerAlreadyShown) {
-    card.appendChild(disclaimerNote());
     if (questionContent.scenario) {
-      renderInteractiveScenario(card, questionContent.scenario);
+      revealScenarioSignals = renderInteractiveScenario(brief, questionContent.scenario);
     }
   }
-  card.appendChild(el("p", {
+  const questionText = questionContent.questionText || questionContent.text;
+  const question = el("p", {
     class: "fallakte-question",
-    text: questionContent.questionText || questionContent.text,
+    text: questionText,
     attrs: { lang: "en" }
-  }));
+  });
+  brief.appendChild(question);
+  if (!opts.disclaimerAlreadyShown) brief.appendChild(disclaimerNote());
 
   if (questionContent.questionTextDe) {
     const deText = el("p", {
@@ -536,11 +585,11 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
       );
       deToggle.setAttribute("aria-expanded", String(show));
     });
-    card.append(deToggle, deText);
+    brief.append(deToggle, deText);
   }
 
   if (isMulti) {
-    card.appendChild(el("p", { class: "item-hint", text: "Mehrfachauswahl möglich — wähle alle zutreffenden Antworten." }));
+    response.appendChild(el("p", { class: "item-hint", text: "Mehrfachauswahl möglich — wähle alle zutreffenden Antworten." }));
   }
 
   const fieldset = el("fieldset", { class: "fall-options" }, [
@@ -588,8 +637,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
     fieldset.appendChild(row);
     return { input, row, opt };
   });
-  card.appendChild(fieldset);
-  card.appendChild(error);
+  response.append(fieldset, error);
 
   const submitBtn = el("button", {
     class: "primary-btn fall-check-btn",
@@ -599,7 +647,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
   submitBtn.disabled = selected.size === 0;
   const actionsWrap = el("div", { class: "fall-actions" }, [submitBtn]);
   submitBtn.addEventListener("click", () => submit());
-  card.appendChild(actionsWrap);
+  response.appendChild(actionsWrap);
 
   const shortcutScope = card;
   bindItemShortcuts(shortcutScope, () => ({
@@ -629,6 +677,8 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
     answered = true;
     error.hidden = true;
     actionsWrap.hidden = true;
+    renderSignalMarks(question, questionText, signalWordPattern(questionContent.signalWordAnalysis));
+    revealScenarioSignals?.(questionContent.signalWordAnalysis);
 
     const correctIds = new Set(options.filter((o) => o.correct).map((o) => o.id));
     const correct =
@@ -717,15 +767,19 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
 // ---------- Reading-Passage (Szenario + eine oder mehrere Fragen nacheinander) ----------
 
 function renderReadingPassage(container, content, item, elapsed, onAnswered, draft) {
-  const wrap = el("div", { class: "item-card" });
-  wrap.appendChild(el("h2", { class: "item-title", text: "Szenario lesen und beantworten" }));
-  const meta = renderItemMetaPills(content);
-  if (meta) wrap.appendChild(meta);
-  wrap.appendChild(disclaimerNote());
-  renderInteractiveScenario(wrap, content.scenario);
+  const wrap = el("div", { class: "fallakte" });
+  const domain = domainMap().get(content.examDomainId);
+  const source = [domain?.name, content.cefr ? `CEFR ${content.cefr}` : ""].filter(Boolean).join(" · ");
+  wrap.appendChild(el("header", { class: "fallakte-head" }, [
+    el("h2", { class: "fallakte-step", text: "Lesepassage" }),
+    source ? el("p", { class: "fallakte-source", text: source }) : null
+  ]));
+  const brief = el("div", { class: "fallakte-brief" });
+  const revealScenarioSignals = renderInteractiveScenario(brief, content.scenario);
+  brief.appendChild(disclaimerNote());
 
   const recapList = el("ul", { class: "passage-recap", attrs: { hidden: "", "aria-live": "polite" } });
-  wrap.appendChild(recapList);
+  brief.appendChild(recapList);
 
   const questions = content.questions || [];
   const results = Array.isArray(draft.data.results)
@@ -743,15 +797,28 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
   }
   results.forEach(appendRecap);
 
-  const questionHost = el("div", { class: "passage-question-host" });
-  wrap.appendChild(questionHost);
+  const questionHost = el("div", { class: "passage-question-host fallakte-response" });
+  wrap.appendChild(el("div", { class: "fallakte-layout" }, [brief, questionHost]));
   container.appendChild(wrap);
+
+  // Bei genau einer Teilfrage gehören deren Signalwörter mit zur Passage.
+  // Abschlussbereich und Teilfrage-Auswertung müssen daher dasselbe Muster setzen,
+  // sonst entfernt die Auswertung die Markierungen der Teilfrage wieder.
+  const passageSignalAnalysis = questions.length === 1
+    ? [...(content.signalWordAnalysis || []), ...(questions[0]?.signalWordAnalysis || [])]
+    : content.signalWordAnalysis;
+
+  function revealSignals(analysis) {
+    revealScenarioSignals(questions.length === 1 ? passageSignalAnalysis : analysis);
+  }
 
   function next() {
     if (index >= questions.length) {
       const allCorrect = results.every(Boolean);
       clear(questionHost);
-      const panel = el("div", { class: "explanation-panel" });
+      questionHost.hidden = true;
+      revealSignals(content.signalWordAnalysis);
+      const panel = el("div", { class: "fall-resolution" });
       panel.appendChild(el("p", {
         class: allCorrect ? "result-correct" : "result-incorrect",
         text: allCorrect ? "Alle Teilfragen richtig beantwortet!" : "Passage abgeschlossen — nicht alle Teilfragen waren richtig."
@@ -776,11 +843,13 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
       return;
     }
     clear(questionHost);
+    revealScenarioSignals();
     const q = questions[index];
     renderQuestion(questionHost, q, {
       disclaimerAlreadyShown: true,
       skipConfidence: true,
       embedded: true,
+      revealScenarioSignals: revealSignals,
       subIndex: index,
       subTotal: questions.length
     }, elapsed, (result) => {
