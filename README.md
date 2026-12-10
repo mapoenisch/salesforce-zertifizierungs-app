@@ -4,6 +4,8 @@ Lokale Lern-App zur Vorbereitung auf **Salesforce Certified Platform Foundations
 
 Der Trainer verbindet Salesforce-Fachwissen und englisches Leseverständnis auf B1/B2-Niveau. Er bietet einen Zwölf-Wochen-Lernplan, fällige SM-2-Wiederholungen, Glossar, Mini-Prüfungen und Lernfortschritt nach Exam-Domain.
 
+Die Lernoberfläche nutzt das **Fallakten-Design** in Petrol und Eisgrau (Hellmodus) bzw. tiefem Petrol und Mint (Dunkelmodus): Szenariofragen, Lesepassagen und Mini-Prüfungen zeigen Falltext und Antwortoptionen auf breiten Bildschirmen zweispaltig nebeneinander und stapeln sie auf schmalen Bildschirmen. Nach der Auswertung werden passende Signalwörter direkt im englischen Text hervorgehoben; in Lesepassagen bleibt zusätzlich die manuelle Wortmarkierung verfügbar.
+
 ## Schnellstart
 
 1. Öffne im Ordner `sfz_app` das Startskript für [macOS](sfz_app/start-server-mac.command) oder [Windows](sfz_app/start-server-windows.bat). Für die ZIP-Version entpacke [sfz_app.zip](sfz_app.zip) und öffne das Skript im entpackten Ordner.
@@ -29,9 +31,10 @@ Die App läuft mit HTML, CSS, JavaScript und statischen JSON-Dateien. Sie verwen
 
 ## Regressionstests
 
-Die Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen.
+Die 31 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
 
-    node --test tests/*.test.mjs
+    npm test
+    # bzw. node --test tests/*.test.mjs
 
 Der Browser-Smoke-Test (Onboarding, Lerneinheit, Mini-Prüfung, Export/Import) braucht einmalig `npm install` und `npx playwright install chromium`, danach:
 
