@@ -36,11 +36,6 @@ export async function render(container, ctx) {
   const coldStart = scoredCount === 0;
 
   container.appendChild(el("h1", { text: "Heute" }));
-  const bannerRow = el("div", { class: "dashboard-banner-row" }, [
-    el("p", { class: "active-path-banner", text: `Aktiver Lernpfad: ${pathLabel(certification)}` }),
-    el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label })
-  ]);
-  container.appendChild(bannerRow);
 
   if (coldStart) {
     container.appendChild(renderColdStartHero(ctx, { weekNumber, weekTarget, certification, dailyDraft }));
@@ -52,6 +47,11 @@ export async function render(container, ctx) {
     container.appendChild(renderCockpit({ certifications, all, answered, dueCount }));
   }
 
+  // Pfad und Planstatus sind Kontext, nicht die Hauptaktion: unter der Tageseinheit.
+  container.appendChild(el("div", { class: "dashboard-banner-row dashboard-meta-row" }, [
+    el("p", { class: "active-path-banner", text: `Aktiver Lernpfad: ${pathLabel(certification)}` }),
+    el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label })
+  ]));
   container.appendChild(footerLinks(ctx));
 }
 
@@ -119,7 +119,7 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
   heroCard.appendChild(el("h2", { text: "Tagesfokus" }));
 
   const defaultLabel = dueCount === 0
-    ? "Neuen Fall üben"
+    ? "Neue Inhalte üben"
     : `Heutige Einheit starten (${dueCount} fällig)`;
   appendDraftResumeControls(heroCard, ctx, dailyDraft, defaultLabel);
 
@@ -127,12 +127,18 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
   if (weak.length > 0) {
     const topWeak = weak[0];
     const focusBtn = el("button", {
-      class: "weak-link-btn dashboard-focus-chip",
-      text: `Schwachpunkt-Fokus: ${topWeak.name} (${topWeak.accuracy}% aus ${topWeak.total} Antworten) → Gezielt üben`,
+      class: "secondary-btn dashboard-focus-btn",
+      text: "Gezielt üben",
       attrs: { type: "button" }
     });
     focusBtn.addEventListener("click", () => ctx.navigate(`#/quiz?domain=${encodeURIComponent(topWeak.id)}`));
-    heroCard.appendChild(focusBtn);
+    heroCard.appendChild(el("div", { class: "dashboard-focus" }, [
+      el("p", {
+        class: "item-hint dashboard-focus-metric",
+        text: `Schwachpunkt: ${topWeak.name} · ${topWeak.accuracy}% Trefferquote aus ${topWeak.total} Antworten`
+      }),
+      focusBtn
+    ]));
   } else if (practiced.length > 0) {
     heroCard.appendChild(el("p", {
       class: "item-hint dashboard-unlock-hint",
@@ -166,7 +172,7 @@ function renderColdStartHero(ctx, { weekNumber, weekTarget, certification, daily
     text: resumable ? "Mach bei der zuletzt geöffneten Aufgabe weiter." : "Vokabeln, Definitionen und eine Lesefrage – etwa 20 Minuten. Danach siehst du hier deinen Fortschritt."
   }));
 
-  appendDraftResumeControls(card, ctx, dailyDraft, "Ersten Fall starten");
+  appendDraftResumeControls(card, ctx, dailyDraft, "Erste Einheit starten");
 
   card.appendChild(el("p", {
     class: "item-hint",
@@ -238,7 +244,7 @@ function renderCockpit({ certifications, all, answered, dueCount }) {
 function footerLinks(ctx) {
   return el("div", { class: "dashboard-footer-links" }, [
     el("a", {
-      class: "secondary-btn compact-link-btn",
+      class: "dashboard-footer-link",
       text: "Wochenplan, Schwachpunkte & Exam-Domains ansehen",
       attrs: { href: "#/progress" },
       on: {
@@ -250,7 +256,7 @@ function footerLinks(ctx) {
       }
     }),
     el("a", {
-      class: "secondary-btn compact-link-btn",
+      class: "dashboard-footer-link",
       text: "Leitfaden: Prüfungsenglisch",
       attrs: { href: "#/exam-english" },
       on: {

@@ -159,6 +159,27 @@ function markOptionState(btn, isCorrect, isChosenWrong) {
   }
 }
 
+// Single-Choice-Optionen als Radiogruppe: role=radio, aria-checked, Roving-Tabindex und Pfeiltasten.
+function setupRadioGroup(wrap, buttons, getAnswered) {
+  wrap.setAttribute("role", "radiogroup");
+  buttons.forEach((btn, idx) => {
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", "false");
+    btn.tabIndex = idx === 0 ? 0 : -1;
+  });
+  wrap.addEventListener("keydown", (event) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!step || getAnswered()) return;
+    const enabled = buttons.filter((btn) => !btn.disabled);
+    if (!enabled.length) return;
+    event.preventDefault();
+    const current = enabled.indexOf(document.activeElement);
+    const next = enabled[(current + step + enabled.length) % enabled.length];
+    next.focus();
+    next.click();
+  });
+}
+
 // ---------- Vokabel im Kontext ----------
 
 function bindItemShortcuts(root, getHandlers) {
@@ -199,7 +220,7 @@ function renderVocabulary(container, content, elapsed, onAnswered, draft) {
   if (meta) card.appendChild(meta);
   card.appendChild(el("p", { class: "item-cloze", text: content.clozeSentence, attrs: { lang: "en" } }));
 
-  const optionsWrap = el("div", { class: "item-options" });
+  const optionsWrap = el("div", { class: "item-options", attrs: { "aria-label": "Antwortoptionen" } });
   let answered = false;
   let chosenOption = null;
   let chosenBtn = null;
@@ -217,12 +238,13 @@ function renderVocabulary(container, content, elapsed, onAnswered, draft) {
     for (const option of optButtons) {
       const selected = option === btn;
       option.classList.toggle("option-selected", selected);
-      option.setAttribute("aria-pressed", String(selected));
+      option.setAttribute("aria-checked", String(selected));
+      option.tabIndex = selected ? 0 : -1;
     }
     submitBtn.disabled = false;
   }
   const optButtons = options.map((opt, idx) => {
-    const btn = el("button", { class: "option-btn", attrs: { type: "button", lang: "en", "aria-pressed": "false" } }, [
+    const btn = el("button", { class: "option-btn", attrs: { type: "button", lang: "en" } }, [
       el("span", { class: "option-text", text: opt })
     ]);
     addOptionKeycap(btn, idx);
@@ -235,6 +257,7 @@ function renderVocabulary(container, content, elapsed, onAnswered, draft) {
     optionsWrap.appendChild(btn);
     return btn;
   });
+  setupRadioGroup(optionsWrap, optButtons, () => answered);
 
   submitBtn.addEventListener("click", () => {
     if (answered || chosenOption == null) return;
@@ -325,7 +348,7 @@ function renderDefinition(container, content, elapsed, onAnswered, draft) {
   ]));
 
   const allDefs = restoreOptionOrder([content.definition, ...content.distractorDefinitions], draft.data.optionOrder);
-  const optionsWrap = el("div", { class: "item-options item-options-list" });
+  const optionsWrap = el("div", { class: "item-options item-options-list", attrs: { "aria-label": "Definitionen" } });
   let answered = false;
   let chosenDef = null;
   let chosenBtn = null;
@@ -342,12 +365,13 @@ function renderDefinition(container, content, elapsed, onAnswered, draft) {
     for (const option of optButtons) {
       const selected = option === btn;
       option.classList.toggle("option-selected", selected);
-      option.setAttribute("aria-pressed", String(selected));
+      option.setAttribute("aria-checked", String(selected));
+      option.tabIndex = selected ? 0 : -1;
     }
     submitBtn.disabled = false;
   }
   const optButtons = allDefs.map((defText, idx) => {
-    const btn = el("button", { class: "option-btn option-btn-wide", attrs: { type: "button", lang: "en", "aria-pressed": "false" } }, [
+    const btn = el("button", { class: "option-btn option-btn-wide", attrs: { type: "button", lang: "en" } }, [
       el("span", { class: "option-text", text: defText })
     ]);
     addOptionKeycap(btn, idx);
@@ -360,6 +384,7 @@ function renderDefinition(container, content, elapsed, onAnswered, draft) {
     optionsWrap.appendChild(btn);
     return btn;
   });
+  setupRadioGroup(optionsWrap, optButtons, () => answered);
 
   submitBtn.addEventListener("click", () => {
     if (answered || chosenDef == null) return;

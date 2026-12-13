@@ -31,6 +31,7 @@ html[data-theme="dark"] {
   --modal-backdrop: rgba(0, 0, 0, 0.6);
   --modal-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
   --editorial-font: Georgia, "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html[data-theme="light"] {
@@ -78,7 +79,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   scrollbar-color: var(--border-control) transparent;
 }
 
@@ -367,6 +368,26 @@ li,
   cursor: not-allowed;
 }
 
+.primary-btn,
+.secondary-btn,
+.danger-btn,
+.option-btn,
+.confidence-btn,
+.weak-link-btn,
+.hero-btn {
+  transition: transform 160ms var(--ease-out);
+}
+
+.primary-btn:active:not(:disabled),
+.secondary-btn:active:not(:disabled),
+.danger-btn:active:not(:disabled),
+.option-btn:active:not(:disabled),
+.confidence-btn:active,
+.weak-link-btn:active,
+.hero-btn:active {
+  transform: scale(0.97);
+}
+
 .dashboard-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -427,9 +448,25 @@ li,
   border-radius: 2px;
 }
 
-.dashboard-focus-chip {
-  display: block;
-  margin-top: 0.75rem;
+.dashboard-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.dashboard-focus-metric {
+  margin: 0;
+}
+
+.dashboard-focus-btn {
+  margin: 0;
+}
+
+.dashboard-meta-row {
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .dashboard-unlock-hint {
@@ -486,6 +523,16 @@ li,
   .keycap,
   .pointer-fine-only {
     display: none;
+  }
+  .term-help summary {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .filter-chip-remove {
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 
@@ -984,11 +1031,13 @@ li,
   margin-bottom: 0;
 }
 
-.compact-link-btn {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  margin: 0;
+.dashboard-footer-link {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-underline-offset: 0.2em;
+}
+.dashboard-footer-link:hover {
+  color: var(--text);
 }
 
 .settings-goal-card {
@@ -1027,7 +1076,8 @@ li,
 .progress-bar-fill {
   background: var(--accent);
   height: 100%;
-  transition: width 220ms ease-out;
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-out);
 }
 
 .progress-bar-b2 .progress-bar-fill {
@@ -2092,9 +2142,9 @@ button[aria-disabled="true"] {
     margin-inline-start: 0;
   }
 
-  .dashboard-footer-links .compact-link-btn {
+  .dashboard-footer-links .dashboard-footer-link {
     width: 100%;
-    justify-content: center;
+    text-align: center;
   }
 }
 
@@ -2176,10 +2226,19 @@ button[aria-disabled="true"] {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .progress-bar-fill {
+    transition: none;
+  }
+  .primary-btn,
+  .secondary-btn,
+  .danger-btn,
+  .option-btn,
+  .confidence-btn,
+  .weak-link-btn,
+  .hero-btn {
+    transition: none;
   }
 }
 
@@ -2345,8 +2404,9 @@ mark.fall-signal-mark {
   height: 0.55rem;
   border-radius: 50%;
   background: var(--accent);
-  transform: scale(0);
-  transition: transform 120ms ease-in-out;
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 120ms var(--ease-out), opacity 120ms var(--ease-out);
 }
 
 .fall-option-checkbox::before {
@@ -2359,6 +2419,7 @@ mark.fall-signal-mark {
 
 .fall-option-input:checked::before {
   transform: scale(1);
+  opacity: 1;
 }
 
 .fall-option-input:disabled {
@@ -2553,6 +2614,55 @@ mark.fall-signal-mark {
 
 .practice-task-done h3 {
   text-decoration: line-through;
+}
+
+/* Touch: Hover-Rückmeldung bleibt nach dem Tippen nicht kleben */
+@media (hover: none) {
+  .nav-link:hover:not(.nav-link-active),
+  .header-utility-link:hover:not(.nav-link-active) {
+    background: transparent;
+    color: var(--text-muted);
+  }
+  .primary-btn:hover:not(:disabled) {
+    background: var(--accent);
+  }
+  .secondary-btn:hover:not(:disabled):not(.confidence-selected) {
+    background: transparent;
+  }
+  .danger-btn:hover:not(:disabled) {
+    background: var(--error);
+  }
+  .option-btn:hover:not(:disabled):not(.option-selected) {
+    border-color: var(--border-control);
+  }
+  .confidence-btn:hover {
+    border-color: var(--border-control);
+  }
+  .weak-link-btn:hover {
+    border-color: var(--border-control);
+  }
+  .session-ref-link:hover {
+    border-color: var(--border-control);
+  }
+  .studio-tab:hover:not(.studio-tab-active) {
+    color: var(--text-muted);
+    background: transparent;
+  }
+  .term-help:not([open]) summary:hover {
+    color: var(--text-muted);
+    border-color: var(--border-control);
+  }
+  .filter-chip-remove:hover {
+    color: var(--text-muted);
+    background: transparent;
+  }
+  .scenario-token:hover:not(.scenario-token-marked) {
+    border-color: transparent;
+    background: transparent;
+  }
+  .fall-option:hover {
+    background: transparent;
+  }
 }
 
 @media (forced-colors: active) {
