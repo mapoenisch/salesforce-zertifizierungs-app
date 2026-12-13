@@ -2632,7 +2632,7 @@ mark.fall-signal-mark {
   .danger-btn:hover:not(:disabled) {
     background: var(--error);
   }
-  .option-btn:hover:not(:disabled) {
+  .option-btn:hover:not(:disabled):not(.option-selected) {
     border-color: var(--border-control);
   }
   .confidence-btn:hover {
@@ -2644,7 +2644,7 @@ mark.fall-signal-mark {
   .session-ref-link:hover {
     border-color: var(--border-control);
   }
-  .studio-tab:hover {
+  .studio-tab:hover:not(.studio-tab-active) {
     color: var(--text-muted);
     background: transparent;
   }
@@ -2656,7 +2656,7 @@ mark.fall-signal-mark {
     color: var(--text-muted);
     background: transparent;
   }
-  .scenario-token:hover {
+  .scenario-token:hover:not(.scenario-token-marked) {
     border-color: transparent;
     background: transparent;
   }
