@@ -2626,7 +2626,7 @@ mark.fall-signal-mark {
   .primary-btn:hover:not(:disabled) {
     background: var(--accent);
   }
-  .secondary-btn:hover:not(:disabled) {
+  .secondary-btn:hover:not(:disabled):not(.confidence-selected) {
     background: transparent;
   }
   .danger-btn:hover:not(:disabled) {
