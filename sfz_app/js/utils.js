@@ -152,7 +152,7 @@ export function progressBar(percent, label) {
     }
   });
   const fill = el("div", { class: "progress-bar-fill" });
-  fill.style.width = pct + "%";
+  fill.style.transform = `scaleX(${pct / 100})`;
   track.appendChild(fill);
   wrap.appendChild(track);
   return wrap;
