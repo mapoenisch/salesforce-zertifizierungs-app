@@ -5,29 +5,30 @@ import { saveSettings } from "../state.js";
 import { getExams } from "../contentLoader.js";
 import { el, clear } from "../utils.js";
 
-const PATHS = [
-  {
-    id: "foundations",
-    title: "Foundations",
-    subtitle: "Einstieg ohne Salesforce-Vorkenntnisse",
-    badge: "Empfohlen für Einsteiger",
-    recommended: true,
-    examKey: "foundations",
-    buttonLabel: "Foundations wählen",
-    focus: "12 Wochen Foundations · Leseübungen überwiegend B1."
-  },
+// Foundations ist die Prüfung am Ende der Weiterbildung und damit der Standardweg.
+const RECOMMENDED_PATH = {
+  id: "foundations",
+  title: "Platform Foundations",
+  subtitle: "Deine Prüfung am Ende der Weiterbildung",
+  badge: "Empfohlen",
+  examKey: "foundations",
+  buttonLabel: "Mit Foundations starten",
+  focus: "Keine Vorkenntnisse nötig · 12 Wochen Foundations · Leseübungen überwiegend B1."
+};
+
+const LATER_PATHS = [
   {
     id: "administrator",
     title: "Administrator",
-    subtitle: "Für Lernende mit Foundations-Grundwissen",
+    subtitle: "Der nächste Schritt nach der Foundations-Prüfung",
     examKey: "administrator",
     buttonLabel: "Administrator wählen",
-    focus: "12 Wochen Administrator · B1- & B2-Leseübungen."
+    focus: "12 Wochen Administrator · setzt Foundations-Wissen voraus · Leseübungen auf B1 und B2."
   },
   {
     id: "administrator-full",
     title: "Administrator inklusive Foundations",
-    subtitle: "Für den Einstieg in beide Themen",
+    subtitle: "Wenn die Administrator-Prüfung schon jetzt dein Ziel ist",
     examKey: "administrator",
     buttonLabel: "Kombi-Pfad wählen",
     focus: "5 Wochen Grundlagen, 7 Wochen Administration · Leseübungen auf B1 und B2."
@@ -43,27 +44,39 @@ export async function render(container, ctx) {
     text: "12 Wochen, etwa 20 bis 40 Minuten pro Tag. Du kannst den Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
   }));
 
-  const cards = el("div", { class: "onboarding-cards" });
-  for (const path of PATHS) {
-    const choose = el("button", { class: "primary-btn onboarding-choose-btn", text: path.buttonLabel, attrs: { type: "button" } });
-    choose.addEventListener("click", () => {
-      saveSettings({ certificationPath: path.id });
-      ctx.navigate("#/dashboard");
-    });
-    const card = el("section", {
-      class: `onboarding-card${path.recommended ? " onboarding-card-recommended" : ""}`,
-      attrs: { "aria-labelledby": `onboarding-${path.id}` }
-    });
-    if (path.badge) card.appendChild(el("p", { class: "onboarding-badge", text: path.badge }));
-    else card.appendChild(el("p", { class: "onboarding-badge onboarding-badge-empty", text: "Empfohlen", attrs: { "aria-hidden": "true" } }));
-    card.appendChild(el("h2", { text: path.title, attrs: { id: `onboarding-${path.id}` } }));
-    card.appendChild(el("p", { class: "onboarding-fit", text: path.subtitle }));
-    card.appendChild(el("p", { class: "onboarding-focus", text: path.focus }));
-    card.appendChild(choose);
-    card.appendChild(examDetails(exams[path.examKey]));
-    cards.appendChild(card);
-  }
-  container.appendChild(cards);
+  container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, { recommended: true }));
+  container.appendChild(el("section", { class: "onboarding-later", attrs: { "aria-labelledby": "onboarding-later" } }, [
+    el("h2", { text: "Für später: Administrator", attrs: { id: "onboarding-later" } }),
+    el("p", {
+      class: "onboarding-lead",
+      text: "Empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest. Für die Prüfung am Ende der Weiterbildung brauchst du diese Pfade nicht."
+    }),
+    el("div", { class: "onboarding-cards" }, LATER_PATHS.map((path) => pathCard(path, exams, ctx)))
+  ]));
+}
+
+function pathCard(path, exams, ctx, { recommended = false } = {}) {
+  return el("section", {
+    class: `onboarding-card${recommended ? " onboarding-card-recommended" : ""}`,
+    attrs: { "aria-labelledby": `onboarding-${path.id}` }
+  }, [
+    path.badge ? el("p", { class: "onboarding-badge", text: path.badge }) : null,
+    el(recommended ? "h2" : "h3", { text: path.title, attrs: { id: `onboarding-${path.id}` } }),
+    el("p", { class: "onboarding-fit", text: path.subtitle }),
+    el("p", { class: "onboarding-focus", text: path.focus }),
+    el("button", {
+      class: `${recommended ? "primary-btn" : "secondary-btn"} onboarding-choose-btn`,
+      text: path.buttonLabel,
+      attrs: { type: "button" },
+      on: {
+        click: () => {
+          saveSettings({ certificationPath: path.id });
+          ctx.navigate("#/dashboard");
+        }
+      }
+    }),
+    examDetails(exams[path.examKey])
+  ]);
 }
 
 function examDetails(exam) {

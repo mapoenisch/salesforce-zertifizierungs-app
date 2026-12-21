@@ -1,6 +1,6 @@
 // tests/e2e/smoke.mjs — Browser-Smoke-Test der laufenden App (Playwright, Chromium).
 // Deckt den Pflichtpfad ab: Onboarding → Dashboard → Lerneinheit → Mini-Prüfung →
-// JSON-Export → JSON-Import. Läuft gegen einen eigenen lokalen Server auf Port 8123.
+// Vollprüfung → JSON-Export → JSON-Import. Läuft gegen einen eigenen lokalen Server auf Port 8123.
 //
 // Aufruf: npm run test:e2e   (nach `npm install` und `npx playwright install chromium`)
 
@@ -49,7 +49,14 @@ try {
   // 1) Onboarding
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.waitForSelector("h1:has-text('Wähle deinen Lernpfad')");
-  await page.locator(".onboarding-choose-btn").first().click();
+  const recommended = page.locator(".onboarding-card-recommended");
+  assert.equal(await recommended.count(), 1, "Genau ein Lernpfad muss empfohlen sein");
+  assert.match(await recommended.textContent(), /Empfohlen.*Platform Foundations.*Prüfung am Ende der Weiterbildung/s,
+    "Foundations ist nicht als empfohlener Pfad mit Prüfung am Ende der Weiterbildung gekennzeichnet");
+  const later = page.locator("section[aria-labelledby='onboarding-later']");
+  assert.match(await later.textContent(), /Für später.*Administrator/s, "Administrator ist nicht als späterer Schritt gekennzeichnet");
+  assert.equal(await later.locator(".onboarding-choose-btn").count(), 2, "Administrator-Pfade fehlen im Bereich für später");
+  await recommended.locator(".onboarding-choose-btn").click();
   await page.waitForSelector(".active-path-banner", { timeout: 15000 });
 
   // 2) Dashboard zeigt Lernpfad und Startaktion
@@ -85,6 +92,27 @@ try {
   const resultText = await page.locator("#app").textContent();
   assert.match(resultText, /\d+ von \d+/, "Mini-Prüfung zeigt kein Ergebnis");
 
+  // 4b) Vollprüfung: offizieller Umfang, Fortsetzen nach Reload, Abgabe mit offenen Fragen
+  await page.locator("button:has-text('Zur Übungsauswahl')").click();
+  await page.locator("button:has-text('Foundations starten (40 Fragen, 70 Min.)')").click();
+  await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
+  assert.match(await page.locator(".quiz-timer").textContent(), /Restzeit (70:00|69:\d\d)/, "Vollprüfung startet nicht mit 70 Minuten");
+  assert.equal(await page.locator(".exam-jump-list button").count(), 40, "Vollprüfung enthält nicht 40 Fragen");
+  await page.locator(".exam-question .fall-option").first().click();
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForSelector("h2:has-text('Laufende Vollprüfung Foundations gefunden')", { timeout: 15000 });
+  assert.ok(await page.locator("button:has-text('Foundations starten')").isDisabled(), "Zweite Prüfung lässt sich parallel starten");
+  await page.locator("button:has-text('Prüfung fortsetzen')").click();
+  await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
+  assert.match(await page.locator(".exam-stat-answered").textContent(), /1 beantwortet/, "Antwort ging beim Neuladen verloren");
+  await page.locator("button:has-text('Abgeben')").click();
+  await page.locator(".modal-overlay button", { hasText: "Jetzt abgeben" }).click();
+  await page.waitForSelector("h1:has-text('Vollprüfung Foundations ausgewertet')", { timeout: 15000 });
+  const fullText = await page.locator("#app").textContent();
+  assert.match(fullText, /[01] von 40/, "Vollprüfung zeigt kein Ergebnis");
+  assert.match(fullText, /Bestehensgrenze nicht erreicht: 25 von 40/, "Vollprüfung nennt die Bestehensgrenze nicht");
+  assert.match(fullText, /Reports & Dashboards \(15 %\): \d+ von 6 richtig/, "Vollprüfung zeigt kein Ergebnis je Thema");
+
   // 5) Export erzeugt eine JSON-Sicherung
   await page.locator("#nav a.nav-link", { hasText: "Einstellungen" }).first().click()
     .catch(() => page.locator("a.header-utility-link").click());
@@ -115,7 +143,7 @@ try {
     "Fortschritt zeigt nach Import und Reload keine beantworteten Aufgaben");
 
   assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);
-  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Export, Import und Persistenz laufen.");
+  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Vollprüfung, Export, Import und Persistenz laufen.");
 } finally {
   if (browser) await browser.close();
   server.kill();

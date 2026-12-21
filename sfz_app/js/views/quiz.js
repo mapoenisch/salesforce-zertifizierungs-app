@@ -1,4 +1,4 @@
-// views/quiz.js — Frage-/Prüfungsmodus: freies Üben (mit Filtern) und zeitlimitierte Mini-Prüfung.
+// views/quiz.js — Frage-/Prüfungsmodus: freies Üben (mit Filtern), zeitlimitierte Mini-Prüfung und Vollprüfung.
 
 import { state, refreshLearningData, domainMap, pathCertifications } from "../state.js";
 import { EXAM_DRAFT, newSessionId, readDraft, writeDraft } from "../sessionDrafts.js";
@@ -11,11 +11,15 @@ import {
   MINI_EXAM_COUNT,
   MINI_EXAM_SECONDS,
   aggregateExamAnswers,
+  examConfig,
+  examPassed,
   expandExamItems,
+  fullExamPool,
   gradeExamEntries,
   isExamEligible,
   reviewPracticeItems,
-  selectExamEntries
+  selectExamEntries,
+  summarizeExamDomains
 } from "../examSession.js";
 import { allQuizItems, filterPool, summarizeQuizPools } from "../quizPools.js";
 
@@ -51,7 +55,7 @@ function filterValueLabel(key, value) {
 
 let activeExam;
 
-function loadMiniExam(path) {
+function loadExamDraft(path) {
   const saved = readDraft(EXAM_DRAFT);
   if (saved?.path !== path || !Number.isFinite(saved.deadline) ||
       !Array.isArray(saved.examKeys) || !saved.examKeys.length) return null;
@@ -73,12 +77,12 @@ export function leave() {
 export async function render(container, ctx) {
   clear(container);
   const setup = el("section");
-  const setupTitle = el("h1", { text: "Üben & Mini-Prüfung" });
+  const setupTitle = el("h1", { text: "Üben & Testen" });
   const refBtn = el("button", {
     class: "secondary-btn compact-link-btn",
     text: "Leitfaden: Prüfungsenglisch",
     attrs: { type: "button" },
-    on: { click: () => openExamEnglishModal(refBtn, "Zurück zu Üben & Mini-Prüfung") }
+    on: { click: () => openExamEnglishModal(refBtn, "Zurück zu Üben & Testen") }
   });
   const headRow = el("div", { class: "view-header-row" }, [setupTitle, refBtn]);
   setup.appendChild(headRow);
@@ -115,6 +119,17 @@ export async function render(container, ctx) {
   const examHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-exam-feedback" } });
   const examFixBtn = el("button", { class: "secondary-btn mode-fix-btn", attrs: { type: "button", hidden: "" } });
 
+  const fullHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-full-feedback", hidden: "" } });
+  const fullExamBtns = certifications.map((certification) => {
+    const { count, seconds } = examConfig(certification, state.content.exams);
+    return el("button", {
+      class: "secondary-btn",
+      text: `${certLabel(certification)} starten (${count} Fragen, ${seconds / 60} Min.)`,
+      attrs: { type: "button", "aria-describedby": "mode-full-feedback" },
+      on: { click: () => startFullExam(certification) }
+    });
+  });
+
   const modeGrid = el("div", { class: "mode-grid" }, [
     el("section", { class: "card mode-card", attrs: { "aria-labelledby": "mode-practice-title" } }, [
       el("h2", { text: "Gezielt üben", attrs: { id: "mode-practice-title" } }),
@@ -137,6 +152,16 @@ export async function render(container, ctx) {
       examBtn,
       examHint,
       examFixBtn
+    ]),
+    el("section", { class: "card mode-card", attrs: { "aria-labelledby": "mode-full-title" } }, [
+      el("h2", { text: "Vollprüfung", attrs: { id: "mode-full-title" } }),
+      el("p", {
+        class: "mode-card-text",
+        text: "Umfang, Zeit und Themenverteilung wie in der echten Prüfung · auf Englisch · Auflösung am Ende"
+      }),
+      el("p", { class: "mode-card-meta", text: "Nutzt immer alle Themen. Die Filter gelten hier nicht." }),
+      ...fullExamBtns,
+      fullHint
     ])
   ]);
   setup.appendChild(modeGrid);
@@ -193,9 +218,10 @@ export async function render(container, ctx) {
   const fields = el("div");
   formHost.appendChild(fields);
 
-  const savedExam = loadMiniExam(activePath);
+  const savedExam = loadExamDraft(activePath);
   const pauseToSetup = () => ctx.navigate("#/quiz");
   const expired = savedExam && (savedExam.submitted || savedExam.deadline <= Date.now());
+  const savedLabel = examConfig(savedExam?.type, state.content.exams).label;
   let hasRunningDraft = Boolean(savedExam && !expired);
   let currentExamFixPatch = null;
 
@@ -232,10 +258,16 @@ export async function render(container, ctx) {
     freeHint.textContent = summary.practiceCount > 0 ? "" : "Keine Aufgabe passt zum aktuellen Filter.";
     freeFixBtn.hidden = summary.practiceCount > 0;
 
+    for (const button of fullExamBtns) button.disabled = hasRunningDraft;
+    fullHint.hidden = !hasRunningDraft;
+    fullHint.textContent = hasRunningDraft
+      ? "Setze die laufende Prüfung oben fort oder verwirf sie für einen neuen Versuch."
+      : "";
+
     if (hasRunningDraft) {
-      examMeta.textContent = "Aktuell läuft noch eine unterbrochene Mini-Prüfung.";
+      examMeta.textContent = `Aktuell läuft noch eine unterbrochene ${savedLabel}.`;
       examBtn.disabled = true;
-      examBtn.textContent = "Mini-Prüfung läuft bereits";
+      examBtn.textContent = "Prüfung läuft bereits";
       examHint.hidden = false;
       examHint.textContent = "Setze die laufende Prüfung oben fort oder verwirf sie für einen neuen Versuch.";
       examFixBtn.hidden = true;
@@ -318,7 +350,7 @@ export async function render(container, ctx) {
   if (hasRunningDraft) {
     const resumeInfo = el("p");
     const resumeBanner = el("div", { class: "card studio-celebration-card" }, [
-      el("h2", { text: "Laufende Mini-Prüfung gefunden" }),
+      el("h2", { text: `Laufende ${savedLabel} gefunden` }),
       resumeInfo,
       el("div", { class: "quiz-actions" }, [
         el("button", {
@@ -328,7 +360,7 @@ export async function render(container, ctx) {
           on: {
             click: () => {
               clearInterval(resumeTimer);
-              const latest = loadMiniExam(activePath);
+              const latest = loadExamDraft(activePath);
               resumeBanner.remove();
               hasRunningDraft = false;
               updateCountStatus();
@@ -337,7 +369,7 @@ export async function render(container, ctx) {
                 return;
               }
               setup.hidden = true;
-              startMiniExam(runHost, [], showSetup, pauseToSetup, latest, ctx.navigate);
+              startExam(runHost, [], showSetup, pauseToSetup, latest, ctx.navigate);
             }
           }
         }),
@@ -359,7 +391,7 @@ export async function render(container, ctx) {
               });
               if (!confirmed || ctx.signal.aborted || !resumeBanner.isConnected) return;
               clearInterval(resumeTimer);
-              const latest = loadMiniExam(activePath);
+              const latest = loadExamDraft(activePath);
               if (latest?.deadline === savedExam.deadline && latest.sessionId === savedExam.sessionId &&
                   !writeDraft(EXAM_DRAFT, null)) {
                 status.textContent = "Der Prüfungsentwurf konnte nicht gelöscht werden.";
@@ -380,7 +412,7 @@ export async function render(container, ctx) {
         resumeBanner.remove();
         hasRunningDraft = false;
         setup.hidden = true;
-        startMiniExam(runHost, [], showSetup, pauseToSetup, savedExam, ctx.navigate);
+        startExam(runHost, [], showSetup, pauseToSetup, savedExam, ctx.navigate);
         return;
       }
       const mins = Math.floor(remainingSec / 60);
@@ -420,12 +452,19 @@ export async function render(container, ctx) {
     }
     const isFiltered = Object.keys(defaultFilters).some((key) => filters[key] !== defaultFilters[key]);
     setup.hidden = true;
-    startMiniExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate, { isFiltered });
+    startExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate, { isFiltered });
   });
+
+  function startFullExam(certification) {
+    const { count } = examConfig(certification, state.content.exams);
+    const entries = selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count);
+    setup.hidden = true;
+    startExam(runHost, entries, showSetup, pauseToSetup, null, ctx.navigate, { type: certification });
+  }
 
   if (expired) {
     setup.hidden = true;
-    startMiniExam(runHost, [], showSetup, pauseToSetup, savedExam, ctx.navigate);
+    startExam(runHost, [], showSetup, pauseToSetup, savedExam, ctx.navigate);
   }
 }
 
@@ -632,9 +671,10 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
   focusContent(heading, { page: true });
 }
 
-// ---------- Mini-Prüfung ----------
+// ---------- Mini-Prüfung und Vollprüfung ----------
 
-function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { isFiltered = false } = {}) {
+function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { isFiltered = false, type = "mini" } = {}) {
+  const exam = examConfig(savedExam ? savedExam.type : type, state.content.exams);
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
   const examIsFiltered = savedExam ? Boolean(savedExam.isFiltered) : Boolean(isFiltered);
@@ -653,7 +693,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
   }
   if (!examQuestions.length || examQuestions.some((entry) => !entry)) {
     writeDraft(EXAM_DRAFT, null);
-    showSetup("Die gespeicherte Mini-Prüfung konnte nicht wiederhergestellt werden.");
+    showSetup(`Die gespeicherte ${exam.label} konnte nicht wiederhergestellt werden.`);
     return;
   }
   const optionsByKey = new Map(examQuestions.map(({ key, q }) => [key, new Set(q.options.map((option) => option.id))]));
@@ -684,7 +724,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
   let lastStoredRevision = savedExam?.revision ?? 0;
   let initialized = false;
   let superseded = false;
-  const deadline = savedExam ? savedExam.deadline : Date.now() + MINI_EXAM_SECONDS * 1000;
+  const deadline = savedExam ? savedExam.deadline : Date.now() + exam.seconds * 1000;
   let current = savedExam && Number.isInteger(savedExam.current)
     ? Math.max(0, Math.min(examQuestions.length - 1, savedExam.current))
     : 0;
@@ -717,7 +757,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     if (!host.isConnected) return;
     const msg = el("p", {
       attrs: { role: "alert" },
-      text: "Diese Mini-Prüfung wird bereits in einem anderen Tab fortgesetzt oder wurde abgegeben. Dieser Tab wurde angehalten, damit keine Antworten verloren gehen."
+      text: `Diese ${exam.label} wird bereits in einem anderen Tab fortgesetzt oder wurde abgegeben. Dieser Tab wurde angehalten, damit keine Antworten verloren gehen.`
     });
     const reloadBtn = el("button", {
       class: "primary-btn",
@@ -725,7 +765,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
       attrs: { type: "button" },
       on: { click: () => pauseToSetup() }
     });
-    host.replaceChildren(el("h1", { text: "Mini-Prüfung" }), msg, reloadBtn);
+    host.replaceChildren(el("h1", { text: exam.label }), msg, reloadBtn);
     focusContent(msg, { page: true });
   }
 
@@ -736,6 +776,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     }
     const nextRevision = lastStoredRevision + 1;
     const stored = writeDraft(EXAM_DRAFT, {
+      type: exam.type,
       path: state.settings.certificationPath,
       sessionId,
       ownerId,
@@ -757,7 +798,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     return stored;
   }
 
-  const title = el("h1", { text: "Mini-Prüfung" });
+  const title = el("h1", { text: exam.label });
   const timer = el("p", { class: "quiz-timer", attrs: { role: "timer" } });
   const questionIndicator = el("p", { class: "exam-stat-current" });
   const answerCount = el("p", { class: "exam-stat-answered", attrs: { role: "status" } });
@@ -1010,7 +1051,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     if (!savedExam?.submitted && !(savedExam?.deadline <= Date.now() && !initialized)) recordElapsed();
     const stored = persistExamState(expired ? "expired" : "manual");
     stop();
-    const calculating = el("p", { attrs: { role: "status" }, text: "Mini-Prüfung wird ausgewertet…" });
+    const calculating = el("p", { attrs: { role: "status" }, text: `${exam.label} wird ausgewertet…` });
     host.replaceChildren(calculating);
     focusContent(calculating, { page: true });
 
@@ -1037,7 +1078,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     if (!host.isConnected) return;
 
     const pct = graded.length ? Math.round((correctCount / graded.length) * 100) : 0;
-    const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen — Ergebnisse" : "Mini-Prüfung ausgewertet" });
+    const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen — Ergebnisse" : `${exam.label} ausgewertet` });
 
     // 1) Ergebnis
     const scoreCard = el("section", { class: "card studio-celebration-card exam-result-section" }, [
@@ -1047,9 +1088,12 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
         attrs: { "aria-label": `${correctCount} von ${graded.length} richtig` }
       }),
       el("p", { text: `Prüfungsergebnis · alle Fragen: ${pct} %` }),
+      ...(exam.passing == null ? [] : [el("p", { class: "exam-score", text: passingText(exam, correctCount, graded.length) })]),
       el("p", {
         class: "item-hint",
-        text: `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen) bzw. 68 % (Administrator, 60 Fragen). Hinweis: Dieses Ergebnis beruht auf einer kleinen${examIsFiltered ? " und gefilterten" : ""} Stichprobe (${graded.length} Fragen).`
+        text: exam.passing != null
+          ? "Lernindikator, keine Bestehensgarantie: Die Fragen sind selbst formuliert. Die echte Prüfung enthält zusätzlich bis zu fünf ungewertete Fragen."
+          : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen) bzw. 68 % (Administrator, 60 Fragen). Hinweis: Dieses Ergebnis beruht auf einer kleinen${examIsFiltered ? " und gefilterten" : ""} Stichprobe (${graded.length} Fragen).`
       })
     ]);
 
@@ -1074,6 +1118,13 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     const observationCard = el("section", { class: "card exam-result-section" }, [
       el("h2", { text: "Beobachtung" }),
       el("ul", { class: "exam-observation-list" }, observationItems.map((text) => el("li", { text })))
+    ]);
+
+    const domainCard = exam.passing == null ? null : el("section", { class: "card exam-result-section" }, [
+      el("h2", { text: "Ergebnis je Thema" }),
+      el("p", { class: "item-hint", text: "Schwächstes Thema zuerst. In Klammern steht der Anteil an der echten Prüfung." }),
+      el("ul", { class: "exam-observation-list" }, summarizeExamDomains(graded).map(({ id, correct, total }) =>
+        el("li", { text: `${domains.get(id)?.name || id} (${domains.get(id)?.weightPercent ?? "?"} %): ${correct} von ${total} richtig` })))
     ]);
 
     // 3) Nächste Aktion
@@ -1107,7 +1158,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
     }
     resultActions.appendChild(back);
 
-    host.replaceChildren(resultTitle, scoreCard, observationCard);
+    host.replaceChildren(...[resultTitle, scoreCard, domainCard, observationCard].filter(Boolean));
     if (expired) host.appendChild(el("p", { class: "item-hint", text: "Die Zeit ist abgelaufen. Deine bisherigen Antworten wurden ausgewertet." }));
     if (saveError) {
       host.appendChild(el("p", { attrs: { role: "alert" }, text: stored
@@ -1154,7 +1205,7 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
   cancelBtn.addEventListener("click", async () => {
     if (!(await confirmAbandon())) return;
     stop();
-    showSetup("Mini-Prüfung abgebrochen.");
+    showSetup(`${exam.label} abgebrochen.`);
   });
 
   if (savedExam?.submitted || deadline <= Date.now()) {
@@ -1165,6 +1216,11 @@ function startMiniExam(runHost, entries, showSetup, pauseToSetup, savedExam = nu
   timerHandle = setInterval(updateTimer, 250);
   updateTimer();
   focusContent(title, { page: true });
+}
+
+function passingText({ passing }, correct, total) {
+  const verdict = examPassed(correct, total, passing) ? "Bestehensgrenze erreicht" : "Bestehensgrenze nicht erreicht";
+  return `${verdict}: ${Math.ceil(passing * total / 100)} von ${total} nötig (${passing} %)`;
 }
 
 function renderExamReview({ q, index, selected, correct }, optionOrder = null) {

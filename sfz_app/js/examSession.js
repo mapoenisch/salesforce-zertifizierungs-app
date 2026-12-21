@@ -1,11 +1,39 @@
 // examSession.js — DOM-freie Logik für Auswahl, Aufteilung und Bewertung von Prüfungsaufgaben.
-// Wird von der Mini-Prüfung (views/quiz.js) genutzt und ist unabhängig testbar.
+// Wird von Mini- und Vollprüfung (views/quiz.js) genutzt und ist unabhängig testbar.
 
 import { shuffle } from "./utils.js";
 
 export const MIN_EXAM_ITEMS = 3;
 export const MINI_EXAM_COUNT = 10;
 export const MINI_EXAM_SECONDS = 10 * 60;
+
+const FULL_EXAM_LABELS = {
+  foundations: "Vollprüfung Foundations",
+  administrator: "Vollprüfung Administrator"
+};
+
+/**
+ * Liefert Umfang, Zeit und Bestehensgrenze eines Prüfungstyps. Die Vollprüfung nutzt die
+ * offiziellen Werte aus data/exams.json. Entwürfe ohne Typ stammen aus der Zeit vor der
+ * Vollprüfung und sind Mini-Prüfungen.
+ */
+export function examConfig(type, exams) {
+  if (Object.hasOwn(FULL_EXAM_LABELS, type) && exams?.[type]) {
+    const { questions, minutes, passing } = exams[type];
+    return { type, label: FULL_EXAM_LABELS[type], count: questions, seconds: minutes * 60, passing };
+  }
+  return { type: "mini", label: "Mini-Prüfung", count: MINI_EXAM_COUNT, seconds: MINI_EXAM_SECONDS, passing: null };
+}
+
+/** Alle prüfbaren Inhalte einer Zertifizierung, unabhängig von den Übungsfiltern. */
+export function fullExamPool(items, certification) {
+  return items.filter((item) => isExamEligible(item) && item.content.certification === certification);
+}
+
+/** Vergleicht mit dem ungerundeten Ergebnis, damit Aufrunden niemanden bestehen lässt. */
+export function examPassed(correct, total, passing) {
+  return total > 0 && correct * 100 >= passing * total;
+}
 
 export function isExamEligible(item) {
   return item.contentType === "question" || item.contentType === "readingPassage";
@@ -108,6 +136,19 @@ export function gradeExamEntries(entries, answers) {
     const correct = correctIds.length === selected.size && correctIds.every((id) => selected.has(id));
     return { item, key, q, index, selected, correct, subIndex, subTotal };
   });
+}
+
+/** Zählt richtige und gestellte Fragen je Exam-Domain, das schwächste Thema zuerst. */
+export function summarizeExamDomains(graded) {
+  const byDomain = new Map();
+  for (const { item, correct } of graded) {
+    const id = item.content.examDomainId;
+    if (!byDomain.has(id)) byDomain.set(id, { id, correct: 0, total: 0 });
+    const domain = byDomain.get(id);
+    domain.total += 1;
+    if (correct) domain.correct += 1;
+  }
+  return [...byDomain.values()].sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total);
 }
 
 /**

@@ -94,13 +94,15 @@ Der Trainingsumfang ist bewusst eng gefasst auf das, was für das Bestehen der P
 
 ## 3. Für wen ist die App gedacht?
 
-Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüfung vorbereiten — unabhängig vom Vorwissen. Beim ersten Start wählt man einen von drei Lernpfaden, die sich in Umfang, Vorkenntnissen und Wochenplanung unterscheiden:
+Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüfung vorbereiten — unabhängig vom Vorwissen. Beim ersten Start wählt man einen von drei Lernpfaden, die sich in Umfang, Vorkenntnissen und Wochenplanung unterscheiden.
+
+**Empfohlen ist Foundations:** Diese Prüfung legst du am Ende der Weiterbildung ab. Die beiden Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest.
 
 | Lernpfad | Für wen geeignet | Inhalt |
 |---|---|---|
-| **Foundations** | Einstieg ohne Vorkenntnisse | Nur Foundations-Stoff, 12-Wochen-Plan komplett darauf ausgerichtet |
-| **Administrator (mit Foundations-Grundwissen)** | Foundations-Stoff sicher beherrscht | Nur Administrator-Stoff, keine Wiederholung der Foundations-Grundlagen |
-| **Administrator (inkl. Foundations)** | Direktes Ziel Administrator, aber Foundations-Stoff noch nicht sicher | Woche 1–5 Foundations-Grundlagen, Woche 6–12 Administrator-Schwerpunkte, in einem gemeinsamen Plan |
+| **Foundations (empfohlen)** | Prüfung am Ende der Weiterbildung, keine Vorkenntnisse nötig | Nur Foundations-Stoff, 12-Wochen-Plan komplett darauf ausgerichtet |
+| **Administrator (mit Foundations-Grundwissen)** | Für später: Foundations-Stoff sicher beherrscht | Nur Administrator-Stoff, keine Wiederholung der Foundations-Grundlagen |
+| **Administrator (inkl. Foundations)** | Für später oder mit direktem Ziel Administrator, aber Foundations-Stoff noch nicht sicher | Woche 1–5 Foundations-Grundlagen, Woche 6–12 Administrator-Schwerpunkte, in einem gemeinsamen Plan |
 
 Der Lernpfad lässt sich jederzeit in den Einstellungen wechseln, ohne dass bereits erzielter Fortschritt verloren geht.
 
@@ -134,12 +136,13 @@ Eine Einheit läuft in Runden ab: Nach jeder Runde kann man freiwillig weiterler
 
 ### Frage- und Prüfungsmodus
 
-Zwei Modi für gezieltes Üben abseits der Tageseinheit:
+Drei Modi für gezieltes Üben abseits der Tageseinheit:
 
 - **Freies Üben**: beliebig viele Fragen/Übungen nacheinander, mit umfangreichen Filtern (siehe unten) und der Option, einzelne Inhalte als "später wiederholen" zu markieren.
 - **Mini-Prüfung**: Ansage vor dem Start „10 Fragen · 10 Minuten · auf Englisch · keine Pause · Auflösung am Ende". Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus dem Filterpool ausgewählt. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Prüfung unterbrechen**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
+- **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie bei der Mini-Prüfung. Es kann immer nur eine Prüfung gleichzeitig laufen.
 
-Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Mini-Prüfungen speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
+Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Mini- und Vollprüfungen speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
 **Filteroptionen** im Üben-&-Testen-Modus sowie im Glossar. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
 

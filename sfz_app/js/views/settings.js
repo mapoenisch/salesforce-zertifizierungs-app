@@ -30,9 +30,9 @@ export async function render(container, ctx) {
   pathSelectLabel.appendChild(el("span", { text: "Aktueller Lernpfad" }));
   const pathSelect = el("select");
   [
-    ["foundations", "Salesforce Certified Platform Foundations"],
-    ["administrator", "Salesforce Certified Platform Administrator (mit Foundations-Grundwissen)"],
-    ["administrator-full", "Salesforce Certified Platform Administrator (inkl. Foundations)"]
+    ["foundations", "Platform Foundations (empfohlen, Prüfung am Ende der Weiterbildung)"],
+    ["administrator", "Für später: Platform Administrator (mit Foundations-Grundwissen)"],
+    ["administrator-full", "Für später: Platform Administrator (inkl. Foundations)"]
   ].forEach(([value, text]) => {
     pathSelect.appendChild(el("option", { text, attrs: { value } }));
   });
@@ -56,8 +56,8 @@ export async function render(container, ctx) {
   pathCard.appendChild(el("p", {
     class: "item-hint",
     text:
-      "Dein Fortschritt bleibt beim Wechsel erhalten. Der reine Administrator-Pfad baut auf Foundations-Grundwissen auf. " +
-      "Für den Einstieg in beide Themen wähle Administrator (inkl. Foundations)."
+      "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
+      "Die Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest."
   }));
   container.appendChild(pathCard);
 
