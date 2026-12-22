@@ -141,6 +141,10 @@ Jede Änderung auf `main` geht nach bestandenen Logiktests automatisch online ([
 - [Anleitung und Technik im Detail](sfz_app/README.md)
 - [Recherche und Quellen](docs/recherche_kontext/01_Recherchebasis_und_Content-Grundlage.md)
 - [Produkt- und Datenkonzept](docs/recherche_kontext/02_Produkt_und_Datenkonzept.md)
+- [Prüfungsinhalte Englisch – Deutsch](docs/recherche_kontext/03_Pruefungsinhalte_Englisch-Deutsch.md)
+- [CRM-Grundlagen und Lernplan](docs/recherche_kontext/04_CRM-Grundlagen_und_Lernplan.md)
+- [Quellen für Übungsfragen](docs/recherche_kontext/05_Quellen_fuer_Uebungsfragen.md)
+- [Glossar mit 234 Begriffen](docs/recherche_kontext/06_Glossar.md)
 
 ## Rechtlicher Hinweis
 
