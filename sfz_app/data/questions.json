@@ -13358,7 +13358,7 @@
     "signalWordAnalysis": [
       "'custom learning path' und 'share' weisen auf einen Trailmix hin."
     ],
-    "germanExplanation": "Mit einem Trailmix stellst du Trails, Module und Projekte aus Trailhead selbst zusammen und teilst sie. Externe Inhalte gehören nicht hinein.",
+    "germanExplanation": "Mit einem Trailmix stellst du Trails, Module und Projekte aus Trailhead selbst zusammen und teilst sie.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones"
   },
   {
@@ -14004,8 +14004,8 @@
     "signalWordAnalysis": [
       "'fastest way' heißt: Mehrere Wege sind möglich, gesucht ist der kürzeste."
     ],
-    "germanExplanation": "In vielen Listenansichten lassen sich Felder direkt in der Zeile bearbeiten. Voraussetzung ist das Recht zum Bearbeiten.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "germanExplanation": "In vielen Listenansichten lassen sich Felder direkt in der Zeile bearbeiten. Voraussetzung ist das Recht zum Bearbeiten. Enthält die Liste mehrere Record Types, kann die Bearbeitung in der Zeile gesperrt sein.",
+    "source": "https://help.salesforce.com/s/articleView?id=xcloud.basics_customviews_lv_lex_considerations.htm&type=5"
   },
   {
     "id": "fnd-new-082",
@@ -14445,8 +14445,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Most new Accounts are located in Germany. The Country field should already contain \"Germany\" when a user creates an Account, but users must be able to change it. What should the administrator set?",
-    "questionTextDe": "Die meisten neuen Accounts liegen in Deutschland. Das Feld „Land“ soll beim Anlegen bereits „Germany“ enthalten, aber änderbar bleiben. Was sollte die Administratorin festlegen?",
+    "questionText": "Most new Accounts are located in Germany. The custom field Sales Country should already contain \"Germany\" when a user creates an Account, but users must be able to change it. What should the administrator set?",
+    "questionTextDe": "Die meisten neuen Accounts liegen in Deutschland. Das benutzerdefinierte Feld „Sales Country“ soll beim Anlegen bereits „Germany“ enthalten, aber änderbar bleiben. Was sollte die Administratorin festlegen?",
     "type": "single-choice",
     "options": [
       {
@@ -14469,7 +14469,7 @@
       },
       {
         "id": "d",
-        "text": "A default value for the Country field",
+        "text": "A default value for the Sales Country field",
         "correct": true,
         "explanation": "Ein Standardwert füllt das Feld vor und lässt sich überschreiben."
       }
@@ -14478,8 +14478,8 @@
       "'already contain' beschreibt eine Vorbelegung.",
       "'must be able to change it' schließt starre Lösungen aus."
     ],
-    "germanExplanation": "Standardwerte sparen Eingaben und verbessern die Datenqualität, ohne andere Werte zu verhindern.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "germanExplanation": "Standardwerte sparen Eingaben und verbessern die Datenqualität, ohne andere Werte zu verhindern. Beim normalen Adressfeld kommt das Standardland dagegen aus den Einstellungen der State and Country/Territory Picklists.",
+    "source": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.custom_field_attributes.htm&type=5"
   },
   {
     "id": "fnd-new-093",
@@ -14964,8 +14964,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "While editing a report, a user sees only some of the expected records in the preview. The user wants to see the complete results. What should the user do?",
-    "questionTextDe": "Beim Bearbeiten eines Berichts sieht eine Nutzerin in der Vorschau nur einen Teil der erwarteten Datensätze. Sie möchte das vollständige Ergebnis sehen. Was sollte sie tun?",
+    "questionText": "While editing a report, a user sees only some of the expected records in the preview. The report returns about 300 records. The user wants to see the complete results. What should the user do?",
+    "questionTextDe": "Beim Bearbeiten eines Berichts sieht eine Nutzerin in der Vorschau nur einen Teil der erwarteten Datensätze. Der Bericht liefert etwa 300 Datensätze. Sie möchte das vollständige Ergebnis sehen. Was sollte sie tun?",
     "type": "single-choice",
     "options": [
       {
@@ -14996,8 +14996,8 @@
     "signalWordAnalysis": [
       "'preview' ist der Gegensatz zu 'complete results'."
     ],
-    "germanExplanation": "Die Vorschau im Report Builder hilft beim Aufbau. Für das vollständige Ergebnis wird der Bericht ausgeführt.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "germanExplanation": "Die Vorschau im Report Builder hilft beim Aufbau. Für das vollständige Ergebnis wird der Bericht ausgeführt. Er zeigt bis zu 2.000 Zeilen, größere Ergebnisse exportierst du.",
+    "source": "https://help.salesforce.com/s/articleView?id=rd_reports_dashboards_limits.htm&language=en_US&type=5"
   },
   {
     "id": "fnd-new-105",
