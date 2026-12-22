@@ -1,6 +1,7 @@
 // tests/e2e/smoke.mjs — Browser-Smoke-Test der laufenden App (Playwright, Chromium).
 // Deckt den Pflichtpfad ab: Onboarding → Dashboard → Lerneinheit → Mini-Prüfung →
-// Vollprüfung → JSON-Export → JSON-Import. Läuft gegen einen eigenen lokalen Server auf Port 8123.
+// Vollprüfung → JSON-Export → JSON-Import. Läuft gegen einen eigenen lokalen Server auf Port 8123
+// oder mit E2E_URL gegen eine veröffentlichte Fassung.
 //
 // Aufruf: npm run test:e2e   (nach `npm install` und `npx playwright install chromium`)
 
@@ -15,9 +16,9 @@ import { chromium } from "playwright";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const APP_DIR = path.join(ROOT, "sfz_app");
 const PORT = 8123;
-const BASE = `http://127.0.0.1:${PORT}`;
+const BASE = process.env.E2E_URL?.replace(/\/$/, "") || `http://127.0.0.1:${PORT}`;
 
-const server = spawn("python3", ["serve.py", String(PORT)], { cwd: APP_DIR, stdio: "ignore" });
+const server = process.env.E2E_URL ? null : spawn("python3", ["serve.py", String(PORT)], { cwd: APP_DIR, stdio: "ignore" });
 
 async function waitForServer(timeoutMs = 15000) {
   const deadline = Date.now() + timeoutMs;
@@ -30,7 +31,7 @@ async function waitForServer(timeoutMs = 15000) {
     }
     await new Promise((r) => setTimeout(r, 250));
   }
-  throw new Error(`Lokaler Server auf ${BASE} wurde nicht rechtzeitig bereit.`);
+  throw new Error(`Server auf ${BASE} wurde nicht rechtzeitig bereit.`);
 }
 
 const errors = [];
@@ -146,5 +147,5 @@ try {
   console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Vollprüfung, Export, Import und Persistenz laufen.");
 } finally {
   if (browser) await browser.close();
-  server.kill();
+  server?.kill();
 }

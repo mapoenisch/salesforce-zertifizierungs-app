@@ -8,6 +8,10 @@ Diese App wurde für die Mitlernenden der DBA-Weiterbildung zum Digital Sales Ma
 
 ## 1. App starten
 
+**Online, ohne Installation:** [https://mapoenisch.github.io/salesforce-zertifizierungs-app/](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)
+
+Die folgenden Schritte gelten für die lokale Fassung.
+
 ### ⚠️ Wichtig: Sicherheitswarnung beim allerersten Start
 
 Windows und macOS zeigen bei **jedem** heruntergeladenen Startskript eine Warnung — das ist normal, kein Fehler und keine Virenmeldung. Es bedeutet nur: "Dieses Skript stammt nicht aus dem offiziellen App Store." Diese Warnung erscheint **einmalig**, nicht bei jedem weiteren Start.
@@ -67,7 +71,7 @@ Danach im Browser `http://localhost:8000` öffnen. Wenn dein früherer Lernstand
 
 ### Lernstand sichern
 
-Der Fortschritt liegt lokal im Browser (IndexedDB), gebunden an Browser + Port. Unter **Einstellungen → Sicherung** kann der komplette Lernstand jederzeit als JSON-Datei exportiert und auf einem anderen Rechner oder nach einem Browser-Reset wieder importiert werden. Empfehlenswert: regelmäßig exportieren, besonders vor größeren System- oder Browser-Updates oder vor dem Löschen von Browserdaten ("Verlauf/Cache leeren" kann IndexedDB mit löschen).
+Der Fortschritt liegt lokal im Browser (IndexedDB), gebunden an Browser + Adresse. Die Online-Fassung und die lokale Fassung haben deshalb getrennte Lernstände. Unter **Einstellungen → Sicherung** kann der komplette Lernstand jederzeit als JSON-Datei exportiert und auf einem anderen Rechner oder nach einem Browser-Reset wieder importiert werden. Empfehlenswert: regelmäßig exportieren, besonders vor größeren System- oder Browser-Updates oder vor dem Löschen von Browserdaten ("Verlauf/Cache leeren" kann IndexedDB mit löschen).
 
 Sitzungsentwürfe liegen im aktuellen Browserprofil. Der Import eines Lernstands und das Löschen des Lernfortschritts verwerfen diese Entwürfe. Mit einer leeren Salesforce-Sicherung kannst du deine Einstellungen übernehmen und dabei den vorhandenen Lernstand behalten.
 
