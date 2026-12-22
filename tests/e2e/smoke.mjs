@@ -143,7 +143,7 @@ try {
 
   // 4b) Vollprüfung: offizieller Umfang, Fortsetzen nach Reload, Abgabe mit offenen Fragen
   await page.locator("button:has-text('Zur Übungsauswahl')").click();
-  await page.locator("button:has-text('Foundations starten (40 Fragen, 70 Min.)')").click();
+  await page.locator("button:has-text('Foundations starten')").click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
   assert.match(await page.locator(".quiz-timer").textContent(), /Restzeit (70:00|69:\d\d)/, "Vollprüfung startet nicht mit 70 Minuten");
   assert.equal(await page.locator(".exam-jump-list button").count(), 40, "Vollprüfung enthält nicht 40 Fragen");
@@ -155,9 +155,9 @@ try {
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
   assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 40 beantwortet/, "Antwort ging beim Neuladen verloren");
   await page.locator("button:has-text('Abgeben')").click();
-  assert.match(await page.locator(".modal-overlay .primary-btn").textContent(), /Weiterprüfen/,
+  assert.match(await page.locator("dialog[open] .primary-btn").textContent(), /Weiterprüfen/,
     "Bei offenen Fragen muss Weiterprüfen der betonte Knopf sein");
-  await page.locator(".modal-overlay button", { hasText: "Jetzt abgeben" }).click();
+  await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations ausgewertet')", { timeout: 15000 });
   const fullText = await page.locator("#app").textContent();
   assert.match(fullText, /[01] von 40/, "Vollprüfung zeigt kein Ergebnis");
@@ -181,16 +181,16 @@ try {
 
   // 6) Import der eben erstellten Sicherung läuft mit Vorschau und Bestätigung
   await page.locator("input[type='file'][accept*='json']").setInputFiles(backupPath);
-  await page.waitForSelector(".modal-overlay", { timeout: 10000 });
-  await page.locator(".modal-overlay button", { hasText: "Lernstand ersetzen" }).click();
+  await page.waitForSelector("dialog[open]", { timeout: 10000 });
+  await page.locator("dialog[open] button", { hasText: "Lernstand ersetzen" }).click();
   await page.waitForSelector("text=Lernstand importiert", { timeout: 15000 });
 
   // 7) Der importierte Lernstand bleibt nach einem Reload in einem frischen Seitenzustand erhalten
   await page.reload({ waitUntil: "networkidle" });
   await page.locator("#nav a.nav-link", { hasText: "Fortschritt" }).click();
-  await page.waitForSelector("text=beantwortete Aufgaben", { timeout: 15000 });
+  await page.waitForSelector("text=Antworten richtig", { timeout: 15000 });
   const progressText = await page.locator("#app").textContent();
-  assert.match(progressText, /\(\d+\/[1-9]\d* beantwortet\)/,
+  assert.match(progressText, /\(\d+ von [1-9]\d* Antworten richtig\)/,
     "Fortschritt zeigt nach Import und Reload keine beantworteten Aufgaben");
 
   assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);

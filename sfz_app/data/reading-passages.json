@@ -18,7 +18,7 @@
             "id": "a",
             "text": "A case assignment rule combined with an escalation rule.",
             "correct": true,
-            "explanation": "Assignment Rules routen Cases deklarativ nach Kriterien wie Priorität; Escalation Rules erledigen die 24-Stunden-SLA – beides ohne Apex."
+            "explanation": "Assignment Rules routen Cases deklarativ nach Kriterien wie Priorität; Escalation Rules erledigen die 24-Stunden-SLA. Beides geht ohne Apex."
           },
           {
             "id": "b",
@@ -43,10 +43,10 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without writing any Apex code' schließt code-basierte Optionen aktiv aus.",
+      "'without writing any Apex code' schließt code-basierte Optionen aus.",
       "'ensure that' markiert eine Pflichtbedingung (24-Std.-Eskalation)."
     ],
-    "germanExplanation": "Case Assignment Rules übernehmen die regelbasierte Verteilung, Escalation Rules die zeitbasierte Nacheskalation – beides deklarativ ohne Code.",
+    "germanExplanation": "Case Assignment Rules übernehmen die regelbasierte Verteilung, Escalation Rules die zeitbasierte Nacheskalation. Beides geht deklarativ, also ohne Code.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
   },
   {
@@ -68,7 +68,7 @@
             "id": "b",
             "text": "Continue using Process Builder, since it already does most of this.",
             "correct": false,
-            "explanation": "Process Builder ist offiziell Legacy und wird nicht weiterentwickelt – widerspricht 'continue to receive new features'."
+            "explanation": "Process Builder ist offiziell Legacy und wird nicht weiterentwickelt. Das widerspricht 'continue to receive new features'."
           },
           {
             "id": "a",
@@ -93,7 +93,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'continue to receive new features in future releases' schließt beide Legacy-Tools aktiv aus.",
+      "'continue to receive new features in future releases' schließt beide Legacy-Tools aus.",
       "'display a screen to collect additional input' verweist auf Screen-Flow-Fähigkeiten."
     ],
     "germanExplanation": "Flow ist der offizielle Nachfolger von Workflow Rules und Process Builder und deckt sowohl Hintergrundautomatisierung als auch geführte Bildschirmeingaben ab.",
@@ -118,7 +118,7 @@
             "id": "b",
             "text": "A System Administrator profile, since it guarantees access to everything needed.",
             "correct": false,
-            "explanation": "Verstößt klar gegen 'must not be able to see any other data' – viel zu weitreichend."
+            "explanation": "Verstößt klar gegen 'must not be able to see any other data' und reicht viel zu weit."
           },
           {
             "id": "c",
@@ -130,7 +130,7 @@
             "id": "a",
             "text": "A minimal profile plus a permission set scoped to the required objects, combined with a public group used in a sharing rule for the specific business unit.",
             "correct": true,
-            "explanation": "Ein restriktives Profil als Basis, ein Permission Set für die konkreten Objektrechte und eine Sharing Rule über eine Public Group für die datensatzgenaue Einschränkung – und alles lässt sich einzeln wieder entfernen."
+            "explanation": "Ein restriktives Profil als Basis, ein Permission Set für die konkreten Objektrechte und eine Sharing Rule über eine Public Group für die datensatzgenaue Einschränkung; alles lässt sich einzeln wieder entfernen."
           },
           {
             "id": "d",
@@ -293,7 +293,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'different depending on which type of deal' auf demselben Objekt ist das klassische Record-Type-Signal.",
+      "'different depending on which type of deal' auf demselben Objekt ist das Record-Type-Signal.",
       "'still need to appear in the same ... reports' schließt getrennte Objekte aus."
     ],
     "germanExplanation": "Record Types bilden unterschiedliche Geschäftsprozesse auf einem Objekt ab, ohne das gemeinsame Reporting zu zerschneiden.",
@@ -760,7 +760,7 @@
             "id": "b",
             "text": "Salesforce Developer",
             "correct": false,
-            "explanation": "Developer schreiben Code wie Apex oder Lightning Web Components – nicht rein deklarativ."
+            "explanation": "Developer schreiben Code wie Apex oder Lightning Web Components, arbeiten also nicht rein deklarativ."
           },
           {
             "id": "c",
@@ -809,7 +809,7 @@
             "id": "a",
             "text": "Use Global Search at the top of the page and type the Contact's name.",
             "correct": true,
-            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat – ideal, wenn unklar ist, wo der Datensatz liegt."
+            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat. Das hilft, wenn unklar ist, wo der Datensatz liegt."
           },
           {
             "id": "b",
@@ -908,7 +908,7 @@
             "id": "b",
             "text": "A new custom object for open Opportunities.",
             "correct": false,
-            "explanation": "Unnötig – die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
+            "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
           },
           {
             "id": "c",
@@ -1131,7 +1131,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'clear, stage-specific guidance ... directly on the Opportunity record' ist das Kernsignal für Sales Path."
+      "'clear, stage-specific guidance ... directly on the Opportunity record' ist das Signal für Sales Path."
     ],
     "germanExplanation": "Sales Path zeigt stufenspezifische Anleitung und wichtige Felder direkt am Datensatz, ideal für neue oder unsichere Vertriebsmitarbeitende.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
@@ -1259,7 +1259,7 @@
             "id": "a",
             "text": "Matrix report",
             "correct": true,
-            "explanation": "Matrix Reports gruppieren gleichzeitig nach Zeilen und Spalten – genau diese Zwei-Dimensionen-Analyse."
+            "explanation": "Matrix Reports gruppieren gleichzeitig nach Zeilen und Spalten, also nach zwei Dimensionen wie hier verlangt."
           },
           {
             "id": "c",
@@ -1278,7 +1278,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'broken down by both Region... and Quarter... at the same time' ist das klassische Matrix-Report-Signal."
+      "'broken down by both Region... and Quarter... at the same time' ist das Matrix-Report-Signal."
     ],
     "germanExplanation": "Matrix Reports sind genau für die gleichzeitige Gruppierung nach zwei Dimensionen gedacht.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
@@ -1624,7 +1624,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'does not want to grant these leaders full System Administrator access' schließt Option b explizit aus.",
+      "'does not want to grant these leaders full System Administrator access' schließt das Profil System Administrator aus.",
       "'reset passwords and unlock accounts... and also manage a specific custom object' beschreibt exakt den Umfang von Delegated Administration."
     ],
     "germanExplanation": "Delegated Administration ist dafür gedacht, begrenzte Admin-Aufgaben gezielt an Nicht-Admins zu übertragen.",
@@ -1823,7 +1823,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without creating a separate page layout or record type' schließt die Optionen b aktiv aus.",
+      "'without creating a separate page layout or record type' schließt einen neuen Record Type aus.",
       "'only when... exceeds 20%' beschreibt eine bedingte, datensatzabhängige Anzeige."
     ],
     "germanExplanation": "Dynamic Forms sind die moderne, bedingte Lösung für feldbezogene Sichtbarkeit ohne zusätzliche Layouts oder Record Types.",
@@ -1948,7 +1948,7 @@
             "id": "b",
             "text": "A Custom Object with standard record edit access for all users.",
             "correct": false,
-            "explanation": "Wäre für Endnutzer über normale Bearbeitungsbildschirme veränderbar – widerspricht der Anforderung."
+            "explanation": "Wäre für Endnutzer über normale Bearbeitungsbildschirme veränderbar. Das widerspricht der Anforderung."
           },
           {
             "id": "c",
@@ -2421,7 +2421,7 @@
     ],
     "signalWordAnalysis": [
       "'all working together on this one case only' verweist direkt auf ein Case Team statt einer allgemeinen Gruppe.",
-      "'without changing who owns the case' schließt Option b explizit aus."
+      "'without changing who owns the case' schließt aus, den Case einer Queue zu übergeben."
     ],
     "germanExplanation": "Ein Case Team ist die passende, auf einen einzelnen Case begrenzte Lösung für Zusammenarbeit mehrerer Spezialisten.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
@@ -2445,7 +2445,7 @@
             "id": "a",
             "text": "Two different Support Processes, each linked to its own Record Type.",
             "correct": true,
-            "explanation": "Support Processes legen fest, welche Case-Status für einen bestimmten Record Type verfügbar sind – genau der beschriebene Bedarf."
+            "explanation": "Support Processes legen fest, welche Case-Status für einen bestimmten Record Type verfügbar sind, wie hier verlangt."
           },
           {
             "id": "b",
@@ -2916,7 +2916,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'currently have no related Opportunities at all' ist das klassische Anwendungsbeispiel für einen Cross Filter."
+      "'currently have no related Opportunities at all' ist das Anwendungsbeispiel für einen Cross Filter."
     ],
     "germanExplanation": "Ein Cross Filter kann gezielt Datensätze ohne verknüpfte Kind-Datensätze herausfiltern, was ein normaler Filter nicht leistet.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
@@ -3038,7 +3038,7 @@
             "id": "a",
             "text": "A Scheduled-Triggered Flow.",
             "correct": true,
-            "explanation": "Läuft zu einem festen, wiederkehrenden Zeitpunkt unabhängig von einer Datensatzänderung – genau der beschriebene Bedarf."
+            "explanation": "Läuft zu einem festen, wiederkehrenden Zeitpunkt unabhängig von einer Datensatzänderung, wie hier verlangt."
           },
           {
             "id": "b",
@@ -3455,7 +3455,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze – ein Guardrail."
+      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze, also ein Guardrail."
     ],
     "germanExplanation": "Guardrails sind der vorgesehene Mechanismus, um bestimmte Themen oder Aktionen eines Agenten ausdrücklich auszuschließen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
@@ -3528,7 +3528,7 @@
             "id": "b",
             "text": "An on-premise software installation",
             "correct": false,
-            "explanation": "Bei On-Premise-Software betreibt jedes Unternehmen eigene Server – das Gegenteil einer geteilten Cloud-Plattform."
+            "explanation": "Bei On-Premise-Software betreibt jedes Unternehmen eigene Server. Das ist das Gegenteil einer geteilten Cloud-Plattform."
           },
           {
             "id": "c",
@@ -3553,7 +3553,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'shared cloud platform used by thousands of different companies' ist das Kernsignal für Multi-Tenant-Architektur.",
+      "'shared cloud platform used by thousands of different companies' ist das Signal für Multi-Tenant-Architektur.",
       "'automatically, without installing anything' verweist auf automatische Updates als Multi-Tenant-Merkmal."
     ],
     "germanExplanation": "Salesforce basiert auf einer Multi-Tenant-Cloud-Architektur: viele Unternehmen teilen sich dieselbe Infrastruktur, während Daten streng getrennt bleiben und neue Features automatisch für alle bereitgestellt werden.",
@@ -3634,7 +3634,7 @@
             "id": "b",
             "text": "Wait for employees to report problems after the update is already live.",
             "correct": false,
-            "explanation": "Widerspricht 'before these updates reach the live environment' – das wäre reaktiv statt präventiv."
+            "explanation": "Widerspricht 'before these updates reach the live environment', denn das wäre reaktiv statt präventiv."
           },
           {
             "id": "c",
@@ -3852,7 +3852,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'has never written a line of code' und 'entirely by using point-and-click tools' sind Kernsignale für ein Low-Code/No-Code-Plattformkonzept."
+      "'has never written a line of code' und 'entirely by using point-and-click tools' sind Signale für ein Low-Code/No-Code-Plattformkonzept."
     ],
     "germanExplanation": "Salesforce ist als Low-Code-Plattform konzipiert, sodass auch fachfremde Nutzer ohne Programmierkenntnisse eigene, einfache Lösungen wie Genehmigungsprozesse deklarativ umsetzen können.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
@@ -4268,13 +4268,13 @@
             "id": "b",
             "text": "A one-to-one relationship",
             "correct": false,
-            "explanation": "Widerspricht 'can have many different Opportunities' – ein Account ist nicht auf genau eine Opportunity begrenzt."
+            "explanation": "Widerspricht 'can have many different Opportunities', denn ein Account ist nicht auf genau eine Opportunity begrenzt."
           },
           {
             "id": "a",
             "text": "A one-to-many relationship, where the Account is on the 'one' side",
             "correct": true,
-            "explanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, während jede Opportunity nur zu genau einem Account gehört – eine klassische Eins-zu-viele-Beziehung."
+            "explanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, während jede Opportunity nur zu genau einem Account gehört. Das ist eine Eins-zu-viele-Beziehung."
           },
           {
             "id": "c",
@@ -4295,7 +4295,7 @@
     "signalWordAnalysis": [
       "'one Account... can have many different Opportunities' und 'each individual Opportunity belongs to only one specific Account' beschreiben exakt eine 1:n-Beziehung."
     ],
-    "germanExplanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, während jede Opportunity nur zu genau einem Account gehört – eine klassische Eins-zu-viele-Beziehung.",
+    "germanExplanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, während jede Opportunity nur zu genau einem Account gehört. Das ist eine Eins-zu-viele-Beziehung.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
@@ -4384,7 +4384,7 @@
             "id": "a",
             "text": "Picklist",
             "correct": true,
-            "explanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe – ideal für Statuswerte wie Sales Stages."
+            "explanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages."
           }
         ],
         "difficulty": "easy"
@@ -4393,7 +4393,7 @@
     "signalWordAnalysis": [
       "'a fixed, predefined list of values... so users cannot type in anything else' beschreibt genau ein Picklist-Feld."
     ],
-    "germanExplanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe – ideal für Statuswerte wie Sales Stages.",
+    "germanExplanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
@@ -4440,7 +4440,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'one Contact can attend many... and one... session can have many different Contacts' ist die klassische Definition einer Viele-zu-viele-Beziehung, die ein Junction Object benötigt."
+      "'one Contact can attend many... and one... session can have many different Contacts' ist die Definition einer Viele-zu-viele-Beziehung, die ein Junction Object benötigt."
     ],
     "germanExplanation": "Viele-zu-viele-Beziehungen werden in Salesforce über ein Junction Object abgebildet, das jeweils über eine eigene Beziehung mit beiden beteiligten Objekten verbunden ist.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
@@ -4660,7 +4660,7 @@
             "id": "b",
             "text": "Dashboards can never use any report as a data source.",
             "correct": false,
-            "explanation": "Dashboards basieren grundsätzlich auf Reports als Datenquelle – das widerspricht dieser Option."
+            "explanation": "Dashboards basieren grundsätzlich auf Reports als Datenquelle; das widerspricht dieser Option."
           },
           {
             "id": "a",

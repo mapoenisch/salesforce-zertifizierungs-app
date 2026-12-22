@@ -4,7 +4,7 @@
 
 import { state, domainMap } from "./state.js";
 import { computeNextProgress, emptyProgress } from "./sm2.js";
-import { el, clear, shuffle, disclaimerNote, focusContent } from "./utils.js";
+import { el, clear, shuffle, disclaimerNote, focusContent, icon, withIcon, visuallyHidden } from "./utils.js";
 import { explainConfusables } from "./confusables.js";
 
 /** Liste der leicht verwechselbaren Begriffe mit je einem Satz zur Unterscheidung. */
@@ -125,7 +125,7 @@ function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
   if (content.confusableTerms?.length) {
     card.appendChild(renderConfusables(content));
   }
-  card.appendChild(el("p", { class: "item-hint", text: "Diese Vokabel wird dir in einer der nächsten Einheiten aktiv abgefragt." }));
+  card.appendChild(el("p", { class: "item-hint", text: "In einer der nächsten Einheiten fragt dich der Trainer diese Vokabel ab." }));
 
   const continueBtn = el("button", { class: "primary-btn", text: "Verstanden, weiter", attrs: { type: "button" } });
   continueBtn.addEventListener(
@@ -161,10 +161,10 @@ function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
 function markOptionState(btn, isCorrect, isChosenWrong) {
   if (isCorrect) {
     btn.classList.add("option-correct");
-    btn.appendChild(el("span", { class: "option-result-tag", text: "✓ Richtig", attrs: { lang: "de" } }));
+    btn.appendChild(el("span", { class: "option-result-tag", attrs: { lang: "de" } }, withIcon("check", "Richtig")));
   } else if (isChosenWrong) {
     btn.classList.add("option-incorrect");
-    btn.appendChild(el("span", { class: "option-result-tag", text: "✗ Falsch gewählt", attrs: { lang: "de" } }));
+    btn.appendChild(el("span", { class: "option-result-tag", attrs: { lang: "de" } }, withIcon("cross", "Falsch gewählt")));
   }
 }
 
@@ -194,7 +194,7 @@ function setupRadioGroup(wrap, buttons, getAnswered) {
 function bindItemShortcuts(root, getHandlers) {
   root.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey ||
-        document.querySelector(".modal-overlay")) return;
+        document.querySelector("dialog[open]")) return;
     const target = event.target;
     const onOptionInput = target.matches(".fall-option-input");
     if (target.matches("input, textarea, select, [contenteditable]") && !onOptionInput) return;
@@ -305,7 +305,7 @@ function renderVocabulary(container, content, elapsed, onAnswered, draft) {
 
 function showVocabExplanation(card, content, correct, elapsed, onAnswered, draft) {
   const panel = el("div", { class: "explanation-panel" });
-  panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig" : "Nicht ganz." }));
+  panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig" : "Nicht ganz" }));
   if (!correct) {
     panel.appendChild(el("p", {}, [
       el("strong", { text: "Richtige Antwort: " }),
@@ -404,7 +404,7 @@ function renderDefinition(container, content, elapsed, onAnswered, draft) {
     });
 
     const panel = el("div", { class: "explanation-panel" });
-    panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig" : "Nicht ganz." }));
+    panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig" : "Nicht ganz" }));
     if (!correct) {
       panel.appendChild(el("p", {}, [
         el("strong", { text: "Richtige Definition: " }),
@@ -720,10 +720,10 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
       const isChosenWrong = !opt.correct && selected.has(opt.id);
       if (opt.correct) {
         row.classList.add("fall-option-correct");
-        row.appendChild(el("span", { class: "fall-option-tag fall-option-tag-correct", text: "✓ Richtig" }));
+        row.appendChild(el("span", { class: "fall-option-tag fall-option-tag-correct" }, withIcon("check", "Richtig")));
       } else if (isChosenWrong) {
         row.classList.add("fall-option-wrong");
-        row.appendChild(el("span", { class: "fall-option-tag fall-option-tag-wrong", text: "✗ Deine Wahl" }));
+        row.appendChild(el("span", { class: "fall-option-tag fall-option-tag-wrong" }, withIcon("cross", "Deine Wahl")));
       }
     }
 
@@ -734,9 +734,8 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
     const resolution = el("div", { class: "fall-resolution" });
     const verdict = el("p", { class: "fall-verdict", attrs: { tabindex: "-1" } }, [
       el("span", {
-        class: `fall-option-tag ${correct ? "fall-option-tag-correct" : "fall-option-tag-wrong"}`,
-        text: correct ? "✓ Richtig" : "✗ Nicht ganz"
-      }),
+        class: `fall-option-tag ${correct ? "fall-option-tag-correct" : "fall-option-tag-wrong"}`
+      }, correct ? withIcon("check", "Richtig") : withIcon("cross", "Nicht ganz")),
       el("span", {
         class: "fall-verdict-answer",
         text: ` ${correctLabels.length > 1 ? "Richtige Antworten" : "Richtige Antwort"}: ${correctLabels.join(" / ")}`
@@ -763,11 +762,16 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
     ]);
     options.forEach((opt, idx) => {
       details.appendChild(el("p", { class: "option-explanation" }, [
-        el("strong", { text: `${opt.correct ? "✓ " : "✗ "}${optionLetter(idx)}. ${opt.text}`, attrs: { lang: "en" } }),
-        ...(opt.explanation ? [document.createTextNode(" – " + opt.explanation)] : [])
+        el("span", { class: opt.correct ? "option-verdict-correct" : "option-verdict-wrong" }, [
+          icon(opt.correct ? "check" : "cross", { size: 14 }),
+          visuallyHidden(opt.correct ? "Richtig: " : "Falsch: ")
+        ]),
+        el("strong", { text: `${optionLetter(idx)}. ${opt.text}`, attrs: { lang: "en" } }),
+        ...(opt.explanation ? [el("br"), document.createTextNode(opt.explanation)] : [])
       ]));
     });
-    resolution.appendChild(details);
+    // Ohne Erläuterungen würde der Aufklapper nur die Antworten von oben wiederholen.
+    if (options.some((opt) => opt.explanation)) resolution.appendChild(details);
     card.appendChild(resolution);
 
     if (opts.skipConfidence) {
@@ -822,7 +826,7 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
     const q = questions[questionIndex];
     recapList.hidden = false;
     recapList.appendChild(el("li", { class: correct ? "recap-correct" : "recap-incorrect" }, [
-      el("strong", { text: `Teilfrage ${questionIndex + 1}: ${correct ? "✓ Richtig" : "✗ Nicht ganz"}` }),
+      el("strong", { text: `Teilfrage ${questionIndex + 1}: ${correct ? "richtig" : "nicht ganz"}` }),
       document.createTextNode(`: ${q.questionText || q.text}`)
     ]));
   }
@@ -960,7 +964,7 @@ function appendConfidenceAndContinue(host, content, correct, elapsed, onAnswered
     ]);
     const slipHint = el("span", {
       class: "language-slip-hint",
-      text: "Schützt dein SM-2-Intervall, wenn nur ein englisches Signalwort überlesen wurde.",
+      text: "Wähle das, wenn du nur ein englisches Wort überlesen hast. Der Wiederholungsabstand bleibt dann gleich.",
       attrs: { id: "language-slip-hint" }
     });
     slipBtn.addEventListener("click", () => {

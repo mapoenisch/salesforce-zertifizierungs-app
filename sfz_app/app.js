@@ -277,7 +277,7 @@ async function renderRoute() {
     const recoverBtn = document.createElement("button");
     recoverBtn.type = "button";
     recoverBtn.className = "primary-btn";
-    recoverBtn.textContent = routeKey === "#/dashboard" ? "Erneut laden" : "Zurück zum Dashboard";
+    recoverBtn.textContent = routeKey === "#/dashboard" ? "Erneut laden" : "Zurück zu Heute";
     recoverBtn.addEventListener("click", () => {
       if (routeKey === "#/dashboard") location.reload();
       else navigate("#/dashboard");

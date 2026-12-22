@@ -46,7 +46,7 @@
     "newVocabTarget": 21,
     "reviewsTarget": 45,
     "readingExercisesTarget": 8,
-    "milestone": "Monat 1: Alle Grundbegriffe eingeführt, >=70% Trefferquote in Übungsfragen",
+    "milestone": "Monat 1: Alle Grundbegriffe eingeführt, mindestens 70 % Trefferquote in Übungsfragen",
     "focusDomains": [
       "fnd-reports-dashboards"
     ]
@@ -69,7 +69,7 @@
     "newVocabTarget": 0,
     "reviewsTarget": 58,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 2: >=80% in Mini-Prüfungen"
+    "milestone": "Monat 2: mindestens 80 % in Mini-Prüfungen"
   },
   {
     "week": 7,
@@ -119,7 +119,7 @@
     "newVocabTarget": 0,
     "reviewsTarget": 58,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: >=85% in Simulationen, bereit zur Prüfung"
+    "milestone": "Monat 3: mindestens 85 % in Simulationen, bereit zur Prüfung"
   },
   {
     "week": 12,
@@ -178,7 +178,7 @@
     "newVocabTarget": 20,
     "reviewsTarget": 45,
     "readingExercisesTarget": 8,
-    "milestone": "Monat 1: Configuration, Object Manager und Data-Grundlagen eingeführt, >=65% Trefferquote in Übungsfragen",
+    "milestone": "Monat 1: Configuration, Object Manager und Data-Grundlagen eingeführt, mindestens 65 % Trefferquote in Übungsfragen",
     "focusDomains": [
       "adm-data-analytics"
     ]
@@ -187,7 +187,7 @@
     "week": 5,
     "certification": "administrator",
     "phase": "administrator",
-    "focus": "Automation, Teil 1 (Flow-Schwerpunkt, hands-on)",
+    "focus": "Automation, Teil 1 (Flow-Schwerpunkt, mit Übungen in der Org)",
     "newVocabTarget": 19,
     "reviewsTarget": 58,
     "readingExercisesTarget": 7,
@@ -230,7 +230,7 @@
     "newVocabTarget": 19,
     "reviewsTarget": 77,
     "readingExercisesTarget": 7,
-    "milestone": "Monat 2: Automation, Sales/Service/Productivity und Agentforce eingeführt, >=65% in Admin-Übungsprüfungen (Schwellenwert)",
+    "milestone": "Monat 2: Automation, Sales/Service/Productivity und Agentforce eingeführt, mindestens 65 % in Admin-Übungsprüfungen (Schwellenwert)",
     "focusDomains": [
       "adm-productivity-collab",
       "adm-agentforce"
@@ -269,7 +269,7 @@
     "newVocabTarget": 0,
     "reviewsTarget": 83,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: >=75% in vollständigen Mini-Prüfungen"
+    "milestone": "Monat 3: mindestens 75 % in vollständigen Mini-Prüfungen"
   },
   {
     "week": 12,
@@ -328,7 +328,7 @@
     "newVocabTarget": 21,
     "reviewsTarget": 45,
     "readingExercisesTarget": 8,
-    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards) – Foundations-Mini-Prüfung mit >=65% bestehen",
+    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards), Foundations-Mini-Prüfung mit mindestens 65 % bestehen",
     "focusDomains": [
       "fnd-reports-dashboards"
     ]
@@ -361,7 +361,7 @@
     "week": 7,
     "certification": "administrator-full",
     "phase": "administrator",
-    "focus": "Data and Analytics Management (größte Domain, 17%)",
+    "focus": "Data and Analytics Management (größte Domain, 17 %)",
     "newVocabTarget": 31,
     "reviewsTarget": 45,
     "readingExercisesTarget": 12,
@@ -374,11 +374,11 @@
     "week": 8,
     "certification": "administrator-full",
     "phase": "administrator",
-    "focus": "Automation (Flow-Schwerpunkt, hands-on)",
+    "focus": "Automation (Flow-Schwerpunkt, mit Übungen in der Org)",
     "newVocabTarget": 31,
     "reviewsTarget": 58,
     "readingExercisesTarget": 12,
-    "milestone": "Monat 2: Foundations abgeschlossen, Administrator-Kernthemen Configuration, Object Manager, Data & Analytics und Automation eingeführt – >=65% in Admin-Übungsfragen",
+    "milestone": "Monat 2: Foundations abgeschlossen, Administrator-Kernthemen Configuration, Object Manager, Data & Analytics und Automation eingeführt, mindestens 65 % in Admin-Übungsfragen",
     "focusDomains": [
       "adm-automation"
     ]
@@ -429,6 +429,6 @@
     "newVocabTarget": 0,
     "reviewsTarget": 77,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, >=75% in vollständigen Mini-Prüfungen – Administrator-Prüfung ablegen"
+    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, mindestens 75 % in vollständigen Mini-Prüfungen, Administrator-Prüfung ablegen"
   }
 ]

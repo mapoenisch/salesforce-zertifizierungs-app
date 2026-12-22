@@ -12,8 +12,8 @@ export const tourSteps = {
   [START]: [
     {
       target: ".start-logo",
-      title: "Willkommen im Trainer!",
-      text: "Dieses kurze Tutorial zeigt dir jede wichtige Schaltfläche. Mit „Weiter“ geht es zum nächsten Schritt, mit „Tutorial beenden“ steigst du jederzeit aus."
+      title: "Willkommen im Trainer",
+      text: "Dieses Tutorial zeigt dir die wichtigsten Schaltflächen. „Weiter“ führt zum nächsten Schritt, mit „Tutorial beenden“ steigst du aus."
     },
     {
       target: ".onboarding-card-recommended .onboarding-choose-btn",
@@ -161,7 +161,7 @@ export const tourSteps = {
     {
       target: "#progress-tab-overview",
       title: "Übersicht",
-      text: "Trefferquote, Wiederholungen, Wochenziel und Wochenrückblick auf einen Blick."
+      text: "Trefferquote, Wiederholungen, Wochenziel und Wochenrückblick."
     },
     {
       target: "#progress-tab-domains",
