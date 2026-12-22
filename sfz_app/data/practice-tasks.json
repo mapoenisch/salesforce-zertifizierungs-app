@@ -111,7 +111,7 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Ersten Agentforce-Agenten im Playground konfigurieren",
-    "instructions": "Aktiviere Agentforce in deinem Trailhead Playground (sofern verfügbar) und lege über den Agent Builder einen einfachen Agenten mit einem Topic an, z. B. Beantwortung häufiger Fragen zu Öffnungszeiten. Passe im Prompt Builder die Tonalität der Antworten an und teste den Agenten anschließend in der Vorschau mit mindestens drei unterschiedlichen Beispiel-Fragen.",
+    "instructions": "Aktiviere Agentforce in deinem Trailhead Playground (sofern verfügbar) und lege über den Agentforce Builder (früher Agent Builder) einen einfachen Agenten mit einem Subagent (früher Topic) an, z. B. Beantwortung häufiger Fragen zu Öffnungszeiten. Passe im Prompt Builder die Tonalität der Antworten an und teste den Agenten anschließend in der Vorschau mit mindestens drei unterschiedlichen Beispiel-Fragen.",
     "environment": "Trailhead Playground mit aktivierter Agentforce-Funktion (Verfügbarkeit je nach Edition/Playground-Typ unterschiedlich)",
     "estimatedMinutes": 35,
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Agentforce Fundamentals' (offiziell, trailhead.salesforce.com)"
@@ -332,7 +332,7 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Agentforce-Agent mit Guardrail und Testgespräch konfigurieren",
-    "instructions": "Öffne einen bestehenden oder neu erstellten Agentforce-Agenten im Agent Builder, ergänze ein Topic mit mindestens drei Utterances und definiere ein Guardrail, das ein bestimmtes Thema explizit ausschließt. Führe anschließend über die Conversation Preview ein Testgespräch, das sowohl das erlaubte Thema als auch den ausgeschlossenen Fall abdeckt.",
+    "instructions": "Öffne einen bestehenden oder neu erstellten Agentforce-Agenten im Agentforce Builder (früher Agent Builder), ergänze einen Subagent (früher Topic) mit mindestens drei Utterances und definiere ein Guardrail, das ein bestimmtes Thema explizit ausschließt. Führe anschließend über die Conversation Preview ein Testgespräch, das sowohl das erlaubte Thema als auch den ausgeschlossenen Fall abdeckt.",
     "environment": "Trailhead Playground oder Developer Edition (Agentforce-Funktionen erforderlich)",
     "estimatedMinutes": 30,
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Agentforce Basics' (offiziell, trailhead.salesforce.com)"

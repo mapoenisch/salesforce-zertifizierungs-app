@@ -722,15 +722,15 @@
       },
       {
         "id": "a",
-        "text": "AppExchange, and most likely a managed package.",
+        "text": "AgentExchange (formerly AppExchange), and most likely a managed package.",
         "correct": true,
-        "explanation": "AppExchange ist der Marktplatz für Drittanbieter-Apps; kommerzielle Apps mit Updates werden fast immer als Managed Package verteilt."
+        "explanation": "AgentExchange (früher AppExchange) ist der Marktplatz für Drittanbieter-Apps; kommerzielle Apps mit Updates werden fast immer als Managed Package verteilt."
       }
     ],
     "signalWordAnalysis": [
       "'automatic updates from the vendor' ist das Signal für ein Managed Package statt Unmanaged."
     ],
-    "germanExplanation": "AppExchange ist die Quelle für Drittanbieter-Apps; Managed Packages ermöglichen Updates durch den Anbieter, im Gegensatz zu Unmanaged Packages.",
+    "germanExplanation": "AgentExchange (früher AppExchange) ist die Quelle für Drittanbieter-Apps; Managed Packages ermöglichen Updates durch den Anbieter, im Gegensatz zu Unmanaged Packages.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -845,9 +845,9 @@
       },
       {
         "id": "a",
-        "text": "Agent Builder, using its conversation preview.",
+        "text": "Agentforce Builder (formerly Agent Builder), using its conversation preview.",
         "correct": true,
-        "explanation": "Agent Builder ist das Werkzeug zum Pflegen von Prompts/Anweisungen und bietet eine Conversation Preview zum leichten Testen."
+        "explanation": "Agentforce Builder (früher Agent Builder) ist das Werkzeug zum Pflegen von Prompts/Anweisungen und bietet eine Conversation Preview zum leichten Testen."
       },
       {
         "id": "d",
@@ -857,9 +857,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'update the wording of instructions' und 'quickly check how it responds' verweisen auf Agent Builder inkl. Conversation Preview."
+      "'update the wording of instructions' und 'quickly check how it responds' verweisen auf Agentforce Builder (früher Agent Builder) inkl. Conversation Preview."
     ],
-    "germanExplanation": "Agent Builder ist laut Exam Outline explizit für Pflege/Aktualisierung von Prompts und leichtes Testen über die Conversation Preview zuständig.",
+    "germanExplanation": "Agentforce Builder (früher Agent Builder) ist laut Exam Outline explizit für Pflege/Aktualisierung von Prompts und leichtes Testen über die Conversation Preview zuständig.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -876,9 +876,9 @@
     "options": [
       {
         "id": "b",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
-        "explanation": "AppExchange ist ein App-Marktplatz, keine Lernplattform."
+        "explanation": "AgentExchange (früher AppExchange) ist ein App-Marktplatz, keine Lernplattform."
       },
       {
         "id": "c",
@@ -931,7 +931,7 @@
       },
       {
         "id": "c",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ist ein App-Marktplatz, keine Kundensicht-Strategie."
       },
@@ -1312,7 +1312,7 @@
       },
       {
         "id": "a",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": true,
         "explanation": "Der offizielle Marktplatz für Drittanbieter-Apps und -Komponenten auf der Salesforce-Plattform."
       },
@@ -1332,7 +1332,7 @@
     "signalWordAnalysis": [
       "'independent, third-party apps' verweist direkt auf den offiziellen App-Marktplatz."
     ],
-    "germanExplanation": "Der AppExchange ist der zentrale Ort für Drittanbieter-Apps im Salesforce-Ökosystem.",
+    "germanExplanation": "Der AgentExchange (früher AppExchange) ist der zentrale Ort für Drittanbieter-Apps im Salesforce-Ökosystem.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -1367,7 +1367,7 @@
       },
       {
         "id": "d",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ein Marktplatz für Apps, kein Liefermodell für Software."
       }
@@ -1687,7 +1687,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator wants to define which topics and actions an Agentforce agent is allowed to handle, before fine-tuning how the agent phrases its responses. Which tool should be used first?",
+    "questionText": "An administrator wants to define which subagents (formerly topics) and actions an Agentforce agent is allowed to handle, before fine-tuning how the agent phrases its responses. Which tool should be used first?",
     "questionTextDe": "Ein Administrator möchte definieren, welche Themen und Aktionen ein Agentforce-Agent übernehmen darf, bevor er festlegt, wie der Agent seine Antworten formuliert. Welches Werkzeug sollte zuerst verwendet werden?",
     "type": "single-choice",
     "options": [
@@ -1695,7 +1695,7 @@
         "id": "b",
         "text": "Prompt Builder, to write the exact wording immediately.",
         "correct": false,
-        "explanation": "Prompt Builder feilt an der Formulierung, setzt aber voraus, dass Topics/Actions bereits definiert sind."
+        "explanation": "Prompt Builder feilt an der Formulierung, setzt aber voraus, dass Subagents (früher Topics)/Actions bereits definiert sind."
       },
       {
         "id": "c",
@@ -1705,9 +1705,9 @@
       },
       {
         "id": "a",
-        "text": "Agent Builder, to define topics and actions.",
+        "text": "Agentforce Builder (formerly Agent Builder), to define subagents (formerly topics) and actions.",
         "correct": true,
-        "explanation": "Agent Builder legt fest, WAS ein Agent leisten darf (Topics, Actions), bevor die Formulierung im Prompt Builder verfeinert wird."
+        "explanation": "Agentforce Builder (früher Agent Builder) legt fest, WAS ein Agent leisten darf (Subagents, früher Topics, sowie Actions), bevor die Formulierung im Prompt Builder verfeinert wird."
       },
       {
         "id": "d",
@@ -1717,9 +1717,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'before fine-tuning how the agent phrases its responses' zeigt die richtige Reihenfolge: erst Fähigkeiten (Agent Builder), dann Formulierung (Prompt Builder)."
+      "'before fine-tuning how the agent phrases its responses' zeigt die richtige Reihenfolge: erst Fähigkeiten (Agentforce Builder, früher Agent Builder), dann Formulierung (Prompt Builder)."
     ],
-    "germanExplanation": "Agent Builder definiert die Fähigkeiten eines Agentforce-Agenten, Prompt Builder verfeinert anschließend die Formulierung.",
+    "germanExplanation": "Agentforce Builder (früher Agent Builder) definiert die Fähigkeiten eines Agentforce-Agenten, Prompt Builder verfeinert anschließend die Formulierung.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -2297,7 +2297,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A Topic",
+        "text": "A Subagent (formerly Topic)",
         "correct": false,
         "explanation": "Bündelt mehrere zusammengehörige Actions/Anweisungen zu einem Themenbereich, ist aber nicht die einzelne Fähigkeit selbst."
       },
@@ -2358,7 +2358,7 @@
       },
       {
         "id": "d",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ein App-Marktplatz, kein Liefermodell."
       }
@@ -2401,7 +2401,7 @@
       },
       {
         "id": "d",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ein App-Marktplatz, kein Kommunikationswerkzeug."
       }
@@ -4148,7 +4148,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "When a new case is created from an email, Universal Containers wants Salesforce to automatically suggest the most likely Case Reason and Case Type based on the wording of the email, so agents don't have to classify every case manually. What Service Cloud AI feature addresses this?",
+    "questionText": "When a new case is created from an email, Universal Containers wants Salesforce to automatically suggest the most likely Case Reason and Case Type based on the wording of the email, so agents don't have to classify every case manually. What Agentforce Service (formerly Service Cloud) AI feature addresses this?",
     "questionTextDe": "Wenn ein neuer Case per E-Mail erstellt wird, möchte Universal Containers, dass Salesforce automatisch den wahrscheinlichsten Case Reason und Case Type basierend auf dem Wortlaut der E-Mail vorschlägt, damit Mitarbeiter nicht jeden Case manuell klassifizieren müssen. Welche Service-Cloud-KI-Funktion adressiert dies?",
     "type": "single-choice",
     "options": [
@@ -4579,8 +4579,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator builds a small internal utility on the AppExchange for the company's own use, made up of a few custom objects and a Flow, and wants other admins on the team to be able to freely view and modify every component after installing it, without depending on the original creator for future updates. What packaging type fits best?",
-    "questionTextDe": "Ein Administrator baut ein kleines internes Dienstprogramm auf der AppExchange für den eigenen Firmengebrauch – aus ein paar benutzerdefinierten Objekten und einem Flow –, und möchte, dass andere Administratoren im Team nach der Installation alle Komponenten frei einsehen und ändern können, ohne vom ursprünglichen Ersteller für künftige Updates abhängig zu sein. Welcher Pakettyp passt am besten?",
+    "questionText": "An administrator builds a small internal utility on the AgentExchange (formerly AppExchange) for the company's own use, made up of a few custom objects and a Flow, and wants other admins on the team to be able to freely view and modify every component after installing it, without depending on the original creator for future updates. What packaging type fits best?",
+    "questionTextDe": "Ein Administrator baut ein kleines internes Dienstprogramm auf der AgentExchange (früher AppExchange) für den eigenen Firmengebrauch – aus ein paar benutzerdefinierten Objekten und einem Flow –, und möchte, dass andere Administratoren im Team nach der Installation alle Komponenten frei einsehen und ändern können, ohne vom ursprünglichen Ersteller für künftige Updates abhängig zu sein. Welcher Pakettyp passt am besten?",
     "type": "single-choice",
     "options": [
       {
@@ -4605,7 +4605,7 @@
         "id": "d",
         "text": "A Change Set.",
         "correct": false,
-        "explanation": "Change Sets übertragen Metadaten zwischen verbundenen Orgs derselben Organisation, sind kein AppExchange-Paketformat."
+        "explanation": "Change Sets übertragen Metadaten zwischen verbundenen Orgs derselben Organisation, sind kein AgentExchange-Paketformat (früher AppExchange)."
       }
     ],
     "signalWordAnalysis": [
@@ -4622,8 +4622,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An independent software vendor (ISV) wants to publish a new app on the AppExchange for other Salesforce customers to install. Before it becomes publicly listed, what must the vendor typically complete?",
-    "questionTextDe": "Ein unabhängiger Softwareanbieter (ISV) möchte eine neue App auf der AppExchange für andere Salesforce-Kunden veröffentlichen. Bevor sie öffentlich gelistet wird, was muss der Anbieter typischerweise abschließen?",
+    "questionText": "An independent software vendor (ISV) wants to publish a new app on the AgentExchange (formerly AppExchange) for other Salesforce customers to install. Before it becomes publicly listed, what must the vendor typically complete?",
+    "questionTextDe": "Ein unabhängiger Softwareanbieter (ISV) möchte eine neue App auf der AgentExchange (früher AppExchange) für andere Salesforce-Kunden veröffentlichen. Bevor sie öffentlich gelistet wird, was muss der Anbieter typischerweise abschließen?",
     "type": "single-choice",
     "options": [
       {
@@ -4636,7 +4636,7 @@
         "id": "c",
         "text": "Only a change to the org-wide default settings.",
         "correct": false,
-        "explanation": "OWD ist eine interne Sharing-Einstellung, kein AppExchange-Veröffentlichungsprozess."
+        "explanation": "OWD ist eine interne Sharing-Einstellung, kein AgentExchange-Veröffentlichungsprozess (früher AppExchange)."
       },
       {
         "id": "d",
@@ -4648,13 +4648,13 @@
         "id": "a",
         "text": "A Salesforce security review of the package.",
         "correct": true,
-        "explanation": "AppExchange-Listings für andere Kunden erfordern in der Regel eine Sicherheitsprüfung durch Salesforce, bevor sie veröffentlicht werden."
+        "explanation": "AgentExchange-Listings (früher AppExchange) für andere Kunden erfordern in der Regel eine Sicherheitsprüfung durch Salesforce, bevor sie veröffentlicht werden."
       }
     ],
     "signalWordAnalysis": [
       "'before it becomes publicly listed' verweist auf einen vorgeschalteten Prüfprozess für Drittanbieter-Apps."
     ],
-    "germanExplanation": "Vor der öffentlichen Veröffentlichung auf dem AppExchange durchlaufen Pakete typischerweise eine Sicherheitsprüfung durch Salesforce.",
+    "germanExplanation": "Vor der öffentlichen Veröffentlichung auf dem AgentExchange (früher AppExchange) durchlaufen Pakete typischerweise eine Sicherheitsprüfung durch Salesforce.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -4665,8 +4665,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers is deciding whether to build a loyalty-points feature from scratch or install an existing, well-reviewed solution from the AppExchange. Which two are realistic advantages of installing an AppExchange package instead of building the same functionality in-house?",
-    "questionTextDe": "Universal Containers entscheidet, ob es ein Treuepunkte-Feature von Grund auf baut oder eine bestehende, gut bewertete Lösung von der AppExchange installiert. Welche zwei sind realistische Vorteile der Installation eines AppExchange-Pakets statt den Bau derselben Funktionalität im Haus?",
+    "questionText": "Universal Containers is deciding whether to build a loyalty-points feature from scratch or install an existing, well-reviewed solution from the AgentExchange (formerly AppExchange). Which two are realistic advantages of installing an AgentExchange package instead of building the same functionality in-house?",
+    "questionTextDe": "Universal Containers entscheidet, ob es ein Treuepunkte-Feature von Grund auf baut oder eine bestehende, gut bewertete Lösung von der AgentExchange (früher AppExchange) installiert. Welche zwei sind realistische Vorteile der Installation eines AgentExchange-Pakets statt den Bau derselben Funktionalität im Haus?",
     "type": "multiple-select",
     "options": [
       {
@@ -4679,26 +4679,26 @@
         "id": "a",
         "text": "It can be installed and configured much faster than building equivalent functionality from scratch.",
         "correct": true,
-        "explanation": "AppExchange-Lösungen sind vorgefertigt und lassen sich deutlich schneller einsetzen als eine komplette Eigenentwicklung."
+        "explanation": "AgentExchange-Lösungen (früher AppExchange) sind vorgefertigt und lassen sich deutlich schneller einsetzen als eine komplette Eigenentwicklung."
       },
       {
         "id": "d",
         "text": "It is always completely free of licensing costs.",
         "correct": false,
-        "explanation": "Viele AppExchange-Pakete sind kostenpflichtig; das ist kein pauschaler Vorteil."
+        "explanation": "Viele AgentExchange-Pakete (früher AppExchange) sind kostenpflichtig; das ist kein pauschaler Vorteil."
       },
       {
         "id": "b",
         "text": "Listed packages have typically gone through a review process, providing some baseline confidence in quality and security.",
         "correct": true,
-        "explanation": "Öffentlich gelistete AppExchange-Pakete durchlaufen in der Regel eine Prüfung, was ein gewisses Grundvertrauen in Qualität und Sicherheit schafft."
+        "explanation": "Öffentlich gelistete AgentExchange-Pakete (früher AppExchange) durchlaufen in der Regel eine Prüfung, was ein gewisses Grundvertrauen in Qualität und Sicherheit schafft."
       }
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
       "'realistic advantages' verlangt eine nüchterne Abwägung statt übertriebener Versprechen wie 'always free' oder 'guarantees'."
     ],
-    "germanExplanation": "AppExchange-Pakete bieten vor allem Geschwindigkeit und ein geprüftes Grundvertrauen, ersetzen aber nicht zwingend jede individuelle Konfiguration und sind nicht generell kostenlos.",
+    "germanExplanation": "AgentExchange-Pakete (früher AppExchange) bieten vor allem Geschwindigkeit und ein geprüftes Grundvertrauen, ersetzen aber nicht zwingend jede individuelle Konfiguration und sind nicht generell kostenlos.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -5876,8 +5876,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An Agentforce agent successfully updates Case records for most support agents, but consistently fails to update a specific custom field on Case for one particular agent, even though the agent's topics and actions are configured correctly. What should the administrator investigate first?",
-    "questionTextDe": "Ein Agentforce-Agent aktualisiert Case-Datensätze für die meisten Supportmitarbeiter erfolgreich, schlägt aber konsistent fehl, wenn ein bestimmtes benutzerdefiniertes Feld auf Case für einen ganz bestimmten Mitarbeiter aktualisiert werden soll – obwohl die Topics und Actions des Agenten korrekt konfiguriert sind. Was sollte der Administrator zuerst untersuchen?",
+    "questionText": "An Agentforce agent successfully updates Case records for most support agents, but consistently fails to update a specific custom field on Case for one particular agent, even though the agent's subagents (formerly topics) and actions are configured correctly. What should the administrator investigate first?",
+    "questionTextDe": "Ein Agentforce-Agent aktualisiert Case-Datensätze für die meisten Supportmitarbeiter erfolgreich, schlägt aber konsistent fehl, wenn ein bestimmtes benutzerdefiniertes Feld auf Case für einen ganz bestimmten Mitarbeiter aktualisiert werden soll – obwohl die Subagents (früher Topics) und Actions des Agenten korrekt konfiguriert sind. Was sollte der Administrator zuerst untersuchen?",
     "type": "single-choice",
     "options": [
       {
@@ -5906,7 +5906,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'consistently fails... for one particular agent, even though the agent's topics and actions are configured correctly' lenkt weg von der Agent-Konfiguration hin zu individuellen Nutzerrechten."
+      "'consistently fails... for one particular agent, even though the agent's subagents (formerly topics) and actions are configured correctly' lenkt weg von der Agent-Konfiguration hin zu individuellen Nutzerrechten."
     ],
     "germanExplanation": "Agentforce-Agenten handeln im Berechtigungsrahmen des zugrunde liegenden Nutzers; fehlende Feld- oder Objektrechte bei einem einzelnen Nutzer verhindern die Aktion, auch wenn die Agent-Konfiguration selbst korrekt ist.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5943,15 +5943,15 @@
       },
       {
         "id": "a",
-        "text": "A Topic",
+        "text": "A Subagent (formerly Topic)",
         "correct": true,
-        "explanation": "Topics bündeln zusammengehörige Actions und Anweisungen zu einem klar abgegrenzten Themenbereich innerhalb eines Agenten."
+        "explanation": "Subagents (früher Topics) bündeln zusammengehörige Actions und Anweisungen zu einem klar abgegrenzten Themenbereich innerhalb eines Agenten."
       }
     ],
     "signalWordAnalysis": [
-      "'group several related actions and instructions... under one coherent area... separate from an unrelated group' beschreibt exakt den Zweck eines Topics."
+      "'group several related actions and instructions... under one coherent area... separate from an unrelated group' beschreibt exakt den Zweck eines Subagents (früher Topic)."
     ],
-    "germanExplanation": "Topics bündeln thematisch zusammengehörige Actions und Anweisungen innerhalb eines Agentforce-Agenten und grenzen sie von anderen Themenbereichen ab.",
+    "germanExplanation": "Subagents (früher Topics) bündeln thematisch zusammengehörige Actions und Anweisungen innerhalb eines Agentforce-Agenten und grenzen sie von anderen Themenbereichen ab.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -5968,9 +5968,9 @@
     "options": [
       {
         "id": "a",
-        "text": "AgentExchange, as part of the broader AppExchange ecosystem.",
+        "text": "AgentExchange (formerly AppExchange), the Salesforce marketplace for apps and agent components.",
         "correct": true,
-        "explanation": "AgentExchange bietet vorgefertigte Agent-Aktionen/Prompts von Partnern zur Installation an, ähnlich wie AppExchange für klassische Apps."
+        "explanation": "AgentExchange (früher AppExchange) bietet neben Apps auch vorgefertigte Agent-Aktionen und Prompts von Partnern zur Installation an."
       },
       {
         "id": "b",
@@ -5992,9 +5992,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'pre-built agent action template published by a partner' verweist direkt auf AgentExchange als Quelle installierbarer Agent-Komponenten."
+      "'pre-built agent action template published by a partner' verweist direkt auf AgentExchange (früher AppExchange) als Quelle installierbarer Agent-Komponenten."
     ],
-    "germanExplanation": "AgentExchange stellt vorgefertigte Agent-Aktionen und Prompts von Partnern bereit, die sich ähnlich wie klassische AppExchange-Pakete installieren lassen.",
+    "germanExplanation": "AgentExchange (früher AppExchange) stellt neben Apps auch vorgefertigte Agent-Aktionen und Prompts von Partnern bereit, die sich als Paket installieren lassen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6048,8 +6048,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers wants to strictly control which specific records and fields an Agentforce agent instance can access at runtime, separate from simply defining what topics and actions the agent conceptually offers. Which concept governs this specific access boundary?",
-    "questionTextDe": "Universal Containers möchte strikt kontrollieren, auf welche spezifischen Datensätze und Felder eine Agentforce-Agent-Instanz zur Laufzeit zugreifen kann – getrennt von der bloßen Definition, welche Topics und Actions der Agent konzeptionell anbietet. Welches Konzept regelt diese spezifische Zugriffsgrenze?",
+    "questionText": "Universal Containers wants to strictly control which specific records and fields an Agentforce agent instance can access at runtime, separate from simply defining what subagents (formerly topics) and actions the agent conceptually offers. Which concept governs this specific access boundary?",
+    "questionTextDe": "Universal Containers möchte strikt kontrollieren, auf welche spezifischen Datensätze und Felder eine Agentforce-Agent-Instanz zur Laufzeit zugreifen kann – getrennt von der bloßen Definition, welche Subagents (früher Topics) und Actions der Agent konzeptionell anbietet. Welches Konzept regelt diese spezifische Zugriffsgrenze?",
     "type": "single-choice",
     "options": [
       {
@@ -6068,7 +6068,7 @@
         "id": "a",
         "text": "Agent Permissions, tied to the security context the agent runs in.",
         "correct": true,
-        "explanation": "Agent Permissions bestimmen den konkreten Zugriffsrahmen (Datensätze/Felder) eines Agenten zur Laufzeit, unabhängig von der konzeptionellen Definition der Topics/Actions."
+        "explanation": "Agent Permissions bestimmen den konkreten Zugriffsrahmen (Datensätze/Felder) eines Agenten zur Laufzeit, unabhängig von der konzeptionellen Definition der Subagents (früher Topics)/Actions."
       },
       {
         "id": "d",
@@ -6078,9 +6078,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'strictly control which specific records and fields... can access at runtime, separate from... topics and actions conceptually' unterscheidet bewusst Fähigkeitsdefinition von tatsächlichem Zugriff, also Agent Permissions."
+      "'strictly control which specific records and fields... can access at runtime, separate from... subagents (formerly topics) and actions conceptually' unterscheidet bewusst Fähigkeitsdefinition von tatsächlichem Zugriff, also Agent Permissions."
     ],
-    "germanExplanation": "Agent Permissions steuern den konkreten Zugriff eines Agenten auf Datensätze und Felder zur Laufzeit und sind von der reinen konzeptionellen Definition der Topics/Actions zu unterscheiden.",
+    "germanExplanation": "Agent Permissions steuern den konkreten Zugriff eines Agenten auf Datensätze und Felder zur Laufzeit und sind von der reinen konzeptionellen Definition der Subagents (früher Topics)/Actions zu unterscheiden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6197,7 +6197,7 @@
       },
       {
         "id": "c",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ist ein Marktplatz für Apps, kein Konzept für Rechenressourcen."
       },
@@ -6241,7 +6241,7 @@
       },
       {
         "id": "c",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ein App-Marktplatz, kein Infrastrukturkonzept."
       },
@@ -6273,33 +6273,33 @@
     "options": [
       {
         "id": "b",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": false,
         "explanation": "Ist auf Kundenservice und Case-Management ausgerichtet, nicht auf den Vertriebsprozess."
       },
       {
         "id": "c",
-        "text": "Marketing Cloud",
+        "text": "Agentforce Marketing (formerly Marketing Cloud)",
         "correct": false,
         "explanation": "Ist auf Marketingautomatisierung ausgerichtet, nicht auf Pipeline-Management."
       },
       {
         "id": "a",
-        "text": "Sales Cloud",
+        "text": "Agentforce Sales (formerly Sales Cloud)",
         "correct": true,
-        "explanation": "Sales Cloud ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management."
+        "explanation": "Agentforce Sales (früher Sales Cloud) ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management."
       },
       {
         "id": "d",
-        "text": "Commerce Cloud",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": false,
         "explanation": "Ist auf E-Commerce/Onlineshops ausgerichtet, nicht auf Leads und Opportunities."
       }
     ],
     "signalWordAnalysis": [
-      "'managing leads, opportunities, and the sales pipeline' ist das direkte Signal für Sales Cloud."
+      "'managing leads, opportunities, and the sales pipeline' ist das direkte Signal für Agentforce Sales (früher Sales Cloud)."
     ],
-    "germanExplanation": "Sales Cloud ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management.",
+    "germanExplanation": "Agentforce Sales (früher Sales Cloud) ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6316,33 +6316,33 @@
     "options": [
       {
         "id": "b",
-        "text": "Sales Cloud",
+        "text": "Agentforce Sales (formerly Sales Cloud)",
         "correct": false,
         "explanation": "Ist auf den Vertriebsprozess ausgerichtet, nicht auf Support-Fälle."
       },
       {
         "id": "c",
-        "text": "Marketing Cloud",
+        "text": "Agentforce Marketing (formerly Marketing Cloud)",
         "correct": false,
         "explanation": "Ist auf Marketingautomatisierung ausgerichtet, nicht auf Kundensupport."
       },
       {
         "id": "d",
-        "text": "Commerce Cloud",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": false,
         "explanation": "Ist auf E-Commerce ausgerichtet, nicht auf Support-Fallbearbeitung."
       },
       {
         "id": "a",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": true,
-        "explanation": "Service Cloud ist das Salesforce-Produkt speziell für Kundenservice und Case-Management."
+        "explanation": "Agentforce Service (früher Service Cloud) ist das Salesforce-Produkt speziell für Kundenservice und Case-Management."
       }
     ],
     "signalWordAnalysis": [
-      "'managing customer support cases' ist das direkte Signal für Service Cloud."
+      "'managing customer support cases' ist das direkte Signal für Agentforce Service (früher Service Cloud)."
     ],
-    "germanExplanation": "Service Cloud ist das Salesforce-Produkt speziell für Kundenservice und Case-Management.",
+    "germanExplanation": "Agentforce Service (früher Service Cloud) ist das Salesforce-Produkt speziell für Kundenservice und Case-Management.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6359,33 +6359,33 @@
     "options": [
       {
         "id": "a",
-        "text": "Marketing Cloud",
+        "text": "Agentforce Marketing (formerly Marketing Cloud)",
         "correct": true,
-        "explanation": "Marketing Cloud ist das Salesforce-Produkt für Marketingautomatisierung über mehrere Kanäle wie E-Mail und Social Media."
+        "explanation": "Agentforce Marketing (früher Marketing Cloud) ist das Salesforce-Produkt für Marketingautomatisierung über mehrere Kanäle wie E-Mail und Social Media."
       },
       {
         "id": "b",
-        "text": "Sales Cloud",
+        "text": "Agentforce Sales (formerly Sales Cloud)",
         "correct": false,
         "explanation": "Ist auf den Vertriebsprozess ausgerichtet, nicht auf Marketingkampagnen."
       },
       {
         "id": "c",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": false,
         "explanation": "Ist auf Kundenservice ausgerichtet, nicht auf Marketingautomatisierung."
       },
       {
         "id": "d",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ein App-Marktplatz, kein Marketingprodukt."
       }
     ],
     "signalWordAnalysis": [
-      "'planning and automating email, social media, and other marketing campaigns' ist das direkte Signal für Marketing Cloud."
+      "'planning and automating email, social media, and other marketing campaigns' ist das direkte Signal für Agentforce Marketing (früher Marketing Cloud)."
     ],
-    "germanExplanation": "Marketing Cloud ist das Salesforce-Produkt für Marketingautomatisierung über mehrere Kanäle.",
+    "germanExplanation": "Agentforce Marketing (früher Marketing Cloud) ist das Salesforce-Produkt für Marketingautomatisierung über mehrere Kanäle.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6402,19 +6402,19 @@
     "options": [
       {
         "id": "b",
-        "text": "Sales Cloud",
+        "text": "Agentforce Sales (formerly Sales Cloud)",
         "correct": false,
         "explanation": "Ist auf den Vertriebsprozess mit Leads und Opportunities ausgerichtet, nicht auf einen Online-Shop."
       },
       {
         "id": "a",
-        "text": "Commerce Cloud",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": true,
-        "explanation": "Commerce Cloud ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse."
+        "explanation": "Agentforce Commerce (früher Commerce Cloud) ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse."
       },
       {
         "id": "c",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": false,
         "explanation": "Ist auf Kundenservice ausgerichtet, nicht auf E-Commerce."
       },
@@ -6426,9 +6426,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'run its online store, including product catalog and checkout' verweist direkt auf Commerce Cloud."
+      "'run its online store, including product catalog and checkout' verweist direkt auf Agentforce Commerce (früher Commerce Cloud)."
     ],
-    "germanExplanation": "Commerce Cloud ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse.",
+    "germanExplanation": "Agentforce Commerce (früher Commerce Cloud) ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6451,7 +6451,7 @@
       },
       {
         "id": "c",
-        "text": "AppExchange",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Ein App-Marktplatz, kein Diskussionsforum."
       },
@@ -6655,8 +6655,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Before installing a third-party app from the AppExchange, a company wants to check what other customers experienced with it. What should they look at?",
-    "questionTextDe": "Bevor ein Unternehmen eine App von Drittanbietern aus der AppExchange installiert, möchte es sehen, was andere Kunden damit erlebt haben. Wonach sollte es suchen?",
+    "questionText": "Before installing a third-party app from the AgentExchange (formerly AppExchange), a company wants to check what other customers experienced with it. What should they look at?",
+    "questionTextDe": "Bevor ein Unternehmen eine App von Drittanbietern aus der AgentExchange (früher AppExchange) installiert, möchte es sehen, was andere Kunden damit erlebt haben. Wonach sollte es suchen?",
     "type": "single-choice",
     "options": [
       {
@@ -6679,15 +6679,15 @@
       },
       {
         "id": "a",
-        "text": "The app's ratings and reviews on the AppExchange listing",
+        "text": "The app's ratings and reviews on the AgentExchange (formerly AppExchange) listing",
         "correct": true,
-        "explanation": "AppExchange-Listings enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten."
+        "explanation": "AgentExchange-Listings (früher AppExchange) enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten."
       }
     ],
     "signalWordAnalysis": [
       "'check what other customers experienced' verweist direkt auf Bewertungen/Reviews."
     ],
-    "germanExplanation": "AppExchange-Listings enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten.",
+    "germanExplanation": "AgentExchange-Listings (früher AppExchange) enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6704,34 +6704,34 @@
     "options": [
       {
         "id": "a",
-        "text": "Education Cloud",
+        "text": "Agentforce Education (formerly Education Cloud)",
         "correct": true,
         "explanation": "Ist speziell für Bildungseinrichtungen wie Universitäten konzipiert."
       },
       {
         "id": "c",
-        "text": "Sales Cloud",
+        "text": "Agentforce Sales (formerly Sales Cloud)",
         "correct": false,
         "explanation": "Ist ein branchenübergreifendes, allgemeines Vertriebsprodukt, nicht speziell für Bildung oder Non-Profit."
       },
       {
         "id": "d",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": false,
         "explanation": "Ist ein branchenübergreifendes, allgemeines Serviceprodukt, nicht speziell für Bildung oder Non-Profit."
       },
       {
         "id": "b",
-        "text": "Nonprofit Cloud",
+        "text": "Agentforce Nonprofit (formerly Nonprofit Cloud)",
         "correct": true,
         "explanation": "Ist speziell für gemeinnützige Organisationen wie ein Obdachlosenheim konzipiert."
       }
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'designed specifically for their type of organization, not general-purpose' schließt Sales Cloud und Service Cloud aktiv aus."
+      "'designed specifically for their type of organization, not general-purpose' schließt Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud) aktiv aus."
     ],
-    "germanExplanation": "Education Cloud und Nonprofit Cloud sind branchenspezifische Salesforce-Produkte, im Gegensatz zu den branchenübergreifenden Sales/Service Cloud.",
+    "germanExplanation": "Agentforce Education (früher Education Cloud) und Agentforce Nonprofit (früher Nonprofit Cloud) sind branchenspezifische Salesforce-Produkte, im Gegensatz zu den branchenübergreifenden Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -10381,7 +10381,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A customer support organization guarantees Platinum customers a 1-hour first response time and a 4-hour resolution time on all submitted Cases. Which Service Cloud features should the administrator configure to enforce and track these contractual SLAs?",
+    "questionText": "A customer support organization guarantees Platinum customers a 1-hour first response time and a 4-hour resolution time on all submitted Cases. Which Agentforce Service (formerly Service Cloud) features should the administrator configure to enforce and track these contractual SLAs?",
     "questionTextDe": "Welche Service-Cloud-Funktionen sollte der Administrator konfigurieren, um diese vertraglichen SLAs durchzusetzen und nachzuverfolgen?",
     "type": "single-choice",
     "options": [
@@ -10875,7 +10875,7 @@
       },
       {
         "id": "c",
-        "text": "Static Agent Instructions in the Topic description",
+        "text": "Static Agent Instructions in the Subagent (formerly Topic) description",
         "correct": false,
         "explanation": ""
       },
@@ -11012,15 +11012,15 @@
       },
       {
         "id": "d",
-        "text": "AppExchange Private Listing Network",
+        "text": "AgentExchange (formerly AppExchange) Private Listing Network",
         "correct": false,
         "explanation": ""
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"unified single source of truth\" und \"across sales, service, marketing\". Distraktoren: Lightning Object Creator dient nur dem Tabellenimport, Salesforce Connect bindet externe OData-Quellen ein, AppExchange Private Listing verteilt interne Pakete."
+      "Signalbegriffe: \"unified single source of truth\" und \"across sales, service, marketing\". Distraktoren: Lightning Object Creator dient nur dem Tabellenimport, Salesforce Connect bindet externe OData-Quellen ein, AgentExchange (früher AppExchange) Private Listing verteilt interne Pakete."
     ],
-    "germanExplanation": "Salesforce Customer 360 ist das integrierte Plattformkonzept, das Kundendaten aus Vertrieb (Sales Cloud), Service (Service Cloud), Marketing und weiteren Clouds verknüpft, um eine ganzheitliche 360-Grad-Kundensicht zu gewährleisten.",
+    "germanExplanation": "Salesforce Customer 360 ist das integrierte Plattformkonzept, das Kundendaten aus Vertrieb (Agentforce Sales, früher Sales Cloud), Service (Agentforce Service, früher Service Cloud), Marketing und weiteren Clouds verknüpft, um eine ganzheitliche 360-Grad-Kundensicht zu gewährleisten.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Learn Customer 360 Basics & Platform Fundamentals."
   },
   {
@@ -11031,8 +11031,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "ApexCare Health wants to deploy autonomous and assistive AI capabilities within their CRM workflow to draft contextual customer replies and trigger action plans securely. Which two components of Salesforce Agentforce and the Einstein 1 Platform enable autonomous agents to execute CRM actions while maintaining strict data privacy? (Choose two.)",
-    "questionTextDe": "Welche zwei Komponenten von Salesforce Agentforce und der Einstein 1 Plattform ermöglichen es autonomen Agenten, CRM-Aktionen auszuführen und dabei strenge Datenschutzrichtlinien einzuhalten? (Wählen Sie zwei.)",
+    "questionText": "ApexCare Health wants to deploy autonomous and assistive AI capabilities within their CRM workflow to draft contextual customer replies and trigger action plans securely. Which two components of Salesforce Agentforce and the Salesforce Platform (formerly Einstein 1 Platform) enable autonomous agents to execute CRM actions while maintaining strict data privacy? (Choose two.)",
+    "questionTextDe": "Welche zwei Komponenten von Salesforce Agentforce und der Salesforce Platform (früher Einstein 1 Platform) ermöglichen es autonomen Agenten, CRM-Aktionen auszuführen und dabei strenge Datenschutzrichtlinien einzuhalten? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11049,7 +11049,7 @@
       },
       {
         "id": "c",
-        "text": "Agentforce standard topics, actions, and instructions",
+        "text": "Agentforce standard subagents (formerly topics), actions, and instructions",
         "correct": true,
         "explanation": ""
       },
@@ -11064,7 +11064,7 @@
       "Signalbegriffe: \"autonomous agents\", \"execute CRM actions\", \"strict data privacy\". Distraktoren: Legacy Workflow Rules sind veraltet und steuern keine KI",
       "Identity ohne MFA verstößt gegen Sicherheitsvorgaben."
     ],
-    "germanExplanation": "Der Einstein Trust Layer garantiert Datenschutz durch Maskierung und Zero-Data-Retention gegenüber LLMs. Agentforce Topics and Actions definieren die Handlungsspielräume und Aufgaben, die autonome KI-Agenten im CRM ausführen dürfen.",
+    "germanExplanation": "Der Einstein Trust Layer garantiert Datenschutz durch Maskierung und Zero-Data-Retention gegenüber LLMs. Agentforce Subagents (früher Topics) und Actions definieren die Handlungsspielräume und Aufgaben, die autonome KI-Agenten im CRM ausführen dürfen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Agentforce Basics & Einstein Trust Layer Architecture."
   },
   {
@@ -11131,7 +11131,7 @@
       },
       {
         "id": "b",
-        "text": "Salesforce AppExchange Community Reviews",
+        "text": "Salesforce AgentExchange (formerly AppExchange) Community Reviews",
         "correct": false,
         "explanation": ""
       },
@@ -11149,7 +11149,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"real-time platform availability\", \"service disruptions\", \"scheduled maintenance windows\". Distraktoren: AppExchange bewertet Apps",
+      "Signalbegriffe: \"real-time platform availability\", \"service disruptions\", \"scheduled maintenance windows\". Distraktoren: AgentExchange (früher AppExchange) bewertet Apps",
       "Storage Usage zeigt Speicherplatz",
       "Developer Console dient dem Apex-Debugging."
     ],
@@ -11251,8 +11251,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An insurance brokerage is reviewing AppExchange to expand CRM capabilities without writing custom code from scratch. Which two solution types can be discovered, tested, and installed directly from Salesforce AppExchange? (Choose two.)",
-    "questionTextDe": "Welche zwei Lösungstypen können direkt über die Salesforce AppExchange entdeckt, getestet und installiert werden? (Wählen Sie zwei.)",
+    "questionText": "An insurance brokerage is reviewing AgentExchange (formerly AppExchange) to expand CRM capabilities without writing custom code from scratch. Which two solution types can be discovered, tested, and installed directly from Salesforce AgentExchange? (Choose two.)",
+    "questionTextDe": "Welche zwei Lösungstypen können direkt über die Salesforce AgentExchange (früher AppExchange) entdeckt, getestet und installiert werden? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11281,9 +11281,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AppExchange\". Distraktoren: Bare-Metal-Hardware und Betriebssystem-Kernel sind Infrastrukturkonzepte und existieren nicht auf AppExchange."
+      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Distraktoren: Bare-Metal-Hardware und Betriebssystem-Kernel sind Infrastrukturkonzepte und existieren nicht auf AgentExchange."
     ],
-    "germanExplanation": "Salesforce AppExchange bietet vorgefertigte Lightning Apps, Komponenten, Flow Solutions, Partner-Integrationen und Bolt-Lösungsvorlagen, die Administratoren per Klick in ihrer Org installieren können.",
+    "germanExplanation": "Salesforce AgentExchange (früher AppExchange) bietet vorgefertigte Lightning Apps, Komponenten, Flow Solutions, Partner-Integrationen und Bolt-Lösungsvorlagen, die Administratoren per Klick in ihrer Org installieren können.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: AppExchange Basics and Solution Evaluation."
   },
   {
@@ -11383,13 +11383,13 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A retail enterprise wants to hire an external consulting agency to implement Service Cloud and customize complex business logic. Which type of Salesforce partner specializes in consulting, solution architecture, and custom CRM deployment services for enterprise clients?",
+    "questionText": "A retail enterprise wants to hire an external consulting agency to implement Agentforce Service (formerly Service Cloud) and customize complex business logic. Which type of Salesforce partner specializes in consulting, solution architecture, and custom CRM deployment services for enterprise clients?",
     "questionTextDe": "Welche Art von Salesforce-Partner ist auf Beratung, Lösungsarchitektur und kundenspezifische CRM-Implementierungsdienste für Unternehmen spezialisiert?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "AppExchange OEM White-Label Distributor",
+        "text": "AgentExchange (formerly AppExchange) OEM White-Label Distributor",
         "correct": false,
         "explanation": ""
       },
@@ -11428,8 +11428,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A telecom provider wants to unify petabytes of streaming website clickstream and billing data from Snowflake into Salesforce without moving or copying the physical data. Which architectural capability of Salesforce Data Cloud allows querying and harmonizing external data in-place without physical data movement?",
-    "questionTextDe": "Welche Architekturfunktion von Salesforce Data Cloud ermöglicht das Abfragen und Harmonisieren externer Daten direkt an Ort und Stelle ohne physische Datenübertragung?",
+    "questionText": "A telecom provider wants to unify petabytes of streaming website clickstream and billing data from Snowflake into Salesforce without moving or copying the physical data. Which architectural capability of Salesforce Data 360 (formerly Data Cloud) allows querying and harmonizing external data in-place without physical data movement?",
+    "questionTextDe": "Welche Architekturfunktion von Salesforce Data 360 (früher Data Cloud) ermöglicht das Abfragen und Harmonisieren externer Daten direkt an Ort und Stelle ohne physische Datenübertragung?",
     "type": "single-choice",
     "options": [
       {
@@ -11458,10 +11458,10 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"without moving or copying the physical data\", \"Data Cloud\". Distraktoren: CSV-Batch-Jobs und Apex REST kopieren physische Daten",
+      "Signalbegriffe: \"without moving or copying the physical data\", \"Data 360 (formerly Data Cloud)\". Distraktoren: CSV-Batch-Jobs und Apex REST kopieren physische Daten",
       "Big Objects sind rein interne relationale Speicherobjekte."
     ],
-    "germanExplanation": "Mit der 'Zero Copy' Datenföderation in Salesforce Data Cloud können externe Enterprise-Datenquellen (z. B. Snowflake, BigQuery) direkt angebunden werden, sodass Salesforce auf Daten zugreift, ohne sie physisch zu replizieren.",
+    "germanExplanation": "Mit der 'Zero Copy' Datenföderation in Salesforce Data 360 (früher Data Cloud) können externe Enterprise-Datenquellen (z. B. Snowflake, BigQuery) direkt angebunden werden, sodass Salesforce auf Daten zugreift, ohne sie physisch zu replizieren.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Data Cloud Architecture Guide: Zero Copy Integration."
   },
   {
@@ -11516,8 +11516,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A software development partner is publishing a commercial application on AppExchange to process credit card payments for Salesforce subscribers. Which two requirements must an ISV partner fulfill before their commercial application can be publicly distributed on the Salesforce AppExchange? (Choose two.)",
-    "questionTextDe": "Welche zwei Anforderungen muss ein ISV-Partner erfüllen, bevor seine kommerzielle Anwendung öffentlich im Salesforce AppExchange vertrieben werden darf? (Wählen Sie zwei.)",
+    "questionText": "A software development partner is publishing a commercial application on AgentExchange (formerly AppExchange) to process credit card payments for Salesforce subscribers. Which two requirements must an ISV partner fulfill before their commercial application can be publicly distributed on the Salesforce AgentExchange? (Choose two.)",
+    "questionTextDe": "Welche zwei Anforderungen muss ein ISV-Partner erfüllen, bevor seine kommerzielle Anwendung öffentlich im Salesforce AgentExchange (früher AppExchange) vertrieben werden darf? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11546,10 +11546,10 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"requirements must an ISV partner fulfill\", \"publicly distributed on AppExchange\". Distraktoren: Kunden geben niemals Root-Passwörter weiter",
+      "Signalbegriffe: \"requirements must an ISV partner fulfill\", \"publicly distributed on AgentExchange (formerly AppExchange)\". Distraktoren: Kunden geben niemals Root-Passwörter weiter",
       "On-Premises-Bänder widersprechen dem Cloud-Modell."
     ],
-    "germanExplanation": "Alle im AppExchange öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
+    "germanExplanation": "Alle im AgentExchange (früher AppExchange) öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Partner Community: AppExchange Security Review and Publishing Guide."
   },
   {
@@ -13344,9 +13344,9 @@
       },
       {
         "id": "c",
-        "text": "AppExchange listing",
+        "text": "AgentExchange (formerly AppExchange) listing",
         "correct": false,
-        "explanation": "AppExchange ist der Marktplatz für Apps, kein Werkzeug für Lernpfade."
+        "explanation": "AgentExchange (früher AppExchange) ist der Marktplatz für Apps, kein Werkzeug für Lernpfade."
       },
       {
         "id": "d",
@@ -13381,15 +13381,15 @@
       },
       {
         "id": "b",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": false,
-        "explanation": "Service Cloud unterstützt den Kundenservice, nicht die Verbindung ganzer Systeme."
+        "explanation": "Agentforce Service (früher Service Cloud) unterstützt den Kundenservice, nicht die Verbindung ganzer Systeme."
       },
       {
         "id": "c",
-        "text": "Marketing Cloud",
+        "text": "Agentforce Marketing (formerly Marketing Cloud)",
         "correct": false,
-        "explanation": "Marketing Cloud steuert Kampagnen und Kundenansprache."
+        "explanation": "Agentforce Marketing (früher Marketing Cloud) steuert Kampagnen und Kundenansprache."
       },
       {
         "id": "d",
@@ -13430,9 +13430,9 @@
       },
       {
         "id": "c",
-        "text": "Commerce Cloud",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": false,
-        "explanation": "Commerce Cloud ist für Online-Shops gedacht."
+        "explanation": "Agentforce Commerce (früher Commerce Cloud) ist für Online-Shops gedacht."
       },
       {
         "id": "d",
@@ -13467,9 +13467,9 @@
       },
       {
         "id": "b",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": false,
-        "explanation": "Service Cloud unterstützt die Bearbeitung von Kundenanfragen."
+        "explanation": "Agentforce Service (früher Service Cloud) unterstützt die Bearbeitung von Kundenanfragen."
       },
       {
         "id": "c",
@@ -13651,9 +13651,9 @@
       },
       {
         "id": "d",
-        "text": "AppExchange, because it lists every available service rep",
+        "text": "AgentExchange (formerly AppExchange), because it lists every available service rep",
         "correct": false,
-        "explanation": "AppExchange ist ein Marktplatz für Apps und Lösungen."
+        "explanation": "AgentExchange (früher AppExchange) ist ein Marktplatz für Apps und Lösungen."
       }
     ],
     "signalWordAnalysis": [
@@ -13763,21 +13763,21 @@
     "options": [
       {
         "id": "a",
-        "text": "Sales Cloud",
+        "text": "Agentforce Sales (formerly Sales Cloud)",
         "correct": true,
-        "explanation": "Sales Cloud unterstützt Leads, Opportunities und den Vertriebsprozess."
+        "explanation": "Agentforce Sales (früher Sales Cloud) unterstützt Leads, Opportunities und den Vertriebsprozess."
       },
       {
         "id": "b",
-        "text": "Service Cloud",
+        "text": "Agentforce Service (formerly Service Cloud)",
         "correct": true,
-        "explanation": "Service Cloud unterstützt Cases und den Kundenservice."
+        "explanation": "Agentforce Service (früher Service Cloud) unterstützt Cases und den Kundenservice."
       },
       {
         "id": "c",
-        "text": "Commerce Cloud",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": false,
-        "explanation": "Commerce Cloud ist für den Online-Verkauf über Shops gedacht."
+        "explanation": "Agentforce Commerce (früher Commerce Cloud) ist für den Online-Verkauf über Shops gedacht."
       },
       {
         "id": "d",
@@ -13787,9 +13787,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'sales deals' gehört zu Sales Cloud, 'support requests' zu Service Cloud."
+      "'sales deals' gehört zu Agentforce Sales (früher Sales Cloud), 'support requests' zu Agentforce Service (früher Service Cloud)."
     ],
-    "germanExplanation": "Die beiden Anforderungen gehören zu zwei Produkten: Vertrieb zu Sales Cloud, Kundenservice zu Service Cloud.",
+    "germanExplanation": "Die beiden Anforderungen gehören zu zwei Produkten: Vertrieb zu Agentforce Sales (früher Sales Cloud), Kundenservice zu Agentforce Service (früher Service Cloud).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
   },
   {
@@ -14766,9 +14766,9 @@
       },
       {
         "id": "c",
-        "text": "On the AppExchange",
+        "text": "On the AgentExchange (formerly AppExchange)",
         "correct": false,
-        "explanation": "AppExchange bietet Apps an und speichert keine Daten der Org."
+        "explanation": "AgentExchange (früher AppExchange) bietet Apps an und speichert keine Daten der Org."
       },
       {
         "id": "d",
@@ -15050,8 +15050,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A vendor sells an app on AppExchange. It wants to deliver upgrades to its customers later and keep its Apex code hidden from them. Which package type should the vendor use?",
-    "questionTextDe": "Ein Anbieter verkauft eine App auf AppExchange. Er möchte seinen Kunden später Upgrades liefern und seinen Apex-Code vor ihnen verbergen. Welche Paketart sollte er nutzen?",
+    "questionText": "A vendor sells an app on AgentExchange (formerly AppExchange). It wants to deliver upgrades to its customers later and keep its Apex code hidden from them. Which package type should the vendor use?",
+    "questionTextDe": "Ein Anbieter verkauft eine App auf AgentExchange (früher AppExchange). Er möchte seinen Kunden später Upgrades liefern und seinen Apex-Code vor ihnen verbergen. Welche Paketart sollte er nutzen?",
     "type": "single-choice",
     "options": [
       {
@@ -15082,7 +15082,7 @@
     "signalWordAnalysis": [
       "'deliver upgrades' und 'keep … code hidden' sind die Merkmale eines Managed Package."
     ],
-    "germanExplanation": "Kommerzielle Apps auf AppExchange werden als Managed Package verteilt. Unmanaged Packages eignen sich für einmalige Vorlagen.",
+    "germanExplanation": "Kommerzielle Apps auf AgentExchange (früher AppExchange) werden als Managed Package verteilt. Unmanaged Packages eignen sich für einmalige Vorlagen.",
     "source": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_manpkgs_dev.htm"
   },
   {
@@ -15383,7 +15383,7 @@
     "signalWordAnalysis": [
       "'campaigns' und 'target groups' gehören zum Marketing."
     ],
-    "germanExplanation": "Salesforce bietet Berufswege für viele Bereiche. Marketer arbeiten zum Beispiel mit Marketing Cloud.",
+    "germanExplanation": "Salesforce bietet Berufswege für viele Bereiche. Marketer arbeiten zum Beispiel mit Agentforce Marketing (früher Marketing Cloud).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
   },
   {
@@ -15420,7 +15420,7 @@
         "id": "d",
         "text": "appexchange.salesforce.com",
         "correct": false,
-        "explanation": "AppExchange ist der Marktplatz für Apps."
+        "explanation": "AgentExchange (früher AppExchange) ist der Marktplatz für Apps."
       }
     ],
     "signalWordAnalysis": [
@@ -15486,25 +15486,25 @@
     "options": [
       {
         "id": "a",
-        "text": "Manufacturing Cloud",
+        "text": "Agentforce Manufacturing (formerly Manufacturing Cloud)",
         "correct": false,
         "explanation": "Dieses Produkt richtet sich an Unternehmen aus der Fertigung."
       },
       {
         "id": "b",
-        "text": "Financial Services Cloud",
+        "text": "Agentforce Financial Services (formerly Financial Services Cloud)",
         "correct": true,
         "explanation": "Dieses Produkt ist auf Finanzdienstleister zugeschnitten."
       },
       {
         "id": "c",
-        "text": "Consumer Goods Cloud",
+        "text": "Agentforce Consumer Goods (formerly Consumer Goods Cloud)",
         "correct": false,
         "explanation": "Dieses Produkt richtet sich an Hersteller von Konsumgütern."
       },
       {
         "id": "d",
-        "text": "Education Cloud",
+        "text": "Agentforce Education (formerly Education Cloud)",
         "correct": false,
         "explanation": "Dieses Produkt ist für Bildungseinrichtungen gedacht."
       }
@@ -15512,7 +15512,7 @@
     "signalWordAnalysis": [
       "'banking, insurance, and wealth management' nennt die Branche direkt."
     ],
-    "germanExplanation": "Salesforce bietet Produkte für einzelne Branchen an. Für Finanzdienstleister ist es Financial Services Cloud.",
+    "germanExplanation": "Salesforce bietet Produkte für einzelne Branchen an. Für Finanzdienstleister ist es Agentforce Financial Services (früher Financial Services Cloud).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
   },
   {
@@ -15523,8 +15523,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company wants to install an AppExchange app that its sales team will depend on. Which two steps reduce the risk before the app goes live in production? (Choose two.)",
-    "questionTextDe": "Ein Unternehmen möchte eine AppExchange-App installieren, auf die der Vertrieb angewiesen sein wird. Welche zwei Schritte senken das Risiko, bevor die App in Production startet? (Wähle zwei.)",
+    "questionText": "A company wants to install an AgentExchange (formerly AppExchange) app that its sales team will depend on. Which two steps reduce the risk before the app goes live in production? (Choose two.)",
+    "questionTextDe": "Ein Unternehmen möchte eine AgentExchange-App (früher AppExchange) installieren, auf die der Vertrieb angewiesen sein wird. Welche zwei Schritte senken das Risiko, bevor die App in Production startet? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -15806,7 +15806,7 @@
       },
       {
         "id": "d",
-        "text": "Install an app from AppExchange",
+        "text": "Install an app from AgentExchange (formerly AppExchange)",
         "correct": false,
         "explanation": "Eine App löst das Anmeldeproblem nicht."
       }

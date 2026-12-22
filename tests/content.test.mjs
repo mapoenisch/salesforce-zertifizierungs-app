@@ -112,3 +112,38 @@ test("Wochenplan deckt alle 3 Lernpfade über 12 Wochen vollständig ab", () => 
     assert.deepEqual(weeks, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], `Unvollständiger Wochenplan für ${certPath}`);
   }
 });
+
+test("Umbenannte Salesforce-Produkte stehen immer mit neuem und früherem Namen", () => {
+  const renamed = {
+    "AppExchange": "AgentExchange",
+    "Sales Cloud": "Agentforce Sales",
+    "Service Cloud": "Agentforce Service",
+    "Marketing Cloud": "Agentforce Marketing",
+    "Commerce Cloud": "Agentforce Commerce",
+    "Data Cloud": "Data 360",
+    "Financial Services Cloud": "Agentforce Financial Services",
+    "Nonprofit Cloud": "Agentforce Nonprofit",
+    "Education Cloud": "Agentforce Education",
+    "Manufacturing Cloud": "Agentforce Manufacturing",
+    "Consumer Goods Cloud": "Agentforce Consumer Goods",
+    "Agent Builder": "Agentforce Builder"
+  };
+  const dataDir = new URL("../sfz_app/data/", import.meta.url);
+  const problems = [];
+  const check = (value, key, where) => {
+    if (Array.isArray(value)) value.forEach((v) => check(v, key, where));
+    else if (value && typeof value === "object") {
+      for (const [k, v] of Object.entries(value)) check(v, k, value.id?.length > 1 ? value.id : where);
+    } else if (typeof value === "string" && key !== "source") {
+      // „Service Cloud User“ ist die unveränderte Bezeichnung des Kontrollkästchens am Benutzer.
+      const text = value.replaceAll("Service Cloud User", "");
+      for (const [before, now] of Object.entries(renamed)) {
+        if (text.includes(before) !== text.includes(now)) problems.push(`${where} (${key}): ${before} / ${now}`);
+      }
+    }
+  };
+  for (const file of fs.readdirSync(dataDir).filter((f) => f.endsWith(".json"))) {
+    check(JSON.parse(fs.readFileSync(new URL(file, dataDir), "utf8")), "", file);
+  }
+  assert.deepEqual(problems, []);
+});

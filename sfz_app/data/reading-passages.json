@@ -525,7 +525,7 @@
           },
           {
             "id": "a",
-            "text": "Use the conversation preview in Agent Builder to test responses, and review the agent's permissions.",
+            "text": "Use the conversation preview in Agentforce Builder (formerly Agent Builder) to test responses, and review the agent's permissions.",
             "correct": true,
             "explanation": "Laut Exam Outline gehören leichtes Testen über die Conversation Preview und die Prüfung von Agent-Berechtigungen explizit zu den Administrator-Aufgaben vor dem Go-Live."
           },
@@ -562,7 +562,7 @@
         "options": [
           {
             "id": "b",
-            "text": "AppExchange, to browse available apps.",
+            "text": "AgentExchange (formerly AppExchange), to browse available apps.",
             "correct": false,
             "explanation": "Ist ein App-Marktplatz, kein Lernpfad für den Karrierestart."
           },
@@ -770,7 +770,7 @@
           },
           {
             "id": "d",
-            "text": "AppExchange Partner",
+            "text": "AgentExchange (formerly AppExchange) Partner",
             "correct": false,
             "explanation": "Beschreibt ein Unternehmen, das Apps anbietet, keine individuelle Rolle im Unternehmen."
           },
@@ -1153,7 +1153,7 @@
         "options": [
           {
             "id": "b",
-            "text": "AppExchange",
+            "text": "AgentExchange (formerly AppExchange)",
             "correct": false,
             "explanation": "Ein Marktplatz, keine E-Mail-Integrationslösung selbst."
           },
@@ -1349,7 +1349,7 @@
         "options": [
           {
             "id": "b",
-            "text": "AppExchange",
+            "text": "AgentExchange (formerly AppExchange)",
             "correct": false,
             "explanation": "Ein App-Marktplatz, keine Lernplattform."
           },
@@ -3321,12 +3321,12 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "An administrator is configuring an Agentforce agent and wants to give it several example phrases that customers might type, such as 'where is my order' or 'track my package', so it correctly recognizes this specific topic.",
+    "scenario": "An administrator is configuring an Agentforce agent and wants to give it several example phrases that customers might type, such as 'where is my order' or 'track my package', so it correctly recognizes this specific subagent (formerly topic).",
     "questions": [
       {
         "id": "read-adm-057-q1",
         "type": "single-choice",
-        "text": "What should the administrator add to the topic to help the agent recognize it?",
+        "text": "What should the administrator add to the subagent (formerly topic) to help the agent recognize it?",
         "options": [
           {
             "id": "b",
@@ -3350,16 +3350,16 @@
             "id": "d",
             "text": "A new Large Language Model.",
             "correct": false,
-            "explanation": "Das zugrundeliegende Modell wird nicht für die Erkennung einzelner Topics neu ausgetauscht."
+            "explanation": "Das zugrundeliegende Modell wird nicht für die Erkennung einzelner Subagents (früher Topics) neu ausgetauscht."
           }
         ],
         "difficulty": "easy"
       }
     ],
     "signalWordAnalysis": [
-      "'several example phrases that customers might type... so it correctly recognizes this specific topic' verweist direkt auf Utterances."
+      "'several example phrases that customers might type... so it correctly recognizes this specific subagent (formerly topic)' verweist direkt auf Utterances."
     ],
-    "germanExplanation": "Utterances sind Beispielformulierungen, mit denen ein Topic auf typische Kundenanfragen trainiert wird.",
+    "germanExplanation": "Utterances sind Beispielformulierungen, mit denen ein Subagent (früher Topic) auf typische Kundenanfragen trainiert wird.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
@@ -3391,7 +3391,7 @@
           },
           {
             "id": "d",
-            "text": "Agent Builder.",
+            "text": "Agentforce Builder (formerly Agent Builder).",
             "correct": false,
             "explanation": "Das Werkzeug zum Erstellen des Agenten, nicht das Konzept der Datenanbindung selbst."
           },
@@ -3477,7 +3477,7 @@
         "options": [
           {
             "id": "b",
-            "text": "The Conversation Preview inside Agent Builder only.",
+            "text": "The Conversation Preview inside Agentforce Builder (formerly Agent Builder) only.",
             "correct": false,
             "explanation": "Bietet nur einen einfachen, weniger strukturierten Testdialog, nicht die systematische Testabdeckung des Testing Centers."
           },
@@ -3594,19 +3594,19 @@
           },
           {
             "id": "a",
-            "text": "AppExchange",
+            "text": "AgentExchange (formerly AppExchange)",
             "correct": true,
-            "explanation": "AppExchange ist Salesforces Marktplatz für vorgefertigte, speziell für die Plattform gebaute Apps und Lösungen wie E-Signatur-Tools."
+            "explanation": "AgentExchange (früher AppExchange) ist Salesforces Marktplatz für vorgefertigte, speziell für die Plattform gebaute Apps und Lösungen wie E-Signatur-Tools."
           }
         ],
         "difficulty": "easy"
       }
     ],
     "signalWordAnalysis": [
-      "'ready-made solution, built specifically to work with Salesforce' verweist direkt auf AppExchange.",
+      "'ready-made solution, built specifically to work with Salesforce' verweist direkt auf AgentExchange (früher AppExchange).",
       "'instead of writing new code' schließt Eigenentwicklung als bevorzugte Option aus."
     ],
-    "germanExplanation": "AppExchange ist Salesforces Marktplatz für vorgefertigte Apps und Integrationen, mit denen sich Anforderungen oft schneller lösen lassen als durch komplette Eigenentwicklung.",
+    "germanExplanation": "AgentExchange (früher AppExchange) ist Salesforces Marktplatz für vorgefertigte Apps und Integrationen, mit denen sich Anforderungen oft schneller lösen lassen als durch komplette Eigenentwicklung.",
     "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')"
   },
   {
@@ -3676,9 +3676,9 @@
         "options": [
           {
             "id": "b",
-            "text": "An AppExchange listing page",
+            "text": "An AgentExchange (formerly AppExchange) listing page",
             "correct": false,
-            "explanation": "AppExchange betrifft Apps, nicht den Plattform-Systemstatus."
+            "explanation": "AgentExchange (früher AppExchange) betrifft Apps, nicht den Plattform-Systemstatus."
           },
           {
             "id": "a",
@@ -3726,27 +3726,27 @@
         "options": [
           {
             "id": "b",
-            "text": "Sales Cloud, built for managing opportunities and pipelines",
+            "text": "Agentforce Sales (formerly Sales Cloud), built for managing opportunities and pipelines",
             "correct": false,
-            "explanation": "Sales Cloud ist für den Vertrieb gedacht, nicht für Support-Fälle und Wissensdatenbanken."
+            "explanation": "Agentforce Sales (früher Sales Cloud) ist für den Vertrieb gedacht, nicht für Support-Fälle und Wissensdatenbanken."
           },
           {
             "id": "c",
-            "text": "Marketing Cloud, built for email and campaign management",
+            "text": "Agentforce Marketing (formerly Marketing Cloud), built for email and campaign management",
             "correct": false,
-            "explanation": "Marketing Cloud fokussiert auf Kampagnenmanagement, nicht auf laufende Support-Fälle."
+            "explanation": "Agentforce Marketing (früher Marketing Cloud) fokussiert auf Kampagnenmanagement, nicht auf laufende Support-Fälle."
           },
           {
             "id": "a",
-            "text": "Service Cloud, built for case management and customer support",
+            "text": "Agentforce Service (formerly Service Cloud), built for case management and customer support",
             "correct": true,
-            "explanation": "Service Cloud ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten."
+            "explanation": "Agentforce Service (früher Service Cloud) ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten."
           },
           {
             "id": "d",
-            "text": "Commerce Cloud, built for online shopping experiences",
+            "text": "Agentforce Commerce (formerly Commerce Cloud), built for online shopping experiences",
             "correct": false,
-            "explanation": "Commerce Cloud betrifft E-Commerce-Erlebnisse, nicht Case-Management im Support."
+            "explanation": "Agentforce Commerce (früher Commerce Cloud) betrifft E-Commerce-Erlebnisse, nicht Case-Management im Support."
           }
         ],
         "difficulty": "medium"
@@ -3754,9 +3754,9 @@
     ],
     "signalWordAnalysis": [
       "'managing cases, live chat conversations, and a self-service knowledge base' beschreibt typische Service-Cloud-Funktionen.",
-      "'separate from the tools the sales team uses' grenzt bewusst von Sales Cloud ab."
+      "'separate from the tools the sales team uses' grenzt bewusst von Agentforce Sales (früher Sales Cloud) ab."
     ],
-    "germanExplanation": "Salesforce bietet mehrere spezialisierte Clouds innerhalb derselben Plattform; Service Cloud ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten.",
+    "germanExplanation": "Salesforce bietet mehrere spezialisierte Clouds innerhalb derselben Plattform; Agentforce Service (früher Service Cloud) ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
@@ -3776,9 +3776,9 @@
         "options": [
           {
             "id": "b",
-            "text": "AppExchange only",
+            "text": "AgentExchange (formerly AppExchange) only",
             "correct": false,
-            "explanation": "AppExchange ist ein App-Marktplatz, keine Austausch- oder Vernetzungsplattform für Fachfragen."
+            "explanation": "AgentExchange (früher AppExchange) ist ein App-Marktplatz, keine Austausch- oder Vernetzungsplattform für Fachfragen."
           },
           {
             "id": "c",
@@ -3892,7 +3892,7 @@
           },
           {
             "id": "d",
-            "text": "Installing more apps from AppExchange",
+            "text": "Installing more apps from AgentExchange (formerly AppExchange)",
             "correct": false,
             "explanation": "Das Installieren von Apps hat keinen Bezug zum formalen Kompetenznachweis."
           }
@@ -5547,19 +5547,19 @@
           },
           {
             "id": "b",
-            "text": "Service Cloud for cases",
+            "text": "Agentforce Service (formerly Service Cloud) for cases",
             "correct": true,
             "explanation": ""
           },
           {
             "id": "c",
-            "text": "Sales Cloud for deals",
+            "text": "Agentforce Sales (formerly Sales Cloud) for deals",
             "correct": true,
             "explanation": ""
           },
           {
             "id": "d",
-            "text": "Marketing Cloud for cases",
+            "text": "Agentforce Marketing (formerly Marketing Cloud) for cases",
             "correct": false,
             "explanation": ""
           }
@@ -5639,7 +5639,7 @@
       "official guided practice",
       "packaged extension"
     ],
-    "germanExplanation": "Sales Cloud deckt Deals ab, Service Cloud die Fallbearbeitung. Trailhead bietet Praxisübungen; die Zertifikatsprüfung bestätigt Nachweise. Der Salesforce-Marktplatz listet installierbare Erweiterungen.",
+    "germanExplanation": "Agentforce Sales (früher Sales Cloud) deckt Deals ab, Agentforce Service (früher Service Cloud) die Fallbearbeitung. Trailhead bietet Praxisübungen; die Zertifikatsprüfung bestätigt Nachweise. Der Salesforce-Marktplatz listet installierbare Erweiterungen.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate"
   },
   {

@@ -193,7 +193,7 @@
     "cefr": "B1",
     "format": "definition-matching",
     "difficulty": "easy",
-    "term": "Sales Cloud",
+    "term": "Agentforce Sales (formerly Sales Cloud)",
     "definition": "The Salesforce product family focused on managing leads, opportunities, and the sales pipeline.",
     "distractorDefinitions": [
       "The Salesforce product family focused on customer support and case management.",
@@ -261,7 +261,7 @@
     "cefr": "B1",
     "format": "definition-matching",
     "difficulty": "easy",
-    "term": "Service Cloud",
+    "term": "Agentforce Service (formerly Service Cloud)",
     "definition": "A Salesforce product focused on customer support, including Cases, Knowledge articles, and omni-channel routing.",
     "distractorDefinitions": [
       "A Salesforce product focused on managing the sales pipeline, from Lead to closed Opportunity.",
@@ -468,7 +468,7 @@
     "term": "Custom App",
     "definition": "A collection of tabs and pages, accessible from the App Launcher, built to support a specific team's workflow, such as a Marketing app.",
     "distractorDefinitions": [
-      "A third-party application installed from the AppExchange marketplace.",
+      "A third-party application installed from the AgentExchange (formerly AppExchange) marketplace.",
       "A page built with drag-and-drop components for a single record type.",
       "A permission set granting access to specific objects."
     ],
@@ -519,7 +519,7 @@
     "term": "Action",
     "definition": "In Agentforce, a specific task the agent can perform, such as looking up an order or creating a case, usually connected to a Flow or Apex.",
     "distractorDefinitions": [
-      "A topic that groups related instructions around one job the agent can do.",
+      "A subagent (formerly topic) that groups related instructions around one job the agent can do.",
       "The tool used to write and test an agent's response wording.",
       "The security profile assigned to the agent's underlying user."
     ],
@@ -874,13 +874,13 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Einstein for Sales",
-    "definition": "A set of AI-powered features for Sales Cloud, such as opportunity scoring and forecasting insights, that help sales reps prioritize and close deals.",
+    "definition": "A set of AI-powered features for Agentforce Sales (formerly Sales Cloud), such as opportunity scoring and forecasting insights, that help sales reps prioritize and close deals.",
     "distractorDefinitions": [
-      "A set of AI-powered features for Service Cloud that help agents resolve cases faster, such as reply recommendations.",
+      "A set of AI-powered features for Agentforce Service (formerly Service Cloud) that help agents resolve cases faster, such as reply recommendations.",
       "Salesforce's platform for building and deploying AI agents that can act autonomously within defined permissions.",
       "A rolled-up projection of expected revenue based on the value and stage of open opportunities."
     ],
-    "germanExplanation": "Eine Reihe KI-gestützter Funktionen für Sales Cloud, z. B. Opportunity Scoring und Forecasting-Insights, die Vertriebsmitarbeitern helfen zu priorisieren.",
+    "germanExplanation": "Eine Reihe KI-gestützter Funktionen für Agentforce Sales (früher Sales Cloud), z. B. Opportunity Scoring und Forecasting-Insights, die Vertriebsmitarbeitern helfen zu priorisieren.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -942,13 +942,13 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Einstein for Service",
-    "definition": "A set of AI-powered features for Service Cloud, such as case classification and reply recommendations, that help agents resolve cases faster.",
+    "definition": "A set of AI-powered features for Agentforce Service (formerly Service Cloud), such as case classification and reply recommendations, that help agents resolve cases faster.",
     "distractorDefinitions": [
-      "A set of AI-powered features for Sales Cloud that predict which open opportunities are likely to close.",
+      "A set of AI-powered features for Agentforce Sales (formerly Sales Cloud) that predict which open opportunities are likely to close.",
       "Salesforce's platform for building and deploying AI agents that can act autonomously within defined permissions.",
       "A feature that automatically assigns incoming cases or chats to the best-matched available agent."
     ],
-    "germanExplanation": "KI-gestützte Funktionen für Service Cloud, z. B. Case-Klassifizierung und Antwortvorschläge, die Agents helfen, Cases schneller zu lösen.",
+    "germanExplanation": "KI-gestützte Funktionen für Agentforce Service (früher Service Cloud), z. B. Case-Klassifizierung und Antwortvorschläge, die Agents helfen, Cases schneller zu lösen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1027,13 +1027,13 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Unmanaged Package",
-    "definition": "An AppExchange package whose components become fully editable once installed, unlike a managed package, and which typically cannot receive automatic upgrades.",
+    "definition": "An AgentExchange (formerly AppExchange) package whose components become fully editable once installed, unlike a managed package, and which typically cannot receive automatic upgrades.",
     "distractorDefinitions": [
-      "An AppExchange package with locked, upgradeable components that the installing org typically cannot modify.",
+      "An AgentExchange (formerly AppExchange) package with locked, upgradeable components that the installing org typically cannot modify.",
       "Salesforce's online marketplace for third-party apps and components.",
       "A bundle of multiple permission sets that can be assigned to a user in one step."
     ],
-    "germanExplanation": "Ein AppExchange-Paket, dessen Komponenten nach der Installation frei bearbeitbar sind, im Gegensatz zum Managed Package; meist ohne automatische Updates.",
+    "germanExplanation": "Ein AgentExchange-Paket (früher AppExchange), dessen Komponenten nach der Installation frei bearbeitbar sind, im Gegensatz zum Managed Package; meist ohne automatische Updates.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1043,7 +1043,7 @@
     "cefr": "B1",
     "format": "definition-matching",
     "difficulty": "easy",
-    "term": "AppExchange",
+    "term": "AgentExchange (formerly AppExchange)",
     "definition": "Salesforce's online marketplace where organizations can browse, review, and install third-party apps and components built on the platform.",
     "distractorDefinitions": [
       "A package format whose components stay locked and can be automatically upgraded by the publisher.",
@@ -1319,7 +1319,7 @@
     "definition": "In Agentforce, the instructions and context that guide how an AI agent interprets a request and generates its response.",
     "distractorDefinitions": [
       "In Agentforce, a specific task the agent can perform, such as looking up an order, usually connected to a Flow or Apex.",
-      "In Agentforce, a topic that groups related instructions around one job the agent can do.",
+      "In Agentforce, a subagent (formerly topic) that groups related instructions around one job the agent can do.",
       "The tool used to create, test, and update prompts and instructions for an agent, including a conversation preview."
     ],
     "germanExplanation": "In Agentforce die Anweisungen und der Kontext, die steuern, wie ein KI-Agent eine Anfrage interpretiert und seine Antwort formuliert.",
@@ -1333,13 +1333,13 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Conversation Preview",
-    "definition": "A testing feature inside Agent Builder that lets an administrator simulate a conversation with an agent to check its responses before deployment.",
+    "definition": "A testing feature inside Agentforce Builder (formerly Agent Builder) that lets an administrator simulate a conversation with an agent to check its responses before deployment.",
     "distractorDefinitions": [
       "The tool used to create, test, and update prompts and instructions for an AI agent.",
-      "In Agentforce, a topic that groups related instructions around one job the agent can do.",
+      "In Agentforce, a subagent (formerly topic) that groups related instructions around one job the agent can do.",
       "A specific task the agent can perform, usually connected to a Flow or Apex."
     ],
-    "germanExplanation": "Eine Testfunktion im Agent Builder, mit der ein Administrator eine Konversation mit einem Agenten simulieren kann, bevor dieser live geht.",
+    "germanExplanation": "Eine Testfunktion im Agentforce Builder (früher Agent Builder), mit der ein Administrator eine Konversation mit einem Agenten simulieren kann, bevor dieser live geht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1354,7 +1354,7 @@
     "distractorDefinitions": [
       "The instructions and context that guide how an AI agent interprets a request and generates its response.",
       "A testing feature that lets an administrator simulate a conversation with an agent before deployment.",
-      "A topic that groups related instructions around one job the agent can do."
+      "A subagent (formerly topic) that groups related instructions around one job the agent can do."
     ],
     "germanExplanation": "Die auf dem zugrundeliegenden Nutzer basierenden Zugriffsrechte, die festlegen, welche Objekte, Felder und Actions ein Agentforce-Agent nutzen darf.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1367,13 +1367,13 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Instructions",
-    "definition": "In Agent Builder, the natural-language guidance written within a topic that tells the agent when it applies and how it should behave.",
+    "definition": "In Agentforce Builder (formerly Agent Builder), the natural-language guidance written within a subagent (formerly topic) that tells the agent when it applies and how it should behave.",
     "distractorDefinitions": [
       "In Agentforce, a specific task the agent can perform, such as creating a case, usually connected to a Flow or Apex.",
       "The set of access rights that determines which objects and actions an agent is allowed to use.",
       "A testing feature that lets an administrator simulate a conversation with an agent."
     ],
-    "germanExplanation": "Im Agent Builder die in natürlicher Sprache verfasste Anleitung innerhalb eines Topics, die festlegt, wann es zuständig ist und wie sich der Agent verhalten soll.",
+    "germanExplanation": "Im Agentforce Builder (früher Agent Builder) die in natürlicher Sprache verfasste Anleitung innerhalb eines Subagents (früher Topic), die festlegt, wann es zuständig ist und wie sich der Agent verhalten soll.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
