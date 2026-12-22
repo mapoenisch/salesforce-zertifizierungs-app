@@ -271,7 +271,7 @@
 |---|---|
 | Data Import (Setup Tool) | In-App-Werkzeug für den Import über den Browser. |
 | Mass Update/Delete | Massenbearbeitung/-löschung mehrerer Datensätze gleichzeitig. |
-| Data Export Service | Automatisierter, periodischer Export aller Organisationsdaten.] |
+| Data Export Service | Automatisierter, periodischer Export aller Organisationsdaten. |
 | Salesforce Connect | Integration externer Datenquellen als External Objects in Echtzeit. |
 | API (Application Programming Interface) | Schnittstelle für programmatischen Zugriff auf Salesforce-Daten. |
 | REST API / SOAP API | Zwei Hauptprotokolle für den Datenaustausch mit Salesforce. |
