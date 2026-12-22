@@ -66,7 +66,7 @@ try {
   await page.waitForSelector("h1:has-text('Wähle deinen Lernpfad')");
   assert.ok(await page.locator(".start-intro .start-logo").evaluate((img) => img.complete && img.naturalWidth > 0),
     "Das große Logo auf der Startseite lädt nicht");
-  assert.deepEqual(await clickThroughTour(page), ["1/10 Weiter", "2/10 Pfad wählen"],
+  assert.deepEqual(await clickThroughTour(page), ["1/9 Weiter", "2/9 Pfad wählen"],
     "Das Tutorial startet nicht auf der Startseite");
   const recommended = page.locator(".onboarding-card-recommended");
   assert.equal(await recommended.count(), 1, "Genau ein Lernpfad muss empfohlen sein");
@@ -82,16 +82,16 @@ try {
   const banner = await page.locator(".active-path-banner").first().textContent();
   assert.match(banner, /Foundations/, "Dashboard zeigt nicht den Foundations-Pfad");
   const todayLabels = await clickThroughTour(page);
-  assert.equal(todayLabels[0], "3/10 Weiter", "Das Tutorial zählt auf „Heute“ nicht weiter");
-  assert.equal(todayLabels.at(-1), "10/10 Fertig", "Das Tutorial endet nicht bei 10/10");
+  assert.equal(todayLabels[0], "3/9 Weiter", "Das Tutorial zählt auf „Heute“ nicht weiter");
+  assert.equal(todayLabels.at(-1), "9/9 Fertig", "Das Tutorial endet nicht bei 9/9");
 
   // 3) Lerneinheit startet und zeigt ein Item
-  await page.locator("#nav a.nav-link", { hasText: "Lernen" }).click();
+  await page.locator(".hero-btn").click();
   await page.waitForSelector(".item-card, .card", { timeout: 15000 });
   await clickThroughTour(page);
   const learnText = await page.locator("#app").textContent();
   assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
-  assert.match(await page.title(), /^Lernen · /, "Der Tab-Titel nennt die geöffnete Ansicht nicht");
+  assert.match(await page.title(), /^Heutige Einheit · /, "Der Tab-Titel nennt die geöffnete Ansicht nicht");
 
   assert.match(await page.locator(".confusable li").first().textContent(), /^.+: .{10,}/,
     "Verwechslungsgefahr nennt den Unterschied nicht");
