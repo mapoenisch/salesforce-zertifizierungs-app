@@ -1,51 +1,149 @@
-# Salesforce-Zertifizierungs-Trainer
+<p align="center">
+  <img src="sfz_app/assets/logo-gross.webp" alt="Logo des Salesforce-Zertifizierungs-Trainers" width="180">
+</p>
 
-Lern-App zur Vorbereitung auf **Salesforce Certified Platform Foundations** und **Salesforce Certified Platform Administrator**. Entstanden als privates Lernprojekt während der DBA-Weiterbildung zum Digital Sales Manager.
+<h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
-Der Trainer verbindet Salesforce-Fachwissen und englisches Leseverständnis auf B1/B2-Niveau. Er bietet einen Zwölf-Wochen-Lernplan, fällige SM-2-Wiederholungen, Glossar, Mini-Prüfungen, Vollprüfungen im offiziellen Umfang und Lernfortschritt nach Exam-Domain.
+<p align="center">
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Salesforce Certified Platform Administrator</strong>
+</p>
 
-Die Lernoberfläche nutzt das **Fallakten-Design** in Petrol und Eisgrau (Hellmodus) bzw. tiefem Petrol und Mint (Dunkelmodus): Szenariofragen, Lesepassagen und Mini-Prüfungen zeigen Falltext und Antwortoptionen auf breiten Bildschirmen zweispaltig nebeneinander und stapeln sie auf schmalen Bildschirmen. Nach der Auswertung werden passende Signalwörter direkt im englischen Text hervorgehoben; in Lesepassagen bleibt zusätzlich die manuelle Wortmarkierung verfügbar.
+<p align="center">
+  <a href="https://mapoenisch.github.io/salesforce-zertifizierungs-app/"><strong>App im Browser öffnen</strong></a> ·
+  <a href="https://github.com/mapoenisch/salesforce-zertifizierungs-app/releases/latest">Aktuelles Release</a> ·
+  <a href="sfz_app/README.md">Ausführliche Anleitung</a>
+</p>
 
-## Online nutzen
+Die Prüfungsfragen sind auf Englisch, die Erklärungen im Trainer auf Deutsch. So übst du Salesforce-Fachwissen und englisches Leseverständnis (B1/B2) zusammen. Ein Zwölf-Wochen-Plan gibt das Tempo vor. Die App läuft ohne Konto, und dein Lernstand bleibt in deinem Browser.
 
-Die App läuft ohne Installation unter **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)**. Jede Änderung auf `main` wird nach bestandenen Logiktests automatisch veröffentlicht (`.github/workflows/pages.yml`).
+Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum Digital Sales Manager.
 
-Der Lernstand bleibt im verwendeten Browser und wird nicht hochgeladen. Der Trainer im Lernportal liegt unter derselben Domain und nutzt deshalb im selben Browser denselben Lernstand. Vom lokalen Trainer überträgst du ihn per JSON-Sicherung.
+| Startseite | Tutorial beim ersten Start |
+|---|---|
+| ![Startseite „Heute“ im Hellmodus mit Logo und Knopf „Erste Einheit starten“](docs/bilder/startseite-hell.webp) | ![Tutorial im Dunkelmodus: Sprechblase zu „Heute“ mit dem Knopf „3/10 Weiter“](docs/bilder/tutorial-dunkel.webp) |
 
-## Lokal starten
+## Was die App kann
 
-1. Öffne im Ordner `sfz_app` das Startskript für [macOS](sfz_app/start-server-mac.command) oder [Windows](sfz_app/start-server-windows.bat). Für die ZIP-Version entpacke [sfz_app.zip](sfz_app.zip) und öffne das Skript im entpackten Ordner.
-2. Die App öffnet sich unter [localhost:8000](http://localhost:8000). Die Startskripte verwenden bewusst denselben Port, damit der Lernstand unter derselben Browseradresse erreichbar bleibt. Falls Port 8000 belegt ist, öffne den bereits laufenden Trainer oder beende den anderen Dienst auf diesem Port.
-3. Wähle beim ersten Start deinen Lernpfad. Empfohlen ist Foundations, die Prüfung am Ende der Weiterbildung. Die Skripte benötigen Python 3.
+- **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
+- **Heute:** zeigt, was ansteht und ob du im Zwölf-Wochen-Plan liegst.
+- **Lernen:** Tageseinheit von etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
+- **Üben & Testen:** freies Üben mit Filtern, Mini-Prüfung (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
+- **Glossar:** 240 Fachbegriffe mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
+- **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
+- **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
+- **Fortschritt:** Trefferquote, Schwachpunkte und Abdeckung nach Prüfungsthema.
 
-Im Repository kannst du den Server auch manuell starten.
+Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet und Handy und lässt sich mit der Tastatur bedienen.
 
-    cd sfz_app
-    python3 serve.py 8000
+## Inhalte
 
-Der Lernfortschritt liegt im Browser. Beim ersten Start über die bisherige Adresse und im selben Browserprofil übernimmt die App die Salesforce-Datensätze aus dem bisherigen Speicher. Eine JSON-Sicherung kannst du in den Einstellungen exportieren und importieren.
+| | Foundations | Administrator | Gesamt |
+|---|---:|---:|---:|
+| Fragen | 200 | 184 | 384 |
+| Fachbegriffe | 84 | 156 | 240 |
+| Definitions-Aufgaben | 42 | 68 | 110 |
+| Lesetexte | 39 | 68 | 107 |
+| Praxisaufgaben | 8 | 22 | 30 |
 
-## Lerninhalte und Dokumentation
+Zu den 107 Lesetexten gehören 127 Teilfragen.
 
-Der Trainer enthält 240 Fachbegriffe, 110 Definitions-Matching-Aufgaben, 384 Fragen, 107 Reading-Passagen mit 127 Teilfragen, 30 Praxisaufgaben und 12 Exam-Domains. Die Fragen wurden für das Lernprojekt formuliert. Der Lernreife-Indikator in der Fortschrittsansicht dient als Lernindikator, nicht als Bestehensgarantie.
+### Vollprüfung
 
-- [Nutzer- und Technikdokumentation](sfz_app/README.md)
-- [Salesforce-Recherche und Quellen](recherche_kontext/01_Recherchebasis_und_Content-Grundlage.md)
+| | Foundations | Administrator |
+|---|---:|---:|
+| Fragen | 40 | 60 |
+| Zeit | 70 Minuten | 105 Minuten |
+| Bestehensgrenze | 62 % | 68 % |
+
+Die Fragen verteilen sich nach den offiziellen Themengewichten:
+
+- **Foundations:** Salesforce Ecosystem 32 %, Navigation 28 %, Data Model 25 %, Reports & Dashboards 15 %
+- **Administrator:** Data and Analytics Management 17 %, Configuration and Setup 15 %, Object Manager and Lightning App Builder 15 %, Automation 15 %, Sales and Marketing Applications 10 %, Service and Support Applications 10 %, Productivity and Collaboration 10 %, Agentforce 8 %
+
+Salesforce kann Umfang und Gewichte ändern. Prüfe vor der Anmeldung den offiziellen Exam Guide für [Foundations](https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1) oder [Administrator](https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1).
+
+## App starten
+
+### Online
+
+Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und wähle deinen Lernpfad. Empfohlen ist Foundations. Eine Installation ist nicht nötig.
+
+### Auf dem eigenen Computer
+
+Du brauchst Python 3.
+
+1. Lade [sfz_app.zip](sfz_app.zip) herunter und entpacke die Datei.
+2. Öffne im entpackten Ordner das Startskript: `start-server-mac.command` für macOS oder `start-server-windows.bat` für Windows.
+3. Die App öffnet sich unter [localhost:8000](http://localhost:8000).
+
+Falls macOS oder Windows beim ersten Start warnt, hilft die [ausführliche Anleitung](sfz_app/README.md#1-app-starten). Ist Port 8000 belegt, läuft der Trainer vielleicht schon. Sonst beende das andere Programm auf diesem Port.
+
+Im Repository startest du den Server auch von Hand:
+
+```bash
+cd sfz_app
+python3 serve.py 8000
+```
+
+## Dein Lernstand
+
+Antworten, Wiederholungen und Einstellungen liegen nur in deinem Browser und werden nicht hochgeladen. Das heißt auch:
+
+- Löschst du die Browserdaten, ist der Lernstand weg. Exportiere ihn deshalb regelmäßig unter **Einstellungen** als JSON-Datei.
+- Mit dieser Datei überträgst du ihn auch auf ein anderes Gerät oder von der lokalen in die Online-Fassung.
+- Der Salesforce-Trainer im Lernportal liegt unter derselben Internetadresse und nutzt im selben Browser denselben Lernstand.
+
+## Für Entwickler
+
+Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framework und ohne Build-Schritt. Fortschritt liegt in IndexedDB, Einstellungen in LocalStorage.
+
+| Ordner | Inhalt |
+|---|---|
+| `sfz_app/` | die App |
+| `sfz_app/data/` | Fragen, Vokabeln, Lesetexte und Lernplan |
+| `sfz_app/js/views/` | die einzelnen Ansichten |
+| `tests/` | Logiktests und Browser-Test |
+| `recherche_kontext/` | Recherche und Quellen |
+| `docs/` | Prüfberichte und Aufträge |
+
+**Logiktests** (49 Tests, Node.js 22 oder neuer, keine Installation nötig):
+
+```bash
+npm test
+```
+
+**Browser-Test** (Tutorial, Lerneinheit, Mini-Prüfung, Vollprüfung, Export und Import), einmalig vorbereiten:
+
+```bash
+npm install
+```
+
+```bash
+npx playwright install chromium
+```
+
+Danach starten:
+
+```bash
+npm run test:e2e
+```
+
+Derselbe Test läuft auch gegen die Online-Fassung:
+
+```bash
+E2E_URL=https://mapoenisch.github.io/salesforce-zertifizierungs-app npm run test:e2e
+```
+
+Jede Änderung auf `main` geht nach bestandenen Logiktests automatisch online ([pages.yml](.github/workflows/pages.yml)).
+
+### Weitere Dokumente
+
+- [Anleitung und Technik im Detail](sfz_app/README.md)
+- [Recherche und Quellen](recherche_kontext/01_Recherchebasis_und_Content-Grundlage.md)
 - [Produkt- und Datenkonzept](recherche_kontext/02_Produkt_und_Datenkonzept.md)
 
-Die App läuft mit HTML, CSS, JavaScript und statischen JSON-Dateien. Sie verwendet für Einstellungen und Fortschritt die Browserspeicher LocalStorage und IndexedDB.
+## Rechtlicher Hinweis
 
-## Regressionstests
+Dies ist ein privates Lernprojekt ohne Verbindung zu Salesforce. „Salesforce“ und die Namen der Produkte und Zertifizierungen sind Marken von Salesforce.
 
-Die 49 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
-
-    npm test
-    # bzw. node --test tests/*.test.mjs
-
-Der Browser-Smoke-Test (Onboarding, Lerneinheit, Mini-Prüfung, Vollprüfung, Export/Import) braucht einmalig `npm install` und `npx playwright install chromium`, danach:
-
-    npm run test:e2e
-
-Mit `E2E_URL` läuft derselbe Test gegen eine veröffentlichte Fassung:
-
-    E2E_URL=https://mapoenisch.github.io/salesforce-zertifizierungs-app npm run test:e2e
+Alle Übungsfragen sind selbst formuliert. Die App enthält keine Originalprüfungsfragen und keine „Exam Dumps“. Die Lernreife-Anzeige ist ein Lernindikator und keine Bestehensgarantie.
