@@ -3,7 +3,8 @@
 import { state, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { markForReview, markManyForReview, unmarkForReview } from "../learning.js";
 import { openExamEnglishModal } from "./examEnglish.js";
-import { el, clear, certLabel } from "../utils.js";
+import { el, clear, certLabel, formatDateDE } from "../utils.js";
+import { renderConfusables } from "../itemRenderer.js";
 
 const PAGE_SIZE = 40;
 
@@ -37,7 +38,7 @@ export async function render(container, ctx) {
   }));
 
   const formCard = el("div", { class: "card glossary-filter-card" });
-  const searchInput = el("input", { attrs: { type: "search", placeholder: "Begriff oder Erklärung suchen…" } });
+  const searchInput = el("input", { attrs: { type: "search", name: "search", autocomplete: "off", placeholder: "z. B. Permission Set…" } });
   let searchTimer = null;
   ctx?.signal?.addEventListener("abort", () => clearTimeout(searchTimer), { once: true });
   searchInput.addEventListener("input", () => {
@@ -48,12 +49,12 @@ export async function render(container, ctx) {
   formCard.appendChild(el("label", { class: "filter-field" }, [el("span", { text: "Suche" }), searchInput]));
 
   const filterDetails = el("details", { class: "quiz-filters glossary-filters-details" });
-  const filterSummary = el("summary", { text: "Weitere Filter (Domain, CEFR, Lernstatus)" });
+  const filterSummary = el("summary", { text: "Weitere Filter (Thema, Englisch-Niveau, Lernstatus)" });
   filterDetails.appendChild(filterSummary);
 
   filterDetails.appendChild(el("p", {
     class: "filter-hint",
-    text: "Exam-Domain = offizieller Themenbereich der Prüfung · CEFR = Englisch-Niveau (B1 Grundlagen, B2 komplexer)."
+    text: "Prüfungsthema = offizieller Themenbereich der Prüfung · Englisch-Niveau: B1 Grundlagen, B2 komplexer."
   }));
   const row = el("div", { class: "filter-row" });
   const selectControls = [];
@@ -64,13 +65,13 @@ export async function render(container, ctx) {
     selectControls.push({ key: "certification", defaultVal: "both", select: field.querySelector("select") });
     row.appendChild(field);
   }
-  const domainField = selectField("Exam-Domain", filters, "examDomainId", [
+  const domainField = selectField("Prüfungsthema", filters, "examDomainId", [
     ["all", "Alle"], ...domains.map((d) => [d.id, `${d.name} (${certLabel(d.certification)})`])
   ], onFilterChange);
   selectControls.push({ key: "examDomainId", defaultVal: "all", select: domainField.querySelector("select") });
   row.appendChild(domainField);
 
-  const cefrField = selectField("CEFR-Level", filters, "cefr", [
+  const cefrField = selectField("Englisch-Niveau", filters, "cefr", [
     ["both", "Beide"], ["B1", "B1"], ["B2", "B2"]
   ], onFilterChange);
   selectControls.push({ key: "cefr", defaultVal: "both", select: cefrField.querySelector("select") });
@@ -92,7 +93,7 @@ export async function render(container, ctx) {
     const activeCount = selectControls.filter((c) => filters[c.key] !== c.defaultVal).length;
     filterSummary.textContent = activeCount > 0
       ? `Weitere Filter (${activeCount} aktiv)`
-      : "Weitere Filter (Domain, CEFR, Lernstatus)";
+      : "Weitere Filter (Thema, Englisch-Niveau, Lernstatus)";
   }
   function onFilterChange() {
     updateFilterSummary();
@@ -227,12 +228,12 @@ function formatStatusInfo(progress) {
   const statusText = !progress
     ? "Noch nicht gelernt"
     : progress.flag === "intro"
-    ? `Kennengelernt, erste Abfrage ab ${progress.nextReviewDate}`
+    ? `Kennengelernt, erste Abfrage ab ${formatDateDE(progress.nextReviewDate)}`
     : progress.flag === "relearn"
     ? "Muss erneut gelernt werden"
     : progress.flag === "later"
-    ? `Später wiederholen${progress.nextReviewDate ? ` ab ${progress.nextReviewDate}` : ""}`
-    : `Wiederholungen: ${progress.repetitions}, nächste Wiederholung: ${progress.nextReviewDate}`;
+    ? `Vorgemerkt${progress.nextReviewDate ? ` ab ${formatDateDE(progress.nextReviewDate)}` : ""}`
+    : `Wiederholungen: ${progress.repetitions}, nächste Wiederholung: ${formatDateDE(progress.nextReviewDate)}`;
   const statusPillClass = !progress
     ? "meta-pill"
     : progress.flag === "relearn"
@@ -253,7 +254,7 @@ function renderCard(v, domain) {
   const metaPills = el("div", { class: "meta-pills" }, [
     el("span", { class: "meta-pill", text: certLabel(v.certification) }),
     el("span", { class: "meta-pill", text: domain?.name || v.examDomainId }),
-    el("span", { class: cefrClass, text: `CEFR ${v.cefr}` })
+    el("span", { class: cefrClass, text: `Englisch ${v.cefr}` })
   ]);
   card.appendChild(metaPills);
   card.appendChild(el("p", {}, [el("strong", { text: "Deutsch: " }), document.createTextNode(v.germanExplanation)]));
@@ -262,7 +263,7 @@ function renderCard(v, domain) {
     el("p", {}, [el("strong", { text: "Kontext: " }), document.createTextNode(v.salesforceContext)]),
     el("p", { class: "example-sentence" }, [el("strong", { text: "Beispiel: " }), el("span", { text: exampleSentence, attrs: { lang: "en" } })]),
     v.confusableTerms?.length
-      ? el("p", { class: "confusable" }, [el("strong", { text: "Verwechslungsgefahr: " }), el("span", { text: v.confusableTerms.join(", "), attrs: { lang: "en" } })])
+      ? renderConfusables(v)
       : null
   ]);
   card.appendChild(details);
@@ -271,7 +272,7 @@ function renderCard(v, domain) {
   const isMarked = progress?.flag === "later";
   const reviewBtn = el("button", {
     class: "secondary-btn glossary-review-btn",
-    text: isMarked ? "✓ Vorgemerkt" : "Später wiederholen",
+    text: isMarked ? "✓ Vorgemerkt" : "Vormerken",
     attrs: { type: "button", "aria-pressed": String(isMarked) }
   });
   const errorMsg = el("p", { class: "glossary-error", attrs: { role: "alert", hidden: "" } });
@@ -291,7 +292,7 @@ function renderCard(v, domain) {
       statusPill.textContent = nextInfo.statusText;
       const markedNow = nextProgress?.flag === "later";
       reviewBtn.setAttribute("aria-pressed", String(markedNow));
-      reviewBtn.textContent = markedNow ? "✓ Vorgemerkt" : "Später wiederholen";
+      reviewBtn.textContent = markedNow ? "✓ Vorgemerkt" : "Vormerken";
     } catch {
       errorMsg.textContent = "Status konnte nicht gespeichert werden.";
       errorMsg.hidden = false;
@@ -311,7 +312,7 @@ function renderCard(v, domain) {
 function selectField(label, filters, key, options, onChange) {
   const wrap = el("label", { class: "filter-field" });
   wrap.appendChild(el("span", { text: label }));
-  const select = el("select");
+  const select = el("select", { attrs: { name: key } });
   options.forEach(([value, text]) => select.appendChild(el("option", { text, attrs: { value } })));
   select.value = filters[key];
   select.addEventListener("change", () => { filters[key] = select.value; onChange(); });

@@ -73,7 +73,7 @@ export function summarizeQuizPools(items, filters, domains, {
     } else {
       examReason = examEntryCount === 0
         ? "Keine Szenario-Fragen oder Reading-Passagen für den aktuellen Filter."
-        : `Nur ${formatQuestionCountLabel(examEntryCount)} im aktuellen Filter — für eine Mini-Prüfung sind mindestens ${MIN_EXAM_ITEMS} nötig.`;
+        : `Nur ${formatQuestionCountLabel(examEntryCount)} im aktuellen Filter. Für eine Mini-Prüfung sind mindestens ${MIN_EXAM_ITEMS} nötig.`;
       if (defaultFilters) {
         examFix = { label: "Filter zurücksetzen", patch: { ...defaultFilters } };
       }

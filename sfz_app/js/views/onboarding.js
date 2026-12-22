@@ -41,7 +41,7 @@ export async function render(container, ctx) {
   container.appendChild(el("h1", { text: "Wähle deinen Lernpfad" }));
   container.appendChild(el("p", {
     class: "onboarding-lead",
-    text: "12 Wochen, etwa 20 bis 40 Minuten pro Tag. Du kannst den Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
+    text: "12 Wochen, zum Start mit 30 Minuten pro Tag. Du kannst Tagesziel und Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
   }));
 
   container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, { recommended: true }));

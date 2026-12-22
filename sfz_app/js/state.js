@@ -8,7 +8,7 @@ import { isCalendarDate, todayISO } from "./utils.js";
 const SETTINGS_KEY = "salesforce-trainer-settings";
 
 const defaultSettings = {
-  theme: "dark",
+  theme: globalThis.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark",
   dailySessionMinutesTarget: 30,
   startDate: todayISO(),
   // certificationPath: null bedeutet "noch nicht gewählt" -> erzwingt das Onboarding.

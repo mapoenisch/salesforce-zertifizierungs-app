@@ -30,7 +30,7 @@ export async function render(container, ctx) {
   // 3-Tab-Struktur für schnelle Orientierung ohne Endlos-Scrollen
   const tabDefs = [
     { id: "overview", label: "Übersicht" },
-    { id: "domains", label: "Exam-Domains" },
+    { id: "domains", label: "Prüfungsthemen" },
     { id: "formats", label: "Formate & Meilenstein" }
   ];
   const tabBar = el("div", { class: "studio-tabs", attrs: { role: "tablist", "aria-label": "Fortschrittsbereiche" } });
@@ -127,7 +127,7 @@ export async function render(container, ctx) {
   const recommendation = weeklyPlan.buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains: weekWeakDomains });
 
   const weekGoalCard = el("div", { class: "card" });
-  weekGoalCard.appendChild(el("h2", { text: `Woche ${weekNumber} — Wochenziel (Soll vs. Ist)` }));
+  weekGoalCard.appendChild(el("h2", { text: `Woche ${weekNumber}: Wochenziel (Soll vs. Ist)` }));
   for (const [label, actual, target] of weeklyPlan.GOAL_METRICS) {
     if (weekTarget) {
       if (weekTarget[target] === 0 && weekActual[actual] === 0) {
@@ -142,24 +142,24 @@ export async function render(container, ctx) {
   overviewPanel.appendChild(weekGoalCard);
 
   const weekReviewCard = el("div", { class: "card" });
-  weekReviewCard.appendChild(el("h2", { text: `Woche ${weekNumber} — Rückblick & Empfehlung` }));
+  weekReviewCard.appendChild(el("h2", { text: `Woche ${weekNumber}: Rückblick & Empfehlung` }));
   weekReviewCard.appendChild(el("p", {
     text: `Trefferquote diese Woche · beantwortete Aufgaben: ${weekActual.accuracy != null ? weekActual.accuracy + "%" : "– (noch keine gewerteten Antworten)"} (${weekActual.totalAnswers} beantwortet)`
   }));
   weekReviewCard.appendChild(el("p", {
     text:
       reviewRatePercent != null
-        ? `Wiederholungsquote: ${reviewRatePercent}% des Wochenziels erreicht (${weekActual.reviews}/${weekTarget.reviewsTarget} Wiederholungen)`
+        ? `Wiederholungsquote: ${reviewRatePercent} % des Wochenziels erreicht (${weekActual.reviews}/${weekTarget.reviewsTarget} Wiederholungen)`
         : `Wiederholungen diese Woche · ${weekActual.reviews} (kein Soll)`
   }));
   if (weekWeakDomains.length > 0) {
     weekReviewCard.appendChild(el("p", { text: "Schwächste Themen diese Woche:" }));
     const list = el("ul");
-    weekWeakDomains.slice(0, 3).forEach((w) => list.appendChild(el("li", { text: `${w.name}: ${w.accuracy}% (${w.total} Antworten)` })));
+    weekWeakDomains.slice(0, 3).forEach((w) => list.appendChild(el("li", { text: `${w.name}: ${w.accuracy} % (${w.total} Antworten)` })));
     weekReviewCard.appendChild(list);
   }
   weekReviewCard.appendChild(el("p", { class: "milestone" }, [el("strong", { text: "Empfehlung: " }), document.createTextNode(recommendation)]));
-  weekReviewCard.appendChild(el("p", { class: "item-hint", text: "Wochenziel, Trefferquote und Domain-Abdeckung sind Lernindikatoren, keine Garantie für das Bestehen der Prüfung." }));
+  weekReviewCard.appendChild(el("p", { class: "item-hint", text: "Wochenziel, Trefferquote und Themen-Abdeckung sind Lernindikatoren, keine Garantie für das Bestehen der Prüfung." }));
   overviewPanel.appendChild(weekReviewCard);
 
   // Lernreife: tatsächlich berechneter Indikator über alle Inhalte des aktiven Pfads.
@@ -169,7 +169,7 @@ export async function render(container, ctx) {
   const readinessPercent = pathContent.length ? Math.round((masteredCount / pathContent.length) * 100) : 0;
   overviewPanel.appendChild(el("div", { class: "card" }, [
     el("h2", { text: "Lernreife-Indikator" }),
-    progressBar(readinessPercent, `Gefestigt: ${masteredCount}/${pathContent.length} Inhalte (${readinessPercent} %)`),
+    progressBar(readinessPercent, `Gefestigt: ${masteredCount}/${pathContent.length} Inhalte`),
     el("p", {
       class: "item-hint",
       text: "Gefestigt gilt ein Inhalt nach richtigen Antworten an zwei verschiedenen Kalendertagen seit dem letzten Fehler. Der Wert ist ein Lernindikator, keine Bestehensgarantie."
@@ -181,8 +181,8 @@ export async function render(container, ctx) {
   const { answered, consolidated } = summarizeActivity(activity, state.progressByContentId);
   const domainCard = el("div", { class: "card" });
   domainCard.appendChild(el("div", { class: "card-head-row" }, [
-    el("h2", { text: "Domain-Abdeckung (nach offizieller Gewichtung)" }),
-    termHelp("Exam-Domain", "Exam-Domains sind die offiziellen Themenbereiche der Prüfung. Der Prüfungsanteil zeigt, wie stark der Bereich im Exam Guide gewichtet ist.")
+    el("h2", { text: "Themen-Abdeckung (nach offizieller Gewichtung)" }),
+    termHelp("Prüfungsthema", "Prüfungsthemen (englisch: exam domains) sind die offiziellen Themenbereiche der Prüfung. Der Prüfungsanteil zeigt, wie stark der Bereich im Exam Guide gewichtet ist.")
   ]));
   domainCard.appendChild(el("p", {
     class: "item-hint domain-coverage-legend",
@@ -217,7 +217,7 @@ export async function render(container, ctx) {
   sortedDomains.slice(0, 4).forEach((entry) => domainCard.appendChild(renderCoverageBar(entry)));
   if (sortedDomains.length > 4) {
     const more = el("details", { class: "domain-more" }, [
-      el("summary", { text: `Weitere ${sortedDomains.length - 4} Exam-Domains anzeigen` })
+      el("summary", { text: `Weitere ${sortedDomains.length - 4} Prüfungsthemen anzeigen` })
     ]);
     sortedDomains.slice(4).forEach((entry) => more.appendChild(renderCoverageBar(entry)));
     domainCard.appendChild(more);
@@ -233,15 +233,15 @@ export async function render(container, ctx) {
     weakCard.appendChild(el("p", {
       class: "item-hint",
       text: practiced.length > 0
-        ? "Alle bisher geübten Domains liegen bei mindestens 80% Trefferquote — aktuell kein Schwachpunkt erkannt."
-        : "Noch nicht genug Daten für eine Schwachpunktanalyse (mindestens 3 Antworten pro Domain nötig)."
+        ? "Alle bisher geübten Themen liegen bei mindestens 80 % Trefferquote. Aktuell kein Schwachpunkt erkannt."
+        : "Noch nicht genug Daten für eine Schwachpunktanalyse (mindestens 3 Antworten pro Thema nötig)."
     }));
   } else {
     const list = el("ul", { class: "weak-links-list" });
     weak.forEach((w) => {
       const btn = el("button", {
         class: "weak-link-btn",
-        text: `${w.name}: ${w.accuracy}% (${w.total} Antworten) → Gezielt üben`,
+        text: `${w.name}: ${w.accuracy} % (${w.total} Antworten) → Gezielt üben`,
         attrs: { type: "button" }
       });
       btn.addEventListener("click", () => ctx.navigate(`#/quiz?domain=${encodeURIComponent(w.id)}`));

@@ -18,7 +18,7 @@
             "id": "a",
             "text": "A case assignment rule combined with an escalation rule.",
             "correct": true,
-            "explanation": "Assignment Rules routen Cases deklarativ nach Kriterien wie Priorität; Escalation Rules erledigen die 24-Stunden-SLA — beides ohne Apex."
+            "explanation": "Assignment Rules routen Cases deklarativ nach Kriterien wie Priorität; Escalation Rules erledigen die 24-Stunden-SLA – beides ohne Apex."
           },
           {
             "id": "b",
@@ -46,7 +46,7 @@
       "'without writing any Apex code' schließt code-basierte Optionen aktiv aus.",
       "'ensure that' markiert eine Pflichtbedingung (24-Std.-Eskalation)."
     ],
-    "germanExplanation": "Case Assignment Rules übernehmen die regelbasierte Verteilung, Escalation Rules die zeitbasierte Nacheskalation — beides deklarativ ohne Code.",
+    "germanExplanation": "Case Assignment Rules übernehmen die regelbasierte Verteilung, Escalation Rules die zeitbasierte Nacheskalation – beides deklarativ ohne Code.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
   },
   {
@@ -68,7 +68,7 @@
             "id": "b",
             "text": "Continue using Process Builder, since it already does most of this.",
             "correct": false,
-            "explanation": "Process Builder ist offiziell Legacy und wird nicht weiterentwickelt — widerspricht 'continue to receive new features'."
+            "explanation": "Process Builder ist offiziell Legacy und wird nicht weiterentwickelt – widerspricht 'continue to receive new features'."
           },
           {
             "id": "a",
@@ -118,7 +118,7 @@
             "id": "b",
             "text": "A System Administrator profile, since it guarantees access to everything needed.",
             "correct": false,
-            "explanation": "Verstößt klar gegen 'must not be able to see any other data' — viel zu weitreichend."
+            "explanation": "Verstößt klar gegen 'must not be able to see any other data' – viel zu weitreichend."
           },
           {
             "id": "c",
@@ -130,7 +130,7 @@
             "id": "a",
             "text": "A minimal profile plus a permission set scoped to the required objects, combined with a public group used in a sharing rule for the specific business unit.",
             "correct": true,
-            "explanation": "Ein restriktives Profil als Basis, ein Permission Set für die konkreten Objektrechte und eine Sharing Rule über eine Public Group für die datensatzgenaue Einschränkung — und alles lässt sich einzeln wieder entfernen."
+            "explanation": "Ein restriktives Profil als Basis, ein Permission Set für die konkreten Objektrechte und eine Sharing Rule über eine Public Group für die datensatzgenaue Einschränkung – und alles lässt sich einzeln wieder entfernen."
           },
           {
             "id": "d",
@@ -760,7 +760,7 @@
             "id": "b",
             "text": "Salesforce Developer",
             "correct": false,
-            "explanation": "Developer schreiben Code wie Apex oder Lightning Web Components — nicht rein deklarativ."
+            "explanation": "Developer schreiben Code wie Apex oder Lightning Web Components – nicht rein deklarativ."
           },
           {
             "id": "c",
@@ -809,7 +809,7 @@
             "id": "a",
             "text": "Use Global Search at the top of the page and type the Contact's name.",
             "correct": true,
-            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat — ideal, wenn unklar ist, wo der Datensatz liegt."
+            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat – ideal, wenn unklar ist, wo der Datensatz liegt."
           },
           {
             "id": "b",
@@ -908,7 +908,7 @@
             "id": "b",
             "text": "A new custom object for open Opportunities.",
             "correct": false,
-            "explanation": "Unnötig — die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
+            "explanation": "Unnötig – die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
           },
           {
             "id": "c",
@@ -1259,7 +1259,7 @@
             "id": "a",
             "text": "Matrix report",
             "correct": true,
-            "explanation": "Matrix Reports gruppieren gleichzeitig nach Zeilen und Spalten — genau diese Zwei-Dimensionen-Analyse."
+            "explanation": "Matrix Reports gruppieren gleichzeitig nach Zeilen und Spalten – genau diese Zwei-Dimensionen-Analyse."
           },
           {
             "id": "c",
@@ -1948,7 +1948,7 @@
             "id": "b",
             "text": "A Custom Object with standard record edit access for all users.",
             "correct": false,
-            "explanation": "Wäre für Endnutzer über normale Bearbeitungsbildschirme veränderbar — widerspricht der Anforderung."
+            "explanation": "Wäre für Endnutzer über normale Bearbeitungsbildschirme veränderbar – widerspricht der Anforderung."
           },
           {
             "id": "c",
@@ -2445,7 +2445,7 @@
             "id": "a",
             "text": "Two different Support Processes, each linked to its own Record Type.",
             "correct": true,
-            "explanation": "Support Processes legen fest, welche Case-Status für einen bestimmten Record Type verfügbar sind — genau der beschriebene Bedarf."
+            "explanation": "Support Processes legen fest, welche Case-Status für einen bestimmten Record Type verfügbar sind – genau der beschriebene Bedarf."
           },
           {
             "id": "b",
@@ -3038,7 +3038,7 @@
             "id": "a",
             "text": "A Scheduled-Triggered Flow.",
             "correct": true,
-            "explanation": "Läuft zu einem festen, wiederkehrenden Zeitpunkt unabhängig von einer Datensatzänderung — genau der beschriebene Bedarf."
+            "explanation": "Läuft zu einem festen, wiederkehrenden Zeitpunkt unabhängig von einer Datensatzänderung – genau der beschriebene Bedarf."
           },
           {
             "id": "b",
@@ -3455,7 +3455,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze — ein Guardrail."
+      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze – ein Guardrail."
     ],
     "germanExplanation": "Guardrails sind der vorgesehene Mechanismus, um bestimmte Themen oder Aktionen eines Agenten ausdrücklich auszuschließen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
@@ -3528,7 +3528,7 @@
             "id": "b",
             "text": "An on-premise software installation",
             "correct": false,
-            "explanation": "Bei On-Premise-Software betreibt jedes Unternehmen eigene Server — das Gegenteil einer geteilten Cloud-Plattform."
+            "explanation": "Bei On-Premise-Software betreibt jedes Unternehmen eigene Server – das Gegenteil einer geteilten Cloud-Plattform."
           },
           {
             "id": "c",
@@ -3634,7 +3634,7 @@
             "id": "b",
             "text": "Wait for employees to report problems after the update is already live.",
             "correct": false,
-            "explanation": "Widerspricht 'before these updates reach the live environment' — das wäre reaktiv statt präventiv."
+            "explanation": "Widerspricht 'before these updates reach the live environment' – das wäre reaktiv statt präventiv."
           },
           {
             "id": "c",
@@ -4268,7 +4268,7 @@
             "id": "b",
             "text": "A one-to-one relationship",
             "correct": false,
-            "explanation": "Widerspricht 'can have many different Opportunities' — ein Account ist nicht auf genau eine Opportunity begrenzt."
+            "explanation": "Widerspricht 'can have many different Opportunities' – ein Account ist nicht auf genau eine Opportunity begrenzt."
           },
           {
             "id": "a",
@@ -4660,7 +4660,7 @@
             "id": "b",
             "text": "Dashboards can never use any report as a data source.",
             "correct": false,
-            "explanation": "Dashboards basieren grundsätzlich auf Reports als Datenquelle — das widerspricht dieser Option."
+            "explanation": "Dashboards basieren grundsätzlich auf Reports als Datenquelle – das widerspricht dieser Option."
           },
           {
             "id": "a",

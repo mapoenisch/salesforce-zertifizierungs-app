@@ -30,7 +30,7 @@ export async function render(container, ctx) {
         el("h2", { text: "Zeitbudget zu knapp für die heutige Einheit" }),
         el("p", {
           class: "item-hint",
-          text: `Dein Tagesziel von ${state.settings.dailySessionMinutesTarget} Minuten reicht nicht für die fälligen oder neuen Inhalte. Es gibt aber passende Aufgaben — nur außerhalb des Zeitfilters.`
+          text: `Dein Tagesziel von ${state.settings.dailySessionMinutesTarget} Minuten reicht nicht für die fälligen oder neuen Inhalte. Es gibt aber passende Aufgaben, nur außerhalb des Zeitfilters.`
         })
       ]);
       const actions = el("div", { class: "quiz-actions" }, [
@@ -85,7 +85,7 @@ export async function render(container, ctx) {
   const toolbar = el("div", { class: "quiz-toolbar session-toolbar-bottom" });
   const laterBtn = el("button", {
     class: "secondary-btn",
-    text: "Später wiederholen markieren",
+    text: "Vormerken",
     attrs: { type: "button", "aria-pressed": "false" }
   });
   const pauseBtn = el("button", { class: "secondary-btn", text: "Pausieren", attrs: { type: "button" } });
@@ -214,7 +214,7 @@ export async function render(container, ctx) {
       status.textContent = "";
       status.setAttribute("role", "status");
       const updateLaterButton = (marked) => {
-        laterBtn.textContent = marked ? "✓ Vorgemerkt" : "Später wiederholen markieren";
+        laterBtn.textContent = marked ? "✓ Vorgemerkt" : "Vormerken";
         laterBtn.setAttribute("aria-pressed", String(marked));
       };
       updateLaterButton(state.progressByContentId.get(current.content.id)?.flag === "later");
@@ -420,7 +420,7 @@ function renderRoundEnd(container, itemHost, cumulative, nextQueue, ctx, onConti
       text: `${cumulative.correct} / ${cumulative.scored}`,
       attrs: { "aria-label": `${cumulative.correct} von ${cumulative.scored} richtig` }
     }),
-    el("p", { text: `Trefferquote in dieser Einheit: ${pct}%` }),
+    el("p", { text: `Trefferquote in dieser Einheit: ${pct} %` }),
     el("p", { class: "item-hint", text: `Noch ${nextQueue.length} weitere fällige oder neue Inhalte verfügbar, falls du heute noch Zeit hast.` })
   ]);
   itemHost.appendChild(card);
@@ -446,10 +446,10 @@ function renderSummary(container, summary, ctx) {
       text: `${summary.correct} / ${summary.scored}`,
       attrs: { "aria-label": `${summary.correct} von ${summary.scored} richtig` }
     }),
-    el("p", { text: `Trefferquote: ${pct}%` })
+    el("p", { text: `Trefferquote: ${pct} %` })
   ]);
   if (summary.introduced > 0) {
-    summaryCard.appendChild(el("p", { class: "item-hint", text: `Außerdem ${summary.introduced} neue Vokabel${summary.introduced === 1 ? "" : "n"} kennengelernt — die erste Abfrage dazu folgt in einer der nächsten Einheiten.` }));
+    summaryCard.appendChild(el("p", { class: "item-hint", text: `Außerdem ${summary.introduced} neue Vokabel${summary.introduced === 1 ? "" : "n"} kennengelernt. Die erste Abfrage dazu folgt in einer der nächsten Einheiten.` }));
   }
   container.appendChild(summaryCard);
 

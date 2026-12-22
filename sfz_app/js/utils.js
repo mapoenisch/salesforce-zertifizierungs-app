@@ -31,6 +31,9 @@ const ICONS = {
     ["path", { d: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20" }],
     ["path", { d: "M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" }]
   ],
+  practice: [
+    ["path", { d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" }]
+  ],
   quiz: [
     ["path", { d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" }],
     ["rect", { x: "8", y: "2", width: "8", height: "4", rx: "1" }],
@@ -136,11 +139,18 @@ export function formatDateDE(isoDate) {
   return `${day}.${month}.${year}`;
 }
 
+/** Stellt helles oder dunkles Design ein und passt die Farbe der Browserleiste an. */
+export function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--bg-elevated").trim();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+}
+
 /** Einfache Fortschrittsbalken-Komponente (0-100). */
 export function progressBar(percent, label) {
   const pct = Math.max(0, Math.min(100, Math.round(percent)));
   const wrap = el("div", { class: "progress-bar-wrap" });
-  if (label) wrap.appendChild(el("div", { class: "progress-bar-label", text: `${label} (${pct}%)` }));
+  if (label) wrap.appendChild(el("div", { class: "progress-bar-label", text: `${label} (${pct} %)` }));
   const track = el("div", {
     class: "progress-bar-track",
     attrs: {
@@ -199,10 +209,10 @@ export function disclaimerNote() {
  * Promise<boolean> zurück (true = bestätigt). Tastaturbedienbar (Escape = Abbrechen,
  * Fokus startet auf "Nein" als sicherem Standard).
  * @param {string} message
- * @param {{confirmText?: string, cancelText?: string, danger?: boolean, signal?: AbortSignal}} [opts]
+ * @param {{confirmText?: string, cancelText?: string, danger?: boolean, preferCancel?: boolean, signal?: AbortSignal}} [opts]
  */
 export function confirmDialog(message, opts = {}) {
-  const { confirmText = "Ja", cancelText = "Nein", danger = false, signal } = opts;
+  const { confirmText = "Ja", cancelText = "Nein", danger = false, preferCancel = false, signal } = opts;
   if (signal?.aborted) return Promise.resolve(false);
   return new Promise((resolve) => {
     const previouslyFocused = document.activeElement;
@@ -215,9 +225,9 @@ export function confirmDialog(message, opts = {}) {
     box.appendChild(el("p", { attrs: { id: "modal-dialog-text" }, text: message }));
 
     const actions = el("div", { class: "modal-actions" });
-    const cancelBtn = el("button", { class: "secondary-btn", text: cancelText, attrs: { type: "button" } });
+    const cancelBtn = el("button", { class: preferCancel ? "primary-btn" : "secondary-btn", text: cancelText, attrs: { type: "button" } });
     const confirmBtn = el("button", {
-      class: danger ? "danger-btn" : "primary-btn",
+      class: danger ? "danger-btn" : preferCancel ? "secondary-btn" : "primary-btn",
       text: confirmText,
       attrs: { type: "button" }
     });

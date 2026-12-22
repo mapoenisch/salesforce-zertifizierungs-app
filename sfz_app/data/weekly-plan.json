@@ -3,7 +3,7 @@
     "week": 1,
     "certification": "foundations",
     "phase": "foundations",
-    "focus": "Setup: Trailhead-Account, Playground, Exam Guide lesen + Salesforce Ecosystem",
+    "focus": "Konto und Übungsumgebung anlegen, Prüfungsleitfaden lesen, Thema Salesforce Ecosystem",
     "newVocabTarget": 21,
     "reviewsTarget": 0,
     "readingExercisesTarget": 9,
@@ -135,7 +135,7 @@
     "week": 1,
     "certification": "administrator",
     "phase": "administrator",
-    "focus": "Setup: Trailhead-Account, Playground, Exam Guide lesen + Configuration and Setup",
+    "focus": "Konto und Übungsumgebung anlegen, Prüfungsleitfaden lesen, Thema Configuration and Setup",
     "newVocabTarget": 20,
     "reviewsTarget": 0,
     "readingExercisesTarget": 8,
@@ -285,7 +285,7 @@
     "week": 1,
     "certification": "administrator-full",
     "phase": "foundations",
-    "focus": "Setup: Trailhead-Account, Playground, Exam Guide (Foundations) lesen + Salesforce Ecosystem",
+    "focus": "Konto und Übungsumgebung anlegen, Prüfungsleitfaden (Foundations) lesen, Thema Salesforce Ecosystem",
     "newVocabTarget": 21,
     "reviewsTarget": 0,
     "readingExercisesTarget": 9,
@@ -328,7 +328,7 @@
     "newVocabTarget": 21,
     "reviewsTarget": 45,
     "readingExercisesTarget": 8,
-    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards) — Foundations-Mini-Prüfung mit >=65% bestehen",
+    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards) – Foundations-Mini-Prüfung mit >=65% bestehen",
     "focusDomains": [
       "fnd-reports-dashboards"
     ]
@@ -378,7 +378,7 @@
     "newVocabTarget": 31,
     "reviewsTarget": 58,
     "readingExercisesTarget": 12,
-    "milestone": "Monat 2: Foundations abgeschlossen, Administrator-Kernthemen Configuration, Object Manager, Data & Analytics und Automation eingeführt — >=65% in Admin-Übungsfragen",
+    "milestone": "Monat 2: Foundations abgeschlossen, Administrator-Kernthemen Configuration, Object Manager, Data & Analytics und Automation eingeführt – >=65% in Admin-Übungsfragen",
     "focusDomains": [
       "adm-automation"
     ]
@@ -429,6 +429,6 @@
     "newVocabTarget": 0,
     "reviewsTarget": 77,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, >=75% in vollständigen Mini-Prüfungen — Administrator-Prüfung ablegen"
+    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, >=75% in vollständigen Mini-Prüfungen – Administrator-Prüfung ablegen"
   }
 ]
