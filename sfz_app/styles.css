@@ -282,7 +282,6 @@ h1 {
 h1,
 h2,
 h3,
-.dashboard-week,
 .active-path-banner,
 .plan-status-pill,
 .milestone {
@@ -292,7 +291,6 @@ h3,
 p,
 li,
 .view-lead,
-.dashboard-hero-lead,
 .item-hint,
 .mode-card-text,
 .onboarding-focus,
@@ -421,8 +419,15 @@ li,
   margin-top: 0.5rem;
 }
 
-.dashboard-hero-actions .hero-btn {
-  margin-top: 0;
+.dashboard-hero-actions > button {
+  margin: 0;
+}
+
+.dashboard-week {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboard-draft-hint {
@@ -750,20 +755,6 @@ li,
   font-size: 0.85rem;
 }
 
-.quiz-preset-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0.5rem 0 0.75rem;
-}
-
-.quiz-preset-chip {
-  margin: 0;
-  min-height: 44px;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.88rem;
-}
-
 .quiz-filters-secondary {
   margin-top: 0.65rem;
 }
@@ -1045,6 +1036,10 @@ li,
 
 .view-header-row h1 {
   margin-bottom: 0;
+}
+
+.view-header-row > button {
+  margin-inline-end: 0;
 }
 
 .dashboard-footer-link {
@@ -1357,11 +1352,7 @@ details[open] > summary::before {
 }
 
 .quiz-filters {
-  margin-top: 0.65rem;
-  padding: 0.25rem 0 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
+  margin-top: 0.25rem;
   min-width: 0;
 }
 
@@ -1898,37 +1889,37 @@ button[aria-disabled="true"] {
   margin-top: -0.35rem;
 }
 
-.dashboard-hero-cold .dashboard-hero-lead {
-  max-width: 56ch;
-  color: var(--text-muted);
-}
+/* Üben & Testen: drei Modi untereinander, Filter nur in „Gezielt üben“ */
 
-.dashboard-empty-state h2 {
-  font-size: 1rem;
-  color: var(--text-muted);
-}
-
-.dashboard-empty-list {
-  margin: 0.35rem 0 0;
-  padding-left: 1.2rem;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-/* Quiz: zwei Modi + Filterkarte */
-
-.mode-grid {
+.mode-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
   margin: 1.25rem 0;
 }
 
 .mode-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
   margin-bottom: 0;
+}
+
+.mode-card-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.mode-card-info {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.mode-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .mode-card h2 {
@@ -1938,7 +1929,6 @@ button[aria-disabled="true"] {
 .mode-card-text {
   color: var(--text-muted);
   font-size: 0.94rem;
-  flex: 1;
   margin: 0;
 }
 
@@ -1949,22 +1939,9 @@ button[aria-disabled="true"] {
   color: var(--text);
 }
 
-.mode-card-feedback {
-  margin: 0.1rem 0 0;
-  font-size: 0.85rem;
-  color: var(--attention);
-}
-
-.mode-card .primary-btn,
-.mode-card .secondary-btn {
-  align-self: flex-start;
-  margin: 0.25rem 0 0;
-}
-
-.mode-card .mode-fix-btn {
-  margin-top: 0.1rem;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.88rem;
+.mode-card-actions .primary-btn,
+.mode-card-actions .secondary-btn {
+  margin: 0;
 }
 
 .domain-coverage-legend {
@@ -2002,8 +1979,15 @@ button[aria-disabled="true"] {
   font-variant-numeric: tabular-nums;
 }
 
-.quiz-filter-card {
-  margin-bottom: 1rem;
+.quiz-filter-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-filter-box h3 {
+  margin: 0;
+  font-size: 1rem;
 }
 
 .active-filter-count {

@@ -26,7 +26,7 @@ export const tourSteps = {
     {
       target: '#nav a[href="#/dashboard"]',
       title: "Heute",
-      text: "Deine Startseite. Hier siehst du, was heute ansteht und ob du im Zeitplan liegst."
+      text: "Deine Startseite. Nach deiner ersten Einheit siehst du hier auch fällige Wiederholungen, deine Abdeckung und deine Schwachpunkte."
     },
     {
       target: ".hero-btn",
@@ -61,7 +61,7 @@ export const tourSteps = {
     {
       target: '#settings-link, #nav a[href="#/settings"]',
       title: "Einstellungen",
-      text: "Hier änderst du Design, Lernpfad und Tagesziel, sicherst deinen Lernstand und startest dieses Tutorial neu. Öffnest du einen Bereich zum ersten Mal, erkläre ich dir dort die Schaltflächen."
+      text: "Hier änderst du Design, Lernpfad und Tagesziel und sicherst deinen Lernstand. Dieses Tutorial startest du jederzeit auf „Heute“ neu. Öffnest du einen Bereich zum ersten Mal, erkläre ich dir dort die Schaltflächen."
     }
   ],
   "#/learn": [
@@ -93,6 +93,11 @@ export const tourSteps = {
       text: "Startet Übungen ohne Zeitdruck. Nach jeder Antwort bekommst du sofort die Erklärung."
     },
     {
+      target: ".quiz-filters > summary",
+      title: "Filter anpassen",
+      text: "Grenzt „Gezielt üben“ ein, zum Beispiel auf ein Thema oder auf Aufgaben, die du zuletzt falsch beantwortet oder mit „Vormerken“ markiert hast. Für die Prüfungen gelten die Filter nicht."
+    },
+    {
       target: '[aria-labelledby="mode-exam-title"] .secondary-btn',
       title: "Mini-Prüfung",
       text: "Zehn Fragen in zehn Minuten, auf Englisch. Die Auflösung siehst du erst am Ende."
@@ -101,16 +106,6 @@ export const tourSteps = {
       target: '[aria-labelledby="mode-full-title"] .secondary-btn',
       title: "Vollprüfung",
       text: "Eine ganze Prüfung mit Fragenzahl, Zeit und Themenverteilung wie beim echten Termin."
-    },
-    {
-      target: ".quiz-preset-row",
-      title: "Schnellauswahl",
-      text: "Mit einem Klick übst du alles, nur deine Fehler, nur Vorgemerktes oder nur schwierigeres Englisch (B2)."
-    },
-    {
-      target: ".quiz-filters > summary",
-      title: "Filter anpassen",
-      text: "Klappt weitere Filter auf, zum Beispiel Thema und Format. „Filter zurücksetzen“ stellt alles wieder auf Anfang."
     },
     {
       target: ".view-header-row .compact-link-btn",
@@ -237,7 +232,7 @@ function writeTour(tour) {
   }
 }
 
-/** Neue Lernende bekommen das Tutorial automatisch. Wer schon einen Lernpfad hat, startet es in den Einstellungen. */
+/** Neue Lernende bekommen das Tutorial automatisch. Wer schon einen Lernpfad hat, startet es auf „Heute“ oder in den Einstellungen. */
 export function initTour(hasPath) {
   if (!readTour()) writeTour(hasPath ? inactive() : { active: true, intro: false, seen: [] });
 }

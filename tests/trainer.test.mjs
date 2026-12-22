@@ -4,7 +4,7 @@ import * as sm2 from "../sfz_app/js/sm2.js";
 import * as plan from "../sfz_app/js/weeklyPlan.js";
 import { applyReviewMark, applyReviewUnmark, dueItems, summarizeActivity, computeWeakDomains } from "../sfz_app/js/learning.js";
 import { selectExamEntries, expandExamItems, aggregateExamAnswers } from "../sfz_app/js/examSession.js";
-import { summarizeQuizPools } from "../sfz_app/js/quizPools.js";
+import { filterPool } from "../sfz_app/js/quizPools.js";
 import { validateContent } from "../sfz_app/js/contentLoader.js";
 import { selectSessionItems } from "../sfz_app/js/views/learn.js";
 import { validateBackup } from "../sfz_app/js/exportImport.js";
@@ -388,44 +388,22 @@ test("computeWeakDomains filtert nach Mindestanzahl und sortiert nach niedrigste
   assert.deepEqual(weak.map((d) => [d.id, d.accuracy]), [["d1", 33]]);
 });
 
-test("summarizeQuizPools trennt Übungspool und Mini-Prüfungsumfang und liefert passende Filter-Korrektur", () => {
+test("filterPool grenzt nach Format, Thema und Lernstatus ein", () => {
   const baseFilters = {
     certification: "foundations", examDomainId: "all", cefr: "both",
     format: "all", difficulty: "all", errorStatus: "all"
   };
-  const makeItems = (type, domain, count) => Array.from({ length: count }, (_, i) => ({
-    contentType: type,
-    content: { id: `${type}-${domain}-${i}`, certification: "foundations", examDomainId: domain, cefr: "B1", difficulty: "easy", questions: type === "readingPassage" ? [{ questionText: "Q" }] : undefined }
-  }));
-  const items = [
-    ...makeItems("vocabulary", "fnd-reports-dashboards", 12),
-    ...makeItems("readingPassage", "fnd-reports-dashboards", 5),
-    ...makeItems("question", "fnd-ecosystem", 8)
-  ];
-  const domains = new Map([
-    ["fnd-reports-dashboards", { weightPercent: 20 }],
-    ["fnd-ecosystem", { weightPercent: 32 }]
-  ]);
-
-  const vocabOnly = summarizeQuizPools(items, { ...baseFilters, format: "vocabulary" }, domains, {
-    progressById: new Map(), defaultFilters: baseFilters
+  const item = (id, contentType, examDomainId) => ({
+    contentType, content: { id, certification: "foundations", examDomainId, cefr: "B1", difficulty: "easy" }
   });
-  assert.equal(vocabOnly.practiceCount, 12);
-  assert.equal(vocabOnly.examEligibleCount, 0);
-  assert.equal(vocabOnly.examRunnable, false);
-  assert.deepEqual(vocabOnly.examFix?.patch, { format: "all" });
+  const items = [item("v1", "vocabulary", "d1"), item("q1", "question", "d1"), item("q2", "question", "d2"), item("q3", "question", "d2")];
+  const progress = new Map([["q1", { lastResult: "incorrect" }], ["q2", { lastResult: "correct", flag: "later" }]]);
+  const ids = (patch) => filterPool(items, { ...baseFilters, ...patch }, progress).map((entry) => entry.content.id);
 
-  const fivePassages = summarizeQuizPools(items, {
-    ...baseFilters, examDomainId: "fnd-reports-dashboards", format: "readingPassage"
-  }, domains, { progressById: new Map(), defaultFilters: baseFilters });
-  assert.equal(fivePassages.practiceCount, 5);
-  assert.equal(fivePassages.examRunnable, true);
-  assert.equal(fivePassages.examQuestionCount, 5);
-
-  const fullExam = summarizeQuizPools(items, baseFilters, domains, {
-    progressById: new Map(), defaultFilters: baseFilters
-  });
-  assert.equal(fullExam.practiceCount, 25);
-  assert.equal(fullExam.examEligibleCount, 13);
-  assert.equal(fullExam.examQuestionCount, 10);
+  assert.deepEqual(ids({}), ["v1", "q1", "q2", "q3"]);
+  assert.deepEqual(ids({ format: "question", examDomainId: "d1" }), ["q1"]);
+  assert.deepEqual(ids({ errorStatus: "wrong" }), ["q1"]);
+  assert.deepEqual(ids({ errorStatus: "later" }), ["q2"]);
+  assert.deepEqual(ids({ errorStatus: "new" }), ["v1", "q3"]);
+  assert.deepEqual(ids({ cefr: "B2" }), []);
 });

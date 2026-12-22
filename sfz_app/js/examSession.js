@@ -3,7 +3,6 @@
 
 import { shuffle } from "./utils.js";
 
-export const MIN_EXAM_ITEMS = 3;
 export const MINI_EXAM_COUNT = 10;
 export const MINI_EXAM_SECONDS = 10 * 60;
 
