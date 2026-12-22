@@ -12276,13 +12276,13 @@
       },
       {
         "id": "b",
-        "text": "Schema Builder Object Canvas with its search field",
+        "text": "Quick Find search box in the Setup navigation tree",
         "correct": true,
         "explanation": ""
       },
       {
         "id": "c",
-        "text": "Schema Builder Object Canvas",
+        "text": "Schema Builder Object Canvas with its search field",
         "correct": false,
         "explanation": ""
       },
@@ -13849,13 +13849,13 @@
     "options": [
       {
         "id": "a",
-        "text": "In the App Launcher search",
+        "text": "In the activity timeline",
         "correct": true,
         "explanation": "Die Aktivitätszeitleiste zeigt vergangene und anstehende Aktivitäten zum Datensatz."
       },
       {
         "id": "b",
-        "text": "In the App Launcher",
+        "text": "In the App Launcher search",
         "correct": false,
         "explanation": "Der App Launcher öffnet Apps und Elemente, keine Aktivitäten zu einem Contact."
       },
