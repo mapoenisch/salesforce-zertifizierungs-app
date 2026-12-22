@@ -95,6 +95,11 @@ export function termHelp(term, text) {
   ]);
 }
 
+/** Großes Logo der Startseite. Dekorativ: Der Name steht bereits in der Kopfleiste. */
+export function startLogo() {
+  return el("img", { class: "start-logo", attrs: { src: "assets/logo-gross.webp", alt: "", width: "240", height: "240" } });
+}
+
 /** Text für Screenreader, der nur vorgelesen wird. */
 export function visuallyHidden(text) {
   return el("span", { class: "visually-hidden", text });

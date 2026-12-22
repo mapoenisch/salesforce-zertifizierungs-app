@@ -2,6 +2,8 @@
 
 import { state, init, preload } from "./js/state.js";
 import { applyTheme, focusContent, icon } from "./js/utils.js";
+import { initTour } from "./js/tourSteps.js";
+import { showTour } from "./js/tour.js";
 import * as onboarding from "./js/views/onboarding.js";
 import * as dashboard from "./js/views/dashboard.js";
 import * as learn from "./js/views/learn.js";
@@ -285,10 +287,12 @@ async function renderRoute() {
   if (!controller.signal.aborted && !viewRoot.contains(document.activeElement)) {
     focusContent(viewRoot.querySelector("h1") || appRoot, { page: true });
   }
+  showTour(routeKey, { signal: controller.signal, setMenuOpen });
 }
 
 async function boot() {
   applyTheme(state.settings.theme);
+  initTour(Boolean(state.settings.certificationPath));
   window.addEventListener("hashchange", onHashChange);
   if (state.settings.certificationPath && (!location.hash || location.hash === "#app")) {
     writeHistory("replaceState", "#/dashboard", historyIndex() ?? 0);

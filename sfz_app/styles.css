@@ -2826,3 +2826,194 @@ mark.fall-signal-mark {
     outline: 3px solid Highlight;
   }
 }
+
+/* Startseite: großes Logo links */
+
+.start-logo {
+  display: block;
+  width: clamp(88px, 18vw, 168px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.start-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 32px);
+}
+
+.start-intro h1 {
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-hero-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 40px);
+}
+
+.dashboard-hero-card .start-logo {
+  width: clamp(150px, 22vw, 220px);
+}
+
+@media (max-width: 760px) {
+  /* Auf dem Handy bleibt die Hauptaktion oben; das Logo steht dort in der Kopfleiste. */
+  .dashboard-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-hero-card .start-logo {
+    display: none;
+  }
+}
+
+/* Tutorial: große Sprechblasen */
+
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.tour-layer-plain {
+  background: var(--modal-backdrop);
+}
+
+.tour-spot {
+  position: absolute;
+  border-radius: 14px;
+  outline: 3px solid var(--accent);
+  /* Dunkelt alles außer der erklärten Schaltfläche ab. */
+  box-shadow: 0 0 0 200vmax var(--modal-backdrop);
+  transition: left 260ms var(--ease-out), top 260ms var(--ease-out), width 260ms var(--ease-out), height 260ms var(--ease-out);
+}
+
+.tour-spot-round {
+  border-radius: 50%;
+}
+
+.tour-bubble {
+  position: absolute;
+  width: min(480px, calc(100vw - 24px));
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .tour-bubble {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.tour-body {
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(18px, 4vw, 28px);
+  background: var(--bg-elevated);
+  border: 2px solid var(--accent);
+  border-radius: 28px;
+}
+
+.tour-body h2 {
+  margin: 0 0 0.5rem;
+  font: 400 clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem)/1.15 var(--editorial-font);
+  letter-spacing: -0.02em;
+}
+
+.tour-body p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tour-tail {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: var(--bg-elevated);
+  border: solid var(--accent);
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 6px;
+}
+
+.tour-bubble[data-side="below"] .tour-tail {
+  top: -12px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tour-bubble[data-side="above"] .tour-tail {
+  bottom: -12px;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.tour-bubble[data-side="right"] .tour-tail {
+  left: -12px;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.tour-bubble[data-side="left"] .tour-tail {
+  right: -12px;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.tour-bubble[data-side="none"] .tour-tail {
+  display: none;
+}
+
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.tour-actions button {
+  margin: 0;
+}
+
+.tour-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.tour-actions .tour-end {
+  min-height: 44px;
+  margin-right: auto;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.tour-end:hover {
+  color: var(--text);
+}
+
+.tour-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tour-count {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot,
+  .tour-bubble {
+    transition: none;
+  }
+}

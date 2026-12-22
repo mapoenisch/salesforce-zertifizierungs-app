@@ -2,6 +2,7 @@
 
 import { state, saveSettings } from "../state.js";
 import { exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
+import { restartTour } from "../tourSteps.js";
 import { applyTheme, el, clear, confirmDialog, isCalendarDate } from "../utils.js";
 
 export async function render(container, ctx) {
@@ -11,7 +12,7 @@ export async function render(container, ctx) {
   // Theme
   const themeCard = el("div", { class: "card" });
   themeCard.appendChild(el("h2", { text: "Darstellung" }));
-  const themeToggle = el("button", { class: "secondary-btn", text: state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln", attrs: { type: "button" } });
+  const themeToggle = el("button", { class: "secondary-btn", text: state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln", attrs: { type: "button", "data-tour": "theme" } });
   themeToggle.addEventListener("click", () => {
     const next = state.settings.theme === "dark" ? "light" : "dark";
     saveSettings({ theme: next });
@@ -26,7 +27,7 @@ export async function render(container, ctx) {
   pathCard.appendChild(el("h2", { text: "Lernpfad" }));
   pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln, Übungen, das Glossar und der Wochenplan standardmäßig angezeigt werden." }));
 
-  const pathSelectLabel = el("label", { class: "filter-field" });
+  const pathSelectLabel = el("label", { class: "filter-field", attrs: { "data-tour": "path" } });
   pathSelectLabel.appendChild(el("span", { text: "Aktueller Lernpfad" }));
   const pathSelect = el("select");
   [
@@ -109,6 +110,23 @@ export async function render(container, ctx) {
 
   container.appendChild(goalCard);
 
+  // Tutorial
+  container.appendChild(el("div", { class: "card" }, [
+    el("h2", { text: "Tutorial" }),
+    el("p", { class: "item-hint", text: "Zeigt die Erklärungen zu allen Schaltflächen noch einmal, beginnend auf der Seite „Heute“." }),
+    el("button", {
+      class: "secondary-btn",
+      text: "Tutorial erneut starten",
+      attrs: { type: "button", "data-tour": "restart" },
+      on: {
+        click: () => {
+          restartTour();
+          ctx.navigate("#/dashboard");
+        }
+      }
+    })
+  ]));
+
   // Export/Import
   const dataCard = el("div", { class: "card" });
   dataCard.appendChild(el("h2", { text: "Sicherung" }));
@@ -125,7 +143,7 @@ export async function render(container, ctx) {
     }));
   }
 
-  const exportBtn = el("button", { class: "primary-btn", text: "Lernstand exportieren", attrs: { type: "button" } });
+  const exportBtn = el("button", { class: "primary-btn", text: "Lernstand exportieren", attrs: { type: "button", "data-tour": "export" } });
   const status = el("p", { attrs: { role: "status" } });
   exportBtn.addEventListener("click", async () => {
     try {
@@ -136,7 +154,7 @@ export async function render(container, ctx) {
   });
   dataCard.appendChild(exportBtn);
 
-  const importBtn = el("button", { class: "secondary-btn", text: "Lernstand importieren…", attrs: { type: "button" } });
+  const importBtn = el("button", { class: "secondary-btn", text: "Lernstand importieren…", attrs: { type: "button", "data-tour": "import" } });
   const importInput = el("input", { attrs: { type: "file", accept: ".json,application/json", hidden: "" } });
   let dataOperationPending = false;
   importBtn.addEventListener("click", () => {
