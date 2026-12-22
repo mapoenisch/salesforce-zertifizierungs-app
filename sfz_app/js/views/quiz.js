@@ -1119,9 +1119,11 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
       el("ul", { class: "exam-observation-list" }, observationItems.map((text) => el("li", { text })))
     ]);
 
-    const domainCard = exam.passing == null ? null : el("section", { class: "card exam-result-section" }, [
+    const domainCard = el("section", { class: "card exam-result-section" }, [
       el("h2", { text: "Ergebnis je Thema" }),
-      el("p", { class: "item-hint", text: "Schwächstes Thema zuerst. In Klammern steht der Anteil an der echten Prüfung." }),
+      el("p", { class: "item-hint", text: exam.passing == null
+        ? "Schwächstes Thema zuerst. In Klammern steht der Anteil an der echten Prüfung. Bei wenigen Fragen je Thema nur ein grober Hinweis."
+        : "Schwächstes Thema zuerst. In Klammern steht der Anteil an der echten Prüfung." }),
       el("ul", { class: "exam-observation-list" }, summarizeExamDomains(graded).map(({ id, correct, total }) =>
         el("li", { text: `${domains.get(id)?.name || id} (${domains.get(id)?.weightPercent ?? "?"} %): ${correct} von ${total} richtig` })))
     ]);

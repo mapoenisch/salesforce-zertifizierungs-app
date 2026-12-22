@@ -22,13 +22,13 @@
           },
           {
             "id": "b",
-            "text": "A custom Apex trigger on the Case object.",
+            "text": "A custom Apex trigger on the Case object that routes each case and checks its age.",
             "correct": false,
             "explanation": "Verstößt gegen 'without writing any Apex code'."
           },
           {
             "id": "c",
-            "text": "A single validation rule on the Case object.",
+            "text": "A single validation rule on the Case object that requires a queue for every priority.",
             "correct": false,
             "explanation": "Validation Rules verhindern falsche Dateneingabe, lösen aber keine Zuweisung oder Eskalation aus."
           },
@@ -116,13 +116,13 @@
         "options": [
           {
             "id": "b",
-            "text": "A System Administrator profile, since it guarantees access to everything needed.",
+            "text": "A System Administrator profile for the consultant, since it guarantees access to everything that could possibly be needed during the project, and it can simply be removed again afterwards.",
             "correct": false,
             "explanation": "Verstößt klar gegen 'must not be able to see any other data' und reicht viel zu weit."
           },
           {
             "id": "c",
-            "text": "Changing the organization-wide default for Opportunity and Account to Public Read/Write.",
+            "text": "Changing the organization-wide default for Opportunity and Account to Public Read/Write, so that the consultant can work with the business unit's records without any further setup or assignment.",
             "correct": false,
             "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für den Consultant."
           },
@@ -166,13 +166,13 @@
         "options": [
           {
             "id": "b",
-            "text": "Clone the entire sales profile and manually adjust every setting.",
+            "text": "Clone the entire sales profile for the new employees and then manually review and adjust every single permission and setting in the copy.",
             "correct": false,
             "explanation": "Widerspricht 'avoid duplicating the entire profile'."
           },
           {
             "id": "c",
-            "text": "Create a new role in the role hierarchy for the new employees.",
+            "text": "Create a new role in the role hierarchy for the new employees and place it above the existing sales role so they receive the extra access.",
             "correct": false,
             "explanation": "Rollen steuern Datensatzsichtbarkeit über Hierarchie, nicht objektbezogene CRUD-Unterschiede."
           },
@@ -266,7 +266,7 @@
         "options": [
           {
             "id": "b",
-            "text": "Two separate custom objects for physical products and subscriptions.",
+            "text": "Two separate custom objects for physical products and subscriptions, each with its own copy of the Opportunity fields.",
             "correct": false,
             "explanation": "Würde gemeinsames Reporting/Pipeline-Dashboard erschweren, da es sich um zwei getrennte Objekte handeln würde."
           },
@@ -278,7 +278,7 @@
           },
           {
             "id": "c",
-            "text": "A single validation rule that adjusts required fields based on a checkbox.",
+            "text": "A single validation rule that changes which fields are required depending on a checkbox selected by the sales rep.",
             "correct": false,
             "explanation": "Löst weder unterschiedliche Sales Stages noch unterschiedliche Page Layouts."
           },
@@ -316,13 +316,13 @@
         "options": [
           {
             "id": "b",
-            "text": "Import Wizard, since it supports every object type.",
+            "text": "Import Wizard, since it supports every object type and creates a backup automatically before each load.",
             "correct": false,
             "explanation": "Import Wizard unterstützt nur eine begrenzte Anzahl an Standardobjekten und ist für so große Mengen nicht die empfohlene Wahl."
           },
           {
             "id": "c",
-            "text": "Manually typing records into list views.",
+            "text": "Manually copying the affected records from list views into a spreadsheet before the load is started.",
             "correct": false,
             "explanation": "Bei 200.000 Datensätzen technisch nicht praktikabel."
           },
@@ -421,13 +421,13 @@
           },
           {
             "id": "b",
-            "text": "A validation rule that blocks leads without a source field.",
+            "text": "A validation rule that blocks every lead from being saved unless the source field has been filled in with the name of the webinar.",
             "correct": false,
             "explanation": "Erzwingt nur ein Pflichtfeld, stellt aber keine Verbindung zwischen Kampagne und späterem Opportunity-Erfolg her."
           },
           {
             "id": "c",
-            "text": "An escalation rule on the Lead object.",
+            "text": "An escalation rule on the Lead object that moves unanswered webinar leads to a manager after a set number of hours.",
             "correct": false,
             "explanation": "Betrifft zeitbasierte Eskalation, nicht Kampagnen-Erfolgsmessung."
           },
@@ -513,7 +513,7 @@
         "options": [
           {
             "id": "b",
-            "text": "Skip testing, since Agentforce agents are pre-validated by Salesforce for every use case.",
+            "text": "Skip testing altogether and activate the agent right away, since Agentforce agents are pre-validated by Salesforce for every possible use case.",
             "correct": false,
             "explanation": "Widerspricht der Anforderung, vor dem Go-Live selbst zu prüfen, ob der Agent korrekt funktioniert."
           },
@@ -531,7 +531,7 @@
           },
           {
             "id": "d",
-            "text": "Grant the agent full administrator permissions to avoid access errors.",
+            "text": "Grant the agent full administrator permissions in the production org and check after one week whether any access errors have been reported by users.",
             "correct": false,
             "explanation": "Widerspricht dem Sicherheitsprinzip minimaler Berechtigungen und 'cannot take unintended actions'."
           }
@@ -660,7 +660,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A dashboard automatically created the connection.",
+            "text": "A dashboard that was added to the case page compares the sender's email address with all customer records and then creates the connection to the matching Account and Contact automatically.",
             "correct": false,
             "explanation": "Dashboards visualisieren Daten, sie erzeugen keine Objektbeziehungen."
           },
@@ -672,7 +672,7 @@
           },
           {
             "id": "c",
-            "text": "The connection only exists because of a custom Apex trigger.",
+            "text": "The connection can only exist because a developer wrote a custom Apex trigger that looks up the matching Account and Contact every time a new case is saved in the organization.",
             "correct": false,
             "explanation": "Die Beziehung ist Teil des Standarddatenmodells, kein zwingend individuell programmierter Zusatz."
           },
@@ -813,7 +813,7 @@
           },
           {
             "id": "b",
-            "text": "Open the App Launcher and check every app one by one.",
+            "text": "Open the App Launcher and check every single app one by one until the Contact appears.",
             "correct": false,
             "explanation": "Zeitaufwändig und ineffizient im Vergleich zur direkten Suche."
           },
@@ -906,7 +906,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A new custom object for open Opportunities.",
+            "text": "A new custom object in which the team manually copies every large open Opportunity.",
             "correct": false,
             "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
           },
@@ -924,7 +924,7 @@
           },
           {
             "id": "d",
-            "text": "A new Role Hierarchy for the sales team.",
+            "text": "A new Role Hierarchy that only lets the sales team see Opportunities above $10,000.",
             "correct": false,
             "explanation": "Role Hierarchy betrifft Datensichtbarkeit, nicht die inhaltliche Filterung eines Reports."
           }
@@ -955,13 +955,13 @@
         "options": [
           {
             "id": "b",
-            "text": "An Apex trigger that checks the account type on case creation.",
+            "text": "An Apex trigger written by a developer that checks the account type on every case creation and then changes the case owner in code.",
             "correct": false,
             "explanation": "Verstößt gegen 'must not require any code'."
           },
           {
             "id": "c",
-            "text": "A single validation rule restricting who can create VIP cases.",
+            "text": "A single validation rule on the Case object that restricts which users are allowed to create new cases for accounts marked as VIP.",
             "correct": false,
             "explanation": "Validation Rules verhindern fehlerhafte Eingaben, weisen aber keine Datensätze zu."
           },
@@ -1011,13 +1011,13 @@
           },
           {
             "id": "b",
-            "text": "A new Chatter Group for the sales team.",
+            "text": "A new Chatter Group for the sales team, where reps post a short summary of every important email they receive.",
             "correct": false,
             "explanation": "Chatter Groups dienen der internen Zusammenarbeit, nicht der E-Mail-Integration."
           },
           {
             "id": "c",
-            "text": "A Managed Package that changes the Opportunity page layout.",
+            "text": "A Managed Package that changes the Opportunity page layout and adds a long text field for pasting email content by hand.",
             "correct": false,
             "explanation": "Betrifft die Darstellung in Salesforce, nicht das Problem des Wechsels zwischen E-Mail und Salesforce."
           },
@@ -1054,7 +1054,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A new report type joining Leads and Cases.",
+            "text": "A new report type joining Leads and Cases, grouped by the month each record was created.",
             "correct": false,
             "explanation": "Verbindet die falschen Objekte für diese Fragestellung."
           },
@@ -1072,7 +1072,7 @@
           },
           {
             "id": "d",
-            "text": "A dashboard filtered by campaign name.",
+            "text": "A dashboard filtered by campaign name that shows the number of leads each campaign generated.",
             "correct": false,
             "explanation": "Zeigt Kampagnendaten an, berechnet aber keinen Attributions-Anteil zur Opportunity."
           }
@@ -1153,13 +1153,13 @@
         "options": [
           {
             "id": "b",
-            "text": "AgentExchange (formerly AppExchange)",
+            "text": "AgentExchange (formerly AppExchange), to install a reporting package",
             "correct": false,
             "explanation": "Ein Marktplatz, keine E-Mail-Integrationslösung selbst."
           },
           {
             "id": "c",
-            "text": "Chatter Group",
+            "text": "A Chatter Group where reps forward a copy of every customer email",
             "correct": false,
             "explanation": "Internes Kollaborationstool, keine E-Mail-Integration."
           },
@@ -1208,7 +1208,7 @@
           },
           {
             "id": "b",
-            "text": "A public dashboard shared company-wide.",
+            "text": "A public dashboard shared company-wide with a text component for project notes.",
             "correct": false,
             "explanation": "Wäre für alle sichtbar, widerspricht der Vertraulichkeitsanforderung."
           },
@@ -1220,7 +1220,7 @@
           },
           {
             "id": "d",
-            "text": "A validation rule on a custom object.",
+            "text": "A validation rule on a custom object that only lets those eight members save notes.",
             "correct": false,
             "explanation": "Betrifft Dateneingabe, keinen Kollaborationsraum."
           }
@@ -1404,13 +1404,13 @@
           },
           {
             "id": "b",
-            "text": "Global Search for both needs.",
+            "text": "Global Search for both needs, typing the app name first and then the record name into the search bar.",
             "correct": false,
             "explanation": "Global Search findet Datensätze, wechselt aber keine Apps."
           },
           {
             "id": "c",
-            "text": "Setup for both needs.",
+            "text": "Setup for both needs, since apps and recently opened records are both managed by users there.",
             "correct": false,
             "explanation": "Setup ist der Admin-Konfigurationsbereich, kein Endnutzer-Werkzeug für App-Wechsel oder Verlauf."
           },
@@ -1697,7 +1697,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A new Sharing Rule granting broader access to the Sales team.",
+            "text": "A new Sharing Rule that grants the whole Sales team broader read access to the confidential Opportunities.",
             "correct": false,
             "explanation": "Eine Sharing Rule würde den Zugriff erweitern, nicht wie gefordert einschränken."
           },
@@ -1715,7 +1715,7 @@
           },
           {
             "id": "d",
-            "text": "A Validation Rule blocking edits to confidential Opportunities.",
+            "text": "A Validation Rule that blocks all users outside the small group from editing confidential Opportunities.",
             "correct": false,
             "explanation": "Verhindert nur Bearbeitung, steuert aber nicht, wer den Datensatz überhaupt sehen darf."
           }
@@ -2294,7 +2294,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A Case Assignment Rule based on case priority.",
+            "text": "A Case Assignment Rule that sends each case to a different queue depending on its case priority.",
             "correct": false,
             "explanation": "Steuert nur die Zuweisung, nicht die Verfolgung zugesagter Fristen."
           },
@@ -2306,7 +2306,7 @@
           },
           {
             "id": "c",
-            "text": "A Validation Rule requiring a resolution date on every case.",
+            "text": "A Validation Rule requiring agents to enter a resolution date before they can save any case.",
             "correct": false,
             "explanation": "Erzwingt Dateneingabe, überwacht aber keine Frist-Einhaltung oder Warnungen."
           },
@@ -2692,7 +2692,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A Duplicate Rule set to 'Block'.",
+            "text": "A Duplicate Rule set to 'Block' without any Matching Rule assigned to it.",
             "correct": false,
             "explanation": "Würde das Speichern verhindern, widerspricht 'must still be able to save the record'."
           },
@@ -2704,7 +2704,7 @@
           },
           {
             "id": "c",
-            "text": "A Validation Rule checking the email field.",
+            "text": "A Validation Rule that checks whether the email field of a contact is filled in.",
             "correct": false,
             "explanation": "Prüft eine feste Bedingung, keine Ähnlichkeitserkennung zwischen Datensätzen."
           },
@@ -3576,7 +3576,7 @@
         "options": [
           {
             "id": "b",
-            "text": "Trailhead",
+            "text": "Trailhead, the free online learning platform",
             "correct": false,
             "explanation": "Trailhead ist die Lernplattform, kein App-Marktplatz."
           },
@@ -3588,7 +3588,7 @@
           },
           {
             "id": "d",
-            "text": "Object Manager",
+            "text": "Object Manager, where objects and fields are built",
             "correct": false,
             "explanation": "Object Manager dient der Verwaltung von Objekten und Feldern, nicht der App-Suche."
           },
@@ -3632,7 +3632,7 @@
           },
           {
             "id": "b",
-            "text": "Wait for employees to report problems after the update is already live.",
+            "text": "Wait for employees to report any problems after the new release is already live and then adjust the affected settings one by one.",
             "correct": false,
             "explanation": "Widerspricht 'before these updates reach the live environment', denn das wäre reaktiv statt präventiv."
           },
@@ -3644,7 +3644,7 @@
           },
           {
             "id": "d",
-            "text": "Ask Salesforce support to skip the release just for this company.",
+            "text": "Ask Salesforce Support to leave this company's production organization on the old version until all employees have been trained.",
             "correct": false,
             "explanation": "Releases werden zentral nach festem Zeitplan für alle Instanzen ausgerollt und können nicht einzeln übersprungen werden."
           }
@@ -3831,7 +3831,7 @@
           },
           {
             "id": "b",
-            "text": "Salesforce always requires a professional developer for any new process.",
+            "text": "Salesforce always requires a professional developer to write custom code whenever a company wants to automate any new business process of its own.",
             "correct": false,
             "explanation": "Widerspricht 'has never written a line of code' und 'entirely by using point-and-click tools'."
           },
@@ -3843,7 +3843,7 @@
           },
           {
             "id": "d",
-            "text": "Business users are generally not permitted to configure anything in Salesforce.",
+            "text": "Business users are generally not permitted to configure anything in Salesforce, because every change has to be requested directly from Salesforce Support.",
             "correct": false,
             "explanation": "Widerspricht dem beschriebenen Szenario, in dem die Koordinatorin selbst konfiguriert."
           }
@@ -3874,7 +3874,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A higher Trailhead rank badge alone",
+            "text": "A higher Trailhead rank badge earned only by collecting many points from short introductory modules",
             "correct": false,
             "explanation": "Trailhead-Ranks sind eine informelle Lernmetrik, aber keine offizielle, geprüfte Zertifizierung."
           },
@@ -3886,7 +3886,7 @@
           },
           {
             "id": "c",
-            "text": "Joining more Chatter Groups",
+            "text": "Membership in as many Chatter groups and Trailblazer Community groups about administration as possible",
             "correct": false,
             "explanation": "Chatter Groups dienen dem internen Austausch, nicht dem Nachweis geprüfter Fähigkeiten."
           },
@@ -3972,13 +3972,13 @@
         "options": [
           {
             "id": "b",
-            "text": "The App Launcher",
+            "text": "The App Launcher, which lists every app the user can access",
             "correct": false,
             "explanation": "Der App Launcher dient dem Wechsel zwischen Apps, nicht der Anzeige von Benachrichtigungen."
           },
           {
             "id": "c",
-            "text": "The Recycle Bin",
+            "text": "The Recycle Bin, where recently deleted records are kept for a while",
             "correct": false,
             "explanation": "Der Papierkorb zeigt gelöschte Datensätze, keine Benachrichtigungen."
           },
@@ -4070,7 +4070,7 @@
         "options": [
           {
             "id": "b",
-            "text": "List views",
+            "text": "List views of cases",
             "correct": false,
             "explanation": "List Views zeigen mehrere Datensätze eines Objekttyps unabhängig von einem einzelnen Datensatz, nicht die Verknüpfungen eines bestimmten Datensatzes."
           },
@@ -4174,13 +4174,13 @@
           },
           {
             "id": "c",
-            "text": "The Setup gear icon",
+            "text": "The Setup gear icon in the header at the top right",
             "correct": false,
             "explanation": "Setup ist der Konfigurationsbereich und nicht für das schnelle Anlegen eines einzelnen Datensatzes gedacht."
           },
           {
             "id": "d",
-            "text": "A dashboard chart",
+            "text": "A dashboard chart that visualizes all open leads",
             "correct": false,
             "explanation": "Dashboard-Diagramme dienen der Analyse, nicht dem Anlegen neuer Datensätze."
           },
@@ -4223,7 +4223,7 @@
           },
           {
             "id": "b",
-            "text": "Setup, since it can only be accessed from a desktop browser",
+            "text": "Setup, which gives the representatives full access to their records but can only be opened from a desktop browser",
             "correct": false,
             "explanation": "Setup ist ohnehin nicht das passende Werkzeug für tägliche Vertriebsarbeit wie Notizen und Terminübersicht."
           },
@@ -4235,7 +4235,7 @@
           },
           {
             "id": "d",
-            "text": "A printed report emailed once a week",
+            "text": "A printed report that is generated once a week and sent to each representative so they can take it along on visits",
             "correct": false,
             "explanation": "Ein wöchentlich verschickter Report ermöglicht keine Echtzeitaktualisierung zwischen Kundenterminen."
           }
@@ -4266,7 +4266,7 @@
         "options": [
           {
             "id": "b",
-            "text": "A one-to-one relationship",
+            "text": "A one-to-one relationship, where each Account can only ever have one single Opportunity",
             "correct": false,
             "explanation": "Widerspricht 'can have many different Opportunities', denn ein Account ist nicht auf genau eine Opportunity begrenzt."
           },
@@ -4278,7 +4278,7 @@
           },
           {
             "id": "c",
-            "text": "A many-to-many relationship",
+            "text": "A many-to-many relationship, where Opportunities are shared between several Accounts",
             "correct": false,
             "explanation": "Jede Opportunity gehört laut Szenario zu genau einem Account, nicht zu mehreren gleichzeitig."
           },
@@ -4315,13 +4315,13 @@
         "options": [
           {
             "id": "b",
-            "text": "A new Lead record",
+            "text": "A new Lead record for every single rental, stored together with the sales prospects",
             "correct": false,
             "explanation": "Leads erfassen unqualifizierte potenzielle Kunden, nicht Ausleihvorgänge von Ausrüstung."
           },
           {
             "id": "c",
-            "text": "A dashboard",
+            "text": "A dashboard that shows the rented equipment in several charts",
             "correct": false,
             "explanation": "Ein Dashboard visualisiert vorhandene Daten, speichert aber selbst keine neuen Geschäftsdaten."
           },
@@ -4511,7 +4511,7 @@
         "options": [
           {
             "id": "b",
-            "text": "The App Launcher",
+            "text": "The App Launcher in the navigation bar",
             "correct": false,
             "explanation": "Der App Launcher wechselt nur zwischen Apps und zeigt keine Objektstruktur."
           },
@@ -4529,7 +4529,7 @@
           },
           {
             "id": "d",
-            "text": "Global Search",
+            "text": "Global Search at the top of the page",
             "correct": false,
             "explanation": "Global Search findet einzelne Datensätze, keine Objektdefinitionen und Beziehungen."
           }
@@ -4560,13 +4560,13 @@
         "options": [
           {
             "id": "b",
-            "text": "A tabular report",
+            "text": "A tabular report that lists every single row",
             "correct": false,
             "explanation": "Ein Tabular Report liefert eine flache Liste ohne Gruppierung und Zwischensummen."
           },
           {
             "id": "c",
-            "text": "A single list view",
+            "text": "A single list view sorted by the Amount column",
             "correct": false,
             "explanation": "Eine List View zeigt Datensätze, aber keine Zwischensummen je Gruppe."
           },
@@ -4615,13 +4615,13 @@
           },
           {
             "id": "b",
-            "text": "A new Chatter Group",
+            "text": "A new Chatter group for the whole team",
             "correct": false,
             "explanation": "Chatter Groups dienen der Zusammenarbeit, nicht der automatischen Dashboard-Aktualisierung."
           },
           {
             "id": "c",
-            "text": "A new Role Hierarchy",
+            "text": "A new level in the Role Hierarchy for managers",
             "correct": false,
             "explanation": "Role Hierarchy betrifft Datensichtbarkeit, keine automatische Aktualisierung von Dashboards."
           },
@@ -4658,7 +4658,7 @@
         "options": [
           {
             "id": "b",
-            "text": "Dashboards can never use any report as a data source.",
+            "text": "Dashboards can never use a report as a data source, so the manager has to type the chart values into the component by hand.",
             "correct": false,
             "explanation": "Dashboards basieren grundsätzlich auf Reports als Datenquelle; das widerspricht dieser Option."
           },
@@ -4670,7 +4670,7 @@
           },
           {
             "id": "c",
-            "text": "The report has too many columns to be used at all.",
+            "text": "The report contains too many columns, and dashboard charts only work when a report shows no more than two columns in total.",
             "correct": false,
             "explanation": "Die Spaltenanzahl ist hier nicht der beschriebene Grund für die fehlenden Diagrammoptionen."
           },
@@ -4957,7 +4957,7 @@
           },
           {
             "id": "b",
-            "text": "A one-time text import",
+            "text": "A one-time text import that copies the category into each request",
             "correct": false,
             "explanation": ""
           },
@@ -4969,7 +4969,7 @@
           },
           {
             "id": "d",
-            "text": "A roll-up counting requests",
+            "text": "A roll-up summary that counts the requests for every single asset",
             "correct": false,
             "explanation": ""
           }
@@ -5144,13 +5144,13 @@
           },
           {
             "id": "b",
-            "text": "The unchanged record on two page layouts",
+            "text": "The unchanged record displayed on two different page layouts by two different users",
             "correct": false,
             "explanation": ""
           },
           {
             "id": "c",
-            "text": "Two records with identical names",
+            "text": "Two separate Failed records that have identical names but different owners and dates",
             "correct": false,
             "explanation": ""
           },
@@ -5487,13 +5487,13 @@
         "options": [
           {
             "id": "a",
-            "text": "Both requests use the same action with different wording",
+            "text": "Both requests use the same standard return action, only with a different wording of the reply",
             "correct": false,
             "explanation": ""
           },
           {
             "id": "b",
-            "text": "Both requests receive equally short replies",
+            "text": "Both requests receive an equally short automated reply and are closed without any further step",
             "correct": false,
             "explanation": ""
           },
@@ -5592,7 +5592,7 @@
           },
           {
             "id": "d",
-            "text": "Credential Verification",
+            "text": "Credential Verification site",
             "correct": false,
             "explanation": ""
           }
@@ -5607,7 +5607,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Trust release calendar",
+            "text": "The Trust site’s release and maintenance calendar",
             "correct": false,
             "explanation": ""
           },
@@ -5727,7 +5727,7 @@
         "options": [
           {
             "id": "a",
-            "text": "The account’s Related tab",
+            "text": "The Related tab on the user’s own Account record",
             "correct": false,
             "explanation": ""
           },
@@ -5739,7 +5739,7 @@
           },
           {
             "id": "c",
-            "text": "Company Information",
+            "text": "The Company Information page in the Setup menu",
             "correct": false,
             "explanation": ""
           },
@@ -5820,13 +5820,13 @@
           },
           {
             "id": "b",
-            "text": "A Contact per sale",
+            "text": "A separate duplicate Contact record created for every sale",
             "correct": false,
             "explanation": ""
           },
           {
             "id": "c",
-            "text": "A replacement Account every year",
+            "text": "A replacement Account record that is created again every year",
             "correct": false,
             "explanation": ""
           },
@@ -5975,7 +5975,7 @@
           },
           {
             "id": "b",
-            "text": "Dashboard folder sharing",
+            "text": "The sharing settings of the dashboard folder",
             "correct": false,
             "explanation": ""
           },

@@ -299,6 +299,8 @@ async function boot() {
   }
   await renderRoute();
   if (!state.ready) preload();
+  // Offline-Lernen; ohne Service Worker läuft die App unverändert online.
+  navigator.serviceWorker?.register("sw.js").catch(() => {});
 }
 
 document.querySelector(".skip-link").addEventListener("click", (event) => {

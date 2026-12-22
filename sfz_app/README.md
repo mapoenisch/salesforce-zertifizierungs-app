@@ -68,6 +68,7 @@ Danach im Browser `http://localhost:8000` öffnen. Wenn dein früherer Lernstand
 - Ein aktueller Desktop-Browser (Chrome, Firefox, Safari oder Edge; jeweils eine aktuelle Version). Die App nutzt moderne Web-Standards (ES-Module, IndexedDB) und läuft nicht in sehr alten Browserversionen.
 - Python 3 (für den mitgelieferten Start-Server) **oder** eine andere Möglichkeit, einen lokalen Webserver zu starten.
 - Keine Internetverbindung nötig, sobald die Dateien lokal vorliegen — die App lädt keine externen Ressourcen nach.
+- Die Web-Version läuft nach dem ersten Aufruf auch ohne Internet weiter.
 
 ### Lernstand sichern
 
