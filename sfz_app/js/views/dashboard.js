@@ -6,6 +6,7 @@ import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
 import { DAILY_DRAFT, readDailyDraft, writeDraft } from "../sessionDrafts.js";
+import { backupReminderDue, readLastExport, requestPersistentStorage } from "../backupReminder.js";
 
 const PLAN_DAYS = 84;
 
@@ -47,12 +48,29 @@ export async function render(container, ctx) {
     container.appendChild(renderCockpit({ certifications, all, answered, dueCount }));
   }
 
+  if (!coldStart) requestPersistentStorage();
+  if (backupReminderDue(state.activity, readLastExport())) {
+    container.appendChild(renderBackupReminder(ctx));
+  }
+
   // Pfad und Planstatus sind Kontext, nicht die Hauptaktion: unter der Tageseinheit.
   container.appendChild(el("div", { class: "dashboard-banner-row dashboard-meta-row" }, [
     el("p", { class: "active-path-banner", text: `Aktiver Lernpfad: ${pathLabel(certification)}` }),
     el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label })
   ]));
   container.appendChild(footerLinks(ctx));
+}
+
+function renderBackupReminder(ctx) {
+  return el("section", { class: "card", attrs: { "aria-label": "Sicherung" } }, [
+    el("p", { text: "Dein Lernstand liegt nur in diesem Browser. Die letzte Sicherung ist über eine Woche her oder fehlt noch." }),
+    el("button", {
+      class: "secondary-btn",
+      text: "Jetzt sichern",
+      attrs: { type: "button" },
+      on: { click: () => ctx.navigate("#/settings") }
+    })
+  ]);
 }
 
 // ---------- Tagesfokus ----------

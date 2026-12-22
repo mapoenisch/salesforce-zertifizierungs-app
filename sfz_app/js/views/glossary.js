@@ -146,20 +146,45 @@ export async function render(container, ctx) {
     }
   });
 
+  // Treffer aus Lernpfaden, die der aktive Pfad nicht enthält: nur bei einer Suche und
+  // ohne Themenfilter, weil die Prüfungsthemen an den Pfad gebunden sind.
+  function otherPathMatches() {
+    if (!filters.search || filters.examDomainId !== "all") return [];
+    return indexedVocab
+      .filter(({ v, termLower, explanationLower }) =>
+        !certifications.includes(v.certification) &&
+        (termLower.includes(filters.search) || explanationLower.includes(filters.search)) &&
+        (filters.cefr === "both" || v.cefr === filters.cefr) &&
+        matchesStatus(v))
+      .map(({ v }) => v);
+  }
+  function matchesStatus(v) {
+    if (filters.status === "all") return true;
+    const p = state.progressByContentId.get(v.id);
+    if (filters.status === "unseen") return !p;
+    if (filters.status === "relearn") return p?.flag === "relearn";
+    if (filters.status === "later") return p?.flag === "later";
+    return Boolean(p) && p.flag !== "relearn" && p.flag !== "later";
+  }
+  function otherPathSection(others) {
+    const section = el("section", { class: "glossary-other-paths" }, [
+      el("h2", { text: `In anderen Lernpfaden (${others.length})` }),
+      el("p", { class: "item-hint", text: "Diese Begriffe gehören nicht zu deinem aktiven Lernpfad." })
+    ]);
+    others.slice(0, PAGE_SIZE).forEach((v) => section.appendChild(renderCard(v, domainsById.get(v.examDomainId))));
+    return section;
+  }
+
   function renderList() {
     clear(listHost);
+    const others = otherPathMatches();
     const matches = indexedVocab
       .filter(({ v, termLower, explanationLower }) => {
+        if (!certifications.includes(v.certification)) return false;
         if (filters.certification !== "both" && v.certification !== filters.certification) return false;
         if (filters.examDomainId !== "all" && v.examDomainId !== filters.examDomainId) return false;
         if (filters.cefr !== "both" && v.cefr !== filters.cefr) return false;
-        if (filters.status !== "all") {
-          const p = state.progressByContentId.get(v.id);
-          if (filters.status === "unseen" && p) return false;
-          if (filters.status === "relearn" && p?.flag !== "relearn") return false;
-          if (filters.status === "later" && p?.flag !== "later") return false;
-          if (filters.status === "active" && (!p || p.flag === "relearn" || p.flag === "later")) return false;
-        }
+        if (!matchesStatus(v)) return false;
         if (filters.search && !termLower.includes(filters.search) && !explanationLower.includes(filters.search)) return false;
         return true;
       })
@@ -170,7 +195,11 @@ export async function render(container, ctx) {
 
     if (matches.length === 0) {
       bulkMarkBtn.hidden = true;
-      countStatus.textContent = "0 Treffer";
+      countStatus.textContent = others.length ? `0 Treffer in deinem Lernpfad, ${others.length} in anderen` : "0 Treffer";
+      if (others.length) {
+        listHost.appendChild(otherPathSection(others));
+        return;
+      }
       const emptyReset = el("button", { class: "secondary-btn", text: "Filter zurücksetzen", attrs: { type: "button" } });
       emptyReset.addEventListener("click", () => { resetFilters(); searchInput.focus(); });
       listHost.appendChild(el("div", { class: "card" }, [
@@ -219,6 +248,7 @@ export async function render(container, ctx) {
     }
 
     appendBatch();
+    if (others.length) listHost.appendChild(otherPathSection(others));
   }
 
   renderList();

@@ -57,7 +57,7 @@
     "options": [
       {
         "id": "b",
-        "text": "The report type does not support filters at all.",
+        "text": "The report type does not support filters at all, so every user always sees the complete list of records of the whole organization.",
         "correct": false,
         "explanation": "Report Types unterstützen Filter, das ist also nicht die Ursache."
       },
@@ -149,7 +149,7 @@
       },
       {
         "id": "c",
-        "text": "Change the organization-wide default for the custom object to Public Read/Write.",
+        "text": "Change the organization-wide default for the custom object to Public Read/Write and switch it back after the project has ended.",
         "correct": false,
         "explanation": "Würde den Zugriff für die gesamte Organisation öffnen, nicht nur für die betroffene Gruppe. Das geht zu weit."
       },
@@ -243,7 +243,7 @@
       },
       {
         "id": "c",
-        "text": "A validation rule on the Opportunity object.",
+        "text": "A validation rule on the Opportunity object that names the manager in its error message.",
         "correct": false,
         "explanation": "Validation Rules betreffen Dateneingabe, nicht Sichtbarkeit."
       },
@@ -360,7 +360,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A single lookup field on Student pointing to Course.",
+        "text": "A single lookup field on the Student object pointing to Course, which is filled in again each time a student enrolls.",
         "correct": false,
         "explanation": "Ein einzelnes Lookup-Feld kann keine Many-to-Many-Beziehung mit Zusatzdaten abbilden."
       },
@@ -409,7 +409,7 @@
       },
       {
         "id": "b",
-        "text": "A validation rule that blocks discounts over 20%.",
+        "text": "A validation rule that blocks every discount over 20% so that the record can never be saved.",
         "correct": false,
         "explanation": "Blockiert die Eingabe komplett, statt sie zur Prüfung an eine Person weiterzuleiten."
       },
@@ -716,7 +716,7 @@
       },
       {
         "id": "d",
-        "text": "The App Launcher, and a permission set.",
+        "text": "The App Launcher, and a permission set that automatically installs the missing functionality.",
         "correct": false,
         "explanation": "Der App Launcher wechselt zwischen Apps, installiert aber keine neuen."
       },
@@ -753,7 +753,7 @@
       },
       {
         "id": "b",
-        "text": "A public group used only for sharing rules.",
+        "text": "A public group that is used only for sharing rules and has no feed for posts.",
         "correct": false,
         "explanation": "Public Groups sind primär ein Sharing-Mechanismus, kein Diskussions- oder Kollaborationsraum."
       },
@@ -802,7 +802,7 @@
       },
       {
         "id": "c",
-        "text": "The organization's fiscal year settings.",
+        "text": "The organization's fiscal year settings, which determine the data an agent may read at all.",
         "correct": false,
         "explanation": "Unabhängig von Agent-Berechtigungen."
       },
@@ -833,7 +833,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Schema Builder",
+        "text": "Schema Builder, using its visual diagram of the agent's related objects and fields.",
         "correct": false,
         "explanation": "Schema Builder betrifft Objekte und Felder, nicht Agentenverhalten."
       },
@@ -1220,7 +1220,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A dashboard widget.",
+        "text": "A dashboard widget that counts records.",
         "correct": false,
         "explanation": "Visualisiert Daten, verhindert aber keine Duplikate."
       },
@@ -1324,7 +1324,7 @@
       },
       {
         "id": "d",
-        "text": "Chatter",
+        "text": "Chatter, the company's social feed",
         "correct": false,
         "explanation": "Chatter ist ein internes Kollaborationswerkzeug, kein App-Marktplatz."
       }
@@ -1447,7 +1447,7 @@
       },
       {
         "id": "c",
-        "text": "Setup",
+        "text": "The Setup menu behind the gear icon",
         "correct": false,
         "explanation": "Setup ist der Konfigurationsbereich für Administratoren, kein Werkzeug für den Tagesgebrauch."
       },
@@ -1521,7 +1521,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Edit the Dashboard's sharing settings.",
+        "text": "Edit the Dashboard's sharing settings so more users can open the folder.",
         "correct": false,
         "explanation": "Sharing-Einstellungen betreffen Zugriffsrechte, nicht die Anzeige einzelner Datensätze."
       },
@@ -1668,7 +1668,7 @@
       },
       {
         "id": "d",
-        "text": "Lightning App Builder",
+        "text": "Lightning App Builder, which stores every record page offline on the device.",
         "correct": false,
         "explanation": "Ein Konfigurationswerkzeug für Administratoren, kein Endnutzer-Werkzeug für den Außendienst."
       }
@@ -1693,7 +1693,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Prompt Builder, to write the exact wording immediately.",
+        "text": "Prompt Builder, to write the exact wording of every reply the agent will ever send to a customer in advance.",
         "correct": false,
         "explanation": "Prompt Builder feilt an der Formulierung, setzt aber voraus, dass Subagents (früher Topics)/Actions bereits definiert sind."
       },
@@ -1736,7 +1736,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Create one profile for the whole company and adjust it whenever someone needs more access.",
+        "text": "Create one single profile for the whole company and adjust its settings whenever any individual employee needs more access than before.",
         "correct": false,
         "explanation": "Würde die Grundrechte für alle verändern, nicht nur für einzelne Nutzer."
       },
@@ -1959,7 +1959,7 @@
       },
       {
         "id": "c",
-        "text": "A Dynamic Dashboard without any folder change.",
+        "text": "A Dynamic Dashboard that keeps its current folder and simply runs as the logged-in user.",
         "correct": false,
         "explanation": "Löst Personalisierung pro Betrachter, nicht die grundsätzliche Ordner-Freigabe an ein Team."
       },
@@ -2223,7 +2223,7 @@
       },
       {
         "id": "c",
-        "text": "A Knowledge Article describing the SLA.",
+        "text": "A Knowledge Article describing the SLA, which agents attach to every new case by hand.",
         "correct": false,
         "explanation": "Dokumentiert nur Wissen, verfolgt aber keine Fristen automatisch."
       },
@@ -2254,7 +2254,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A Global Action.",
+        "text": "A Global Action added to the publisher layout.",
         "correct": false,
         "explanation": "Ermöglicht schnelles Anlegen von Datensätzen, bündelt aber keine Tabs zu einer App."
       },
@@ -2692,7 +2692,7 @@
       },
       {
         "id": "b",
-        "text": "A formula field that manually converts every amount to USD.",
+        "text": "A formula field that manually converts every single amount to USD using a fixed exchange rate typed into the formula.",
         "correct": false,
         "explanation": "Manuelle Formeln sind fehleranfällig und veralten, sobald sich Wechselkurse ändern; das native Feature ist vorgesehen."
       },
@@ -2779,7 +2779,7 @@
       },
       {
         "id": "c",
-        "text": "A validation rule limiting who can create cases.",
+        "text": "A validation rule that limits which users are allowed to create new cases from this list view.",
         "correct": false,
         "explanation": "Betrifft die Dateneingabe, nicht die Sichtbarkeit der Listenansicht."
       },
@@ -2822,7 +2822,7 @@
       },
       {
         "id": "c",
-        "text": "A Permission Set granting Task edit access.",
+        "text": "A Permission Set granting Task edit access, assigned one by one to every user who logs calls.",
         "correct": false,
         "explanation": "Regelt nur Rechte, erzeugt aber keine schnelle Eingabemöglichkeit von überall."
       },
@@ -2871,7 +2871,7 @@
       },
       {
         "id": "c",
-        "text": "It must be unique only within the current organization.",
+        "text": "It must be unique only within the current organization, so the same username can exist in other companies' orgs.",
         "correct": false,
         "explanation": "Die Eindeutigkeit gilt org-übergreifend über ganz Salesforce, nicht nur intern."
       },
@@ -2902,7 +2902,7 @@
     "options": [
       {
         "id": "b",
-        "text": "They automatically gain access to every custom and standard object in the org.",
+        "text": "They automatically gain access to every custom and standard object in the organization, including all records that previously required a full Salesforce license.",
         "correct": false,
         "explanation": "Lizenztypen schränken den Zugriff gerade ein, statt ihn zu erweitern."
       },
@@ -2945,7 +2945,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A stricter password-complexity Validation Rule.",
+        "text": "A stricter password-complexity Validation Rule on the User object for all employees.",
         "correct": false,
         "explanation": "Validation Rules gelten für Datensätze, nicht für den Login-Prozess selbst."
       },
@@ -3223,7 +3223,7 @@
       },
       {
         "id": "d",
-        "text": "Only page layouts are affected, not formulas or roll-up summaries.",
+        "text": "Only the page layouts that display the field are affected, while formulas and roll-up summary fields keep working with the last stored values.",
         "correct": false,
         "explanation": "Auch Formeln und Roll-Up Summary Fields sind betroffen, nicht nur Layouts."
       }
@@ -3254,7 +3254,7 @@
       },
       {
         "id": "c",
-        "text": "A validation rule that fires only after saving.",
+        "text": "A validation rule that checks the state against the country only after the record has been saved.",
         "correct": false,
         "explanation": "Würde den Fehler erst nach dem Speichern melden, statt die Auswahl vorher einzuschränken."
       },
@@ -3297,7 +3297,7 @@
       },
       {
         "id": "b",
-        "text": "A new custom field on Contact that agents manually update.",
+        "text": "A new custom field on the Contact object that agents manually update whenever the Account's Support Tier changes.",
         "correct": false,
         "explanation": "Würde Datenduplizierung erfordern und wäre fehleranfällig statt automatisch aktuell."
       },
@@ -3346,7 +3346,7 @@
       },
       {
         "id": "c",
-        "text": "Restrict the Work Order object entirely from mobile access.",
+        "text": "Restrict the Work Order object entirely from mobile access so that technicians only use the desktop layout in the office.",
         "correct": false,
         "explanation": "Würde Technikern den mobilen Zugriff komplett verwehren, statt nur die Ansicht zu vereinfachen."
       },
@@ -3383,7 +3383,7 @@
       },
       {
         "id": "c",
-        "text": "A single validation rule enforcing all fields for every Lead.",
+        "text": "A single validation rule that enforces all of the listed fields for every Lead, whatever its source is.",
         "correct": false,
         "explanation": "Würde beide Prozesse gleich behandeln, statt sie zu unterscheiden."
       },
@@ -3481,7 +3481,7 @@
       },
       {
         "id": "d",
-        "text": "A Public Group shared with the Opportunity owner.",
+        "text": "A Public Group shared with the Opportunity owner that contains all Contacts belonging to that particular Account.",
         "correct": false,
         "explanation": "Betrifft Sharing/Sichtbarkeit, nicht die Einschränkung wählbarer Lookup-Werte."
       }
@@ -3594,7 +3594,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A single lookup field on Speaker pointing to Conference Session.",
+        "text": "A single lookup field on the Speaker object pointing to Conference Session, which is overwritten with the newest session every time a speaker takes on a further talk.",
         "correct": false,
         "explanation": "Ein einzelnes Lookup-Feld erlaubt jedem Speaker nur eine Session, keine Many-to-Many-Beziehung."
       },
@@ -3852,7 +3852,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A separate Campaign for attendees only.",
+        "text": "A separate Campaign used only for attendees, into which registered contacts are moved by hand.",
         "correct": false,
         "explanation": "Unnötig aufwendig; Campaign Member Status löst dies innerhalb einer einzigen Campaign."
       },
@@ -4345,7 +4345,7 @@
       },
       {
         "id": "d",
-        "text": "A Campaign linked to the product.",
+        "text": "A Campaign linked to the affected product, with every customer case added as a campaign member.",
         "correct": false,
         "explanation": "Campaigns betreffen Marketingaktivitäten, keine Support-Wissensartikel."
       }
@@ -4419,7 +4419,7 @@
       },
       {
         "id": "c",
-        "text": "A Chatter post announcing the meeting.",
+        "text": "A Chatter post on the account that announces the date and time of the meeting.",
         "correct": false,
         "explanation": "Informiert nur informell, erscheint aber nicht als Termin im Kalender."
       },
@@ -4801,7 +4801,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A one-time manual export using Data Loader.",
+        "text": "A one-time manual export with Data Loader that the administrator repeats whenever they remember.",
         "correct": false,
         "explanation": "Ein einmaliger manueller Export erfüllt nicht die Anforderung eines wiederkehrenden, automatischen Backups."
       },
@@ -4905,7 +4905,7 @@
       },
       {
         "id": "d",
-        "text": "A Roll-Up Summary Field.",
+        "text": "A Roll-Up Summary Field that totals the close dates of all products.",
         "correct": false,
         "explanation": "Aggregiert Zahlenwerte von Kindobjekten, prüft keine Feldkombinationen."
       }
@@ -4979,7 +4979,7 @@
       },
       {
         "id": "c",
-        "text": "A validation rule requiring one specific spelling.",
+        "text": "A validation rule that requires every user to type the company name in exactly one specific spelling.",
         "correct": false,
         "explanation": "Würde nur eine Schreibweise erzwingen, statt Duplikate mit unterschiedlicher Schreibweise zu erkennen."
       },
@@ -5028,7 +5028,7 @@
       },
       {
         "id": "d",
-        "text": "A joined report instead of a custom report type.",
+        "text": "A joined report with one block for Accounts and one block for Opportunities instead of a custom report type.",
         "correct": false,
         "explanation": "Unnötig aufwendig, wenn die Standardoption im Custom Report Type genau dies abdeckt."
       },
@@ -5325,7 +5325,7 @@
       },
       {
         "id": "b",
-        "text": "An After-Save record-triggered Flow.",
+        "text": "An After-Save record-triggered Flow that updates the same record again.",
         "correct": false,
         "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, da der Datensatz bereits committed wurde. Das ist weniger effizient für dieses Szenario."
       },
@@ -5448,7 +5448,7 @@
     "options": [
       {
         "id": "b",
-        "text": "The Flow always fails if the triggering user lacks field-level access.",
+        "text": "The Flow always fails in every case if the triggering user lacks field-level access, so the permission has to be granted to every single user before the automation can run.",
         "correct": false,
         "explanation": "Automatisierungen im Systemkontext bzw. mit einem Default Automation User sind gerade dafür gedacht, unabhängig von individuellen Nutzerrechten zuverlässig zu laufen."
       },
@@ -5577,7 +5577,7 @@
     "options": [
       {
         "id": "b",
-        "text": "A single approval step with both approvers added simultaneously.",
+        "text": "A single approval step with both approvers added at the same time, so that either of them can approve alone.",
         "correct": false,
         "explanation": "Würde beide gleichzeitig statt nacheinander einbeziehen und die geforderte Reihenfolge nicht abbilden."
       },
@@ -5626,7 +5626,7 @@
       },
       {
         "id": "c",
-        "text": "The record is automatically approved anyway after 24 hours.",
+        "text": "The record is automatically approved after 24 hours if the approver does not repeat the rejection within that period.",
         "correct": false,
         "explanation": "Eine Ablehnung führt nicht automatisch zu einer späteren Genehmigung."
       },
@@ -5801,7 +5801,7 @@
       },
       {
         "id": "b",
-        "text": "Keep the Workflow Rule and hope future updates add the capability.",
+        "text": "Keep the existing Workflow Rule unchanged and wait until a future Salesforce release adds the missing capability to it.",
         "correct": false,
         "explanation": "Workflow Rules werden nicht mehr weiterentwickelt (Legacy), neue Fähigkeiten werden dort nicht ergänzt."
       },
@@ -5838,7 +5838,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Yes – Agentforce should replace all formulas and Flows for calculations going forward.",
+        "text": "Yes – Agentforce should replace all existing formulas and Flows for every calculation going forward, because a generative agent is always more precise.",
         "correct": false,
         "explanation": "Generative KI ist nicht für exakte, wiederholbare Berechnungen mit garantiert gleichem Ergebnis vorgesehen."
       },
@@ -5900,7 +5900,7 @@
       },
       {
         "id": "d",
-        "text": "The Case object's page layout assignment.",
+        "text": "The page layout assignment of the Case object for the administrator who originally built and tested the agent.",
         "correct": false,
         "explanation": "Betrifft die Darstellung, nicht die zugrunde liegenden Schreibrechte, die der Agent-Aktion im Namen des Nutzers zugrunde liegen."
       }
@@ -5931,7 +5931,7 @@
       },
       {
         "id": "c",
-        "text": "A Prompt Template",
+        "text": "A Prompt Template with merge fields",
         "correct": false,
         "explanation": "Betrifft die Formulierung von Texten, nicht die strukturelle Gruppierung von Fähigkeiten."
       },
@@ -5980,7 +5980,7 @@
       },
       {
         "id": "c",
-        "text": "Setup Audit Trail.",
+        "text": "Setup Audit Trail, the log of configuration changes where components can be downloaded and installed.",
         "correct": false,
         "explanation": "Protokolliert Konfigurationsänderungen, ist keine Quelle für installierbare Vorlagen."
       },
@@ -6011,7 +6011,7 @@
     "options": [
       {
         "id": "b",
-        "text": "No – Agentforce can only be used internally by employees, never for customer-facing self-service.",
+        "text": "No – Agentforce can only be used internally by a company's own employees and is never suitable for any kind of customer-facing self-service, regardless of how repetitive the questions are.",
         "correct": false,
         "explanation": "Agentforce kann durchaus für kundengerichtete Self-Service-Szenarien eingesetzt werden."
       },
@@ -6153,7 +6153,7 @@
       },
       {
         "id": "d",
-        "text": "An accounting ledger",
+        "text": "An accounting ledger used for bookkeeping",
         "correct": false,
         "explanation": "Dient der Finanzbuchhaltung, nicht der Erfassung von Kundenkommunikation."
       },
@@ -6667,7 +6667,7 @@
       },
       {
         "id": "c",
-        "text": "The org's Setup Audit Trail",
+        "text": "The change history in the company's own Setup Audit Trail for installed packages",
         "correct": false,
         "explanation": "Protokolliert Konfigurationsänderungen in der eigenen Org, nicht Erfahrungen anderer Kunden mit einer App."
       },
@@ -6810,7 +6810,7 @@
       },
       {
         "id": "d",
-        "text": "Switch to a different app that only has one tab.",
+        "text": "Switch to a different app that only contains the single Opportunities tab.",
         "correct": false,
         "explanation": "Unnötig radikal, wenn die Navigation Bar direkt anpassbar ist."
       }
@@ -6884,7 +6884,7 @@
       },
       {
         "id": "c",
-        "text": "The App Launcher",
+        "text": "The App Launcher in the navigation bar",
         "correct": false,
         "explanation": "Wechselt zwischen Apps, nicht zwischen Setup-Seiten."
       },
@@ -6933,7 +6933,7 @@
       },
       {
         "id": "d",
-        "text": "A Chatter group for German accounts.",
+        "text": "A Chatter group to which all German accounts are added.",
         "correct": false,
         "explanation": "Dient der Kommunikation, nicht der gefilterten Anzeige von Datensätzen."
       },
@@ -6982,7 +6982,7 @@
       },
       {
         "id": "d",
-        "text": "Personal Settings.",
+        "text": "Personal Settings in the menu of your own profile.",
         "correct": false,
         "explanation": "Betrifft individuelle Kontoeinstellungen, nicht verknüpfte Datensätze."
       }
@@ -7056,7 +7056,7 @@
       },
       {
         "id": "c",
-        "text": "The Navigation Bar's tab order.",
+        "text": "The order of tabs in the Navigation Bar.",
         "correct": false,
         "explanation": "Betrifft nur die Reihenfolge der Tabs, kein Anlegen neuer Datensätze."
       },
@@ -7142,7 +7142,7 @@
       },
       {
         "id": "b",
-        "text": "The App Launcher.",
+        "text": "The App Launcher in the navigation bar.",
         "correct": false,
         "explanation": "Wechselt zwischen Apps, zeigt keine Benachrichtigungen."
       },
@@ -7191,7 +7191,7 @@
       },
       {
         "id": "c",
-        "text": "Ask an administrator to change the org-wide default.",
+        "text": "Ask an administrator to change the org-wide default for the object.",
         "correct": false,
         "explanation": "Betrifft Sichtbarkeit auf Datensatzebene, nicht die Anzeigeform einer Liste."
       },
@@ -7414,7 +7414,7 @@
       },
       {
         "id": "d",
-        "text": "Campaign",
+        "text": "Campaign Member",
         "correct": false,
         "explanation": "Eine Campaign ist eine Marketingaktivität, kein einzelnes Verkaufsgeschäft."
       }
@@ -7580,7 +7580,7 @@
       },
       {
         "id": "c",
-        "text": "A report to store the truck assignments.",
+        "text": "A report that stores all truck assignments as rows.",
         "correct": false,
         "explanation": "Reports werten bestehende Daten aus, sie speichern selbst keine neuen Datensätze."
       },
@@ -7623,7 +7623,7 @@
       },
       {
         "id": "c",
-        "text": "A duplicate rule.",
+        "text": "A duplicate rule that compares close dates.",
         "correct": false,
         "explanation": "Erkennt ähnliche/doppelte Datensätze, erzwingt aber keine Pflichtfelder."
       },
@@ -7703,7 +7703,7 @@
       },
       {
         "id": "c",
-        "text": "Data Export.",
+        "text": "Data Export, controlled by the weekly export schedule.",
         "correct": false,
         "explanation": "Betrifft den Export von Daten aus der Org, keine Sichtbarkeitssteuerung zwischen Nutzern."
       },
@@ -8018,7 +8018,7 @@
       },
       {
         "id": "d",
-        "text": "A single report with many tabs.",
+        "text": "A single report with one tab for each department.",
         "correct": false,
         "explanation": "Reports haben keine Tabs zur Bündelung mehrerer separater Reports."
       }
@@ -8104,7 +8104,7 @@
       },
       {
         "id": "d",
-        "text": "A Chatter group.",
+        "text": "A Chatter group for the sales managers.",
         "correct": false,
         "explanation": "Dient der Kommunikation, filtert keine Report-Daten."
       }
@@ -8441,7 +8441,7 @@
       },
       {
         "id": "b",
-        "text": "Archive child records to Big Objects automatically",
+        "text": "Archive all related child records to Big Objects automatically whenever the lookup record is deleted",
         "correct": false,
         "explanation": ""
       },
@@ -8565,7 +8565,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A report subscription alone",
+        "text": "A standard report subscription that emails the current results to a distribution list",
         "correct": false,
         "explanation": ""
       },
@@ -8609,7 +8609,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Use `ISNULL(Phone)` instead of `ISBLANK(Phone)`",
+        "text": "Use `ISNULL(Phone)` instead of `ISBLANK(Phone)`, because ISNULL also treats any spaces in a text field as empty",
         "correct": false,
         "explanation": ""
       },
@@ -8659,7 +8659,7 @@
       },
       {
         "id": "b",
-        "text": "Deleted custom fields are purged immediately and cannot be undeleted",
+        "text": "Deleted custom fields are purged immediately together with all stored values and cannot be undeleted by anyone in the organization",
         "correct": false,
         "explanation": ""
       },
@@ -8714,7 +8714,7 @@
       },
       {
         "id": "d",
-        "text": "Set Opportunity OWD to 'Public Read Only' and restrict via Page Layout",
+        "text": "Set the Opportunity OWD to 'Public Read Only' for the whole organization and then restrict every non-EMEA record through separate page layouts",
         "correct": false,
         "explanation": ""
       }
@@ -8876,7 +8876,7 @@
       },
       {
         "id": "b",
-        "text": "The user's Role is at the bottom of the Role Hierarchy",
+        "text": "The user's Role is at the bottom of the Role Hierarchy, so 'Annual Revenue' is only shown to the roles above this user in the sales organization",
         "correct": false,
         "explanation": ""
       },
@@ -9087,7 +9087,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Refresh the Sandbox from Production immediately prior to upload",
+        "text": "Refresh the Sandbox from Production immediately before the upload so that both environments hold identical connection metadata",
         "correct": false,
         "explanation": ""
       },
@@ -9230,7 +9230,7 @@
       },
       {
         "id": "c",
-        "text": "Multiple Page Layouts assigned per Opportunity Stage",
+        "text": "Multiple Page Layouts assigned per Opportunity Stage, each showing its own section and currency fields",
         "correct": false,
         "explanation": ""
       },
@@ -9366,7 +9366,7 @@
       },
       {
         "id": "d",
-        "text": "Global Actions must be activated separately inside the Schema Builder",
+        "text": "Global Actions must be activated separately inside the Schema Builder for every object before the save button can create a new record from the global publisher menu",
         "correct": false,
         "explanation": ""
       }
@@ -9583,7 +9583,7 @@
       },
       {
         "id": "d",
-        "text": "Field-level Required only applies to Lightning Experience, while Page Layout Required applies to Salesforce Classic",
+        "text": "Field-level Required only applies to the Lightning Experience user interface, while Page Layout Required applies exclusively to Salesforce Classic and is ignored by all APIs and Flows",
         "correct": false,
         "explanation": ""
       }
@@ -9657,7 +9657,7 @@
       },
       {
         "id": "b",
-        "text": "Configure a Before-Save Record-Triggered Flow to inject HTML into the Case header",
+        "text": "Configure a Before-Save Record-Triggered Flow that injects a formatted HTML banner into the Case header field whenever the case priority is High and the related account has a Platinum service level",
         "correct": false,
         "explanation": ""
       },
@@ -9794,7 +9794,7 @@
       },
       {
         "id": "c",
-        "text": "Switch the Flow optimization mode to Fast Field Updates (Before-Save)",
+        "text": "Switch the Flow optimization mode to Fast Field Updates (Before-Save) so that the HTTP Callout runs before the record is committed",
         "correct": false,
         "explanation": ""
       },
@@ -9930,7 +9930,7 @@
       },
       {
         "id": "d",
-        "text": "A Fast Field Update path running before the record is saved",
+        "text": "A Fast Field Update path that runs before the record is saved and sends the reminder email immediately when the record is edited",
         "correct": false,
         "explanation": ""
       }
@@ -9967,7 +9967,7 @@
       },
       {
         "id": "c",
-        "text": "Create a second simultaneously active default rule",
+        "text": "Create a second default rule and keep both of them active at the same time for all incoming leads",
         "correct": false,
         "explanation": ""
       },
@@ -10147,7 +10147,7 @@
       },
       {
         "id": "d",
-        "text": "Email-to-Case combined with a Case Escalation Rule",
+        "text": "Email-to-Case combined with a Case Escalation Rule that forwards each website inquiry to a sales representative",
         "correct": false,
         "explanation": ""
       }
@@ -10405,7 +10405,7 @@
       },
       {
         "id": "d",
-        "text": "Case Auto-Response Rules combined with Web-to-Case",
+        "text": "Case Auto-Response Rules combined with Web-to-Case forms that state the agreed response time",
         "correct": false,
         "explanation": ""
       }
@@ -10436,7 +10436,7 @@
       },
       {
         "id": "b",
-        "text": "Omni-Channel Supervisor",
+        "text": "Omni-Channel Supervisor, configured to send a templated email on behalf of agents",
         "correct": false,
         "explanation": ""
       },
@@ -10621,7 +10621,7 @@
       },
       {
         "id": "d",
-        "text": "Duplicate Rule matching on Subject line",
+        "text": "Duplicate Rule matching on the Subject line so that replies are merged into the existing case",
         "correct": false,
         "explanation": ""
       }
@@ -10664,7 +10664,7 @@
       },
       {
         "id": "d",
-        "text": "Public Chatter Group with Feed Tracking disabled",
+        "text": "Public Chatter Group with Feed Tracking disabled and a note asking others not to join",
         "correct": false,
         "explanation": ""
       }
@@ -10751,7 +10751,7 @@
       },
       {
         "id": "d",
-        "text": "Field History Tracking with 10-year Field Audit retention",
+        "text": "Field History Tracking with 10-year Field Audit retention for every one of those specific fields",
         "correct": false,
         "explanation": ""
       }
@@ -11698,7 +11698,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Dedicated on-premises mainframe partitioning",
+        "text": "Dedicated on-premises mainframe partitioning with a separate runtime per customer",
         "correct": false,
         "explanation": ""
       },
@@ -11803,7 +11803,7 @@
       },
       {
         "id": "d",
-        "text": "Company Information",
+        "text": "Company Information page in the Setup menu",
         "correct": false,
         "explanation": ""
       }
@@ -12276,7 +12276,7 @@
       },
       {
         "id": "b",
-        "text": "Quick Find search box in the Setup navigation tree",
+        "text": "Schema Builder Object Canvas with its search field",
         "correct": true,
         "explanation": ""
       },
@@ -12844,7 +12844,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Convert to Multi-Select Checkbox Group",
+        "text": "Convert the field to a Multi-Select Checkbox Group",
         "correct": false,
         "explanation": ""
       },
@@ -13078,7 +13078,7 @@
       },
       {
         "id": "c",
-        "text": "THIS FISCAL QUARTER",
+        "text": "THIS FISCAL QUARTER based on settings",
         "correct": false,
         "explanation": ""
       },
@@ -13849,7 +13849,7 @@
     "options": [
       {
         "id": "a",
-        "text": "In the activity timeline",
+        "text": "In the App Launcher search",
         "correct": true,
         "explanation": "Die Aktivitätszeitleiste zeigt vergangene und anstehende Aktivitäten zum Datensatz."
       },
@@ -14717,7 +14717,7 @@
       },
       {
         "id": "b",
-        "text": "Schema Builder",
+        "text": "Schema Builder canvas",
         "correct": false,
         "explanation": "Schema Builder bearbeitet das Datenmodell und importiert keine Datensätze."
       },
@@ -15634,7 +15634,7 @@
       },
       {
         "id": "d",
-        "text": "Chatter publisher",
+        "text": "Chatter publisher actions",
         "correct": false,
         "explanation": "Damit werden Beiträge verfasst."
       }

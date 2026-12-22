@@ -5,6 +5,7 @@ import { belongsToTrainer, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
 import { clearSessionDrafts } from "./sessionDrafts.js";
+import { markExported } from "./backupReminder.js";
 import {
   clearPracticeTaskState,
   importPracticeTaskState,
@@ -36,6 +37,7 @@ export async function exportData() {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 0);
+  markExported();
 }
 
 export async function readBackup(file) {

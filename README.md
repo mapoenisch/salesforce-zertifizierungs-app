@@ -104,7 +104,7 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 | `sfz_app/js/views/` | die einzelnen Ansichten |
 | `tests/` | Logiktests und Browser-Test |
 | `docs/recherche_kontext/` | Recherche und Quellen |
-| `docs/` | Prüfberichte, Bilder und Aufträge |
+| `docs/` | Bilder und Recherche |
 
 **Logiktests** (49 Tests, Node.js 22 oder neuer, keine Installation nötig):
 
