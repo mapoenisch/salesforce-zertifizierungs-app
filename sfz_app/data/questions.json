@@ -5237,15 +5237,15 @@
       },
       {
         "id": "c",
-        "text": "The specific chart type chosen for the report.",
+        "text": "The report folder in which the report is saved.",
         "correct": false,
-        "explanation": "Der Diagrammtyp betrifft nur die Visualisierung, nicht die zugrunde liegende Datensatzsichtbarkeit."
+        "explanation": "Der Ordner bestimmt, wer den Bericht öffnen darf, nicht welche Datensätze darin erscheinen."
       },
       {
         "id": "d",
-        "text": "The font size configured in the report's display settings.",
+        "text": "The page layout assigned to the rep's profile.",
         "correct": false,
-        "explanation": "Rein optische Einstellung ohne jeden Einfluss auf die Sichtbarkeit von Datensätzen."
+        "explanation": "Das Layout ordnet Felder auf der Datensatzseite an und filtert keine Datensätze."
       },
       {
         "id": "b",
@@ -5256,7 +5256,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'which specific... records that rep will actually see' verweist auf das Sharing-Modell (OWD, Sharing Rules, Role Hierarchy), nicht auf rein optische Reporteinstellungen."
+      "'which specific... records that rep will actually see' verweist auf das Sharing-Modell (OWD, Sharing Rules, Role Hierarchy), nicht auf Ordner oder Seitenlayouts."
     ],
     "germanExplanation": "Reports folgen immer dem Sharing-Modell des ausführenden Nutzers: Organisationsweite Standardeinstellungen, Sharing Rules und die Position in der Role Hierarchy bestimmen gemeinsam, welche Datensätze sichtbar sind.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5275,9 +5275,9 @@
     "options": [
       {
         "id": "c",
-        "text": "Changing the dashboard's chart type to a donut chart.",
+        "text": "A dashboard filter that limits the data to the current quarter.",
         "correct": false,
-        "explanation": "Betrifft nur die Visualisierung, keine automatische Zustellung der Daten."
+        "explanation": "Ein Filter ändert nur die Ansicht, verschickt aber keine Daten."
       },
       {
         "id": "a",
@@ -6748,9 +6748,9 @@
     "options": [
       {
         "id": "c",
-        "text": "Earning a certification guarantees an immediate job offer.",
+        "text": "Candidates must complete a paid instructor-led course before every exam.",
         "correct": false,
-        "explanation": "Zu absolut: Eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
+        "explanation": "Kurse sind freiwillig. Du kannst dich auch kostenlos mit Trailhead vorbereiten."
       },
       {
         "id": "a",
@@ -6766,14 +6766,14 @@
       },
       {
         "id": "d",
-        "text": "All Salesforce certifications require a university degree as a prerequisite.",
+        "text": "Trailhead points are converted into a certification automatically.",
         "correct": false,
-        "explanation": "Salesforce-Zertifizierungen wie Foundations setzen keinen Studienabschluss voraus."
+        "explanation": "Punkte und Abzeichen zeigen Lernfortschritt. Eine Zertifizierung gibt es nur nach bestandener Prüfung."
       }
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'guarantees an immediate job offer' verspricht zu viel. Solche absoluten Aussagen sind meistens falsch."
+      "'before every exam' und 'automatically' sind absolute Aussagen. Solche Formulierungen sind oft falsch."
     ],
     "germanExplanation": "Zertifizierungen belegen geprüfte Fähigkeiten und können Maintenance erfordern, garantieren aber keine Jobzusage und setzen keinen Studienabschluss voraus.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -8218,25 +8218,25 @@
         "id": "a",
         "text": "Map the ERP key to Salesforce Record ID",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der ERP-Schlüssel ist keine Salesforce-ID und passt nicht in dieses Feld."
       },
       {
         "id": "b",
         "text": "Map the CSV ERP key to that External ID field",
         "correct": true,
-        "explanation": ""
+        "explanation": "So weiß Data Loader, welche CSV-Spalte den Schlüssel enthält."
       },
       {
         "id": "c",
         "text": "Select Insert instead of Upsert",
         "correct": false,
-        "explanation": ""
+        "explanation": "Insert legt nur neue Datensätze an und würde vorhandene Kontakte doppelt anlegen."
       },
       {
         "id": "d",
         "text": "Choose the Contact External ID field as the matching field",
         "correct": true,
-        "explanation": ""
+        "explanation": "Über dieses Feld erkennt der Upsert vorhandene Kontakte."
       }
     ],
     "signalWordAnalysis": [
@@ -8262,25 +8262,25 @@
         "id": "a",
         "text": "Filter only by Account Industry",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Branchenfilter prüft nicht, ob offene Opportunities vorhanden sind."
       },
       {
         "id": "b",
         "text": "Use Accounts WITH Opportunities with child subfilter Is Closed = False",
         "correct": false,
-        "explanation": ""
+        "explanation": "WITH liefert genau die Accounts mit offenen Opportunities, also das Gegenteil."
       },
       {
         "id": "c",
         "text": "Use Accounts WITHOUT Opportunities with child subfilter Is Closed = False",
         "correct": true,
-        "explanation": ""
+        "explanation": "So fallen nur Accounts mit offenen Opportunities heraus. Geschlossene bleiben erlaubt."
       },
       {
         "id": "d",
         "text": "Use Accounts WITHOUT Opportunities without a child subfilter",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ohne Unterfilter fallen auch Accounts mit geschlossenen Opportunities heraus."
       }
     ],
     "signalWordAnalysis": [
@@ -8304,27 +8304,27 @@
     "options": [
       {
         "id": "a",
-        "text": "A' records may or may not have related 'B' records",
+        "text": "'A' records may or may not have related 'B' records",
         "correct": true,
-        "explanation": ""
+        "explanation": "Diese Einstellung zeigt alle Accounts, auch solche ohne Kontakte."
       },
       {
         "id": "b",
         "text": "Enable Outer Join automatically via Field-Level Security",
         "correct": false,
-        "explanation": ""
+        "explanation": "Feldsicherheit steuert die Sichtbarkeit von Feldern, nicht die Verknüpfung im Berichtstyp."
       },
       {
         "id": "c",
         "text": "Each 'A' record must have at least one related 'B' record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Damit fehlen alle Accounts ohne Kontakt."
       },
       {
         "id": "d",
         "text": "Only 'B' records without an 'A' parent record are displayed",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Auswahl gibt es nicht. Das Hauptobjekt ist immer Teil des Berichts."
       }
     ],
     "signalWordAnalysis": [
@@ -8349,25 +8349,25 @@
         "id": "a",
         "text": "PREVGROUPVAL(AMOUNT:SUM, STAGE_NAME)",
         "correct": false,
-        "explanation": ""
+        "explanation": "PREVGROUPVAL vergleicht mit der vorherigen Gruppe, nicht mit der Gesamtsumme."
       },
       {
         "id": "b",
         "text": "IF(ISPICKVAL(StageName, 'Closed Won'), Amount, 0)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Formel prüft einzelne Datensätze und berechnet keinen Anteil."
       },
       {
         "id": "c",
         "text": "ROWCOUNT / BLANKVALUE(AMOUNT:SUM, 0)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das teilt die Anzahl der Zeilen durch den Betrag und ergibt keinen Prozentanteil."
       },
       {
         "id": "d",
         "text": "AMOUNT:SUM / PARENTGROUPVAL(AMOUNT:SUM, GRAND_SUMMARY)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Summe der Gruppe wird durch die Gesamtsumme des Berichts geteilt."
       }
     ],
     "signalWordAnalysis": [
@@ -8393,25 +8393,25 @@
         "id": "a",
         "text": "Administrators can include images, documents, and attachments in the scheduled export",
         "correct": true,
-        "explanation": ""
+        "explanation": "Bilder, Dokumente und Anhänge lassen sich beim Export mit auswählen."
       },
       {
         "id": "b",
         "text": "Downloaded export ZIP files remain available on Salesforce servers for 30 days",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Dateien stehen nur 48 Stunden bereit, nicht 30 Tage."
       },
       {
         "id": "c",
         "text": "Exports are generated as a set of CSV files packaged into ZIP archives",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Export liefert CSV-Dateien, verpackt in ZIP-Archive."
       },
       {
         "id": "d",
         "text": "Weekly exports are available in all Salesforce editions including Developer Edition",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der wöchentliche Export ist nicht in jeder Edition verfügbar."
       }
     ],
     "signalWordAnalysis": [
@@ -8437,25 +8437,25 @@
         "id": "a",
         "text": "Don't allow deletion of the lookup record that's part of a lookup relationship",
         "correct": true,
-        "explanation": ""
+        "explanation": "Diese Option sperrt das Löschen, solange andere Datensätze darauf verweisen."
       },
       {
         "id": "b",
         "text": "Archive all related child records to Big Objects automatically whenever the lookup record is deleted",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine automatische Archivierung gehört nicht zu den Löschoptionen eines Lookup-Felds."
       },
       {
         "id": "c",
         "text": "Delete this record also (Cascade Delete)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier würden die verknüpften Datensätze mitgelöscht, statt das Löschen zu verhindern."
       },
       {
         "id": "d",
         "text": "Clear the value of this field",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier würde das Löschen klappen und nur das Lookup-Feld geleert."
       }
     ],
     "signalWordAnalysis": [
@@ -8481,25 +8481,25 @@
         "id": "a",
         "text": "Conditional Highlighting",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das färbt Werte ein, bildet aber keine Gruppen."
       },
       {
         "id": "b",
         "text": "Report Subscription Filter",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Abo verschickt den Bericht und gruppiert nichts."
       },
       {
         "id": "c",
         "text": "Joined Report Block Grouping",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Joined Report kombiniert Berichtsblöcke, teilt aber keine Beträge in Stufen ein."
       },
       {
         "id": "d",
         "text": "Bucket Column on the Amount field",
         "correct": true,
-        "explanation": ""
+        "explanation": "Eine Bucket-Spalte teilt die Beträge direkt im Bericht in Stufen ein."
       }
     ],
     "signalWordAnalysis": [
@@ -8524,25 +8524,25 @@
         "id": "a",
         "text": "It supports importing up to 50,000 records per session for standard objects like Leads",
         "correct": true,
-        "explanation": ""
+        "explanation": "35.000 Leads liegen unter der Grenze von 50.000 Datensätzen."
       },
       {
         "id": "b",
         "text": "It can schedule recurring nightly imports automatically from an SFTP server",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Wizard wird von Hand gestartet und kennt keinen Zeitplan."
       },
       {
         "id": "c",
         "text": "It allows triggering Lead Assignment Rules directly during the import setup",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Zuweisungsregel lässt sich beim Import direkt auswählen."
       },
       {
         "id": "d",
         "text": "It supports importing Opportunity and Case records natively",
         "correct": false,
-        "explanation": ""
+        "explanation": "Opportunities und Cases unterstützt der Wizard nicht. Dafür nimmst du Data Loader."
       }
     ],
     "signalWordAnalysis": [
@@ -8567,25 +8567,25 @@
         "id": "a",
         "text": "A standard report subscription that emails the current results to a distribution list",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das Abo verschickt Ergebnisse, speichert sie aber nicht als Datensätze."
       },
       {
         "id": "b",
         "text": "A scheduled Reporting Snapshot with a custom target object",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Snapshot schreibt die Werte nach Zeitplan in ein eigenes Objekt."
       },
       {
         "id": "c",
         "text": "A dashboard refresh",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Aktualisierung zeigt den neuen Stand und bewahrt den alten nicht auf."
       },
       {
         "id": "d",
         "text": "Conditional highlighting",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das hebt Werte farblich hervor und speichert nichts."
       }
     ],
     "signalWordAnalysis": [
@@ -8611,25 +8611,25 @@
         "id": "a",
         "text": "Use `ISNULL(Phone)` instead of `ISBLANK(Phone)`, because ISNULL also treats any spaces in a text field as empty",
         "correct": false,
-        "explanation": ""
+        "explanation": "ISNULL erkennt Leerzeichen nicht als leer. Für Textfelder ist ISBLANK die bessere Wahl."
       },
       {
         "id": "b",
         "text": "Change the Phone field data type to Number",
         "correct": false,
-        "explanation": ""
+        "explanation": "Telefonnummern enthalten oft Pluszeichen oder führende Nullen. Ein Zahlenfeld passt nicht."
       },
       {
         "id": "c",
         "text": "Use `ISBLANK(TRIM(Phone))` to strip leading and trailing spaces before checking",
         "correct": true,
-        "explanation": ""
+        "explanation": "TRIM entfernt die Leerzeichen. Danach erkennt ISBLANK das leere Feld."
       },
       {
         "id": "d",
         "text": "Use `LEN(Phone) = 0` without trimming",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ohne TRIM zählt ein Leerzeichen als ein Zeichen, die Länge ist also nicht 0."
       }
     ],
     "signalWordAnalysis": [
@@ -8655,25 +8655,25 @@
         "id": "a",
         "text": "The field is restored with a new API name ending in `__c_restored`",
         "correct": false,
-        "explanation": ""
+        "explanation": "Einen solchen Namenszusatz vergibt Salesforce nicht."
       },
       {
         "id": "b",
         "text": "Deleted custom fields are purged immediately together with all stored values and cannot be undeleted by anyone in the organization",
         "correct": false,
-        "explanation": ""
+        "explanation": "Gelöschte Felder bleiben 15 Tage erhalten und lassen sich wiederherstellen."
       },
       {
         "id": "c",
         "text": "The field and its stored data are restored, though properties like uniqueness or requiredness must be re-enabled",
         "correct": true,
-        "explanation": ""
+        "explanation": "Feld und Werte kommen zurück. Eigenschaften wie „Required“ musst du neu setzen."
       },
       {
         "id": "d",
         "text": "Only the field metadata is restored; all record data must be re-imported via Data Loader",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die gespeicherten Werte werden mit wiederhergestellt."
       }
     ],
     "signalWordAnalysis": [
@@ -8698,25 +8698,25 @@
         "id": "a",
         "text": "Assign a Permission Set with 'Modify All' on Opportunity",
         "correct": false,
-        "explanation": ""
+        "explanation": "„Modify All“ gibt Zugriff auf alle Opportunities, also weit mehr als nötig."
       },
       {
         "id": "b",
         "text": "Add the analyst to the Default Account Team of every EMEA rep",
         "correct": false,
-        "explanation": ""
+        "explanation": "Account Teams müssten je Mitarbeiter gepflegt werden und sind hier nicht gezielt genug."
       },
       {
         "id": "c",
         "text": "Create an Owner-Based Sharing Rule sharing Opportunities owned by EMEA Sales with the analyst's role or public group",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Regel gibt genau die Opportunities der EMEA-Rolle für die Analystin oder den Analysten frei."
       },
       {
         "id": "d",
         "text": "Set the Opportunity OWD to 'Public Read Only' for the whole organization and then restrict every non-EMEA record through separate page layouts",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das öffnet alle Opportunities zum Lesen, gibt aber kein Schreibrecht. Layouts schützen keine Datensätze."
       }
     ],
     "signalWordAnalysis": [
@@ -8741,25 +8741,25 @@
         "id": "a",
         "text": "Set the applicable session timeout to 30 minutes",
         "correct": true,
-        "explanation": ""
+        "explanation": "Dieser Wert beendet Sitzungen nach 30 Minuten ohne Aktivität."
       },
       {
         "id": "b",
         "text": "Set Login IP Ranges on the support team profiles",
         "correct": true,
-        "explanation": ""
+        "explanation": "Anmeldungen außerhalb dieser Bereiche werden abgelehnt."
       },
       {
         "id": "c",
         "text": "Disable MFA for support users",
         "correct": false,
-        "explanation": ""
+        "explanation": "MFA soll laut Aufgabe aktiv bleiben."
       },
       {
         "id": "d",
         "text": "Set only org-level Trusted IP Ranges",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Bereiche ersparen nur die zusätzliche Prüfung. Andere IP-Adressen bleiben möglich."
       }
     ],
     "signalWordAnalysis": [
@@ -8785,25 +8785,25 @@
         "id": "a",
         "text": "A Permission Set Group can replace a user's base Profile completely so no Profile assignment is needed",
         "correct": false,
-        "explanation": ""
+        "explanation": "Jeder Benutzer braucht weiterhin genau ein Profil."
       },
       {
         "id": "b",
         "text": "Permission Set Groups automatically override Organization-Wide Defaults to Public Read/Write",
         "correct": false,
-        "explanation": ""
+        "explanation": "Permission Set Groups ändern keine organisationsweiten Standardwerte."
       },
       {
         "id": "c",
         "text": "Administrators can use a Muting Permission Set within a group to suppress specific permissions granted by included Permission Sets",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Muting Permission Set schaltet einzelne Rechte innerhalb der Gruppe stumm."
       },
       {
         "id": "d",
         "text": "A single Permission Set can be included in multiple Permission Set Groups simultaneously",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Permission Set darf in mehreren Gruppen gleichzeitig stecken."
       }
     ],
     "signalWordAnalysis": [
@@ -8829,25 +8829,25 @@
         "id": "a",
         "text": "Login As Any User feature enabled on the HR profile",
         "correct": false,
-        "explanation": ""
+        "explanation": "Damit meldest du dich als andere Person an. Eine begrenzte Benutzerverwaltung ist das nicht."
       },
       {
         "id": "b",
         "text": "Delegated Administration with specified roles and assignable profiles",
         "correct": true,
-        "explanation": ""
+        "explanation": "Damit verwaltet die Person nur Benutzer der festgelegten Rollen und Profile."
       },
       {
         "id": "c",
         "text": "A Permission Set with 'Modify All Data' enabled",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das gibt Zugriff auf alle Daten und ist viel zu weitreichend."
       },
       {
         "id": "d",
         "text": "A Public Group with 'Grant Access Using Hierarchies' disabled",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Public Group dient der Freigabe, nicht der Benutzerverwaltung."
       }
     ],
     "signalWordAnalysis": [
@@ -8872,25 +8872,25 @@
         "id": "a",
         "text": "The field is missing from the user's Compact Layout",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das Compact Layout steuert nur die Felder im oberen Bereich, nicht in Berichten."
       },
       {
         "id": "b",
         "text": "The user's Role is at the bottom of the Role Hierarchy, so 'Annual Revenue' is only shown to the roles above this user in the sales organization",
         "correct": false,
-        "explanation": ""
+        "explanation": "Rollen steuern den Zugriff auf Datensätze, nicht auf einzelne Felder."
       },
       {
         "id": "c",
         "text": "A Validation Rule is hiding the field during record view",
         "correct": false,
-        "explanation": ""
+        "explanation": "Validierungsregeln prüfen beim Speichern und blenden nichts aus."
       },
       {
         "id": "d",
         "text": "Field-Level Security (FLS) for 'Annual Revenue' is set to Hidden (not Visible) for the user's Profile and Permission Sets",
         "correct": true,
-        "explanation": ""
+        "explanation": "Fehlt das Leserecht am Feld, ist es auf der Seite und in Berichten unsichtbar."
       }
     ],
     "signalWordAnalysis": [
@@ -8916,25 +8916,25 @@
         "id": "a",
         "text": "In Sharing Settings, uncheck 'Grant Access Using Hierarchies' for `Project_Audit__c`",
         "correct": true,
-        "explanation": ""
+        "explanation": "Bei Custom Objects lässt sich der automatische Zugriff nach oben hier abschalten."
       },
       {
         "id": "b",
         "text": "In the Role Hierarchy setup, remove the managers from all parent roles",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das würde die Hierarchie für alle Objekte zerstören."
       },
       {
         "id": "c",
         "text": "Create a Restriction Rule blocking all users with a higher Role ID",
         "correct": false,
-        "explanation": ""
+        "explanation": "Restriction Rules arbeiten mit Kriterien und schalten die Hierarchiefreigabe nicht ab."
       },
       {
         "id": "d",
         "text": "On the manager's Profile, remove 'View All' on `Project_Audit__c`",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Zugriff kommt aus der Rollenhierarchie, nicht aus „View All“."
       }
     ],
     "signalWordAnalysis": [
@@ -8959,25 +8959,25 @@
         "id": "a",
         "text": "Field History Tracking and Salesforce Optimizer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Feldhistorie zeigt Änderungen an Datensätzen, nicht an Validierungsregeln."
       },
       {
         "id": "b",
         "text": "Setup Audit Trail and Salesforce Health Check",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Audit Trail zeigt, wer was im Setup geändert hat. Der Health Check liefert den Sicherheitswert."
       },
       {
         "id": "c",
         "text": "Event Monitoring and Schema Builder",
         "correct": false,
-        "explanation": ""
+        "explanation": "Event Monitoring wertet Nutzung aus, der Schema Builder zeigt das Datenmodell."
       },
       {
         "id": "d",
         "text": "Login History and Debug Logs",
         "correct": false,
-        "explanation": ""
+        "explanation": "Login History zeigt Anmeldungen, Debug Logs helfen bei der Fehlersuche."
       }
     ],
     "signalWordAnalysis": [
@@ -9002,25 +9002,25 @@
         "id": "a",
         "text": "Once enabled, Custom Fiscal Years cannot be disabled",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Aktivierung lässt sich nicht rückgängig machen."
       },
       {
         "id": "b",
         "text": "Administrators can switch back to Standard Fiscal Years at the start of any calendar year",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Wechsel zurück ist nach der Aktivierung nicht möglich."
       },
       {
         "id": "c",
         "text": "Custom Fiscal Years only affect Opportunities and do not apply to Cases or Activities",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Geschäftsjahre gelten für die ganze Org, zum Beispiel auch in Datumsfiltern von Berichten."
       },
       {
         "id": "d",
         "text": "Standard forecasting and certain standard reports require Custom Fiscal Year periods to be defined in advance",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ohne angelegte Perioden fehlen Prognosen und Berichten die Zeiträume."
       }
     ],
     "signalWordAnalysis": [
@@ -9045,25 +9045,25 @@
         "id": "a",
         "text": "Navigate normally without creating records",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auch das Öffnen weiterer Seiten ist nach Ablauf nicht mehr möglich."
       },
       {
         "id": "b",
         "text": "Continue editing until the inactivity timer ends",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Inaktivitäts-Timer verlängert die Login Hours nicht."
       },
       {
         "id": "c",
         "text": "Continue all actions from trusted IP addresses",
         "correct": false,
-        "explanation": ""
+        "explanation": "IP-Bereiche heben die Login Hours nicht auf."
       },
       {
         "id": "d",
         "text": "View the current page but take no further action",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die offene Seite bleibt sichtbar, jede weitere Aktion wird beendet."
       }
     ],
     "signalWordAnalysis": [
@@ -9089,25 +9089,25 @@
         "id": "a",
         "text": "Refresh the Sandbox from Production immediately before the upload so that both environments hold identical connection metadata",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Refresh ist keine Voraussetzung und würde die Arbeit in der Sandbox überschreiben."
       },
       {
         "id": "b",
         "text": "Convert all Permission Sets into Unmanaged Packages",
         "correct": false,
-        "explanation": ""
+        "explanation": "Permission Sets können direkt in ein Change Set."
       },
       {
         "id": "c",
         "text": "Enable Apex Code Coverage override in Production Setup",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine solche Einstellung gibt es nicht, und hier wird kein Apex übertragen."
       },
       {
         "id": "d",
         "text": "Authorize the Deployment Connection in Production to allow inbound changes from that Sandbox",
         "correct": true,
-        "explanation": ""
+        "explanation": "Production muss eingehende Change Sets aus dieser Sandbox erst erlauben."
       }
     ],
     "signalWordAnalysis": [
@@ -9132,25 +9132,25 @@
         "id": "a",
         "text": "Change only the user’s role",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine andere Rolle ändert den Datenzugriff, verhindert aber keine Anmeldung."
       },
       {
         "id": "b",
         "text": "Reset the password and keep the account active",
         "correct": false,
-        "explanation": ""
+        "explanation": "Mit dem neuen Passwort könnte sich die Person weiter anmelden."
       },
       {
         "id": "c",
         "text": "Delete the user record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Benutzer lassen sich in Salesforce nicht löschen, nur deaktivieren."
       },
       {
         "id": "d",
         "text": "Freeze the user account",
         "correct": true,
-        "explanation": ""
+        "explanation": "Freeze sperrt die Anmeldung sofort. Die Übergabe kann danach in Ruhe erfolgen."
       }
     ],
     "signalWordAnalysis": [
@@ -9176,25 +9176,25 @@
         "id": "a",
         "text": "Lookup",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Lookup verknüpft Datensätze und erzeugt keine Nummern."
       },
       {
         "id": "b",
         "text": "Checkbox",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Checkbox speichert nur Ja oder Nein."
       },
       {
         "id": "c",
         "text": "Text with a blank default",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier müsste jemand die Kennung selbst eintippen."
       },
       {
         "id": "d",
         "text": "Auto Number",
         "correct": true,
-        "explanation": ""
+        "explanation": "Salesforce vergibt die fortlaufende Nummer beim Anlegen selbst."
       }
     ],
     "signalWordAnalysis": [
@@ -9220,25 +9220,25 @@
         "id": "a",
         "text": "Compact Layout conditional assignment",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das Compact Layout steuert nur die Felder im Highlights-Bereich."
       },
       {
         "id": "b",
         "text": "Dynamic Forms with component visibility filters on Field and Field Section components",
         "correct": true,
-        "explanation": ""
+        "explanation": "Damit blendest du Felder und Abschnitte abhängig von Phase oder Betrag ein."
       },
       {
         "id": "c",
         "text": "Multiple Page Layouts assigned per Opportunity Stage, each showing its own section and currency fields",
         "correct": false,
-        "explanation": ""
+        "explanation": "Layouts werden nach Profil und Record Type zugewiesen, nicht nach Phase."
       },
       {
         "id": "d",
         "text": "Field Dependency rules on currency fields",
         "correct": false,
-        "explanation": ""
+        "explanation": "Feldabhängigkeiten filtern Auswahlwerte und blenden keine Felder aus."
       }
     ],
     "signalWordAnalysis": [
@@ -9263,25 +9263,25 @@
         "id": "a",
         "text": "Set the organization-wide default to Public Read/Write",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ändert den Datenzugriff, nicht die Anzeige."
       },
       {
         "id": "b",
         "text": "Assign the intended compact layout to the Account record type where needed",
         "correct": true,
-        "explanation": ""
+        "explanation": "Erst durch die Zuweisung wird das Layout für den Record Type verwendet."
       },
       {
         "id": "c",
         "text": "Choose the summary fields in a compact layout",
         "correct": true,
-        "explanation": ""
+        "explanation": "Das Compact Layout bestimmt die Felder im Highlights-Bereich."
       },
       {
         "id": "d",
         "text": "Remove all other fields from the full page layout",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Detailseite soll laut Aufgabe unverändert bleiben."
       }
     ],
     "signalWordAnalysis": [
@@ -9307,25 +9307,25 @@
         "id": "a",
         "text": "List View Search Layout",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das steuert Spalten in Listen und Suche, nicht den Seitenkopf."
       },
       {
         "id": "b",
         "text": "Utility Bar item configuration",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Utility Bar liegt am unteren Rand und zeigt Werkzeuge."
       },
       {
         "id": "c",
         "text": "Compact Layout assigned to the Case Record Type",
         "correct": true,
-        "explanation": ""
+        "explanation": "Es bestimmt die wichtigsten Felder im Seitenkopf und in der mobilen App."
       },
       {
         "id": "d",
         "text": "Related List Quick Links component",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Komponente verlinkt verwandte Listen, zeigt aber keine Case-Felder."
       }
     ],
     "signalWordAnalysis": [
@@ -9350,25 +9350,25 @@
         "id": "a",
         "text": "The Target Object (Task) has multiple Record Types, and the Global Action was left assigned to the '--Master--' Record Type instead of a specific Record Type",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Aktion muss zu einem Record Type passen, den die Benutzer verwenden dürfen."
       },
       {
         "id": "b",
         "text": "Users must have the 'Customize Application' permission to execute Global Actions",
         "correct": false,
-        "explanation": ""
+        "explanation": "Zum Ausführen einer Aktion reicht der normale Zugriff auf das Zielobjekt."
       },
       {
         "id": "c",
         "text": "Global Quick Actions can only create Account or Contact records",
         "correct": false,
-        "explanation": ""
+        "explanation": "Globale Aktionen können viele Objekte anlegen, auch Tasks."
       },
       {
         "id": "d",
         "text": "Global Actions must be activated separately inside the Schema Builder for every object before the save button can create a new record from the global publisher menu",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Schema Builder aktiviert keine Aktionen."
       }
     ],
     "signalWordAnalysis": [
@@ -9393,25 +9393,25 @@
         "id": "a",
         "text": "Keep the existing default for users outside the new assignment",
         "correct": true,
-        "explanation": ""
+        "explanation": "So sehen alle anderen weiterhin die bisherige Seite."
       },
       {
         "id": "b",
         "text": "Assign the page directly to a public group",
         "correct": false,
-        "explanation": ""
+        "explanation": "Lightning-Seiten lassen sich nicht an Public Groups zuweisen."
       },
       {
         "id": "c",
         "text": "Assign the variant to the specific app, record type and profile",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Zuweisung nach App, Record Type und Profil trifft genau diese Kombination."
       },
       {
         "id": "d",
         "text": "Set the new variant as org-wide default",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dann bekämen alle die neue Seite."
       }
     ],
     "signalWordAnalysis": [
@@ -9437,25 +9437,25 @@
         "id": "a",
         "text": "Cross-Object Formula field referencing `Account.Industry`",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Formel liest den Wert am Account aus und bleibt immer aktuell."
       },
       {
         "id": "b",
         "text": "Dependent Picklist controlled by `Account.Industry`",
         "correct": false,
-        "explanation": ""
+        "explanation": "Abhängige Auswahllisten funktionieren nur innerhalb eines Objekts."
       },
       {
         "id": "c",
         "text": "Roll-Up Summary field aggregating `Account.Industry`",
         "correct": false,
-        "explanation": ""
+        "explanation": "Rollups fassen Werte von Detail-Datensätzen am Master zusammen, nicht umgekehrt."
       },
       {
         "id": "d",
         "text": "Master-Detail Lookup field on Contact",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Beziehung verknüpft Datensätze, zeigt aber allein keine Branche an."
       }
     ],
     "signalWordAnalysis": [
@@ -9480,25 +9480,25 @@
         "id": "a",
         "text": "Roll-Up Summary fields support AVG (Average) as a native summary calculation type",
         "correct": false,
-        "explanation": ""
+        "explanation": "Es gibt COUNT, SUM, MIN und MAX, aber keinen Durchschnitt."
       },
       {
         "id": "b",
         "text": "Cross-object formula fields on the child object that reference another object cannot be aggregated in a Roll-Up Summary field",
         "correct": true,
-        "explanation": ""
+        "explanation": "Formelfelder mit Bezug auf andere Objekte lassen sich nicht zusammenfassen."
       },
       {
         "id": "c",
         "text": "Roll-Up Summary fields can filter child records using static criteria (e.g., Stage equals Closed Won and Amount > 10000)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Über Filter zählen nur Datensätze, die die Kriterien erfüllen."
       },
       {
         "id": "d",
         "text": "Roll-Up Summary fields can aggregate records across standard Lookup relationships such as Contact to Account",
         "correct": false,
-        "explanation": ""
+        "explanation": "Rollups brauchen eine Master-Detail-Beziehung oder eine vorgesehene Standardbeziehung wie Account und Opportunity."
       }
     ],
     "signalWordAnalysis": [
@@ -9524,25 +9524,25 @@
         "id": "a",
         "text": "Object Manager; afterwards, run Data Import Wizard to initialize metadata",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Object Manager ist keine grafische Oberfläche, und der Import Wizard lädt nur Daten."
       },
       {
         "id": "b",
         "text": "Schema Builder; afterwards, manually configure Field-Level Security and add the new fields to Page Layouts",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Schema Builder ist grafisch. Neue Felder musst du danach selbst freigeben und ins Layout setzen."
       },
       {
         "id": "c",
         "text": "Lightning App Builder; afterwards, deploy via Outbound Change Set",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der App Builder gestaltet Seiten, aber keine Objekte."
       },
       {
         "id": "d",
         "text": "Schema Builder; fields created there are automatically added to all Page Layouts and Profiles",
         "correct": false,
-        "explanation": ""
+        "explanation": "Neue Felder landen dort nicht automatisch im Seitenlayout."
       }
     ],
     "signalWordAnalysis": [
@@ -9567,25 +9567,25 @@
         "id": "a",
         "text": "Page Layout Required overrides Field-Level Security to make hidden fields visible",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Pflichtfeld im Layout hebt die Feldsicherheit nicht auf."
       },
       {
         "id": "b",
         "text": "There is no functional difference; both enforce database-level constraints identically",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Unterschied ist groß: Das Layout wirkt nur in der Oberfläche."
       },
       {
         "id": "c",
         "text": "Field-level Required is enforced across the UI, API, Data Loader, and Flows, whereas Page Layout Required only applies when editing via that specific layout in the UI",
         "correct": true,
-        "explanation": ""
+        "explanation": "Auf Feldebene gilt die Pflicht überall, im Layout nur beim Bearbeiten über dieses Layout."
       },
       {
         "id": "d",
         "text": "Field-level Required only applies to the Lightning Experience user interface, while Page Layout Required applies exclusively to Salesforce Classic and is ignored by all APIs and Flows",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Pflicht auf Feldebene gilt auch für API, Importe und Flows."
       }
     ],
     "signalWordAnalysis": [
@@ -9610,25 +9610,25 @@
         "id": "a",
         "text": "Rich-text 'Guidance for Success' tips, links, and best practices",
         "correct": true,
-        "explanation": ""
+        "explanation": "Zu jeder Phase kannst du Tipps und Links als Hilfestellung hinterlegen."
       },
       {
         "id": "b",
         "text": "Field-Level Security overrides that hide fields from managers",
         "correct": false,
-        "explanation": ""
+        "explanation": "Feldsicherheit wird über Profile und Permission Sets gesteuert, nicht im Path."
       },
       {
         "id": "c",
         "text": "Automated Apex triggers that fire when a user hovers over a stage",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Path startet keinen Apex-Code beim Überfahren mit der Maus."
       },
       {
         "id": "d",
         "text": "Up to 5 key fields per stage that reps should complete before advancing",
         "correct": true,
-        "explanation": ""
+        "explanation": "Pro Phase lassen sich bis zu fünf wichtige Felder anzeigen."
       }
     ],
     "signalWordAnalysis": [
@@ -9653,25 +9653,25 @@
         "id": "a",
         "text": "Create a separate Profile for Platinum Case viewers",
         "correct": false,
-        "explanation": ""
+        "explanation": "Profile hängen an Benutzern, nicht an Eigenschaften eines Case."
       },
       {
         "id": "b",
         "text": "Configure a Before-Save Record-Triggered Flow that injects a formatted HTML banner into the Case header field whenever the case priority is High and the related account has a Platinum service level",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Flow schreibt Feldwerte, blendet aber keine Komponente auf der Seite ein."
       },
       {
         "id": "c",
         "text": "Create a Validation Rule that displays a banner on page load",
         "correct": false,
-        "explanation": ""
+        "explanation": "Validierungsregeln melden sich beim Speichern, nicht beim Öffnen."
       },
       {
         "id": "d",
         "text": "Add a Rich Text component in Lightning App Builder and set Component Visibility filters for `Priority = High` AND `Record > Account > SLA = Platinum`",
         "correct": true,
-        "explanation": ""
+        "explanation": "Sichtbarkeitsfilter können auch Felder des verknüpften Accounts prüfen."
       }
     ],
     "signalWordAnalysis": [
@@ -9696,25 +9696,25 @@
         "id": "a",
         "text": "AND($Record.Check_A__c, $Record.Check_B__c)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das prüft nur, ob beide Werte gerade True sind."
       },
       {
         "id": "b",
         "text": "AND(ISCHANGED($Record.Check_A__c), ISCHANGED($Record.Check_B__c))",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier müssten sich beide Werte gleichzeitig ändern."
       },
       {
         "id": "c",
         "text": "OR($Record.Check_A__c, $Record.Check_B__c)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das prüft nur den aktuellen Wert. Eine Änderung auf False bliebe unbemerkt."
       },
       {
         "id": "d",
         "text": "OR(ISCHANGED($Record.Check_A__c), ISCHANGED($Record.Check_B__c))",
         "correct": true,
-        "explanation": ""
+        "explanation": "ISCHANGED erkennt jede Änderung, und OR reicht eine der beiden."
       }
     ],
     "signalWordAnalysis": [
@@ -9740,25 +9740,25 @@
         "id": "a",
         "text": "Use a schedule-triggered flow with a daily start time",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der geplante Flow startet täglich, auch ohne Änderung am Datensatz."
       },
       {
         "id": "b",
         "text": "Rely solely on an after-save flow that runs only on edits",
         "correct": false,
-        "explanation": ""
+        "explanation": "Unbearbeitete Datensätze würden nie geprüft."
       },
       {
         "id": "c",
         "text": "Limit the records processed by filters for open renewals that require attention",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Filter begrenzen den Lauf auf offene Verlängerungen mit Handlungsbedarf."
       },
       {
         "id": "d",
         "text": "Start a screen flow and wait for a user every morning",
         "correct": false,
-        "explanation": ""
+        "explanation": "So hängt die Prüfung davon ab, dass jemand den Flow startet."
       }
     ],
     "signalWordAnalysis": [
@@ -9784,25 +9784,25 @@
         "id": "a",
         "text": "Add a Screen element right before the HTTP Callout action",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Record-Triggered Flow kann keine Bildschirme anzeigen."
       },
       {
         "id": "b",
         "text": "Move the external callout into an Asynchronous Path (Run Asynchronously) on the After-Save Record-Triggered Flow",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der asynchrone Pfad läuft erst nach dem Speichern in einer eigenen Transaktion."
       },
       {
         "id": "c",
         "text": "Switch the Flow optimization mode to Fast Field Updates (Before-Save) so that the HTTP Callout runs before the record is committed",
         "correct": false,
-        "explanation": ""
+        "explanation": "Vor dem Speichern sind keine externen Aufrufe möglich."
       },
       {
         "id": "d",
         "text": "Wrap the HTTP Callout inside a Validation Rule",
         "correct": false,
-        "explanation": ""
+        "explanation": "Validierungsregeln prüfen Daten und rufen keine externen Dienste auf."
       }
     ],
     "signalWordAnalysis": [
@@ -9827,25 +9827,25 @@
         "id": "a",
         "text": "Use a validation rule as the navigation branch",
         "correct": false,
-        "explanation": ""
+        "explanation": "Validierungsregeln prüfen Eingaben beim Speichern und steuern keinen Ablauf."
       },
       {
         "id": "b",
         "text": "Branch with a Decision element based on the selected outcome",
         "correct": true,
-        "explanation": ""
+        "explanation": "Decision führt je nach Ergebnis auf einen anderen Weg."
       },
       {
         "id": "c",
         "text": "Use a Screen Flow for the dispatcher interaction",
         "correct": true,
-        "explanation": ""
+        "explanation": "Nur ein Screen Flow kann Eingaben abfragen und Hinweise anzeigen."
       },
       {
         "id": "d",
         "text": "Use a schedule-triggered flow to display the input screen",
         "correct": false,
-        "explanation": ""
+        "explanation": "Geplante Flows laufen im Hintergrund ohne Bildschirm."
       }
     ],
     "signalWordAnalysis": [
@@ -9871,25 +9871,25 @@
         "id": "a",
         "text": "Use a single Update Records element at the end rather than placing DML operations inside a Loop element",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein einziges Update am Ende spart Datenbankzugriffe und vermeidet Limits."
       },
       {
         "id": "b",
         "text": "Specify the object (`Lead`) and entry filter conditions directly in the Start element so Salesforce batches records efficiently",
         "correct": true,
-        "explanation": ""
+        "explanation": "Mit Objekt und Filter im Start verarbeitet Salesforce die Leads in Paketen."
       },
       {
         "id": "c",
         "text": "Set the Scheduled Flow frequency to 'Hourly' and pause it manually every weekend",
         "correct": false,
-        "explanation": ""
+        "explanation": "Stündlich lässt sich ein geplanter Flow so nicht einstellen, und gebraucht wird ein nächtlicher Lauf."
       },
       {
         "id": "d",
         "text": "Add a Get Records element inside a Loop to query each Lead individually",
         "correct": false,
-        "explanation": ""
+        "explanation": "Abfragen in einer Schleife stoßen schnell an die Limits."
       }
     ],
     "signalWordAnalysis": [
@@ -9914,25 +9914,25 @@
         "id": "a",
         "text": "An Assignment Rule on Opportunity",
         "correct": false,
-        "explanation": ""
+        "explanation": "Zuweisungsregeln gibt es für Leads und Cases, nicht für Opportunities."
       },
       {
         "id": "b",
         "text": "A Scheduled Path offset by '7 Days Before CloseDate' with an Email Alert or Send Email action",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Pfad startet genau sieben Tage vor dem Abschlussdatum."
       },
       {
         "id": "c",
         "text": "A Screen Flow pause element",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Screen Flow braucht eine Person, die ihn bedient."
       },
       {
         "id": "d",
         "text": "A Fast Field Update path that runs before the record is saved and sends the reminder email immediately when the record is edited",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieser Pfad läuft sofort beim Speichern und kann keine E-Mails verschicken."
       }
     ],
     "signalWordAnalysis": [
@@ -9957,25 +9957,25 @@
         "id": "a",
         "text": "Activate the new Lead Assignment Rule so it is the only active rule",
         "correct": true,
-        "explanation": ""
+        "explanation": "Mit der Aktivierung wird die alte Regel automatisch inaktiv."
       },
       {
         "id": "b",
         "text": "Activate both rules and sort them by name",
         "correct": false,
-        "explanation": ""
+        "explanation": "Es kann immer nur eine Regel aktiv sein."
       },
       {
         "id": "c",
         "text": "Create a second default rule and keep both of them active at the same time for all incoming leads",
         "correct": false,
-        "explanation": ""
+        "explanation": "Zwei aktive Lead-Zuweisungsregeln sind nicht möglich."
       },
       {
         "id": "d",
         "text": "Put the inactive rule first without activating it",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine inaktive Regel wird nie ausgeführt, egal an welcher Stelle sie steht."
       }
     ],
     "signalWordAnalysis": [
@@ -10001,25 +10001,25 @@
         "id": "a",
         "text": "Use a 'Create Records' element for the Task and an 'Update Records' element targeting the related Account ID",
         "correct": true,
-        "explanation": ""
+        "explanation": "So entsteht die Aufgabe, und das Feld am Account wird geändert."
       },
       {
         "id": "b",
         "text": "Configure the Record-Triggered Flow to optimize for 'Actions and Related Records' (After-Save)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Andere Datensätze lassen sich erst nach dem Speichern anlegen oder ändern."
       },
       {
         "id": "c",
         "text": "Use a Validation Rule to insert the child Task automatically",
         "correct": false,
-        "explanation": ""
+        "explanation": "Validierungsregeln prüfen nur und legen nichts an."
       },
       {
         "id": "d",
         "text": "Configure the Flow to optimize for 'Fast Field Updates' (Before-Save)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Vor dem Speichern kann der Flow nur den auslösenden Datensatz ändern."
       }
     ],
     "signalWordAnalysis": [
@@ -10044,25 +10044,25 @@
         "id": "a",
         "text": "Subflow element invoking an Autolaunched Flow",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Subflow ruft den gemeinsamen Flow auf und tauscht Werte mit ihm aus."
       },
       {
         "id": "b",
         "text": "Collection Filter element",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das filtert eine Sammlung von Datensätzen, ruft aber keinen Flow auf."
       },
       {
         "id": "c",
         "text": "Screen element with Dynamic Forms",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Screen zeigt Eingaben an und bündelt keine wiederverwendbare Logik."
       },
       {
         "id": "d",
         "text": "Loop element iterating over Metadata",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Schleife wiederholt Schritte innerhalb desselben Flows."
       }
     ],
     "signalWordAnalysis": [
@@ -10087,25 +10087,25 @@
         "id": "a",
         "text": "A report subscription",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Abo verschickt Berichte und behandelt keine Fehler."
       },
       {
         "id": "b",
         "text": "A field-history entry",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Feldhistorie zeigt Änderungen, leitet den Flow aber nicht um."
       },
       {
         "id": "c",
         "text": "A fault path from Create Records",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Fault-Pfad wird nur bei einem Fehler durchlaufen."
       },
       {
         "id": "d",
         "text": "A second flow start element",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Flow hat nur ein Startelement."
       }
     ],
     "signalWordAnalysis": [
@@ -10131,25 +10131,25 @@
         "id": "a",
         "text": "Data Import Wizard scheduled hourly",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Wizard lädt Dateien von Hand und erfasst keine Webformulare."
       },
       {
         "id": "b",
         "text": "Web-to-Lead HTML form generation combined with an active Lead Assignment Rule",
         "correct": true,
-        "explanation": ""
+        "explanation": "Das Formular legt Leads an, und die Regel verteilt sie an den Vertrieb."
       },
       {
         "id": "c",
         "text": "Salesforce Connect External Object",
         "correct": false,
-        "explanation": ""
+        "explanation": "Damit zeigst du externe Daten an, erfasst aber keine Anfragen."
       },
       {
         "id": "d",
         "text": "Email-to-Case combined with a Case Escalation Rule that forwards each website inquiry to a sales representative",
         "correct": false,
-        "explanation": ""
+        "explanation": "Email-to-Case legt Cases an, keine Leads."
       }
     ],
     "signalWordAnalysis": [
@@ -10174,25 +10174,25 @@
         "id": "a",
         "text": "Account Hierarchies",
         "correct": false,
-        "explanation": ""
+        "explanation": "Sie zeigt, wie Unternehmen zusammengehören, nicht die Rollen von Personen."
       },
       {
         "id": "b",
         "text": "Opportunity Contact Roles",
         "correct": true,
-        "explanation": ""
+        "explanation": "Hier hältst du fest, welche Rolle ein Kontakt bei diesem Kauf spielt."
       },
       {
         "id": "c",
         "text": "Campaign Member Statuses",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Status zeigt die Reaktion auf eine Kampagne."
       },
       {
         "id": "d",
         "text": "Opportunity Teams",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Opportunity Team besteht aus eigenen Kollegen, nicht aus Kundenkontakten."
       }
     ],
     "signalWordAnalysis": [
@@ -10217,25 +10217,25 @@
         "id": "a",
         "text": "Opportunities in the 'Omitted' Forecast Category are automatically included in the 'Commit' total",
         "correct": false,
-        "explanation": ""
+        "explanation": "„Omitted“ bedeutet, dass die Opportunity nicht in die Prognose einfließt."
       },
       {
         "id": "b",
         "text": "Managers can apply Forecast Adjustments to their subordinates' forecast numbers without altering the underlying Opportunity amounts",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Anpassung ändert nur die Prognose, nicht den Betrag der Opportunity."
       },
       {
         "id": "c",
         "text": "Forecast Rollups aggregate Opportunity amounts across the Forecast Hierarchy based on Forecast Categories (Pipeline, Best Case, Commit, Closed)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Beträge werden entlang der Prognosehierarchie je Kategorie summiert."
       },
       {
         "id": "d",
         "text": "Collaborative Forecasts require Territory Management to be enabled first",
         "correct": false,
-        "explanation": ""
+        "explanation": "Territory Management ist möglich, aber keine Voraussetzung."
       }
     ],
     "signalWordAnalysis": [
@@ -10260,25 +10260,25 @@
         "id": "a",
         "text": "The 'Salesforce CRM Content User' checkbox on the User record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieses Häkchen betrifft Salesforce CRM Content, nicht Kampagnen."
       },
       {
         "id": "b",
         "text": "The 'Service Cloud User' checkbox on the User record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieses Häkchen schaltet Funktionen für den Service frei."
       },
       {
         "id": "c",
         "text": "The 'Marketing User' feature license checkbox on the User record",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ohne dieses Häkchen reichen die Objektrechte für Kampagnen nicht aus."
       },
       {
         "id": "d",
         "text": "The 'Knowledge User' checkbox on the User record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieses Häkchen ist für die Arbeit mit Wissensartikeln gedacht."
       }
     ],
     "signalWordAnalysis": [
@@ -10303,25 +10303,25 @@
         "id": "a",
         "text": "Click 'Start Sync' on the approved Quote record",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Synchronisierung überträgt Positionen und Summe auf die Opportunity."
       },
       {
         "id": "b",
         "text": "Convert the Quote into a new Opportunity via Lead Conversion",
         "correct": false,
-        "explanation": ""
+        "explanation": "Nur Leads werden konvertiert, keine Angebote."
       },
       {
         "id": "c",
         "text": "Clone the Opportunity and delete all other Quotes",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das erzeugt eine zweite Opportunity und überträgt keine Positionen."
       },
       {
         "id": "d",
         "text": "Change the Quote Status to 'Closed Won'",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Status allein ändert die Produkte der Opportunity nicht."
       }
     ],
     "signalWordAnalysis": [
@@ -10346,25 +10346,25 @@
         "id": "a",
         "text": "Knowledge Data Categories assigned to Chatter Groups",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ordnet Wissensartikel und verteilt keine Arbeit."
       },
       {
         "id": "b",
         "text": "Presence Configurations to define agent workload capacity and status behavior",
         "correct": true,
-        "explanation": ""
+        "explanation": "Hier legst du fest, wie viel Arbeit ein Agent gleichzeitig annehmen kann."
       },
       {
         "id": "c",
         "text": "Skills-Based Routing Rules (or Flow routing) mapping Case attributes to agent Skills",
         "correct": true,
-        "explanation": ""
+        "explanation": "So gehen Anfragen an Agenten mit den passenden Fähigkeiten."
       },
       {
         "id": "d",
         "text": "Case Escalation Rules configured with 1-minute SLA intervals",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eskalation reagiert auf überfällige Cases und berücksichtigt weder Auslastung noch Fähigkeiten."
       }
     ],
     "signalWordAnalysis": [
@@ -10389,25 +10389,25 @@
         "id": "a",
         "text": "Entitlements combined with an Entitlement Process and Milestones",
         "correct": true,
-        "explanation": ""
+        "explanation": "Entitlements legen den Anspruch fest, Milestones die Fristen für Antwort und Lösung."
       },
       {
         "id": "b",
         "text": "Chatter Feed Tracking and Case Teams",
         "correct": false,
-        "explanation": ""
+        "explanation": "Beides hilft bei der Zusammenarbeit, misst aber keine Fristen."
       },
       {
         "id": "c",
         "text": "Service Console Macros and Quick Text",
         "correct": false,
-        "explanation": ""
+        "explanation": "Beides spart Klicks und Tipparbeit, überwacht aber keine Zeiten."
       },
       {
         "id": "d",
         "text": "Case Auto-Response Rules combined with Web-to-Case forms that state the agreed response time",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine automatische Antwort nennt die Frist nur, überwacht sie aber nicht."
       }
     ],
     "signalWordAnalysis": [
@@ -10432,25 +10432,25 @@
         "id": "a",
         "text": "Macros (specifically Irreversible Macros for sending emails)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Makro führt alle Schritte nacheinander aus. Mit E-Mail-Versand ist es nicht umkehrbar."
       },
       {
         "id": "b",
         "text": "Omni-Channel Supervisor, configured to send a templated email on behalf of agents",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Supervisor überwacht Agenten und Warteschlangen."
       },
       {
         "id": "c",
         "text": "In-App Guidance Walkthroughs",
         "correct": false,
-        "explanation": ""
+        "explanation": "Walkthroughs erklären die Oberfläche, führen aber nichts aus."
       },
       {
         "id": "d",
         "text": "Case Assignment Rules",
         "correct": false,
-        "explanation": ""
+        "explanation": "Zuweisungsregeln bestimmen nur, wer den Case bekommt."
       }
     ],
     "signalWordAnalysis": [
@@ -10475,25 +10475,25 @@
         "id": "a",
         "text": "Data Categories control article classification and visibility across internal users and portal channels",
         "correct": true,
-        "explanation": ""
+        "explanation": "Kategorien ordnen Artikel und bestimmen, wer sie sehen darf."
       },
       {
         "id": "b",
         "text": "Users who author, publish, or archive Knowledge articles require the 'Knowledge User' feature license",
         "correct": true,
-        "explanation": ""
+        "explanation": "Lesen ist auch ohne möglich, zum Schreiben und Veröffentlichen ist die Lizenz nötig."
       },
       {
         "id": "c",
         "text": "Salesforce Knowledge stores articles as standard Account child records",
         "correct": false,
-        "explanation": ""
+        "explanation": "Artikel sind eigenständige Datensätze und hängen nicht am Account."
       },
       {
         "id": "d",
         "text": "Draft articles are automatically visible to external customers in Experience Cloud until archived",
         "correct": false,
-        "explanation": ""
+        "explanation": "Entwürfe sind für Kunden nicht sichtbar. Sie müssen erst veröffentlicht werden."
       }
     ],
     "signalWordAnalysis": [
@@ -10519,25 +10519,25 @@
         "id": "a",
         "text": "Case Escalation Rule",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eskalation greift erst, wenn ein Case zu lange offen ist."
       },
       {
         "id": "b",
         "text": "Duplicate Rule on Case",
         "correct": false,
-        "explanation": ""
+        "explanation": "Sie warnt vor doppelten Datensätzen und verschickt keine Bestätigung."
       },
       {
         "id": "c",
         "text": "Case Assignment Rule",
         "correct": false,
-        "explanation": ""
+        "explanation": "Sie bestimmt den Besitzer des Case, schreibt aber nicht dem Kunden."
       },
       {
         "id": "d",
         "text": "Case Auto-Response Rule",
         "correct": true,
-        "explanation": ""
+        "explanation": "Sie schickt dem Kunden sofort die passende E-Mail-Vorlage."
       }
     ],
     "signalWordAnalysis": [
@@ -10562,25 +10562,25 @@
         "id": "a",
         "text": "A Public Group with Read-Only Case sharing",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Public Group kann keine Cases besitzen."
       },
       {
         "id": "b",
         "text": "A Case Team with Predefined Roles",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Case Team arbeitet gemeinsam an einem Case, sammelt aber keine neuen."
       },
       {
         "id": "c",
         "text": "A Case Queue containing the Tier-1 support agents",
         "correct": true,
-        "explanation": ""
+        "explanation": "Neue Cases warten in der Queue, bis ein Agent sie übernimmt."
       },
       {
         "id": "d",
         "text": "A Territory Hierarchy for Support",
         "correct": false,
-        "explanation": ""
+        "explanation": "Territories ordnen Accounts dem Vertrieb zu."
       }
     ],
     "signalWordAnalysis": [
@@ -10605,25 +10605,25 @@
         "id": "a",
         "text": "Lightning Threading (email header and token-based threading)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Antworten werden über E-Mail-Header und Token dem richtigen Case zugeordnet."
       },
       {
         "id": "b",
         "text": "Web-to-Case HTML Thread ID",
         "correct": false,
-        "explanation": ""
+        "explanation": "Web-to-Case betrifft Formulare, keine E-Mail-Antworten."
       },
       {
         "id": "c",
         "text": "Case Auto-Response Rule override",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Regel verschickt Bestätigungen und ordnet nichts zu."
       },
       {
         "id": "d",
         "text": "Duplicate Rule matching on the Subject line so that replies are merged into the existing case",
         "correct": false,
-        "explanation": ""
+        "explanation": "Gleiche Betreffzeilen sind nicht eindeutig, und Duplicate Rules führen keine E-Mails zusammen."
       }
     ],
     "signalWordAnalysis": [
@@ -10648,25 +10648,25 @@
         "id": "a",
         "text": "Broadcast-Only Chatter Group",
         "correct": false,
-        "explanation": ""
+        "explanation": "„Broadcast Only“ regelt, wer posten darf, nicht wer die Gruppe sieht."
       },
       {
         "id": "b",
         "text": "Private Chatter Group",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine private Gruppe ist in der Suche weiterhin auffindbar."
       },
       {
         "id": "c",
         "text": "Unlisted Chatter Group (with 'Allow Customers' unchecked)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Nur eine Unlisted-Gruppe ist für Außenstehende unsichtbar."
       },
       {
         "id": "d",
         "text": "Public Chatter Group with Feed Tracking disabled and a note asking others not to join",
         "correct": false,
-        "explanation": ""
+        "explanation": "Einer öffentlichen Gruppe kann jeder beitreten."
       }
     ],
     "signalWordAnalysis": [
@@ -10691,25 +10691,25 @@
         "id": "a",
         "text": "Administrators can customize the mobile navigation menu order via Setup > Mobile Navigation",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Reihenfolge im mobilen Menü legst du im Setup fest."
       },
       {
         "id": "b",
         "text": "Lightning Record Pages can be designed with mobile-specific components and assigned to the Phone form factor",
         "correct": true,
-        "explanation": ""
+        "explanation": "Seiten lassen sich gezielt für das Smartphone gestalten und zuweisen."
       },
       {
         "id": "c",
         "text": "Validation Rules and Field-Level Security are bypassed when saving records offline on mobile devices",
         "correct": false,
-        "explanation": ""
+        "explanation": "Regeln und Feldsicherheit gelten auch mobil."
       },
       {
         "id": "d",
         "text": "The Salesforce Mobile App requires a separate paid Mobile User License for each standard CRM user",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die App ist in den üblichen CRM-Lizenzen enthalten."
       }
     ],
     "signalWordAnalysis": [
@@ -10735,25 +10735,25 @@
         "id": "a",
         "text": "Opportunity Path Celebration animations",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das zeigt nur eine Animation beim Erreichen einer Phase."
       },
       {
         "id": "b",
         "text": "Setup Audit Trail notifications",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Audit Trail betrifft Änderungen im Setup, nicht an Opportunities."
       },
       {
         "id": "c",
         "text": "Chatter Feed Tracking on the Opportunity object for those specific fields",
         "correct": true,
-        "explanation": ""
+        "explanation": "Änderungen an den ausgewählten Feldern erscheinen als Beitrag und lassen sich kommentieren."
       },
       {
         "id": "d",
         "text": "Field History Tracking with 10-year Field Audit retention for every one of those specific fields",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Historie erscheint in einer Liste, nicht als Beitrag im Feed."
       }
     ],
     "signalWordAnalysis": [
@@ -10778,25 +10778,25 @@
         "id": "a",
         "text": "Outlook Integration with Einstein Activity Capture",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Kombination zeigt Datensätze in Outlook und gleicht E-Mails und Termine in der Cloud ab."
       },
       {
         "id": "b",
         "text": "Web-to-Lead email parser",
         "correct": false,
-        "explanation": ""
+        "explanation": "Web-to-Lead verarbeitet Webformulare, keine E-Mails."
       },
       {
         "id": "c",
         "text": "Data Loader scheduled CSV sync",
         "correct": false,
-        "explanation": ""
+        "explanation": "Data Loader überträgt CSV-Dateien und arbeitet nicht in Outlook."
       },
       {
         "id": "d",
         "text": "Salesforce for Outlook legacy desktop add-in",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist genau das alte Desktop-Add-in, das vermieden werden soll."
       }
     ],
     "signalWordAnalysis": [
@@ -10821,25 +10821,25 @@
         "id": "a",
         "text": "Upload a new version of the existing file",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Datei bleibt dieselbe, und alle Links zeigen den neuen Inhalt."
       },
       {
         "id": "b",
         "text": "Rename the existing file without uploading content",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein neuer Name ändert den Inhalt nicht."
       },
       {
         "id": "c",
         "text": "Create a duplicate file with the same name",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine zweite Datei soll laut Aufgabe gerade nicht entstehen."
       },
       {
         "id": "d",
         "text": "Update the Chatter group description",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Beschreibung der Gruppe ändert die Datei nicht."
       }
     ],
     "signalWordAnalysis": [
@@ -10865,25 +10865,25 @@
         "id": "a",
         "text": "Scheduled Flow CSV export attachments",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Export liefert Dateien, aber keine aktuellen Werte im Prompt."
       },
       {
         "id": "b",
         "text": "Validation Rule error message variables",
         "correct": false,
-        "explanation": ""
+        "explanation": "Fehlermeldungen einer Regel haben mit Prompt-Vorlagen nichts zu tun."
       },
       {
         "id": "c",
         "text": "Static Agent Instructions in the Subagent (formerly Topic) description",
         "correct": false,
-        "explanation": ""
+        "explanation": "Statische Anweisungen enthalten keine Werte aus dem aktuellen Case."
       },
       {
         "id": "d",
         "text": "Record Merge Fields (e.g., `{!$Input:Case.Subject}` and `{!$Input:Case.Account.Name}`)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Merge Fields setzen beim Ausführen die Werte des aktuellen Case ein."
       }
     ],
     "signalWordAnalysis": [
@@ -10908,25 +10908,25 @@
         "id": "a",
         "text": "The dashboard folder permissions",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ordnerrechte betreffen Dashboards, nicht die Aktion."
       },
       {
         "id": "b",
         "text": "The agent’s welcome message",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Begrüßung übergibt keine Werte."
       },
       {
         "id": "c",
         "text": "The action input mapping and expected Order ID value",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Aktion braucht die Order ID. Prüfe, ob sie richtig zugeordnet und übergeben wird."
       },
       {
         "id": "d",
         "text": "The order of unrelated action descriptions",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Auswahl der Aktion stimmt bereits. Die Reihenfolge ist nicht das Problem."
       }
     ],
     "signalWordAnalysis": [
@@ -10952,25 +10952,25 @@
         "id": "a",
         "text": "Use a different undocumented question on every run",
         "correct": false,
-        "explanation": ""
+        "explanation": "Wechselnde Fragen lassen sich nicht miteinander vergleichen."
       },
       {
         "id": "b",
         "text": "Keep a named test case for each representative utterance",
         "correct": true,
-        "explanation": ""
+        "explanation": "Feste Testfälle liefern bei jedem Durchlauf dieselbe Eingabe."
       },
       {
         "id": "c",
         "text": "Record and compare the expected action for each case",
         "correct": true,
-        "explanation": ""
+        "explanation": "Erst der Vergleich mit der erwarteten Aktion zeigt Abweichungen."
       },
       {
         "id": "d",
         "text": "Judge action selection solely by response length",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Länge der Antwort sagt nichts über die gewählte Aktion."
       }
     ],
     "signalWordAnalysis": [
@@ -10996,25 +10996,25 @@
         "id": "a",
         "text": "Lightning Object Creator",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist kein Produkt, das Daten aus Vertrieb, Service und Marketing zusammenführt."
       },
       {
         "id": "b",
         "text": "Salesforce Connect External Objects",
         "correct": false,
-        "explanation": ""
+        "explanation": "Damit bindest du externe Datenquellen an. Eine gemeinsame Kundensicht über alle Bereiche entsteht so noch nicht."
       },
       {
         "id": "c",
         "text": "Salesforce Customer 360 Platform",
         "correct": true,
-        "explanation": ""
+        "explanation": "Customer 360 verbindet Vertrieb, Service und Marketing zu einer gemeinsamen Sicht auf den Kunden."
       },
       {
         "id": "d",
         "text": "AgentExchange (formerly AppExchange) Private Listing Network",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Marktplatz bietet Apps zum Installieren, aber keine gemeinsame Kundensicht."
       }
     ],
     "signalWordAnalysis": [
@@ -11039,25 +11039,25 @@
         "id": "a",
         "text": "Legacy Workflow Rules with Apex callout triggers",
         "correct": false,
-        "explanation": ""
+        "explanation": "Workflow Rules sind eine alte Automatisierung und steuern keine KI-Agenten."
       },
       {
         "id": "b",
         "text": "Einstein Trust Layer with dynamic data masking and zero retention",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Trust Layer maskiert sensible Daten und verhindert, dass das Sprachmodell sie speichert."
       },
       {
         "id": "c",
         "text": "Agentforce standard subagents (formerly topics), actions, and instructions",
         "correct": true,
-        "explanation": ""
+        "explanation": "Damit legst du fest, welche Aufgaben ein Agent übernimmt und welche Aktionen er ausführen darf."
       },
       {
         "id": "d",
         "text": "Standard Salesforce Identity Provider without MFA enforcement",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Anmeldedienst steuert keine Agenten. Ohne MFA wäre die Anmeldung außerdem schlechter geschützt."
       }
     ],
     "signalWordAnalysis": [
@@ -11083,25 +11083,25 @@
         "id": "a",
         "text": "Salesforce Trust Status Portal",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das Trust-Portal zeigt Verfügbarkeit und Störungen, keine Lerninhalte."
       },
       {
         "id": "b",
         "text": "Trailblazer Community groups and discussion forums",
         "correct": true,
-        "explanation": ""
+        "explanation": "Hier tauschen sich Anwender in Foren und lokalen Gruppen aus."
       },
       {
         "id": "c",
         "text": "Salesforce Checkout & Billing console",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dort geht es um Verträge und Lizenzen, nicht ums Lernen."
       },
       {
         "id": "d",
         "text": "Trailhead gamified modules, projects, and superbadges",
         "correct": true,
-        "explanation": ""
+        "explanation": "Trailhead bietet praktische Lernmodule mit Punkten und Abzeichen."
       }
     ],
     "signalWordAnalysis": [
@@ -11127,25 +11127,25 @@
         "id": "a",
         "text": "Salesforce Developer Console Log Inspector",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieses Werkzeug zeigt Protokolle für Entwickler, nicht den Zustand der Instanz."
       },
       {
         "id": "b",
         "text": "Salesforce AgentExchange (formerly AppExchange) Community Reviews",
         "correct": false,
-        "explanation": ""
+        "explanation": "Bewertungen beschreiben Apps von Anbietern, nicht die Systemverfügbarkeit."
       },
       {
         "id": "c",
         "text": "Salesforce Trust website (status.salesforce.com)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Hier stehen aktuelle Störungen und geplante Wartungen je Instanz."
       },
       {
         "id": "d",
         "text": "Setup Company Information Storage Usage Page",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Seite zeigt den belegten Speicher der eigenen Org, keine Störungen."
       }
     ],
     "signalWordAnalysis": [
@@ -11172,25 +11172,25 @@
         "id": "a",
         "text": "Continuous ad-hoc releases rolled out at the sole discretion of customer tenant administrators",
         "correct": false,
-        "explanation": ""
+        "explanation": "Kunden bestimmen den Zeitpunkt der großen Releases nicht selbst."
       },
       {
         "id": "b",
         "text": "Two semi-annual releases that require manual download and local server installation",
         "correct": false,
-        "explanation": ""
+        "explanation": "Es sind drei Releases pro Jahr, und als Cloud-Dienst wird nichts lokal installiert."
       },
       {
         "id": "c",
         "text": "Three major seasonal releases (Spring, Summer, Winter) with advance sandbox preview windows",
         "correct": true,
-        "explanation": ""
+        "explanation": "Spring, Summer und Winter kommen jedes Jahr. In einer Preview-Sandbox kannst du vorab testen."
       },
       {
         "id": "d",
         "text": "Monthly mandatory patches with immediate production deployment and no preview",
         "correct": false,
-        "explanation": ""
+        "explanation": "Große Releases kommen nicht monatlich, und eine Vorschau gibt es sehr wohl."
       }
     ],
     "signalWordAnalysis": [
@@ -11215,25 +11215,25 @@
         "id": "a",
         "text": "Setup Audit Trail",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Audit Trail protokolliert Änderungen im Setup."
       },
       {
         "id": "b",
         "text": "Lightning Report Builder",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Report Builder erstellt Berichte, aber kein Kundenportal."
       },
       {
         "id": "c",
         "text": "Schema Builder",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Schema Builder zeigt und bearbeitet das Datenmodell."
       },
       {
         "id": "d",
         "text": "Experience Cloud sites",
         "correct": true,
-        "explanation": ""
+        "explanation": "Experience Cloud stellt Portale für Kunden und Partner bereit."
       }
     ],
     "signalWordAnalysis": [
@@ -11259,76 +11259,77 @@
         "id": "a",
         "text": "Flow Solutions and industry-specific Bolt templates",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Marktplatz bietet fertige Flows und Branchenvorlagen zum Installieren."
       },
       {
         "id": "b",
         "text": "Prebuilt Lightning Apps and components",
         "correct": true,
-        "explanation": ""
+        "explanation": "Fertige Apps und Komponenten sind das Kernangebot des Marktplatzes."
       },
       {
         "id": "c",
-        "text": "Dedicated bare-metal database server clusters",
+        "text": "Additional Salesforce user licenses for new employees",
         "correct": false,
-        "explanation": ""
+        "explanation": "Benutzerlizenzen kaufst du direkt bei Salesforce, nicht als installierbare Lösung."
       },
       {
         "id": "d",
-        "text": "Proprietary operating system virtualization kernels",
+        "text": "Full Sandboxes for testing new configurations",
         "correct": false,
-        "explanation": ""
+        "explanation": "Sandboxes werden im Setup angelegt und nicht über den Marktplatz installiert."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Distraktoren: Bare-Metal-Hardware und Betriebssystem-Kernel sind Infrastrukturkonzepte und existieren nicht auf AgentExchange."
+      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Gesucht sind installierbare Lösungen.",
+      "Distraktoren: Lizenzen und Sandboxes gehören zur Org selbst und werden nicht als Paket installiert."
     ],
     "germanExplanation": "Salesforce AgentExchange (früher AppExchange) bietet vorgefertigte Lightning Apps, Komponenten, Flow Solutions, Partner-Integrationen und Bolt-Lösungsvorlagen, die Administratoren per Klick in ihrer Org installieren können.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: AppExchange Basics and Solution Evaluation."
   },
   {
-    "id": "fnd-new-010",
+    "id": "fnd-new-143",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
     "cefr": "B1",
     "format": "scenario-question",
-    "difficulty": "hard",
+    "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A senior account executive leaves the enterprise suddenly on a Friday afternoon. The administrator must immediately prevent system access while a replacement is hired, but the user is referenced in active automated workflow processes. Which two statements accurately describe why an administrator would choose to freeze a user account rather than immediately deactivating it? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben zutreffend, warum ein Administrator ein Benutzerkonto einfriert, anstatt es sofort zu deaktivieren? (Wählen Sie zwei.)",
+    "questionText": "A beginner wants to prepare for the Platform Foundations exam and needs to know which topics are tested. Which two official resources should the beginner use? (Choose two.)",
+    "questionTextDe": "Jemand ohne Vorkenntnisse möchte sich auf die Platform-Foundations-Prüfung vorbereiten und wissen, welche Themen geprüft werden. Welche zwei offiziellen Quellen eignen sich dafür? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Freezing a user automatically deletes all historical records owned by that employee",
+        "text": "The Salesforce Trust website with maintenance dates",
         "correct": false,
-        "explanation": ""
+        "explanation": "Trust zeigt Verfügbarkeit und Wartungen, keine Prüfungsthemen."
       },
       {
         "id": "b",
-        "text": "Deactivating a user immediately is prevented if the user is the sole recipient of certain automated workflow email alerts or default lead owners",
+        "text": "The official exam guide with topics and weightings",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Exam Guide nennt alle Themen und ihren Anteil an der Prüfung."
       },
       {
         "id": "c",
-        "text": "Freezing instantly frees up the assigned Salesforce user license for reallocation",
+        "text": "The Setup Audit Trail with recent changes",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Audit Trail protokolliert Änderungen in einer Org."
       },
       {
         "id": "d",
-        "text": "Freezing stops immediate login access while administrator removes dependencies in workflows and approval processes",
+        "text": "Trailhead modules that cover the exam topics",
         "correct": true,
-        "explanation": ""
+        "explanation": "Auf Trailhead lernst und übst du die Themen kostenlos."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"freeze rather than immediately deactivating\", \"referenced in active automated workflow\". Distraktoren: Einfrieren löscht keine Datensätze und gibt die Lizenz NICHT frei",
-      "nur Deaktivierung gibt die Lizenz frei."
+      "'which topics are tested' verweist auf den Exam Guide.",
+      "'official resources' schließt inoffizielle Quellen aus."
     ],
-    "germanExplanation": "Das Einfrieren blockiert sofort den Login, wenn eine Deaktivierung aufgrund von Abhängigkeiten (z. B. Default Lead Owner, Approval Process Recipient) vorübergehend fehlschlägt. Wichtig: Erst die Deaktivierung gibt die bezahlte Benutzerlizenz wieder frei.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Freeze or Unfreeze User Accounts vs Deactivation."
+    "germanExplanation": "Der Exam Guide zeigt, was geprüft wird und wie stark jedes Thema zählt. Trailhead vermittelt die Inhalte dazu mit Übungen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Certified Platform Foundations Exam Guide: https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1"
   },
   {
     "id": "fnd-new-011",
@@ -11346,25 +11347,25 @@
         "id": "a",
         "text": "Company Information and Storage Usage in Setup",
         "correct": true,
-        "explanation": ""
+        "explanation": "Hier stehen Lizenzen sowie Daten- und Dateispeicher der gesamten Org."
       },
       {
         "id": "b",
         "text": "Security Health Check Dashboard",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Health Check bewertet Sicherheitseinstellungen, nicht den Speicher."
       },
       {
         "id": "c",
         "text": "Lightning App Builder Page Usage Inspector",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der App Builder gestaltet Seiten und zeigt keinen Speicherverbrauch."
       },
       {
         "id": "d",
         "text": "Schema Builder Relationship Overview",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Schema Builder zeigt Objekte und Beziehungen, keine Speicherwerte."
       }
     ],
     "signalWordAnalysis": [
@@ -11391,25 +11392,25 @@
         "id": "a",
         "text": "AgentExchange (formerly AppExchange) OEM White-Label Distributor",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein OEM-Partner verkauft eigene Produkte auf Basis der Plattform, statt Kundenprojekte umzusetzen."
       },
       {
         "id": "b",
         "text": "System Integrator (SI) / Consulting Partner",
         "correct": true,
-        "explanation": ""
+        "explanation": "Diese Partner beraten, planen und setzen Salesforce beim Kunden um."
       },
       {
         "id": "c",
         "text": "Independent Software Vendor (ISV) Commercial App Partner",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein ISV entwickelt und verkauft fertige Apps."
       },
       {
         "id": "d",
         "text": "Trailhead Academy Student Mentor",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist kein Partnertyp für Einführungsprojekte."
       }
     ],
     "signalWordAnalysis": [
@@ -11421,48 +11422,47 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Partner Program Documentation: Consulting vs. ISV Partners."
   },
   {
-    "id": "fnd-new-013",
+    "id": "fnd-new-144",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
     "cefr": "B1",
     "format": "scenario-question",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A telecom provider wants to unify petabytes of streaming website clickstream and billing data from Snowflake into Salesforce without moving or copying the physical data. Which architectural capability of Salesforce Data 360 (formerly Data Cloud) allows querying and harmonizing external data in-place without physical data movement?",
-    "questionTextDe": "Welche Architekturfunktion von Salesforce Data 360 (früher Data Cloud) ermöglicht das Abfragen und Harmonisieren externer Daten direkt an Ort und Stelle ohne physische Datenübertragung?",
+    "questionText": "A retailer stores customer data in its online shop, a loyalty app, and Salesforce. It wants to combine this data into one unified profile for each customer. Which Salesforce product is designed for this?",
+    "questionTextDe": "Ein Händler speichert Kundendaten im Onlineshop, in einer Treue-App und in Salesforce. Er möchte daraus ein einheitliches Profil je Kunde bilden. Welches Salesforce-Produkt ist dafür gedacht?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Direct Apex REST API data duplication",
+        "text": "Trailhead, the free learning platform",
         "correct": false,
-        "explanation": ""
+        "explanation": "Trailhead ist eine Lernplattform und verarbeitet keine Kundendaten."
       },
       {
         "id": "b",
-        "text": "Standard Salesforce Big Objects asynchronous archives",
+        "text": "Slack, the platform for team messages",
         "correct": false,
-        "explanation": ""
+        "explanation": "Slack dient der Zusammenarbeit im Team, nicht dem Zusammenführen von Kundendaten."
       },
       {
         "id": "c",
-        "text": "Nightly Bulk CSV scheduled batch jobs",
+        "text": "Experience Cloud, the tool for customer portals",
         "correct": false,
-        "explanation": ""
+        "explanation": "Experience Cloud stellt Portale und Websites für Kunden und Partner bereit."
       },
       {
         "id": "d",
-        "text": "Zero Copy Data Federation and Sharing",
+        "text": "Data 360 (formerly Data Cloud)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Data 360 (früher Data Cloud) führt Daten aus mehreren Quellen zu einem Profil je Kunde zusammen."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"without moving or copying the physical data\", \"Data 360 (formerly Data Cloud)\". Distraktoren: CSV-Batch-Jobs und Apex REST kopieren physische Daten",
-      "Big Objects sind rein interne relationale Speicherobjekte."
+      "'combine this data' und 'one unified profile' beschreiben das Zusammenführen von Daten aus mehreren Quellen."
     ],
-    "germanExplanation": "Mit der 'Zero Copy' Datenföderation in Salesforce Data 360 (früher Data Cloud) können externe Enterprise-Datenquellen (z. B. Snowflake, BigQuery) direkt angebunden werden, sodass Salesforce auf Daten zugreift, ohne sie physisch zu replizieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Data Cloud Architecture Guide: Zero Copy Integration."
+    "germanExplanation": "Data 360 (früher Data Cloud) verbindet Kundendaten aus verschiedenen Systemen. So sehen Vertrieb, Service und Marketing dasselbe Kundenprofil.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data 360 (formerly Data Cloud) Overview."
   },
   {
     "id": "fnd-new-015",
@@ -11480,25 +11480,25 @@
         "id": "a",
         "text": "Trailhead Quick Look introductory reading badge",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Quick Look ist eine kurze Einführung ohne Praxisprojekt."
       },
       {
         "id": "b",
         "text": "Salesforce Accredited Professional online exam",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist eine Online-Prüfung mit Fragen, kein Praxisprojekt."
       },
       {
         "id": "c",
         "text": "Trailhead Modules with knowledge check quizzes",
         "correct": false,
-        "explanation": ""
+        "explanation": "Module führen Schritt für Schritt und enden oft mit Quizfragen."
       },
       {
         "id": "d",
         "text": "Trailhead Superbadge",
         "correct": true,
-        "explanation": ""
+        "explanation": "Bei einem Superbadge löst du ein Praxisszenario ohne Schritt-für-Schritt-Anleitung."
       }
     ],
     "signalWordAnalysis": [
@@ -11524,30 +11524,30 @@
         "id": "a",
         "text": "Successfully pass the comprehensive Salesforce Security Review",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ohne bestandene Sicherheitsprüfung darf die App nicht öffentlich angeboten werden."
       },
       {
         "id": "b",
-        "text": "Provide root administrative credentials to all prospective customer tenant environments",
+        "text": "Earn an administrator certification for every customer who installs the app",
         "correct": false,
-        "explanation": ""
+        "explanation": "Kunden brauchen keine Zertifizierung, um eine App zu installieren."
       },
       {
         "id": "c",
         "text": "Enroll in the Salesforce Partner Network and link a valid Partner Community account",
         "correct": true,
-        "explanation": ""
+        "explanation": "Nur registrierte Partner können Apps im Marktplatz veröffentlichen."
       },
       {
         "id": "d",
-        "text": "Host the application exclusively on on-premises physical tape storage devices",
+        "text": "Publish the complete source code of the application for all customers",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Quellcode darf geschützt bleiben. Eine Offenlegung wird nicht verlangt."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"requirements must an ISV partner fulfill\", \"publicly distributed on AgentExchange (formerly AppExchange)\". Distraktoren: Kunden geben niemals Root-Passwörter weiter",
-      "On-Premises-Bänder widersprechen dem Cloud-Modell."
+      "Signalbegriffe: \"requirements must an ISV partner fulfill\", \"publicly distributed on AgentExchange (formerly AppExchange)\".",
+      "Distraktoren: Weder eine Zertifizierung der Kunden noch offener Quellcode ist Voraussetzung."
     ],
     "germanExplanation": "Alle im AgentExchange (früher AppExchange) öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Partner Community: AppExchange Security Review and Publishing Guide."
@@ -11568,25 +11568,25 @@
         "id": "a",
         "text": "Omni-Channel Presence Statuses",
         "correct": false,
-        "explanation": ""
+        "explanation": "Damit zeigen Agenten ihre Verfügbarkeit an. Fristen werden davon nicht angehalten."
       },
       {
         "id": "b",
         "text": "Business Hours and Holiday Settings in Setup",
         "correct": true,
-        "explanation": ""
+        "explanation": "Eskalationen zählen damit nur die Arbeitszeit und pausieren an Feiertagen."
       },
       {
         "id": "c",
         "text": "Delegated Administration User Groups",
         "correct": false,
-        "explanation": ""
+        "explanation": "Damit gibst du einzelne Verwaltungsaufgaben ab, ohne Einfluss auf Fristen."
       },
       {
         "id": "d",
         "text": "Personal Timezone Settings on the Case Owner profile",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Zeitzone ändert die Anzeige von Uhrzeiten, legt aber keine Arbeitszeiten fest."
       }
     ],
     "signalWordAnalysis": [
@@ -11613,25 +11613,25 @@
         "id": "a",
         "text": "Salesforce Platform License",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Lizenz ist kostenpflichtig und für die Arbeit mit Apps gedacht, nicht nur für Chatter."
       },
       {
         "id": "b",
         "text": "Knowledge Only User License",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Lizenz dient dem Zugriff auf Wissensartikel."
       },
       {
         "id": "c",
         "text": "Chatter Free User License",
         "correct": true,
-        "explanation": ""
+        "explanation": "Sie erlaubt Chatter, Gruppen und Dateien, aber keinen Zugriff auf CRM-Daten."
       },
       {
         "id": "d",
         "text": "Customer Community Plus License",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Lizenz ist für externe Kunden in einem Portal gedacht, nicht für interne Mitarbeiter."
       }
     ],
     "signalWordAnalysis": [
@@ -11657,29 +11657,29 @@
         "id": "a",
         "text": "Salesforce Authenticator mobile app push notification",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Bestätigung in der App auf dem eigenen Smartphone ist ein zugelassener zweiter Faktor."
       },
       {
         "id": "b",
-        "text": "Automated voice telephone calls to an unverified landline",
+        "text": "One-time passcode sent to the user in an SMS text message",
         "correct": false,
-        "explanation": ""
+        "explanation": "SMS-Codes lassen sich abfangen und erfüllen die MFA-Vorgabe von Salesforce nicht."
       },
       {
         "id": "c",
         "text": "FIDO2-compliant WebAuthn hardware security keys (e.g. YubiKey)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Sicherheitsschlüssel ist ein zugelassener zweiter Faktor und besonders sicher."
       },
       {
         "id": "d",
-        "text": "Plain-text unencrypted SMS text messages to personal email addresses",
+        "text": "One-time passcode sent to the user's email address",
         "correct": false,
-        "explanation": ""
+        "explanation": "E-Mail-Codes gelten nicht als MFA, weil auch das Postfach übernommen werden kann."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"officially supported as valid MFA verification factors for logging into Salesforce\". Distraktoren: SMS, Anrufe und unverschlüsselte E-Mails erfüllen die offiziellen MFA-Vertragsrichtlinien von Salesforce nicht als sichere Faktoren."
+      "Signalbegriffe: \"officially supported as valid MFA verification factors for logging into Salesforce\". Distraktoren: Codes per SMS oder E-Mail sind bekannt, erfüllen die MFA-Vorgabe von Salesforce aber nicht."
     ],
     "germanExplanation": "Salesforce verlangt sichere MFA-Methoden: Die Salesforce Authenticator App (Push-Bestätigung), TOTP-Apps (z. B. Google Authenticator) oder hardwarebasierte Sicherheitsschlüssel (FIDO2 / WebAuthn wie YubiKey).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Multi-Factor Authentication (MFA) Verification Methods."
@@ -11698,32 +11698,32 @@
     "options": [
       {
         "id": "a",
-        "text": "Dedicated on-premises mainframe partitioning with a separate runtime per customer",
+        "text": "Single-tenant hosting with a separate server and database for each customer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier hätte jeder Kunde eigene Server. Gefragt ist gemeinsam genutzte Infrastruktur."
       },
       {
         "id": "b",
         "text": "Multitenant Cloud Architecture with metadata-driven runtime engine",
         "correct": true,
-        "explanation": ""
+        "explanation": "Alle Kunden nutzen dieselbe Infrastruktur, ihre Daten bleiben aber getrennt."
       },
       {
         "id": "c",
-        "text": "Client-side browser cached data replication",
+        "text": "On-premises installation that each customer maintains and upgrades",
         "correct": false,
-        "explanation": ""
+        "explanation": "Bei lokaler Installation teilen sich Kunden keine Infrastruktur und pflegen alles selbst."
       },
       {
         "id": "d",
-        "text": "Decentralized peer-to-peer torrent synchronization",
+        "text": "Sandbox environments that copy the production data of a customer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Sandbox ist eine Testumgebung eines einzelnen Kunden, kein Grundprinzip der Cloud."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"securely share common computing infrastructure\", \"strict logical database isolation\". Distraktoren: Mainframes sind On-Premises",
-      "Peer-to-Peer und clientseitiger Browser-Cache sind keine SaaS-Cloud-Fundamente."
+      "Signalbegriffe: \"securely share common computing infrastructure\", \"strict logical database isolation\".",
+      "Distraktoren: Single-Tenant und On-Premises bedeuten eigene Systeme je Kunde. Eine Sandbox dient nur zum Testen."
     ],
     "germanExplanation": "Die Multi-Tenant-Architektur von Salesforce sorgt dafür, dass alle Kunden dieselbe Software-Infrastruktur und Hardware-Ressourcen teilen, während Metadaten und Sicherheitslayer dafür sorgen, dass Daten strikt voneinander isoliert bleiben.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Understanding the Salesforce Multi-Tenant Architecture."
@@ -11744,25 +11744,25 @@
         "id": "a",
         "text": "Developer Pro Sandbox",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Sandbox kopiert nur Metadaten, also Einstellungen und Aufbau."
       },
       {
         "id": "b",
         "text": "Standard Developer Sandbox",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auch hier werden nur Metadaten kopiert, keine Datensätze."
       },
       {
         "id": "c",
         "text": "Partial Copy Sandbox",
         "correct": true,
-        "explanation": ""
+        "explanation": "Sie kopiert Metadaten und über eine Vorlage einen Teil der Datensätze."
       },
       {
         "id": "d",
         "text": "Full Sandbox",
         "correct": true,
-        "explanation": ""
+        "explanation": "Sie ist ein vollständiges Abbild mit allen Metadaten und Datensätzen."
       }
     ],
     "signalWordAnalysis": [
@@ -11787,25 +11787,25 @@
         "id": "a",
         "text": "Recently viewed items shown when opening Global Search",
         "correct": true,
-        "explanation": ""
+        "explanation": "Beim Klick in das Suchfeld erscheinen zuletzt angesehene Einträge, noch bevor du tippst."
       },
       {
         "id": "b",
         "text": "Setup Audit Trail",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Audit Trail zeigt Änderungen im Setup, keine besuchten Datensätze."
       },
       {
         "id": "c",
         "text": "App Manager",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der App Manager verwaltet Apps und ist für Administratoren gedacht."
       },
       {
         "id": "d",
         "text": "Company Information page in the Setup menu",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dort stehen Angaben zur Org, keine zuletzt geöffneten Datensätze."
       }
     ],
     "signalWordAnalysis": [
@@ -11831,25 +11831,25 @@
         "id": "a",
         "text": "Pin the selected list view",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die angeheftete Liste öffnet sich beim nächsten Besuch von selbst, aber nur bei dir."
       },
       {
         "id": "b",
         "text": "Change the organization-wide default sharing setting",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ändert den Datenzugriff aller, nicht die eigene Standardliste."
       },
       {
         "id": "c",
         "text": "Select the intended list view from the list-view picker",
         "correct": true,
-        "explanation": ""
+        "explanation": "Zuerst muss die gewünschte Liste geöffnet sein, dann kannst du sie anheften."
       },
       {
         "id": "d",
         "text": "Rename another team’s default list view",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das würde andere betreffen und die eigene Startliste nicht ändern."
       }
     ],
     "signalWordAnalysis": [
@@ -11876,25 +11876,25 @@
         "id": "a",
         "text": "Whether both use the same time zone",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Zeitzone beeinflusst nur die Anzeige von Uhrzeiten."
       },
       {
         "id": "b",
         "text": "Whether the colleague has access to the Account record",
         "correct": true,
-        "explanation": ""
+        "explanation": "Suche und Link zeigen den Account nur, wenn die Person darauf zugreifen darf."
       },
       {
         "id": "c",
         "text": "Whether a report subscription has fired",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Berichtsabo verschickt E-Mails und vergibt keine Rechte."
       },
       {
         "id": "d",
         "text": "Whether the record is pinned by another user",
         "correct": false,
-        "explanation": ""
+        "explanation": "Anheften ist eine persönliche Einstellung und ändert keinen Zugriff."
       }
     ],
     "signalWordAnalysis": [
@@ -11920,25 +11920,25 @@
         "id": "a",
         "text": "Tabular Grid View",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Tabelle zeigt Zeilen und Spalten, keine verschiebbaren Karten."
       },
       {
         "id": "b",
         "text": "Split View",
         "correct": false,
-        "explanation": ""
+        "explanation": "Split View zeigt Liste und Datensatz nebeneinander, aber keine Karten nach Phase."
       },
       {
         "id": "c",
         "text": "Console Multi-Monitor View",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist keine Anzeigeart für Listenansichten."
       },
       {
         "id": "d",
         "text": "Kanban View",
         "correct": true,
-        "explanation": ""
+        "explanation": "Kanban zeigt Karten in Spalten je Phase, die du per Drag-and-drop verschiebst."
       }
     ],
     "signalWordAnalysis": [
@@ -11962,32 +11962,32 @@
     "options": [
       {
         "id": "a",
-        "text": "It automatically converts all unassigned Cases into closed Won Opportunities",
+        "text": "It groups Cases into status columns that users can drag and drop",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das beschreibt die Kanban-Ansicht, nicht Split View."
       },
       {
         "id": "b",
-        "text": "It bypasses all Field-Level Security rules for rapid data input",
+        "text": "It shows a chart of all Cases in the list next to the record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diagramme gehören zu Listenansichten, Berichten oder Dashboards, nicht zu Split View."
       },
       {
         "id": "c",
         "text": "Users can click through records consecutively without leaving the active workspace",
         "correct": true,
-        "explanation": ""
+        "explanation": "Du springst von Case zu Case, ohne zur Liste zurückzugehen."
       },
       {
         "id": "d",
         "text": "It displays a collapsible list on the left side while showing the active record details on the right",
         "correct": true,
-        "explanation": ""
+        "explanation": "Links steht die Liste, rechts der geöffnete Datensatz."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Split View\", \"high-volume record processing\". Distraktoren: FLS wird niemals umgangen",
-      "automatische Konvertierung von Cases zu Opportunities ist fachlicher Unsinn."
+      "Signalbegriffe: \"Split View\", \"high-volume record processing\".",
+      "Distraktoren: Spalten zum Ziehen gehören zu Kanban, Diagramme zu anderen Ansichten."
     ],
     "germanExplanation": "Split View dockt die Listenansicht links als einklappbares Panel an, während rechts der ausgewählte Datensatz geöffnet bleibt. Dadurch können Service-Mitarbeiter Datensätze nacheinander abarbeiten, ohne jedes Mal zur Liste zurückkehren zu müssen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: View Lists in Split View in Lightning Experience."
@@ -12008,25 +12008,25 @@
         "id": "a",
         "text": "Language",
         "correct": true,
-        "explanation": ""
+        "explanation": "Diese Einstellung ändert nur die eigenen Beschriftungen der Oberfläche."
       },
       {
         "id": "b",
         "text": "Currency",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Währung betrifft Beträge, nicht die Sprache."
       },
       {
         "id": "c",
         "text": "Time Zone",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Zeitzone betrifft Uhrzeiten, nicht die Beschriftungen."
       },
       {
         "id": "d",
         "text": "Email Encoding",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das regelt die Zeichenkodierung in E-Mails, nicht die Sprache der Oberfläche."
       }
     ],
     "signalWordAnalysis": [
@@ -12050,31 +12050,32 @@
     "options": [
       {
         "id": "a",
-        "text": "Apex database trigger automated alert notifications",
+        "text": "Validation Rule error messages shown next to a field",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese Meldungen erscheinen bei falschen Eingaben und erklären keinen Ablauf."
       },
       {
         "id": "b",
         "text": "Targeted Single Prompts (Floating, Docked, or Targeted)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Prompt zeigt an passender Stelle einen kurzen Hinweis."
       },
       {
         "id": "c",
-        "text": "Automated user password reset batch jobs",
+        "text": "Report subscriptions that send weekly results by email",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Abo verschickt Berichte und zeigt keine Hinweise in der Oberfläche."
       },
       {
         "id": "d",
         "text": "Multi-step Walkthroughs linked across consecutive pages",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Walkthrough führt in mehreren Schritten über verschiedene Seiten."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"In-App Guidance features\", \"context-sensitive guidance\". Distraktoren: Apex-Trigger und Passwort-Reset-Jobs sind Backend-Automatisierungen und keine Benutzeroberflächen-Leitfäden."
+      "Signalbegriffe: \"In-App Guidance features\", \"context-sensitive guidance\".",
+      "Distraktoren: Fehlermeldungen und Berichtsabos geben Rückmeldungen, führen aber nicht durch die Oberfläche."
     ],
     "germanExplanation": "Mit In-App Guidance können Administratoren Prompts (Hinweisfenster an bestimmten UI-Elementen) und mehrstufige Walkthroughs (geführte Touren über mehrere Seiten hinweg) direkt per Klick im In-App Guidance Builder erstellen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: In-App Guidance Prompts and Walkthroughs."
@@ -12095,25 +12096,25 @@
         "id": "a",
         "text": "App Launcher Navigation Preferences",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der App Launcher öffnet Apps und Elemente, konfiguriert aber keine Objekte."
       },
       {
         "id": "b",
         "text": "Company Information Profile Manager",
         "correct": false,
-        "explanation": ""
+        "explanation": "Company Information zeigt Angaben zur Org und verwaltet keine Felder."
       },
       {
         "id": "c",
         "text": "Developer Console Query Builder",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Developer Console ist ein Werkzeug für Entwickler und Abfragen."
       },
       {
         "id": "d",
         "text": "Object Manager tab in Setup",
         "correct": true,
-        "explanation": ""
+        "explanation": "Im Object Manager verwaltest du Felder, Layouts, Regeln und Beziehungen je Objekt."
       }
     ],
     "signalWordAnalysis": [
@@ -12140,30 +12141,30 @@
         "id": "a",
         "text": "All production reports and dashboards update in real time without network connectivity",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ohne Netz siehst du nur den zuletzt gespeicherten Stand, keine aktuellen Zahlen."
       },
       {
         "id": "b",
-        "text": "Admins can permanently disable security passwords for mobile offline sessions",
+        "text": "Records created offline must be entered again once the connection is restored",
         "correct": false,
-        "explanation": ""
+        "explanation": "Offline angelegte Datensätze werden automatisch übertragen, nicht neu eingegeben."
       },
       {
         "id": "c",
         "text": "Users can create and edit recently cached records offline, which automatically sync when connection is restored",
         "correct": true,
-        "explanation": ""
+        "explanation": "Änderungen werden auf dem Gerät gespeichert und später automatisch übertragen."
       },
       {
         "id": "d",
         "text": "Offline editability must be enabled in Setup under Salesforce Mobile App Offline Settings",
         "correct": true,
-        "explanation": ""
+        "explanation": "Das Bearbeiten ohne Netz muss im Setup erst eingeschaltet werden."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"offline access capabilities in the Salesforce Mobile App\". Distraktoren: Berichte/Dashboards aktualisieren sich offline nicht in Echtzeit",
-      "Passwörter werden offline nicht deaktiviert."
+      "Signalbegriffe: \"offline access capabilities in the Salesforce Mobile App\".",
+      "Distraktoren: Ohne Netz gibt es keine Echtzeitdaten, und nichts muss doppelt eingegeben werden."
     ],
     "germanExplanation": "Wenn Salesforce Mobile Offline im Setup aktiviert ist, werden kürzlich besuchte Datensätze im Cache gehalten. Benutzer können diese offline einsehen, bearbeiten und neue Datensätze anlegen; die Synchronisation erfolgt automatisch bei Wiederverbindung.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Enable Offline Access for the Salesforce Mobile App."
@@ -12184,25 +12185,25 @@
         "id": "a",
         "text": "Favorites (Star Icon)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Über den Stern speicherst du Datensätze, Listen, Berichte und Dashboards als Favoriten."
       },
       {
         "id": "b",
         "text": "Setup Quick Find Bookmarks",
         "correct": false,
-        "explanation": ""
+        "explanation": "Quick Find sucht nur Menüpunkte im Setup."
       },
       {
         "id": "c",
         "text": "Custom Web Tab Shortcuts",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Web Tab bindet eine Webseite ein und dient nicht als Lesezeichen."
       },
       {
         "id": "d",
         "text": "Schema Builder Pins",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Schema Builder zeigt das Datenmodell und hat keine Favoriten."
       }
     ],
     "signalWordAnalysis": [
@@ -12227,31 +12228,32 @@
     "options": [
       {
         "id": "a",
-        "text": "Make visible to external anonymous internet web crawlers",
+        "text": "Share list view with single users selected by their names",
         "correct": false,
-        "explanation": ""
+        "explanation": "Listenansichten gibst du für Gruppen oder Rollen frei, nicht für einzeln ausgewählte Personen."
       },
       {
         "id": "b",
         "text": "Only I can see this list view (Private)",
         "correct": true,
-        "explanation": ""
+        "explanation": "So bleibt die Listenansicht privat."
       },
       {
         "id": "c",
-        "text": "Permanently broadcast to all social media connections",
+        "text": "Share list view with all followers of the records in Chatter",
         "correct": false,
-        "explanation": ""
+        "explanation": "Wer einem Datensatz folgt, erhält Meldungen im Feed, aber keine Listenansicht."
       },
       {
         "id": "d",
         "text": "Share list view with specific groups of users (Public Groups, Roles, Roles & Subordinates)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Über Gruppen und Rollen erreichst du genau das gewünschte Team."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"visibility sharing options\", \"custom List View\". Distraktoren: Externe Webcrawler und Social Media sind keine Freigabeoptionen für interne Salesforce-Listenansichten."
+      "Signalbegriffe: \"visibility sharing options\", \"custom List View\".",
+      "Distraktoren: Einzelne Namen und Chatter-Follower stehen bei der Freigabe nicht zur Auswahl."
     ],
     "germanExplanation": "Beim Freigeben von Listenansichten gibt es drei Stufen: 'Only I can see this list view', 'All users can see this list view' und 'Share list view with groups of users' (öffentliche Gruppen, Rollen und Untergeordnete).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Who Sees a List View in Lightning Experience."
@@ -12272,25 +12274,25 @@
         "id": "a",
         "text": "App Launcher Item Directory",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der App Launcher findet Apps und Elemente, keine Setup-Seiten."
       },
       {
         "id": "b",
         "text": "Quick Find search box in the Setup navigation tree",
         "correct": true,
-        "explanation": ""
+        "explanation": "Quick Find filtert das Setup-Menü schon beim Tippen."
       },
       {
         "id": "c",
         "text": "Schema Builder Object Canvas with its search field",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Schema Builder zeigt Objekte, keine Menüpunkte."
       },
       {
         "id": "d",
         "text": "Global Record Search Bar",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die globale Suche findet vor allem Datensätze."
       }
     ],
     "signalWordAnalysis": [
@@ -12317,25 +12319,25 @@
         "id": "a",
         "text": "Only after submitting an IT change ticket and redeploying metadata",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dafür ist weder ein Ticket noch eine Bereitstellung nötig."
       },
       {
         "id": "b",
         "text": "If the App settings allow user navigation personalization and the user edits items using the pencil icon",
         "correct": true,
-        "explanation": ""
+        "explanation": "Erlaubt die App die Personalisierung, passt du die Leiste über das Stiftsymbol selbst an."
       },
       {
         "id": "c",
         "text": "Personalization is strictly prohibited in Lightning Experience under all license editions",
         "correct": false,
-        "explanation": ""
+        "explanation": "Lightning erlaubt die Personalisierung, solange sie in der App nicht abgeschaltet ist."
       },
       {
         "id": "d",
         "text": "Users must possess the 'Modify All Data' system administrative permission",
         "correct": false,
-        "explanation": ""
+        "explanation": "Diese sehr weitreichende Berechtigung ist für die eigene Leiste nicht nötig."
       }
     ],
     "signalWordAnalysis": [
@@ -12362,29 +12364,30 @@
         "id": "a",
         "text": "Clicking into the Global Search bar reveals Recent Items dropdown",
         "correct": true,
-        "explanation": ""
+        "explanation": "Beim Klick in die Suche erscheinen die zuletzt verwendeten Einträge."
       },
       {
         "id": "b",
-        "text": "Company Information Storage Usage pie charts",
+        "text": "The Setup Audit Trail page lists the last records opened by each user",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Audit Trail zeigt Änderungen im Setup, keine geöffneten Datensätze."
       },
       {
         "id": "c",
-        "text": "Setup Session Settings IP Whitelist",
+        "text": "The Object Manager tab shows the latest records of every object",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Object Manager zeigt den Aufbau der Objekte, keine einzelnen Datensätze."
       },
       {
         "id": "d",
         "text": "The dropdown menu on each Object Tab on the navigation bar reveals Recent Records",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Pfeil am Reiter öffnet die zuletzt verwendeten Datensätze dieses Objekts."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"direct access to recently viewed records and items\". Distraktoren: Session Settings und Storage Usage sind rein administrative Systemdaten ohne Bezug zu aktuellen Datensätzen."
+      "Signalbegriffe: \"direct access to recently viewed records and items\".",
+      "Distraktoren: Audit Trail und Object Manager gehören zum Setup und zeigen keine zuletzt geöffneten Datensätze."
     ],
     "germanExplanation": "Zuletzt angesehene Datensätze sind über den Dropdown-Pfeil des jeweiligen Objekt-Reiters in der Navigationsleiste und sofort beim Hineinklicken in das globale Suchfeld (Recent Items) griffbereit.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Access Recent Records and Lists in Lightning Experience."
@@ -12405,25 +12408,25 @@
         "id": "a",
         "text": "Case",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Case steht für eine Kundenanfrage."
       },
       {
         "id": "b",
         "text": "Event",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Event hat eine Start- und eine Endzeit und erscheint im Kalender."
       },
       {
         "id": "c",
         "text": "Lead",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Lead ist ein möglicher Interessent, kein Termin."
       },
       {
         "id": "d",
         "text": "Task",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Task ist eine Aufgabe mit Fälligkeit, aber ohne festes Zeitfenster."
       }
     ],
     "signalWordAnalysis": [
@@ -12449,25 +12452,25 @@
         "id": "a",
         "text": "Long Text Area for the yes/no answer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Freitext ist für eine Ja/Nein-Angabe ungeeignet und schlecht auswertbar."
       },
       {
         "id": "b",
         "text": "Auto Number for the consent day",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auto Number vergibt fortlaufende Nummern, kein Datum."
       },
       {
         "id": "c",
         "text": "Date for the consent day",
         "correct": true,
-        "explanation": ""
+        "explanation": "Date speichert den Tag ohne Uhrzeit."
       },
       {
         "id": "d",
         "text": "Checkbox for the yes/no answer",
         "correct": true,
-        "explanation": ""
+        "explanation": "Eine Checkbox speichert genau Ja oder Nein."
       }
     ],
     "signalWordAnalysis": [
@@ -12493,25 +12496,25 @@
         "id": "a",
         "text": "Auto-Number Field",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auto Number vergibt fortlaufende Nummern und wertet keine anderen Felder aus."
       },
       {
         "id": "b",
         "text": "Formula Field",
         "correct": true,
-        "explanation": ""
+        "explanation": "Eine Formel berechnet den Wert aus anderen Feldern und ist schreibgeschützt."
       },
       {
         "id": "c",
         "text": "Encrypted Text Field",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieses Feld schützt vertraulichen Text, berechnet aber nichts."
       },
       {
         "id": "d",
         "text": "Restricted Picklist Field",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier wählt jemand den Wert von Hand aus."
       }
     ],
     "signalWordAnalysis": [
@@ -12538,25 +12541,25 @@
         "id": "a",
         "text": "Lightning Object Importer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist kein Werkzeug zum Modellieren von Objekten."
       },
       {
         "id": "b",
         "text": "Process Builder Designer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Process Builder war für Automatisierung gedacht, nicht für das Datenmodell."
       },
       {
         "id": "c",
         "text": "Data Export Service Manager",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieser Dienst exportiert Daten als Sicherung."
       },
       {
         "id": "d",
         "text": "Schema Builder",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Schema Builder zeigt Objekte und Beziehungen als Diagramm und kann sie auch anlegen."
       }
     ],
     "signalWordAnalysis": [
@@ -12583,25 +12586,25 @@
         "id": "a",
         "text": "An Error Message and designated display location (Top of Page or specific Field)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Meldung erklärt, was fehlt, und erscheint oben auf der Seite oder direkt am Feld."
       },
       {
         "id": "b",
         "text": "Scheduled background data cleanup batch script",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein nächtlicher Lauf greift zu spät. Die Regel prüft direkt beim Speichern."
       },
       {
         "id": "c",
         "text": "Apex test class code coverage >= 75%",
         "correct": false,
-        "explanation": ""
+        "explanation": "Testabdeckung betrifft Apex-Code. Eine Validierungsregel braucht keinen Code."
       },
       {
         "id": "d",
         "text": "An Error Condition Formula that evaluates to TRUE when the data is invalid",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ergibt die Formel TRUE, sind die Daten ungültig und das Speichern wird verhindert."
       }
     ],
     "signalWordAnalysis": [
@@ -12627,25 +12630,25 @@
         "id": "a",
         "text": "Restricted Picklist Hierarchy",
         "correct": false,
-        "explanation": ""
+        "explanation": "„Restricted“ lässt nur festgelegte Werte zu, filtert sie aber nicht nach einem anderen Feld."
       },
       {
         "id": "b",
         "text": "Controlling and Dependent Picklist",
         "correct": true,
-        "explanation": ""
+        "explanation": "Das steuernde Feld bestimmt, welche Werte im abhängigen Feld erscheinen."
       },
       {
         "id": "c",
         "text": "Multi-Select Picklist Default Enforcer",
         "correct": false,
-        "explanation": ""
+        "explanation": "Mehrfachauswahl erlaubt mehrere Werte, filtert sie aber nicht."
       },
       {
         "id": "d",
         "text": "Global Value Set Synchronization",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Global Value Set teilt eine Werteliste zwischen Feldern, ohne sie zu filtern."
       }
     ],
     "signalWordAnalysis": [
@@ -12671,25 +12674,25 @@
         "id": "a",
         "text": "Long Text Area for the standardized reason",
         "correct": false,
-        "explanation": ""
+        "explanation": "Freitext lässt beliebige Gründe zu und verhindert keine Abweichungen."
       },
       {
         "id": "b",
         "text": "Number with zero decimal places for quantity",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Zahlenfeld ohne Nachkommastellen passt zu ganzen Stückzahlen."
       },
       {
         "id": "c",
         "text": "Date for quantity",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Datumsfeld speichert einen Tag, keine Menge."
       },
       {
         "id": "d",
         "text": "Single-select Picklist for the return reason",
         "correct": true,
-        "explanation": ""
+        "explanation": "Eine Auswahlliste lässt genau einen der festgelegten Gründe zu."
       }
     ],
     "signalWordAnalysis": [
@@ -12715,25 +12718,25 @@
         "id": "a",
         "text": "Writing an Apex Trigger with System.runAs() validation",
         "correct": false,
-        "explanation": ""
+        "explanation": "Code ist dafür nicht nötig und schützt das Feld nicht überall."
       },
       {
         "id": "b",
         "text": "Field-Level Security (FLS) on Profiles or Permission Sets",
         "correct": true,
-        "explanation": ""
+        "explanation": "Feldsicherheit gilt überall: auf Seiten, in Berichten, Listen und über die API."
       },
       {
         "id": "c",
         "text": "Setting the field to Required in Schema Builder",
         "correct": false,
-        "explanation": ""
+        "explanation": "„Required“ macht das Feld zum Pflichtfeld, verbirgt es aber nicht."
       },
       {
         "id": "d",
         "text": "Removing the field from the desktop Page Layout only",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das Feld bliebe zum Beispiel in Berichten und über die API erreichbar."
       }
     ],
     "signalWordAnalysis": [
@@ -12759,25 +12762,25 @@
         "id": "a",
         "text": "On the product’s description only",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Beschreibung gilt für das Produkt allgemein, nicht für diesen Verkauf."
       },
       {
         "id": "b",
         "text": "On the campaign member record",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Campaign Member zeigt die Teilnahme an einer Kampagne."
       },
       {
         "id": "c",
         "text": "On the Account billing address",
         "correct": false,
-        "explanation": ""
+        "explanation": "Die Rechnungsadresse enthält keine Mengen oder Preise."
       },
       {
         "id": "d",
         "text": "On the opportunity product line item",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Produktposten speichert Menge und Preis für genau diese Opportunity."
       }
     ],
     "signalWordAnalysis": [
@@ -12802,30 +12805,30 @@
         "id": "a",
         "text": "MEDIAN of numeric detail values",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Median gehört nicht zu den verfügbaren Berechnungen."
       },
       {
         "id": "b",
-        "text": "STANDARD_DEVIATION of related historical records",
+        "text": "AVERAGE of values in a numeric field on detail records",
         "correct": false,
-        "explanation": ""
+        "explanation": "Einen Durchschnitt gibt es nicht. Du kannst ihn aber mit einer Formel aus SUM und COUNT berechnen."
       },
       {
         "id": "c",
         "text": "COUNT of total related child records",
         "correct": true,
-        "explanation": ""
+        "explanation": "COUNT zählt die verknüpften Datensätze."
       },
       {
         "id": "d",
         "text": "SUM of values in a specific numeric or currency field on detail records",
         "correct": true,
-        "explanation": ""
+        "explanation": "SUM addiert die Werte eines Zahlen- oder Währungsfelds."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"calculation functions\", \"Roll-Up Summary field\". Distraktoren: MEDIAN und STANDARD_DEVIATION werden von Roll-Up Summary Feldern nicht unterstützt",
-      "nur COUNT, SUM, MIN und MAX sind zulässig."
+      "Signalbegriffe: \"calculation functions\", \"Roll-Up Summary field\".",
+      "Distraktoren: MEDIAN und AVERAGE klingen passend, möglich sind aber nur COUNT, SUM, MIN und MAX."
     ],
     "germanExplanation": "Rollup-Zusammenfassungsfelder (Roll-Up Summary Fields) unterstützen genau vier Aggregationsarten: COUNT (Anzahl Datensätze), SUM (Summe), MIN (Minimalwert) und MAX (Maximalwert).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field Functions and Limits."
@@ -12844,79 +12847,79 @@
     "options": [
       {
         "id": "a",
-        "text": "Convert the field to a Multi-Select Checkbox Group",
+        "text": "Make the field required on the page layout",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Pflichtfeld verlangt irgendeinen Wert, prüft ihn aber nicht gegen die Liste."
       },
       {
         "id": "b",
         "text": "Restrict picklist to the values defined in the value set",
         "correct": true,
-        "explanation": ""
+        "explanation": "Danach lehnt Salesforce jeden Wert ab, der nicht in der Liste steht, auch über die API."
       },
       {
         "id": "c",
-        "text": "Set field as System Audit Read-Only",
+        "text": "Add help text that lists the allowed values",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hilfetext informiert nur und verhindert keine falschen Werte."
       },
       {
         "id": "d",
-        "text": "Enable Multiple Currency conversion",
+        "text": "Set a default value for all new records",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Standardwert füllt das Feld vor, lässt aber andere Werte weiter zu."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"prevents API integrations from inserting values that are not explicitly defined\". Distraktoren: Währungsumrechnung steuert Beträge",
-      "Audit Fields sind Systemmetadaten",
-      "Checkboxen ändern den Datentyp."
+      "Signalbegriffe: \"prevents users and API integrations from inserting values that are not explicitly defined\".",
+      "Distraktoren: Pflichtfeld, Hilfetext und Standardwert lenken die Eingabe, sperren aber keine falschen Werte."
     ],
     "germanExplanation": "Wenn die Option 'Restrict picklist to the values defined in the value set' aktiviert ist, weist Salesforce jeden Versuch (über die UI oder API/Datenimporte) ab, Werte zu speichern, die nicht in der Werteliste enthalten sind.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Restrict Picklist Values in Custom Fields."
   },
   {
-    "id": "fnd-new-053",
+    "id": "fnd-new-145",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
     "cefr": "B1",
     "format": "scenario-question",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A business analyst creates a complex Validation Rule on Opportunities to enforce closing requirements. Which two formula functions are commonly used in Validation Rules to detect if a field's value has been modified or to retrieve its previous value? (Choose two.)",
-    "questionTextDe": "Welche zwei Formelfunktionen werden in Validierungsregeln häufig verwendet, um festzustellen, ob der Wert eines Feldes geändert wurde oder um dessen vorherigen Wert abzurufen? (Wählen Sie zwei.)",
+    "questionText": "A company stores rented devices in a custom object. A device can be linked to an Account, but it must also exist without one. The administrator adds an optional lookup relationship. Which two statements are correct? (Choose two.)",
+    "questionTextDe": "Ein Unternehmen speichert Mietgeräte in einem Custom Object. Ein Gerät kann mit einem Account verknüpft sein, muss aber auch ohne Account bestehen können. Es wird eine optionale Lookup-Beziehung angelegt. Welche zwei Aussagen stimmen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "ISCHANGED(field)",
+        "text": "A device can be saved without a linked Account",
         "correct": true,
-        "explanation": ""
+        "explanation": "Das Lookup-Feld ist optional und darf leer bleiben."
       },
       {
         "id": "b",
-        "text": "PRIORVALUE(field)",
+        "text": "A device has its own record owner",
         "correct": true,
-        "explanation": ""
+        "explanation": "Bei einer Lookup-Beziehung behält jeder Datensatz einen eigenen Besitzer."
       },
       {
         "id": "c",
-        "text": "ENCRYPT_FIELD_VALUE()",
+        "text": "A device is always deleted together with its Account",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das gilt für Master-Detail. Bei einem optionalen Lookup bleibt das Gerät normalerweise bestehen."
       },
       {
         "id": "d",
-        "text": "VLOOKUP_ALL_ROWS()",
+        "text": "A device always inherits access from its Account",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auch das ist typisch für Master-Detail, nicht für Lookup."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"detect if a field's value has been modified\", \"retrieve its previous value\". Distraktoren: VLOOKUP_ALL_ROWS und ENCRYPT_FIELD_VALUE sind keine existierenden Validierungsfunktionen."
+      "'must also exist without one' und 'optional' sprechen für eine lockere Verknüpfung.",
+      "'always' in den falschen Antworten beschreibt die enge Bindung bei Master-Detail."
     ],
-    "germanExplanation": "ISCHANGED() prüft, ob sich der Wert eines Feldes während des Speichervorgangs gegenüber dem vorherigen Zustand geändert hat. PRIORVALUE() gibt den Wert zurück, den das Feld unmittelbar vor der Bearbeitung besaß.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Useful Validation Formulas: ISCHANGED and PRIORVALUE."
+    "germanExplanation": "Lookup verbindet zwei Objekte locker: Beide Datensätze können allein bestehen. Bei Master-Detail hängt der Detail-Datensatz fest am Master und wird mit ihm gelöscht.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Object Relationships Overview."
   },
   {
     "id": "fnd-new-054",
@@ -12934,25 +12937,25 @@
         "id": "a",
         "text": "Custom Long Text Area",
         "correct": true,
-        "explanation": ""
+        "explanation": "Freitext hat keine festen Werte, nach denen gefiltert werden könnte."
       },
       {
         "id": "b",
         "text": "Multi-Select Picklist",
         "correct": true,
-        "explanation": ""
+        "explanation": "Eine Mehrfachauswahl kann abhängig sein, aber nicht selbst steuern."
       },
       {
         "id": "c",
         "text": "Standard Picklist",
         "correct": false,
-        "explanation": ""
+        "explanation": "Eine Standard-Auswahlliste darf steuerndes Feld sein und ist deshalb hier falsch."
       },
       {
         "id": "d",
         "text": "Standard Checkbox",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auch eine Checkbox darf steuerndes Feld sein und ist deshalb hier falsch."
       }
     ],
     "signalWordAnalysis": [
@@ -12978,25 +12981,25 @@
         "id": "a",
         "text": "Summary Report with row grouping only",
         "correct": false,
-        "explanation": ""
+        "explanation": "Hier wird nur nach Zeilen gruppiert, nicht zusätzlich nach Spalten."
       },
       {
         "id": "b",
         "text": "Tabular Report (flat list without groupings)",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein tabellarischer Bericht ist eine einfache Liste ohne Gruppen."
       },
       {
         "id": "c",
         "text": "Matrix Report (groupings across both rows and columns)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Matrix gruppiert gleichzeitig nach Zeilen und Spalten."
       },
       {
         "id": "d",
         "text": "Joined Report with disconnected data blocks",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Joined Report stellt mehrere Blöcke nebeneinander, bildet aber keine einzelne Kreuztabelle."
       }
     ],
     "signalWordAnalysis": [
@@ -13023,25 +13026,25 @@
         "id": "a",
         "text": "Remove grouping and display detail rows only",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ohne Gruppierung gibt es keine Zwischensummen je Phase."
       },
       {
         "id": "b",
         "text": "Use the My Opportunities report scope",
         "correct": true,
-        "explanation": ""
+        "explanation": "Dieser Umfang zeigt nur die eigenen Opportunities."
       },
       {
         "id": "c",
         "text": "Use the All Opportunities scope",
         "correct": false,
-        "explanation": ""
+        "explanation": "So erscheinen auch freigegebene Opportunities anderer Personen."
       },
       {
         "id": "d",
         "text": "Group report rows by Stage",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Gruppierung nach Stage erzeugt die gewünschten Zwischensummen."
       }
     ],
     "signalWordAnalysis": [
@@ -13068,25 +13071,25 @@
         "id": "a",
         "text": "Explicit start and end dates",
         "correct": true,
-        "explanation": ""
+        "explanation": "Feste Datumsgrenzen bleiben auch im nächsten Quartal gleich."
       },
       {
         "id": "b",
         "text": "THIS QUARTER",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieser Filter meint immer das gerade laufende Quartal."
       },
       {
         "id": "c",
         "text": "THIS FISCAL QUARTER based on settings",
         "correct": false,
-        "explanation": ""
+        "explanation": "Auch das Geschäftsquartal wandert mit der Zeit mit."
       },
       {
         "id": "d",
         "text": "LAST QUARTER",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dieser Filter zeigt im nächsten Quartal einen anderen Zeitraum."
       }
     ],
     "signalWordAnalysis": [
@@ -13111,25 +13114,25 @@
         "id": "a",
         "text": "Summary Formulas can be converted into permanent custom database fields automatically",
         "correct": false,
-        "explanation": ""
+        "explanation": "Summary Formulas gelten nur im Bericht und werden nicht zu Feldern am Objekt."
       },
       {
         "id": "b",
         "text": "A report can contain only one Row-Level Formula, and it evaluates for every individual record row",
         "correct": true,
-        "explanation": ""
+        "explanation": "Pro Bericht ist eine Row-Level Formula möglich. Sie rechnet für jede einzelne Zeile."
       },
       {
         "id": "c",
         "text": "Summary Formulas require at least one grouping in the report and calculate metrics at summary and subtotals levels",
         "correct": true,
-        "explanation": ""
+        "explanation": "Sie rechnen mit zusammengefassten Werten und brauchen deshalb eine Gruppierung."
       },
       {
         "id": "d",
         "text": "Row-Level Formulas can reference fields across up to 10 unrelated custom objects simultaneously",
         "correct": false,
-        "explanation": ""
+        "explanation": "Sie nutzen nur Felder aus dem Berichtstyp, nicht aus beliebigen Objekten."
       }
     ],
     "signalWordAnalysis": [
@@ -13156,25 +13159,25 @@
         "id": "a",
         "text": "Supported Lightning dashboards allow up to five dashboard filters",
         "correct": true,
-        "explanation": ""
+        "explanation": "Ein Lightning-Dashboard kann bis zu fünf Filter haben."
       },
       {
         "id": "b",
         "text": "Only Delegated Administrators can use dashboard filters",
         "correct": false,
-        "explanation": ""
+        "explanation": "Dashboard-Filter sind nicht auf delegierte Administratoren beschränkt."
       },
       {
         "id": "c",
         "text": "A filter can apply to compatible components without rewriting source reports",
         "correct": true,
-        "explanation": ""
+        "explanation": "Der Filter ändert nur die Ansicht der passenden Komponenten."
       },
       {
         "id": "d",
         "text": "A filter permanently rewrites the source report",
         "correct": false,
-        "explanation": ""
+        "explanation": "Der Quellbericht bleibt unverändert."
       }
     ],
     "signalWordAnalysis": [
@@ -13200,25 +13203,25 @@
         "id": "a",
         "text": "Lightning Line Chart Component",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Liniendiagramm zeigt Entwicklungen über die Zeit."
       },
       {
         "id": "b",
         "text": "Metric Component",
         "correct": true,
-        "explanation": ""
+        "explanation": "Die Metric-Komponente zeigt genau eine Kennzahl groß an."
       },
       {
         "id": "c",
         "text": "Scatter Plot Component",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Streudiagramm zeigt den Zusammenhang zwischen Werten."
       },
       {
         "id": "d",
         "text": "Funnel Component",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Trichter zeigt Anteile je Phase, nicht eine einzelne Zahl."
       }
     ],
     "signalWordAnalysis": [
@@ -13245,25 +13248,25 @@
         "id": "a",
         "text": "Custom Workflow Field Update Alert",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ändert Felder oder meldet Änderungen, verschickt aber keinen Bericht."
       },
       {
         "id": "b",
         "text": "Developer Console Scheduled Cron Trigger",
         "correct": false,
-        "explanation": ""
+        "explanation": "Das ist ein Werkzeug für Entwickler und hier nicht nötig."
       },
       {
         "id": "c",
         "text": "Export Details via CSV Bulk API",
         "correct": false,
-        "explanation": ""
+        "explanation": "Ein Export erzeugt eine Datei und verschickt nicht regelmäßig E-Mails."
       },
       {
         "id": "d",
         "text": "Report Subscription (Subscribe button)",
         "correct": true,
-        "explanation": ""
+        "explanation": "Über „Subscribe“ legst du Tag und Uhrzeit für den Versand fest."
       }
     ],
     "signalWordAnalysis": [
@@ -13290,25 +13293,25 @@
         "id": "a",
         "text": "Viewer for report consumers",
         "correct": true,
-        "explanation": ""
+        "explanation": "Viewer können Berichte ansehen und ausführen, aber nicht ändern."
       },
       {
         "id": "b",
         "text": "Editor for users prohibited from editing",
         "correct": false,
-        "explanation": ""
+        "explanation": "Editor erlaubt das Bearbeiten, also genau das Gegenteil."
       },
       {
         "id": "c",
         "text": "Viewer for the group that must change sharing",
         "correct": false,
-        "explanation": ""
+        "explanation": "Viewer dürfen die Freigabe des Ordners nicht ändern."
       },
       {
         "id": "d",
         "text": "Manager for the group that controls folder sharing",
         "correct": true,
-        "explanation": ""
+        "explanation": "Manager dürfen auch festlegen, wer Zugriff auf den Ordner hat."
       }
     ],
     "signalWordAnalysis": [
@@ -13504,15 +13507,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Speed",
+        "text": "Innovation",
         "correct": false,
-        "explanation": "Geschwindigkeit gehört nicht zu den genannten Kernwerten."
+        "explanation": "Innovation ist ein Kernwert, steht aber nicht an erster Stelle."
       },
       {
         "id": "b",
-        "text": "Growth",
+        "text": "Customer Success",
         "correct": false,
-        "explanation": "Wachstum ist ein Geschäftsziel, aber kein genannter Kernwert."
+        "explanation": "Kundenerfolg ist ein Kernwert, steht aber nicht an erster Stelle."
       },
       {
         "id": "c",
@@ -13522,9 +13525,9 @@
       },
       {
         "id": "d",
-        "text": "Competition",
+        "text": "Equality",
         "correct": false,
-        "explanation": "Wettbewerb gehört nicht zu den genannten Kernwerten."
+        "explanation": "Gleichberechtigung ist ein Kernwert, steht aber nicht an erster Stelle."
       }
     ],
     "signalWordAnalysis": [
@@ -13683,9 +13686,9 @@
       },
       {
         "id": "b",
-        "text": "Repair the servers in Salesforce data centers",
+        "text": "Approve customer contracts for the sales team",
         "correct": false,
-        "explanation": "Den Betrieb der Infrastruktur übernimmt Salesforce, nicht der Kunde."
+        "explanation": "Verträge geben Vertriebsleitung oder Rechtsabteilung frei, nicht die Administration."
       },
       {
         "id": "c",
@@ -13720,9 +13723,9 @@
     "options": [
       {
         "id": "a",
-        "text": "Customers will no longer need any support",
+        "text": "Customer data no longer has to be checked for duplicates",
         "correct": false,
-        "explanation": "Ein CRM unterstützt den Service, macht ihn aber nicht überflüssig."
+        "explanation": "Auch in einem CRM entstehen Duplikate. Datenpflege bleibt nötig."
       },
       {
         "id": "b",
@@ -13732,9 +13735,9 @@
       },
       {
         "id": "c",
-        "text": "Every open deal will be closed automatically",
+        "text": "Sales reps no longer have to update their deals",
         "correct": false,
-        "explanation": "Ein CRM macht Deals sichtbar, garantiert aber keine Abschlüsse."
+        "explanation": "Ein CRM ist nur so aktuell wie die Daten, die das Team einträgt."
       },
       {
         "id": "d",
@@ -13978,15 +13981,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Delete the Contacts and create them again",
+        "text": "Import the new numbers with the Data Import Wizard",
         "correct": false,
-        "explanation": "Das kostet Zeit und kann verknüpfte Informationen entfernen."
+        "explanation": "Das geht, ist für wenige Kontakte aber umständlicher als die Bearbeitung in der Liste."
       },
       {
         "id": "b",
-        "text": "Export the list and email it to the administrator",
+        "text": "Change the owner of all Contacts in the list",
         "correct": false,
-        "explanation": "So ändert sich in Salesforce zunächst nichts."
+        "explanation": "Ein neuer Besitzer ändert keine Telefonnummern."
       },
       {
         "id": "c",
@@ -14242,15 +14245,15 @@
       },
       {
         "id": "b",
-        "text": "The private files of any coworker",
+        "text": "The field-level security settings of an object",
         "correct": false,
-        "explanation": "Der App Launcher umgeht keine Zugriffsrechte."
+        "explanation": "Feldsicherheit wird im Setup eingestellt, nicht über den App Launcher geöffnet."
       },
       {
         "id": "c",
-        "text": "The source code of the platform",
+        "text": "The page layout editor for the Contact object",
         "correct": false,
-        "explanation": "Der Quellcode der Plattform ist nicht einsehbar."
+        "explanation": "Seitenlayouts bearbeitest du im Object Manager."
       },
       {
         "id": "d",
@@ -14840,9 +14843,9 @@
     "options": [
       {
         "id": "a",
-        "text": "Delete six Cases so that both numbers match",
+        "text": "Add a second filter for open Cases to the dashboard",
         "correct": false,
-        "explanation": "Löschen verfälscht die Daten und behebt die Ursache nicht."
+        "explanation": "Die Filter stimmen bereits überein. Ein weiterer behebt den alten Stand nicht."
       },
       {
         "id": "b",
@@ -15449,21 +15452,21 @@
       },
       {
         "id": "b",
-        "text": "A customer's Account record",
+        "text": "The Trailblazer Community discussion groups",
         "correct": false,
-        "explanation": "Ein Account enthält Angaben zu einem Unternehmen."
+        "explanation": "Dort helfen sich Anwender gegenseitig. Die offizielle Dokumentation ist das nicht."
       },
       {
         "id": "c",
-        "text": "A post on a private travel blog",
+        "text": "An AgentExchange (formerly AppExchange) listing",
         "correct": false,
-        "explanation": "Ein privater Reiseblog ist keine verlässliche Produktquelle."
+        "explanation": "Ein Eintrag beschreibt eine App, nicht die Funktionen von Salesforce."
       },
       {
         "id": "d",
-        "text": "The user's own Chatter profile",
+        "text": "The Salesforce Trust website",
         "correct": false,
-        "explanation": "Ein Chatter-Profil zeigt Angaben zu einer Person."
+        "explanation": "Trust zeigt Verfügbarkeit und Wartungen, keine Produktdokumentation."
       }
     ],
     "signalWordAnalysis": [
@@ -15535,15 +15538,15 @@
       },
       {
         "id": "b",
-        "text": "Give every user full administrator rights",
+        "text": "Assign the app to all sales users on the first day",
         "correct": false,
-        "explanation": "Das vergrößert das Risiko erheblich."
+        "explanation": "Erst testen, dann schrittweise freigeben. So trifft ein Fehler nicht gleich alle."
       },
       {
         "id": "c",
-        "text": "Delete the current sales data to make space",
+        "text": "Install the app in production first and test it there",
         "correct": false,
-        "explanation": "Das führt zu Datenverlust und ist keine Vorbereitung."
+        "explanation": "Tests in der Produktivumgebung gefährden echte Daten und die tägliche Arbeit."
       },
       {
         "id": "d",
@@ -15714,9 +15717,9 @@
       },
       {
         "id": "c",
-        "text": "Rename one of the Accounts to \"Industry\"",
+        "text": "Create a second Industry field on the Account object",
         "correct": false,
-        "explanation": "Das verfälscht Daten und ergänzt keine Spalte."
+        "explanation": "Das Feld gibt es bereits. Es wird in der Liste nur noch nicht angezeigt."
       },
       {
         "id": "d",
@@ -16304,9 +16307,9 @@
     "options": [
       {
         "id": "a",
-        "text": "Delete both records and wait for the person to call",
+        "text": "Delete the older record without comparing the values",
         "correct": false,
-        "explanation": "So gehen alle Angaben verloren."
+        "explanation": "So können nützliche Angaben aus dem gelöschten Datensatz verloren gehen."
       },
       {
         "id": "b",
@@ -16360,15 +16363,15 @@
       },
       {
         "id": "c",
-        "text": "A record is similar to a file folder",
+        "text": "A record is similar to a whole spreadsheet file",
         "correct": false,
-        "explanation": "Ein Datensatz entspricht einer Zeile."
+        "explanation": "Ein Datensatz entspricht einer einzelnen Zeile, nicht der ganzen Datei."
       },
       {
         "id": "d",
-        "text": "A user is similar to an empty cell",
+        "text": "A page layout is similar to a single cell",
         "correct": false,
-        "explanation": "Ein Benutzer ist eine Person mit Zugang zur Org."
+        "explanation": "Ein Layout ordnet Felder auf der Seite an. Eine Zelle entspricht einem einzelnen Feldwert."
       }
     ],
     "signalWordAnalysis": [
@@ -16434,9 +16437,9 @@
     "options": [
       {
         "id": "a",
-        "text": "A bigger page layout",
+        "text": "A dashboard filter",
         "correct": false,
-        "explanation": "Ein Seitenlayout beeinflusst keine Gruppen im Bericht."
+        "explanation": "Ein Dashboard-Filter schränkt Daten ein, bildet aber keine Gruppen im Bericht."
       },
       {
         "id": "b",

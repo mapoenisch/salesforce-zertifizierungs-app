@@ -4711,25 +4711,25 @@
             "id": "a",
             "text": "1 AND 2 AND 3",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Case kann nicht gleichzeitig High und Critical sein. Das Ergebnis wäre leer."
           },
           {
             "id": "b",
             "text": "(1 AND 3) OR 2",
             "correct": false,
-            "explanation": ""
+            "explanation": "So kämen Critical-Cases aus allen Regionen dazu."
           },
           {
             "id": "c",
             "text": "(1 OR 2) AND 3",
             "correct": true,
-            "explanation": ""
+            "explanation": "Eine der beiden Prioritäten muss passen, und EMEA gilt immer."
           },
           {
             "id": "d",
             "text": "1 OR (2 AND 3)",
             "correct": false,
-            "explanation": ""
+            "explanation": "So kämen High-Cases aus allen Regionen dazu."
           }
         ],
         "difficulty": "hard"
@@ -4744,25 +4744,25 @@
             "id": "a",
             "text": "Group by Case Owner",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Gruppierung liefert die Anzahl je Bearbeiter."
           },
           {
             "id": "b",
             "text": "Sort by owner with no grouping",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sortieren zählt nichts."
           },
           {
             "id": "c",
             "text": "Use conditional highlighting instead of an email subscription",
             "correct": false,
-            "explanation": ""
+            "explanation": "Farben im Bericht verschicken keine E-Mail."
           },
           {
             "id": "d",
             "text": "Set a weekly subscription with Record Count ≥ 40",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Bedingung sorgt dafür, dass die E-Mail erst ab 40 Cases kommt."
           }
         ],
         "difficulty": "hard"
@@ -4777,25 +4777,25 @@
             "id": "a",
             "text": "Hide Detail Rows and retain Grand Total",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Einzelzeilen verschwinden, die Gesamtsumme bleibt sichtbar."
           },
           {
             "id": "b",
             "text": "Switch the date range to All Time",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein größerer Zeitraum ändert die Ergebnisse und macht die Liste länger."
           },
           {
             "id": "c",
             "text": "Hide Grand Total and sort by priority",
             "correct": false,
-            "explanation": ""
+            "explanation": "So wäre gerade die gesuchte Summe weg."
           },
           {
             "id": "d",
             "text": "Remove the report filters",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ohne Filter zählt der Bericht die falschen Cases."
           }
         ],
         "difficulty": "medium"
@@ -4833,25 +4833,25 @@
             "id": "a",
             "text": "Ensure none of the reviewers’ assignments grants field read access to Risk Notes",
             "correct": true,
-            "explanation": ""
+            "explanation": "Rechte addieren sich. Deshalb darf keine Zuweisung das Feld freigeben."
           },
           {
             "id": "b",
             "text": "Remove Risk Notes from the page layout only",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das Feld bliebe zum Beispiel in Berichten sichtbar."
           },
           {
             "id": "c",
             "text": "Make Inspection public read-only",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dann wären alle Inspektionen lesbar, nicht nur die passenden."
           },
           {
             "id": "d",
             "text": "Share qualifying records read-only with the reviewer group using criteria-based sharing",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Regel gibt nur Datensätze frei, die das Kriterium erfüllen."
           }
         ],
         "difficulty": "hard"
@@ -4866,25 +4866,25 @@
             "id": "a",
             "text": "Sharing rules grant access to all fields",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sharing Rules geben Datensätze frei, keine Felder."
           },
           {
             "id": "b",
             "text": "Field permissions affect only page layouts",
             "correct": false,
-            "explanation": ""
+            "explanation": "Feldrechte gelten überall, nicht nur im Layout."
           },
           {
             "id": "c",
             "text": "The newest set replaces every old assignment",
             "correct": false,
-            "explanation": ""
+            "explanation": "Neue Zuweisungen ersetzen ältere nicht. Alle gelten gemeinsam."
           },
           {
             "id": "d",
             "text": "The existing grant still applies",
             "correct": true,
-            "explanation": ""
+            "explanation": "Permission Sets fügen Rechte hinzu, nehmen aber keine weg."
           }
         ],
         "difficulty": "hard"
@@ -4899,25 +4899,25 @@
             "id": "a",
             "text": "Login History",
             "correct": false,
-            "explanation": ""
+            "explanation": "Hier stehen Anmeldungen, keine Konfigurationsänderungen."
           },
           {
             "id": "b",
             "text": "Setup Audit Trail",
             "correct": true,
-            "explanation": ""
+            "explanation": "Hier siehst du, wer wann etwas im Setup geändert hat."
           },
           {
             "id": "c",
             "text": "Session Management",
             "correct": false,
-            "explanation": ""
+            "explanation": "Hier verwaltest du aktive Sitzungen."
           },
           {
             "id": "d",
             "text": "Field History Tracking",
             "correct": false,
-            "explanation": ""
+            "explanation": "Hier stehen Änderungen an Datensätzen, nicht im Setup."
           }
         ],
         "difficulty": "medium"
@@ -4953,25 +4953,25 @@
             "id": "a",
             "text": "A cross-object formula referencing the asset category",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Formel liest die Kategorie direkt am Asset und bleibt aktuell."
           },
           {
             "id": "b",
             "text": "A one-time text import that copies the category into each request",
             "correct": false,
-            "explanation": ""
+            "explanation": "Eine Kopie veraltet, sobald sich die Kategorie ändert."
           },
           {
             "id": "c",
             "text": "An auto-number field",
             "correct": false,
-            "explanation": ""
+            "explanation": "Auto Number vergibt nur fortlaufende Nummern."
           },
           {
             "id": "d",
             "text": "A roll-up summary that counts the requests for every single asset",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Rollup zählt Datensätze, zeigt aber keine Kategorie an."
           }
         ],
         "difficulty": "hard"
@@ -4986,25 +4986,25 @@
             "id": "a",
             "text": "Enable field history tracking",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Historie protokolliert Änderungen und blendet nichts ein."
           },
           {
             "id": "b",
             "text": "Set the new page as the organization-wide default",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dann bekämen alle Apps die neue Seite."
           },
           {
             "id": "c",
             "text": "Filter component visibility by Status = Exception",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Bereich erscheint nur beim Status Exception."
           },
           {
             "id": "d",
             "text": "Activate the page for the Operations app",
             "correct": true,
-            "explanation": ""
+            "explanation": "So nutzt nur die Operations-App die neue Seite."
           }
         ],
         "difficulty": "hard"
@@ -5019,25 +5019,25 @@
             "id": "a",
             "text": "Removing the field from the compact layout",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das ändert nur den Seitenkopf."
           },
           {
             "id": "b",
             "text": "Using a read-only layout",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das Feld bleibt lesbar, auch in Berichten."
           },
           {
             "id": "c",
             "text": "Field-Level Security",
             "correct": true,
-            "explanation": ""
+            "explanation": "Feldsicherheit gilt überall, auch in Berichten."
           },
           {
             "id": "d",
             "text": "Hiding a Lightning component",
             "correct": false,
-            "explanation": ""
+            "explanation": "Eine ausgeblendete Komponente schützt das Feld nicht."
           }
         ],
         "difficulty": "hard"
@@ -5074,25 +5074,25 @@
             "id": "a",
             "text": "A nightly scheduled flow",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein nächtlicher Lauf kommt zu spät."
           },
           {
             "id": "b",
             "text": "An after-save flow that saves it again",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das funktioniert, speichert aber unnötig ein zweites Mal."
           },
           {
             "id": "c",
             "text": "Before-save Fast Field Updates",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Wert wird noch im selben Speichervorgang gesetzt."
           },
           {
             "id": "d",
             "text": "A manually launched screen flow",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Screen Flow startet nicht von selbst beim Speichern."
           }
         ],
         "difficulty": "hard"
@@ -5107,25 +5107,25 @@
             "id": "a",
             "text": "Run on update only when the record newly meets Status = Failed",
             "correct": true,
-            "explanation": ""
+            "explanation": "So startet der Flow nur beim Wechsel auf Failed."
           },
           {
             "id": "b",
             "text": "Run on every edit while Failed",
             "correct": false,
-            "explanation": ""
+            "explanation": "So entstünde bei jeder Bearbeitung eine weitere Aufgabe."
           },
           {
             "id": "c",
             "text": "Use before-save Assignment to insert the task",
             "correct": false,
-            "explanation": ""
+            "explanation": "Vor dem Speichern lassen sich keine anderen Datensätze anlegen."
           },
           {
             "id": "d",
             "text": "Use after-save Create Records for the task",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Aufgabe ist ein eigener Datensatz und entsteht nach dem Speichern."
           }
         ],
         "difficulty": "hard"
@@ -5140,25 +5140,25 @@
             "id": "a",
             "text": "Passed to Failed versus a comment-only edit on an already Failed inspection",
             "correct": true,
-            "explanation": ""
+            "explanation": "Ein Fall muss die Aufgabe auslösen, der andere darf es nicht."
           },
           {
             "id": "b",
             "text": "The unchanged record displayed on two different page layouts by two different users",
             "correct": false,
-            "explanation": ""
+            "explanation": "Layouts und Benutzer ändern nichts am Statuswechsel."
           },
           {
             "id": "c",
             "text": "Two separate Failed records that have identical names but different owners and dates",
             "correct": false,
-            "explanation": ""
+            "explanation": "Beide Datensätze zeigen denselben Fall, der Gegentest fehlt."
           },
           {
             "id": "d",
             "text": "Desktop versus mobile",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das Gerät spielt für die Startbedingung keine Rolle."
           }
         ],
         "difficulty": "hard"
@@ -5196,25 +5196,25 @@
             "id": "a",
             "text": "Create a duplicate Lead for every attendance",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das erzeugt Duplikate, statt die Teilnahme abzubilden."
           },
           {
             "id": "b",
             "text": "Store only the latest status on Contact",
             "correct": false,
-            "explanation": ""
+            "explanation": "So geht verloren, wer an früheren Terminen teilgenommen hat."
           },
           {
             "id": "c",
             "text": "Use a Campaign for each webinar",
             "correct": true,
-            "explanation": ""
+            "explanation": "Mit einer Kampagne je Webinar bleibt jede Teilnahme getrennt."
           },
           {
             "id": "d",
             "text": "Use Registered and Attended as Campaign Member Status values",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Status zeigt, wer nur angemeldet war und wer teilgenommen hat."
           }
         ],
         "difficulty": "hard"
@@ -5229,25 +5229,25 @@
             "id": "a",
             "text": "Lead Assignment Rules",
             "correct": false,
-            "explanation": ""
+            "explanation": "Diese Regeln verteilen Leads an den Vertrieb."
           },
           {
             "id": "b",
             "text": "Account Industry",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Branche beschreibt das Unternehmen, nicht die Personen."
           },
           {
             "id": "c",
             "text": "Campaign Member Status",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Status zeigt die Teilnahme, nicht die Rolle beim Kauf."
           },
           {
             "id": "d",
             "text": "Opportunity Contact Roles",
             "correct": true,
-            "explanation": ""
+            "explanation": "Hier ordnest du jedem Kontakt seine Rolle im Deal zu."
           }
         ],
         "difficulty": "medium"
@@ -5282,25 +5282,25 @@
             "id": "a",
             "text": "Lead Assignment Rule",
             "correct": false,
-            "explanation": ""
+            "explanation": "Diese Regel gilt für Leads, nicht für Cases."
           },
           {
             "id": "b",
             "text": "Case Assignment Rule",
             "correct": true,
-            "explanation": ""
+            "explanation": "Sie gibt neue Cases an die Hardware-Queue."
           },
           {
             "id": "c",
             "text": "Case Auto-Response Rule",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sie bestätigt den Eingang, leitet aber nichts weiter."
           },
           {
             "id": "d",
             "text": "Case Escalation Rule",
             "correct": true,
-            "explanation": ""
+            "explanation": "Sie greift, wenn ein Case zu lange offen bleibt."
           }
         ],
         "difficulty": "hard"
@@ -5315,25 +5315,25 @@
             "id": "a",
             "text": "Duplicate Rule",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sie sucht nach doppelten Datensätzen."
           },
           {
             "id": "b",
             "text": "Case Assignment Rule",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sie bestimmt nur den Besitzer des Case."
           },
           {
             "id": "c",
             "text": "Case Auto-Response Rule",
             "correct": true,
-            "explanation": ""
+            "explanation": "Sie schickt dem Kunden eine passende Vorlage."
           },
           {
             "id": "d",
             "text": "Case Escalation Rule",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sie greift erst nach Ablauf einer Frist."
           }
         ],
         "difficulty": "medium"
@@ -5369,25 +5369,25 @@
             "id": "a",
             "text": "Private",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Gruppe ist auffindbar, aber nur Mitglieder lesen die Beiträge."
           },
           {
             "id": "b",
             "text": "Public",
             "correct": false,
-            "explanation": ""
+            "explanation": "Hier könnten alle die Beiträge lesen."
           },
           {
             "id": "c",
             "text": "Unlisted",
             "correct": false,
-            "explanation": ""
+            "explanation": "Diese Gruppe wäre für andere gar nicht auffindbar."
           },
           {
             "id": "d",
             "text": "Broadcast-only as a visibility setting",
             "correct": false,
-            "explanation": ""
+            "explanation": "„Broadcast Only“ regelt das Posten, nicht die Sichtbarkeit."
           }
         ],
         "difficulty": "medium"
@@ -5402,25 +5402,25 @@
             "id": "a",
             "text": "Enable only Field History Tracking",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Historie erscheint in einer Liste, nicht im Feed."
           },
           {
             "id": "b",
             "text": "Select Priority as a tracked field",
             "correct": true,
-            "explanation": ""
+            "explanation": "Nur ausgewählte Felder erscheinen im Feed."
           },
           {
             "id": "c",
             "text": "Make the group Public",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Gruppe hat mit dem Feed am Case nichts zu tun."
           },
           {
             "id": "d",
             "text": "Enable Feed Tracking for Case",
             "correct": true,
-            "explanation": ""
+            "explanation": "Feed Tracking muss zuerst für das Objekt Case aktiv sein."
           }
         ],
         "difficulty": "hard"
@@ -5456,25 +5456,25 @@
             "id": "a",
             "text": "Test representative standard and exception requests in the builder preview",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Test zeigt, ob beide Fälle richtig behandelt werden."
           },
           {
             "id": "b",
             "text": "Add actions without updating instructions",
             "correct": false,
-            "explanation": ""
+            "explanation": "Mehr Aktionen ohne klare Anweisungen machen die Auswahl schwieriger."
           },
           {
             "id": "c",
             "text": "Grant Modify All Data",
             "correct": false,
-            "explanation": ""
+            "explanation": "Mehr Rechte verbessern die Auswahl nicht und sind ein Sicherheitsrisiko."
           },
           {
             "id": "d",
             "text": "Clarify instructions and action descriptions for both scenarios",
             "correct": true,
-            "explanation": ""
+            "explanation": "Klare Beschreibungen helfen dem Agenten, die richtige Aktion zu wählen."
           }
         ],
         "difficulty": "hard"
@@ -5489,25 +5489,25 @@
             "id": "a",
             "text": "Both requests use the same standard return action, only with a different wording of the reply",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dann wird die Ausnahme weiterhin falsch behandelt."
           },
           {
             "id": "b",
             "text": "Both requests receive an equally short automated reply and are closed without any further step",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Ausnahme müsste an einen Menschen gehen."
           },
           {
             "id": "c",
             "text": "A standard return uses the standard action and an exception is handed off without it",
             "correct": true,
-            "explanation": ""
+            "explanation": "Beide Fälle werden unterschiedlich und richtig behandelt."
           },
           {
             "id": "d",
             "text": "Exceptions work only with admin rights",
             "correct": false,
-            "explanation": ""
+            "explanation": "Rechte sagen nichts darüber, ob die Grenze erkannt wird."
           }
         ],
         "difficulty": "hard"
@@ -5543,25 +5543,25 @@
             "id": "a",
             "text": "Tableau for case ownership",
             "correct": false,
-            "explanation": ""
+            "explanation": "Tableau wertet Daten aus und bearbeitet keine Fälle."
           },
           {
             "id": "b",
             "text": "Agentforce Service (formerly Service Cloud) for cases",
             "correct": true,
-            "explanation": ""
+            "explanation": "Dieses Produkt ist für Kundenanfragen und Fälle gemacht."
           },
           {
             "id": "c",
             "text": "Agentforce Sales (formerly Sales Cloud) for deals",
             "correct": true,
-            "explanation": ""
+            "explanation": "Dieses Produkt ist für Verkaufschancen und Deals gemacht."
           },
           {
             "id": "d",
             "text": "Agentforce Marketing (formerly Marketing Cloud) for cases",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dieses Produkt plant Marketingkampagnen, keine Fallbearbeitung."
           }
         ],
         "difficulty": "medium"
@@ -5576,25 +5576,25 @@
             "id": "a",
             "text": "Trailhead modules and projects",
             "correct": true,
-            "explanation": ""
+            "explanation": "Trailhead bietet offizielle, angeleitete Übungen."
           },
           {
             "id": "b",
             "text": "Salesforce Trust",
             "correct": false,
-            "explanation": ""
+            "explanation": "Trust zeigt Verfügbarkeit und Wartungen."
           },
           {
             "id": "c",
             "text": "Setup Audit Trail",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Audit Trail protokolliert Änderungen im Setup."
           },
           {
             "id": "d",
             "text": "Credential Verification site",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dort prüfst du vorhandene Zertifikate, lernst aber nichts Neues."
           }
         ],
         "difficulty": "medium"
@@ -5609,25 +5609,25 @@
             "id": "a",
             "text": "The Trust site’s release and maintenance calendar",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Kalender zeigt Wartungen und Releases, keine Apps."
           },
           {
             "id": "b",
             "text": "Role Hierarchy",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Rollenhierarchie steuert den Zugriff auf Datensätze."
           },
           {
             "id": "c",
             "text": "Salesforce marketplace listings",
             "correct": true,
-            "explanation": ""
+            "explanation": "Im Marktplatz findest du fertige Pakete zum Installieren."
           },
           {
             "id": "d",
             "text": "Recycle Bin",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Papierkorb enthält gelöschte Datensätze."
           }
         ],
         "difficulty": "medium"
@@ -5663,25 +5663,25 @@
             "id": "a",
             "text": "Change the company default",
             "correct": false,
-            "explanation": ""
+            "explanation": "Das würde alle betreffen und wechselt keine App."
           },
           {
             "id": "b",
             "text": "Edit the Account layout",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Layout ändert die Seite, nicht die geöffnete App."
           },
           {
             "id": "c",
             "text": "Use the App Launcher",
             "correct": true,
-            "explanation": ""
+            "explanation": "Über den App Launcher wechselst du zu jeder verfügbaren App."
           },
           {
             "id": "d",
             "text": "Change her language",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Sprache ändert nur Beschriftungen."
           }
         ],
         "difficulty": "medium"
@@ -5696,25 +5696,25 @@
             "id": "a",
             "text": "Open the account’s Contacts related list",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Kontaktliste am Account zeigt alle verknüpften Personen."
           },
           {
             "id": "b",
             "text": "Search the account name using Global Search",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die globale Suche findet den Account über seinen Namen."
           },
           {
             "id": "c",
             "text": "Search Setup Quick Find for the customer",
             "correct": false,
-            "explanation": ""
+            "explanation": "Quick Find sucht nur Menüpunkte im Setup, keine Kunden."
           },
           {
             "id": "d",
             "text": "Change the navigation language",
             "correct": false,
-            "explanation": ""
+            "explanation": "Die Sprache hilft nicht beim Finden von Datensätzen."
           }
         ],
         "difficulty": "medium"
@@ -5729,25 +5729,25 @@
             "id": "a",
             "text": "The Related tab on the user’s own Account record",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Account ist ein Kundenunternehmen, kein Benutzerprofil."
           },
           {
             "id": "b",
             "text": "Personal Settings from the profile menu",
             "correct": true,
-            "explanation": ""
+            "explanation": "Dort ändert Lina die Zeitzone nur für sich selbst."
           },
           {
             "id": "c",
             "text": "The Company Information page in the Setup menu",
             "correct": false,
-            "explanation": ""
+            "explanation": "Diese Seite gilt für die ganze Org."
           },
           {
             "id": "d",
             "text": "App Manager",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der App Manager verwaltet Apps, keine persönlichen Einstellungen."
           }
         ],
         "difficulty": "medium"
@@ -5783,25 +5783,25 @@
             "id": "a",
             "text": "A Case for the company",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Case steht für eine Anfrage, nicht für ein Unternehmen."
           },
           {
             "id": "b",
             "text": "An Opportunity instead of a Contact",
             "correct": false,
-            "explanation": ""
+            "explanation": "Eine Opportunity steht für einen möglichen Verkauf, nicht für eine Person."
           },
           {
             "id": "c",
             "text": "A Contact linked to the Account",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Contact steht für die Ansprechperson und gehört zum Account."
           },
           {
             "id": "d",
             "text": "An Account for the company",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Account steht für das Unternehmen."
           }
         ],
         "difficulty": "medium"
@@ -5816,25 +5816,25 @@
             "id": "a",
             "text": "Case comments",
             "correct": false,
-            "explanation": ""
+            "explanation": "Kommentare gehören zu Kundenanfragen, nicht zu Verkäufen."
           },
           {
             "id": "b",
             "text": "A separate duplicate Contact record created for every sale",
             "correct": false,
-            "explanation": ""
+            "explanation": "So entstehen Duplikate, und der Verkauf wird trotzdem nicht abgebildet."
           },
           {
             "id": "c",
             "text": "A replacement Account record that is created again every year",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Account bleibt derselbe. Neue Verkäufe brauchen kein neues Unternehmen."
           },
           {
             "id": "d",
             "text": "Separate Opportunities linked to the same Account",
             "correct": true,
-            "explanation": ""
+            "explanation": "Ein Account kann mehrere Opportunities haben, eine je Verkauf oder Verlängerung."
           }
         ],
         "difficulty": "medium"
@@ -5849,25 +5849,25 @@
             "id": "a",
             "text": "A page layout section",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Layoutabschnitt ordnet Felder nur an."
           },
           {
             "id": "b",
             "text": "A Validation Rule",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Regel verhindert das Speichern, wenn der Betrag negativ ist."
           },
           {
             "id": "c",
             "text": "A report filter",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Filter blendet Daten im Bericht aus, verhindert aber keine Eingabe."
           },
           {
             "id": "d",
             "text": "A dashboard refresh",
             "correct": false,
-            "explanation": ""
+            "explanation": "Eine Aktualisierung zeigt neue Werte, prüft aber keine Eingaben."
           }
         ],
         "difficulty": "hard"
@@ -5905,25 +5905,25 @@
             "id": "a",
             "text": "Group rows by Opportunity Owner",
             "correct": true,
-            "explanation": ""
+            "explanation": "So entsteht eine Summe je Bearbeiter."
           },
           {
             "id": "b",
             "text": "Sort by Opportunity Name only",
             "correct": false,
-            "explanation": ""
+            "explanation": "Sortieren ändert nur die Reihenfolge und bildet keine Summen."
           },
           {
             "id": "c",
             "text": "Filter Close Date to the current quarter",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Filter begrenzt den Bericht auf das laufende Quartal."
           },
           {
             "id": "d",
             "text": "Duplicate the dashboard component",
             "correct": false,
-            "explanation": ""
+            "explanation": "Eine Kopie der Komponente ändert den Bericht nicht."
           }
         ],
         "difficulty": "hard"
@@ -5938,25 +5938,25 @@
             "id": "a",
             "text": "Change the Opportunity Record Type",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Datensatztyp hat nichts mit veralteten Summen zu tun."
           },
           {
             "id": "b",
             "text": "Recreate the source report",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der Bericht funktioniert. Nur das Dashboard zeigt einen älteren Stand."
           },
           {
             "id": "c",
             "text": "Export the dashboard as an image",
             "correct": false,
-            "explanation": ""
+            "explanation": "Ein Bild hält nur den alten Stand fest."
           },
           {
             "id": "d",
             "text": "Use Dashboard Refresh",
             "correct": true,
-            "explanation": ""
+            "explanation": "Die Aktualisierung lädt die neuesten Werte in das Dashboard."
           }
         ],
         "difficulty": "medium"
@@ -5971,25 +5971,25 @@
             "id": "a",
             "text": "The underlying report, if accessible",
             "correct": true,
-            "explanation": ""
+            "explanation": "Der Quellbericht listet die einzelnen Datensätze auf, sofern Zugriff besteht."
           },
           {
             "id": "b",
             "text": "The sharing settings of the dashboard folder",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dort steht nur, wer das Dashboard öffnen darf."
           },
           {
             "id": "c",
             "text": "App Launcher",
             "correct": false,
-            "explanation": ""
+            "explanation": "Der App Launcher öffnet Apps, zeigt aber nicht die Daten hinter einer Kennzahl."
           },
           {
             "id": "d",
             "text": "Dashboard Properties",
             "correct": false,
-            "explanation": ""
+            "explanation": "Dort änderst du Einstellungen des Dashboards, siehst aber keine Datensätze."
           }
         ],
         "difficulty": "medium"

@@ -63,6 +63,12 @@ test("Vokabeln, Definitionen, Fragen und Reading-Passagen sind strukturell volls
   }
 });
 
+test("Jede Antwortoption hat eine Begründung", () => {
+  const all = [...questions, ...readingPassages.flatMap((p) => p.questions || [])];
+  const missing = all.filter((q) => q.options.some((o) => !o.explanation?.trim())).map((q) => q.id);
+  assert.deepEqual(missing, [], `Fehlende Begründungen: ${missing.join(", ")}`);
+});
+
 test("Richtige Antworten sind über die Optionspositionen verteilt", () => {
   const all = [
     ...questions,

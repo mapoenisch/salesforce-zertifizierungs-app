@@ -17,7 +17,7 @@ test("Foundations-Fragen folgen der offiziellen Themengewichtung", () => {
 });
 
 test("Ergänzte Foundations-Fragen sind vollständig erklärt und übersetzt", () => {
-  assert.equal(added.length, 77);
+  assert.equal(added.length, 80);
   for (const q of added) {
     assert.ok(q.questionText && q.questionTextDe && q.germanExplanation && q.source, `Text fehlt bei ${q.id}`);
     assert.ok(q.signalWordAnalysis.length > 0, `Signalwörter fehlen bei ${q.id}`);
