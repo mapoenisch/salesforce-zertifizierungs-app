@@ -201,6 +201,13 @@ test("Planstatus verlangt alle Teilziele und zählt Nachholen nach Woche 12", ()
   assert.equal(complete.status, "completed");
 });
 
+test("Am Starttag ohne Soll meldet der Plan seinen Start statt einen erfüllten Plan", () => {
+  const week = [{ certification: "foundations", week: 1, newVocabTarget: 12, reviewsTarget: 10, readingExercisesTarget: 3 }];
+  const first = plan.computePlanStatus(week, [], "2026-12-22", "foundations", ["foundations"], new Date(2026, 11, 22));
+  assert.equal(first.status, "start");
+  assert.match(first.label, /startet heute/);
+});
+
 test("Vormerkung stellt den vorherigen Termin oder Datensatz wieder her", () => {
   const content = { id: "v-mark", certification: "foundations", examDomainId: "fnd-ecosystem", cefr: "B1" };
   const empty = sm2.emptyProgress(content, "vocabulary");

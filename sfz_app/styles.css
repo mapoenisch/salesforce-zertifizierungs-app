@@ -69,6 +69,20 @@ html[data-theme="light"] {
   box-sizing: border-box;
 }
 
+html {
+  /* Hält fokussierte Elemente unter der festen Kopfleiste und über der festen Fußleiste sichtbar. */
+  scroll-padding-block: 76px 88px;
+}
+
+a,
+button,
+input,
+select,
+summary,
+label {
+  touch-action: manipulation;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -125,7 +139,8 @@ select {
   outline-offset: 2px;
 }
 
-h1[tabindex="-1"]:focus {
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus {
   outline: none;
 }
 
@@ -135,6 +150,7 @@ h1[tabindex="-1"]:focus {
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
+  min-height: 61px;
   padding: 0.5rem 1.25rem;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
@@ -161,6 +177,9 @@ h1[tabindex="-1"]:focus {
 }
 
 .app-title {
+  /* Tippfläche von 44 px, ohne die Kopfleiste zu vergrößern */
+  padding-block: 0.875rem;
+  margin-block: -0.875rem;
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: -0.015em;
@@ -228,6 +247,9 @@ h1[tabindex="-1"]:focus {
 }
 
 .app-main {
+  /* Die Fußzeile startet unterhalb des Bildschirms und springt beim Laden nicht. */
+  min-height: calc(100vh - 61px);
+  min-height: calc(100dvh - 61px);
   max-width: 960px;
   margin: 0 auto;
   padding: clamp(12px, 3vw, 24px);
@@ -431,8 +453,7 @@ li,
 }
 
 .dashboard-hero-card {
-  border-block-start: 4px solid var(--accent);
-  border-radius: 0;
+  border-color: var(--accent);
   padding: clamp(16px, 3.8vw, 36px);
   margin-bottom: 1rem;
   box-shadow: none;
@@ -444,9 +465,6 @@ li,
   letter-spacing: -0.02em;
 }
 
-.dashboard-hero-card .hero-btn {
-  border-radius: 2px;
-}
 
 .dashboard-focus {
   display: flex;
@@ -763,6 +781,7 @@ li,
   max-width: 780px;
   max-height: 85vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .modal-ref-header {
@@ -1033,6 +1052,9 @@ li,
 }
 
 .dashboard-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text-muted);
   font-size: 0.9rem;
   text-underline-offset: 0.2em;
@@ -1086,10 +1108,9 @@ li,
 }
 
 .milestone {
-  background: var(--bg-elevated);
-  border: 1px solid var(--attention);
-  border-radius: 8px;
-  padding: 0.6rem 0.8rem;
+  max-width: 60ch;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
 .studio-celebration-card {
@@ -1246,6 +1267,32 @@ li,
   min-height: 44px;
 }
 
+.exam-actions .exam-cancel-btn {
+  margin-inline-start: auto;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--error);
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.exam-actions .exam-cancel-btn:hover {
+  color: var(--error-hover);
+}
+
+.confusable > p {
+  margin-bottom: 0.25rem;
+}
+
+.confusable ul {
+  max-width: 60ch;
+  margin: 0 0 1rem;
+  padding-inline-start: 1.2rem;
+}
+
 .quiz-setup-status:empty {
   margin: 0;
 }
@@ -1273,6 +1320,7 @@ li,
 }
 
 .exam-stats {
+  margin-bottom: 0.75rem;
   position: sticky;
   top: 62px;
   z-index: 18;
@@ -1291,9 +1339,6 @@ li,
   margin: 0;
 }
 
-.exam-stats .exam-stat-current {
-  font-weight: 700;
-}
 
 .exam-stats .exam-stat-answered {
   color: var(--text-muted);
@@ -1325,6 +1370,31 @@ li,
   margin: 0.45rem 0 0;
 }
 
+.exam-review-group > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.65rem 0;
+  font-weight: 600;
+}
+
+.exam-review-question {
+  display: block;
+  margin-top: 0.15rem;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exam-review[open] .exam-review-question {
+  display: none;
+}
+
+.active-path-banner + .studio-tabs {
+  margin-top: 1rem;
+}
+
 .exam-review summary {
   border-bottom: 1px solid var(--border);
 }
@@ -1343,9 +1413,7 @@ li,
 .exam-jump-summary {
   cursor: pointer;
   min-height: 44px;
-  display: flex;
-  align-items: center;
-  padding: 0.35rem 0;
+  padding: 0.65rem 0;
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--link);
@@ -1429,8 +1497,10 @@ li,
 .item-card p,
 .explanation-panel p,
 .glossary-card p,
+.practice-task p,
+.settings-goal-status,
 .card > p:not(.milestone) {
-  max-width: 68ch;
+  max-width: 60ch;
 }
 
 .exam-english-view ul li,
@@ -1587,6 +1657,14 @@ button[aria-disabled="true"] {
   max-width: 420px;
   width: 100%;
   box-shadow: var(--modal-shadow);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+@starting-style {
+  .modal-box {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 .modal-box p {
@@ -2168,6 +2246,7 @@ button[aria-disabled="true"] {
 
   .dashboard-footer-links .dashboard-footer-link {
     width: 100%;
+    justify-content: center;
     text-align: center;
   }
 }
@@ -2263,6 +2342,18 @@ button[aria-disabled="true"] {
   .weak-link-btn,
   .hero-btn {
     transition: none;
+  }
+  .modal-box {
+    transition: opacity 200ms var(--ease-out);
+  }
+  .primary-btn:active:not(:disabled),
+  .secondary-btn:active:not(:disabled),
+  .danger-btn:active:not(:disabled),
+  .option-btn:active:not(:disabled),
+  .confidence-btn:active,
+  .weak-link-btn:active,
+  .hero-btn:active {
+    transform: none;
   }
 }
 
@@ -2613,7 +2704,7 @@ mark.fall-signal-mark {
 }
 
 .practice-task {
-  border-top: 1px solid var(--border-color, rgba(127, 127, 127, 0.25));
+  border-top: 1px solid var(--border);
   padding: 0.85rem 0;
 }
 
@@ -2626,14 +2717,16 @@ mark.fall-signal-mark {
 }
 
 .practice-task-check {
+  min-height: 44px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-size: 0.9rem;
 }
 
-.practice-task-done {
-  opacity: 0.7;
+.practice-task-done > :is(h3, p) {
+  color: var(--text-muted);
 }
 
 .practice-task-done h3 {

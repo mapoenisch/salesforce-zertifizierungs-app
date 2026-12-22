@@ -37,7 +37,7 @@ Die App läuft mit HTML, CSS, JavaScript und statischen JSON-Dateien. Sie verwen
 
 ## Regressionstests
 
-Die 42 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
+Die 44 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
 
     npm test
     # bzw. node --test tests/*.test.mjs

@@ -147,3 +147,12 @@ test("Umbenannte Salesforce-Produkte stehen immer mit neuem und früherem Namen"
   }
   assert.deepEqual(problems, []);
 });
+
+test("Jede Verwechslungsgefahr erklärt den ähnlichen Begriff", async () => {
+  const { explainConfusables } = await import("../sfz_app/js/confusables.js");
+  for (const entry of vocabulary) {
+    const explained = explainConfusables(entry, vocabulary);
+    assert.equal(explained.length, entry.confusableTerms?.length || 0);
+    for (const { term, note } of explained) assert.ok(note, `${entry.id}: „${term}“ hat keine Erklärung`);
+  }
+});

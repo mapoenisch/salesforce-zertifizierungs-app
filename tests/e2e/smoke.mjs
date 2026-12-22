@@ -69,6 +69,29 @@ try {
   await page.waitForSelector(".item-card, .card", { timeout: 15000 });
   const learnText = await page.locator("#app").textContent();
   assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
+  assert.match(await page.title(), /^Lernen · /, "Der Tab-Titel nennt die geöffnete Ansicht nicht");
+
+  assert.match(await page.locator(".confusable li").first().textContent(), /^.+: .{10,}/,
+    "Verwechslungsgefahr nennt den Unterschied nicht");
+
+  // 3a) „Direkt abfragen“ führt über Antwort und Prüfen zur nächsten Aufgabe
+  const direct = page.locator("button", { hasText: "direkt abfragen" });
+  await direct.click();
+  await page.locator(".item-options .option-btn").first().click();
+  await page.locator(".item-card button", { hasText: "Prüfen" }).click();
+  await page.locator(".confidence-wrap .primary-btn").click({ timeout: 5000 });
+  await page.waitForSelector("text=/2 von \\d+/", { timeout: 5000 });
+
+  // 3b) Beim Laden springt das Layout nicht
+  await page.reload({ waitUntil: "networkidle" });
+  const shift = await page.evaluate(() => new Promise((resolve) => {
+    let sum = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) sum += entry.value;
+    }).observe({ type: "layout-shift", buffered: true });
+    setTimeout(() => resolve(sum), 300);
+  }));
+  assert.ok(shift < 0.1, `Layout springt beim Laden (${shift.toFixed(2)})`);
 
   // 4) Mini-Prüfung: alle Fragen beantworten und abgeben
   await page.locator("#nav a.nav-link", { hasText: "Üben & Testen" }).click();
@@ -105,8 +128,10 @@ try {
   assert.ok(await page.locator("button:has-text('Foundations starten')").isDisabled(), "Zweite Prüfung lässt sich parallel starten");
   await page.locator("button:has-text('Prüfung fortsetzen')").click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
-  assert.match(await page.locator(".exam-stat-answered").textContent(), /1 beantwortet/, "Antwort ging beim Neuladen verloren");
+  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 40 beantwortet/, "Antwort ging beim Neuladen verloren");
   await page.locator("button:has-text('Abgeben')").click();
+  assert.match(await page.locator(".modal-overlay .primary-btn").textContent(), /Weiterprüfen/,
+    "Bei offenen Fragen muss Weiterprüfen der betonte Knopf sein");
   await page.locator(".modal-overlay button", { hasText: "Jetzt abgeben" }).click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations ausgewertet')", { timeout: 15000 });
   const fullText = await page.locator("#app").textContent();

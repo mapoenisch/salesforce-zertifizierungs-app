@@ -151,8 +151,8 @@ Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und fre
 **Filteroptionen** im Üben-&-Testen-Modus sowie im Glossar. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
 
 - Zertifizierung (bei Lernpfad "Administrator inkl. Foundations": Beide / nur Foundations / nur Administrator)
-- Exam-Domain
-- CEFR-Level (B1 / B2 / beide)
+- Prüfungsthema
+- Englisch-Niveau (B1 / B2 / beide)
 - Übungsformat (Vokabel im Kontext / Definitions-Matching / Szenario-Frage / Reading-Passage)
 - Schwierigkeitsgrad (leicht / mittel / schwer)
 - Fehlerstatus (nur zuletzt falsch beantwortet / als "später wiederholen" markiert / nur neue, noch nicht bearbeitete Inhalte)
@@ -163,11 +163,11 @@ Durchsuchbares Nachschlagewerk aller Salesforce-Fachbegriffe. Zu jedem Begriff:
 
 - Englischer Fachbegriff und deutsche Erklärung.
 - Salesforce-Kontext und Beispielsatz.
-- CEFR-Level und Themenblock (Exam-Domain).
+- Englisch-Niveau und Prüfungsthema.
 - Häufige Verwechslungsbegriffe, sofern relevant.
 - Persönlicher Wiederholungsstatus (noch nicht gelernt / kennengelernt / muss erneut gelernt werden / später wiederholen / nächste Wiederholung am …).
 
-Filterbar nach Zertifizierung, Exam-Domain, CEFR-Level und per Freitextsuche.
+Filterbar nach Zertifizierung, Prüfungsthema, Englisch-Niveau und per Freitextsuche.
 
 ### Prüfungsenglisch
 
@@ -197,7 +197,7 @@ Ein Hinweistext macht an mehreren Stellen deutlich: Die Fortschrittsanzeige ist 
 
 ### Einstellungen
 
-- Darstellung: Dark Mode / Light Mode.
+- Darstellung: helles oder dunkles Design; beim ersten Start gilt die Einstellung deines Geräts.
 - Lernpfad wechseln (Foundations / Administrator / Administrator inkl. Foundations) — Fortschritt bleibt erhalten.
 - Tagesziel und Startdatum anpassen. Die App schätzt die Dauer einer Lernrunde anhand der ausgewählten Aufgaben. Du kannst danach freiwillig weiterlernen.
 - Lernstand als JSON exportieren oder importieren (siehe Abschnitt 1, "Lernstand sichern").

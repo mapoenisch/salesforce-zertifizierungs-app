@@ -2,7 +2,7 @@
 
 import { state, saveSettings } from "../state.js";
 import { exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
-import { el, clear, confirmDialog, isCalendarDate } from "../utils.js";
+import { applyTheme, el, clear, confirmDialog, isCalendarDate } from "../utils.js";
 
 export async function render(container, ctx) {
   clear(container);
@@ -11,12 +11,12 @@ export async function render(container, ctx) {
   // Theme
   const themeCard = el("div", { class: "card" });
   themeCard.appendChild(el("h2", { text: "Darstellung" }));
-  const themeToggle = el("button", { class: "secondary-btn", text: state.settings.theme === "dark" ? "Zu Light Mode wechseln" : "Zu Dark Mode wechseln", attrs: { type: "button" } });
+  const themeToggle = el("button", { class: "secondary-btn", text: state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln", attrs: { type: "button" } });
   themeToggle.addEventListener("click", () => {
     const next = state.settings.theme === "dark" ? "light" : "dark";
     saveSettings({ theme: next });
-    document.documentElement.dataset.theme = next;
-    themeToggle.textContent = next === "dark" ? "Zu Light Mode wechseln" : "Zu Dark Mode wechseln";
+    applyTheme(next);
+    themeToggle.textContent = next === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln";
   });
   themeCard.appendChild(themeToggle);
   container.appendChild(themeCard);
@@ -69,7 +69,7 @@ export async function render(container, ctx) {
 
   const minutesLabel = el("label", { class: "filter-field" });
   minutesLabel.appendChild(el("span", { text: "Tagesziel (Minuten)" }));
-  const minutesInput = el("input", { attrs: { type: "number", min: "5", max: "120", value: String(state.settings.dailySessionMinutesTarget) } });
+  const minutesInput = el("input", { attrs: { type: "number", name: "dailyMinutes", autocomplete: "off", inputmode: "numeric", min: "5", max: "120", value: String(state.settings.dailySessionMinutesTarget) } });
   minutesInput.addEventListener("change", () => {
     const minutes = minutesInput.valueAsNumber;
     if (Number.isInteger(minutes) && minutes >= 5 && minutes <= 120) {
@@ -89,7 +89,7 @@ export async function render(container, ctx) {
 
   const startLabel = el("label", { class: "filter-field" });
   startLabel.appendChild(el("span", { text: "Startdatum der 12-Wochen-Planung" }));
-  const startInput = el("input", { attrs: { type: "date", value: state.settings.startDate } });
+  const startInput = el("input", { attrs: { type: "date", name: "startDate", autocomplete: "off", value: state.settings.startDate } });
   startInput.addEventListener("change", () => {
     if (isCalendarDate(startInput.value)) {
       saveSettings({ startDate: startInput.value });
@@ -172,8 +172,8 @@ export async function render(container, ctx) {
       if (!confirmed || ctx.signal.aborted) return;
       importBtn.setAttribute("aria-disabled", "true");
       const { settingsSaved, draftsCleared } = await restoreBackup(backup);
-      document.documentElement.dataset.theme = state.settings.theme;
-      themeToggle.textContent = state.settings.theme === "dark" ? "Zu Light Mode wechseln" : "Zu Dark Mode wechseln";
+      applyTheme(state.settings.theme);
+      themeToggle.textContent = state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln";
       pathSelect.value = state.settings.certificationPath;
       minutesInput.value = state.settings.dailySessionMinutesTarget;
       startInput.value = state.settings.startDate;

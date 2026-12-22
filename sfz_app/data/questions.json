@@ -27,7 +27,7 @@
         "id": "c",
         "text": "A duplicate rule set to 'Block'.",
         "correct": false,
-        "explanation": "Würde das Speichern verhindern statt nur zu warnen — widerspricht der Anforderung."
+        "explanation": "Würde das Speichern verhindern statt nur zu warnen – widerspricht der Anforderung."
       },
       {
         "id": "d",
@@ -59,7 +59,7 @@
         "id": "b",
         "text": "The report type does not support filters at all.",
         "correct": false,
-        "explanation": "Report Types unterstützen sehr wohl Filter — das ist nicht die Ursache."
+        "explanation": "Report Types unterstützen sehr wohl Filter – das ist nicht die Ursache."
       },
       {
         "id": "a",
@@ -151,7 +151,7 @@
         "id": "c",
         "text": "Change the organization-wide default for the custom object to Public Read/Write.",
         "correct": false,
-        "explanation": "Würde den Zugriff für die gesamte Organisation öffnen, nicht nur für die betroffene Gruppe — unnötig weitreichend."
+        "explanation": "Würde den Zugriff für die gesamte Organisation öffnen, nicht nur für die betroffene Gruppe – unnötig weitreichend."
       },
       {
         "id": "d",
@@ -632,7 +632,7 @@
         "id": "c",
         "text": "A public group containing all Tier 2 agents.",
         "correct": false,
-        "explanation": "Eine Gruppe allein routet keine Cases automatisch — es fehlt die Zuweisungsregel."
+        "explanation": "Eine Gruppe allein routet keine Cases automatisch – es fehlt die Zuweisungsregel."
       },
       {
         "id": "d",
@@ -816,7 +816,7 @@
     "signalWordAnalysis": [
       "'cannot see or act on records the underlying user should not have access to' verweist direkt auf Sicherheit/Berechtigungsprüfung."
     ],
-    "germanExplanation": "Agentforce-Agenten handeln im Rahmen der Berechtigungen des zugrundeliegenden Nutzers/Kontexts — diese Sicherheitsprüfung ist vor dem Rollout Pflicht.",
+    "germanExplanation": "Agentforce-Agenten handeln im Rahmen der Berechtigungen des zugrundeliegenden Nutzers/Kontexts – diese Sicherheitsprüfung ist vor dem Rollout Pflicht.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -956,7 +956,7 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Someone who mainly configures Salesforce declaratively — setting up flows, security, and reports without writing code — is usually working in which role?",
+    "questionText": "Someone who mainly configures Salesforce declaratively – setting up flows, security, and reports without writing code – is usually working in which role?",
     "questionTextDe": "Jemand, der Salesforce hauptsächlich deklarativ konfiguriert – also Flows, Sicherheit und Berichte einrichtet, ohne Code zu schreiben – arbeitet üblicherweise in welcher Rolle?",
     "type": "single-choice",
     "options": [
@@ -1136,7 +1136,7 @@
         "id": "b",
         "text": "Lead and Case",
         "correct": false,
-        "explanation": "Lead ist ein potenzieller Interessent, Case eine Support-Anfrage — beides passt nicht zur Beschreibung."
+        "explanation": "Lead ist ein potenzieller Interessent, Case eine Support-Anfrage – beides passt nicht zur Beschreibung."
       },
       {
         "id": "a",
@@ -1148,7 +1148,7 @@
         "id": "c",
         "text": "Opportunity and Campaign",
         "correct": false,
-        "explanation": "Opportunity ist ein Geschäft, Campaign eine Marketingaktivität — nicht Firma/Person."
+        "explanation": "Opportunity ist ein Geschäft, Campaign eine Marketingaktivität – nicht Firma/Person."
       },
       {
         "id": "d",
@@ -1271,7 +1271,7 @@
         "id": "b",
         "text": "Report (visual overview) and dashboard (underlying data table).",
         "correct": false,
-        "explanation": "Vertauscht die beiden Begriffe — ein Dashboard ist die Grafik, der Report die Tabelle."
+        "explanation": "Vertauscht die beiden Begriffe – ein Dashboard ist die Grafik, der Report die Tabelle."
       },
       {
         "id": "c",
@@ -1351,7 +1351,7 @@
         "id": "b",
         "text": "Multi-Tenancy",
         "correct": false,
-        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen — ein Architekturprinzip, nicht das Nutzungsmodell selbst."
+        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen – ein Architekturprinzip, nicht das Nutzungsmodell selbst."
       },
       {
         "id": "c",
@@ -1375,7 +1375,7 @@
     "signalWordAnalysis": [
       "'access from any browser without installing' und 'handles all server maintenance' sind klassische SaaS-Merkmale."
     ],
-    "germanExplanation": "SaaS steht für Software as a Service — Nutzung über den Browser, Wartung übernimmt der Anbieter.",
+    "germanExplanation": "SaaS steht für Software as a Service – Nutzung über den Browser, Wartung übernimmt der Anbieter.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -1480,25 +1480,25 @@
         "id": "b",
         "text": "Lead and Opportunity",
         "correct": false,
-        "explanation": "Leads sind unqualifizierte Interessenten, Opportunities laufende Verkaufschancen — kein Unternehmen-Personen-Paar."
+        "explanation": "Leads sind unqualifizierte Interessenten, Opportunities laufende Verkaufschancen – kein Unternehmen-Personen-Paar."
       },
       {
         "id": "a",
         "text": "Account and Contact",
         "correct": true,
-        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten — beide sind über eine Lookup-Beziehung verbunden."
+        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten – beide sind über eine Lookup-Beziehung verbunden."
       },
       {
         "id": "c",
         "text": "Case and Queue",
         "correct": false,
-        "explanation": "Ein Case ist ein Supportvorgang, eine Queue eine Warteschlange für Zuweisungen — kein passendes Datenmodell-Paar."
+        "explanation": "Ein Case ist ein Supportvorgang, eine Queue eine Warteschlange für Zuweisungen – kein passendes Datenmodell-Paar."
       },
       {
         "id": "d",
         "text": "Campaign and Report",
         "correct": false,
-        "explanation": "Eine Campaign ist eine Marketingaktion, ein Report eine Datenauswertung — kein passendes Paar."
+        "explanation": "Eine Campaign ist eine Marketingaktion, ein Report eine Datenauswertung – kein passendes Paar."
       }
     ],
     "signalWordAnalysis": [
@@ -1615,7 +1615,7 @@
         "id": "b",
         "text": "Leave the Workflow Rules as they are, since they still technically work.",
         "correct": false,
-        "explanation": "Widerspricht der Anforderung, das 'aktuell empfohlene Werkzeug' zu nutzen — Workflow Rules sind Legacy."
+        "explanation": "Widerspricht der Anforderung, das 'aktuell empfohlene Werkzeug' zu nutzen – Workflow Rules sind Legacy."
       },
       {
         "id": "c",
@@ -1631,7 +1631,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'current recommended tool' schließt sowohl Workflow Rules als auch Process Builder aktiv aus — beide gelten als Legacy."
+      "'current recommended tool' schließt sowohl Workflow Rules als auch Process Builder aktiv aus – beide gelten als Legacy."
     ],
     "germanExplanation": "Flow ist der aktuelle Nachfolger von Workflow Rules und Process Builder und wird von Salesforce aktiv weiterentwickelt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -1998,7 +1998,7 @@
         "id": "a",
         "text": "Summary report",
         "correct": true,
-        "explanation": "Summary Reports gruppieren entlang einer Dimension mit Zwischensummen — genau diese Anforderung."
+        "explanation": "Summary Reports gruppieren entlang einer Dimension mit Zwischensummen – genau diese Anforderung."
       },
       {
         "id": "b",
@@ -2471,7 +2471,7 @@
         "id": "b",
         "text": "Global Search with the exact record name.",
         "correct": false,
-        "explanation": "Funktioniert nur, wenn der Nutzer sich noch an den genauen Namen erinnert — unnötig, wenn Recently Viewed reicht."
+        "explanation": "Funktioniert nur, wenn der Nutzer sich noch an den genauen Namen erinnert – unnötig, wenn Recently Viewed reicht."
       },
       {
         "id": "c",
@@ -3207,7 +3207,7 @@
         "id": "b",
         "text": "Deleting a lookup field has no effect on formulas or roll-up summaries elsewhere.",
         "correct": false,
-        "explanation": "Genau das Gegenteil ist der Fall — abhängige Elemente werden beeinträchtigt."
+        "explanation": "Genau das Gegenteil ist der Fall – abhängige Elemente werden beeinträchtigt."
       },
       {
         "id": "c",
@@ -3371,7 +3371,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers wants Leads coming from event sign-ups to follow a different qualification path, with different required fields and picklist stage values, than Leads coming from inbound website inquiries — all on the standard Lead object. What is the most appropriate configuration?",
+    "questionText": "Universal Containers wants Leads coming from event sign-ups to follow a different qualification path, with different required fields and picklist stage values, than Leads coming from inbound website inquiries – all on the standard Lead object. What is the most appropriate configuration?",
     "questionTextDe": "Universal Containers möchte, dass Leads aus Event-Anmeldungen einem anderen Qualifizierungsweg folgen – mit anderen Pflichtfeldern und Auswahllisten-Phasenwerten – als Leads aus Website-Anfragen, alles auf dem Standard-Lead-Objekt. Was ist die passendste Konfiguration?",
     "type": "single-choice",
     "options": [
@@ -3552,7 +3552,7 @@
         "id": "c",
         "text": "It only ever appears on the Opportunity object's page layout.",
         "correct": false,
-        "explanation": "Genau das Gegenteil einer Global Action — das beschreibt eine objektgebundene Quick Action."
+        "explanation": "Genau das Gegenteil einer Global Action – das beschreibt eine objektgebundene Quick Action."
       },
       {
         "id": "d",
@@ -4450,7 +4450,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers wants to invite a customer to collaborate directly in Chatter on a single specific Opportunity record — commenting and viewing updates — without giving that customer a full internal Salesforce license or access to any other records. What should the administrator use?",
+    "questionText": "Universal Containers wants to invite a customer to collaborate directly in Chatter on a single specific Opportunity record – commenting and viewing updates – without giving that customer a full internal Salesforce license or access to any other records. What should the administrator use?",
     "questionTextDe": "Universal Containers möchte einen Kunden einladen, direkt in Chatter an einem einzigen bestimmten Opportunity-Datensatz mitzuwirken – kommentieren und Updates sehen –, ohne diesem Kunden eine vollständige interne Salesforce-Lizenz oder Zugriff auf andere Datensätze zu geben. Was sollte der Administrator verwenden?",
     "type": "single-choice",
     "options": [
@@ -4566,7 +4566,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'beyond just building one Lightning page' zeigt, dass eine reine Seite nicht reicht — es braucht die separate Formfaktor-Aktivierung."
+      "'beyond just building one Lightning page' zeigt, dass eine reine Seite nicht reicht – es braucht die separate Formfaktor-Aktivierung."
     ],
     "germanExplanation": "Lightning Pages können getrennt für Phone- und Desktop-Formfaktoren aktiviert werden, sodass Nutzer je nach Gerät unterschiedliche, optimierte Layouts sehen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4628,7 +4628,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Nothing — any package can be listed immediately without review.",
+        "text": "Nothing – any package can be listed immediately without review.",
         "correct": false,
         "explanation": "Öffentlich gelistete Pakete durchlaufen einen Prüfprozess, sie werden nicht ungeprüft veröffentlicht."
       },
@@ -4932,7 +4932,7 @@
         "id": "b",
         "text": "Alert",
         "correct": false,
-        "explanation": "Zeigt nur eine Warnung an, verhindert das Speichern aber nicht — widerspricht 'completely prevent... with no exceptions'."
+        "explanation": "Zeigt nur eine Warnung an, verhindert das Speichern aber nicht – widerspricht 'completely prevent... with no exceptions'."
       },
       {
         "id": "a",
@@ -5018,7 +5018,7 @@
         "id": "b",
         "text": "'Accounts with Opportunities' only.",
         "correct": false,
-        "explanation": "Würde Accounts ohne jegliche Opportunity aus dem Report ausschließen — widerspricht der Anforderung."
+        "explanation": "Würde Accounts ohne jegliche Opportunity aus dem Report ausschließen – widerspricht der Anforderung."
       },
       {
         "id": "c",
@@ -5302,7 +5302,7 @@
       "'which two' markiert eine Multiple-Select-Frage.",
       "'receive dashboard data automatically without manually opening it' verweist auf Scheduled Refresh (aktuelle Daten) und Subscribe (automatischer Versand)."
     ],
-    "germanExplanation": "Scheduled Refresh hält die Dashboard-Daten automatisch aktuell, während eine Dashboard-Subscription die Ergebnisse automatisch per E-Mail versendet — zusammen ermöglichen sie den Zugriff ohne manuelles Einloggen.",
+    "germanExplanation": "Scheduled Refresh hält die Dashboard-Daten automatisch aktuell, während eine Dashboard-Subscription die Ergebnisse automatisch per E-Mail versendet – zusammen ermöglichen sie den Zugriff ohne manuelles Einloggen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -5327,7 +5327,7 @@
         "id": "b",
         "text": "An After-Save record-triggered Flow.",
         "correct": false,
-        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, da der Datensatz bereits committed wurde — weniger effizient für dieses Szenario."
+        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, da der Datensatz bereits committed wurde – weniger effizient für dieses Szenario."
       },
       {
         "id": "c",
@@ -5356,7 +5356,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Whenever a new Case is created, Universal Containers wants a Flow to automatically create a related Task for the assigned agent and send an outbound message to an external system — actions that only make sense once the Case has actually been committed to the database. What type of record-triggered Flow is needed?",
+    "questionText": "Whenever a new Case is created, Universal Containers wants a Flow to automatically create a related Task for the assigned agent and send an outbound message to an external system – actions that only make sense once the Case has actually been committed to the database. What type of record-triggered Flow is needed?",
     "questionTextDe": "Immer wenn ein neuer Case erstellt wird, möchte Universal Containers, dass ein Flow automatisch eine zugehörige Task für den zugewiesenen Mitarbeiter erstellt und eine ausgehende Nachricht an ein externes System sendet – Aktionen, die erst dann sinnvoll sind, wenn der Case tatsächlich in der Datenbank gespeichert wurde. Welcher Typ eines datensatzgesteuerten Flows wird benötigt?",
     "type": "single-choice",
     "options": [
@@ -5485,7 +5485,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers currently uses a simple Lead Assignment Rule based only on postal code, but now needs leads to be routed based on a combination of postal code, industry, and company size — logic too complex for the assignment rule's criteria rows alone. What is the most appropriate solution?",
+    "questionText": "Universal Containers currently uses a simple Lead Assignment Rule based only on postal code, but now needs leads to be routed based on a combination of postal code, industry, and company size – logic too complex for the assignment rule's criteria rows alone. What is the most appropriate solution?",
     "questionTextDe": "Universal Containers verwendet derzeit eine einfache Lead-Zuweisungsregel, die nur auf die Postleitzahl beruht, benötigt jetzt aber eine Zuweisung von Leads basierend auf einer Kombination aus Postleitzahl, Branche und Unternehmensgröße – eine Logik, die für die Kriterienzeilen der Zuweisungsregel allein zu komplex ist. Was ist die passendste Lösung?",
     "type": "single-choice",
     "options": [
@@ -5838,13 +5838,13 @@
     "options": [
       {
         "id": "b",
-        "text": "Yes — Agentforce should replace all formulas and Flows for calculations going forward.",
+        "text": "Yes – Agentforce should replace all formulas and Flows for calculations going forward.",
         "correct": false,
         "explanation": "Generative KI ist nicht für exakte, wiederholbare Berechnungen mit garantiert gleichem Ergebnis vorgesehen."
       },
       {
         "id": "a",
-        "text": "No — a deterministic calculation like this is better handled by a Formula Field or Flow, not a generative AI agent.",
+        "text": "No – a deterministic calculation like this is better handled by a Formula Field or Flow, not a generative AI agent.",
         "correct": true,
         "explanation": "Generative KI ist für variable, sprachbasierte Aufgaben gedacht; exakte, deterministische Berechnungen gehören zu den klassischen deklarativen Werkzeugen wie Formula Field oder Flow."
       },
@@ -5856,7 +5856,7 @@
       },
       {
         "id": "d",
-        "text": "No — Salesforce cannot perform any calculations at all without Agentforce.",
+        "text": "No – Salesforce cannot perform any calculations at all without Agentforce.",
         "correct": false,
         "explanation": "Salesforce konnte Berechnungen schon lange vor Agentforce über Formula Fields, Flows usw. durchführen."
       }
@@ -5919,7 +5919,7 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator is organizing an Agentforce agent's capabilities and wants to group several related actions and instructions — all concerned with order status inquiries — under one coherent area of the agent's scope, separate from an unrelated group of actions about billing questions. What concept should be used to group these?",
+    "questionText": "An administrator is organizing an Agentforce agent's capabilities and wants to group several related actions and instructions – all concerned with order status inquiries – under one coherent area of the agent's scope, separate from an unrelated group of actions about billing questions. What concept should be used to group these?",
     "questionTextDe": "Ein Administrator organisiert die Fähigkeiten eines Agentforce-Agenten und möchte mehrere verwandte Aktionen und Anweisungen – alle zum Thema Bestellstatus-Anfragen – unter einem kohärenten Bereich des Agenten-Scope zusammenfassen, getrennt von einer nicht verwandten Gruppe von Aktionen zu Abrechnungsfragen. Welches Konzept sollte zur Gruppierung verwendet werden?",
     "type": "single-choice",
     "options": [
@@ -6011,19 +6011,19 @@
     "options": [
       {
         "id": "b",
-        "text": "No — Agentforce can only be used internally by employees, never for customer-facing self-service.",
+        "text": "No – Agentforce can only be used internally by employees, never for customer-facing self-service.",
         "correct": false,
         "explanation": "Agentforce kann durchaus für kundengerichtete Self-Service-Szenarien eingesetzt werden."
       },
       {
         "id": "a",
-        "text": "Yes — this is a well-suited use case, since it involves a high volume of repetitive, data-lookup-based questions that benefit from instant, 24/7 self-service.",
+        "text": "Yes – this is a well-suited use case, since it involves a high volume of repetitive, data-lookup-based questions that benefit from instant, 24/7 self-service.",
         "correct": true,
-        "explanation": "Genau für solche Szenarien — hohes Volumen, wiederkehrende Fragen, datenbasierte Antworten, permanente Verfügbarkeit — ist ein Agentforce-Agent ein passender Anwendungsfall."
+        "explanation": "Genau für solche Szenarien – hohes Volumen, wiederkehrende Fragen, datenbasierte Antworten, permanente Verfügbarkeit – ist ein Agentforce-Agent ein passender Anwendungsfall."
       },
       {
         "id": "c",
-        "text": "No — order status can only ever be communicated by a human agent.",
+        "text": "No – order status can only ever be communicated by a human agent.",
         "correct": false,
         "explanation": "Datenbasierte, wiederkehrende Statusabfragen sind ein klassischer, gut geeigneter Anwendungsfall für einen Agenten."
       },
@@ -6193,7 +6193,7 @@
         "id": "b",
         "text": "Multi-Tenancy",
         "correct": false,
-        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen — ein Architekturdetail innerhalb des Cloud-Modells, nicht das allgemeine Konzept selbst."
+        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen – ein Architekturdetail innerhalb des Cloud-Modells, nicht das allgemeine Konzept selbst."
       },
       {
         "id": "c",
@@ -6540,7 +6540,7 @@
         "id": "b",
         "text": "A Salesforce Administrator",
         "correct": false,
-        "explanation": "Administratoren konfigurieren primär deklarativ, ohne Code zu schreiben — das schließt komplexe Code-Anforderungen aus."
+        "explanation": "Administratoren konfigurieren primär deklarativ, ohne Code zu schreiben – das schließt komplexe Code-Anforderungen aus."
       },
       {
         "id": "c",
@@ -6750,7 +6750,7 @@
         "id": "c",
         "text": "Earning a certification guarantees an immediate job offer.",
         "correct": false,
-        "explanation": "Eine unrealistische Absolutbehauptung — eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
+        "explanation": "Eine unrealistische Absolutbehauptung – eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
       },
       {
         "id": "a",
@@ -6923,7 +6923,7 @@
         "id": "b",
         "text": "A new custom object for German accounts.",
         "correct": false,
-        "explanation": "Unnötig aufwendig — es handelt sich um dieselben Account-Datensätze, nur gefiltert."
+        "explanation": "Unnötig aufwendig – es handelt sich um dieselben Account-Datensätze, nur gefiltert."
       },
       {
         "id": "c",
@@ -7181,7 +7181,7 @@
         "id": "b",
         "text": "Create an entirely new custom object.",
         "correct": false,
-        "explanation": "Völlig unnötig — es handelt sich um dieselben Opportunity-Datensätze, nur anders dargestellt."
+        "explanation": "Völlig unnötig – es handelt sich um dieselben Opportunity-Datensätze, nur anders dargestellt."
       },
       {
         "id": "a",
@@ -7496,7 +7496,7 @@
         "id": "a",
         "text": "One Account can be related to many Contacts.",
         "correct": true,
-        "explanation": "Ein Account kann mit mehreren Contacts verknüpft sein — eine klassische 1-zu-viele-Beziehung."
+        "explanation": "Ein Account kann mit mehreren Contacts verknüpft sein – eine klassische 1-zu-viele-Beziehung."
       },
       {
         "id": "d",
@@ -7508,7 +7508,7 @@
     "signalWordAnalysis": [
       "'five different people who all work at that company' zeigt eine 1-zu-viele-Beziehung von Account zu Contact."
     ],
-    "germanExplanation": "Ein Account kann mit mehreren Contacts verknüpft sein — eine klassische 1-zu-viele-Beziehung.",
+    "germanExplanation": "Ein Account kann mit mehreren Contacts verknüpft sein – eine klassische 1-zu-viele-Beziehung.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -7527,7 +7527,7 @@
         "id": "b",
         "text": "Each deal requires a completely separate Account record.",
         "correct": false,
-        "explanation": "Unnötig — dieselbe Firma bleibt ein einziger Account, unabhängig von der Anzahl laufender Geschäfte."
+        "explanation": "Unnötig – dieselbe Firma bleibt ein einziger Account, unabhängig von der Anzahl laufender Geschäfte."
       },
       {
         "id": "c",
@@ -8154,7 +8154,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'automatically changes the raw data' ist eine falsche Kausalbehauptung — Dashboards sind rein visuelle Darstellungen."
+      "'automatically changes the raw data' ist eine falsche Kausalbehauptung – Dashboards sind rein visuelle Darstellungen."
     ],
     "germanExplanation": "Dashboards visualisieren Report-Daten über mehrere Komponenten, verändern aber nie die zugrundeliegenden Datensätze und ersetzen Reports nicht, sondern bauen auf ihnen auf.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"

@@ -1,7 +1,7 @@
 // app.js — Einstiegspunkt: initialisiert State, Theme und den Hash-Router.
 
 import { state, init, preload } from "./js/state.js";
-import { focusContent, icon } from "./js/utils.js";
+import { applyTheme, focusContent, icon } from "./js/utils.js";
 import * as onboarding from "./js/views/onboarding.js";
 import * as dashboard from "./js/views/dashboard.js";
 import * as learn from "./js/views/learn.js";
@@ -38,8 +38,15 @@ const navIcons = {
   "#/learn": "learn",
   "#/quiz": "quiz",
   "#/glossary": "glossary",
-  "#/practice": "learn",
+  "#/practice": "practice",
   "#/progress": "progress"
+};
+
+const pageTitles = {
+  ...navLabels,
+  "#/onboarding": "Lernpfad wählen",
+  "#/exam-english": "Prüfungsenglisch",
+  "#/settings": "Einstellungen"
 };
 
 const appRoot = document.getElementById("app");
@@ -255,6 +262,7 @@ async function renderRoute() {
     writeHistory("replaceState", hash, (currentHistoryIndex ?? -1) + 1);
   }
   currentHistoryIndex = historyIndex();
+  document.title = `${pageTitles[routeKey] || navLabels["#/dashboard"]} · Salesforce-Zertifizierungs-Trainer`;
   buildNav();
   const viewRoot = document.createElement("div");
   appRoot.replaceChildren(viewRoot);
@@ -280,7 +288,7 @@ async function renderRoute() {
 }
 
 async function boot() {
-  document.documentElement.dataset.theme = state.settings.theme;
+  applyTheme(state.settings.theme);
   window.addEventListener("hashchange", onHashChange);
   if (state.settings.certificationPath && (!location.hash || location.hash === "#app")) {
     writeHistory("replaceState", "#/dashboard", historyIndex() ?? 0);

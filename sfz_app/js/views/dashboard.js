@@ -135,14 +135,14 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
     heroCard.appendChild(el("div", { class: "dashboard-focus" }, [
       el("p", {
         class: "item-hint dashboard-focus-metric",
-        text: `Schwachpunkt: ${topWeak.name} · ${topWeak.accuracy}% Trefferquote aus ${topWeak.total} Antworten`
+        text: `Schwachpunkt: ${topWeak.name} · ${topWeak.accuracy} % Trefferquote aus ${topWeak.total} Antworten`
       }),
       focusBtn
     ]));
   } else if (practiced.length > 0) {
     heroCard.appendChild(el("p", {
       class: "item-hint dashboard-unlock-hint",
-      text: "Alle bisher geübten Domains liegen bei mindestens 80% Trefferquote."
+      text: "Alle bisher geübten Themen liegen bei mindestens 80 % Trefferquote."
     }));
   } else {
     const remaining = Math.max(0, 3 - scoredCount);
@@ -150,7 +150,7 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
       class: "item-hint dashboard-unlock-hint",
       text: remaining > 0
         ? `Noch ${remaining} beantwortete Frage${remaining === 1 ? "" : "n"} bis zur Schwachpunktanalyse.`
-        : "Beantworte mindestens 3 Fragen in einer Domain für die Schwachpunktanalyse."
+        : "Beantworte mindestens 3 Fragen zu einem Thema für die Schwachpunktanalyse."
     }));
   }
   return heroCard;
@@ -169,7 +169,7 @@ function renderColdStartHero(ctx, { weekNumber, weekTarget, certification, daily
   card.appendChild(el("h2", { text: resumable ? "Deine Einheit ist pausiert" : "Starte mit einer kurzen Runde" }));
   card.appendChild(el("p", {
     class: "dashboard-hero-lead",
-    text: resumable ? "Mach bei der zuletzt geöffneten Aufgabe weiter." : "Vokabeln, Definitionen und eine Lesefrage – etwa 20 Minuten. Danach siehst du hier deinen Fortschritt."
+    text: resumable ? "Mach bei der zuletzt geöffneten Aufgabe weiter." : `Vokabeln, Definitionen und eine Lesefrage, Tagesziel ${state.settings.dailySessionMinutesTarget} Minuten. Danach siehst du hier deinen Fortschritt.`
   }));
 
   appendDraftResumeControls(card, ctx, dailyDraft, "Erste Einheit starten");
@@ -219,8 +219,8 @@ function renderCockpit({ certifications, all, answered, dueCount }) {
 
   const overviewCard = el("div", { class: "card" });
   overviewCard.appendChild(el("div", { class: "card-head-row" }, [
-    el("h2", { text: "Abdeckung nach Pfad & CEFR" }),
-    termHelp("CEFR", "CEFR B1 ist Grundlagenenglisch, CEFR B2 sind komplexere Szenariofragen. Die Stufen beziehen sich auf das Leseverständnis, nicht auf dein Salesforce-Wissen.")
+    el("h2", { text: "Abdeckung nach Pfad & Englisch-Niveau" }),
+    termHelp("Englisch-Niveau", "B1 ist Grundlagenenglisch, B2 sind komplexere Szenariofragen. Die Stufen beziehen sich auf das Leseverständnis, nicht auf dein Salesforce-Wissen.")
   ]));
   for (const cert of certifications) {
     const items = all.filter((item) => item.content.certification === cert);
@@ -231,7 +231,7 @@ function renderCockpit({ certifications, all, answered, dueCount }) {
     const items = all.filter((i) => i.content.cefr === cefr);
     const attempted = items.filter((i) => answered.has(i.content.id)).length;
     const pct = items.length ? (attempted / items.length) * 100 : 0;
-    const bar = progressBar(pct, `CEFR ${cefr} — ${attempted}/${items.length} bearbeitet`);
+    const bar = progressBar(pct, `Englisch ${cefr}: ${attempted}/${items.length} bearbeitet`);
     if (cefr === "B2") bar.classList.add("progress-bar-b2");
     overviewCard.appendChild(bar);
   });
@@ -245,7 +245,7 @@ function footerLinks(ctx) {
   return el("div", { class: "dashboard-footer-links" }, [
     el("a", {
       class: "dashboard-footer-link",
-      text: "Wochenplan, Schwachpunkte & Exam-Domains ansehen",
+      text: "Wochenplan, Schwachpunkte & Prüfungsthemen ansehen",
       attrs: { href: "#/progress" },
       on: {
         click: (ev) => {

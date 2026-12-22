@@ -5,6 +5,18 @@
 import { state, domainMap } from "./state.js";
 import { computeNextProgress, emptyProgress } from "./sm2.js";
 import { el, clear, shuffle, disclaimerNote, focusContent } from "./utils.js";
+import { explainConfusables } from "./confusables.js";
+
+/** Liste der leicht verwechselbaren Begriffe mit je einem Satz zur Unterscheidung. */
+export function renderConfusables(content) {
+  return el("div", { class: "confusable" }, [
+    el("p", {}, [el("strong", { text: "Verwechslungsgefahr:" })]),
+    el("ul", {}, explainConfusables(content, state.content?.vocabulary || []).map(({ term, note }) => el("li", {}, [
+      el("strong", { text: term, attrs: { lang: "en" } }),
+      document.createTextNode(note ? `: ${note}` : "")
+    ])))
+  ]);
+}
 
 function renderItemMetaPills(content, opts = {}) {
   if (!content) return null;
@@ -13,7 +25,7 @@ function renderItemMetaPills(content, opts = {}) {
   return el("div", { class: "meta-pills item-meta-pills" }, [
     opts.isIntro && el("span", { class: "meta-pill meta-pill-intro", text: "Neue Vokabel" }),
     domain && el("span", { class: "meta-pill", text: domain.name }),
-    content.cefr && el("span", { class: cefrClass, text: `CEFR ${content.cefr}` })
+    content.cefr && el("span", { class: cefrClass, text: `Englisch ${content.cefr}` })
   ]);
 }
 
@@ -111,14 +123,11 @@ function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
   card.appendChild(el("p", {}, [el("strong", { text: "Salesforce-Kontext: " }), document.createTextNode(content.salesforceContext)]));
   card.appendChild(el("p", { class: "memory-hook" }, [el("strong", { text: "Merksatz: " }), document.createTextNode(content.memoryHook)]));
   if (content.confusableTerms?.length) {
-    card.appendChild(el("p", { class: "confusable" }, [
-      el("strong", { text: "Verwechslungsgefahr: " }),
-      el("span", { text: content.confusableTerms.join(", "), attrs: { lang: "en" } })
-    ]));
+    card.appendChild(renderConfusables(content));
   }
   card.appendChild(el("p", { class: "item-hint", text: "Diese Vokabel wird dir in einer der nächsten Einheiten aktiv abgefragt." }));
 
-  const continueBtn = el("button", { class: "primary-btn", text: "Verstanden — weiter", attrs: { type: "button" } });
+  const continueBtn = el("button", { class: "primary-btn", text: "Verstanden, weiter", attrs: { type: "button" } });
   continueBtn.addEventListener(
     "click",
     () => {
@@ -130,7 +139,7 @@ function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
   );
   const fastTrackBtn = el("button", {
     class: "secondary-btn",
-    text: "Ich kenne das — direkt abfragen",
+    text: "Kenne ich, direkt abfragen",
     attrs: { type: "button" }
   });
   fastTrackBtn.addEventListener(
@@ -138,7 +147,7 @@ function renderVocabularyIntro(container, content, elapsed, onAnswered, draft) {
     () => {
       clear(container);
       draft.update({ fastTracked: true });
-      renderVocabulary(container, content, performance.now(), (result) =>
+      renderVocabulary(container, content, elapsed, (result) =>
         onAnswered({ ...result, fastTracked: true }), draft);
       focusContent(container.querySelector("h2"));
     },
@@ -296,7 +305,7 @@ function renderVocabulary(container, content, elapsed, onAnswered, draft) {
 
 function showVocabExplanation(card, content, correct, elapsed, onAnswered, draft) {
   const panel = el("div", { class: "explanation-panel" });
-  panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig!" : "Nicht ganz." }));
+  panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig" : "Nicht ganz." }));
   if (!correct) {
     panel.appendChild(el("p", {}, [
       el("strong", { text: "Richtige Antwort: " }),
@@ -307,10 +316,7 @@ function showVocabExplanation(card, content, correct, elapsed, onAnswered, draft
   panel.appendChild(el("p", {}, [el("strong", { text: "Salesforce-Kontext: " }), document.createTextNode(content.salesforceContext)]));
   panel.appendChild(el("p", { class: "memory-hook" }, [el("strong", { text: "Merksatz: " }), document.createTextNode(content.memoryHook)]));
   if (content.confusableTerms?.length) {
-    panel.appendChild(el("p", { class: "confusable" }, [
-      el("strong", { text: "Verwechslungsgefahr: " }),
-      el("span", { text: content.confusableTerms.join(", "), attrs: { lang: "en" } })
-    ]));
+    panel.appendChild(renderConfusables(content));
   }
   card.appendChild(panel);
   appendConfidenceAndContinue(card, content, correct, elapsed, onAnswered, {
@@ -398,7 +404,7 @@ function renderDefinition(container, content, elapsed, onAnswered, draft) {
     });
 
     const panel = el("div", { class: "explanation-panel" });
-    panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig!" : "Nicht ganz." }));
+    panel.appendChild(el("p", { class: correct ? "result-correct" : "result-incorrect", text: correct ? "Richtig" : "Nicht ganz." }));
     if (!correct) {
       panel.appendChild(el("p", {}, [
         el("strong", { text: "Richtige Definition: " }),
@@ -563,7 +569,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
 
   if (!opts.embedded) {
     const domain = domainMap().get(questionContent.examDomainId);
-    const sourceParts = [domain?.name, questionContent.cefr ? `CEFR ${questionContent.cefr}` : ""].filter(Boolean);
+    const sourceParts = [domain?.name, questionContent.cefr ? `Englisch ${questionContent.cefr}` : ""].filter(Boolean);
     card.appendChild(el("header", { class: "fallakte-head" }, [
       el("h2", { class: "fallakte-step", text: "Szenariofrage" }),
       sourceParts.length ? el("p", { class: "fallakte-source", text: sourceParts.join(" · ") }) : null
@@ -614,7 +620,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
   }
 
   if (isMulti) {
-    response.appendChild(el("p", { class: "item-hint", text: "Mehrfachauswahl möglich — wähle alle zutreffenden Antworten." }));
+    response.appendChild(el("p", { class: "item-hint", text: "Mehrfachauswahl: Wähle alle zutreffenden Antworten." }));
   }
 
   const fieldset = el("fieldset", { class: "fall-options" }, [
@@ -794,7 +800,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
 function renderReadingPassage(container, content, item, elapsed, onAnswered, draft) {
   const wrap = el("div", { class: "fallakte" });
   const domain = domainMap().get(content.examDomainId);
-  const source = [domain?.name, content.cefr ? `CEFR ${content.cefr}` : ""].filter(Boolean).join(" · ");
+  const source = [domain?.name, content.cefr ? `Englisch ${content.cefr}` : ""].filter(Boolean).join(" · ");
   wrap.appendChild(el("header", { class: "fallakte-head" }, [
     el("h2", { class: "fallakte-step", text: "Lesepassage" }),
     source ? el("p", { class: "fallakte-source", text: source }) : null
@@ -817,7 +823,7 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
     recapList.hidden = false;
     recapList.appendChild(el("li", { class: correct ? "recap-correct" : "recap-incorrect" }, [
       el("strong", { text: `Teilfrage ${questionIndex + 1}: ${correct ? "✓ Richtig" : "✗ Nicht ganz"}` }),
-      document.createTextNode(` — ${q.questionText || q.text}`)
+      document.createTextNode(`: ${q.questionText || q.text}`)
     ]));
   }
   results.forEach(appendRecap);
@@ -846,7 +852,7 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
       const panel = el("div", { class: "fall-resolution" });
       panel.appendChild(el("p", {
         class: allCorrect ? "result-correct" : "result-incorrect",
-        text: allCorrect ? "Alle Teilfragen richtig beantwortet!" : "Passage abgeschlossen — nicht alle Teilfragen waren richtig."
+        text: allCorrect ? "Alle Teilfragen richtig beantwortet." : "Passage abgeschlossen. Nicht alle Teilfragen waren richtig."
       }));
       if (content.signalWordAnalysis?.length) {
         const sig = el("div", { class: "signal-words" });
@@ -907,13 +913,13 @@ function formatSm2Preview(existingProgress, correct, confidence, languageSlip = 
   const next = computeNextProgress(existingProgress || {}, { correct, confidence, languageSlip });
   if (languageSlip && !correct) {
     return next.intervalDays === 1
-      ? "Wiederholung: morgen (Sprachfehler — Intervall bleibt)"
-      : `Wiederholung: in ${next.intervalDays} Tagen (Sprachfehler — Intervall bleibt)`;
+      ? "Wiederholung: morgen (Sprachfehler, Intervall bleibt)"
+      : `Wiederholung: in ${next.intervalDays} Tagen (Sprachfehler, Intervall bleibt)`;
   }
   if (correct && confidence === 1) {
     return next.intervalDays === 1
-      ? "Wiederholung: morgen (geraten — zählt nicht als gefestigt)"
-      : `Wiederholung: in ${next.intervalDays} Tagen (geraten — zählt nicht als gefestigt)`;
+      ? "Wiederholung: morgen (geraten, zählt nicht als gefestigt)"
+      : `Wiederholung: in ${next.intervalDays} Tagen (geraten, zählt nicht als gefestigt)`;
   }
   if (next.flag === "relearn") return "Morgen erneut lernen";
   if (next.intervalDays === 1) {

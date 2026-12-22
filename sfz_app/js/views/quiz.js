@@ -29,8 +29,8 @@ function optionLetter(idx) {
 
 const FILTER_KEY_LABELS = {
   certification: "Zertifizierung",
-  examDomainId: "Exam-Domain",
-  cefr: "CEFR",
+  examDomainId: "Prüfungsthema",
+  cefr: "Englisch-Niveau",
   format: "Format",
   difficulty: "Schwierigkeit",
   errorStatus: "Fehlerstatus"
@@ -135,7 +135,7 @@ export async function render(container, ctx) {
       el("h2", { text: "Gezielt üben", attrs: { id: "mode-practice-title" } }),
       el("p", {
         class: "mode-card-text",
-        text: "Sofortige Erklärung nach jeder Antwort — alle 4 Formate."
+        text: "Sofortige Erklärung nach jeder Antwort, alle 4 Formate."
       }),
       freeMeta,
       freeBtn,
@@ -176,7 +176,7 @@ export async function render(container, ctx) {
   filterCard.appendChild(activeChips);
   filterCard.appendChild(el("p", {
     class: "filter-hint",
-    text: "Exam-Domain = Prüfungsthema · CEFR = Englisch-Niveau (B1 Grundlagen, B2 komplexer)."
+    text: "Englisch-Niveau: B1 Grundlagen, B2 komplexer."
   }));
   setup.appendChild(filterCard);
 
@@ -214,7 +214,7 @@ export async function render(container, ctx) {
   const presetRow = el("div", { class: "quiz-preset-row", attrs: { role: "group", "aria-label": "Schnellfilter" } });
   const formHost = el("details", { class: "quiz-filters" });
   if (validDomain !== "all") formHost.open = true;
-  formHost.appendChild(el("summary", { text: "Filter anpassen (Domain, Format, CEFR)" }));
+  formHost.appendChild(el("summary", { text: "Filter anpassen (Thema, Format, Englisch-Niveau)" }));
   const fields = el("div");
   formHost.appendChild(fields);
 
@@ -228,7 +228,7 @@ export async function render(container, ctx) {
   const presets = [
     { label: "Alle Übungen", patch: { ...defaultFilters } },
     { label: "Fehler wiederholen", patch: { ...defaultFilters, errorStatus: "wrong" } },
-    { label: "Vorgemerkte", patch: { ...defaultFilters, errorStatus: "later" } },
+    { label: "Vorgemerkt", patch: { ...defaultFilters, errorStatus: "later" } },
     { label: "B2-Fokus", patch: { ...defaultFilters, cefr: "B2" } }
   ];
   let activePresetIdx = validDomain === "all" ? 0 : -1;
@@ -491,7 +491,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   const selects = [];
 
   const row1 = el("div", { class: "filter-row" });
-  const domField = selectField("Exam-Domain", filters, "examDomainId", [
+  const domField = selectField("Prüfungsthema", filters, "examDomainId", [
     ["all", "Alle"], ...domains.map((d) => [d.id, `${d.name} (${certLabel(d.certification)})`])
   ]);
   selects.push({ key: "examDomainId", el: domField.querySelector("select") });
@@ -509,7 +509,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   host.appendChild(row1);
 
   const secondaryDetails = el("details", { class: "quiz-filters-secondary" });
-  secondaryDetails.appendChild(el("summary", { text: "Weitere Filter (Zertifizierung, CEFR, Schwierigkeit)" }));
+  secondaryDetails.appendChild(el("summary", { text: "Weitere Filter (Zertifizierung, Englisch-Niveau, Schwierigkeit)" }));
   const row2 = el("div", { class: "filter-row" });
   if (activePath === "administrator-full") {
     const f = selectField("Zertifizierung", filters, "certification", [
@@ -518,7 +518,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
     selects.push({ key: "certification", el: f.querySelector("select") });
     row2.appendChild(f);
   }
-  const cefrField = selectField("CEFR-Level", filters, "cefr", [
+  const cefrField = selectField("Englisch-Niveau", filters, "cefr", [
     ["both", "Beide"], ["B1", "B1"], ["B2", "B2"]
   ]);
   selects.push({ key: "cefr", el: cefrField.querySelector("select") });
@@ -555,7 +555,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
 function selectField(label, filters, key, options) {
   const wrap = el("label", { class: "filter-field" });
   wrap.appendChild(el("span", { text: label }));
-  const select = el("select");
+  const select = el("select", { attrs: { name: key } });
   options.forEach(([value, text]) => {
     const opt = el("option", { text, attrs: { value } });
     select.appendChild(opt);
@@ -583,7 +583,7 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
   const stopBtn = el("button", { class: "secondary-btn", text: "Beenden", attrs: { type: "button" } });
   const laterBtn = el("button", {
     class: "secondary-btn",
-    text: "Später wiederholen markieren",
+    text: "Vormerken",
     attrs: { type: "button", "aria-pressed": "false" }
   });
   toolbar.appendChild(laterBtn);
@@ -604,7 +604,7 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
         text: `${stats.correct} / ${stats.total}`,
         attrs: { "aria-label": `${stats.correct} von ${stats.total} richtig` }
       }),
-      el("p", { text: `Trefferquote: ${pct}%` })
+      el("p", { text: `Trefferquote: ${pct} %` })
     ]);
     const back = el("button", {
       class: "primary-btn", text: "Zur Übungsauswahl",
@@ -624,7 +624,7 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
     status.textContent = "";
     status.setAttribute("role", "status");
     const updateLaterButton = (marked) => {
-      laterBtn.textContent = marked ? "✓ Vorgemerkt" : "Später wiederholen markieren";
+      laterBtn.textContent = marked ? "✓ Vorgemerkt" : "Vormerken";
       laterBtn.setAttribute("aria-pressed", String(marked));
     };
     updateLaterButton(state.progressByContentId.get(current.content.id)?.flag === "later");
@@ -800,9 +800,8 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
 
   const title = el("h1", { text: exam.label });
   const timer = el("p", { class: "quiz-timer", attrs: { role: "timer" } });
-  const questionIndicator = el("p", { class: "exam-stat-current" });
   const answerCount = el("p", { class: "exam-stat-answered", attrs: { role: "status" } });
-  const stats = el("div", { class: "exam-stats" }, [questionIndicator, answerCount, timer]);
+  const stats = el("div", { class: "exam-stats" }, [answerCount, timer]);
   const qHost = el("div");
   const prev = el("button", { class: "secondary-btn", attrs: { type: "button" } }, [
     el("kbd", { class: "keycap", text: "←", attrs: { "aria-hidden": "true" } }),
@@ -814,7 +813,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   ]);
   const actions = el("div", { class: "exam-actions" });
   const submitBtn = el("button", { class: "primary-btn", text: "Abgeben", attrs: { type: "button" } });
-  const cancelBtn = el("button", { class: "secondary-btn", text: "Prüfung abbrechen", attrs: { type: "button" } });
+  const cancelBtn = el("button", { class: "exam-cancel-btn", text: "Prüfung abbrechen", attrs: { type: "button" } });
   const pauseBtn = el("button", {
     class: "secondary-btn",
     text: "Unterbrechen (Zeit läuft weiter)",
@@ -829,7 +828,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
 
   const jumpSummary = el("summary", {
     class: "exam-jump-summary",
-    text: `Fragenübersicht (0/${examQuestions.length} beantwortet)`
+    text: "Fragenübersicht"
   });
   const jumpList = el("div", { class: "exam-jump-list" });
   const jumpDetails = el("details", { class: "exam-jump-details" }, [jumpSummary, jumpList]);
@@ -841,7 +840,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     return button;
   });
   const navigation = el("div", { class: "quiz-nav exam-nav-bar" }, [prev, next]);
-  host.append(title, stats, jump, qHost, navigation, disclaimerNote(), actions, pauseHint, draftStatus);
+  host.append(title, stats, qHost, navigation, jump, disclaimerNote(), actions, pauseHint, draftStatus);
 
   function onExamKeydown(ev) {
     if (activeExam !== attempt || !host.isConnected || pendingConfirmation || document.querySelector(".modal-overlay")) return;
@@ -948,9 +947,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   }
 
   function refreshStatus() {
-    questionIndicator.textContent = `Frage ${current + 1} / ${examQuestions.length}`;
-    answerCount.textContent = `${answers.size} beantwortet`;
-    jumpSummary.textContent = `Fragenübersicht (${answers.size}/${examQuestions.length} beantwortet)`;
+    answerCount.textContent = `${answers.size} von ${examQuestions.length} beantwortet`;
     for (const [index, button] of questionButtons.entries()) {
       const answered = answers.has(examQuestions[index].key);
       button.setAttribute("aria-label", `Frage ${index + 1}, ${answered ? "beantwortet" : "offen"}`);
@@ -971,7 +968,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     const card = el("div", { class: "item-card fallakte exam-question" });
     const heading = el("h2", { class: "fallakte-step exam-question-heading", text: `Frage ${current + 1} von ${examQuestions.length}` });
     const domain = domainMap().get(q.source?.examDomainId || q.examDomainId);
-    const metaLabel = [domain?.name, q.source?.cefr || q.cefr ? `CEFR ${q.source?.cefr || q.cefr}` : ""].filter(Boolean).join(" · ");
+    const metaLabel = [domain?.name, q.source?.cefr || q.cefr ? `Englisch ${q.source?.cefr || q.cefr}` : ""].filter(Boolean).join(" · ");
     card.appendChild(el("header", { class: "fallakte-head" }, [
       heading,
       metaLabel ? el("p", { class: "fallakte-source", text: metaLabel }) : null
@@ -1078,7 +1075,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     if (!host.isConnected) return;
 
     const pct = graded.length ? Math.round((correctCount / graded.length) * 100) : 0;
-    const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen — Ergebnisse" : `${exam.label} ausgewertet` });
+    const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen: Ergebnisse" : `${exam.label} ausgewertet` });
 
     // 1) Ergebnis
     const scoreCard = el("section", { class: "card studio-celebration-card exam-result-section" }, [
@@ -1103,7 +1100,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
       `${wrong.length} falsche Antwort${wrong.length === 1 ? "" : "en"}`
     ];
     if (open.length) {
-      observationItems.push(`${open.length} unbeantwortet — sie zählen im Ergebnis als nicht richtig`);
+      observationItems.push(`${open.length} unbeantwortet, sie zählen im Ergebnis als nicht richtig`);
     }
     const wrongByDomain = new Map();
     for (const entry of wrong) {
@@ -1158,19 +1155,25 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     }
     resultActions.appendChild(back);
 
-    host.replaceChildren(...[resultTitle, scoreCard, domainCard, observationCard].filter(Boolean));
+    host.replaceChildren(...[resultTitle, scoreCard, resultActions, domainCard, observationCard].filter(Boolean));
     if (expired) host.appendChild(el("p", { class: "item-hint", text: "Die Zeit ist abgelaufen. Deine bisherigen Antworten wurden ausgewertet." }));
     if (saveError) {
       host.appendChild(el("p", { attrs: { role: "alert" }, text: stored
         ? "Dein Ergebnis ist sichtbar. Öffne die Prüfungsansicht erneut, um das Speichern zu wiederholen."
         : "Dein Ergebnis ist sichtbar. Der Lernstand konnte nicht gespeichert werden." }));
     }
-    host.appendChild(resultActions);
 
     // 4) Detailübersicht
     host.appendChild(el("h2", { text: "Antworten ansehen" }));
-    for (const result of [...wrong, ...open, ...graded.filter(({ correct }) => correct)]) {
-      host.appendChild(renderExamReview(result, optionOrderByKey.get(result.key)));
+    for (const [label, results] of [["Falsch", wrong], ["Offen", open], ["Richtig", graded.filter(({ correct }) => correct)]]) {
+      if (!results.length) continue;
+      const group = el("details", { class: "exam-review-group" }, [el("summary", { text: `${label} (${results.length})` })]);
+      group.open = label === "Falsch";
+      results.forEach((result) => {
+        const topic = domains.get(result.item.content.examDomainId)?.name;
+        group.appendChild(renderExamReview(result, optionOrderByKey.get(result.key), topic));
+      });
+      host.appendChild(group);
     }
     focusContent(resultTitle, { page: true });
   }
@@ -1180,7 +1183,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   submitBtn.addEventListener("click", async () => {
     const open = examQuestions.length - answers.size;
     if (open && !(await ask(`Noch ${open} von ${examQuestions.length} Fragen sind offen. Möchtest du jetzt abgeben?`, {
-      cancelText: "Weiterprüfen", confirmText: "Jetzt abgeben"
+      cancelText: "Weiterprüfen", confirmText: "Jetzt abgeben", preferCancel: true
     }))) return;
     submit(Date.now() >= deadline);
   });
@@ -1223,10 +1226,13 @@ function passingText({ passing }, correct, total) {
   return `${verdict}: ${Math.ceil(passing * total / 100)} von ${total} nötig (${passing} %)`;
 }
 
-function renderExamReview({ q, index, selected, correct }, optionOrder = null) {
+function renderExamReview({ q, index, selected, correct }, optionOrder = null, topic = "") {
   const label = !selected.size ? "Unbeantwortet" : correct ? "Richtig" : "Falsch";
   const detail = el("details", { class: "exam-review" });
-  detail.appendChild(el("summary", { text: `Frage ${index + 1} · ${label}` }));
+  detail.appendChild(el("summary", {}, [
+    document.createTextNode([`Frage ${index + 1}`, label, topic].filter(Boolean).join(" · ")),
+    el("span", { class: "exam-review-question", text: q.questionText || q.text, attrs: { lang: "en" } })
+  ]));
   if (q.scenario) detail.appendChild(el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } }));
   detail.appendChild(el("p", { class: "item-question", text: q.questionText || q.text, attrs: { lang: "en" } }));
   const deText = q.questionTextDe || q.textDe;

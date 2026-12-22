@@ -156,10 +156,10 @@ export function buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains 
   if (gaps.length) return `Beim Wochenziel sind noch offen: ${gaps.join(", ")}.`;
   if (weakDomains.length > 0 && weakDomains[0].accuracy < 60) {
     const d = weakDomains[0];
-    return `Größter Schwachpunkt diese Woche: "${d.name}" mit ${d.accuracy}% Trefferquote (${d.total} Antworten). Nutze ›Üben & Testen‹ mit Filter auf diese Domain für gezieltes Üben.`;
+    return `Größter Schwachpunkt diese Woche: "${d.name}" mit ${d.accuracy} % Trefferquote (${d.total} Antworten). Nutze ›Üben & Testen‹ mit Filter auf diese Domain für gezieltes Üben.`;
   }
   if (weekActual.accuracy != null && weekActual.accuracy < 70) {
-    return `Deine Trefferquote liegt diese Woche bei ${weekActual.accuracy}% — etwas unter dem Zielbereich. Wiederhole zuerst als falsch markierte Inhalte, bevor du viele neue Begriffe aufnimmst.`;
+    return `Deine Trefferquote liegt diese Woche bei ${weekActual.accuracy} %, etwas unter dem Zielbereich. Wiederhole zuerst als falsch markierte Inhalte, bevor du viele neue Begriffe aufnimmst.`;
   }
   return weekTarget
     ? "Alle Wochenziele erreicht. Nutze weitere Einheiten zum Festigen."
@@ -173,7 +173,7 @@ export function buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains 
  * Teilziel einzeln mit seinem erwarteten Anteil; eine Summe kann ein fehlendes Teilziel nicht
  * mehr verdecken. Nach Woche 12 zählt der aktuelle Nachholstand bis heute, nicht nur bis zum
  * historischen Planende.
- * @returns {{status: "on-track"|"behind"|"completed", label: string, daysBehind: number}}
+ * @returns {{status: "start"|"on-track"|"behind"|"completed", label: string, daysBehind: number}}
  */
 export function computePlanStatus(weeklyPlan, activity, startDateISO, path, certifications, today = new Date()) {
   const start = new Date(startDateISO + "T00:00:00");
@@ -211,6 +211,10 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
     for (const [, actualKey, targetKey] of GOAL_METRICS) {
       expected[actualKey] += w[targetKey] * fraction;
     }
+  }
+
+  if (weekNumber <= 12 && Object.values(expected).every((value) => value <= 0)) {
+    return { status: "start", label: "Plan-Status: Dein Plan startet heute", daysBehind: 0 };
   }
 
   const onTrack = GOAL_METRICS.every(([, actualKey]) =>

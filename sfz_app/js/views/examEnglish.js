@@ -272,7 +272,7 @@ function section3() {
 }
 
 function section4() {
-  const c = card("4. CEFR-Einordnung: B1 vs. B2");
+  const c = card("4. Englisch-Niveau (CEFR): B1 und B2");
   c.appendChild(
     el("p", {
       text:
@@ -361,7 +361,7 @@ function section6() {
       },
       {
         term: "Trailhead",
-        text: "Trailmixes, Module und Superbadges zu den jeweiligen Exam-Domains – offiziell und kostenlos."
+        text: "Trailmixes, Module und Superbadges zu den jeweiligen Prüfungsthemen – offiziell und kostenlos."
       },
       {
         term: "Seriöse Drittanbieter",

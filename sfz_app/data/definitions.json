@@ -370,7 +370,7 @@
       "A Flow that only runs when a user clicks a button on a record page.",
       "A Flow that can only be started by another Flow, never by a record change."
     ],
-    "germanExplanation": "Ein Flow, der automatisch im Hintergrund läuft, sobald ein Datensatz erstellt, geändert oder gelöscht wird — ganz ohne Nutzerinteraktion.",
+    "germanExplanation": "Ein Flow, der automatisch im Hintergrund läuft, sobald ein Datensatz erstellt, geändert oder gelöscht wird – ganz ohne Nutzerinteraktion.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -574,7 +574,7 @@
       "A report format that groups records along one dimension only, with subtotals.",
       "A report format that combines multiple report types with different views on one page."
     ],
-    "germanExplanation": "Ein Report-Format, das Datensätze gleichzeitig nach Zeilen und Spalten gruppiert — nützlich, um zwei Dimensionen wie Region und Produkt zu vergleichen.",
+    "germanExplanation": "Ein Report-Format, das Datensätze gleichzeitig nach Zeilen und Spalten gruppiert – nützlich, um zwei Dimensionen wie Region und Produkt zu vergleichen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -1458,7 +1458,7 @@
       "An architecture where many organizations share infrastructure while data stays logically separated.",
       "The category of software used to manage customer relationships."
     ],
-    "germanExplanation": "Software as a Service — ein Liefermodell, bei dem Nutzer Software abonnementbasiert über das Internet verwenden, statt sie lokal zu installieren.",
+    "germanExplanation": "Software as a Service – ein Liefermodell, bei dem Nutzer Software abonnementbasiert über das Internet verwenden, statt sie lokal zu installieren.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
