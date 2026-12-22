@@ -1,12 +1,18 @@
 # Salesforce-Zertifizierungs-Trainer
 
-Lokale Lern-App zur Vorbereitung auf **Salesforce Certified Platform Foundations** und **Salesforce Certified Platform Administrator**. Entstanden als privates Lernprojekt während der DBA-Weiterbildung zum Digital Sales Manager.
+Lern-App zur Vorbereitung auf **Salesforce Certified Platform Foundations** und **Salesforce Certified Platform Administrator**. Entstanden als privates Lernprojekt während der DBA-Weiterbildung zum Digital Sales Manager.
 
 Der Trainer verbindet Salesforce-Fachwissen und englisches Leseverständnis auf B1/B2-Niveau. Er bietet einen Zwölf-Wochen-Lernplan, fällige SM-2-Wiederholungen, Glossar, Mini-Prüfungen, Vollprüfungen im offiziellen Umfang und Lernfortschritt nach Exam-Domain.
 
 Die Lernoberfläche nutzt das **Fallakten-Design** in Petrol und Eisgrau (Hellmodus) bzw. tiefem Petrol und Mint (Dunkelmodus): Szenariofragen, Lesepassagen und Mini-Prüfungen zeigen Falltext und Antwortoptionen auf breiten Bildschirmen zweispaltig nebeneinander und stapeln sie auf schmalen Bildschirmen. Nach der Auswertung werden passende Signalwörter direkt im englischen Text hervorgehoben; in Lesepassagen bleibt zusätzlich die manuelle Wortmarkierung verfügbar.
 
-## Schnellstart
+## Online nutzen
+
+Die App läuft ohne Installation unter **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)**. Jede Änderung auf `main` wird nach bestandenen Logiktests automatisch veröffentlicht (`.github/workflows/pages.yml`).
+
+Der Lernstand bleibt im verwendeten Browser und wird nicht hochgeladen. Der Trainer im Lernportal liegt unter derselben Domain und nutzt deshalb im selben Browser denselben Lernstand. Vom lokalen Trainer überträgst du ihn per JSON-Sicherung.
+
+## Lokal starten
 
 1. Öffne im Ordner `sfz_app` das Startskript für [macOS](sfz_app/start-server-mac.command) oder [Windows](sfz_app/start-server-windows.bat). Für die ZIP-Version entpacke [sfz_app.zip](sfz_app.zip) und öffne das Skript im entpackten Ordner.
 2. Die App öffnet sich unter [localhost:8000](http://localhost:8000). Die Startskripte verwenden bewusst denselben Port, damit der Lernstand unter derselben Browseradresse erreichbar bleibt. Falls Port 8000 belegt ist, öffne den bereits laufenden Trainer oder beende den anderen Dienst auf diesem Port.
@@ -31,7 +37,7 @@ Die App läuft mit HTML, CSS, JavaScript und statischen JSON-Dateien. Sie verwen
 
 ## Regressionstests
 
-Die 41 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
+Die 42 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
 
     npm test
     # bzw. node --test tests/*.test.mjs
@@ -39,3 +45,7 @@ Die 41 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallati
 Der Browser-Smoke-Test (Onboarding, Lerneinheit, Mini-Prüfung, Vollprüfung, Export/Import) braucht einmalig `npm install` und `npx playwright install chromium`, danach:
 
     npm run test:e2e
+
+Mit `E2E_URL` läuft derselbe Test gegen eine veröffentlichte Fassung:
+
+    E2E_URL=https://mapoenisch.github.io/salesforce-zertifizierungs-app npm run test:e2e
