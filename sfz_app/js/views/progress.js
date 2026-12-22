@@ -66,9 +66,15 @@ export async function render(container, ctx) {
     btn.dataset.tabId = def.id;
     btn.addEventListener("click", () => activateTab(def.id));
     btn.addEventListener("keydown", (ev) => {
-      if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+      const last = tabDefs.length - 1;
+      const nextIdx = {
+        ArrowRight: idx === last ? 0 : idx + 1,
+        ArrowLeft: idx === 0 ? last : idx - 1,
+        Home: 0,
+        End: last
+      }[ev.key];
+      if (nextIdx === undefined) return;
       ev.preventDefault();
-      const nextIdx = ev.key === "ArrowRight" ? (idx + 1) % tabDefs.length : (idx - 1 + tabDefs.length) % tabDefs.length;
       activateTab(tabDefs[nextIdx].id, true);
     });
     tabButtons.push(btn);
@@ -97,7 +103,7 @@ export async function render(container, ctx) {
   const statsGrid = el("div", { class: "cockpit-grid" });
   statsGrid.appendChild(el("div", { class: "card" }, [
     el("h2", { text: "Gesamtstatistik" }),
-    el("p", { text: `Trefferquote · beantwortete Aufgaben: ${accuracy != null ? accuracy + "%" : "–"} (${correct}/${total} beantwortet)` }),
+    el("p", { text: accuracy != null ? `Trefferquote: ${accuracy} % (${correct} von ${total} Antworten richtig)` : "Trefferquote: noch keine Antworten" }),
     el("p", { text: `Durchschnittliche Sicherheit: ${confidenceText}` }),
     el("p", { text: `Durchschnittliche Bearbeitungszeit: ${formatDuration(avgTime)}` }),
     el("p", { class: "item-hint", text: `Vokabeln als Karteikarte kennengelernt: ${introducedCount}` })
@@ -110,8 +116,8 @@ export async function render(container, ctx) {
   statsGrid.appendChild(el("div", { class: "card" }, [
     el("h2", { text: "Wiederholungen" }),
     el("p", { class: "big-number", text: String(due.length) }),
-    el("p", { text: `Fällig heute oder überfällig: ${due.length}` }),
-    el("p", { class: "item-hint", text: `Davon überfällig: ${overdue}` })
+    el("p", { text: due.length === 1 ? "Inhalt ist fällig" : "Inhalte sind fällig" }),
+    el("p", { class: "item-hint", text: overdue > 0 ? `Davon überfällig: ${overdue}` : "Nichts überfällig." })
   ]));
   overviewPanel.appendChild(statsGrid);
 
@@ -144,13 +150,15 @@ export async function render(container, ctx) {
   const weekReviewCard = el("div", { class: "card" });
   weekReviewCard.appendChild(el("h2", { text: `Woche ${weekNumber}: Rückblick & Empfehlung` }));
   weekReviewCard.appendChild(el("p", {
-    text: `Trefferquote diese Woche · beantwortete Aufgaben: ${weekActual.accuracy != null ? weekActual.accuracy + "%" : "– (noch keine gewerteten Antworten)"} (${weekActual.totalAnswers} beantwortet)`
+    text: weekActual.accuracy != null
+      ? `Trefferquote diese Woche: ${weekActual.accuracy} % aus ${weekActual.totalAnswers} Antworten`
+      : "Trefferquote diese Woche: noch keine Antworten"
   }));
   weekReviewCard.appendChild(el("p", {
     text:
       reviewRatePercent != null
         ? `Wiederholungsquote: ${reviewRatePercent} % des Wochenziels erreicht (${weekActual.reviews}/${weekTarget.reviewsTarget} Wiederholungen)`
-        : `Wiederholungen diese Woche · ${weekActual.reviews} (kein Soll)`
+        : `Wiederholungen diese Woche: ${weekActual.reviews} (kein Soll)`
   }));
   if (weekWeakDomains.length > 0) {
     weekReviewCard.appendChild(el("p", { text: "Schwächste Themen diese Woche:" }));
@@ -241,7 +249,7 @@ export async function render(container, ctx) {
     weak.forEach((w) => {
       const btn = el("button", {
         class: "weak-link-btn",
-        text: `${w.name}: ${w.accuracy} % (${w.total} Antworten) → Gezielt üben`,
+        text: `${w.name} üben: ${w.accuracy} % aus ${w.total} Antworten`,
         attrs: { type: "button" }
       });
       btn.addEventListener("click", () => ctx.navigate(`#/quiz?domain=${encodeURIComponent(w.id)}`));

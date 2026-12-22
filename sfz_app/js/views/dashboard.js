@@ -120,11 +120,11 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
   const weekLine = weekTarget
     ? `Woche ${weekNumber} von 12 · ${weekTarget.focus}`
     : `Woche ${weekNumber} · Nach dem Lernplan`;
+  heroCard.appendChild(el("h2", { text: "Tagesfokus" }));
   heroCard.appendChild(el("p", {
-    class: "dashboard-eyebrow",
+    class: "dashboard-week",
     text: dayLabel ? `${weekLine} · ${dayLabel}` : weekLine
   }));
-  heroCard.appendChild(el("h2", { text: "Tagesfokus" }));
 
   const defaultLabel = dueCount === 0
     ? "Neue Inhalte üben"
@@ -173,8 +173,8 @@ function renderColdStartHero(ctx, { weekNumber, weekTarget, certification, daily
   const weekLine = weekTarget
     ? `Woche ${weekNumber} von 12 · ${weekTarget.focus}`
     : `Woche ${weekNumber}`;
-  card.appendChild(el("p", { class: "dashboard-eyebrow", text: weekLine }));
   card.appendChild(el("h2", { text: resumable ? "Deine Einheit ist pausiert" : "Starte mit einer kurzen Runde" }));
+  card.appendChild(el("p", { class: "dashboard-week", text: weekLine }));
   card.appendChild(el("p", {
     class: "dashboard-hero-lead",
     text: resumable ? "Mach bei der zuletzt geöffneten Aufgabe weiter." : `Vokabeln, Definitionen und eine Lesefrage, Tagesziel ${state.settings.dailySessionMinutesTarget} Minuten. Danach siehst du hier deinen Fortschritt.`
@@ -184,7 +184,7 @@ function renderColdStartHero(ctx, { weekNumber, weekTarget, certification, daily
 
   card.appendChild(el("p", {
     class: "item-hint",
-    text: `Pfad: ${pathLabel(certification)} · Du kannst den Pfad in den Einstellungen wechseln.`
+    text: "Den Lernpfad kannst du in den Einstellungen wechseln."
   }));
   return card;
 }

@@ -21,6 +21,8 @@ export function clear(container) {
 // ---------- Kleine UI-Bausteine (Icons, Begriffs-Hilfe) ----------
 
 const ICONS = {
+  check: [["path", { d: "M20 6 9 17l-5-5" }]],
+  cross: [["path", { d: "M18 6 6 18M6 6l12 12" }]],
   dashboard: [
     ["rect", { x: "3", y: "3", width: "7", height: "7" }],
     ["rect", { x: "14", y: "3", width: "7", height: "7" }],
@@ -75,6 +77,16 @@ export function icon(name, { size = 16, className = "ui-icon" } = {}) {
     svg.appendChild(node);
   }
   return svg;
+}
+
+/** Kinder für eine Beschriftung mit vorangestelltem Icon. */
+export function withIcon(name, text) {
+  return [icon(name, { size: 14 }), document.createTextNode(text)];
+}
+
+/** Beschriftung der Vormerken-Schaltflächen in Lerneinheit, Übung und Glossar. */
+export function setMarkLabel(button, marked) {
+  button.replaceChildren(...(marked ? withIcon("check", "Vorgemerkt") : [document.createTextNode("Vormerken")]));
 }
 
 let termHelpCounter = 0;
@@ -210,6 +222,32 @@ export function disclaimerNote() {
 }
 
 /**
+ * Öffnet ein <dialog> modal. Fokusfalle, Escape und Fokusrückgabe übernimmt der Browser;
+ * ein Klick auf den Hintergrund schließt. Danach wird das Element entfernt.
+ */
+export function openDialog(dialog, { onClose, returnFocusEl = document.activeElement } = {}) {
+  dialog.setAttribute("closedby", "any");
+  // Browser ohne closedby (Safari): Klick außerhalb des Kastens selbst auswerten.
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right &&
+        event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+  dialog.addEventListener("close", async () => {
+    if (returnFocusEl?.isConnected) returnFocusEl.focus();
+    onClose?.();
+    await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
+    dialog.remove();
+  }, { once: true });
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
+/**
  * Zeigt einen modalen Bestätigungsdialog mit "Ja"/"Nein"-Schaltflächen und gibt ein
  * Promise<boolean> zurück (true = bestätigt). Tastaturbedienbar (Escape = Abbrechen,
  * Fokus startet auf "Nein" als sicherem Standard).
@@ -220,56 +258,29 @@ export function confirmDialog(message, opts = {}) {
   const { confirmText = "Ja", cancelText = "Nein", danger = false, preferCancel = false, signal } = opts;
   if (signal?.aborted) return Promise.resolve(false);
   return new Promise((resolve) => {
-    const previouslyFocused = document.activeElement;
-
-    const overlay = el("div", { class: "modal-overlay", attrs: { role: "presentation" } });
-    const box = el("div", {
-      class: "modal-box",
-      attrs: { role: "alertdialog", "aria-modal": "true", "aria-labelledby": "modal-dialog-text" }
-    });
-    box.appendChild(el("p", { attrs: { id: "modal-dialog-text" }, text: message }));
-
-    const actions = el("div", { class: "modal-actions" });
     const cancelBtn = el("button", { class: preferCancel ? "primary-btn" : "secondary-btn", text: cancelText, attrs: { type: "button" } });
     const confirmBtn = el("button", {
       class: danger ? "danger-btn" : preferCancel ? "secondary-btn" : "primary-btn",
       text: confirmText,
       attrs: { type: "button" }
     });
-
-    function abort() {
-      close(false);
-    }
-
-    function close(result) {
-      document.removeEventListener("keydown", onKeydown);
-      signal?.removeEventListener("abort", abort);
-      overlay.remove();
-      if (previouslyFocused?.isConnected) previouslyFocused.focus();
-      resolve(result);
-    }
-
-    function onKeydown(ev) {
-      if (ev.key === "Escape") close(false);
-      if (ev.key === "Tab") {
-        ev.preventDefault();
-        (document.activeElement === cancelBtn ? confirmBtn : cancelBtn).focus();
-      }
-    }
-
-    cancelBtn.addEventListener("click", () => close(false));
-    confirmBtn.addEventListener("click", () => close(true));
-    overlay.addEventListener("click", (ev) => {
-      if (ev.target === overlay) close(false);
-    });
-    document.addEventListener("keydown", onKeydown);
+    const dialog = el("dialog", {
+      class: "modal-box",
+      attrs: { role: "alertdialog", "aria-labelledby": "modal-dialog-text" }
+    }, [
+      el("p", { attrs: { id: "modal-dialog-text" }, text: message }),
+      el("div", { class: "modal-actions" }, [cancelBtn, confirmBtn])
+    ]);
+    const abort = () => dialog.close();
+    cancelBtn.addEventListener("click", () => dialog.close());
+    confirmBtn.addEventListener("click", () => dialog.close("confirm"));
     signal?.addEventListener("abort", abort, { once: true });
-
-    actions.appendChild(cancelBtn);
-    actions.appendChild(confirmBtn);
-    box.appendChild(actions);
-    overlay.appendChild(box);
-    document.body.appendChild(overlay);
+    openDialog(dialog, {
+      onClose: () => {
+        signal?.removeEventListener("abort", abort);
+        resolve(dialog.returnValue === "confirm");
+      }
+    });
     cancelBtn.focus();
   });
 }
@@ -302,7 +313,7 @@ export function createSessionChrome({ onOpenRef }) {
   function update(text, percent) {
     progressLabel.textContent = text;
     const clamped = Math.max(0, Math.min(100, Math.round(percent)));
-    sessionFill.style.width = `${clamped}%`;
+    sessionFill.style.transform = `scaleX(${clamped / 100})`;
     sessionTrack.setAttribute("aria-valuenow", String(clamped));
   }
 

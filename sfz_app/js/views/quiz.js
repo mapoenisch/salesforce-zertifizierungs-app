@@ -5,7 +5,7 @@ import { EXAM_DRAFT, newSessionId, readDraft, writeDraft } from "../sessionDraft
 import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
-import { el, clear, shuffle, certLabel, disclaimerNote, focusContent, confirmDialog, createSessionChrome } from "../utils.js";
+import { el, clear, shuffle, certLabel, disclaimerNote, focusContent, confirmDialog, createSessionChrome, icon, setMarkLabel } from "../utils.js";
 import {
   MIN_EXAM_ITEMS,
   MINI_EXAM_COUNT,
@@ -113,7 +113,7 @@ export async function render(container, ctx) {
   const examMeta = el("p", { class: "mode-card-meta" });
   const examBtn = el("button", {
     class: "secondary-btn",
-    text: `Mini-Prüfung starten (${MINI_EXAM_COUNT} Fragen, ${MINI_EXAM_SECONDS / 60} Min.)`,
+    text: "Mini-Prüfung starten",
     attrs: { type: "button", "aria-describedby": "mode-exam-feedback" }
   });
   const examHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-exam-feedback" } });
@@ -121,10 +121,9 @@ export async function render(container, ctx) {
 
   const fullHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-full-feedback", hidden: "" } });
   const fullExamBtns = certifications.map((certification) => {
-    const { count, seconds } = examConfig(certification, state.content.exams);
     return el("button", {
       class: "secondary-btn",
-      text: `${certLabel(certification)} starten (${count} Fragen, ${seconds / 60} Min.)`,
+      text: `${certLabel(certification)} starten`,
       attrs: { type: "button", "aria-describedby": "mode-full-feedback" },
       on: { click: () => startFullExam(certification) }
     });
@@ -135,7 +134,7 @@ export async function render(container, ctx) {
       el("h2", { text: "Gezielt üben", attrs: { id: "mode-practice-title" } }),
       el("p", {
         class: "mode-card-text",
-        text: "Sofortige Erklärung nach jeder Antwort, alle 4 Formate."
+        text: "Ohne Zeitdruck, mit Erklärung direkt nach jeder Antwort."
       }),
       freeMeta,
       freeBtn,
@@ -146,7 +145,7 @@ export async function render(container, ctx) {
       el("h2", { text: "Mini-Prüfung", attrs: { id: "mode-exam-title" } }),
       el("p", {
         class: "mode-card-text",
-        text: `${MINI_EXAM_COUNT} Fragen · ${MINI_EXAM_SECONDS / 60} Minuten · auf Englisch · keine Pause · Auflösung am Ende`
+        text: `${MINI_EXAM_COUNT} Fragen in ${MINI_EXAM_SECONDS / 60} Minuten, auf Englisch. Die Auflösung kommt am Ende.`
       }),
       examMeta,
       examBtn,
@@ -157,9 +156,13 @@ export async function render(container, ctx) {
       el("h2", { text: "Vollprüfung", attrs: { id: "mode-full-title" } }),
       el("p", {
         class: "mode-card-text",
-        text: "Umfang, Zeit und Themenverteilung wie in der echten Prüfung · auf Englisch · Auflösung am Ende"
+        text: "So umfangreich wie die echte Prüfung, auf Englisch und mit allen Themen. Filter gelten hier nicht."
       }),
-      el("p", { class: "mode-card-meta", text: "Nutzt immer alle Themen. Die Filter gelten hier nicht." }),
+      ...certifications.map((certification) => {
+        const { count, seconds } = examConfig(certification, state.content.exams);
+        const prefix = certifications.length > 1 ? `${certLabel(certification)}: ` : "";
+        return el("p", { class: "mode-card-meta", text: `${prefix}${count} Fragen in ${seconds / 60} Minuten` });
+      }),
       ...fullExamBtns,
       fullHint
     ])
@@ -193,9 +196,8 @@ export async function render(container, ctx) {
       chip.appendChild(el("span", { text: `${FILTER_KEY_LABELS[key]}: ${filterValueLabel(key, filters[key])}` }));
       const removeBtn = el("button", {
         class: "filter-chip-remove",
-        text: "×",
         attrs: { type: "button", "aria-label": `Filter ${FILTER_KEY_LABELS[key]} entfernen` }
-      });
+      }, [icon("cross", { size: 14 })]);
       removeBtn.addEventListener("click", () => {
         filters[key] = defaultFilters[key];
         syncPresetChips();
@@ -249,10 +251,10 @@ export async function render(container, ctx) {
     status.textContent = customStatus;
     refreshFilterCount();
 
-    freeMeta.textContent = `Verfügbar: ${summary.practiceCount} Aufgabe${summary.practiceCount === 1 ? "" : "n"}`;
+    freeMeta.textContent = `${summary.practiceCount} Aufgabe${summary.practiceCount === 1 ? "" : "n"} verfügbar`;
     freeBtn.disabled = summary.practiceCount === 0;
     freeBtn.textContent = summary.practiceCount > 0
-      ? `Gezielt üben starten (${summary.practiceCount})`
+      ? "Gezielt üben starten"
       : "Keine passenden Aufgaben";
     freeHint.hidden = summary.practiceCount > 0;
     freeHint.textContent = summary.practiceCount > 0 ? "" : "Keine Aufgabe passt zum aktuellen Filter.";
@@ -287,9 +289,9 @@ export async function render(container, ctx) {
     } else {
       const count = summary.examQuestionCount;
       const qLabel = `${count} Frage${count === 1 ? "" : "n"}`;
-      examMeta.textContent = `Verfügbar: ${summary.examEligibleCount} prüfbare Fragen · die Mini-Prüfung nutzt genau ${qLabel}`;
+      examMeta.textContent = `${qLabel}, gezogen aus ${summary.examEligibleCount}`;
       examBtn.disabled = false;
-      examBtn.textContent = `Mini-Prüfung starten (${qLabel}, ${MINI_EXAM_SECONDS / 60} Min.)`;
+      examBtn.textContent = "Mini-Prüfung starten";
       examHint.hidden = true;
       examHint.textContent = "";
       examFixBtn.hidden = true;
@@ -502,7 +504,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   row1.appendChild(fmtField);
 
   const errField = selectField("Fehlerstatus", filters, "errorStatus", [
-    ["all", "Alle"], ["wrong", "Nur zuletzt falsch"], ["later", "Als 'später wiederholen' markiert"], ["new", "Nur neue Inhalte"]
+    ["all", "Alle"], ["wrong", "Nur zuletzt falsch"], ["later", "Nur vorgemerkte"], ["new", "Nur neue Inhalte"]
   ]);
   selects.push({ key: "errorStatus", el: errField.querySelector("select") });
   row1.appendChild(errField);
@@ -624,7 +626,7 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
     status.textContent = "";
     status.setAttribute("role", "status");
     const updateLaterButton = (marked) => {
-      laterBtn.textContent = marked ? "✓ Vorgemerkt" : "Vormerken";
+      setMarkLabel(laterBtn, marked);
       laterBtn.setAttribute("aria-pressed", String(marked));
     };
     updateLaterButton(state.progressByContentId.get(current.content.id)?.flag === "later");
@@ -821,7 +823,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   });
   const pauseHint = el("p", {
     class: "item-hint exam-pause-hint",
-    text: "Hinweis: Beim Unterbrechen bleiben deine Antworten gespeichert, die Prüfungszeit läuft aber im Hintergrund weiter.",
+    text: "Beim Unterbrechen bleiben deine Antworten gespeichert, die Prüfungszeit läuft aber im Hintergrund weiter.",
     attrs: { id: "exam-pause-hint" }
   });
   actions.append(submitBtn, pauseBtn, cancelBtn);
@@ -843,7 +845,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   host.append(title, stats, qHost, navigation, jump, disclaimerNote(), actions, pauseHint, draftStatus);
 
   function onExamKeydown(ev) {
-    if (activeExam !== attempt || !host.isConnected || pendingConfirmation || document.querySelector(".modal-overlay")) return;
+    if (activeExam !== attempt || !host.isConnected || pendingConfirmation || document.querySelector("dialog[open]")) return;
     if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     const onOptionInput = ev.target.matches(".fall-option-input");
     if (/^[1-9]$/.test(ev.key) && qHost.contains(ev.target)) {
@@ -1247,7 +1249,7 @@ function renderExamReview({ q, index, selected, correct }, optionOrder = null, t
       el("strong", { text: option.text, attrs: { lang: "en" } }),
       document.createTextNode(` · ${verdict}${selected.has(option.id) ? " · von dir gewählt" : ""}`),
       el("br"),
-      document.createTextNode(option.explanation)
+      document.createTextNode(option.explanation || "")
     ]));
   });
   return detail;

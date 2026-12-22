@@ -3,7 +3,7 @@
 import { state, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { markForReview, markManyForReview, unmarkForReview } from "../learning.js";
 import { openExamEnglishModal } from "./examEnglish.js";
-import { el, clear, certLabel, formatDateDE } from "../utils.js";
+import { el, clear, certLabel, formatDateDE, setMarkLabel } from "../utils.js";
 import { renderConfusables } from "../itemRenderer.js";
 
 const PAGE_SIZE = 40;
@@ -248,7 +248,7 @@ function renderCard(v, domain) {
 
   const exampleSentence = v.clozeSentence.replace("____", v.term);
 
-  const card = el("div", { class: "card glossary-card" });
+  const card = el("div", { class: "glossary-card" });
   card.appendChild(el("h2", { text: v.term, attrs: { lang: "en" } }));
   const cefrClass = v.cefr === "B2" ? "meta-pill meta-pill-b2" : "meta-pill meta-pill-b1";
   const metaPills = el("div", { class: "meta-pills" }, [
@@ -272,9 +272,9 @@ function renderCard(v, domain) {
   const isMarked = progress?.flag === "later";
   const reviewBtn = el("button", {
     class: "secondary-btn glossary-review-btn",
-    text: isMarked ? "✓ Vorgemerkt" : "Vormerken",
     attrs: { type: "button", "aria-pressed": String(isMarked) }
   });
+  setMarkLabel(reviewBtn, isMarked);
   const errorMsg = el("p", { class: "glossary-error", attrs: { role: "alert", hidden: "" } });
   reviewBtn.addEventListener("click", async () => {
     if (reviewBtn.getAttribute("aria-disabled") === "true") return;
@@ -292,7 +292,7 @@ function renderCard(v, domain) {
       statusPill.textContent = nextInfo.statusText;
       const markedNow = nextProgress?.flag === "later";
       reviewBtn.setAttribute("aria-pressed", String(markedNow));
-      reviewBtn.textContent = markedNow ? "✓ Vorgemerkt" : "Vormerken";
+      setMarkLabel(reviewBtn, markedNow);
     } catch {
       errorMsg.textContent = "Status konnte nicht gespeichert werden.";
       errorMsg.hidden = false;

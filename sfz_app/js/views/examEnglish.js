@@ -3,7 +3,7 @@
 // Bewusst ohne Filter/Interaktion — reiner Lesestoff, siehe Kapitel 4 der Recherchebasis
 // (01_Recherchebasis_und_Content-Grundlage.md).
 
-import { el } from "../utils.js";
+import { el, openDialog } from "../utils.js";
 
 export async function render(container) {
   container.textContent = "";
@@ -15,10 +15,9 @@ export async function render(container) {
     el("p", {
       class: "item-hint",
       text:
-        "Quelle dieser Analyse: eigene Auswertung des offiziellen Salesforce Administrator Practice Tests " +
-        "(developer.salesforce.com/files/ti/thi/THI-000393), der Formulierungen aus den offiziellen Exam Outlines " +
-        "(z. B. „given a scenario“, „describe“, „explain how to“) sowie der CEFR-Referenzbeschreibungen des " +
-        "Europarats (Common European Framework of Reference for Languages). Abgerufen am 15.08.2026."
+        "Grundlage ist eine eigene Auswertung des offiziellen Salesforce Administrator Practice Tests " +
+        "(developer.salesforce.com/files/ti/thi/THI-000393) und der Exam Outlines. Die Einstufung in B1 und B2 folgt " +
+        "den Niveaubeschreibungen des Europarats (CEFR). Abgerufen am 15.08.2026."
     })
   );
 
@@ -32,55 +31,17 @@ export async function render(container) {
   container.appendChild(wrap);
 }
 
-/** Öffnet den Leitfaden Prüfungsenglisch als barrierefreies Modal mit Focus-Trap. */
+/** Öffnet den Leitfaden Prüfungsenglisch als modalen Dialog. */
 export function openExamEnglishModal(returnFocusEl, closeLabel = "Schließen") {
-  const overlay = el("div", { class: "modal-overlay", attrs: { role: "presentation" } });
-  const box = el("div", {
-    class: "modal-box modal-box-wide",
-    attrs: { role: "dialog", "aria-modal": "true", "aria-label": "Leitfaden: Prüfungsenglisch" }
-  });
-  const topBar = el("div", { class: "modal-ref-header" });
   const closeBtn = el("button", { class: "primary-btn", text: closeLabel, attrs: { type: "button" } });
-  topBar.appendChild(closeBtn);
   const contentHost = el("div", { class: "modal-ref-body" });
+  const dialog = el("dialog", {
+    class: "modal-box modal-box-wide",
+    attrs: { "aria-label": "Leitfaden: Prüfungsenglisch" }
+  }, [el("div", { class: "modal-ref-header" }, [closeBtn]), contentHost]);
   render(contentHost);
-  box.append(topBar, contentHost);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-
-  function close() {
-    document.removeEventListener("keydown", onKeydown);
-    overlay.remove();
-    if (returnFocusEl?.isConnected) returnFocusEl.focus();
-  }
-
-  function onKeydown(ev) {
-    if (ev.key === "Escape") {
-      ev.preventDefault();
-      close();
-      return;
-    }
-    if (ev.key === "Tab") {
-      const focusable = [...box.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')]
-        .filter((node) => node.offsetParent !== null);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (ev.shiftKey && document.activeElement === first) {
-        ev.preventDefault();
-        last.focus();
-      } else if (!ev.shiftKey && document.activeElement === last) {
-        ev.preventDefault();
-        first.focus();
-      }
-    }
-  }
-
-  closeBtn.addEventListener("click", close);
-  overlay.addEventListener("click", (ev) => {
-    if (ev.target === overlay) close();
-  });
-  document.addEventListener("keydown", onKeydown);
+  closeBtn.addEventListener("click", () => dialog.close());
+  openDialog(dialog, { returnFocusEl });
   closeBtn.focus();
 }
 
@@ -104,7 +65,7 @@ function bullets(items, { englishTerms = false } = {}) {
     const li = el("li");
     if (term) {
       li.appendChild(el("strong", { text: term, ...(englishTerms && { attrs: { lang: "en" } }) }));
-      li.appendChild(document.createTextNode(" – "));
+      li.appendChild(document.createTextNode(": "));
     }
     if (parts) {
       mixedNodes(parts).forEach((n) => li.appendChild(n));
@@ -121,8 +82,8 @@ function section1() {
   c.appendChild(
     el("p", {
       text:
-        "Fast jede Salesforce-Szenariofrage folgt einer festen Zwei-Satz-Anatomie. Ein reales Beispiel aus dem " +
-        "offiziellen Practice Test zeigt das:"
+        "Fast jede Szenariofrage besteht aus zwei Sätzen: Der erste beschreibt die Lage, der zweite stellt die Frage. " +
+        "So sieht das im offiziellen Practice Test aus:"
     })
   );
 
@@ -151,20 +112,20 @@ function section1() {
     ]))
   );
 
-  c.appendChild(el("h3", { text: "Die Zwei-Satz-Anatomie" }));
+  c.appendChild(el("h3", { text: "Was in welchem Satz steht" }));
   c.appendChild(
     bullets([
       {
-        term: "Satz 1 – Setup-Satz",
+        term: "Satz 1, die Lage",
         parts: [
-          "fiktive Firma (meist „", en("Universal Containers"), "“) + Rolle + Bedürfnis/Problem („",
+          "eine erfundene Firma (meist „", en("Universal Containers"), "“), eine Rolle und ein Wunsch oder Problem („",
           en("wants to…"), "“, „", en("needs to…"), "“, „", en("is concerned that…"), "“)."
         ]
       },
       {
-        term: "Satz 2 – Frage-Satz",
+        term: "Satz 2, die Frage",
         parts: [
-          "direkte Interrogativ-Frage nach der Lösung („", en("What standard process…"), "“, „",
+          "fragt direkt nach der Lösung („", en("What standard process…"), "“, „",
           en("Which two…"), "“, „", en("What should the administrator recommend?"), "“)."
         ]
       }
@@ -174,64 +135,51 @@ function section1() {
   c.appendChild(
     el("p", {
       text:
-        "Die falschen Antwortoptionen sind syntaktisch fast identisch zur richtigen – der Unterschied liegt im " +
-        "Fachbegriff, nicht in der Grammatik. Nicht der Satzbau ist die Hürde, sondern das gezielte Wiedererkennen " +
-        "des korrekten Fachbegriffs."
+        "Alle Antwortoptionen sind fast gleich gebaut und unterscheiden sich nur im Fachbegriff. Wer den Begriff " +
+        "sicher erkennt, findet die Antwort deshalb auch ohne perfektes Englisch."
     })
   );
   return c;
 }
 
 function section2() {
-  const c = card("2. Wiederkehrende Formulierungen – Funktion und Fallen");
+  const c = card("2. Wiederkehrende Formulierungen und ihre Fallen");
   const wrap = el("div", { class: "signal-words" });
   wrap.appendChild(
     bullets([
       {
         term: "given a scenario",
-        text:
-          "Funktion: signalisiert, dass eine Situationsbeschreibung folgt, keine reine Faktenfrage. Falle: " +
-          "erwartet Anwendung, nicht nur Definition."
+        text: "Es folgt eine Situation. Du sollst dein Wissen darauf anwenden; die Definition allein reicht nicht."
       },
       {
         term: "most appropriate / best solution / best practice",
-        text:
-          "Funktion: verlangt eine Bewertung zwischen mehreren technisch funktionierenden Optionen. Falle: " +
-          "mehrere Antworten „funktionieren“, nur eine ist Best Practice."
+        text: "Mehrere Optionen würden technisch funktionieren. Gesucht ist die, die Salesforce empfiehlt."
       },
       {
         term: "which two / select two / choose all that apply",
-        text:
-          "Funktion: markiert Multiple-Select statt Single-Choice. Falle: übersehen führt automatisch zu einer " +
-          "unvollständigen, falschen Antwort."
+        text: "Mehrfachauswahl. Wer das überliest und nur eine Antwort ankreuzt, liegt automatisch falsch."
       },
       {
         term: "based on the requirement",
-        text:
-          "Funktion: verweist zurück auf eine zuvor im Text genannte Einschränkung. Falle: erfordert Rückbezug – " +
-          "die Anforderung aus Satz 1 muss gemerkt/markiert werden."
+        text: "Verweist auf eine Anforderung, die weiter oben im Text steht. Markiere sie schon beim ersten Lesen."
       },
       {
         term: "ensure that",
-        text:
-          "Funktion: kennzeichnet eine Zielbedingung, die die Lösung erfüllen MUSS. Falle: Lösungen, die die " +
-          "meisten, aber nicht alle Bedingungen erfüllen, sind falsch."
+        text: "Danach steht eine Bedingung, die die Lösung vollständig erfüllen muss. Eine Option, die sie nur meistens erfüllt, ist falsch."
       },
       {
         term: "without code / declaratively / without using Apex",
-        text:
-          "Funktion: schließt Code-Lösungen explizit aus. Falle: technisch korrekte, aber code-basierte " +
-          "Antwortoptionen sind bewusste Distraktoren."
+        text: "Schließt jede Lösung mit Code aus, auch wenn sie technisch richtig wäre. Solche Optionen stehen absichtlich dabei."
       },
       {
         term: "at least / no more than / up to",
-        text: "Funktion: Quantoren, die exakte Ober-/Untergrenzen setzen. Falle: Off-by-one-Fehler bei ungenauem Lesen."
+        text: "Setzt eine genaue Unter- oder Obergrenze. Achte darauf, ob der Grenzwert selbst noch dazugehört."
       },
       {
         term: "identify / describe / determine",
         parts: [
-          "Funktion: aus den offiziellen Exam Outlines selbst – zeigt die kognitive Stufe der Frage. Falle: „",
-          en("identify"), "“ verlangt Erkennen, „", en("determine"), "“ verlangt Ableiten/Entscheiden – eine höhere Stufe als reines Erkennen."
+          "Diese Verben stammen aus den Exam Outlines und zeigen, wie viel verlangt ist. Bei „",
+          en("identify"), "“ musst du etwas wiedererkennen, bei „", en("determine"), "“ selbst ableiten und entscheiden."
         ]
       }
     ], { englishTerms: true })
@@ -248,21 +196,21 @@ function section3() {
         term: "Negationen",
         parts: [
           "„", en("should NOT"), "“, „", en("cannot be modified"), "“, „", en("is not recommended"),
-          "“ – stehen in Antwortoptionen oft am Satzende versteckt und verlangen doppelt genaues Lesen, da eine verneinte richtige Aussage leicht als falsch markiert wird und umgekehrt."
+          "“ stehen in Antwortoptionen oft erst am Satzende. Wer sie überliest, versteht das Gegenteil."
         ]
       },
       {
-        term: "Modalverben nach Stärke geordnet",
+        term: "Modalverben, vom stärksten zum schwächsten",
         parts: [
-          en("must"), " (zwingend) > ", en("should"), " (empfohlen/Best Practice) > ", en("can/could"),
-          " (technisch möglich, nicht zwingend). Die Prüfung nutzt diese Abstufung gezielt, um zwischen „funktioniert“ und „ist die beste Lösung“ zu unterscheiden."
+          en("must"), " (zwingend), ", en("should"), " (empfohlen), ", en("can/could"),
+          " (möglich). Daran erkennst du, ob die Frage nach einer Pflicht, der besten Lösung oder nur nach einer Möglichkeit fragt."
         ]
       },
       {
-        term: "Präpositionen mit Bedeutungsverschiebung",
+        term: "Präpositionen, die den Sinn ändern",
         parts: [
-          "„", en("assigned to a queue"), "“ vs. „", en("assigned by a rule"),
-          "“ – die falsche Präposition ändert den technischen Sachverhalt vollständig; wichtig bei Objektbeziehungen („",
+          "„", en("assigned to a queue"), "“ nennt das Ziel, „", en("assigned by a rule"),
+          "“ den Auslöser. Bei Beziehungen zwischen Objekten zählt das genauso („",
           en("related to"), "“, „", en("child of"), "“, „", en("shared with"), "“)."
         ]
       }
@@ -276,26 +224,26 @@ function section4() {
   c.appendChild(
     el("p", {
       text:
-        "Grundlage sind die offiziellen Europarat-Deskriptoren für Leseverständnis. Diese Regel bestimmt, welche " +
-        "Inhalte in der App als B1 bzw. B2 gekennzeichnet werden:"
+        "Die Stufen beschreiben, wie schwer der englische Text zu lesen ist. Nach diesen Merkmalen sind die " +
+        "Inhalte in der App eingestuft:"
     })
   );
 
-  c.appendChild(el("h3", { text: "B1 – Hauptpunkte bei vertrauten Themen, klare Standardsprache" }));
+  c.appendChild(el("h3", { text: "B1: vertraute Themen in klarer Sprache" }));
   c.appendChild(
     bullets([
-      { text: "einfacher Satzbau (ein Hauptsatz, maximal ein Nebensatz)" },
-      { text: "konkrete, direkt übersetzbare Fachbegriffe (Lead, Account, Report, Field, User)" },
-      { text: "direkte Frage ohne mehrfache Bedingungen" }
+      { text: "einfache Sätze mit höchstens einem Nebensatz" },
+      { text: "konkrete Fachbegriffe, die sich direkt übersetzen lassen (Lead, Account, Report, Field, User)" },
+      { text: "eine direkte Frage mit höchstens einer Bedingung" }
     ])
   );
 
-  c.appendChild(el("h3", { text: "B2 – Hauptaussagen komplexer, auch abstrakter Fachtexte" }));
+  c.appendChild(el("h3", { text: "B2: längere und abstraktere Fachtexte" }));
   c.appendChild(
     bullets([
-      { text: "mehrfache Satzverschachtelung (Bedingungssatz + Zielsatz + Einschränkung, wie im Beispiel oben)" },
-      { text: "abstrakte Mehrwortbegriffe (Role Hierarchy, Sharing Rule, Cross-Object Formula, Order of Execution)" },
-      { text: "notwendige Ausschlusslogik zwischen mehreren plausiblen Distraktoren" }
+      { text: "verschachtelte Sätze mit Bedingung, Ziel und Einschränkung" },
+      { text: "abstrakte Begriffe aus mehreren Wörtern (Role Hierarchy, Sharing Rule, Cross-Object Formula, Order of Execution)" },
+      { text: "mehrere plausible Antworten, von denen du alle bis auf die richtige ausschließen musst" }
     ])
   );
 
@@ -303,39 +251,36 @@ function section4() {
     el("p", {
       class: "item-hint",
       text:
-        "Faustregel: Ist eine Frage in einem Satz ohne Nebenbedingung beantwortbar und muss nur ein Fachbegriff " +
-        'erkannt werden → B1. Muss zusätzlich eine Einschränkung ("ensure that…", "without code…", "based on the ' +
-        "requirement…“) berücksichtigt und mindestens ein naheliegender Distraktor aktiv ausgeschlossen werden → B2."
+        "Faustregel: Musst du nur einen Fachbegriff erkennen, ist die Frage B1. Kommt eine Einschränkung wie " +
+        "„without code“ dazu, die eine naheliegende Antwort ausschließt, ist sie B2."
     })
   );
   return c;
 }
 
 function section5() {
-  const c = card("5. Lesestrategie: die Drei-Schritt-Methode");
+  const c = card("5. In drei Schritten durch die Frage");
   const list = el("ol");
   [
     {
-      term: "Wer + was + Bedingung markieren",
+      term: "Wer will was, und unter welcher Bedingung?",
       text:
-        'Firma/Rolle identifizieren, das eigentliche Bedürfnis unterstreichen, Einschränkungen ("ensure that", ' +
-        '"without code", "at least") separat notieren.'
+        "Finde Rolle und Ziel und notiere Einschränkungen wie „ensure that“, „without code“ oder „at least“ getrennt davon."
     },
     {
-      term: "Frageart erkennen",
+      term: "Was für eine Frage ist es?",
       text:
-        'Single-Choice ("What…", "Which…") vs. Multiple-Select ("Which two…", "Select all…"); Bewertungsfrage ' +
-        '("most appropriate", "best") vs. Faktenfrage ("describe", "what is").'
+        "Prüfe, ob eine Antwort verlangt ist („Which…“) oder mehrere („Which two…“, „Select all…“), und ob nach der besten " +
+        "Lösung („most appropriate“) oder nach einem Fakt („what is“) gefragt wird."
     },
     {
-      term: "Antwortoptionen durch Ausschluss prüfen",
+      term: "Was fällt weg?",
       text:
-        "zuerst technisch unmögliche/falsche Fachbegriffe streichen, dann unter den verbleibenden „funktionierenden“ " +
-        "Optionen die Best-Practice-Option anhand der in Schritt 1 markierten Einschränkungen auswählen."
+        "Streiche zuerst Optionen, die technisch nicht gehen. Unter den übrigen gewinnt die, die alle Einschränkungen aus Schritt 1 erfüllt."
     }
   ].forEach(({ term, text }) => {
     const li = el("li");
-    li.appendChild(el("strong", { text: term + ": " }));
+    li.appendChild(el("strong", { text: term + " " }));
     li.appendChild(document.createTextNode(text));
     list.appendChild(li);
   });
@@ -343,45 +288,44 @@ function section5() {
   c.appendChild(
     el("p", {
       class: "item-hint",
-      text: "Diese Drei-Schritt-Logik steckt auch hinter der Signalwort-Analyse, die du bei jeder Szenariofrage in der App findest."
+      text: "Die Signalwort-Analyse unter jeder Szenariofrage folgt denselben Schritten."
     })
   );
   return c;
 }
 
 function section6() {
-  const c = card("6. Weiterführende Informationen: seriöse und unseriöse Quellen");
+  const c = card("6. Welchen Quellen du trauen kannst");
 
   c.appendChild(el("h3", { text: "Empfohlen" }));
   c.appendChild(
     bullets([
       {
         term: "Offizieller Exam Guide + offizieller Practice Test",
-        text: "developer.salesforce.com – höchste Verlässlichkeit, direkt von Salesforce."
+        text: "kommt direkt von Salesforce (developer.salesforce.com) und ist im Zweifel maßgeblich."
       },
       {
         term: "Trailhead",
-        text: "Trailmixes, Module und Superbadges zu den jeweiligen Prüfungsthemen – offiziell und kostenlos."
+        text: "Module, Trailmixes und Superbadges zu den Prüfungsthemen, offiziell und kostenlos."
       },
       {
         term: "Seriöse Drittanbieter",
         text:
           "z. B. Focus on Force / K2 University, Mike Wheelers Udemy-Kurse, Buch „Salesforce Certified Platform " +
-          "Administrator Study Guide“ (O’Reilly, Wheeler, 2025) – nur als persönliche Lern- und Benchmark-Quelle " +
-          "geeignet, keine Inhalte daraus kopieren."
+          "Administrator Study Guide“ (O’Reilly, Wheeler, 2025). Zum eigenen Lernen gut, " +
+          "aber urheberrechtlich geschützt: nichts daraus kopieren."
       }
     ])
   );
 
-  c.appendChild(el("h3", { text: "Strikt meiden" }));
+  c.appendChild(el("h3", { text: "Finger weg" }));
   c.appendChild(
     bullets([
       {
         term: "Exam-Dump-Seiten",
         text:
-          "z. B. ExamTopics, DumpsGate, Edurely, PassItExams-Dumps u. Ä. – Verstoß gegen das Salesforce " +
-          "Certification Program Agreement, Risiko des Zertifikatsentzugs. Diese Seiten verbreiten teils geleakte " +
-          "Originalfragen ohne Genehmigung – rechtlich und fachlich unseriös, unabhängig davon, wie „echt“ sie wirken."
+          "z. B. ExamTopics, DumpsGate, Edurely, PassItExams-Dumps u. Ä. Sie verbreiten teils geleakte Originalfragen. " +
+          "Wer sie nutzt, verstößt gegen das Salesforce Certification Program Agreement und riskiert sein Zertifikat."
       }
     ])
   );
@@ -390,8 +334,8 @@ function section6() {
     el("p", {
       class: "disclaimer",
       text:
-        "Alle Übungsinhalte in dieser App sind eigenständig formuliert und an den öffentlichen Exam Objectives " +
-        "orientiert – keine Originalprüfungsfragen."
+        "Alle Übungsfragen in dieser App sind selbst geschrieben und orientieren sich an den öffentlichen Exam " +
+        "Objectives. Originalprüfungsfragen sind keine dabei."
     })
   );
   return c;

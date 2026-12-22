@@ -4,6 +4,8 @@ import { state, domainMap, pathCertifications, refreshLearningData } from "../st
 import { readDonePracticeTaskIds, setPracticeTaskDone } from "../practiceTasks.js";
 import { el, clear, certLabel } from "../utils.js";
 
+const DIFFICULTY_LABELS = { easy: "leicht", medium: "mittel", hard: "schwer" };
+
 export async function render(container, ctx) {
   clear(container);
   await refreshLearningData();
@@ -17,10 +19,10 @@ export async function render(container, ctx) {
   container.appendChild(el("h1", { text: "Praxisaufgaben" }));
   container.appendChild(el("p", {
     class: "item-hint",
-    text: "Optionale Übungen für Trailhead Playground oder Developer Edition. Der Erledigt-Status gehört zum Lernstand und wird mit exportiert, importiert und zurückgesetzt."
+    text: "Optionale Übungen für Trailhead Playground oder Developer Edition. Was du abhakst, gehört zu deinem Lernstand und ist beim Export, Import und Zurücksetzen dabei."
   }));
 
-  const summary = el("p", { class: "active-filter-count" });
+  const summary = el("p", { class: "active-filter-count practice-count" });
   const updateSummary = () => {
     const completed = tasks.filter((task) => done.has(task.id)).length;
     summary.textContent = `${completed} von ${tasks.length} erledigt`;
@@ -68,7 +70,7 @@ export async function render(container, ctx) {
         ]),
         el("h3", { text: task.title }),
         el("p", { text: task.instructions }),
-        el("p", { class: "item-hint", text: `${task.environment} · ca. ${task.estimatedMinutes} Min. · ${task.difficulty}` }),
+        el("p", { class: "item-hint", text: `${task.environment} · ca. ${task.estimatedMinutes} Min. · ${DIFFICULTY_LABELS[task.difficulty] || task.difficulty}` }),
         el("p", { class: "item-hint", text: `Quelle: ${task.source}` })
       ]);
       row.classList.toggle("practice-task-done", checkbox.checked);

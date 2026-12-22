@@ -5,7 +5,7 @@ import { dueForPath, markForReview, unmarkForReview, saveAnswers } from "../lear
 import * as weeklyPlan from "../weeklyPlan.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
-import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE } from "../utils.js";
+import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE, setMarkLabel } from "../utils.js";
 import { DAILY_DRAFT, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
 import { readDonePracticeTaskIds, setPracticeTaskDone } from "../practiceTasks.js";
 
@@ -48,7 +48,7 @@ export async function render(container, ctx) {
       focusContent(budgetCard.querySelector("h2"), { page: true });
       return;
     }
-    container.appendChild(el("p", { text: "Für heute gibt es nichts Neues oder Fälliges. Schau später wieder vorbei, oder übe frei unter ›Üben & Testen‹." }));
+    container.appendChild(el("p", { text: "Für heute gibt es nichts Neues oder Fälliges. Schau später wieder vorbei, oder übe frei unter „Üben & Testen“." }));
     return;
   }
 
@@ -214,7 +214,7 @@ export async function render(container, ctx) {
       status.textContent = "";
       status.setAttribute("role", "status");
       const updateLaterButton = (marked) => {
-        laterBtn.textContent = marked ? "✓ Vorgemerkt" : "Vormerken";
+        setMarkLabel(laterBtn, marked);
         laterBtn.setAttribute("aria-pressed", String(marked));
       };
       updateLaterButton(state.progressByContentId.get(current.content.id)?.flag === "later");

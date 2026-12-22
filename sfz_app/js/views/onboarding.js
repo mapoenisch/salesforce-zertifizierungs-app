@@ -13,7 +13,7 @@ const RECOMMENDED_PATH = {
   badge: "Empfohlen",
   examKey: "foundations",
   buttonLabel: "Mit Foundations starten",
-  focus: "Keine Vorkenntnisse nötig · 12 Wochen Foundations · Leseübungen überwiegend B1."
+  focus: "12 Wochen, ohne Vorkenntnisse. Leseübungen überwiegend auf B1."
 };
 
 const LATER_PATHS = [
@@ -23,7 +23,7 @@ const LATER_PATHS = [
     subtitle: "Der nächste Schritt nach der Foundations-Prüfung",
     examKey: "administrator",
     buttonLabel: "Administrator wählen",
-    focus: "12 Wochen Administrator · setzt Foundations-Wissen voraus · Leseübungen auf B1 und B2."
+    focus: "12 Wochen, setzt Foundations-Wissen voraus. Leseübungen auf B1 und B2."
   },
   {
     id: "administrator-full",
@@ -31,7 +31,7 @@ const LATER_PATHS = [
     subtitle: "Wenn die Administrator-Prüfung schon jetzt dein Ziel ist",
     examKey: "administrator",
     buttonLabel: "Kombi-Pfad wählen",
-    focus: "5 Wochen Grundlagen, 7 Wochen Administration · Leseübungen auf B1 und B2."
+    focus: "5 Wochen Grundlagen, 7 Wochen Administration. Leseübungen auf B1 und B2."
   }
 ];
 

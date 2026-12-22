@@ -25,11 +25,11 @@ export async function render(container, ctx) {
   // Lernpfad
   const pathCard = el("div", { class: "card" });
   pathCard.appendChild(el("h2", { text: "Lernpfad" }));
-  pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln, Übungen, das Glossar und der Wochenplan standardmäßig angezeigt werden." }));
+  pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln und Übungen du bekommst, was das Glossar zuerst zeigt und welchem Wochenplan du folgst." }));
 
   const pathSelectLabel = el("label", { class: "filter-field", attrs: { "data-tour": "path" } });
   pathSelectLabel.appendChild(el("span", { text: "Aktueller Lernpfad" }));
-  const pathSelect = el("select");
+  const pathSelect = el("select", { attrs: { name: "certificationPath" } });
   [
     ["foundations", "Platform Foundations (empfohlen, Prüfung am Ende der Weiterbildung)"],
     ["administrator", "Für später: Platform Administrator (mit Foundations-Grundwissen)"],
