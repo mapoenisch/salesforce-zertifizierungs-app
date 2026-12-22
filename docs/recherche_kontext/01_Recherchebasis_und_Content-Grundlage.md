@@ -2,7 +2,7 @@
 
 **Stand: 15.08.2026 · Für: Marc Poenisch · Zertifizierungen: Salesforce Certified Platform Foundations + Salesforce Certified Platform Administrator**
 
-Dieses Dokument führt die beiden bereits vorhandenen Rechercheberichte im Projektordner ("Salesforce CRM & Zwei Zertifizierungen" und "Seriöse Übungsfragen-Quellen") zusammen, korrigiert einen Faktenwiderspruch zwischen ihnen anhand frisch abgerufener offizieller Quellen und ergänzt die laut Projektanweisung fehlenden Bausteine: **Prüfungsenglisch-Analyse, vollständiges Vokabular-/Themeninventar, Wochenplan mit Soll-Werten und Content-Spezifikation für Reading-Passagen.** Es enthält noch keinen Code — das ist gemäß verbindlicher Reihenfolge erst Lieferung 3.
+Dieses Dokument führt die beiden bereits vorhandenen Rechercheberichte ([CRM-Grundlagen und Lernplan](04_CRM-Grundlagen_und_Lernplan.md) und [Quellen für Übungsfragen](05_Quellen_fuer_Uebungsfragen.md)) zusammen, korrigiert einen Faktenwiderspruch zwischen ihnen anhand frisch abgerufener offizieller Quellen und ergänzt die laut Projektanweisung fehlenden Bausteine: **Prüfungsenglisch-Analyse, vollständiges Vokabular-/Themeninventar, Wochenplan mit Soll-Werten und Content-Spezifikation für Reading-Passagen.** Es enthält noch keinen Code — das ist gemäß verbindlicher Reihenfolge erst Lieferung 3.
 
 ---
 
@@ -40,7 +40,7 @@ Dieses Dokument führt die beiden bereits vorhandenen Rechercheberichte im Proje
 
 ## 2. Salesforce CRM & Customer 360 — Grundlagen
 
-*(Übernommen und weiterhin gültig aus dem bestehenden Bericht "Salesforce CRM & Zwei Zertifizierungen", dort Abschnitt A — hier als Kurzreferenz für die Content-Architektur.)*
+*(Übernommen und weiterhin gültig aus dem bestehenden Bericht [CRM-Grundlagen und Lernplan](04_CRM-Grundlagen_und_Lernplan.md), dort Abschnitt A — hier als Kurzreferenz für die Content-Architektur.)*
 
 - **Customer 360**: Einheitliche Kundensicht über Sales, Service, Marketing, Commerce, IT hinweg (salesforce.com/ap/blog, offiziell).
 - **Lightning Experience**: App Launcher, Navigation Bar, Setup-Zahnrad, Console Apps.
@@ -208,7 +208,7 @@ Diese Drei-Schritt-Logik wird in Lieferung 2 als fester Bestandteil der Erkläru
 
 ## 5. Seriöse Übungsfragen-Quellen & rechtliche Einordnung
 
-*(Übernommen und weiterhin gültig aus dem bestehenden Bericht "Seriöse Übungsfragen-Quellen"; hier zusammengefasst, Details dort nachlesbar.)*
+*(Übernommen und weiterhin gültig aus dem bestehenden Bericht [Quellen für Übungsfragen](05_Quellen_fuer_Uebungsfragen.md); hier zusammengefasst, Details dort nachlesbar.)*
 
 - **Höchste Verlässlichkeit:** Offizieller Exam Guide + offizieller Administrator Practice Test (developer.salesforce.com) + Trailhead-Trailmixes/Module/Superbadges.
 - **Seriöse Drittanbieter (nur als persönliche Lern-/Benchmark-Quelle, NICHT zum Kopieren):** Focus on Force/K2 University, Mike Wheelers Udemy-Kurse ("Salesforce Platform Administrator Practice Tests – 6 Pack!"), Buch "Salesforce Certified Platform Administrator Study Guide" (O'Reilly, Wheeler, 2025).

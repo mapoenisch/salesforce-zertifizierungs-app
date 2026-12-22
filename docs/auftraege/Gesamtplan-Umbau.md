@@ -16,7 +16,7 @@
 | Aktive Filter einzeln entfernbar | Umgesetzt: Filter-Chips mit Einzel-Entfernen in `quiz.js` |
 | Offene/abgelaufene Mini-Test-Versuche | Umgesetzt: Fortsetzen vs. Ergebnis-Aufruf, abgelaufene Versuche nicht als offen (`loadMiniExam`, `expired`) |
 | Persona-Abnahme (Jordan/Alex/Sam), Screenreader- und Sichtprüfung | Nicht automatisch prüfbar — E2E-Smoke (`npm run test:e2e`) deckt Hauptpfad ab; manuelle Abnahme steht aus |
-| Selective Fallakte-Ausweitung auf restlichen Fragenbestand | Teilweise: neue Inhalte aus `Salesforce-Content-Ausbau-final.xlsx` (434 Items) folgen dem Schema; flächendeckende redaktionelle Sichtung bleibt ein Content-Thema |
+| Selective Fallakte-Ausweitung auf restlichen Fragenbestand | Teilweise: neue Inhalte aus `Salesforce-Content-Ausbau-final.xlsx` (434 Items, inzwischen vollständig in `sfz_app/data/`) folgen dem Schema; flächendeckende redaktionelle Sichtung bleibt ein Content-Thema |
 
 ## 1. Zielbild und Umfang
 
