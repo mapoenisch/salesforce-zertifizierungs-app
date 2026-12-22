@@ -499,7 +499,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Case",
-    "clozeSentence": "A ____ tracks a customer's question, feedback, or problem in Service Cloud.",
+    "clozeSentence": "A ____ tracks a customer's question, feedback, or problem in Agentforce Service (formerly Service Cloud).",
     "options": [
       "Case",
       "Lead",
@@ -571,18 +571,18 @@
     "cefr": "B1",
     "format": "vocabulary-in-context",
     "difficulty": "easy",
-    "term": "AppExchange",
+    "term": "AgentExchange (formerly AppExchange)",
     "clozeSentence": "The ____ is Salesforce's online marketplace for third-party apps and components.",
     "options": [
-      "AppExchange",
+      "AgentExchange (formerly AppExchange)",
       "Managed Package",
       "Lightning App Builder",
       "App Menu"
     ],
-    "correctOption": "AppExchange",
+    "correctOption": "AgentExchange (formerly AppExchange)",
     "germanExplanation": "Salesforce-Marktplatz für Drittanbieter-Apps und -Komponenten, die in eine Org installiert werden können.",
     "salesforceContext": "Apps werden meist als Managed Packages verteilt und lassen sich direkt installieren.",
-    "memoryHook": "AppExchange = der App Store für Salesforce-Orgs.",
+    "memoryHook": "AgentExchange (früher AppExchange) = der App Store für Salesforce-Orgs.",
     "confusableTerms": [
       "Managed Package"
     ],
@@ -596,7 +596,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Managed Package",
-    "clozeSentence": "A ____ from the AppExchange has locked, upgradeable components that the installing org typically cannot modify.",
+    "clozeSentence": "A ____ from the AgentExchange (formerly AppExchange) has locked, upgradeable components that the installing org typically cannot modify.",
     "options": [
       "Managed Package",
       "Unmanaged Package",
@@ -604,7 +604,7 @@
       "Custom Object"
     ],
     "correctOption": "Managed Package",
-    "germanExplanation": "AppExchange-Paket mit gesperrten, aktualisierbaren Komponenten, die die installierende Org meist nicht verändern kann.",
+    "germanExplanation": "AgentExchange-Paket (früher AppExchange) mit gesperrten, aktualisierbaren Komponenten, die die installierende Org meist nicht verändern kann.",
     "salesforceContext": "Im Gegensatz zum Unmanaged Package, dessen Komponenten nach der Installation frei bearbeitbar sind.",
     "memoryHook": "Managed = verschlossen, aber update-fähig; Unmanaged = offen, aber statisch.",
     "confusableTerms": [
@@ -647,16 +647,16 @@
     "clozeSentence": "____ is Salesforce's platform for building and deploying AI agents that can act autonomously within defined permissions.",
     "options": [
       "Agentforce",
-      "Agent Builder",
+      "Agentforce Builder (formerly Agent Builder)",
       "Prompt",
       "Einstein for Sales"
     ],
     "correctOption": "Agentforce",
     "germanExplanation": "Salesforce-Plattform zum Erstellen und Betreiben von KI-Agenten, die innerhalb definierter Berechtigungen eigenständig handeln können.",
     "salesforceContext": "Relevant für Sicherheit und Fehlersuche bei Agent-Berechtigungen laut Exam Outline.",
-    "memoryHook": "Agentforce = die Plattform, Agent Builder = das Werkzeug darin.",
+    "memoryHook": "Agentforce = die Plattform, Agentforce Builder (früher Agent Builder) = das Werkzeug darin.",
     "confusableTerms": [
-      "Agent Builder"
+      "Agentforce Builder (formerly Agent Builder)"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -667,18 +667,18 @@
     "cefr": "B2",
     "format": "vocabulary-in-context",
     "difficulty": "medium",
-    "term": "Agent Builder",
+    "term": "Agentforce Builder (formerly Agent Builder)",
     "clozeSentence": "____ is the tool used to create, test, and update prompts and instructions for an AI agent, including a conversation preview.",
     "options": [
-      "Agent Builder",
+      "Agentforce Builder (formerly Agent Builder)",
       "Agentforce",
       "Flow Builder",
       "Lightning App Builder"
     ],
-    "correctOption": "Agent Builder",
+    "correctOption": "Agentforce Builder (formerly Agent Builder)",
     "germanExplanation": "Werkzeug zum Erstellen, Testen und Aktualisieren von Prompts und Anweisungen für einen KI-Agenten, inklusive Konversationsvorschau.",
     "salesforceContext": "Laut Exam Outline gehört das Pflegen/Aktualisieren von Prompts und leichtes Testen (Conversation Preview) explizit dazu.",
-    "memoryHook": "Agent Builder = die Werkstatt, in der ein Agentforce-Agent zusammengebaut wird.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = die Werkstatt, in der ein Agentforce-Agent zusammengebaut wird.",
     "confusableTerms": [
       "Agentforce",
       "Flow Builder"
@@ -768,9 +768,9 @@
     "clozeSentence": "____ is Salesforce's free, official online learning platform with modules, trails, and hands-on challenges.",
     "options": [
       "Trailhead",
-      "AppExchange",
+      "AgentExchange (formerly AppExchange)",
       "Trailblazer Community",
-      "Agent Builder"
+      "Agentforce Builder (formerly Agent Builder)"
     ],
     "correctOption": "Trailhead",
     "germanExplanation": "Salesforces kostenlose, offizielle Online-Lernplattform mit Modulen, Trails und praktischen Aufgaben.",
@@ -1281,7 +1281,7 @@
       "Outlook Integration",
       "Chatter Group",
       "Managed Package",
-      "AppExchange"
+      "AgentExchange (formerly AppExchange)"
     ],
     "correctOption": "Outlook Integration",
     "germanExplanation": "Ermöglicht es Nutzern, Salesforce-Datensätze wie Contacts und Opportunities direkt aus ihrem E-Mail- und Kalenderprogramm heraus zu sehen und zu protokollieren.",
@@ -1303,16 +1303,16 @@
     "clozeSentence": "____ is the tool administrators use to design and test the instructions (prompts) that guide how an Agentforce agent responds.",
     "options": [
       "Prompt Builder",
-      "Agent Builder",
+      "Agentforce Builder (formerly Agent Builder)",
       "Flow Builder",
       "Lightning App Builder"
     ],
     "correctOption": "Prompt Builder",
     "germanExplanation": "Werkzeug, mit dem Administratoren die Anweisungen (Prompts) gestalten und testen, die das Verhalten eines Agentforce-Agenten steuern.",
-    "salesforceContext": "Ergänzt den Agent Builder: Agent Builder definiert, WAS ein Agent kann (Topics, Actions), Prompt Builder feilt an WIE er formuliert und antwortet.",
-    "memoryHook": "Agent Builder = Fähigkeiten festlegen, Prompt Builder = Formulierung/Ton feinschleifen.",
+    "salesforceContext": "Ergänzt den Agentforce Builder (früher Agent Builder): Agentforce Builder definiert, WAS ein Agent kann (Subagents, früher Topics, sowie Actions), Prompt Builder feilt an WIE er formuliert und antwortet.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = Fähigkeiten festlegen, Prompt Builder = Formulierung/Ton feinschleifen.",
     "confusableTerms": [
-      "Agent Builder"
+      "Agentforce Builder (formerly Agent Builder)"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -1665,18 +1665,18 @@
     "cefr": "B2",
     "format": "vocabulary-in-context",
     "difficulty": "medium",
-    "term": "Topic",
+    "term": "Subagent (formerly Topic)",
     "clozeSentence": "In Agentforce, a ____ groups related instructions and actions around a single job the agent can do, such as answering shipping questions.",
     "options": [
-      "Topic",
+      "Subagent (formerly Topic)",
       "Prompt",
       "Action",
-      "Agent Builder"
+      "Agentforce Builder (formerly Agent Builder)"
     ],
-    "correctOption": "Topic",
-    "germanExplanation": "In Agentforce bündelt ein Topic zusammengehörige Anweisungen und Actions rund um eine einzelne Aufgabe des Agenten, z. B. Fragen zum Versand beantworten.",
-    "salesforceContext": "Ein Agent kann mehrere Topics haben; jedes Topic entscheidet, wann es zuständig ist und welche Actions es nutzen darf.",
-    "memoryHook": "Topic = das 'Thema/Zuständigkeitsbereich' eines Agenten.",
+    "correctOption": "Subagent (formerly Topic)",
+    "germanExplanation": "In Agentforce bündelt ein Subagent (früher Topic) zusammengehörige Anweisungen und Actions rund um eine einzelne Aufgabe des Agenten, z. B. Fragen zum Versand beantworten.",
+    "salesforceContext": "Ein Agent kann mehrere Subagents (früher Topics) haben; jeder Subagent entscheidet, wann es zuständig ist und welche Actions es nutzen darf.",
+    "memoryHook": "Subagent (früher Topic) = das 'Thema/Zuständigkeitsbereich' eines Agenten.",
     "confusableTerms": [
       "Action",
       "Prompt"
@@ -1720,7 +1720,7 @@
     "options": [
       "Chatter",
       "Trailhead",
-      "AppExchange",
+      "AgentExchange (formerly AppExchange)",
       "Setup"
     ],
     "correctOption": "Chatter",
@@ -4223,16 +4223,16 @@
     "clozeSentence": "An ____ is a specific task an Agentforce agent can perform, such as looking up an order or updating a case.",
     "options": [
       "Agent Action",
-      "Topic",
+      "Subagent (formerly Topic)",
       "Utterance",
       "Instructions"
     ],
     "correctOption": "Agent Action",
     "germanExplanation": "Eine konkrete Aufgabe, die ein Agentforce-Agent ausführen kann, z. B. eine Bestellung nachschlagen oder einen Case aktualisieren.",
-    "salesforceContext": "Wird einem Topic zugeordnet und definiert, welche konkreten Schritte der Agent innerhalb dieses Themenbereichs ausführen darf.",
+    "salesforceContext": "Wird einem Subagent (früher Topic) zugeordnet und definiert, welche konkreten Schritte der Agent innerhalb dieses Themenbereichs ausführen darf.",
     "memoryHook": "Agent Action = was der Agent konkret TUN kann.",
     "confusableTerms": [
-      "Topic"
+      "Subagent (formerly Topic)"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -4267,18 +4267,18 @@
     "cefr": "B1",
     "format": "vocabulary-in-context",
     "difficulty": "easy",
-    "term": "Data Cloud",
+    "term": "Data 360 (formerly Data Cloud)",
     "clozeSentence": "____ unifies and harmonizes customer data from multiple sources, which can then be used to ground Agentforce agents.",
     "options": [
-      "Data Cloud",
+      "Data 360 (formerly Data Cloud)",
       "Data Loader",
       "Customer 360",
       "Schema Builder"
     ],
-    "correctOption": "Data Cloud",
+    "correctOption": "Data 360 (formerly Data Cloud)",
     "germanExplanation": "Vereinheitlicht und harmonisiert Kundendaten aus mehreren Quellen, die anschließend zur Grundierung von Agentforce-Agenten genutzt werden können.",
     "salesforceContext": "Bildet häufig die Datenbasis, auf der Agentforce-Agenten fachlich fundierte Antworten geben.",
-    "memoryHook": "Data Cloud = die vereinheitlichte Datenbasis hinter Agentforce.",
+    "memoryHook": "Data 360 (früher Data Cloud) = die vereinheitlichte Datenbasis hinter Agentforce.",
     "confusableTerms": [
       "Data Loader"
     ],
@@ -4295,7 +4295,7 @@
     "clozeSentence": "A ____ is the underlying AI model that interprets natural language and generates an agent's responses.",
     "options": [
       "Large Language Model",
-      "Agent Builder",
+      "Agentforce Builder (formerly Agent Builder)",
       "Prompt Builder",
       "Grounding"
     ],
@@ -4304,7 +4304,7 @@
     "salesforceContext": "Wird von Salesforce meist abstrahiert bereitgestellt, sodass Admins sich auf Konfiguration statt Modelltraining konzentrieren.",
     "memoryHook": "Large Language Model = die 'KI-Maschine' hinter dem Agenten.",
     "confusableTerms": [
-      "Agent Builder"
+      "Agentforce Builder (formerly Agent Builder)"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -4319,16 +4319,16 @@
     "clozeSentence": "The ____ lets administrators run structured test conversations against an agent before it goes live.",
     "options": [
       "Agentforce Testing Center",
-      "Agent Builder",
+      "Agentforce Builder (formerly Agent Builder)",
       "Conversation Preview",
       "Debug Log"
     ],
     "correctOption": "Agentforce Testing Center",
     "germanExplanation": "Ermöglicht Administratoren, strukturierte Testgespräche mit einem Agenten durchzuführen, bevor dieser live geht.",
-    "salesforceContext": "Geht über die einfache Conversation Preview im Agent Builder hinaus und erlaubt systematischeres Testen.",
+    "salesforceContext": "Geht über die einfache Conversation Preview im Agentforce Builder (früher Agent Builder) hinaus und erlaubt systematischeres Testen.",
     "memoryHook": "Agentforce Testing Center = der strukturierte Testlauf vor dem Go-Live.",
     "confusableTerms": [
-      "Agent Builder"
+      "Agentforce Builder (formerly Agent Builder)"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -4340,7 +4340,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Utterance",
-    "clozeSentence": "An ____ is an example phrase a customer might type or say, used to train an agent to recognize a specific topic.",
+    "clozeSentence": "An ____ is an example phrase a customer might type or say, used to train an agent to recognize a specific subagent (formerly topic).",
     "options": [
       "Utterance",
       "Instructions",
@@ -4349,7 +4349,7 @@
     ],
     "correctOption": "Utterance",
     "germanExplanation": "Eine Beispielformulierung, die ein Kunde tippen oder sagen könnte, um einen Agenten auf ein bestimmtes Thema zu trainieren.",
-    "salesforceContext": "Mehrere Utterances pro Topic helfen dem Agenten, ähnliche Formulierungen korrekt zuzuordnen.",
+    "salesforceContext": "Mehrere Utterances pro Subagent (früher Topic) helfen dem Agenten, ähnliche Formulierungen korrekt zuzuordnen.",
     "memoryHook": "Utterance = das Beispiel dafür, wie ein Kunde es sagen könnte.",
     "confusableTerms": [
       "Instructions"
@@ -4364,7 +4364,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Instructions",
-    "clozeSentence": "____ tell an agent how to behave within a topic, such as tone, scope, and steps to follow.",
+    "clozeSentence": "____ tell an agent how to behave within a subagent (formerly topic), such as tone, scope, and steps to follow.",
     "options": [
       "Instructions",
       "Utterance",
@@ -4372,8 +4372,8 @@
       "Grounding"
     ],
     "correctOption": "Instructions",
-    "germanExplanation": "Legen fest, wie sich ein Agent innerhalb eines Topics verhalten soll, z. B. Tonfall, Umfang und einzuhaltende Schritte.",
-    "salesforceContext": "Werden im Agent Builder pro Topic gepflegt und regelmäßig verfeinert.",
+    "germanExplanation": "Legen fest, wie sich ein Agent innerhalb eines Subagents (früher Topic) verhalten soll, z. B. Tonfall, Umfang und einzuhaltende Schritte.",
+    "salesforceContext": "Werden im Agentforce Builder (früher Agent Builder) pro Subagent (früher Topic) gepflegt und regelmäßig verfeinert.",
     "memoryHook": "Instructions = die Verhaltensregeln für den Agenten in diesem Thema.",
     "confusableTerms": [
       "Guardrail"
@@ -4393,7 +4393,7 @@
       "Guardrail",
       "Instructions",
       "Grounding",
-      "Topic"
+      "Subagent (formerly Topic)"
     ],
     "correctOption": "Guardrail",
     "germanExplanation": "Eine ausdrückliche Einschränkung, die einen Agenten daran hindert, eine bestimmte Aktion auszuführen oder ein bestimmtes Thema zu besprechen.",
@@ -4440,7 +4440,7 @@
     "options": [
       "Trailblazer Community",
       "Trailhead",
-      "AppExchange",
+      "AgentExchange (formerly AppExchange)",
       "Chatter"
     ],
     "correctOption": "Trailblazer Community",
@@ -4513,7 +4513,7 @@
       "Salesforce Ohana",
       "Trailblazer Community",
       "Customer 360",
-      "AppExchange"
+      "AgentExchange (formerly AppExchange)"
     ],
     "correctOption": "Salesforce Ohana",
     "germanExplanation": "Begriff, mit dem Salesforce seine Gemeinschaft aus Mitarbeitenden, Kunden und Partnern als erweiterte Familie beschreibt.",
@@ -4536,8 +4536,8 @@
     "options": [
       "Salesforce Platform",
       "Lightning Experience",
-      "AppExchange",
-      "Data Cloud"
+      "AgentExchange (formerly AppExchange)",
+      "Data 360 (formerly Data Cloud)"
     ],
     "correctOption": "Salesforce Platform",
     "germanExplanation": "Die zugrundeliegende technische Basis, auf der alle Salesforce-Clouds und eigene Apps aufgebaut sind.",
@@ -4661,7 +4661,7 @@
     ],
     "correctOption": "Implementation Partner",
     "germanExplanation": "Ein Beratungsunternehmen, das Kunden hilft, Salesforce für ihr konkretes Geschäft zu konfigurieren und einzuführen.",
-    "salesforceContext": "Im Unterschied zum ISV entwickelt der Implementation Partner meist kein eigenes AppExchange-Produkt.",
+    "salesforceContext": "Im Unterschied zum ISV entwickelt der Implementation Partner meist kein eigenes AgentExchange-Produkt (früher AppExchange).",
     "memoryHook": "Implementation Partner = hilft beim Einrichten, statt ein eigenes Produkt zu bauen.",
     "confusableTerms": [
       "ISV"
@@ -4676,7 +4676,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "ISV",
-    "clozeSentence": "An ____ (Independent Software Vendor) builds and sells its own packaged product on the Salesforce Platform, often via the AppExchange.",
+    "clozeSentence": "An ____ (Independent Software Vendor) builds and sells its own packaged product on the Salesforce Platform, often via the AgentExchange (formerly AppExchange).",
     "options": [
       "ISV",
       "Implementation Partner",
@@ -4684,7 +4684,7 @@
       "Consultant"
     ],
     "correctOption": "ISV",
-    "germanExplanation": "Entwickelt und verkauft ein eigenes, verpacktes Produkt auf der Salesforce-Plattform, oft über die AppExchange.",
+    "germanExplanation": "Entwickelt und verkauft ein eigenes, verpacktes Produkt auf der Salesforce-Plattform, oft über die AgentExchange (früher AppExchange).",
     "salesforceContext": "Nutzt meist Managed Packages, um sein Produkt an viele Kunden-Orgs zu verteilen.",
     "memoryHook": "ISV = baut ein eigenes Produkt, nicht nur Beratung.",
     "confusableTerms": [
@@ -4848,7 +4848,7 @@
     "options": [
       "Einstein",
       "Agentforce",
-      "Data Cloud",
+      "Data 360 (formerly Data Cloud)",
       "Trailhead"
     ],
     "correctOption": "Einstein",

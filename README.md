@@ -21,7 +21,7 @@ Der Lernfortschritt liegt im Browser. Beim ersten Start über die bisherige Adre
 
 ## Lerninhalte und Dokumentation
 
-Der Trainer enthält 240 Fachbegriffe, 110 Definitions-Matching-Aufgaben, 307 Fragen, 107 Reading-Passagen mit 127 Teilfragen, 30 Praxisaufgaben und 12 Exam-Domains. Die Fragen wurden für das Lernprojekt formuliert. Der Lernreife-Indikator in der Fortschrittsansicht dient als Lernindikator, nicht als Bestehensgarantie.
+Der Trainer enthält 240 Fachbegriffe, 110 Definitions-Matching-Aufgaben, 384 Fragen, 107 Reading-Passagen mit 127 Teilfragen, 30 Praxisaufgaben und 12 Exam-Domains. Die Fragen wurden für das Lernprojekt formuliert. Der Lernreife-Indikator in der Fortschrittsansicht dient als Lernindikator, nicht als Bestehensgarantie.
 
 - [Nutzer- und Technikdokumentation](sfz_app/README.md)
 - [Salesforce-Recherche und Quellen](recherche_kontext/01_Recherchebasis_und_Content-Grundlage.md)
@@ -31,7 +31,7 @@ Die App läuft mit HTML, CSS, JavaScript und statischen JSON-Dateien. Sie verwen
 
 ## Regressionstests
 
-Die 38 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
+Die 41 Logiktests lassen sich mit Node.js 22 oder neuer und ohne Paketinstallation ausführen:
 
     npm test
     # bzw. node --test tests/*.test.mjs

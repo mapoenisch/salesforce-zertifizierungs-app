@@ -235,7 +235,7 @@ Neue Vokabeln werden beim ersten Kontakt nur als Karteikarte gezeigt (kein Wertu
 |---|---|
 | Fachbegriffe (Vokabular) | 240 |
 | Definitions-Matching-Aufgaben | 110 |
-| Szenariofragen | 307 |
+| Szenariofragen | 384 (200 Foundations, 184 Administrator) |
 | Reading-Passagen mit Verständnisfragen | 107 (127 Teilfragen) |
 | Praktische Übungsaufgaben (Playground/Developer Edition) | 30 |
 | Exam-Domains (Foundations + Administrator) | 12 |
