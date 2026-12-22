@@ -7,7 +7,6 @@ import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, certLabel, disclaimerNote, focusContent, confirmDialog, createSessionChrome, icon, setMarkLabel } from "../utils.js";
 import {
-  MIN_EXAM_ITEMS,
   MINI_EXAM_COUNT,
   MINI_EXAM_SECONDS,
   aggregateExamAnswers,
@@ -21,7 +20,7 @@ import {
   selectExamEntries,
   summarizeExamDomains
 } from "../examSession.js";
-import { allQuizItems, filterPool, summarizeQuizPools } from "../quizPools.js";
+import { allQuizItems, filterPool } from "../quizPools.js";
 
 function optionLetter(idx) {
   return String.fromCharCode(65 + idx);
@@ -31,21 +30,21 @@ const FILTER_KEY_LABELS = {
   certification: "Zertifizierung",
   examDomainId: "Prüfungsthema",
   cefr: "Englisch-Niveau",
-  format: "Format",
+  format: "Übungsformat",
   difficulty: "Schwierigkeit",
-  errorStatus: "Fehlerstatus"
+  errorStatus: "Lernstatus"
 };
 
 const FILTER_VALUE_LABELS = {
   certification: { both: "Beide Pfade", foundations: "Foundations", administrator: "Administrator" },
-  cefr: { both: "Beide", B1: "B1", B2: "B2" },
+  cefr: { both: "Beide", B1: "B1 Grundlagen", B2: "B2 komplexer" },
   format: {
     all: "Alle", vocabulary: "Vokabel im Kontext", definition: "Definitions-Matching",
     question: "Szenario-Frage", "readingPassage": "Reading-Passage (alle)",
     "readingPassage-single": "Reading-Passage (einteilig)", "readingPassage-multi": "Reading-Passage (mehrteilig)"
   },
   difficulty: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
-  errorStatus: { all: "Alle", wrong: "Nur zuletzt falsch", later: "Vorgemerkt", new: "Nur neue Inhalte" }
+  errorStatus: { all: "Alle", wrong: "Zuletzt falsch beantwortet", later: "Mit „Vormerken“ markiert", new: "Noch nicht geübt" }
 };
 
 function filterValueLabel(key, value) {
@@ -101,89 +100,78 @@ export async function render(container, ctx) {
   };
   const filters = { ...defaultFilters, examDomainId: validDomain };
 
-  const freeMeta = el("p", { class: "mode-card-meta" });
+  const status = el("p", { class: "quiz-setup-status", attrs: { role: "status" } });
+  setup.appendChild(status);
+
+  const freeMeta = el("p", { class: "mode-card-meta", attrs: { id: "mode-practice-meta", role: "status" } });
   const freeBtn = el("button", {
     class: "primary-btn",
     text: "Gezielt üben starten",
-    attrs: { type: "button", "aria-describedby": "mode-practice-feedback" }
+    attrs: { type: "button", "aria-describedby": "mode-practice-meta" }
   });
-  const freeHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-practice-feedback" } });
-  const freeFixBtn = el("button", { class: "secondary-btn mode-fix-btn", text: "Filter zurücksetzen", attrs: { type: "button", hidden: "" } });
-
-  const examMeta = el("p", { class: "mode-card-meta" });
   const examBtn = el("button", {
     class: "secondary-btn",
     text: "Mini-Prüfung starten",
-    attrs: { type: "button", "aria-describedby": "mode-exam-feedback" }
+    attrs: { type: "button" }
   });
-  const examHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-exam-feedback" } });
-  const examFixBtn = el("button", { class: "secondary-btn mode-fix-btn", attrs: { type: "button", hidden: "" } });
-
-  const fullHint = el("p", { class: "mode-card-feedback", attrs: { id: "mode-full-feedback", hidden: "" } });
   const fullExamBtns = certifications.map((certification) => {
     return el("button", {
       class: "secondary-btn",
       text: `${certLabel(certification)} starten`,
-      attrs: { type: "button", "aria-describedby": "mode-full-feedback" },
+      attrs: { type: "button" },
       on: { click: () => startFullExam(certification) }
     });
   });
+  const examBtns = [examBtn, ...fullExamBtns];
 
-  const modeGrid = el("div", { class: "mode-grid" }, [
-    el("section", { class: "card mode-card", attrs: { "aria-labelledby": "mode-practice-title" } }, [
-      el("h2", { text: "Gezielt üben", attrs: { id: "mode-practice-title" } }),
-      el("p", {
-        class: "mode-card-text",
-        text: "Ohne Zeitdruck, mit Erklärung direkt nach jeder Antwort."
-      }),
-      freeMeta,
-      freeBtn,
-      freeHint,
-      freeFixBtn
+  // Die Filter liegen in der Karte „Gezielt üben“, weil sie nur dort wirken.
+  const filterCount = el("p", { class: "active-filter-count" });
+  const activeChips = el("div", { class: "active-filter-chips" });
+  const formHost = el("details", { class: "quiz-filters" });
+  if (validDomain !== "all") formHost.open = true;
+  formHost.appendChild(el("summary", { text: "Filter anpassen" }));
+  const fields = el("div");
+  formHost.appendChild(fields);
+  const filterBox = el("section", { class: "quiz-filter-box", attrs: { "aria-labelledby": "quiz-filter-title" } }, [
+    el("div", { class: "card-head-row" }, [
+      el("h3", { text: "Filter", attrs: { id: "quiz-filter-title" } }),
+      filterCount
     ]),
-    el("section", { class: "card mode-card", attrs: { "aria-labelledby": "mode-exam-title" } }, [
-      el("h2", { text: "Mini-Prüfung", attrs: { id: "mode-exam-title" } }),
-      el("p", {
-        class: "mode-card-text",
-        text: `${MINI_EXAM_COUNT} Fragen in ${MINI_EXAM_SECONDS / 60} Minuten, auf Englisch. Die Auflösung kommt am Ende.`
-      }),
-      examMeta,
-      examBtn,
-      examHint,
-      examFixBtn
-    ]),
-    el("section", { class: "card mode-card", attrs: { "aria-labelledby": "mode-full-title" } }, [
-      el("h2", { text: "Vollprüfung", attrs: { id: "mode-full-title" } }),
-      el("p", {
-        class: "mode-card-text",
-        text: "So umfangreich wie die echte Prüfung, auf Englisch und mit allen Themen. Filter gelten hier nicht."
-      }),
-      ...certifications.map((certification) => {
+    activeChips,
+    formHost
+  ]);
+
+  const modeList = el("div", { class: "mode-list" }, [
+    modeCard({
+      id: "practice",
+      title: "Gezielt üben",
+      text: "Ohne Zeitdruck, mit Erklärung direkt nach jeder Antwort.",
+      metas: [freeMeta],
+      buttons: [freeBtn],
+      extra: filterBox
+    }),
+    modeCard({
+      id: "exam",
+      title: "Mini-Prüfung",
+      text: "Kurzer Test auf Englisch. Die Auflösung kommt am Ende.",
+      metas: [el("p", { class: "mode-card-meta", text: `${MINI_EXAM_COUNT} Fragen in ${MINI_EXAM_SECONDS / 60} Minuten` })],
+      buttons: [examBtn]
+    }),
+    modeCard({
+      id: "full",
+      title: "Vollprüfung",
+      text: "So umfangreich wie die echte Prüfung, auf Englisch und mit allen Themen.",
+      metas: certifications.map((certification) => {
         const { count, seconds } = examConfig(certification, state.content.exams);
         const prefix = certifications.length > 1 ? `${certLabel(certification)}: ` : "";
         return el("p", { class: "mode-card-meta", text: `${prefix}${count} Fragen in ${seconds / 60} Minuten` });
       }),
-      ...fullExamBtns,
-      fullHint
-    ])
+      buttons: fullExamBtns
+    })
   ]);
-  setup.appendChild(modeGrid);
+  setup.appendChild(modeList);
 
-  const filterCard = el("section", { class: "card quiz-filter-card", attrs: { "aria-labelledby": "quiz-filter-title" } });
-  const filterCount = el("p", { class: "active-filter-count" });
-  const activeChips = el("div", { class: "active-filter-chips" });
-  filterCard.appendChild(el("div", { class: "card-head-row" }, [
-    el("h2", { text: "Filter", attrs: { id: "quiz-filter-title" } }),
-    filterCount
-  ]));
-  filterCard.appendChild(activeChips);
-  filterCard.appendChild(el("p", {
-    class: "filter-hint",
-    text: "Englisch-Niveau: B1 Grundlagen, B2 komplexer."
-  }));
-  setup.appendChild(filterCard);
-
-  function refreshFilterCount() {
+  function refreshActiveFilters() {
     const activeKeys = Object.keys(defaultFilters).filter((key) => filters[key] !== defaultFilters[key]);
     filterCount.textContent = activeKeys.length === 0
       ? "Keine Filter aktiv"
@@ -192,159 +180,47 @@ export async function render(container, ctx) {
 
     clear(activeChips);
     for (const key of activeKeys) {
-      const chip = el("span", { class: "filter-chip" });
-      chip.appendChild(el("span", { text: `${FILTER_KEY_LABELS[key]}: ${filterValueLabel(key, filters[key])}` }));
       const removeBtn = el("button", {
         class: "filter-chip-remove",
-        attrs: { type: "button", "aria-label": `Filter ${FILTER_KEY_LABELS[key]} entfernen` }
+        attrs: { type: "button", "aria-label": `Filter ${FILTER_KEY_LABELS[key]} entfernen` },
+        on: {
+          click: () => {
+            filters[key] = defaultFilters[key];
+            syncFiltersUI();
+            updateSetup();
+            // Der angeklickte Knopf ist weg: Fokus in der Filterbox halten.
+            (activeChips.querySelector("button") ?? formHost.querySelector("summary")).focus();
+          }
+        }
       }, [icon("cross", { size: 14 })]);
-      removeBtn.addEventListener("click", () => {
-        filters[key] = defaultFilters[key];
-        syncPresetChips();
-        syncFiltersUI();
-        updateCountStatus();
-      });
-      chip.appendChild(removeBtn);
-      activeChips.appendChild(chip);
+      activeChips.appendChild(el("span", { class: "filter-chip" }, [
+        el("span", { text: `${FILTER_KEY_LABELS[key]}: ${filterValueLabel(key, filters[key])}` }),
+        removeBtn
+      ]));
     }
     activeChips.hidden = activeKeys.length === 0;
   }
-
-  const status = el("p", { class: "quiz-setup-status", attrs: { role: "status" } });
-  filterCard.appendChild(status);
-
-  const presetRow = el("div", { class: "quiz-preset-row", attrs: { role: "group", "aria-label": "Schnellfilter" } });
-  const formHost = el("details", { class: "quiz-filters" });
-  if (validDomain !== "all") formHost.open = true;
-  formHost.appendChild(el("summary", { text: "Filter anpassen (Thema, Format, Englisch-Niveau)" }));
-  const fields = el("div");
-  formHost.appendChild(fields);
 
   const savedExam = loadExamDraft(activePath);
   const pauseToSetup = () => ctx.navigate("#/quiz");
   const expired = savedExam && (savedExam.submitted || savedExam.deadline <= Date.now());
   const savedLabel = examConfig(savedExam?.type, state.content.exams).label;
   let hasRunningDraft = Boolean(savedExam && !expired);
-  let currentExamFixPatch = null;
 
-  const presets = [
-    { label: "Alle Übungen", patch: { ...defaultFilters } },
-    { label: "Fehler wiederholen", patch: { ...defaultFilters, errorStatus: "wrong" } },
-    { label: "Vorgemerkt", patch: { ...defaultFilters, errorStatus: "later" } },
-    { label: "B2-Fokus", patch: { ...defaultFilters, cefr: "B2" } }
-  ];
-  let activePresetIdx = validDomain === "all" ? 0 : -1;
-  let presetChips = [];
-
-  function syncPresetChips() {
-    activePresetIdx = presets.findIndex(({ patch }) =>
-      Object.keys(defaultFilters).every((key) => filters[key] === patch[key])
-    );
-    presetChips.forEach((c, i) => {
-      c.classList.toggle("confidence-selected", i === activePresetIdx);
-      c.setAttribute("aria-pressed", String(i === activePresetIdx));
-    });
+  function updateSetup(message = "") {
+    status.textContent = message;
+    refreshActiveFilters();
+    const count = filterPool(allQuizItems(), filters).length;
+    freeMeta.textContent = count > 0
+      ? `${count} Aufgabe${count === 1 ? "" : "n"} verfügbar`
+      : "Keine Aufgabe passt zu diesen Filtern.";
+    freeBtn.disabled = count === 0;
+    // Es läuft immer nur eine Prüfung; der Hinweis dazu steht in der Karte darüber.
+    for (const button of examBtns) button.disabled = hasRunningDraft;
   }
 
-  function updateCountStatus(customStatus = "") {
-    const summary = summarizeQuizPools(allQuizItems(), filters, domainMap(), { defaultFilters });
-    status.textContent = customStatus;
-    refreshFilterCount();
-
-    freeMeta.textContent = `${summary.practiceCount} Aufgabe${summary.practiceCount === 1 ? "" : "n"} verfügbar`;
-    freeBtn.disabled = summary.practiceCount === 0;
-    freeBtn.textContent = summary.practiceCount > 0
-      ? "Gezielt üben starten"
-      : "Keine passenden Aufgaben";
-    freeHint.hidden = summary.practiceCount > 0;
-    freeHint.textContent = summary.practiceCount > 0 ? "" : "Keine Aufgabe passt zum aktuellen Filter.";
-    freeFixBtn.hidden = summary.practiceCount > 0;
-
-    for (const button of fullExamBtns) button.disabled = hasRunningDraft;
-    fullHint.hidden = !hasRunningDraft;
-    fullHint.textContent = hasRunningDraft
-      ? "Setze die laufende Prüfung oben fort oder verwirf sie für einen neuen Versuch."
-      : "";
-
-    if (hasRunningDraft) {
-      examMeta.textContent = `Aktuell läuft noch eine unterbrochene ${savedLabel}.`;
-      examBtn.disabled = true;
-      examBtn.textContent = "Prüfung läuft bereits";
-      examHint.hidden = false;
-      examHint.textContent = "Setze die laufende Prüfung oben fort oder verwirf sie für einen neuen Versuch.";
-      examFixBtn.hidden = true;
-      currentExamFixPatch = null;
-      return summary;
-    }
-
-    if (!summary.examRunnable) {
-      examMeta.textContent = `Prüfungsfähige Fragen im Filter: ${summary.examEligibleCount} (mind. ${MIN_EXAM_ITEMS} nötig)`;
-      examBtn.disabled = true;
-      examBtn.textContent = "Mini-Prüfung nicht verfügbar";
-      examHint.hidden = false;
-      examHint.textContent = summary.examReason;
-      currentExamFixPatch = summary.examFix?.patch || null;
-      examFixBtn.hidden = !summary.examFix;
-      if (summary.examFix) examFixBtn.textContent = summary.examFix.label;
-    } else {
-      const count = summary.examQuestionCount;
-      const qLabel = `${count} Frage${count === 1 ? "" : "n"}`;
-      examMeta.textContent = `${qLabel}, gezogen aus ${summary.examEligibleCount}`;
-      examBtn.disabled = false;
-      examBtn.textContent = "Mini-Prüfung starten";
-      examHint.hidden = true;
-      examHint.textContent = "";
-      examFixBtn.hidden = true;
-      currentExamFixPatch = null;
-    }
-    return summary;
-  }
-
-  const syncFiltersUI = renderFilterForm(fields, filters, defaultFilters, activePath, certifications, () => {
-    syncPresetChips();
-    updateCountStatus();
-  });
-
-  function applyFilterPatch(patch) {
-    Object.assign(filters, patch);
-    syncPresetChips();
-    syncFiltersUI();
-    return updateCountStatus();
-  }
-
-  freeFixBtn.addEventListener("click", () => {
-    const summary = applyFilterPatch(defaultFilters);
-    status.textContent = `Filter zurückgesetzt: ${summary.practiceCount} Aufgaben für Gezielt üben verfügbar.`;
-    if (!freeBtn.disabled) freeBtn.focus();
-  });
-  examFixBtn.addEventListener("click", () => {
-    if (!currentExamFixPatch) return;
-    const summary = applyFilterPatch(currentExamFixPatch);
-    if (summary.examRunnable) {
-      const qLabel = summary.examHasMultiPart ? `mindestens ${summary.examQuestionCount}` : String(summary.examQuestionCount);
-      status.textContent = `Filter angepasst: ${qLabel} Fragen für die Mini-Prüfung verfügbar.`;
-    }
-    if (!examBtn.disabled) examBtn.focus();
-    else status.focus?.();
-  });
-
-  presetChips = presets.map(({ label, patch }, idx) => {
-    const chip = el("button", {
-      class: `secondary-btn quiz-preset-chip${idx === activePresetIdx ? " confidence-selected" : ""}`,
-      text: label,
-      attrs: { type: "button", "aria-pressed": String(idx === activePresetIdx) }
-    });
-    chip.addEventListener("click", () => applyFilterPatch(patch));
-    presetRow.appendChild(chip);
-    return chip;
-  });
-  filterCard.appendChild(presetRow);
-  filterCard.appendChild(formHost);
-  fields.addEventListener("change", () => {
-    syncPresetChips();
-    updateCountStatus();
-  });
-  updateCountStatus();
+  const syncFiltersUI = renderFilterForm(fields, filters, defaultFilters, activePath, certifications, () => updateSetup());
+  updateSetup();
 
   const runHost = el("div");
   container.appendChild(runHost);
@@ -365,7 +241,7 @@ export async function render(container, ctx) {
               const latest = loadExamDraft(activePath);
               resumeBanner.remove();
               hasRunningDraft = false;
-              updateCountStatus();
+              updateSetup();
               if (!latest || latest.deadline !== savedExam.deadline || latest.sessionId !== savedExam.sessionId) {
                 showSetup("Dieser Prüfungsentwurf ist nicht mehr verfügbar.");
                 return;
@@ -419,42 +295,30 @@ export async function render(container, ctx) {
       }
       const mins = Math.floor(remainingSec / 60);
       const secs = String(remainingSec % 60).padStart(2, "0");
-      resumeInfo.textContent = `Die Prüfungszeit läuft weiter: aktuell noch ${mins}:${secs} Min. Restzeit · ${savedExam.answers?.length || 0} von ${savedExam.examKeys.length} Fragen beantwortet.`;
+      resumeInfo.textContent = `Die Prüfungszeit läuft weiter: aktuell noch ${mins}:${secs} Min. Restzeit · ${savedExam.answers?.length || 0} von ${savedExam.examKeys.length} Fragen beantwortet. Eine neue Prüfung kannst du erst danach starten.`;
     };
     updateResumeTime();
     const resumeTimer = setInterval(updateResumeTime, 1000);
     ctx.signal.addEventListener("abort", () => clearInterval(resumeTimer), { once: true });
-    setup.insertBefore(resumeBanner, modeGrid);
+    setup.insertBefore(resumeBanner, modeList);
   }
 
   function showSetup(message = "") {
     runHost.replaceChildren();
     setup.hidden = false;
-    updateCountStatus(message);
+    updateSetup(message);
     focusContent(setupTitle, { page: true });
   }
 
   freeBtn.addEventListener("click", () => {
-    const pool = filterPool(allQuizItems(), filters);
-    if (!pool.length) {
-      updateCountStatus("Keine passenden Übungen. Passe die Filter an.");
-      formHost.open = true;
-      return;
-    }
     setup.hidden = true;
-    startFreePractice(runHost, shuffle(pool), showSetup);
+    startFreePractice(runHost, shuffle(filterPool(allQuizItems(), filters)), showSetup);
   });
 
   examBtn.addEventListener("click", () => {
-    const pool = filterPool(allQuizItems().filter(isExamEligible), filters);
-    if (expandExamItems(pool).length < MIN_EXAM_ITEMS) {
-      updateCountStatus(`Für eine Mini-Prüfung brauchst du mindestens ${MIN_EXAM_ITEMS} Szenariofragen oder Reading-Teilfragen.`);
-      formHost.open = true;
-      return;
-    }
-    const isFiltered = Object.keys(defaultFilters).some((key) => filters[key] !== defaultFilters[key]);
+    const pool = filterPool(allQuizItems().filter(isExamEligible), defaultFilters);
     setup.hidden = true;
-    startExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate, { isFiltered });
+    startExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate);
   });
 
   function startFullExam(certification) {
@@ -470,9 +334,24 @@ export async function render(container, ctx) {
   }
 }
 
+/** Eine Zeile der Auswahl: links Beschreibung, rechts Start, darunter optional Zusatzinhalt. */
+function modeCard({ id, title, text, metas, buttons, extra }) {
+  return el("section", { class: "card mode-card", attrs: { "aria-labelledby": `mode-${id}-title` } }, [
+    el("div", { class: "mode-card-main" }, [
+      el("div", { class: "mode-card-info" }, [
+        el("h2", { text: title, attrs: { id: `mode-${id}-title` } }),
+        el("p", { class: "mode-card-text", text }),
+        ...metas
+      ]),
+      el("div", { class: "mode-card-actions" }, buttons)
+    ]),
+    ...(extra ? [extra] : [])
+  ]);
+}
+
 // ---------- Filterformular ----------
 
-function renderFilterForm(host, filters, defaultFilters, activePath, certifications, onReset) {
+function renderFilterForm(host, filters, defaultFilters, activePath, certifications, onChange) {
   clear(host);
   // Domain-Auswahl nur mit Domains des aktiven Lernpfads bestücken (bei administrator-full: beide Domain-Sets).
   const domains = [...domainMap().values()].filter((d) => certifications.includes(d.certification));
@@ -503,15 +382,13 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   selects.push({ key: "format", el: fmtField.querySelector("select") });
   row1.appendChild(fmtField);
 
-  const errField = selectField("Fehlerstatus", filters, "errorStatus", [
-    ["all", "Alle"], ["wrong", "Nur zuletzt falsch"], ["later", "Nur vorgemerkte"], ["new", "Nur neue Inhalte"]
-  ]);
+  const errField = selectField(FILTER_KEY_LABELS.errorStatus, filters, "errorStatus", Object.entries(FILTER_VALUE_LABELS.errorStatus));
   selects.push({ key: "errorStatus", el: errField.querySelector("select") });
   row1.appendChild(errField);
   host.appendChild(row1);
 
   const secondaryDetails = el("details", { class: "quiz-filters-secondary" });
-  secondaryDetails.appendChild(el("summary", { text: "Weitere Filter (Zertifizierung, Englisch-Niveau, Schwierigkeit)" }));
+  secondaryDetails.appendChild(el("summary", { text: "Weitere Filter" }));
   const row2 = el("div", { class: "filter-row" });
   if (activePath === "administrator-full") {
     const f = selectField("Zertifizierung", filters, "certification", [
@@ -520,9 +397,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
     selects.push({ key: "certification", el: f.querySelector("select") });
     row2.appendChild(f);
   }
-  const cefrField = selectField("Englisch-Niveau", filters, "cefr", [
-    ["both", "Beide"], ["B1", "B1"], ["B2", "B2"]
-  ]);
+  const cefrField = selectField(FILTER_KEY_LABELS.cefr, filters, "cefr", Object.entries(FILTER_VALUE_LABELS.cefr));
   selects.push({ key: "cefr", el: cefrField.querySelector("select") });
   row2.appendChild(cefrField);
 
@@ -533,6 +408,8 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   row2.appendChild(diffField);
   secondaryDetails.appendChild(row2);
   host.appendChild(secondaryDetails);
+
+  host.addEventListener("change", () => onChange());
 
   function syncSelects() {
     for (const s of selects) s.el.value = filters[s.key];
@@ -546,7 +423,7 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
       click: () => {
         Object.assign(filters, defaultFilters);
         syncSelects();
-        onReset?.();
+        onChange();
       }
     }
   });
@@ -675,11 +552,10 @@ function startFreePractice(runHost, pool, showSetup, title = "Gezielt üben") {
 
 // ---------- Mini-Prüfung und Vollprüfung ----------
 
-function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { isFiltered = false, type = "mini" } = {}) {
+function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { type = "mini" } = {}) {
   const exam = examConfig(savedExam ? savedExam.type : type, state.content.exams);
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
-  const examIsFiltered = savedExam ? Boolean(savedExam.isFiltered) : Boolean(isFiltered);
   let examQuestions;
   if (savedExam) {
     const allExpanded = expandExamItems(allQuizItems().filter(isExamEligible));
@@ -784,7 +660,6 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
       ownerId,
       revision: nextRevision,
       submitted,
-      isFiltered: examIsFiltered,
       deadline,
       current,
       examKeys: examQuestions.map((entry) => entry.key),
@@ -1092,7 +967,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
         class: "item-hint",
         text: exam.passing != null
           ? "Lernindikator, keine Bestehensgarantie: Die Fragen sind selbst formuliert. Die echte Prüfung enthält zusätzlich bis zu fünf ungewertete Fragen."
-          : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen) bzw. 68 % (Administrator, 60 Fragen). Hinweis: Dieses Ergebnis beruht auf einer kleinen${examIsFiltered ? " und gefilterten" : ""} Stichprobe (${graded.length} Fragen).`
+          : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen) bzw. 68 % (Administrator, 60 Fragen). Hinweis: Dieses Ergebnis beruht auf einer kleinen Stichprobe (${graded.length} Fragen).`
       })
     ]);
 

@@ -117,7 +117,7 @@ Der Lernpfad lässt sich jederzeit in den Einstellungen wechseln, ohne dass bere
 
 ### Tutorial beim ersten Start
 
-Beim ersten Öffnen erklären große Sprechblasen Schritt für Schritt die Schaltflächen („1/10 Weiter“ bis „10/10 Fertig“). Öffnest du danach einen Bereich zum ersten Mal, folgen dort die Erklärungen zu seinen eigenen Schaltflächen. Mit „Tutorial beenden“ oder der Escape-Taste steigst du aus; in den Einstellungen startest du es neu.
+Beim ersten Öffnen erklären große Sprechblasen Schritt für Schritt die Schaltflächen („1/10 Weiter“ bis „10/10 Fertig“). Öffnest du danach einen Bereich zum ersten Mal, folgen dort die Erklärungen zu seinen eigenen Schaltflächen. Mit „Tutorial beenden“ oder der Escape-Taste steigst du aus. Über „Tutorial ansehen“ auf der Startseite oder in den Einstellungen startest du es neu.
 
 ### Heute (Dashboard)
 
@@ -147,20 +147,20 @@ Eine Einheit läuft in Runden ab: Nach jeder Runde kann man freiwillig weiterler
 
 Drei Modi für gezieltes Üben abseits der Tageseinheit:
 
-- **Freies Üben**: beliebig viele Fragen/Übungen nacheinander, mit umfangreichen Filtern (siehe unten) und der Option, einzelne Inhalte als "später wiederholen" zu markieren.
-- **Mini-Prüfung**: Ansage vor dem Start „10 Fragen in 10 Minuten, auf Englisch. Die Auflösung kommt am Ende.“. Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus dem Filterpool ausgewählt. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Unterbrechen (Zeit läuft weiter)**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
+- **Gezielt üben**: beliebig viele Fragen/Übungen nacheinander, mit Filtern (siehe unten) und der Option, einzelne Inhalte mit „Vormerken“ zu markieren.
+- **Mini-Prüfung**: 10 Fragen in 10 Minuten, auf Englisch, mit Auflösung am Ende. Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus allen Themen des Lernpfads ausgewählt; die Filter gelten hier nicht. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Unterbrechen (Zeit läuft weiter)**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
 - **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie bei der Mini-Prüfung. Es kann immer nur eine Prüfung gleichzeitig laufen.
 
 Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Mini- und Vollprüfungen speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
-**Filteroptionen** im Üben-&-Testen-Modus sowie im Glossar. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
+**Filteroptionen** für „Gezielt üben“. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
 
 - Zertifizierung (bei Lernpfad "Administrator inkl. Foundations": Beide / nur Foundations / nur Administrator)
 - Prüfungsthema
 - Englisch-Niveau (B1 / B2 / beide)
 - Übungsformat (Vokabel im Kontext / Definitions-Matching / Szenario-Frage / Reading-Passage)
 - Schwierigkeitsgrad (leicht / mittel / schwer)
-- Fehlerstatus (nur zuletzt falsch beantwortet / als "später wiederholen" markiert / nur neue, noch nicht bearbeitete Inhalte)
+- Lernstatus (zuletzt falsch beantwortet / mit „Vormerken“ markiert / noch nicht geübt)
 
 ### Glossar
 

@@ -6,9 +6,8 @@ import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
 import { DAILY_DRAFT, readDailyDraft, writeDraft } from "../sessionDrafts.js";
+import { restartTour } from "../tourSteps.js";
 import { backupReminderDue, readLastExport, requestPersistentStorage } from "../backupReminder.js";
-
-const PLAN_DAYS = 84;
 
 export async function render(container, ctx) {
   clear(container);
@@ -36,14 +35,16 @@ export async function render(container, ctx) {
   const scoredCount = pathActivity.filter((a) => typeof a.correct === "boolean").length;
   const coldStart = scoredCount === 0;
 
-  container.appendChild(el("h1", { text: "Heute" }));
+  container.appendChild(el("div", { class: "view-header-row" }, [
+    el("h1", { text: "Heute" }),
+    el("p", { class: "dashboard-week", text: weekTarget ? `Woche ${weekNumber}/12` : `Woche ${weekNumber}` })
+  ]));
 
   if (coldStart) {
-    container.appendChild(withLogo(renderColdStartHero(ctx, { weekNumber, weekTarget, certification, dailyDraft })));
-    container.appendChild(renderEmptyState());
+    container.appendChild(withLogo(renderColdStartHero(ctx, { weekTarget, dailyDraft })));
   } else {
     container.appendChild(withLogo(renderHero(ctx, {
-      weekNumber, weekTarget, dueCount, pathActivity, scoredCount, dailyDraft
+      weekTarget, dueCount, pathActivity, scoredCount, dailyDraft
     })));
     container.appendChild(renderCockpit({ certifications, all, answered, dueCount }));
   }
@@ -83,15 +84,6 @@ function withLogo(card) {
   return card;
 }
 
-function planDayLabel(startDate) {
-  if (!startDate) return "";
-  const start = new Date(`${startDate}T00:00:00`);
-  if (Number.isNaN(start.getTime())) return "";
-  const day = Math.floor((Date.now() - start.getTime()) / 86400000) + 1;
-  if (day < 1) return "";
-  return `Tag ${Math.min(day, PLAN_DAYS)} von ${PLAN_DAYS}`;
-}
-
 function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
   const resumable = Boolean(dailyDraft);
   const heroBtn = el("button", {
@@ -100,14 +92,10 @@ function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
     attrs: { type: "button" }
   });
   heroBtn.addEventListener("click", () => ctx.navigate("#/learn"));
+  const actions = el("div", { class: "dashboard-hero-actions" }, [heroBtn]);
 
-  if (!dailyDraft) {
-    card.appendChild(heroBtn);
-    return;
-  }
-
-  if (dailyDraft.isPreviousDay) {
-    const restartBtn = el("button", {
+  if (dailyDraft?.isPreviousDay) {
+    actions.appendChild(el("button", {
       class: "secondary-btn",
       text: "Für heute neu starten",
       attrs: { type: "button" },
@@ -117,32 +105,36 @@ function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
           ctx.navigate("#/learn");
         }
       }
-    });
-    card.appendChild(el("div", { class: "dashboard-hero-actions" }, [heroBtn, restartBtn]));
-    card.appendChild(el("p", {
-      class: "item-hint dashboard-draft-hint",
-      text: `Pausierte Einheit vom ${formatDateDE(dailyDraft.date)} · Aufgabe ${dailyDraft.index + 1} von ${dailyDraft.queue.length}.`
     }));
-  } else {
-    card.appendChild(heroBtn);
+  }
+  actions.appendChild(el("button", {
+    class: "secondary-btn",
+    text: "Tutorial ansehen",
+    attrs: { type: "button", "data-tour": "tutorial" },
+    on: {
+      click: () => {
+        restartTour();
+        ctx.navigate("#/dashboard");
+      }
+    }
+  }));
+  card.appendChild(actions);
+
+  if (dailyDraft) {
+    const position = `Aufgabe ${dailyDraft.index + 1} von ${dailyDraft.queue.length}`;
     card.appendChild(el("p", {
       class: "item-hint dashboard-draft-hint",
-      text: `Pausiert bei Aufgabe ${dailyDraft.index + 1} von ${dailyDraft.queue.length}.`
+      text: dailyDraft.isPreviousDay
+        ? `Pausierte Einheit vom ${formatDateDE(dailyDraft.date)} · ${position}`
+        : `Weiter bei ${position}`
     }));
   }
 }
 
-function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, scoredCount, dailyDraft }) {
+function renderHero(ctx, { weekTarget, dueCount, pathActivity, scoredCount, dailyDraft }) {
   const heroCard = el("section", { class: "card dashboard-hero-card", attrs: { "aria-label": "Tagesfokus" } });
-  const dayLabel = planDayLabel(state.settings.startDate);
-  const weekLine = weekTarget
-    ? `Woche ${weekNumber} von 12 · ${weekTarget.focus}`
-    : `Woche ${weekNumber} · Nach dem Lernplan`;
   heroCard.appendChild(el("h2", { text: "Tagesfokus" }));
-  heroCard.appendChild(el("p", {
-    class: "dashboard-week",
-    text: dayLabel ? `${weekLine} · ${dayLabel}` : weekLine
-  }));
+  heroCard.appendChild(el("p", { class: "dashboard-focus-text", text: weekTarget?.focus ?? "Nach dem Lernplan" }));
 
   const defaultLabel = dueCount === 0
     ? "Neue Inhalte üben"
@@ -182,40 +174,14 @@ function renderHero(ctx, { weekNumber, weekTarget, dueCount, pathActivity, score
   return heroCard;
 }
 
-function renderColdStartHero(ctx, { weekNumber, weekTarget, certification, dailyDraft }) {
-  const resumable = Boolean(dailyDraft);
+function renderColdStartHero(ctx, { weekTarget, dailyDraft }) {
   const card = el("section", {
-    class: "card dashboard-hero-card dashboard-hero-cold",
+    class: "card dashboard-hero-card",
     attrs: { "aria-label": "Erste Einheit" }
   });
-  const weekLine = weekTarget
-    ? `Woche ${weekNumber} von 12 · ${weekTarget.focus}`
-    : `Woche ${weekNumber}`;
-  card.appendChild(el("h2", { text: resumable ? "Deine Einheit ist pausiert" : "Starte mit einer kurzen Runde" }));
-  card.appendChild(el("p", { class: "dashboard-week", text: weekLine }));
-  card.appendChild(el("p", {
-    class: "dashboard-hero-lead",
-    text: resumable ? "Mach bei der zuletzt geöffneten Aufgabe weiter." : `Vokabeln, Definitionen und eine Lesefrage, Tagesziel ${state.settings.dailySessionMinutesTarget} Minuten. Danach siehst du hier deinen Fortschritt.`
-  }));
-
+  card.appendChild(el("h2", { text: dailyDraft ? "Deine Einheit ist pausiert" : "Starte mit einer kurzen Runde" }));
+  if (weekTarget) card.appendChild(el("p", { class: "dashboard-focus-text", text: weekTarget.focus }));
   appendDraftResumeControls(card, ctx, dailyDraft, "Erste Einheit starten");
-
-  card.appendChild(el("p", {
-    class: "item-hint",
-    text: "Den Lernpfad kannst du in den Einstellungen wechseln."
-  }));
-  return card;
-}
-
-function renderEmptyState() {
-  const card = el("section", { class: "card dashboard-empty-state" }, [
-    el("h2", { text: "Das erscheint nach deiner ersten Einheit" }),
-    el("ul", { class: "dashboard-empty-list" }, [
-      el("li", { text: "Fällige Wiederholungen aus deinem Lernplan" }),
-      el("li", { text: "Abdeckung nach Zertifizierung und Englisch-Niveau" }),
-      el("li", { text: "Schwachpunkte, sobald du ein paar Fragen beantwortet hast" })
-    ])
-  ]);
   return card;
 }
 

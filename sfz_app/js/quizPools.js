@@ -1,9 +1,6 @@
-// quizPools.js — DOM-freie Filter- und Pool-Logik für Üben und Mini-Prüfung.
+// quizPools.js — DOM-freie Auswahl und Filter der Aufgaben für Üben und Prüfungen.
 
 import { state } from "./state.js";
-import { expandExamItems, isExamEligible, MIN_EXAM_ITEMS, MINI_EXAM_COUNT } from "./examSession.js";
-
-export { MIN_EXAM_ITEMS, MINI_EXAM_COUNT };
 
 export function allQuizItems() {
   const { vocabulary, definitions, readingPassages, questions } = state.content;
@@ -37,56 +34,4 @@ export function filterPool(items, filters, progressById = state.progressByConten
     if (filters.errorStatus === "new" && progress) return false;
     return true;
   });
-}
-
-function formatQuestionCountLabel(count) {
-  return `${count} Frage${count === 1 ? "" : "n"}`;
-}
-
-/** Berechnet verfügbare Aufgaben und konkrete Filterhinweise getrennt für Gezielt üben und Mini-Prüfung. */
-export function summarizeQuizPools(items, filters, domains, {
-  progressById = state.progressByContentId,
-  limit = MINI_EXAM_COUNT,
-  defaultFilters = null
-} = {}) {
-  const practicePool = filterPool(items, filters, progressById);
-  const examAll = items.filter(isExamEligible);
-  const examPool = filterPool(examAll, filters, progressById);
-  // Zähleinheit für die Mini-Prüfung ist die sichtbare Frage, nicht die Passage.
-  const examEntryCount = expandExamItems(examPool).length;
-  const examRunnable = examEntryCount >= MIN_EXAM_ITEMS;
-  const examQuestionCount = examRunnable ? Math.min(limit, examEntryCount) : 0;
-  const examHasMultiPart = examPool.some((item) => (item.content.questions?.length || 1) > 1);
-
-  let examReason = "";
-  let examFix = null;
-  if (!examRunnable) {
-    if (filters.format === "vocabulary" || filters.format === "definition") {
-      const fmtName = filters.format === "vocabulary" ? "Vokabel im Kontext" : "Definitions-Matching";
-      examReason = `„${fmtName}“ gibt es nur bei Gezielt üben. Die Mini-Prüfung nutzt Szenario-Fragen und Reading-Passagen.`;
-      const fixedCount = expandExamItems(filterPool(examAll, { ...filters, format: "all" }, progressById)).length;
-      if (fixedCount >= MIN_EXAM_ITEMS) {
-        examFix = { label: "Format für Mini-Prüfung auf prüfbare Fragen umstellen", patch: { format: "all" } };
-      } else if (defaultFilters) {
-        examFix = { label: "Filter zurücksetzen", patch: { ...defaultFilters } };
-      }
-    } else {
-      examReason = examEntryCount === 0
-        ? "Keine Szenario-Fragen oder Reading-Passagen für den aktuellen Filter."
-        : `Nur ${formatQuestionCountLabel(examEntryCount)} im aktuellen Filter. Für eine Mini-Prüfung sind mindestens ${MIN_EXAM_ITEMS} nötig.`;
-      if (defaultFilters) {
-        examFix = { label: "Filter zurücksetzen", patch: { ...defaultFilters } };
-      }
-    }
-  }
-
-  return {
-    practiceCount: practicePool.length,
-    examEligibleCount: examEntryCount,
-    examQuestionCount,
-    examHasMultiPart,
-    examRunnable,
-    examReason,
-    examFix
-  };
 }
