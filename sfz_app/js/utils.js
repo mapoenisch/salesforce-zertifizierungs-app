@@ -238,7 +238,10 @@ export function openDialog(dialog, { onClose, returnFocusEl = document.activeEle
     });
   }
   dialog.addEventListener("close", async () => {
-    if (returnFocusEl?.isConnected) returnFocusEl.focus();
+    // Das Ereignis kommt verzögert: Hat inzwischen eine andere Ansicht den Fokus gesetzt, bleibt er dort.
+    const focused = document.activeElement;
+    const focusIsFree = !focused || focused === document.body || dialog.contains(focused);
+    if (focusIsFree && returnFocusEl?.isConnected) returnFocusEl.focus();
     onClose?.();
     await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
     dialog.remove();

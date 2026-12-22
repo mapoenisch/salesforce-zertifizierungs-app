@@ -2730,7 +2730,7 @@ mark.fall-signal-mark {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-    font-size: 0.78rem;
+  font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
 }

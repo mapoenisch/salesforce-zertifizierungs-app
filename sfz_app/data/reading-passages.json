@@ -4384,7 +4384,7 @@
             "id": "a",
             "text": "Picklist",
             "correct": true,
-            "explanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerte wie Sales Stages."
+            "explanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages."
           }
         ],
         "difficulty": "easy"
@@ -4393,7 +4393,7 @@
     "signalWordAnalysis": [
       "'a fixed, predefined list of values... so users cannot type in anything else' beschreibt genau ein Picklist-Feld."
     ],
-    "germanExplanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerte wie Sales Stages.",
+    "germanExplanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
