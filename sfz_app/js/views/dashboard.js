@@ -3,7 +3,7 @@
 import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { dueForPath, summarizeActivity, computeWeakDomains } from "../learning.js";
 import * as weeklyPlan from "../weeklyPlan.js";
-import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE } from "../utils.js";
+import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
 import { DAILY_DRAFT, readDailyDraft, writeDraft } from "../sessionDrafts.js";
 
@@ -38,12 +38,12 @@ export async function render(container, ctx) {
   container.appendChild(el("h1", { text: "Heute" }));
 
   if (coldStart) {
-    container.appendChild(renderColdStartHero(ctx, { weekNumber, weekTarget, certification, dailyDraft }));
+    container.appendChild(withLogo(renderColdStartHero(ctx, { weekNumber, weekTarget, certification, dailyDraft })));
     container.appendChild(renderEmptyState());
   } else {
-    container.appendChild(renderHero(ctx, {
+    container.appendChild(withLogo(renderHero(ctx, {
       weekNumber, weekTarget, dueCount, pathActivity, scoredCount, dailyDraft
-    }));
+    })));
     container.appendChild(renderCockpit({ certifications, all, answered, dueCount }));
   }
 
@@ -56,6 +56,14 @@ export async function render(container, ctx) {
 }
 
 // ---------- Tagesfokus ----------
+
+/** Setzt das Logo links neben den Inhalt der Hauptkarte. */
+function withLogo(card) {
+  const content = el("div", { class: "dashboard-hero-content" });
+  content.append(...card.childNodes);
+  card.append(startLogo(), content);
+  return card;
+}
 
 function planDayLabel(startDate) {
   if (!startDate) return "";

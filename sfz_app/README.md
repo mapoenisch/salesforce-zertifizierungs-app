@@ -114,6 +114,10 @@ Der Lernpfad lässt sich jederzeit in den Einstellungen wechseln, ohne dass bere
 
 ## 4. Funktionsweise und Bereiche der App
 
+### Tutorial beim ersten Start
+
+Beim ersten Öffnen erklären große Sprechblasen Schritt für Schritt die Schaltflächen („1/10 Weiter“ bis „10/10 Fertig“). Öffnest du danach einen Bereich zum ersten Mal, folgen dort die Erklärungen zu seinen eigenen Schaltflächen. Mit „Tutorial beenden“ oder der Escape-Taste steigst du aus; in den Einstellungen startest du es neu.
+
 ### Heute (Dashboard)
 
 Startseite mit direktem Zugriff auf die wichtigste Aktion. Zeigt:
@@ -201,6 +205,7 @@ Ein Hinweistext macht an mehreren Stellen deutlich: Die Fortschrittsanzeige ist 
 - Lernpfad wechseln (Foundations / Administrator / Administrator inkl. Foundations) — Fortschritt bleibt erhalten.
 - Tagesziel und Startdatum anpassen. Die App schätzt die Dauer einer Lernrunde anhand der ausgewählten Aufgaben. Du kannst danach freiwillig weiterlernen.
 - Lernstand als JSON exportieren oder importieren (siehe Abschnitt 1, "Lernstand sichern").
+- Tutorial erneut starten: zeigt die Sprechblasen mit den Erklärungen zu allen Schaltflächen noch einmal.
 - Gefahrenzone: kompletten Lernfortschritt zurücksetzen (mit Sicherheitsabfrage) — Theme, Lernpfad und Tagesziel bleiben dabei erhalten.
 
 ---
@@ -299,6 +304,8 @@ salesforce_zertifizierungs_app/
 │   ├── itemRenderer.js        Rendering der Übungsformate
 │   ├── weeklyPlan.js           12-Wochen-Soll/Ist-Berechnung
 │   ├── exportImport.js         JSON-Export/-Import, Reset
+│   ├── tour.js                 Sprechblasen des Tutorials
+│   ├── tourSteps.js            Texte und Ablauf des Tutorials
 │   ├── utils.js                Geteilte Hilfsfunktionen
 │   └── views/                  Heute, Lernen, Üben & Testen, Glossar, Prüfungsenglisch, Fortschritt, Einstellungen, Onboarding
 └── data/

@@ -3,7 +3,7 @@
 
 import { saveSettings } from "../state.js";
 import { getExams } from "../contentLoader.js";
-import { el, clear } from "../utils.js";
+import { el, clear, startLogo } from "../utils.js";
 
 // Foundations ist die Prüfung am Ende der Weiterbildung und damit der Standardweg.
 const RECOMMENDED_PATH = {
@@ -38,11 +38,16 @@ const LATER_PATHS = [
 export async function render(container, ctx) {
   clear(container);
   const exams = await getExams();
-  container.appendChild(el("h1", { text: "Wähle deinen Lernpfad" }));
-  container.appendChild(el("p", {
-    class: "onboarding-lead",
-    text: "12 Wochen, zum Start mit 30 Minuten pro Tag. Du kannst Tagesziel und Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
-  }));
+  container.appendChild(el("div", { class: "start-intro" }, [
+    startLogo(),
+    el("div", {}, [
+      el("h1", { text: "Wähle deinen Lernpfad" }),
+      el("p", {
+        class: "onboarding-lead",
+        text: "12 Wochen, zum Start mit 30 Minuten pro Tag. Du kannst Tagesziel und Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
+      })
+    ])
+  ]));
 
   container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, { recommended: true }));
   container.appendChild(el("section", { class: "onboarding-later", attrs: { "aria-labelledby": "onboarding-later" } }, [

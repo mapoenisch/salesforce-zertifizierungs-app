@@ -34,12 +34,26 @@ async function waitForServer(timeoutMs = 15000) {
   throw new Error(`Server auf ${BASE} wurde nicht rechtzeitig bereit.`);
 }
 
+/** Klickt das Tutorial der aktuellen Ansicht durch und gibt die Beschriftungen der Weiter-Knöpfe zurück. */
+async function clickThroughTour(page) {
+  const labels = [];
+  const next = page.locator(".tour-next");
+  await next.waitFor({ timeout: 15000 });
+  while (await next.count()) {
+    labels.push((await next.innerText()).replace(/\s+/g, " ").trim());
+    assert.ok(await page.locator(".tour-spot").isVisible(), `Sprechblase ${labels.at(-1)} zeigt auf nichts`);
+    await next.click();
+  }
+  return labels;
+}
+
 const errors = [];
 let browser;
 
 try {
   await waitForServer();
-  browser = await chromium.launch();
+  // E2E_CHANNEL=chrome nutzt den installierten Chrome statt des Playwright-Browsers.
+  browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
   const context = await browser.newContext();
   const page = await context.newPage();
   page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
@@ -50,6 +64,10 @@ try {
   // 1) Onboarding
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.waitForSelector("h1:has-text('Wähle deinen Lernpfad')");
+  assert.ok(await page.locator(".start-intro .start-logo").evaluate((img) => img.complete && img.naturalWidth > 0),
+    "Das große Logo auf der Startseite lädt nicht");
+  assert.deepEqual(await clickThroughTour(page), ["1/10 Weiter", "2/10 Pfad wählen"],
+    "Das Tutorial startet nicht auf der Startseite");
   const recommended = page.locator(".onboarding-card-recommended");
   assert.equal(await recommended.count(), 1, "Genau ein Lernpfad muss empfohlen sein");
   assert.match(await recommended.textContent(), /Empfohlen.*Platform Foundations.*Prüfung am Ende der Weiterbildung/s,
@@ -63,10 +81,14 @@ try {
   // 2) Dashboard zeigt Lernpfad und Startaktion
   const banner = await page.locator(".active-path-banner").first().textContent();
   assert.match(banner, /Foundations/, "Dashboard zeigt nicht den Foundations-Pfad");
+  const todayLabels = await clickThroughTour(page);
+  assert.equal(todayLabels[0], "3/10 Weiter", "Das Tutorial zählt auf „Heute“ nicht weiter");
+  assert.equal(todayLabels.at(-1), "10/10 Fertig", "Das Tutorial endet nicht bei 10/10");
 
   // 3) Lerneinheit startet und zeigt ein Item
   await page.locator("#nav a.nav-link", { hasText: "Lernen" }).click();
   await page.waitForSelector(".item-card, .card", { timeout: 15000 });
+  await clickThroughTour(page);
   const learnText = await page.locator("#app").textContent();
   assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
   assert.match(await page.title(), /^Lernen · /, "Der Tab-Titel nennt die geöffnete Ansicht nicht");
@@ -96,6 +118,9 @@ try {
   // 4) Mini-Prüfung: alle Fragen beantworten und abgeben
   await page.locator("#nav a.nav-link", { hasText: "Üben & Testen" }).click();
   await page.waitForSelector("button:has-text('Mini-Prüfung starten')", { timeout: 15000 });
+  await page.waitForSelector(".tour-bubble");
+  await page.keyboard.press("Escape"); // beendet das Tutorial für alle weiteren Ansichten
+  assert.equal(await page.locator(".tour-layer").count(), 0, "Escape beendet das Tutorial nicht");
   await page.locator("button:has-text('Mini-Prüfung starten')").click();
   await page.waitForSelector(".exam-question", { timeout: 15000 });
 
