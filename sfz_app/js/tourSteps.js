@@ -1,7 +1,7 @@
 // tourSteps.js — Texte und Ablauf des Tutorials. Ohne DOM-Zugriff, damit die Logik testbar bleibt.
 //
 // Ablauf: Beim allerersten Start läuft der Rundgang über Startseite und „Heute“ mit durchgehender
-// Zählung (1/10 bis 10/10). Jede weitere Ansicht erklärt ihre eigenen Schaltflächen beim ersten Öffnen.
+// Zählung (1/9 bis 9/9). Jede weitere Ansicht erklärt ihre eigenen Schaltflächen beim ersten Öffnen.
 
 const TOUR_KEY = "salesforce-trainer-tutorial";
 
@@ -31,12 +31,7 @@ export const tourSteps = {
     {
       target: ".hero-btn",
       title: "Einheit starten",
-      text: "Der schnellste Einstieg: Dieser Knopf öffnet deine Tageseinheit. Hast du sie pausiert, machst du hier an derselben Stelle weiter."
-    },
-    {
-      target: '#nav a[href="#/learn"]',
-      title: "Lernen",
-      text: "Führt ebenfalls zur Tageseinheit: neue Vokabeln, Definitionen, Lesefragen und fällige Wiederholungen."
+      text: "Der schnellste Einstieg: Dieser Knopf öffnet deine Tageseinheit mit neuen Vokabeln, Definitionen, Lesefragen und fälligen Wiederholungen. Hast du sie pausiert, machst du hier an derselben Stelle weiter."
     },
     {
       target: '#nav a[href="#/quiz"]',

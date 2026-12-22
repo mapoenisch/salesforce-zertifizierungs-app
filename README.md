@@ -26,7 +26,7 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 
 - **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
 - **Heute:** zeigt, was ansteht und ob du im Zwölf-Wochen-Plan liegst.
-- **Lernen:** Tageseinheit von etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
+- **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
 - **Üben & Testen:** freies Üben mit Filtern, Mini-Prüfung (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
 - **Glossar:** 240 Fachbegriffe mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.

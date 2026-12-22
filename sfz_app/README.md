@@ -117,7 +117,7 @@ Der Lernpfad lässt sich jederzeit in den Einstellungen wechseln, ohne dass bere
 
 ### Tutorial beim ersten Start
 
-Beim ersten Öffnen erklären große Sprechblasen Schritt für Schritt die Schaltflächen („1/10 Weiter“ bis „10/10 Fertig“). Öffnest du danach einen Bereich zum ersten Mal, folgen dort die Erklärungen zu seinen eigenen Schaltflächen. Mit „Tutorial beenden“ oder der Escape-Taste steigst du aus. Über „Tutorial ansehen“ auf der Startseite oder in den Einstellungen startest du es neu.
+Beim ersten Öffnen erklären große Sprechblasen Schritt für Schritt die Schaltflächen („1/9 Weiter“ bis „9/9 Fertig“). Öffnest du danach einen Bereich zum ersten Mal, folgen dort die Erklärungen zu seinen eigenen Schaltflächen. Mit „Tutorial beenden“ oder der Escape-Taste steigst du aus. Über „Tutorial ansehen“ auf der Startseite oder in den Einstellungen startest du es neu.
 
 ### Heute (Dashboard)
 
@@ -308,7 +308,7 @@ salesforce_zertifizierungs_app/
 │   ├── tour.js                 Sprechblasen des Tutorials
 │   ├── tourSteps.js            Texte und Ablauf des Tutorials
 │   ├── utils.js                Geteilte Hilfsfunktionen
-│   └── views/                  Heute, Lernen, Üben & Testen, Glossar, Prüfungsenglisch, Fortschritt, Einstellungen, Onboarding
+│   └── views/                  Heute, Tageseinheit, Üben & Testen, Glossar, Prüfungsenglisch, Fortschritt, Einstellungen, Onboarding
 └── data/
     ├── vocabulary.json
     ├── definitions.json

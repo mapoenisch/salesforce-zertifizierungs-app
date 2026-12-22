@@ -28,7 +28,6 @@ const routes = {
 
 const navLabels = {
   "#/dashboard": "Heute",
-  "#/learn": "Lernen",
   "#/quiz": "Üben & Testen",
   "#/glossary": "Glossar",
   "#/practice": "Praxis",
@@ -37,7 +36,6 @@ const navLabels = {
 
 const navIcons = {
   "#/dashboard": "dashboard",
-  "#/learn": "learn",
   "#/quiz": "quiz",
   "#/glossary": "glossary",
   "#/practice": "practice",
@@ -47,6 +45,7 @@ const navIcons = {
 const pageTitles = {
   ...navLabels,
   "#/onboarding": "Lernpfad wählen",
+  "#/learn": "Heutige Einheit",
   "#/exam-english": "Prüfungsenglisch",
   "#/settings": "Einstellungen"
 };
@@ -164,9 +163,11 @@ function buildNav() {
     link.href = hash;
     link.className = "nav-link";
     link.append(icon(navIcons[hash]), document.createTextNode(label));
-    if (activeRoute === hash || (!location.hash && hash === "#/dashboard")) {
+    // Die Tageseinheit hat keinen eigenen Menüpunkt, sie gehört zu „Heute“.
+    const inSession = activeRoute === "#/learn" && hash === "#/dashboard";
+    if (activeRoute === hash || inSession) {
       link.classList.add("nav-link-active");
-      link.setAttribute("aria-current", "page");
+      link.setAttribute("aria-current", inSession ? "true" : "page");
     }
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

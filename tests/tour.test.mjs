@@ -16,7 +16,7 @@ test("Tutorial zählt beim ersten Start von der Startseite bis Heute durchgehend
   initTour(false);
   const start = planTour(readTour(), "#/onboarding");
   assert.equal(start.offset, 0);
-  assert.equal(start.total, 10);
+  assert.equal(start.total, 9);
   markSeen("#/onboarding");
   const today = planTour(readTour(), "#/dashboard");
   assert.equal(today.offset, start.steps.length);
