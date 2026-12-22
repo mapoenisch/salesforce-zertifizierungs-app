@@ -125,5 +125,5 @@ Ein kleiner Prototypentest kann aufdecken, ob die Fallakte im nächsten Fall hil
 ## Grundlage
 
 - Ausgangsplan: `Gesamtplan-Umbau.md`, in dieser Fassung überarbeitet.
-- [Impeccable Critique – Salesforce-Zertifizierungs-Trainer](Impeccable-Critique-Salesforce-Zertifizierungs-Trainer.md): Quellcode- und Strukturprüfung ohne visuelles Browser-Overlay.
+- [Impeccable Critique – Salesforce-Zertifizierungs-Trainer](../Impeccable-Critique-Salesforce-Zertifizierungs-Trainer.md): Quellcode- und Strukturprüfung ohne visuelles Browser-Overlay.
 - Schwachstellenprüfung zum Gesamtplan: Testzweck, Fehlerinterpretation, kleinerer Prototyp, Modusgrenzen, Pfadwechsel, Inhaltsaufwand und Sicherheitsskala.

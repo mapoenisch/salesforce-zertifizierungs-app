@@ -103,8 +103,8 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 | `sfz_app/data/` | Fragen, Vokabeln, Lesetexte und Lernplan |
 | `sfz_app/js/views/` | die einzelnen Ansichten |
 | `tests/` | Logiktests und Browser-Test |
-| `recherche_kontext/` | Recherche und Quellen |
-| `docs/` | Prüfberichte und Aufträge |
+| `docs/recherche_kontext/` | Recherche und Quellen |
+| `docs/` | Prüfberichte, Bilder und Aufträge |
 
 **Logiktests** (49 Tests, Node.js 22 oder neuer, keine Installation nötig):
 
@@ -139,8 +139,8 @@ Jede Änderung auf `main` geht nach bestandenen Logiktests automatisch online ([
 ### Weitere Dokumente
 
 - [Anleitung und Technik im Detail](sfz_app/README.md)
-- [Recherche und Quellen](recherche_kontext/01_Recherchebasis_und_Content-Grundlage.md)
-- [Produkt- und Datenkonzept](recherche_kontext/02_Produkt_und_Datenkonzept.md)
+- [Recherche und Quellen](docs/recherche_kontext/01_Recherchebasis_und_Content-Grundlage.md)
+- [Produkt- und Datenkonzept](docs/recherche_kontext/02_Produkt_und_Datenkonzept.md)
 
 ## Rechtlicher Hinweis
 
