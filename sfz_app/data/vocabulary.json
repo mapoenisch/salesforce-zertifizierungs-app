@@ -1048,8 +1048,8 @@
       "CRM"
     ],
     "correctOption": "SaaS",
-    "germanExplanation": "Steht für Software as a Service – ein Modell, bei dem Software über das Internet genutzt wird, statt sie lokal zu installieren.",
-    "salesforceContext": "Salesforce selbst ist ein klassisches Beispiel für ein SaaS-Produkt.",
+    "germanExplanation": "Steht für Software as a Service, ein Modell, bei dem Software über das Internet genutzt wird, statt sie lokal zu installieren.",
+    "salesforceContext": "Salesforce selbst ist ein Beispiel für ein SaaS-Produkt.",
     "memoryHook": "SaaS = Software aus der Cloud mieten statt lokal installieren.",
     "confusableTerms": [
       "PaaS",
@@ -1246,7 +1246,7 @@
     ],
     "correctOption": "Lightning App Builder",
     "germanExplanation": "Ein Klick-Werkzeug zum Erstellen individueller Record-, Home- und App-Seiten mithilfe vorgefertigter Komponenten.",
-    "salesforceContext": "Damit lassen sich z. B. Felder, Related Lists oder Report-Charts frei auf einer Seite anordnen, ganz ohne Code.",
+    "salesforceContext": "Damit lassen sich z. B. Felder, Related Lists oder Report-Charts frei auf einer Seite anordnen, ohne Code.",
     "memoryHook": "Lightning App Builder = Seiten per Drag-and-Drop bauen, Object Manager = Datenstruktur definieren.",
     "confusableTerms": [
       "Object Manager",
@@ -1788,7 +1788,7 @@
       "Global Search"
     ],
     "correctOption": "Recently Viewed",
-    "germanExplanation": "Diese List View zeigt automatisch die zuletzt geöffneten Datensätze eines Nutzers, ganz ohne manuelle Einrichtung.",
+    "germanExplanation": "Diese List View zeigt automatisch die zuletzt geöffneten Datensätze eines Nutzers, ohne manuelle Einrichtung.",
     "salesforceContext": "Nützlich, um schnell zu einem gerade bearbeiteten Datensatz zurückzukehren, ohne ihn erneut zu suchen.",
     "memoryHook": "Recently Viewed = die eingebaute 'Verlauf'-Liste.",
     "confusableTerms": [
@@ -2058,7 +2058,7 @@
       "Login History"
     ],
     "correctOption": "Setup Audit Trail",
-    "germanExplanation": "Protokolliert, wer wann Konfigurationsänderungen im Setup vorgenommen hat – hilfreich, um unerwartete Änderungen nachzuvollziehen.",
+    "germanExplanation": "Protokolliert, wer wann Konfigurationsänderungen im Setup vorgenommen hat. So lassen sich unerwartete Änderungen nachvollziehen.",
     "salesforceContext": "Zeigt die letzten sechs Monate an Setup-Änderungen, exportierbar für die weitere Analyse.",
     "memoryHook": "Setup Audit Trail = wer hat wann am Setup geschraubt.",
     "confusableTerms": [
@@ -2323,7 +2323,7 @@
       "Record Type"
     ],
     "correctOption": "Global Picklist Value Set",
-    "germanExplanation": "Definiert eine wiederverwendbare Menge von Picklist-Werten, die mehrere Felder – auch objektübergreifend – gemeinsam nutzen können.",
+    "germanExplanation": "Definiert eine wiederverwendbare Menge von Picklist-Werten, die mehrere Felder gemeinsam, auch objektübergreifend, nutzen können.",
     "salesforceContext": "Spart Pflegeaufwand, wenn z. B. dieselbe Länderliste in mehreren Objekten gebraucht wird.",
     "memoryHook": "Global Picklist Value Set = eine Werteliste, mehrfach wiederverwendet.",
     "confusableTerms": [
@@ -2372,7 +2372,7 @@
     ],
     "correctOption": "Junction Object",
     "germanExplanation": "Nutzt zwei Master-Detail-Beziehungen, um eine Viele-zu-viele-Beziehung zwischen zwei anderen Objekten abzubilden.",
-    "salesforceContext": "Klassisches Beispiel: ein Junction Object zwischen Students und Courses, um Mehrfachzuordnungen zu ermöglichen.",
+    "salesforceContext": "Beispiel: ein Junction Object zwischen Students und Courses, um Mehrfachzuordnungen zu ermöglichen.",
     "memoryHook": "Junction Object = die Brücke zwischen zwei Master-Detail-Beziehungen.",
     "confusableTerms": [
       "Lookup Relationship",
@@ -3387,7 +3387,7 @@
     ],
     "correctOption": "Follow",
     "germanExplanation": "Wenn ein Nutzer einen Datensatz 'followt', erscheinen Updates dazu automatisch in seinem persönlichen Chatter-Feed.",
-    "salesforceContext": "Unabhängig davon, ob der Nutzer Besitzer des Datensatzes ist – nur Sichtbarkeitsrechte sind Voraussetzung.",
+    "salesforceContext": "Unabhängig davon, ob der Nutzer Besitzer des Datensatzes ist; nur Sichtbarkeitsrechte sind Voraussetzung.",
     "memoryHook": "Follow = Updates zu diesem Datensatz landen automatisch in meinem Feed.",
     "confusableTerms": [
       "Feed Tracking"
@@ -4611,7 +4611,7 @@
       "Apex"
     ],
     "correctOption": "No-Code",
-    "germanExplanation": "Beschreibt das vollständige Erstellen von Anwendungen über Klick-Werkzeuge, ganz ohne jeglichen Code.",
+    "germanExplanation": "Beschreibt das vollständige Erstellen von Anwendungen über Klick-Werkzeuge, ohne Code.",
     "salesforceContext": "Viele Admin-Aufgaben wie Page Layouts oder einfache Flows sind reine No-Code-Arbeit.",
     "memoryHook": "No-Code = wirklich null Code, nur Klicks.",
     "confusableTerms": [
@@ -5407,7 +5407,7 @@
       "Auto-Number Field"
     ],
     "correctOption": "Required Field",
-    "germanExplanation": "Muss einen Wert enthalten, bevor ein Nutzer den Datensatz speichern kann – wird automatisch von Salesforce erzwungen.",
+    "germanExplanation": "Muss einen Wert enthalten, bevor ein Nutzer den Datensatz speichern kann. Salesforce erzwingt das automatisch.",
     "salesforceContext": "Kann direkt am Feld oder zusätzlich über eine Validation Rule bedingt erzwungen werden.",
     "memoryHook": "Required Field = ohne Wert kein Speichern.",
     "confusableTerms": [
@@ -5651,7 +5651,7 @@
       "Filter Logic"
     ],
     "correctOption": "Report Format",
-    "germanExplanation": "Bestimmt, wie die Daten eines Reports gruppiert und dargestellt werden – tabellarisch, als Summary oder als Matrix.",
+    "germanExplanation": "Bestimmt, wie die Daten eines Reports gruppiert und dargestellt werden: tabellarisch, als Summary oder als Matrix.",
     "salesforceContext": "Kann nachträglich geändert werden, ohne den Report neu aufbauen zu müssen.",
     "memoryHook": "Report Format = tabellarisch, Summary oder Matrix.",
     "confusableTerms": [
@@ -5701,7 +5701,7 @@
     "correctOption": "Dashboard Chart",
     "germanExplanation": "Stellt Report-Daten grafisch auf einem Dashboard dar, z. B. als Balken-, Linien- oder Kreisdiagramm.",
     "salesforceContext": "Eine von mehreren möglichen Dashboard-Komponentenarten, neben Gauge, Metric und Table.",
-    "memoryHook": "Dashboard Chart = das klassische Diagramm auf dem Dashboard.",
+    "memoryHook": "Dashboard Chart = das Diagramm auf dem Dashboard.",
     "confusableTerms": [
       "Gauge Component"
     ],

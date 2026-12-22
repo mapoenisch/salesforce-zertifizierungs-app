@@ -27,7 +27,7 @@
         "id": "c",
         "text": "A duplicate rule set to 'Block'.",
         "correct": false,
-        "explanation": "Würde das Speichern verhindern statt nur zu warnen – widerspricht der Anforderung."
+        "explanation": "Würde das Speichern verhindern statt nur zu warnen. Das widerspricht der Anforderung."
       },
       {
         "id": "d",
@@ -37,7 +37,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'should not be blocked automatically' schließt Option c aktiv aus.",
+      "'should not be blocked automatically' schließt eine Duplicate Rule mit der Aktion 'Block' aus.",
       "'warn' ist das Signalwort für die Aktion 'Alert' statt 'Block'."
     ],
     "germanExplanation": "Matching Rule + Duplicate Rule ist die Standardkombination für Duplikaterkennung; die Aktion ('Alert' vs. 'Block') steuert, ob nur gewarnt oder verhindert wird.",
@@ -59,7 +59,7 @@
         "id": "b",
         "text": "The report type does not support filters at all.",
         "correct": false,
-        "explanation": "Report Types unterstützen sehr wohl Filter – das ist nicht die Ursache."
+        "explanation": "Report Types unterstützen Filter, das ist also nicht die Ursache."
       },
       {
         "id": "a",
@@ -151,7 +151,7 @@
         "id": "c",
         "text": "Change the organization-wide default for the custom object to Public Read/Write.",
         "correct": false,
-        "explanation": "Würde den Zugriff für die gesamte Organisation öffnen, nicht nur für die betroffene Gruppe – unnötig weitreichend."
+        "explanation": "Würde den Zugriff für die gesamte Organisation öffnen, nicht nur für die betroffene Gruppe. Das geht zu weit."
       },
       {
         "id": "d",
@@ -212,7 +212,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'without changing the OWD itself' schließt Option c explizit aus."
+      "'without changing the OWD itself' schließt jede Änderung der Organization-Wide Defaults aus."
     ],
     "germanExplanation": "OWD ist die restriktive Basis; Role Hierarchy und Sharing Rules sind die beiden Standardmechanismen, um sie zu erweitern, ohne sie zu verändern.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -341,7 +341,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'different picklist values and page layouts' auf demselben Objekt ist das klassische Record-Type-Signal."
+      "'different picklist values and page layouts' auf demselben Objekt ist das Record-Type-Signal."
     ],
     "germanExplanation": "Record Types sind das Standardwerkzeug, um unterschiedliche Geschäftsprozesse auf einem Objekt abzubilden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -427,7 +427,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'reviewed and explicitly accepted or rejected' ist das klassische Signal für einen Approval Process."
+      "'reviewed and explicitly accepted or rejected' ist das Signal für einen Approval Process."
     ],
     "germanExplanation": "Approval Processes bilden mehrstufige Freigaben mit klaren Genehmigern und Annahme-/Ablehnungslogik ab.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -632,7 +632,7 @@
         "id": "c",
         "text": "A public group containing all Tier 2 agents.",
         "correct": false,
-        "explanation": "Eine Gruppe allein routet keine Cases automatisch – es fehlt die Zuweisungsregel."
+        "explanation": "Eine Gruppe allein routet keine Cases automatisch, weil die Zuweisungsregel fehlt."
       },
       {
         "id": "d",
@@ -685,7 +685,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'immediately receive an automated confirmation email' ist das Kernsignal für eine Auto-Response Rule."
+      "'immediately receive an automated confirmation email' ist das Signal für eine Auto-Response Rule."
     ],
     "germanExplanation": "Auto-Response Rules senden automatisch Bestätigungs-E-Mails bei Case- oder Lead-Eingang über definierte Kanäle.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -816,7 +816,7 @@
     "signalWordAnalysis": [
       "'cannot see or act on records the underlying user should not have access to' verweist direkt auf Sicherheit/Berechtigungsprüfung."
     ],
-    "germanExplanation": "Agentforce-Agenten handeln im Rahmen der Berechtigungen des zugrundeliegenden Nutzers/Kontexts – diese Sicherheitsprüfung ist vor dem Rollout Pflicht.",
+    "germanExplanation": "Agentforce-Agenten handeln im Rahmen der Berechtigungen des zugrundeliegenden Nutzers/Kontexts. Diese Sicherheitsprüfung ist vor dem Rollout Pflicht.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -1136,7 +1136,7 @@
         "id": "b",
         "text": "Lead and Case",
         "correct": false,
-        "explanation": "Lead ist ein potenzieller Interessent, Case eine Support-Anfrage – beides passt nicht zur Beschreibung."
+        "explanation": "Lead ist ein potenzieller Interessent, Case eine Support-Anfrage. Beides passt nicht zur Beschreibung."
       },
       {
         "id": "a",
@@ -1148,7 +1148,7 @@
         "id": "c",
         "text": "Opportunity and Campaign",
         "correct": false,
-        "explanation": "Opportunity ist ein Geschäft, Campaign eine Marketingaktivität – nicht Firma/Person."
+        "explanation": "Opportunity ist ein Geschäft, Campaign eine Marketingaktivität. Firma und Person sind damit nicht gemeint."
       },
       {
         "id": "d",
@@ -1244,7 +1244,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'entering the same customer twice' ist das klassische Signal für Duplicate/Matching Rules zur Datenintegrität."
+      "'entering the same customer twice' ist das Signal für Duplicate/Matching Rules zur Datenintegrität."
     ],
     "germanExplanation": "Duplicate Rules in Kombination mit Matching Rules sind das Standardwerkzeug gegen doppelte Datensätze.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -1271,7 +1271,7 @@
         "id": "b",
         "text": "Report (visual overview) and dashboard (underlying data table).",
         "correct": false,
-        "explanation": "Vertauscht die beiden Begriffe – ein Dashboard ist die Grafik, der Report die Tabelle."
+        "explanation": "Vertauscht die beiden Begriffe: Ein Dashboard ist die Grafik, der Report die Tabelle."
       },
       {
         "id": "c",
@@ -1351,7 +1351,7 @@
         "id": "b",
         "text": "Multi-Tenancy",
         "correct": false,
-        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen – ein Architekturprinzip, nicht das Nutzungsmodell selbst."
+        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen. Das ist ein Architekturprinzip, nicht das Nutzungsmodell selbst."
       },
       {
         "id": "c",
@@ -1373,9 +1373,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'access from any browser without installing' und 'handles all server maintenance' sind klassische SaaS-Merkmale."
+      "'access from any browser without installing' und 'handles all server maintenance' sind SaaS-Merkmale."
     ],
-    "germanExplanation": "SaaS steht für Software as a Service – Nutzung über den Browser, Wartung übernimmt der Anbieter.",
+    "germanExplanation": "SaaS steht für Software as a Service: Du nutzt die Software im Browser, der Anbieter übernimmt die Wartung.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -1480,25 +1480,25 @@
         "id": "b",
         "text": "Lead and Opportunity",
         "correct": false,
-        "explanation": "Leads sind unqualifizierte Interessenten, Opportunities laufende Verkaufschancen – kein Unternehmen-Personen-Paar."
+        "explanation": "Leads sind unqualifizierte Interessenten, Opportunities laufende Verkaufschancen, also kein Unternehmen-Personen-Paar."
       },
       {
         "id": "a",
         "text": "Account and Contact",
         "correct": true,
-        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten – beide sind über eine Lookup-Beziehung verbunden."
+        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten; beide sind über eine Lookup-Beziehung verbunden."
       },
       {
         "id": "c",
         "text": "Case and Queue",
         "correct": false,
-        "explanation": "Ein Case ist ein Supportvorgang, eine Queue eine Warteschlange für Zuweisungen – kein passendes Datenmodell-Paar."
+        "explanation": "Ein Case ist ein Supportvorgang, eine Queue eine Warteschlange für Zuweisungen, also kein passendes Datenmodell-Paar."
       },
       {
         "id": "d",
         "text": "Campaign and Report",
         "correct": false,
-        "explanation": "Eine Campaign ist eine Marketingaktion, ein Report eine Datenauswertung – kein passendes Paar."
+        "explanation": "Eine Campaign ist eine Marketingaktion, ein Report eine Datenauswertung, also kein passendes Paar."
       }
     ],
     "signalWordAnalysis": [
@@ -1615,7 +1615,7 @@
         "id": "b",
         "text": "Leave the Workflow Rules as they are, since they still technically work.",
         "correct": false,
-        "explanation": "Widerspricht der Anforderung, das 'aktuell empfohlene Werkzeug' zu nutzen – Workflow Rules sind Legacy."
+        "explanation": "Widerspricht der Anforderung, das 'aktuell empfohlene Werkzeug' zu nutzen, denn Workflow Rules sind Legacy."
       },
       {
         "id": "c",
@@ -1631,7 +1631,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'current recommended tool' schließt sowohl Workflow Rules als auch Process Builder aktiv aus – beide gelten als Legacy."
+      "'current recommended tool' schließt sowohl Workflow Rules als auch Process Builder aus, denn beide gelten als Legacy."
     ],
     "germanExplanation": "Flow ist der aktuelle Nachfolger von Workflow Rules und Process Builder und wird von Salesforce aktiv weiterentwickelt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -1804,7 +1804,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'test... before applying it to the live company data' ist das Kernsignal für eine Sandbox."
+      "'test... before applying it to the live company data' ist das Signal für eine Sandbox."
     ],
     "germanExplanation": "Eine Sandbox ist die Standardlösung, um Änderungen sicher zu testen, bevor sie live gehen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -1998,7 +1998,7 @@
         "id": "a",
         "text": "Summary report",
         "correct": true,
-        "explanation": "Summary Reports gruppieren entlang einer Dimension mit Zwischensummen – genau diese Anforderung."
+        "explanation": "Summary Reports gruppieren entlang einer Dimension mit Zwischensummen, wie hier verlangt."
       },
       {
         "id": "b",
@@ -2020,7 +2020,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'grouped by Stage, with subtotals... but not... a second dimension' schließt Matrix aktiv aus und verweist auf Summary."
+      "'grouped by Stage, with subtotals... but not... a second dimension' schließt Matrix aus und verweist auf Summary."
     ],
     "germanExplanation": "Summary Reports sind die Standardwahl für Gruppierung entlang einer Dimension mit Zwischensummen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -2364,7 +2364,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'delivers its software entirely over the internet... handles all upgrades' sind klassische SaaS-Merkmale."
+      "'delivers its software entirely over the internet... handles all upgrades' sind SaaS-Merkmale."
     ],
     "germanExplanation": "SaaS ist das konkrete Liefermodell, bei dem der Anbieter Wartung und Hosting übernimmt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -2471,7 +2471,7 @@
         "id": "b",
         "text": "Global Search with the exact record name.",
         "correct": false,
-        "explanation": "Funktioniert nur, wenn der Nutzer sich noch an den genauen Namen erinnert – unnötig, wenn Recently Viewed reicht."
+        "explanation": "Funktioniert nur, wenn der Nutzer sich noch an den genauen Namen erinnert. Unnötig, wenn Recently Viewed reicht."
       },
       {
         "id": "c",
@@ -2489,7 +2489,7 @@
         "id": "a",
         "text": "The Recently Viewed list view.",
         "correct": true,
-        "explanation": "Recently Viewed zeigt automatisch zuletzt geöffnete Datensätze, ganz ohne erneute Suche."
+        "explanation": "Recently Viewed zeigt automatisch zuletzt geöffnete Datensätze, ohne erneute Suche."
       }
     ],
     "signalWordAnalysis": [
@@ -2579,7 +2579,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'broken down by both Sales Rep... and Month... in one view' ist das klassische Matrix-Report-Signal."
+      "'broken down by both Sales Rep... and Month... in one view' ist das Matrix-Report-Signal."
     ],
     "germanExplanation": "Matrix Reports sind die richtige Wahl für die gleichzeitige Auswertung zweier Dimensionen in einem Report.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -3207,7 +3207,7 @@
         "id": "b",
         "text": "Deleting a lookup field has no effect on formulas or roll-up summaries elsewhere.",
         "correct": false,
-        "explanation": "Genau das Gegenteil ist der Fall – abhängige Elemente werden beeinträchtigt."
+        "explanation": "Falsch herum: Abhängige Elemente werden beeinträchtigt."
       },
       {
         "id": "c",
@@ -3401,7 +3401,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'different qualification path, with different required fields and picklist stage values... all on the standard Lead object' ist das klassische Record-Type-Signal."
+      "'different qualification path, with different required fields and picklist stage values... all on the standard Lead object' ist das Record-Type-Signal."
     ],
     "germanExplanation": "Record Types ermöglichen unterschiedliche Geschäftsprozesse, Picklist-Werte und Layouts auf ein und demselben Standardobjekt wie Lead.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -3552,7 +3552,7 @@
         "id": "c",
         "text": "It only ever appears on the Opportunity object's page layout.",
         "correct": false,
-        "explanation": "Genau das Gegenteil einer Global Action – das beschreibt eine objektgebundene Quick Action."
+        "explanation": "Das Gegenteil einer Global Action, denn es beschreibt eine objektgebundene Quick Action."
       },
       {
         "id": "d",
@@ -3661,7 +3661,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically shows the total count... without any manual update or Flow' schließt Flow-basierte Lösungen aktiv aus und verweist auf das native Roll-Up Summary Field."
+      "'automatically shows the total count... without any manual update or Flow' schließt Flow-basierte Lösungen aus und verweist auf das native Roll-Up Summary Field."
     ],
     "germanExplanation": "Roll-Up Summary Fields mit der COUNT-Funktion sind die native, deklarative Lösung, um automatisch die Anzahl verwandter Kindobjekte bei Master-Detail-Beziehungen anzuzeigen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -3833,7 +3833,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'organizes its sales force by geographic region rather than by named account ownership' ist das klassische Territory-Management-Signal."
+      "'organizes its sales force by geographic region rather than by named account ownership' ist das Territory-Management-Signal."
     ],
     "germanExplanation": "Territory Management ordnet Datensatzzugriff auf Accounts/Opportunities gebietsbasiert statt ausschließlich über den Owner zu und passt sich an, wenn sich Zuständigkeiten ändern.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4049,7 +4049,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically be reassigned... without an agent having to notice and escalate it manually' ist das Kernsignal für eine Case Escalation Rule."
+      "'automatically be reassigned... without an agent having to notice and escalate it manually' ist das Signal für eine Case Escalation Rule."
     ],
     "germanExplanation": "Case Escalation Rules überwachen automatisch die Bearbeitungszeit offener Cases und lösen bei Fristüberschreitung definierte Aktionen wie eine Neuzuweisung aus.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4221,7 +4221,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically routed to the specific available agent who has the right skill set and current capacity' ist das Kernsignal für Omni-Channel-Routing."
+      "'automatically routed to the specific available agent who has the right skill set and current capacity' ist das Signal für Omni-Channel-Routing."
     ],
     "germanExplanation": "Omni-Channel verteilt eingehende Arbeit (Cases, Chats) automatisch an verfügbare Agenten basierend auf Skills und aktueller Kapazität, statt sie nur in einer statischen Queue bereitzustellen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4394,7 +4394,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'needs a reminder to send a follow-up... in three days' ist das klassische Signal für eine Task mit Fälligkeitsdatum."
+      "'needs a reminder to send a follow-up... in three days' ist das Signal für eine Task mit Fälligkeitsdatum."
     ],
     "germanExplanation": "Tasks sind das Standardwerkzeug für persönliche To-dos mit einem Fälligkeitsdatum, im Unterschied zu Events, die einen konkreten Termin abbilden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4480,7 +4480,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without giving that customer a full internal Salesforce license or access to any other records' schließt eine volle interne Lizenz aktiv aus."
+      "'without giving that customer a full internal Salesforce license or access to any other records' schließt eine volle interne Lizenz aus."
     ],
     "germanExplanation": "Chatter External Users ermöglichen es, externe Personen gezielt und stark eingeschränkt zu einzelnen Datensätzen einzuladen, ohne eine vollständige interne Lizenz zu vergeben.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4566,7 +4566,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'beyond just building one Lightning page' zeigt, dass eine reine Seite nicht reicht – es braucht die separate Formfaktor-Aktivierung."
+      "'beyond just building one Lightning page' zeigt, dass eine reine Seite nicht reicht; nötig ist die separate Formfaktor-Aktivierung."
     ],
     "germanExplanation": "Lightning Pages können getrennt für Phone- und Desktop-Formfaktoren aktiviert werden, sodass Nutzer je nach Gerät unterschiedliche, optimierte Layouts sehen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4609,7 +4609,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'freely view and modify every component after installing it, without depending on the original creator' schließt Managed Packages aktiv aus."
+      "'freely view and modify every component after installing it, without depending on the original creator' schließt Managed Packages aus."
     ],
     "germanExplanation": "Unmanaged Packages sind nach der Installation vollständig editierbar, im Gegensatz zu Managed Packages, die typischerweise für versionierte Anbieter-Updates gedacht sind.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4868,7 +4868,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'reduce data storage costs... without permanently deleting them' schließt Löschung aktiv aus und verweist auf Data Archival."
+      "'reduce data storage costs... without permanently deleting them' schließt Löschung aus und verweist auf Data Archival."
     ],
     "germanExplanation": "Data Archival verschiebt selten benötigte, alte Datensätze aus dem aktiven Speicher, ohne sie zu löschen, und reduziert so laufende Speicherkosten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4911,7 +4911,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'prevent sales reps from marking... if the Close Date field is set to a date in the past' ist das klassische Signal für eine Validation Rule."
+      "'prevent sales reps from marking... if the Close Date field is set to a date in the past' ist das Signal für eine Validation Rule."
     ],
     "germanExplanation": "Validation Rules verhindern das Speichern von Datensätzen, wenn definierte fachliche Bedingungen (hier: unplausible Kombination aus Stage und Datum) verletzt werden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -4932,7 +4932,7 @@
         "id": "b",
         "text": "Alert",
         "correct": false,
-        "explanation": "Zeigt nur eine Warnung an, verhindert das Speichern aber nicht – widerspricht 'completely prevent... with no exceptions'."
+        "explanation": "Zeigt nur eine Warnung an, verhindert das Speichern aber nicht. Das widerspricht 'completely prevent... with no exceptions'."
       },
       {
         "id": "a",
@@ -4954,7 +4954,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'completely prevent... from being saved... with no exceptions' schließt die Aktion 'Alert' aktiv aus und verweist auf 'Block'."
+      "'completely prevent... from being saved... with no exceptions' schließt die Aktion 'Alert' aus und verweist auf 'Block'."
     ],
     "germanExplanation": "Die Duplicate-Rule-Aktion 'Block' verhindert im Gegensatz zu 'Alert' das Speichern eines Datensatzes vollständig, wenn er als Duplikat erkannt wird.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5018,7 +5018,7 @@
         "id": "b",
         "text": "'Accounts with Opportunities' only.",
         "correct": false,
-        "explanation": "Würde Accounts ohne jegliche Opportunity aus dem Report ausschließen – widerspricht der Anforderung."
+        "explanation": "Würde Accounts ohne jegliche Opportunity aus dem Report ausschließen. Das widerspricht der Anforderung."
       },
       {
         "id": "c",
@@ -5126,7 +5126,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'two different report types that are not connected by a lookup or master-detail relationship' ist das klassische Signal für einen Joined Report."
+      "'two different report types that are not connected by a lookup or master-detail relationship' ist das Signal für einen Joined Report."
     ],
     "germanExplanation": "Joined Reports kombinieren mehrere, auch untereinander unverbundene Report-Typen als separate Datenblöcke innerhalb eines einzigen Reports.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5169,7 +5169,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'broken down both by Sales Rep (rows) and by Quarter (columns) at the same time' ist das klassische Matrix-Report-Signal."
+      "'broken down both by Sales Rep (rows) and by Quarter (columns) at the same time' ist das Matrix-Report-Signal."
     ],
     "germanExplanation": "Matrix Reports gruppieren gleichzeitig nach zwei Dimensionen (Zeilen und Spalten) und eignen sich für Kreuztabellen-Auswertungen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5302,7 +5302,7 @@
       "'which two' markiert eine Multiple-Select-Frage.",
       "'receive dashboard data automatically without manually opening it' verweist auf Scheduled Refresh (aktuelle Daten) und Subscribe (automatischer Versand)."
     ],
-    "germanExplanation": "Scheduled Refresh hält die Dashboard-Daten automatisch aktuell, während eine Dashboard-Subscription die Ergebnisse automatisch per E-Mail versendet – zusammen ermöglichen sie den Zugriff ohne manuelles Einloggen.",
+    "germanExplanation": "Scheduled Refresh hält die Dashboard-Daten automatisch aktuell, während eine Dashboard-Subscription die Ergebnisse automatisch per E-Mail versendet. Zusammen ermöglichen sie den Zugriff ohne manuelles Einloggen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -5327,7 +5327,7 @@
         "id": "b",
         "text": "An After-Save record-triggered Flow.",
         "correct": false,
-        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, da der Datensatz bereits committed wurde – weniger effizient für dieses Szenario."
+        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, da der Datensatz bereits committed wurde. Das ist weniger effizient für dieses Szenario."
       },
       {
         "id": "c",
@@ -5429,7 +5429,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without any screen shown to a user and without the Flow being tied to a record being saved' schließt Screen Flow und Record-Triggered Flow aktiv aus."
+      "'without any screen shown to a user and without the Flow being tied to a record being saved' schließt Screen Flow und Record-Triggered Flow aus."
     ],
     "germanExplanation": "Autolaunched Flows laufen ohne Bildschirm und ohne direkte Bindung an ein Speicherereignis und lassen sich gezielt von Apex, anderen Flows oder externen Integrationen aufrufen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5732,7 +5732,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'run entirely in the background, without ever displaying a screen' schließt Screen Flow aktiv aus."
+      "'run entirely in the background, without ever displaying a screen' schließt Screen Flow aus."
     ],
     "germanExplanation": "Record-Triggered Flow und Autolaunched Flow laufen beide ohne Bildschirm im Hintergrund, im Gegensatz zum Screen Flow, der für geführte Nutzereingaben gedacht ist.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -5846,7 +5846,7 @@
         "id": "a",
         "text": "No – a deterministic calculation like this is better handled by a Formula Field or Flow, not a generative AI agent.",
         "correct": true,
-        "explanation": "Generative KI ist für variable, sprachbasierte Aufgaben gedacht; exakte, deterministische Berechnungen gehören zu den klassischen deklarativen Werkzeugen wie Formula Field oder Flow."
+        "explanation": "Generative KI ist für variable, sprachbasierte Aufgaben gedacht; exakte, deterministische Berechnungen gehören zu den deklarativen Werkzeugen wie Formula Field oder Flow."
       },
       {
         "id": "c",
@@ -5865,7 +5865,7 @@
       "'exact... with no variation allowed' beschreibt eine deterministische Anforderung, für die generative KI ungeeignet ist.",
       "'is the appropriate tool for this specific calculation' verlangt eine Bewertung der Eignung von KI, nicht nur eine allgemeine Beschreibung."
     ],
-    "germanExplanation": "Für exakte, deterministische Berechnungen sind klassische deklarative Werkzeuge wie Formula Fields oder Flow geeignet; generative KI/Agentforce eignet sich eher für variable, sprachbasierte Aufgabenstellungen.",
+    "germanExplanation": "Für exakte, deterministische Berechnungen sind deklarative Werkzeuge wie Formula Fields oder Flow geeignet; generative KI/Agentforce eignet sich eher für variable, sprachbasierte Aufgabenstellungen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -6019,7 +6019,7 @@
         "id": "a",
         "text": "Yes – this is a well-suited use case, since it involves a high volume of repetitive, data-lookup-based questions that benefit from instant, 24/7 self-service.",
         "correct": true,
-        "explanation": "Genau für solche Szenarien – hohes Volumen, wiederkehrende Fragen, datenbasierte Antworten, permanente Verfügbarkeit – ist ein Agentforce-Agent ein passender Anwendungsfall."
+        "explanation": "Hohes Volumen, wiederkehrende Fragen, Antworten aus vorhandenen Daten und Verfügbarkeit rund um die Uhr sprechen für einen Agentforce-Agenten."
       },
       {
         "id": "c",
@@ -6193,7 +6193,7 @@
         "id": "b",
         "text": "Multi-Tenancy",
         "correct": false,
-        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen – ein Architekturdetail innerhalb des Cloud-Modells, nicht das allgemeine Konzept selbst."
+        "explanation": "Beschreibt, dass sich mehrere Kunden dieselbe Infrastruktur teilen. Das ist ein Architekturdetail innerhalb des Cloud-Modells, nicht das allgemeine Konzept selbst."
       },
       {
         "id": "c",
@@ -6540,7 +6540,7 @@
         "id": "b",
         "text": "A Salesforce Administrator",
         "correct": false,
-        "explanation": "Administratoren konfigurieren primär deklarativ, ohne Code zu schreiben – das schließt komplexe Code-Anforderungen aus."
+        "explanation": "Administratoren konfigurieren primär deklarativ, ohne Code zu schreiben; das schließt komplexe Code-Anforderungen aus."
       },
       {
         "id": "c",
@@ -6729,7 +6729,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'designed specifically for their type of organization, not general-purpose' schließt Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud) aktiv aus."
+      "'designed specifically for their type of organization, not general-purpose' schließt Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud) aus."
     ],
     "germanExplanation": "Agentforce Education (früher Education Cloud) und Agentforce Nonprofit (früher Nonprofit Cloud) sind branchenspezifische Salesforce-Produkte, im Gegensatz zu den branchenübergreifenden Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -6750,7 +6750,7 @@
         "id": "c",
         "text": "Earning a certification guarantees an immediate job offer.",
         "correct": false,
-        "explanation": "Eine unrealistische Absolutbehauptung – eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
+        "explanation": "Zu absolut: Eine Zertifizierung verbessert die Chancen, garantiert aber keine Jobzusage."
       },
       {
         "id": "a",
@@ -6773,7 +6773,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'guarantees' in Option c ist eine unrealistische Absolutformulierung und damit ein klassischer Distraktor."
+      "'guarantees an immediate job offer' verspricht zu viel. Solche absoluten Aussagen sind meistens falsch."
     ],
     "germanExplanation": "Zertifizierungen belegen geprüfte Fähigkeiten und können Maintenance erfordern, garantieren aber keine Jobzusage und setzen keinen Studienabschluss voraus.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -6923,7 +6923,7 @@
         "id": "b",
         "text": "A new custom object for German accounts.",
         "correct": false,
-        "explanation": "Unnötig aufwendig – es handelt sich um dieselben Account-Datensätze, nur gefiltert."
+        "explanation": "Unnötig aufwendig, denn es handelt sich um dieselben Account-Datensätze, nur gefiltert."
       },
       {
         "id": "c",
@@ -7117,7 +7117,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'one-click shortcut... from anywhere' ist das Kernsignal für die Favoriten-Funktion."
+      "'one-click shortcut... from anywhere' ist das Signal für die Favoriten-Funktion."
     ],
     "germanExplanation": "Favoriten (Stern-Symbol) speichern häufig genutzte Seiten für einen schnellen, direkten Zugriff von überall.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -7181,7 +7181,7 @@
         "id": "b",
         "text": "Create an entirely new custom object.",
         "correct": false,
-        "explanation": "Völlig unnötig – es handelt sich um dieselben Opportunity-Datensätze, nur anders dargestellt."
+        "explanation": "Unnötig, denn es handelt sich um dieselben Opportunity-Datensätze, nur anders dargestellt."
       },
       {
         "id": "a",
@@ -7333,7 +7333,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'without any special admin permissions... on their own' schließt Setup-Änderungen wie neue Felder oder organisationsweite Freigaben aktiv aus."
+      "'without any special admin permissions... on their own' schließt Setup-Änderungen wie neue Felder oder organisationsweite Freigaben aus."
     ],
     "germanExplanation": "Personal Settings und eigene List Views sind Nutzer-Selbstbedienung, während neue Felder oder OWD-Änderungen Admin-Rechte in Setup erfordern.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -7496,7 +7496,7 @@
         "id": "a",
         "text": "One Account can be related to many Contacts.",
         "correct": true,
-        "explanation": "Ein Account kann mit mehreren Contacts verknüpft sein – eine klassische 1-zu-viele-Beziehung."
+        "explanation": "Ein Account kann mit mehreren Contacts verknüpft sein, das ist eine 1-zu-viele-Beziehung."
       },
       {
         "id": "d",
@@ -7508,7 +7508,7 @@
     "signalWordAnalysis": [
       "'five different people who all work at that company' zeigt eine 1-zu-viele-Beziehung von Account zu Contact."
     ],
-    "germanExplanation": "Ein Account kann mit mehreren Contacts verknüpft sein – eine klassische 1-zu-viele-Beziehung.",
+    "germanExplanation": "Ein Account kann mit mehreren Contacts verknüpft sein, das ist eine 1-zu-viele-Beziehung.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
@@ -7527,7 +7527,7 @@
         "id": "b",
         "text": "Each deal requires a completely separate Account record.",
         "correct": false,
-        "explanation": "Unnötig – dieselbe Firma bleibt ein einziger Account, unabhängig von der Anzahl laufender Geschäfte."
+        "explanation": "Unnötig, denn dieselbe Firma bleibt ein einziger Account, unabhängig von der Anzahl laufender Geschäfte."
       },
       {
         "id": "c",
@@ -7592,7 +7592,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'details that don't fit any existing Salesforce object' schließt Standardobjekte aktiv aus und verweist auf ein Custom Object."
+      "'details that don't fit any existing Salesforce object' schließt Standardobjekte aus und verweist auf ein Custom Object."
     ],
     "germanExplanation": "Wenn kein Standardobjekt passt, ist ein Custom Object die richtige Lösung, um unternehmensspezifische Daten abzubilden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -8154,7 +8154,7 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'automatically changes the raw data' ist eine falsche Kausalbehauptung – Dashboards sind rein visuelle Darstellungen."
+      "'automatically changes the raw data' ist eine falsche Kausalbehauptung, denn Dashboards sind rein visuelle Darstellungen."
     ],
     "germanExplanation": "Dashboards visualisieren Report-Daten über mehrere Komponenten, verändern aber nie die zugrundeliegenden Datensätze und ersetzen Reports nicht, sondern bauen auf ihnen auf.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -8197,7 +8197,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'grouped by Sales Rep, with a subtotal... under each rep's name' ist das klassische Summary-Report-Signal."
+      "'grouped by Sales Rep, with a subtotal... under each rep's name' ist das Summary-Report-Signal."
     ],
     "germanExplanation": "Summary Reports gruppieren Datensätze entlang einer Dimension und zeigen Zwischensummen je Gruppe.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
@@ -8897,7 +8897,7 @@
       "Signalbegriffe: \"cannot see the Annual Revenue field on Account records or in reports\". Distraktoren: Page/Compact Layouts verbergen Felder nicht in Reports",
       "FLS wirkt plattformweit (Detailseite, Listen, Reports, API)."
     ],
-    "germanExplanation": "Field-Level Security (FLS) steuert die Sichtbarkeit eines Feldes in der gesamten Org – einschließlich Datensatzseiten, Listenansichten, Berichten und Suchergebnissen.",
+    "germanExplanation": "Field-Level Security (FLS) steuert die Sichtbarkeit eines Feldes in der gesamten Org, einschließlich Datensatzseiten, Listenansichten, Berichten und Suchergebnissen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Field-Level Security Overview."
   },
   {
