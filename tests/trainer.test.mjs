@@ -128,7 +128,7 @@ test("Prüfungsauswahl verwendet Exam-Gewichte und füllt den Filterpool auf", (
   assert.equal(new Set(smallPool.map(({ key }) => key)).size, 5);
 });
 
-test("Mini-Prüfung wählt Teilfragen nach Gewicht und liefert genau zehn Fragen", () => {
+test("Tempotraining wählt Teilfragen nach Gewicht und liefert genau zehn Fragen", () => {
   const passages = Array.from({ length: 8 }, (_, i) => ({
     contentType: "readingPassage",
     content: {
@@ -284,7 +284,7 @@ test("Tageseinheit reserviert Budget für neue Inhalte trotz vieler fälliger Pa
   assert.equal(onlyDue.length, 5);
 });
 
-test("Mini-Prüfung fächert mehrteilige Reading-Passagen vollständig auf", () => {
+test("Tempotraining fächert mehrteilige Reading-Passagen vollständig auf", () => {
   const pool = [
     {
       contentType: "readingPassage",

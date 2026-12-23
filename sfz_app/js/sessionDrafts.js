@@ -3,6 +3,19 @@ import { isCalendarDate, isOlderVersion } from "./utils.js";
 // Entwürfe bleiben lokal und werden getrennt vom abgeschlossenen Lernstand gespeichert.
 export const DAILY_DRAFT = "sfz_daily_session_v1";
 export const EXAM_DRAFT = "sfz_mini_exam_v1";
+export const FULL_EXAM_DRAFT = "sfz_full_exam_v1";
+
+/** Tempotraining und Vollprüfung überschreiben sich nicht gegenseitig. */
+export function examDraftKey(type) {
+  return type && type !== "mini" ? FULL_EXAM_DRAFT : EXAM_DRAFT;
+}
+
+/** Früher teilten sich beide Prüfungsarten einen Speicherplatz. Eine laufende Vollprüfung zieht um. */
+export function adoptLegacyFullExam() {
+  const saved = readDraft(EXAM_DRAFT);
+  if (!saved || examDraftKey(saved.type) !== FULL_EXAM_DRAFT || readDraft(FULL_EXAM_DRAFT)) return;
+  if (writeDraft(FULL_EXAM_DRAFT, saved)) writeDraft(EXAM_DRAFT, null);
+}
 
 export function readDraft(key) {
   try {
@@ -23,9 +36,7 @@ export function writeDraft(key, draft) {
 }
 
 export function clearSessionDrafts() {
-  const dailyCleared = writeDraft(DAILY_DRAFT, null);
-  const examCleared = writeDraft(EXAM_DRAFT, null);
-  return dailyCleared && examCleared;
+  return [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT].map((key) => writeDraft(key, null)).every(Boolean);
 }
 
 export function newSessionId() {

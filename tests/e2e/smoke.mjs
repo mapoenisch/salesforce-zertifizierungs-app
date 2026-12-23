@@ -1,5 +1,5 @@
 // tests/e2e/smoke.mjs — Browser-Smoke-Test der laufenden App (Playwright, Chromium).
-// Deckt den Pflichtpfad ab: Onboarding → Dashboard → Lerneinheit → Mini-Prüfung →
+// Deckt den Pflichtpfad ab: Onboarding → Dashboard → Lerneinheit → Tempotraining →
 // Vollprüfung → JSON-Export → JSON-Import. Läuft gegen einen eigenen lokalen Server auf Port 8123
 // oder mit E2E_URL gegen eine veröffentlichte Fassung.
 //
@@ -115,13 +115,13 @@ try {
   }));
   assert.ok(shift < 0.1, `Layout springt beim Laden (${shift.toFixed(2)})`);
 
-  // 4) Mini-Prüfung: alle Fragen beantworten und abgeben
+  // 4) Tempotraining: alle Fragen beantworten und abgeben
   await page.locator("#nav a.nav-link", { hasText: "Üben & Testen" }).click();
-  await page.waitForSelector("button:has-text('Mini-Prüfung starten')", { timeout: 15000 });
+  await page.waitForSelector("button:has-text('Tempotraining starten')", { timeout: 15000 });
   await page.waitForSelector(".tour-bubble");
   await page.keyboard.press("Escape"); // beendet das Tutorial für alle weiteren Ansichten
   assert.equal(await page.locator(".tour-layer").count(), 0, "Escape beendet das Tutorial nicht");
-  await page.locator("button:has-text('Mini-Prüfung starten')").click();
+  await page.locator("button:has-text('Tempotraining starten')").click();
   await page.waitForSelector(".exam-question", { timeout: 15000 });
 
   for (let step = 0; step < 25; step += 1) {
@@ -133,13 +133,13 @@ try {
     if (await nextBtn.isEnabled()) {
       await nextBtn.click();
     } else {
-      await page.locator("button:has-text('Abgeben')").click();
+      await page.locator(".exam-actions button:has-text('Abgeben')").click();
     }
     await page.waitForTimeout(200);
   }
   await page.waitForSelector("h1:has-text('ausgewertet'), h1:has-text('Zeit abgelaufen')", { timeout: 15000 });
   const resultText = await page.locator("#app").textContent();
-  assert.match(resultText, /\d+ von \d+/, "Mini-Prüfung zeigt kein Ergebnis");
+  assert.match(resultText, /\d+ von \d+/, "Tempotraining zeigt kein Ergebnis");
 
   // 4b) Vollprüfung: offizieller Umfang, Fortsetzen nach Reload, Abgabe mit offenen Fragen
   await page.locator("button:has-text('Zur Übungsauswahl')").click();
@@ -150,12 +150,19 @@ try {
   assert.doesNotMatch(await page.locator(".exam-run").textContent(), /Wertung|gewertet/, "Ungewertete Fragen sind während der Prüfung erkennbar");
   await page.locator(".exam-question .fall-option").first().click();
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForSelector("h2:has-text('Laufende Vollprüfung Foundations gefunden')", { timeout: 15000 });
+  await page.waitForSelector("h2:has-text('Unterbrochen: Vollprüfung Foundations')", { timeout: 15000 });
   assert.ok(await page.locator("button:has-text('Foundations starten')").isDisabled(), "Zweite Prüfung lässt sich parallel starten");
-  await page.locator("button:has-text('Prüfung fortsetzen')").click();
+  // Ein Tempotraining dazwischen lässt die laufende Vollprüfung unberührt.
+  await page.locator("button:has-text('Tempotraining starten')").click();
+  await page.locator(".exam-question .fall-option").first().click();
+  await page.locator(".exam-actions button:has-text('Abgeben')").click();
+  await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
+  await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')", { timeout: 15000 });
+  await page.locator("button:has-text('Zur Übungsauswahl')").click();
+  await page.locator("button:has-text('Vollprüfung Foundations fortsetzen')").click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
   assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 45 beantwortet/, "Antwort ging beim Neuladen verloren");
-  await page.locator("button:has-text('Abgeben')").click();
+  await page.locator(".exam-actions button:has-text('Abgeben')").click();
   assert.match(await page.locator("dialog[open] .primary-btn").textContent(), /Weiterprüfen/,
     "Bei offenen Fragen muss Weiterprüfen der betonte Knopf sein");
   await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
@@ -173,20 +180,20 @@ try {
   await page.locator(".exam-question .fall-option").first().click();
   await page.locator("button:has-text('Unterbrechen')").click();
   await page.locator("dialog[open] button", { hasText: "Unterbrechen" }).click();
-  await page.waitForSelector("button:has-text('Prüfung fortsetzen')");
+  await page.waitForSelector("button:has-text('Vollprüfung Foundations fortsetzen')");
   await page.evaluate(() => {
-    const draft = JSON.parse(localStorage.getItem("sfz_mini_exam_v1"));
+    const draft = JSON.parse(localStorage.getItem("sfz_full_exam_v1"));
     // Die letzte gewertete Frage, damit sich das Ergebnis auf 39 verkürzt.
     const index = draft.examKeys.findLastIndex((key) => !draft.unscoredKeys.includes(key));
     draft.examKeys[index] = "entfernte-frage";
-    localStorage.setItem("sfz_mini_exam_v1", JSON.stringify(draft));
+    localStorage.setItem("sfz_full_exam_v1", JSON.stringify(draft));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await page.locator("button:has-text('Prüfung fortsetzen')").click();
+  await page.locator("button:has-text('Vollprüfung Foundations fortsetzen')").click();
   await page.waitForSelector("text=/Überarbeitete Fragen seit dem Start: 1\\. .* übrigen 44/");
   assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 44 beantwortet/,
     "Eine entfernte Frage verwirft die übrigen Antworten");
-  await page.locator("button:has-text('Abgeben')").click();
+  await page.locator(".exam-actions button:has-text('Abgeben')").click();
   await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
   await page.waitForSelector("text=/[01] von 39/");
 
@@ -220,7 +227,7 @@ try {
     "Fortschritt zeigt nach Import und Reload keine beantworteten Aufgaben");
 
   assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);
-  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Mini-Prüfung, Vollprüfung, Export, Import und Persistenz laufen.");
+  console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Tempotraining, Vollprüfung, Export, Import und Persistenz laufen.");
 } finally {
   if (browser) await browser.close();
   server?.kill();

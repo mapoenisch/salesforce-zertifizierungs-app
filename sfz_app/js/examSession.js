@@ -1,5 +1,5 @@
 // examSession.js — DOM-freie Logik für Auswahl, Aufteilung und Bewertung von Prüfungsaufgaben.
-// Wird von Mini- und Vollprüfung (views/quiz.js) genutzt und ist unabhängig testbar.
+// Wird von Tempotraining und Vollprüfung (views/quiz.js) genutzt und ist unabhängig testbar.
 
 import { isOlderVersion, shuffle } from "./utils.js";
 
@@ -14,14 +14,14 @@ const FULL_EXAM_LABELS = {
 /**
  * Liefert Umfang, Zeit und Bestehensgrenze eines Prüfungstyps. Die Vollprüfung nutzt die
  * offiziellen Werte aus data/exams.json. Entwürfe ohne Typ stammen aus der Zeit vor der
- * Vollprüfung und sind Mini-Prüfungen.
+ * Vollprüfung und gehören zum Tempotraining.
  */
 export function examConfig(type, exams) {
   if (Object.hasOwn(FULL_EXAM_LABELS, type) && exams?.[type]) {
     const { questions, unscoredQuestions = 0, minutes, passing } = exams[type];
     return { type, label: FULL_EXAM_LABELS[type], count: questions, unscored: unscoredQuestions, seconds: minutes * 60, passing };
   }
-  return { type: "mini", label: "Mini-Prüfung", count: MINI_EXAM_COUNT, unscored: 0, seconds: MINI_EXAM_SECONDS, passing: null };
+  return { type: "mini", label: "Tempotraining", count: MINI_EXAM_COUNT, unscored: 0, seconds: MINI_EXAM_SECONDS, passing: null };
 }
 
 /** Alle prüfbaren Inhalte einer Zertifizierung, unabhängig von den Übungsfiltern. */

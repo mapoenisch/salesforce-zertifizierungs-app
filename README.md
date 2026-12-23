@@ -27,7 +27,7 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 - **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
 - **Heute:** zeigt, was ansteht und ob du im Zwölf-Wochen-Plan liegst.
 - **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
-- **Üben & Testen:** freies Üben mit Filtern, Mini-Prüfung (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
+- **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
 - **Glossar:** 240 Fachbegriffe mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
@@ -51,11 +51,14 @@ Zu den 107 Lesetexten gehören 127 Teilfragen.
 
 | | Foundations | Administrator |
 |---|---:|---:|
-| Fragen | 40 | 60 |
+| Gewertete Fragen | 40 | 60 |
+| Fragen ohne Wertung | 5 | 5 |
 | Zeit | 70 Minuten | 105 Minuten |
 | Bestehensgrenze | 62 % | 68 % |
 
-Die Fragen verteilen sich nach den offiziellen Themengewichten:
+Welche Fragen ohne Wertung mitlaufen, zeigt die App wie in der echten Prüfung nicht an. Erst das Ergebnis kennzeichnet sie. Ein Tempotraining zwischendurch lässt eine unterbrochene Vollprüfung unberührt.
+
+Die gewerteten Fragen verteilen sich nach den offiziellen Themengewichten:
 
 - **Foundations:** Salesforce Ecosystem 32 %, Navigation 28 %, Data Model 25 %, Reports & Dashboards 15 %
 - **Administrator:** Data and Analytics Management 17 %, Configuration and Setup 15 %, Object Manager and Lightning App Builder 15 %, Automation 15 %, Sales and Marketing Applications 10 %, Service and Support Applications 10 %, Productivity and Collaboration 10 %, Agentforce 8 %
@@ -112,7 +115,7 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 npm test
 ```
 
-**Browser-Test** (Tutorial, Lerneinheit, Mini-Prüfung, Vollprüfung, Export und Import), einmalig vorbereiten:
+**Browser-Test** (Tutorial, Lerneinheit, Tempotraining, Vollprüfung, Export und Import), einmalig vorbereiten:
 
 ```bash
 npm install

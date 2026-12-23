@@ -36,7 +36,7 @@ export const tourSteps = {
     {
       target: '#nav a[href="#/quiz"]',
       title: "Üben & Testen",
-      text: "Hier übst du einzelne Themen, machst eine Mini-Prüfung oder eine Vollprüfung mit echter Fragenzahl und Zeit."
+      text: "Hier übst du einzelne Themen, trainierst dein Tempo oder machst eine Vollprüfung mit echter Fragenzahl und Zeit."
     },
     {
       target: '#nav a[href="#/glossary"]',
@@ -94,8 +94,8 @@ export const tourSteps = {
     },
     {
       target: '[aria-labelledby="mode-exam-title"] .secondary-btn',
-      title: "Mini-Prüfung",
-      text: "Zehn Fragen in zehn Minuten, auf Englisch. Die Auflösung siehst du erst am Ende."
+      title: "Tempotraining",
+      text: "Zehn englische Fragen in zehn Minuten, also schneller als in der echten Prüfung. Die Auflösung siehst du erst am Ende."
     },
     {
       target: '[aria-labelledby="mode-full-title"] .secondary-btn',

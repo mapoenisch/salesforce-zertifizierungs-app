@@ -35,7 +35,7 @@ test("Vollprüfung übernimmt Umfang, Zeit und Bestehensgrenze aus den offiziell
   assert.equal(administrator.passing, 68);
 });
 
-test("fehlender oder unbekannter Prüfungstyp bleibt eine Mini-Prüfung", () => {
+test("fehlender oder unbekannter Prüfungstyp ist ein Tempotraining", () => {
   for (const type of [undefined, "mini", "unbekannt", "toString"]) {
     const config = examConfig(type, exams);
     assert.equal(config.type, "mini");
