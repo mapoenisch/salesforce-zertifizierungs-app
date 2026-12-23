@@ -652,7 +652,8 @@
             "explanation": "Trailhead ist die kostenlose, offizielle Lernplattform mit Trails, die gezielt auf bestimmte Rollen wie Administrator vorbereiten."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Auf welche Ressource bezieht sich der Mentor höchstwahrscheinlich?"
       }
     ],
     "signalWordAnalysis": [
@@ -668,7 +669,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Ein Student möchte eine Karriere im Salesforce-Ökosystem beginnen. Er hat keine Programmiererfahrung, löst aber gern geschäftliche Probleme, richtet Prozesse ein und hilft Teams, effizienter zu arbeiten. Ein Mentor erklärt ihm, dass es einen bekannten, kostenlosen, offiziellen Lernweg gibt, um vor einer Bewerbung die passenden Fähigkeiten aufzubauen."
   },
   {
     "id": "read-fnd-002",
@@ -710,7 +712,8 @@
             "explanation": "Weder Dashboard noch Report sind für diese beiden Aufgaben zuständig."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Paar ordnet beide Anforderungen dem richtigen Bereich zu?"
       }
     ],
     "signalWordAnalysis": [
@@ -726,7 +729,8 @@
       "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "personal-settings-and-list-views"
+    "topicKey": "personal-settings-and-list-views",
+    "scenarioDe": "Ein neuer Vertriebsmitarbeiter bei Universal Containers ist unsicher, wo er die Liste seiner offenen Opportunities für diese Woche findet und separat davon, wo er die Sprache seiner eigenen Benutzeroberfläche ändern kann."
   },
   {
     "id": "read-fnd-003",
@@ -825,7 +829,8 @@
             "explanation": "Wechselt zwischen Apps, zeigt keine Datenübersicht."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Manager für diese wöchentliche Prüfung nutzen?"
       }
     ],
     "signalWordAnalysis": [
@@ -838,7 +843,8 @@
       "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "dashboards-basics"
+    "topicKey": "dashboards-basics",
+    "scenarioDe": "Ein Regionalmanager möchte jeden Montagmorgen anhand eines einfachen visuellen Diagramms prüfen, wie viele Opportunities sich aktuell in welcher Verkaufsphase befinden, statt lange Listen einzelner Datensätze durchzuscrollen."
   },
   {
     "id": "read-fnd-005",
@@ -880,7 +886,8 @@
             "explanation": "Administratoren konfigurieren die Plattform primär deklarativ ('Point-and-Click'), z. B. über Object Manager, Flow oder Setup."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welcher Begriff beschreibt Kolleginnen und Kollegen, die Salesforce hauptsächlich per Klick und ohne eigenen Code konfigurieren?"
       }
     ],
     "signalWordAnalysis": [
@@ -896,7 +903,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Maria hat gerade bei Universal Containers angefangen. Ihr Vorgesetzter erklärt ihr, dass einige Kolleginnen und Kollegen Salesforce hauptsächlich per Klick und integrierten Werkzeugen konfigurieren, während andere eigenen Code wie Apex schreiben, um die Plattform über die reine Klick-Konfiguration hinaus zu erweitern."
   },
   {
     "id": "read-fnd-006",
@@ -938,7 +946,8 @@
             "explanation": "Für die Suche nach einem einzelnen bekannten Datensatz ist ein Report unnötig komplex."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was ist der schnellste Weg, den Datensatz zu finden?"
       }
     ],
     "signalWordAnalysis": [
@@ -951,7 +960,8 @@
       "edition": "Lightning Experience, All editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "global-search"
+    "topicKey": "global-search",
+    "scenarioDe": "Ein neuer Benutzer möchte schnell einen bestimmten Contact-Datensatz über den Namen finden, weiß aber nicht, in welcher App oder Objektliste der Datensatz liegt."
   },
   {
     "id": "read-adm-012",
@@ -1517,7 +1527,8 @@
             "explanation": "Trailhead ist genau diese kostenlose, offizielle Lernplattform mit Modulen, Badges und praktischen Übungen."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wie heißt diese Lernplattform?"
       }
     ],
     "signalWordAnalysis": [
@@ -1533,7 +1544,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Ein Student recherchiert Karrierewege und erfährt, dass Salesforce kostenlose Online-Kurse im eigenen Tempo mit praktischen Übungen, Badges und Punkten anbietet, mit denen sich reale, nachweisbare Fähigkeiten aufbauen lassen."
   },
   {
     "id": "read-fnd-010",
@@ -1575,7 +1587,8 @@
             "explanation": "Bietet Schnellzugriff auf Werkzeuge, aber keinen App-Wechsel oder automatischen Verlauf."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welche Kombination von Werkzeugen deckt beide Anforderungen ab?"
       }
     ],
     "signalWordAnalysis": [
@@ -1592,7 +1605,8 @@
       "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "app-launcher"
+    "topicKey": "app-launcher",
+    "scenarioDe": "Ein neuer Benutzer muss häufig schnell zwischen der Sales-App und der Service-App wechseln und möchte außerdem Datensätze sehen, die er gestern geöffnet hat, ohne erneut danach zu suchen."
   },
   {
     "id": "read-fnd-011",
@@ -1634,7 +1648,8 @@
             "explanation": "Ist für Support-Anfragen bestehender Kunden gedacht, nicht für neue Interessenten."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Standardobjekt sollte der Mitarbeiter nutzen, um dieses Interesse zu erfassen?"
       }
     ],
     "signalWordAnalysis": [
@@ -1647,7 +1662,8 @@
       "edition": "Salesforce Classic and Lightning Experience, Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "leads"
+    "topicKey": "leads",
+    "scenarioDe": "Ein Vertriebsmitarbeiter hat eine Anfrage von einer Person erhalten, deren Unternehmen noch nie Kunde war. Diese Person wurde noch nicht als ernsthafter Kaufinteressent qualifiziert, sodass noch kein Firmen- oder Kontaktdatensatz für sie existiert."
   },
   {
     "id": "read-adm-020",
@@ -3915,7 +3931,8 @@
             "explanation": "AgentExchange (früher AppExchange) ist Salesforces Marktplatz für vorgefertigte, speziell für die Plattform gebaute Apps und Lösungen wie E-Signatur-Tools."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wo sollte der Kollege zuerst nach einer solchen fertigen Lösung suchen?"
       }
     ],
     "signalWordAnalysis": [
@@ -3929,7 +3946,8 @@
       "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange-solutions/discover-appexchange-solutions",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Universal Containers benötigt eine Möglichkeit, elektronische Signaturen auf Verkaufsverträgen einzuholen. Eine Eigenentwicklung würde Monate dauern. Ein Kollege schlägt vor zu prüfen, ob es bereits eine fertige, speziell für Salesforce entwickelte Lösung gibt, die das Unternehmen einfach installieren und konfigurieren kann, statt neuen Code zu schreiben."
   },
   {
     "id": "read-fnd-014",
@@ -3971,7 +3989,8 @@
             "explanation": "Releases werden zentral nach festem Zeitplan für alle Instanzen ausgerollt und können nicht einzeln übersprungen werden."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator tun, um kommende Änderungen zu bewerten, bevor sie den Arbeitsalltag betreffen?"
       }
     ],
     "signalWordAnalysis": [
@@ -3988,7 +4007,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Der Administrator von Universal Containers bemerkt, dass Salesforce mehrmals pro Jahr automatisch neue Funktionen und Updates nach einem festen, weit im Voraus angekündigten Zeitplan einspielt. Bevor diese Updates die Produktivumgebung erreichen, mit der die Mitarbeitenden täglich arbeiten, möchte der Administrator gefahrlos prüfen, wie sich die Änderungen auf bestehende Konfigurationen auswirken."
   },
   {
     "id": "read-fnd-015",
@@ -4030,7 +4050,8 @@
             "explanation": "Ein Report zeigt Org-eigene Daten, keinen plattformweiten Systemstatus."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welche Ressource sollte der Administrator zuerst prüfen, um diese Frage zu klären?"
       }
     ],
     "signalWordAnalysis": [
@@ -4047,7 +4068,8 @@
       ],
       "edition": "Salesforce Classic (not available in all orgs), All Editions",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Mitarbeitende bei Universal Containers können sich plötzlich nicht mehr bei Salesforce anmelden, und mehrere Kolleginnen und Kollegen aus verschiedenen Abteilungen melden gleichzeitig genau dasselbe Problem. Bevor der Administrator den internen Helpdesk kontaktiert, möchte er schnell herausfinden, ob es sich um eine bekannte, größere Störung handelt, die viele Salesforce-Kunden betrifft, oder um ein spezifisches Problem im eigenen Unternehmen."
   },
   {
     "id": "read-fnd-016",
@@ -4089,7 +4111,8 @@
             "explanation": "Agentforce Commerce (früher Commerce Cloud) betrifft E-Commerce-Erlebnisse, nicht Case-Management im Support."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Salesforce-Produkt passt am besten zu den hier beschriebenen Anforderungen des Support-Teams?"
       }
     ],
     "signalWordAnalysis": [
@@ -4106,7 +4129,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Universal Containers möchte seinen Support-Mitarbeitenden eine eigene Suite von Werkzeugen für das Bearbeiten von Cases, Live-Chat-Gesprächen und einer Self-Service-Wissensdatenbank bereitstellen – getrennt von den Werkzeugen, die der Vertrieb für Deals und Pipelines nutzt. Das Unternehmen entscheidet gerade, welcher Teil der Salesforce-Produktfamilie am besten zu diesem Bedarf passt."
   },
   {
     "id": "read-fnd-017",
@@ -4148,7 +4172,8 @@
             "explanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über Foren, Events und lokale User Groups zum gegenseitigen Lernen und Netzwerken."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wem sollte die Administratorin beitreten, um all diese Ziele zu erreichen?"
       }
     ],
     "signalWordAnalysis": [
@@ -4161,7 +4186,8 @@
       "url": "https://trailhead.salesforce.com/trailblazercommunity",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Eine frisch zertifizierte Administratorin möchte weiter von erfahrenen Salesforce-Fachleuten lernen, bei kniffligen Fragen aus echten Projekten um Rat fragen und andere Trailblazer in ihrer eigenen Stadt bei persönlichen Treffen kennenlernen."
   },
   {
     "id": "read-fnd-018",
@@ -4203,7 +4229,8 @@
             "explanation": "Widerspricht dem beschriebenen Szenario, in dem die Koordinatorin selbst konfiguriert."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was veranschaulicht dieses Szenario über die Salesforce-Plattform am besten?"
       }
     ],
     "signalWordAnalysis": [
@@ -4216,7 +4243,8 @@
       "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Eine Marketingkoordinatorin bei Universal Containers, die noch nie eine Zeile Code geschrieben hat, möchte einen einfachen Genehmigungsprozess für neue Kampagnenbudget-Anfragen erstellen – komplett über Point-and-Click-Werkzeuge in Salesforce, ohne wochenlang auf die IT-Abteilung warten zu müssen."
   },
   {
     "id": "read-fnd-019",
@@ -4258,7 +4286,8 @@
             "explanation": "Das Installieren von Apps hat keinen Bezug zum formalen Kompetenznachweis."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte Maria anstreben, um diesen formalen, von Arbeitgebern anerkannten Nachweis ihrer Fähigkeiten zu erhalten?"
       }
     ],
     "signalWordAnalysis": [
@@ -4274,7 +4303,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "scenarioDe": "Nachdem Maria mehrere Trailhead-Module komplett im Selbststudium abgeschlossen hat, möchte sie einen formalen, offiziellen Nachweis ihrer Salesforce-Kenntnisse, den Arbeitgeber anerkennen und dem sie bei Bewerbungen auf Administrator-Stellen vertrauen."
   },
   {
     "id": "read-fnd-020",
@@ -4316,7 +4346,8 @@
             "explanation": "Profile steuern Berechtigungen, nicht den persönlichen Schnellzugriff auf Seiten."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Mit welcher Funktion erreicht der Mitarbeiter genau diese Seite künftig mit einem Klick?"
       }
     ],
     "signalWordAnalysis": [
@@ -4329,7 +4360,8 @@
       "edition": "Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "favorites"
+    "topicKey": "favorites",
+    "scenarioDe": "Ein Vertriebsmitarbeiter öffnet fast jeden Tag dieselbe gefilterte Liste von 'This Quarter's Opportunities' und ist es leid, jedes Mal erst durch mehrere Menüs zu klicken, um dorthin zu gelangen."
   },
   {
     "id": "read-fnd-021",
@@ -4371,7 +4403,8 @@
             "explanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen, Genehmigungsanfragen und andere Ereignisse in Echtzeit an."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wo kann der Mitarbeiter diese Echtzeit-Benachrichtigungen sehen?"
       }
     ],
     "signalWordAnalysis": [
@@ -4387,7 +4420,8 @@
       "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "notifications"
+    "topicKey": "notifications",
+    "scenarioDe": "Ein Support-Mitarbeiter möchte direkt in Salesforce sofort erfahren, sobald ihn jemand in einem Chatter-Beitrag erwähnt oder eine Genehmigungsanfrage seine Aufmerksamkeit erfordert, ohne ständig Seiten manuell neu laden zu müssen."
   },
   {
     "id": "read-fnd-022",
@@ -4429,7 +4463,8 @@
             "explanation": "Suchergebnisse sind keine gruppierte, bearbeitbare Ansicht nach Stage."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Zu welcher Darstellung der Listenansicht sollte der Manager wechseln?"
       }
     ],
     "signalWordAnalysis": [
@@ -4442,7 +4477,8 @@
       "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "kanban-view"
+    "topicKey": "kanban-view",
+    "scenarioDe": "Ein Vertriebsleiter möchte alle offenen Opportunities visuell nach Verkaufsphase geordnet sehen und einen Deal direkt auf dem Bildschirm von einer Phase in die nächste ziehen, statt jeden Datensatz einzeln öffnen zu müssen, um nur das Feld Stage zu ändern."
   },
   {
     "id": "read-fnd-023",
@@ -4484,7 +4520,8 @@
             "explanation": "Reports sind eigenständige, konfigurierbare Datenzusammenfassungen, keine automatischen Abschnitte auf einer Detailseite."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wie heißen diese Abschnitte auf der Datensatzseite?"
       }
     ],
     "signalWordAnalysis": [
@@ -4500,7 +4537,8 @@
       "edition": "Lightning Experience, All editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "related-lists"
+    "topicKey": "related-lists",
+    "scenarioDe": "Beim Betrachten eines Account-Datensatzes bemerkt ein Benutzer weiter unten auf der Seite mehrere Abschnitte, in denen die mit diesem Account verknüpften Contacts, Opportunities und Cases aufgelistet sind, ohne für jeden davon eine eigene Suche starten zu müssen."
   },
   {
     "id": "read-fnd-024",
@@ -4542,7 +4580,8 @@
             "explanation": "Der Stern speichert nur persönliche Lesezeichen, keine Systemkonfiguration."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Symbol führt in den Bereich für die Systemkonfiguration?"
       }
     ],
     "signalWordAnalysis": [
@@ -4558,7 +4597,8 @@
       "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-navigation"
+    "topicKey": "setup-navigation",
+    "scenarioDe": "Ein Benutzer möchte klar zwischen dem Bereich unterscheiden, in dem er seine tägliche Vertriebsarbeit erledigt – etwa Opportunities ansehen –, und dem separaten Bereich, den ein Administrator nutzt, um Systemkonfigurationen zu ändern, z. B. neue Felder auf einem Objekt anzulegen."
   },
   {
     "id": "read-fnd-025",
@@ -4600,7 +4640,8 @@
             "explanation": "Der 'New'-Button auf einer Objekt-Listenansicht öffnet direkt eine leere Eingabemaske zum Anlegen eines neuen Datensatzes des jeweiligen Objekts."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Worauf sollte der Mitarbeiter klicken, um den Datensatz direkt dort anzulegen?"
       }
     ],
     "signalWordAnalysis": [
@@ -4613,7 +4654,8 @@
       "edition": "Lightning Experience, All Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views"
+    "topicKey": "list-views",
+    "scenarioDe": "Ein Vertriebsmitarbeiter hat gerade ein Telefonat mit einem ganz neuen Interessenten beendet und möchte schnell einen neuen Lead-Datensatz anlegen, während er sich noch in der Listenansicht des Lead-Objekts befindet, ohne erst durch mehrere andere Bildschirme zu navigieren."
   },
   {
     "id": "read-fnd-026",
@@ -4655,7 +4697,8 @@
             "explanation": "Ein wöchentlich verschickter Report ermöglicht keine Echtzeitaktualisierung zwischen Kundenterminen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was ermöglicht es dem Mitarbeiter, all das unterwegs ohne Computer zu erledigen?"
       }
     ],
     "signalWordAnalysis": [
@@ -4671,7 +4714,8 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-mobile-app"
+    "topicKey": "salesforce-mobile-app",
+    "scenarioDe": "Ein Außendienstmitarbeiter besucht den ganzen Tag Kunden und sitzt nur selten an einem Desktop-Computer. Zwischen den Kundenterminen muss er dennoch Opportunity-Details aktualisieren, eine kurze Gesprächsnotiz erfassen und seinen Zeitplan für den nächsten Termin prüfen."
   },
   {
     "id": "read-fnd-027",
@@ -4713,7 +4757,8 @@
             "explanation": "Widerspricht dem beschriebenen klaren Zusammenhang zwischen Account und Opportunity."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welche Art von Beziehung beschreibt dies zwischen Account und Opportunity?"
       }
     ],
     "signalWordAnalysis": [
@@ -4729,7 +4774,8 @@
       "edition": "Lightning Experience and Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "opportunities"
+    "topicKey": "opportunities",
+    "scenarioDe": "Bei Universal Containers kann ein Account – etwa ein großes Kundenunternehmen – im Laufe der Zeit viele verschiedene Opportunities haben, aber jede einzelne Opportunity gehört zu genau einem bestimmten Account."
   },
   {
     "id": "read-fnd-028",
@@ -4771,7 +4817,8 @@
             "explanation": "Profile steuern Berechtigungen, keine Geschäftsdaten wie Verleihvorgänge."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator erstellen, um diese speziellen Geschäftsdaten zu speichern?"
       }
     ],
     "signalWordAnalysis": [
@@ -4784,7 +4831,8 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "custom-objects"
+    "topicKey": "custom-objects",
+    "scenarioDe": "Universal Containers möchte Gerätevermietungen samt Start- und Enddatum sowie der Information, welcher Kunde welches Gerät gemietet hat, erfassen. Keines der Standardobjekte wie Account, Contact oder Opportunity ist jedoch dafür ausgelegt, solche Daten zu speichern."
   },
   {
     "id": "read-fnd-029",
@@ -4826,7 +4874,8 @@
             "explanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welcher Feldtyp passt am besten zu dieser Anforderung?"
       }
     ],
     "signalWordAnalysis": [
@@ -4839,7 +4888,8 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "picklists"
+    "topicKey": "picklists",
+    "scenarioDe": "Ein Administrator fügt dem Opportunity-Objekt ein neues Feld hinzu, um den aktuellen Deal-Status aus einer festen, vordefinierten Liste wie 'Prospecting', 'Negotiation' und 'Closed Won' auszuwählen, sodass Benutzer nichts anderes eintippen können."
   },
   {
     "id": "read-fnd-030",
@@ -4881,7 +4931,8 @@
             "explanation": "Eine einzelne Master-Detail-Beziehung bildet nur eine Richtung ab und kann keine Viele-zu-viele-Beziehung darstellen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welcher Datenmodell-Ansatz ist nötig, um diese Beziehung korrekt abzubilden?"
       }
     ],
     "signalWordAnalysis": [
@@ -4894,7 +4945,8 @@
       "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "junction-object"
+    "topicKey": "junction-object",
+    "scenarioDe": "Universal Containers möchte erfassen, welche Contacts an welchen Schulungen teilgenommen haben. Dabei gilt, dass ein Contact viele Schulungen besuchen kann und an einer Schulung viele verschiedene Contacts teilnehmen können."
   },
   {
     "id": "read-fnd-031",
@@ -4996,7 +5048,8 @@
             "explanation": "Global Search findet einzelne Datensätze, keine Objektdefinitionen und Beziehungen."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wohin sollte der Administrator gehen, um dies zu sehen?"
       }
     ],
     "signalWordAnalysis": [
@@ -5009,7 +5062,8 @@
       "edition": "Lightning Experience, All editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "object-manager-and-setup"
+    "topicKey": "object-manager-and-setup",
+    "scenarioDe": "Ein neuer Administrator möchte eine vollständige Liste aller Standard- und Custom Objects in der Org samt der jeweils definierten Felder, Page Layouts und Beziehungen an einer einzigen, zentralen Stelle sehen."
   },
   {
     "id": "read-fnd-033",
@@ -5051,7 +5105,8 @@
             "explanation": "Summary Reports gruppieren Datensätze nach einem oder mehreren Feldern und zeigen Zwischensummen je Gruppe, im Gegensatz zu ungruppierten Tabular Reports."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Berichtsformat liefert diese gruppierte Ansicht mit Zwischensummen?"
       }
     ],
     "signalWordAnalysis": [
@@ -5064,7 +5119,8 @@
       "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-formats"
+    "topicKey": "report-formats",
+    "scenarioDe": "Ein Vertriebsleiter möchte sehen, wie viele Opportunities sich in jeder Verkaufsphase befinden – mit Zwischensummen für jede Phase statt einer langen flachen Liste jeder einzelnen Opportunity ohne jede Gruppierung."
   },
   {
     "id": "read-fnd-034",
@@ -5168,7 +5224,8 @@
             "explanation": "Tabular Reports lassen sich problemlos speichern; das ist nicht das beschriebene Problem."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was ist am wahrscheinlichsten der Grund für diese Einschränkung?"
       }
     ],
     "signalWordAnalysis": [
@@ -5181,7 +5238,8 @@
       "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-charts"
+    "topicKey": "report-charts",
+    "scenarioDe": "Ein Administrator hat einen einfachen Tabular Report erstellt, der jede Opportunity völlig ohne Gruppierung auflistet, und anschließend versucht, ein Diagramm auf Basis dieses Berichts zu einem Dashboard hinzuzufügen. Dabei stellte er fest, dass die Option für bestimmte Diagrammtypen nicht verfügbar war."
   },
   {
     "id": "read-adm-exp-a1",
