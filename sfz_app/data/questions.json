@@ -90,7 +90,16 @@
       "'even though the report criteria look correct' lenkt bewusst weg von einem Filterfehler hin zu Sichtbarkeit."
     ],
     "germanExplanation": "Die Sichtbarkeit von Reports folgt immer dem Sharing-Modell (OWD, Role Hierarchy, Sharing Rules) des ausführenden Nutzers.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "data-visibility",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-003",
@@ -1726,7 +1735,13 @@
       "'automatically every Monday at 7 AM, without manually running it' ist das klare Signal für eine geplante Report Subscription."
     ],
     "germanExplanation": "Report Subscriptions automatisieren den regelmäßigen E-Mail-Versand eines Reports nach Zeitplan.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "report-subscriptions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Group, Platform, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-022",
@@ -2155,10 +2170,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'organized separately... sharing settings that let only the finance team view it' verweist auf einen eigenen Dashboard Folder."
+      "'organized separately from other dashboards' und 'sharing settings that let only the finance team view it' verweisen auf einen eigenen Dashboard Folder."
     ],
     "germanExplanation": "Dashboard Folders sind das Standardwerkzeug, um Dashboards zu organisieren und gezielt freizugeben.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "report-and-dashboard-folders",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.access_dashboard_folders.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-031",
@@ -2198,10 +2222,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'grouped by Stage, with subtotals... but not... a second dimension' schließt Matrix aus und verweist auf Summary."
+      "'grouped by Stage, with subtotals for each stage' und 'not grouped by any second dimension' schließen Matrix aus und verweisen auf Summary."
     ],
     "germanExplanation": "Summary Reports sind die Standardwahl für Gruppierung entlang einer Dimension mit Zwischensummen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "report-formats",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-032",
@@ -5216,10 +5246,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'250,000 new Contact records... run it from the command line' verweist auf große Datenmengen und Automatisierbarkeit, beides Domäne von Data Loader statt Import Wizard."
+      "'250,000 new Contact records' und 'run it from the command line' verweisen auf große Datenmengen und Automatisierbarkeit, beides Domäne von Data Loader statt Import Wizard."
     ],
     "germanExplanation": "Data Loader eignet sich für große Datenmengen, präzises Feldmapping und automatisierte, skriptgesteuerte Importe/Exporte über die Kommandozeile.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "data-loader-vs-import-wizard",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/when-to-use-the-data-loader.html",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience, Enterprise, Performance, Unlimited, and Developer editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-089",
@@ -5358,10 +5397,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'reduce data storage costs... without permanently deleting them' schließt Löschung aus und verweist auf Data Archival."
+      "'reduce data storage costs' und 'without permanently deleting them' schließen Löschung aus und verweisen auf Data Archival."
     ],
     "germanExplanation": "Data Archival verschiebt selten benötigte, alte Datensätze aus dem aktiven Speicher, ohne sie zu löschen, und reduziert so laufende Speicherkosten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "data-archival",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.archive_get_started_with_archive.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-092",
@@ -5397,14 +5442,20 @@
         "id": "d",
         "text": "A Roll-Up Summary Field that totals the close dates of all products.",
         "correct": false,
-        "explanation": "Aggregiert Zahlenwerte von Kindobjekten, prüft keine Feldkombinationen."
+        "explanation": "Aggregiert Werte von Kindobjekten, prüft aber keine Kombination aus Stage und Datum beim Speichern."
       }
     ],
     "signalWordAnalysis": [
-      "'prevent sales reps from marking... if the Close Date field is set to a date in the past' ist das Signal für eine Validation Rule."
+      "'prevent sales reps from marking an Opportunity as 'Closed Won'' und 'if the Close Date field is set to a date in the past' ist das Signal für eine Validation Rule."
     ],
     "germanExplanation": "Validation Rules verhindern das Speichern von Datensätzen, wenn definierte fachliche Bedingungen (hier: unplausible Kombination aus Stage und Datum) verletzt werden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "validation-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_defining_field_validation_rules.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-093",
@@ -5434,7 +5485,7 @@
         "id": "c",
         "text": "Report only.",
         "correct": false,
-        "explanation": "Ist keine reguläre Duplicate-Rule-Aktion und würde ohnehin nicht blockieren."
+        "explanation": "Protokolliert Duplikate nur, verhindert das Speichern aber nicht."
       },
       {
         "id": "d",
@@ -5444,10 +5495,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'completely prevent... from being saved... with no exceptions' schließt die Aktion 'Alert' aus und verweist auf 'Block'."
+      "'completely prevent a new Account from being saved' und 'with no exceptions' schließen die Aktion 'Alert' aus und verweisen auf 'Block'."
     ],
     "germanExplanation": "Die Duplicate-Rule-Aktion 'Block' verhindert im Gegensatz zu 'Alert' das Speichern eines Datensatzes vollständig, wenn er als Duplikat erkannt wird.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "duplicate-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_prevention.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-094",
@@ -5487,10 +5544,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'slightly differently... instead of requiring an exact character-for-character match' verweist direkt auf Fuzzy statt Exact Matching."
+      "'spelled slightly differently' und 'instead of requiring an exact character-for-character match' verweisen direkt auf Fuzzy statt Exact Matching."
     ],
     "germanExplanation": "Matching Rules lassen sich mit Fuzzy-Matching-Methoden konfigurieren, um auch bei unterschiedlicher Schreibweise ähnliche Datensätze zu erkennen, statt nur exakte Übereinstimmungen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "matching-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.matching_rules_matching_methods.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-095",
@@ -5506,7 +5569,7 @@
     "options": [
       {
         "id": "b",
-        "text": "'Accounts with Opportunities' only.",
+        "text": "Each 'A' record must have at least one related 'B' record.",
         "correct": false,
         "explanation": "Würde Accounts ohne jegliche Opportunity aus dem Report ausschließen. Das widerspricht der Anforderung."
       },
@@ -5524,7 +5587,7 @@
       },
       {
         "id": "a",
-        "text": "'Accounts with or without Opportunities' when defining the object relationship.",
+        "text": "'A' records may or may not have related 'B' records when defining the object relationship.",
         "correct": true,
         "explanation": "Diese Option in Custom Report Types bestimmt, ob auch Elterndatensätze ohne zugehörige Kinddatensätze im Report erscheinen."
       }
@@ -5533,7 +5596,13 @@
       "'include Accounts that have no Opportunities at all, not just Accounts that have at least one' verweist auf die Option 'with or without' beim Custom Report Type."
     ],
     "germanExplanation": "Beim Definieren eines Custom Report Type bestimmt die Option 'with or without' verwandte Datensätze, ob auch Elterndatensätze ohne zugehörige Kinddatensätze im Report erscheinen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "report-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.reports_enhanced_defining_report_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-096",
@@ -5576,7 +5645,13 @@
       "'directly within the report, without creating a new field on the Opportunity object itself' schließt eine Formelfeld-Lösung aus und verweist auf ein Bucket Field."
     ],
     "germanExplanation": "Bucket Fields gruppieren Werte direkt innerhalb eines Reports in benutzerdefinierte Kategorien, ohne dass ein neues Feld auf dem zugrunde liegenden Objekt nötig ist.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "report-bucketing",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-097",
@@ -5671,7 +5746,13 @@
       "'broken down both by Sales Rep (rows) and by Quarter (columns) at the same time' ist das Matrix-Report-Signal."
     ],
     "germanExplanation": "Matrix Reports gruppieren gleichzeitig nach zwei Dimensionen (Zeilen und Spalten) und eignen sich für Kreuztabellen-Auswertungen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "report-formats",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-099",
@@ -5711,10 +5792,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'select a specific region... and instantly see the components update, without... a separate dashboard per region' verweist direkt auf einen Dashboard Filter."
+      "'select a specific region from a dropdown' und 'instantly see the components update' und 'without the administrator building a separate dashboard per region' verweisen direkt auf einen Dashboard Filter."
     ],
     "germanExplanation": "Dashboard Filters ermöglichen interaktive Einschränkung der angezeigten Daten direkt im Dashboard, ohne mehrere separate Dashboards pflegen zu müssen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "dashboard-filters",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboard_filters_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-100",
@@ -5755,10 +5842,19 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'which specific... records that rep will actually see' verweist auf das Sharing-Modell (OWD, Sharing Rules, Role Hierarchy), nicht auf Ordner oder Seitenlayouts."
+      "'which specific Opportunity records that rep will actually see' verweist auf das Sharing-Modell (OWD, Sharing Rules, Role Hierarchy), nicht auf Ordner oder Seitenlayouts."
     ],
     "germanExplanation": "Reports folgen immer dem Sharing-Modell des ausführenden Nutzers: Organisationsweite Standardeinstellungen, Sharing Rules und die Position in der Role Hierarchy bestimmen gemeinsam, welche Datensätze sichtbar sind.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "data-visibility",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records"
+      ]
+    }
   },
   {
     "id": "q-adm-101",
@@ -9188,11 +9284,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "unique ERP key",
-      "no Salesforce ID"
+      "'unique ERP key' und 'no Salesforce record IDs' verweisen auf den Abgleich über ein External ID statt über die Salesforce-ID."
     ],
     "germanExplanation": "Der External-ID-Schlüssel wird für den Abgleich ausgewählt und aus der CSV gemappt.",
-    "source": "https://help.salesforce.com/s/articleView?id=data_loader_upsert.htm&type=5"
+    "source": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html",
+    "topicKey": "data-loader-upsert",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience, Enterprise, Performance, Unlimited, and Developer editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-004",
@@ -9253,7 +9354,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator is creating a Custom Report Type with Accounts as the primary object and Contacts as the secondary object, and wants the report to include Accounts even if they have no Contacts. Which object relationship setting must be selected when defining the Custom Report Type?",
-    "questionTextDe": "Welche Einstellung für die Objektbeziehung muss bei der Definition des Custom Report Types ausgewählt werden?",
+    "questionTextDe": "Ein Administrator erstellt einen Custom Report Type mit Accounts als Hauptobjekt und Contacts als zweitem Objekt und möchte, dass der Bericht auch Accounts enthält, die keine Contacts haben. Welche Einstellung für die Objektbeziehung muss bei der Definition des Custom Report Types ausgewählt werden?",
     "type": "single-choice",
     "options": [
       {
@@ -9285,7 +9386,13 @@
       "Signalbegriffe: \"Custom Report Type\", \"include Accounts even if they have no Contacts\". Distraktoren: 'must have at least one' schließt Accounts ohne Kontakte aus."
     ],
     "germanExplanation": "In Custom Report Types steuert die Option \"'A' records may or may not have related 'B' records\" einen Left Outer Join, sodass auch übergeordnete Datensätze ohne Kind-Datensätze erscheinen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design the Record Set for a Custom Report Type."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design the Record Set for a Custom Report Type.",
+    "topicKey": "report-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.reports_enhanced_defining_report_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-007",
@@ -9296,7 +9403,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A finance analyst creates a Summary Report on Opportunities grouped by Stage and wants to calculate the percentage contribution of each Stage's total Amount relative to the Grand Total of all Opportunities. Which summary formula function should be used in the Lightning Report Builder?",
-    "questionTextDe": "Welche Summary-Formula-Funktion sollte im Lightning Report Builder verwendet werden?",
+    "questionTextDe": "Eine Finanzanalystin erstellt einen Summary Report über Opportunities, gruppiert nach Stage, und möchte den prozentualen Anteil der Gesamtsumme jeder Stage am Grand Total aller Opportunities berechnen. Welche Summary-Formula-Funktion sollte sie im Lightning Report Builder verwenden?",
     "type": "single-choice",
     "options": [
       {
@@ -9329,7 +9436,13 @@
       "IF/ISPICKVAL ist eine Row-Level-Formel."
     ],
     "germanExplanation": "PARENTGROUPVAL(AMOUNT:SUM, GRAND_SUMMARY) greift auf die Gesamtsumme des Berichts zu, um den prozentualen Anteil jeder einzelnen Gruppierungsebene (Stage) zu berechnen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: PARENTGROUPVAL and PREVGROUPVAL Summary Functions."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: PARENTGROUPVAL and PREVGROUPVAL Summary Functions.",
+    "topicKey": "report-formulas",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_summary_functions_about.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-008",
