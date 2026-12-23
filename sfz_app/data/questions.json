@@ -7153,7 +7153,13 @@
       "'inside Setup' grenzt die Antwort auf ein Setup-internes Werkzeug ein und schließt Global Search sowie den App Launcher aus."
     ],
     "germanExplanation": "Die Quick-Find-Suchleiste innerhalb von Setup ermöglicht das direkte Ansteuern einzelner Konfigurationsseiten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
   },
   {
     "id": "q-fnd-041",
@@ -7196,7 +7202,13 @@
       "'reusable view that shows only Accounts... instead of scrolling through every account' verweist auf eine gefilterte, gespeicherte Listenansicht."
     ],
     "germanExplanation": "Eine List View mit passenden Filterkriterien ist die richtige Lösung für eine wiederverwendbare, eingegrenzte Datensatzliste.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_list_views_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
   },
   {
     "id": "q-fnd-042",
@@ -7239,7 +7251,13 @@
       "'without leaving the page' verweist auf ein Element direkt auf der Detailseite, also Related Lists."
     ],
     "germanExplanation": "Related Lists zeigen verknüpfte Datensätze (z. B. Contacts, Opportunities) direkt auf der Detailseite des übergeordneten Datensatzes.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_related_lists_parent.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "related-lists"
   },
   {
     "id": "q-fnd-043",
@@ -7282,7 +7300,13 @@
       "'immediately see... summarized at the very top' beschreibt genau die Funktion des Highlights Panel."
     ],
     "germanExplanation": "Das Highlights Panel zeigt die wichtigsten Felder eines Datensatzes kompakt am oberen Rand der Detailseite.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts",
+      "edition": "Trailhead, Salesforce Platform",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "highlights-panel"
   },
   {
     "id": "q-fnd-044",
@@ -7325,7 +7349,13 @@
       "'without first navigating to... an existing record' verweist auf globale Quick Actions, die von überall verfügbar sind."
     ],
     "germanExplanation": "Globale Quick Actions ermöglichen das schnelle Anlegen von Datensätzen von praktisch jeder Seite aus.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-actions"
   },
   {
     "id": "q-fnd-045",
@@ -7368,7 +7398,13 @@
       "'one-click shortcut... from anywhere' ist das Signal für die Favoriten-Funktion."
     ],
     "germanExplanation": "Favoriten (Stern-Symbol) speichern häufig genutzte Seiten für einen schnellen, direkten Zugriff von überall.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_favorites.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "favorites"
   },
   {
     "id": "q-fnd-046",
@@ -7454,7 +7490,13 @@
       "'switch the same list... without creating a new list view from scratch' verweist auf den einfachen Ansichts-Umschalter, nicht auf eine neue Konfiguration."
     ],
     "germanExplanation": "Ein einfacher Umschalter erlaubt es, dieselbe Liste wahlweise als Tabelle oder als Kanban-Ansicht darzustellen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.kanban_use.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "kanban-view"
   },
   {
     "id": "q-fnd-048",
@@ -7497,7 +7539,13 @@
       "'land on a page... tailored to them' beschreibt die personalisierte Home Page."
     ],
     "germanExplanation": "Die Home Page ist die personalisierte Startseite mit Aufgaben, wichtigen Datensätzen und Assistenten-Widgets.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_home_page.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "home-page"
   },
   {
     "id": "q-fnd-049",
@@ -7637,7 +7685,13 @@
       "'add a new custom field... rearrange which fields appear' beschreibt klassische Object-Manager-Aufgaben innerhalb von Setup."
     ],
     "germanExplanation": "Strukturelle Änderungen wie neue Felder oder Page Layouts finden im Object Manager innerhalb von Setup statt, nicht über Nutzer-Selbstbedienungswerkzeuge.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "Salesforce Help, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "object-manager-and-setup"
   },
   {
     "id": "q-fnd-052",
