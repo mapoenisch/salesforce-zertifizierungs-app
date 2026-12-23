@@ -1054,7 +1054,13 @@
       "'switch from the Sales app to the Service app' ist das direkte Signal für den App Launcher."
     ],
     "germanExplanation": "Der App Launcher ist das zentrale Werkzeug, um zwischen verschiedenen Salesforce-Apps zu wechseln.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "Salesforce Help, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "app-launcher"
   },
   {
     "id": "q-fnd-005",
@@ -1097,7 +1103,13 @@
       "'where does Salesforce customization ... take place' fragt direkt nach dem Ort, also Setup."
     ],
     "germanExplanation": "Setup ist der zentrale Ort für sämtliche administrativen Anpassungen an einer Salesforce-Org.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "Salesforce Help, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
   },
   {
     "id": "q-fnd-006",
@@ -1140,7 +1152,13 @@
       "'remembers a customer's name but not which object' verweist auf objektübergreifende Suche, also Global Search."
     ],
     "germanExplanation": "Global Search ist die schnellste Methode, um Datensätze zu finden, wenn das Objekt unbekannt ist.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+      "edition": "Lightning Experience and all versions of the Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-search"
   },
   {
     "id": "q-fnd-007",
@@ -1441,7 +1459,13 @@
       "'quickly return to it every day without rebuilding the filter' ist das Signal für eine gespeicherte, wiederverwendbare Ansicht."
     ],
     "germanExplanation": "Eine gespeicherte List View merkt sich Filterkriterien dauerhaft zur schnellen Wiederverwendung.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
   },
   {
     "id": "q-fnd-014",
@@ -1484,7 +1508,13 @@
       "'without navigating away from the current page' verweist auf ein persistentes UI-Element wie die Utility Bar."
     ],
     "germanExplanation": "Die Utility Bar bleibt auf jeder Seite sichtbar und bietet Schnellzugriff auf häufig genutzte Werkzeuge.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
+      "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lightning-navigation-and-utility-bar"
   },
   {
     "id": "q-fnd-015",
@@ -2541,7 +2571,13 @@
       "'without searching for it by name again' schließt die Suchoption aus und verweist auf Recently Viewed."
     ],
     "germanExplanation": "Recently Viewed ist die schnellste Methode, um zu kürzlich geöffneten Datensätzen zurückzukehren.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com and Starter",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "recently-viewed"
   },
   {
     "id": "q-fnd-021",
@@ -7019,7 +7055,13 @@
       "'scroll through several other tabs' und 'fix this' verweisen auf individuelles Anpassen der Navigation Bar."
     ],
     "germanExplanation": "Nutzer können ihre eigene Navigation Bar personalisieren (Reihenfolge, Pinnen), ohne die Org-weite Konfiguration zu ändern.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_tabs_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "navigation-bar-personalization"
   },
   {
     "id": "q-fnd-039",
@@ -7062,7 +7104,13 @@
       "'their meeting times to display correctly' für den eigenen Account verweist auf individuelle Einstellungen, nicht auf firmenweite Setup-Bereiche."
     ],
     "germanExplanation": "Persönliche Angaben wie Zeitzone oder Sprache werden in den Personal Settings des jeweiligen Nutzers geändert.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.admin_language_locale_currency.htm&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "personal-settings"
   },
   {
     "id": "q-fnd-040",
@@ -12175,7 +12223,13 @@
       "before typing"
     ],
     "germanExplanation": "Die globale Suche kann zuletzt verwendete Einträge beim Öffnen anzeigen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+      "edition": "Lightning Experience and all versions of the Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "recently-viewed"
   },
   {
     "id": "fnd-new-023",
@@ -12220,7 +12274,13 @@
       "only for rep"
     ],
     "germanExplanation": "Die gewünschte Liste wird ausgewählt und für den eigenen Gebrauch angeheftet.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
   },
   {
     "id": "fnd-new-024",
@@ -12264,7 +12324,13 @@
       "direct link"
     ],
     "germanExplanation": "Die Suche setzt Zugriff auf den Datensatz voraus. Ein geteilter Link vergibt keine Rechte.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+      "edition": "Lightning Experience and all versions of the Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-search"
   },
   {
     "id": "fnd-new-025",
@@ -12396,7 +12462,13 @@
       "interface labels"
     ],
     "germanExplanation": "Die persönliche Sprache bestimmt die Beschriftungen der Oberfläche.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.admin_language_locale_currency.htm&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "personal-settings"
   },
   {
     "id": "fnd-new-030",
