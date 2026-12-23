@@ -19348,9 +19348,9 @@
       },
       {
         "id": "b",
-        "text": "Developer Documentation on developer.salesforce.com",
+        "text": "Salesforce Developer Documentation site",
         "correct": true,
-        "explanation": "Die Developer Documentation bietet Entwicklerhandbücher, Tutorials, Beispielcode und API-Referenzen."
+        "explanation": "Die Developer Documentation auf developer.salesforce.com bietet Entwicklerhandbücher, Tutorials, Beispielcode und API-Referenzen."
       },
       {
         "id": "c",
@@ -19375,7 +19375,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
+        "https://trailhead.salesforce.com/trailblazercommunity"
       ]
     },
     "topicKey": "salesforce-documentation"
@@ -19388,46 +19388,46 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A consultant has completed several Trailhead modules and wants to prove practical skills by solving a realistic, multi-step business challenge that is automatically assessed. What should the consultant complete?",
-    "questionTextDe": "Ein Berater hat mehrere Trailhead-Module abgeschlossen und möchte seine praktischen Fähigkeiten nachweisen, indem er eine realistische, mehrstufige Geschäftsaufgabe löst, die automatisch bewertet wird. Was sollte er abschließen?",
+    "questionText": "An administrator notices a missing feature in standard reports and wants to submit a product enhancement suggestion and vote on ideas from other customers. Which official Salesforce platform is designed for this?",
+    "questionTextDe": "Ein Administrator bemerkt eine fehlende Funktion bei Standardberichten und möchte einen Verbesserungsvorschlag einreichen sowie über Ideen anderer Kunden abstimmen. Welche offizielle Salesforce-Plattform ist dafür gedacht?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "A Trailhead Superbadge",
-        "correct": true,
-        "explanation": "Superbadges wenden erlernte Fähigkeiten auf reale Herausforderungen an und werden automatisch bewertet."
+        "text": "Known Issues in Salesforce Help",
+        "correct": false,
+        "explanation": "Known Issues dokumentiert gemeldete Softwarefehler und Workarounds, keine neuen Produktwünsche."
       },
       {
         "id": "b",
-        "text": "A Trailmix",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
-        "explanation": "Ein Trailmix ist nur eine kuratierte Sammlung von Lerninhalten, keine bewertete Aufgabe."
+        "explanation": "AgentExchange (früher AppExchange) ist der Marktplatz für fertige Erweiterungen und Agents, kein Ideenportal."
       },
       {
         "id": "c",
-        "text": "A Trailblazer Community group",
-        "correct": false,
-        "explanation": "Eine Community-Gruppe dient dem Austausch, nicht dem praktischen Nachweis durch eine Aufgabe."
+        "text": "Salesforce IdeaExchange",
+        "correct": true,
+        "explanation": "Auf der IdeaExchange reichen Nutzer Produktideen ein und stimmen darüber ab, damit Produktmanager neue Funktionen priorisieren."
       },
       {
         "id": "d",
-        "text": "A Salesforce certification maintenance badge",
+        "text": "Salesforce Trust status portal",
         "correct": false,
-        "explanation": "Wartungsabzeichen halten eine bereits erworbene Zertifizierung aktuell, statt praktische Fähigkeiten neu zu prüfen."
+        "explanation": "Die Salesforce-Trust-Website zeigt Dienstverfügbarkeit, Störungen und Wartungen, keine Produktvorschläge."
       }
     ],
     "signalWordAnalysis": [
-      "'multi-step business challenge that is automatically assessed' beschreibt die praktische Prüfungsform eines Superbadge."
+      "'submit a product enhancement suggestion and vote on ideas' verweist auf IdeaExchange."
     ],
-    "germanExplanation": "Ein Superbadge ist eine praktische, automatisch bewertete Herausforderung, in der erlernte Trailhead-Inhalte auf eine realistische Geschäftsaufgabe angewendet werden. Ein Trailmix ist dagegen nur eine Lernsammlung.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "germanExplanation": "Auf der IdeaExchange können Mitglieder mit ihrer Trailblazer ID Verbesserungsvorschläge für Salesforce-Produkte einreichen, kommentieren und per Upvote unterstützen. Produktmanager nutzen diese Rückmeldungen zur Planung künftiger Releases.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: IdeaExchange Basics (Post and Upvote Ideas).",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/ideaexchange-basics/post-and-upvote-an-idea",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "trailhead-superbadges"
+    "topicKey": "trailblazer-community"
   },
   {
     "id": "fnd-new-203",
@@ -19445,34 +19445,38 @@
         "id": "a",
         "text": "Salesforce Certified Platform Administrator",
         "correct": false,
-        "explanation": "Die Administrator-Zertifizierung ist genau das spätere Ziel, nicht die Einstiegsstufe."
+        "explanation": "Die Administrator-Zertifizierung zielt auf tiefergehende Admin-Praxis ab, nicht speziell auf Einsteiger."
       },
       {
         "id": "b",
         "text": "Salesforce Certified Platform App Builder",
         "correct": false,
-        "explanation": "Der App Builder baut auf Administrationswissen auf und ist keine Einstiegszertifizierung."
+        "explanation": "Der Platform App Builder prüft deklarativen App-Bau auf fortgeschrittenem Niveau und hat ebenfalls keine formale Voraussetzung, ist aber kein allgemeiner CRM-Einstieg."
       },
       {
         "id": "c",
         "text": "Salesforce Certified Platform Foundations",
         "correct": true,
-        "explanation": "Die Platform Foundations ist für Nutzer mit grundlegendem Verständnis und bis zu sechs Monaten Erfahrung gedacht."
+        "explanation": "Platform Foundations richtet sich an Einsteiger mit bis zu sechs Monaten Erfahrung und grundlegendem Plattformverständnis."
       },
       {
         "id": "d",
         "text": "Salesforce Certified Agentforce Specialist",
         "correct": false,
-        "explanation": "Die Agentforce-Spezialisierung setzt spezifisches Produktwissen voraus und ist kein Einstieg."
+        "explanation": "Die Agentforce-Spezialisierung fokussiert sich auf KI-Agenten und hat ebenfalls keine formale Voraussetzung, ist aber kein breiter CRM-Einstieg."
       }
     ],
     "signalWordAnalysis": [
       "'entry-level credential' und 'before aiming for the administrator credential' verweisen auf die Platform Foundations."
     ],
-    "germanExplanation": "Die Platform Foundations ist die Einstiegszertifizierung: Sie richtet sich an Nutzer mit grundlegendem Verständnis einer integrierten CRM-Plattform und bis zu sechs Monaten Salesforce-Erfahrung. Erst danach ist die Administrator-Zertifizierung der nächste Schritt.",
+    "germanExplanation": "Platform Foundations richtet sich an Einsteiger mit bis zu sechs Monaten Salesforce-Erfahrung und grundlegendem Verständnis einer integrierten CRM-Plattform. Weder Platform Foundations noch Platform Administrator oder Platform App Builder haben formale Voraussetzungen – die Reihenfolge ist frei wählbar.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Certified Platform Foundations.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/en/credentials/platformfoundations",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005298872&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -19486,46 +19490,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A new administrator wants to meet other Salesforce professionals in person and attend local events. Which Salesforce resource is designed for that?",
-    "questionTextDe": "Eine neue Administratorin möchte andere Salesforce-Profis persönlich treffen und lokale Veranstaltungen besuchen. Welche Salesforce-Ressource ist dafür gedacht?",
+    "questionText": "Several users hit an unexpected software error in Lightning Experience, and the administrator wants to check whether Salesforce already tracks the bug, its fix status, and any available workaround. Which resource should the admin check?",
+    "questionTextDe": "Mehrere Nutzer stoßen auf einen unerwarteten Softwarefehler in Lightning Experience, und der Administrator möchte prüfen, ob Salesforce den Fehler, den Behebungsstatus und einen möglichen Workaround bereits aufführt. Welche Ressource sollte er prüfen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Salesforce Help articles",
+        "text": "Salesforce IdeaExchange",
         "correct": false,
-        "explanation": "Hilfeartikel erklären Funktionen, organisieren aber keine persönlichen Treffen."
+        "explanation": "Auf der IdeaExchange werden Produktideen eingereicht und bewertet, keine gemeldeten Softwarefehler."
       },
       {
         "id": "b",
-        "text": "Trailblazer Community Groups",
-        "correct": true,
-        "explanation": "Community Groups finden sich in der Nähe oder online und bringen Trailblazers persönlich zusammen."
+        "text": "Trailhead Academy portal",
+        "correct": false,
+        "explanation": "Die Trailhead Academy bietet von Lehrkräften geleitete Kurse, keine öffentliche Fehlerübersicht."
       },
       {
         "id": "c",
-        "text": "A Trailhead Playground",
+        "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
-        "explanation": "Ein Playground ist eine Übungsorg, kein Veranstaltungsformat."
+        "explanation": "AgentExchange (früher AppExchange) bietet Drittanbieter-Apps und Agents, keine Plattform-Fehlerberichte."
       },
       {
         "id": "d",
-        "text": "AgentExchange (formerly AppExchange)",
-        "correct": false,
-        "explanation": "AgentExchange (formerly AppExchange) ist ein Marktplatz für Apps und Agents, keine Community für Treffen."
+        "text": "Salesforce Known Issues",
+        "correct": true,
+        "explanation": "Known Issues zeigt öffentlich gemeldete Softwarefehler der Plattform, deren Bearbeitungsstatus und mögliche Workarounds."
       }
     ],
     "signalWordAnalysis": [
-      "'meet other Salesforce professionals in person' verweist auf die Trailblazer Community Groups."
+      "'tracks the bug, its fix status, and any available workaround' verweist auf Salesforce Known Issues."
     ],
-    "germanExplanation": "Trailblazer Community Groups sind lokale oder online Gruppen, in denen sich Salesforce-Profis persönlich treffen, austauschen und Veranstaltungen besuchen. Salesforce Help und Trailhead Playground dienen anderen Zwecken.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "germanExplanation": "Salesforce Known Issues (in Salesforce Help) ist die Transparenzseite für gemeldete Softwarefehler. Dort lassen sich Status (z. B. Solution in Progress, Solution Deployed) und verfügbare Workarounds nachsehen, ohne erst ein Support-Ticket zu eröffnen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: About the Salesforce Known Issues Site (000386216).",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "url": "https://help.salesforce.com/s/articleView?id=000386216&language=en_US&type=1",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "trailblazer-community"
+    "topicKey": "salesforce-documentation"
   },
   {
     "id": "fnd-new-205",
@@ -19535,39 +19539,39 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company wants its new administrators trained by Salesforce experts in instructor-led courses instead of self-paced online modules. Which Salesforce learning offering should it choose?",
-    "questionTextDe": "Ein Unternehmen möchte seine neuen Administratorinnen und Administratoren von Salesforce-Experten in instructor-led Kursen statt in selbstgesteuerten Online-Modulen schulen lassen. Welches Salesforce-Lernangebot sollte es wählen?",
+    "questionText": "A company wants its new administrators to attend live scheduled classes taught by certified trainers instead of studying only self-paced online modules. Which Salesforce offering provides these classes?",
+    "questionTextDe": "Ein Unternehmen möchte, dass seine neuen Administratoren an fest terminierten Live-Schulungen mit zertifizierten Trainern teilnehmen, statt nur selbstgesteuerte Online-Module zu bearbeiten. Welches Salesforce-Angebot bietet solche Schulungen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "The Trailblazer Community for peer questions",
+        "text": "Trailblazer Community groups",
         "correct": false,
-        "explanation": "Die Community ist ein Austausch mit Gleichgesinnten, kein geplanter Expertenkurs."
+        "explanation": "Community Groups bieten kollegialen Austausch, aber keine von Lehrkräften geleiteten Kurse."
       },
       {
         "id": "b",
-        "text": "Salesforce Help for product documentation",
+        "text": "Salesforce Help documentation",
         "correct": false,
-        "explanation": "Salesforce Help ist Dokumentation zum Nachschlagen, kein Schulungsangebot."
+        "explanation": "Salesforce Help ist Produktdokumentation zum Nachschlagen, kein Live-Schulungsangebot."
       },
       {
         "id": "c",
-        "text": "A Trailhead Playground for hands-on practice",
+        "text": "Trailhead Playground orgs",
         "correct": false,
-        "explanation": "Ein Playground ist eine Übungsumgebung, aber kein instructor-led Kurs."
+        "explanation": "Ein Playground ist eine Übungsumgebung, aber kein von Lehrkräften geleiteter Kurs."
       },
       {
         "id": "d",
-        "text": "Trailhead Academy for expert-led courses",
+        "text": "Trailhead Academy training",
         "correct": true,
-        "explanation": "Die Trailhead Academy bietet expertengeführte Kurse und Zertifizierungsvorbereitung."
+        "explanation": "Die Trailhead Academy bietet von Lehrkräften geleitete Kurse durch Experten an."
       }
     ],
     "signalWordAnalysis": [
-      "'trained by Salesforce experts in instructor-led courses' verweist auf die Trailhead Academy."
+      "'live scheduled classes taught by certified trainers' verweist auf von Lehrkräften geleitete Kurse der Trailhead Academy."
     ],
-    "germanExplanation": "Die Trailhead Academy bietet expertengeführte, instructor-led Kurse und Zertifizierungsvorbereitung. Community, Help und Playground unterstützen das Lernen, ersetzen aber keinen strukturierten Kurs.",
+    "germanExplanation": "Die Trailhead Academy bietet von Lehrkräften geleitete Kurse durch Experten an. Community Groups, Salesforce Help und Trailhead Playgrounds unterstützen beim Lernen, ersetzen aber keine strukturierten Live-Schulungen.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
@@ -19633,8 +19637,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company wants an internal social feed where employees post updates and discuss them in groups. Which statement about Chatter is correct?",
-    "questionTextDe": "Ein Unternehmen möchte einen internen Social Feed, in dem Mitarbeitende Updates posten und in Gruppen diskutieren. Welche Aussage über Chatter ist korrekt?",
+    "questionText": "A company with Chatter enabled in its org wants an internal social feed where employees post updates and discuss them in groups. Which statement about Chatter is correct?",
+    "questionTextDe": "Ein Unternehmen mit aktiviertem Chatter möchte einen internen Social Feed, in dem Mitarbeitende Updates posten und in Gruppen diskutieren. Welche Aussage über Chatter ist korrekt?",
     "type": "single-choice",
     "options": [
       {
@@ -19665,10 +19669,13 @@
     "signalWordAnalysis": [
       "'internal social feed' und 'discuss them in groups' verweisen auf Chatter, das je Org bereitgestellt wird."
     ],
-    "germanExplanation": "Chatter ist das interne Kollaborationswerkzeug von Salesforce. Es ist je Organisation verfügbar, und nur Nutzer innerhalb derselben Salesforce-Organisation können über Chatter miteinander kommunizieren.",
+    "germanExplanation": "Chatter ist das interne Kollaborationswerkzeug von Salesforce (seit Summer '26 in neuen Orgs standardmäßig deaktiviert und unter Setup | Chatter Settings aktivierbar). Es ist je Organisation verfügbar, sodass nur Nutzer innerhalb derselben Salesforce-Org über Chatter kommunizieren.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ],
       "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
       "checkedAt": "2026-12-23"
     },
@@ -19682,43 +19689,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company wants its customers and partners to log in to a branded online space and collaborate with its teams. Which Salesforce offering provides these sites?",
-    "questionTextDe": "Ein Unternehmen möchte, dass sich Kunden und Partner in einem gebrandeten Online-Bereich anmelden und mit seinen Teams zusammenarbeiten. Welches Salesforce-Angebot stellt diese Websites bereit?",
+    "questionText": "A manufacturer wants to connect its internal sales teams with external distributors, resellers, and suppliers in a branded online portal where Chatter is enabled for collaboration. Which Salesforce offering provides these sites?",
+    "questionTextDe": "Ein Hersteller möchte seine internen Vertriebsteams mit externen Distributoren, Wiederverkäufern und Lieferanten in einem gebrandeten Online-Portal verbinden, in dem Chatter für die Zusammenarbeit aktiviert ist. Welches Salesforce-Angebot stellt diese Websites bereit?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Agentforce Marketing (formerly Marketing Cloud)",
         "correct": false,
-        "explanation": "Agentforce Marketing (formerly Marketing Cloud) ist für Kampagnen und Kundenansprache gedacht, nicht für Partnerportale."
+        "explanation": "Agentforce Marketing (formerly Marketing Cloud) steuert Kampagnen und Kundenansprache, kein Partnerportal."
       },
       {
         "id": "b",
         "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": false,
-        "explanation": "Agentforce Commerce (formerly Commerce Cloud) betreibt Onlineshops und Checkout, keine Kollaborationsportale."
+        "explanation": "Agentforce Commerce (formerly Commerce Cloud) betreibt Onlineshops und Checkout, keine Partner-Kollaboration."
       },
       {
         "id": "c",
         "text": "Experience Cloud",
         "correct": true,
-        "explanation": "Experience Cloud stellt gebrandete Sites bereit, in denen auch Kunden- und Partnernutzer arbeiten."
+        "explanation": "Experience Cloud stellt gebrandete Sites bereit, um Mitarbeiter mit Distributoren, Wiederverkäufern und Lieferanten zu verbinden."
       },
       {
         "id": "d",
-        "text": "MuleSoft",
+        "text": "MuleSoft Anypoint Platform",
         "correct": false,
-        "explanation": "MuleSoft verbindet Systeme über Integrations-APIs, stellt aber keine Benutzerportale bereit."
+        "explanation": "MuleSoft verbindet Systeme über Integrations-APIs, stellt aber keine Portale bereit."
       }
     ],
     "signalWordAnalysis": [
-      "'customers and partners' und 'branded online space' verweisen auf Experience Cloud sites."
+      "'distributors, resellers, and suppliers' und 'branded online portal' verweisen auf Experience Cloud."
     ],
-    "germanExplanation": "Experience Cloud ist das Angebot für gebrandete Online-Sites, in denen Kunden- und Partnernutzer arbeiten und mit internen Teams zusammenarbeiten. Marketing, Commerce und MuleSoft decken andere Aufgaben ab.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter und Experience Cloud.",
+    "germanExplanation": "Experience Cloud ermöglicht gebrandete Websites und Portale, um interne Teams mit Distributoren, Wiederverkäufern und Lieferanten zu verbinden. Falls auf der Site Chatter genutzt wird, muss Chatter in neuen Orgs ab Summer '26 unter Setup | Chatter Settings aktiviert werden.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Experience Cloud Overview & Chatter Default Off.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.networks_overview.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "experience-cloud"
@@ -19731,43 +19741,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A small company already uses Enterprise Edition and wants core sales, service, marketing, commerce, AI, and data tools without buying each product separately. Which offering is included with its edition at no extra cost?",
-    "questionTextDe": "Ein kleineres Unternehmen nutzt bereits die Enterprise Edition und möchte zentrale Werkzeuge für Sales, Service, Marketing, Commerce, KI und Daten nutzen, ohne jedes Produkt einzeln zu kaufen. Welches Angebot ist in seiner Edition ohne Aufpreis enthalten?",
+    "questionText": "A small company runs Agentforce Sales (formerly Sales Cloud) on Enterprise Edition and wants core sales, service, marketing, commerce, AI, and data tools without buying each product separately. Which offering is included at no extra cost for eligible editions and clouds?",
+    "questionTextDe": "Ein kleineres Unternehmen nutzt Agentforce Sales (früher Sales Cloud) in der Enterprise Edition und möchte zentrale Werkzeuge für Sales, Service, Marketing, Commerce, KI und Daten nutzen, ohne jedes Produkt einzeln zu kaufen. Welches Angebot ist bei berechtigten Editionen und Clouds ohne Aufpreis enthalten?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Agentforce Commerce (formerly Commerce Cloud)",
         "correct": false,
-        "explanation": "Agentforce Commerce (formerly Commerce Cloud) ist ein eigenes Produkt für Onlineshops, kein kostenloses Add-on der Edition."
+        "explanation": "Agentforce Commerce (formerly Commerce Cloud) ist ein eigenes Produkt für Onlineshops, kein kostenloses Add-on."
       },
       {
         "id": "b",
         "text": "Data 360 (formerly Data Cloud)",
         "correct": false,
-        "explanation": "Data 360 (formerly Data Cloud) ist über Foundations zugänglich, aber kein eigenständiger kostenloser Bestandteil jeder Edition."
+        "explanation": "Data 360 (formerly Data Cloud) wird über Foundations zugänglich, ist aber kein eigenständiges kostenloses Gesamtpaket."
       },
       {
         "id": "c",
-        "text": "Slack",
+        "text": "Slack Enterprise Grid",
         "correct": false,
-        "explanation": "Slack ist ein separates Kollaborationsprodukt und nicht Teil von Salesforce Foundations."
+        "explanation": "Slack ist ein separates Produkt und nicht das kostenlose Editions-Add-on von Salesforce."
       },
       {
         "id": "d",
         "text": "Salesforce Foundations",
         "correct": true,
-        "explanation": "Salesforce Foundations ist als Add-on in Enterprise, Unlimited, Einstein 1 Sales und Einstein 1 Service ohne Aufpreis enthalten."
+        "explanation": "Salesforce Foundations ist in unterstützten Editionen (Enterprise, Unlimited, Einstein 1 Sales, Einstein 1 Service) beim Kauf unterstützter Clouds wie Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud) oder Industries ohne Aufpreis enthalten."
       }
     ],
     "signalWordAnalysis": [
       "'without buying each product separately' und 'at no extra cost' verweisen auf Salesforce Foundations."
     ],
-    "germanExplanation": "Salesforce Foundations ist ein integriertes Add-on, das bei Enterprise, Unlimited, Einstein 1 Sales und Einstein 1 Service ohne Aufpreis enthalten ist. Es bündelt zentrale Werkzeuge für Sales, Service, Marketing, Commerce, KI und Daten in der bestehenden CRM-Umgebung.",
+    "germanExplanation": "Salesforce Foundations ist ein integriertes Add-on ohne Aufpreis für unterstützte Editionen (Enterprise, Unlimited, Einstein 1 Sales, Einstein 1 Service), sofern eine unterstützte Cloud wie Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud) oder Industries genutzt wird; konkrete Funktionen hängen zusätzlich vom Org-Status ab.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Get to Know Salesforce Foundations.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.base_editions.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic (UI improvements in Lightning Experience); Enterprise, Unlimited, Einstein 1 Sales, Einstein 1 Service Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "salesforce-products"
@@ -19853,7 +19866,7 @@
       },
       {
         "id": "d",
-        "text": "Metadata, because it describes the structure of the org",
+        "text": "Metadata, describing the org's configuration",
         "correct": true,
         "explanation": "Metadata sind Daten über Daten: Felder, Layouts und Sicherheitseinstellungen beschreiben den Aufbau der Org."
       }
@@ -19878,49 +19891,46 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A procurement team wants to check a Salesforce cloud service for security information and current service status before signing a contract. Where can it find this official information?",
-    "questionTextDe": "Ein Einkaufsteam möchte einen Salesforce-Cloud-Dienst vor Vertragsabschluss auf Sicherheitsinformationen und aktuellen Dienststatus prüfen. Wo findet es diese offiziellen Informationen?",
+    "questionText": "An administrator is planning change management for the coming year and needs to know how Salesforce delivers new standard platform features to production orgs. How does the Salesforce release process work?",
+    "questionTextDe": "Ein Administrator plant das Änderungsmanagement für das kommende Jahr und muss wissen, wie Salesforce neue Standardfunktionen für Produktiv-Orgs bereitstellt. Wie funktioniert der Release-Prozess von Salesforce?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "In the Trailblazer Community",
+        "text": "Admins manually download and install quarterly patch files",
         "correct": false,
-        "explanation": "Die Community ist ein Austauschort, aber keine offizielle Quelle für Compliance-Nachweise."
+        "explanation": "Upgrades erfolgen automatisch durch Salesforce in der Cloud, nicht manuell per Download."
       },
       {
         "id": "b",
-        "text": "On the Salesforce Trust site",
+        "text": "Three automatic major releases roll out each year",
         "correct": true,
-        "explanation": "Das Trust site veröffentlicht Status, Security-, Compliance- und Verfügbarkeitsinformationen."
+        "explanation": "Salesforce liefert dreimal jährlich (Spring, Summer, Winter) automatische Haupt-Releases aus; alle Kunden laufen auf derselben Plattformversion."
       },
       {
         "id": "c",
-        "text": "In a Trailhead Playground",
+        "text": "New features arrive once every two years after a server reboot",
         "correct": false,
-        "explanation": "Ein Playground ist eine Übungsumgebung ohne Compliance-Dokumentation."
+        "explanation": "Neue Funktionen erscheinen dreimal pro Jahr, nicht nur alle zwei Jahre."
       },
       {
         "id": "d",
-        "text": "In the App Launcher",
+        "text": "Customers choose which year to upgrade from a version catalog",
         "correct": false,
-        "explanation": "Der App Launcher wechselt zwischen Apps, er dokumentiert keine Sicherheit."
+        "explanation": "Alle Kunden werden automatisch aktualisiert; eine veraltete Einzelversion lässt sich nicht dauerhaft wählen."
       }
     ],
     "signalWordAnalysis": [
-      "'security information and current service status' verweisen auf das Salesforce Trust site."
+      "'delivers new standard platform features' und 'release process' verweisen auf die drei automatischen Haupt-Releases pro Jahr."
     ],
-    "germanExplanation": "Das Salesforce Trust site ist die offizielle Anlaufstelle für Statusmeldungen sowie Security-, Compliance- und Verfügbarkeitsinformationen zu Salesforce-Diensten.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Trust.",
+    "germanExplanation": "Salesforce stellt dreimal im Jahr (Spring, Summer, Winter) automatisch neue Haupt-Releases bereit. Sandboxes erhalten Vorschau-Upgrades bereits 4–6 Wochen vorher, und alle Termine stehen vorab auf der Salesforce-Trust-Website.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Get to Know the Salesforce Release Process.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sf_releases/sf_releases_start",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
-      "furtherUrls": [
-        "https://trust.salesforce.com"
-      ]
+      "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-trust"
+    "topicKey": "releases-and-editions"
   },
   {
     "id": "fnd-new-213",
@@ -19936,36 +19946,39 @@
     "options": [
       {
         "id": "a",
-        "text": "Shared computing resources serve many customers efficiently",
-        "correct": true,
-        "explanation": "Ein gemeinsamer Ressourcenpool bedient viele Kunden, ohne dass jeder eigene Hardware braucht."
+        "text": "Every customer gets a dedicated single-tenant server",
+        "correct": false,
+        "explanation": "Multitenanz bedeutet gerade eine gemeinsam genutzte Cloud-Infrastruktur statt einzelner Server je Kunde."
       },
       {
         "id": "b",
-        "text": "Every customer receives a dedicated physical server",
-        "correct": false,
-        "explanation": "Das Gegenteil ist der Fall: Die Infrastruktur wird gemeinsam genutzt."
+        "text": "Customers share underlying cloud infrastructure",
+        "correct": true,
+        "explanation": "Ein gemeinsamer Ressourcenpool bedient viele Kunden effizient in derselben Cloud."
       },
       {
         "id": "c",
-        "text": "The same core features are available to every company size",
-        "correct": true,
-        "explanation": "Unabhängig von der Unternehmensgröße stehen dieselbe Rechenleistung, derselbe Datenspeicher und dieselben Kernfunktionen bereit."
+        "text": "Each company installs major upgrades manually",
+        "correct": false,
+        "explanation": "Upgrades werden automatisch durch Salesforce bereitgestellt, nicht manuell installiert."
       },
       {
         "id": "d",
-        "text": "Each customer must install seasonal upgrades manually",
-        "correct": false,
-        "explanation": "Upgrades werden von Salesforce zentral bereitgestellt, nicht von jedem Kunden selbst installiert."
+        "text": "A shared platform core serves companies of any size",
+        "correct": true,
+        "explanation": "Alle Unternehmensgrößen nutzen denselben Plattformkern und automatische Upgrades; konkrete Speicher- und Funktionskontingente hängen jedoch von der Edition ab."
       }
     ],
     "signalWordAnalysis": [
       "'benefits' und 'multitenant architecture' verweisen auf geteilte Ressourcen und gleiche Kernfunktionen für alle Größen."
     ],
-    "germanExplanation": "Multitenanz bedeutet, dass sich viele Kunden eine Infrastruktur teilen. Das macht den Betrieb effizient, und jede Unternehmensgröße erhält dieselben Kernfunktionen. Eigene Server oder selbst installierte Upgrades gehören nicht dazu.",
+    "germanExplanation": "In der Multitenant-Architektur teilen sich Kunden die Cloud-Infrastruktur und erhalten automatische Upgrades auf demselben Plattformkern. Konkrete Speicher- und Funktionskontingente variieren jedoch je nach gewählter Edition.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Architecture und Security Basics.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.easy_help_features.htm&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -20003,7 +20016,7 @@
       },
       {
         "id": "d",
-        "text": "Different pieces of software connect and exchange information",
+        "text": "Software systems connect and exchange data",
         "correct": true,
         "explanation": "Die API verbindet Softwareteile miteinander und lässt sie Informationen austauschen."
       }
@@ -20028,46 +20041,49 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A candidate wants to know which section of the Salesforce Certified Platform Foundations exam carries the largest weight. Which section is it, and what is its share?",
-    "questionTextDe": "Ein Prüfling möchte wissen, welcher Abschnitt der Prüfung Salesforce Certified Platform Foundations das größte Gewicht hat. Welcher Abschnitt ist es, und wie hoch ist sein Anteil?",
+    "questionText": "A growing small business currently uses Starter Suite and now needs custom objects, quote creation, and access to AgentExchange (formerly AppExchange) apps on the same unified CRM. Which offering unlocks those capabilities?",
+    "questionTextDe": "Ein wachsendes kleines Unternehmen nutzt derzeit Starter Suite und benötigt nun benutzerdefinierte Objekte, Angebotserstellung (Quotes) und Zugriff auf AgentExchange-Apps (früher AppExchange) in demselben CRM. Welches Angebot schaltet diese Funktionen frei?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Navigation, with 28 percent",
-        "correct": false,
-        "explanation": "Navigation ist mit 28 % gewichtet, also geringer als der Ecosystem-Abschnitt."
+        "text": "Pro Suite",
+        "correct": true,
+        "explanation": "Pro Suite erweitert Starter Suite auf derselben Plattform um benutzerdefinierte Objekte, Angebotserstellung, Sandbox und AgentExchange-Zugriff (früher AppExchange)."
       },
       {
         "id": "b",
-        "text": "Data Model, with 25 percent",
+        "text": "Free Suite",
         "correct": false,
-        "explanation": "Das Data Model ist mit 25 % gewichtet und damit kleiner als 32 %."
+        "explanation": "Free Suite ist das Einstiegspaket für maximal 2 Nutzer ohne benutzerdefinierte Objekte oder AgentExchange (früher AppExchange)."
       },
       {
         "id": "c",
-        "text": "Salesforce Ecosystem, with 32 percent",
-        "correct": true,
-        "explanation": "Der Abschnitt Salesforce Ecosystem macht 32 % der Prüfung aus und ist damit der größte."
+        "text": "Developer Edition",
+        "correct": false,
+        "explanation": "Die Developer Edition ist eine kostenlose Entwicklungs- und Testumgebung, keine produktive Business-Suite."
       },
       {
         "id": "d",
-        "text": "Reports & Dashboards, with 15 percent",
+        "text": "Trailhead Playground",
         "correct": false,
-        "explanation": "Reports & Dashboards ist mit 15 % der kleinste Abschnitt."
+        "explanation": "Ein Trailhead Playground ist eine reine Lern- und Übungsorg, kein produktives CRM-Angebot."
       }
     ],
     "signalWordAnalysis": [
-      "'largest weight' verweist auf die offizielle Gewichtung der Prüfungsabschnitte."
+      "'currently uses Starter Suite' und 'custom objects, quote creation' verweisen auf das Upgrade auf Pro Suite."
     ],
-    "germanExplanation": "Nach der offiziellen Gewichtung entfallen 32 % auf Salesforce Ecosystem, 28 % auf Navigation, 25 % auf Data Model und 15 % auf Reports & Dashboards. Der Ecosystem-Abschnitt ist also der größte.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem und offizieller Exam Guide.",
+    "germanExplanation": "Pro Suite bietet alles aus Starter Suite und schaltet zusätzlich unter anderem benutzerdefinierte Objekte (bis zu 50), Angebotserstellung (Quotes), Forecasts, eine Sandbox und den Zugriff auf AgentExchange (früher AppExchange) frei.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Salesforce Suites Features and Allocations & Trailhead: Learn About Pro Suite.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.easy_help_features.htm&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/salesforce-easy-quick-look/learn-about-pro-suite"
+      ],
+      "edition": "Free Suite, Starter Suite, Pro Suite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-certifications"
+    "topicKey": "salesforce-products"
   },
   {
     "id": "fnd-new-216",
@@ -20126,42 +20142,42 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A team still tracks customers in separate spreadsheets. Which two tasks can a CRM system such as Salesforce support? (Choose two.)",
-    "questionTextDe": "Ein Team pflegt Kundenkontakte noch in getrennten Tabellen. Welche zwei Aufgaben kann ein CRM-System wie Salesforce unterstützen? (Wähle zwei.)",
+    "questionText": "A regional distributor wants to replace scattered email threads and local files so managers and sales teams share one CRM workspace. Which two capabilities does Salesforce provide out of the box? (Choose two.)",
+    "questionTextDe": "Ein regionaler Großhändler möchte verstreute E-Mail-Verläufe und lokale Dateien ablösen, sodass Führungskräfte und Vertrieb einen gemeinsamen CRM-Arbeitsbereich nutzen. Welche zwei Fähigkeiten bietet Salesforce standardmäßig? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Keeping customer contacts and interactions in one shared place",
-        "correct": true,
-        "explanation": "Ein CRM bündelt Kundenkontakte und Interaktionen zentral statt in getrennten Tabellen."
+        "text": "Custom API orchestration in MuleSoft Anypoint",
+        "correct": false,
+        "explanation": "MuleSoft ist ein eigenes Integrationsprodukt für APIs, keine Standardfunktion für den täglichen CRM-Arbeitsbereich."
       },
       {
         "id": "b",
-        "text": "Preparing statutory payroll statements",
-        "correct": false,
-        "explanation": "Lohnabrechnung ist keine typische CRM-Aufgabe."
+        "text": "Real-time deal visibility for managers",
+        "correct": true,
+        "explanation": "Führungskräfte können sich direkt in Salesforce anmelden und aktuelle Deal-Daten in Echtzeit einsehen."
       },
       {
         "id": "c",
-        "text": "Managing cases and support requests",
-        "correct": true,
-        "explanation": "Servicefunktionen für Fälle und Supportanfragen gehören zu den CRM-Aufgaben."
+        "text": "Public uptime monitoring on Salesforce Trust",
+        "correct": false,
+        "explanation": "Die Salesforce-Trust-Website zeigt Dienstverfügbarkeit und Wartungen, keine internen Kundendaten."
       },
       {
         "id": "d",
-        "text": "Designing the company's office buildings",
-        "correct": false,
-        "explanation": "Gebäudeplanung hat keinen Bezug zu Kundenbeziehungen."
+        "text": "Team collaboration right on deals and tasks",
+        "correct": true,
+        "explanation": "Teams arbeiten im Kontext einzelner Deals, Aufgaben und Supportfälle direkt in Salesforce zusammen."
       }
     ],
     "signalWordAnalysis": [
-      "'separate spreadsheets' und 'CRM system' verweisen auf gemeinsame Kundendaten und Servicefälle."
+      "'share one CRM workspace' und 'out of the box' verweisen auf Echtzeit-Transparenz für Führungskräfte und kontextbezogene Zusammenarbeit direkt an Datensätzen."
     ],
-    "germanExplanation": "Ein CRM-System bündelt Kundenkontakte und Interaktionen an einem Ort und unterstützt auch Servicefälle. Lohnabrechnung und Gebäudeplanung gehören nicht zu seinen Aufgaben.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Get to Know Salesforce Foundations.",
+    "germanExplanation": "Salesforce bündelt Kundendaten an einem zentralen Ort: Führungskräfte sehen aktuelle Deal-Stände in Echtzeit ohne manuelle Statusabfragen, und Teams arbeiten direkt im Kontext einzelner Deals, Aufgaben und Supportfälle zusammen.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Customer Success Platform.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_welcome",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -20175,27 +20191,27 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A small business wants sales, service, marketing, and commerce tools in a single CRM suite without buying separate products. Which Salesforce offering is described?",
-    "questionTextDe": "Ein kleineres Unternehmen möchte Werkzeuge für Sales, Service, Marketing und Commerce in einer einzigen CRM-Suite, ohne einzelne Produkte zu kaufen. Welches Salesforce-Angebot ist beschrieben?",
+    "questionText": "A growing small business of 15 employees new to CRM wants out-of-the-box sales, service, marketing, and commerce tools with guided onboarding in a single suite, without needing custom objects or AgentExchange (formerly AppExchange) apps. Which Salesforce offering fits?",
+    "questionTextDe": "Ein wachsendes kleines Unternehmen mit 15 Mitarbeitenden und ohne CRM-Vorerfahrung möchte sofort nutzbare Werkzeuge für Sales, Service, Marketing und Commerce mit geführtem Onboarding in einer Suite, ohne benutzerdefinierte Objekte oder AgentExchange-Apps (früher AppExchange) zu benötigen. Welches Salesforce-Angebot passt?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Starter Suite",
         "correct": true,
-        "explanation": "Starter Suite bündelt Marketing-, Sales-, Service- und Commerce-Werkzeuge in einer CRM-Suite."
+        "explanation": "Starter Suite bündelt Marketing-, Sales-, Service- und Commerce-Werkzeuge mit geführtem Onboarding für unbegrenzte Nutzer, ohne benutzerdefinierte Objekte oder AgentExchange (früher AppExchange)."
       },
       {
         "id": "b",
-        "text": "Developer Edition",
+        "text": "Free Suite",
         "correct": false,
-        "explanation": "Die Developer Edition ist eine Entwicklerumgebung, keine gebündelte Business-Suite."
+        "explanation": "Free Suite ist auf maximal 2 Nutzer begrenzt und enthält keine Commerce-Werkzeuge."
       },
       {
         "id": "c",
-        "text": "Data 360 (formerly Data Cloud)",
+        "text": "Developer Edition",
         "correct": false,
-        "explanation": "Data 360 (formerly Data Cloud) vereinheitlicht Daten, enthält aber nicht die genannten Business-Werkzeuge als Suite."
+        "explanation": "Die Developer Edition ist eine kostenlose Entwicklungsumgebung, keine produktive Business-Suite."
       },
       {
         "id": "d",
@@ -20205,13 +20221,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'single CRM suite' verweist auf Starter Suite."
+      "'guided onboarding', 'sales, service, marketing, and commerce tools' und 'without needing custom objects' verweisen auf Starter Suite."
     ],
-    "germanExplanation": "Starter Suite fasst Marketing-, Sales-, Service- und Commerce-Werkzeuge in einer einzigen CRM-Suite zusammen. Developer Edition, Data 360 (formerly Data Cloud) und MuleSoft decken andere Zwecke ab.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Architecture.",
+    "germanExplanation": "Starter Suite bündelt Sales, Service, Marketing und Commerce mit geführtem Onboarding in einer Suite für mehr als zwei Nutzer, während benutzerdefinierte Objekte und AgentExchange (früher AppExchange) erst ab Pro Suite enthalten sind.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Salesforce Suites Features and Allocations & Trailhead: Salesforce Starter Suite and Pro Suite.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.easy_help_features.htm&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/salesforce-easy-quick-look"
+      ],
+      "edition": "Free Suite, Starter Suite, Pro Suite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "salesforce-products"
@@ -20220,51 +20239,52 @@
     "id": "fnd-new-219",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Which two kinds of information does the Salesforce Trust site provide? (Choose two.)",
-    "questionTextDe": "Welche zwei Arten von Informationen stellt das Salesforce Trust site bereit? (Wähle zwei.)",
+    "questionText": "An administrator opens the Salesforce Trust website to distinguish an unplanned outage from planned system work. Which two statements describe how the Salesforce Trust website separates incidents from maintenance? (Choose two.)",
+    "questionTextDe": "Ein Administrator öffnet die Salesforce-Trust-Website, um einen ungeplanten Ausfall von geplanten Systemarbeiten zu unterscheiden. Welche zwei Aussagen beschreiben, wie die Salesforce-Trust-Website Störungen (Incidents) und Wartungen (Maintenance) trennt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Live service status by product",
-        "correct": true,
-        "explanation": "Das Trust site zeigt den aktuellen Status je Produkt."
+        "text": "Incidents list custom field limits per edition",
+        "correct": false,
+        "explanation": "Störungen zeigen Verfügbarkeitsereignisse und keine Editionslimits für Felder."
       },
       {
         "id": "b",
-        "text": "Security advisories and compliance information",
-        "correct": true,
-        "explanation": "Es veröffentlicht Sicherheitshinweise sowie Security- und Compliance-Informationen."
+        "text": "Maintenance tabs store deleted user records",
+        "correct": false,
+        "explanation": "Wartungsfenster dokumentieren geplante Systemarbeiten, keine gelöschten Nutzer."
       },
       {
         "id": "c",
-        "text": "User passwords for each org",
-        "correct": false,
-        "explanation": "Passwörter einzelner Nutzer werden dort nicht veröffentlicht."
+        "text": "The Incidents tab tracks active disruptions",
+        "correct": true,
+        "explanation": "Der Tab „Incidents“ zeigt laufende und historische Störungen samt Status und betroffenen Instanzen."
       },
       {
         "id": "d",
-        "text": "Trailhead badge progress of employees",
-        "correct": false,
-        "explanation": "Lernfortschritt gehört zum Trailblazer-Profil, nicht zum Trust site."
+        "text": "The Maintenance tab lists scheduled updates",
+        "correct": true,
+        "explanation": "Der Tab „Maintenance“ führt angekündigte, geplante Wartungsfenster mit Start- und Endzeiten auf."
       }
     ],
     "signalWordAnalysis": [
-      "'Trust site' und 'information' verweisen auf Statusmeldungen sowie Security- und Compliance-Angaben."
+      "'unplanned outage from planned system work' und 'separates incidents from maintenance' verweisen auf die getrennten Tabs Incidents und Maintenance."
     ],
-    "germanExplanation": "Das Salesforce Trust site veröffentlicht den aktuellen Dienststatus je Produkt sowie Sicherheitshinweise und Compliance-Informationen. Persönliche Zugangsdaten oder Lernfortschritte sind dort nicht zu finden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Trust.",
+    "germanExplanation": "Die Salesforce-Trust-Website trennt auf status.salesforce.com zwischen dem Tab „Incidents“ für akute und vergangene Störungen sowie dem Tab „Maintenance“ für angekündigte Wartungsfenster jeweils mit Status, betroffenen Instanzen sowie Start- und Endzeiten.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Check for Ongoing Incidents or Maintenance (xcloud.ongoing_incidents.htm) & Trust FAQ (000387502).",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.ongoing_incidents.htm&type=5",
       "furtherUrls": [
-        "https://trust.salesforce.com"
-      ]
+        "https://help.salesforce.com/s/articleView?id=000387502&language=en_US&type=1",
+        "https://status.salesforce.com/"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
     },
     "topicKey": "salesforce-trust"
   },
@@ -20282,7 +20302,7 @@
     "options": [
       {
         "id": "a",
-        "text": "In the profile menu under the photo in the upper right",
+        "text": "The profile menu under your upper-right photo",
         "correct": true,
         "explanation": "Dort liegt der Switcher, mit dem du zwischen Lightning Experience und Salesforce Classic wechselst."
       },
@@ -20325,15 +20345,15 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales team and a support team should see different content on their Home pages. What can an administrator do?",
-    "questionTextDe": "Ein Vertriebsteam und ein Supportteam sollen auf ihren Home-Seiten unterschiedliche Inhalte sehen. Was kann ein Administrator tun?",
+    "questionText": "A sales team and a support team both work in the same Lightning app, but each profile should see different content on its Home page. What should an administrator do?",
+    "questionTextDe": "Ein Vertriebsteam und ein Supportteam arbeiten beide in derselben Lightning-App, sollen aber auf ihrer Home-Seite je Profil unterschiedliche Inhalte sehen. Was sollte ein Administrator tun?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Move the Home page into a separate app for each team",
+        "text": "Use the org default Home page for all users",
         "correct": false,
-        "explanation": "Die Home-Seite hängt nicht an einer App-Zuordnung, sondern an Profilen und Berechtigungen."
+        "explanation": "Eine gemeinsame Standard-Home-Seite zeigt beiden Profilen innerhalb derselben Lightning-App dieselben Inhalte."
       },
       {
         "id": "b",
@@ -20343,25 +20363,25 @@
       },
       {
         "id": "c",
-        "text": "Assign both teams the same Home page and hide it in Setup",
+        "text": "Assign both teams one shared Home page in Setup",
         "correct": false,
-        "explanation": "Ausblenden in Setup liefert den Teams keine unterschiedlichen Inhalte."
+        "explanation": "Eine einzige geteilte Home-Seite liefert den Profilen keine unterschiedlichen Inhalte."
       },
       {
         "id": "d",
-        "text": "Create custom Home pages that appear for different profiles",
+        "text": "Assign custom Home pages by app and profile",
         "correct": true,
-        "explanation": "Admins können eigene Home-Seiten anlegen und sie je Profil unterschiedlich anzeigen lassen."
+        "explanation": "In Setup | Home oder im Lightning App Builder lassen sich eigene Home-Seiten gezielt für eine Kombination aus Lightning-App und Profil zuweisen."
       }
     ],
     "signalWordAnalysis": [
-      "'different content on their Home pages' und 'administrator' verweisen auf profileigene Home-Seiten."
+      "'same Lightning app' und 'each profile should see different content' verweisen auf die Zuweisung von Home-Seiten nach App und Profil."
     ],
-    "germanExplanation": "Administratoren können mehrere eigene Home-Seiten erstellen; welche erscheint, hängt vom Profil ab. So sehen Vertrieb und Support jeweils passende Inhalte.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "germanExplanation": "Administratoren können in Lightning Experience eigene Home-Seiten erstellen und über die Aktivierung im Lightning App Builder oder unter Setup | Home gezielt nach App-und-Profil-Kombination zuweisen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Assign Custom Home Pages to Specific Apps and Profiles.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.admin_home_lex_app_assign.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "home-page"
@@ -20374,46 +20394,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A support agent works through a long task list and wants to see the details of a selected task on the right side while keeping all tasks on the left. Which feature should the agent use?",
-    "questionTextDe": "Ein Support-Mitarbeiter arbeitet eine lange Aufgabenliste durch und möchte rechts die Details der ausgewählten Aufgabe sehen, während links alle Aufgaben sichtbar bleiben. Welche Funktion sollte er nutzen?",
+    "questionText": "Whenever a user opens the Cases tab, the Recently Viewed list loads by default, even though the user wants their Open Cases list view to open automatically each time. Which action sets it as the default list?",
+    "questionTextDe": "Immer wenn ein Nutzer den Cases-Tab öffnet, lädt standardmäßig die Liste „Recently Viewed“, obwohl der Nutzer jedes Mal automatisch seine Listenansicht „Open Cases“ öffnen möchte. Welche Aktion legt sie als Standardliste fest?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Kanban view of tasks",
+        "text": "Clone the list view",
         "correct": false,
-        "explanation": "Kanban ordnet Karten nach Werten in Spalten, aber nicht Liste und Details nebeneinander."
+        "explanation": "Klonen erstellt eine Kopie der Listenansicht, ändert aber nicht die Standardansicht beim Öffnen des Tabs."
       },
       {
         "id": "b",
-        "text": "Split view in the task list",
+        "text": "Pin the list view",
         "correct": true,
-        "explanation": "Split view zeigt alle Aufgaben links und die Details der ausgewählten Aufgabe rechts."
+        "explanation": "Durch Anheften (Pin) wird die gewählte Listenansicht als Standardansicht für dieses Objekt geladen."
       },
       {
         "id": "c",
-        "text": "A task report sorted by due date",
+        "text": "Sort the list view",
         "correct": false,
-        "explanation": "Ein Bericht zeigt Zeilen, aber keine Detailansicht parallel zur Liste."
+        "explanation": "Sortieren ändert nur die Reihenfolge der Zeilen innerhalb der gerade geöffneten Ansicht."
       },
       {
         "id": "d",
-        "text": "The utility bar with Recent Items",
+        "text": "Share the list view",
         "correct": false,
-        "explanation": "Recent Items öffnet zuletzt verwendete Einträge, keine Detailansicht zur Aufgabe."
+        "explanation": "Freigeben steuert, welche Nutzer die Listenansicht sehen dürfen, setzt sie aber nicht als persönliche Standardansicht."
       }
     ],
     "signalWordAnalysis": [
-      "'details of a selected task on the right side' und 'all tasks on the left' beschreiben split view."
+      "'open automatically each time' und 'default list' verweisen auf das Anheften (Pin) einer Listenansicht."
     ],
-    "germanExplanation": "In einer Aufgabenliste kannst du die geteilte Ansicht (Split View) nutzen: links alle Aufgaben, rechts die Details der ausgewählten Aufgabe. So bleibst du in der Liste, ohne die Aufgabe zu verlassen.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "germanExplanation": "In Lightning Experience lädt standardmäßig „Recently Viewed“, bis du eine andere Listenansicht anheftest (Pin). Die angeheftete Ansicht öffnet sich künftig automatisch als Standardliste für dieses Objekt.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create a Custom List View in Lightning Experience.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.customviews_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "split-view"
+    "topicKey": "list-views"
   },
   {
     "id": "fnd-new-223",
@@ -20423,39 +20443,39 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales operations lead wants users to start global actions from the Home page, the Chatter tab, object pages, and custom Lightning app pages. Which statement about global actions is correct? (Choose two.)",
-    "questionTextDe": "Ein Sales-Operations-Leiter möchte, dass Nutzer globale Aktionen von der Home-Seite, vom Chatter-Tab, von Objektseiten und von eigenen Lightning-App-Seiten starten können. Welche zwei Aussagen zu globalen Aktionen sind korrekt? (Wähle zwei.)",
+    "questionText": "A sales operations lead wants users to create records or log calls quickly from multiple areas of Lightning Experience without opening a specific record first. Which two statements about global actions are correct? (Choose two.)",
+    "questionTextDe": "Ein Sales-Operations-Leiter möchte, dass Nutzer schnell aus verschiedenen Bereichen von Lightning Experience heraus Datensätze anlegen oder Anrufe protokollieren können, ohne zuerst einen bestimmten Datensatz zu öffnen. Welche zwei Aussagen zu globalen Aktionen sind korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "They can be added to any page that supports actions",
-        "correct": true,
-        "explanation": "Globale Aktionen lassen sich auf jeder Seite einblenden, die Aktionen unterstützt."
+        "text": "They work only inside the App Manager screen",
+        "correct": false,
+        "explanation": "Der App Manager dient der App-Konfiguration; globale Aktionen erscheinen auf Seiten für Endanwender."
       },
       {
         "id": "b",
-        "text": "They are limited to the Home page of an app",
-        "correct": false,
-        "explanation": "Neben der Home-Seite unterstützen auch Chatter, Objektseiten und eigene Lightning-App-Seiten globale Aktionen."
+        "text": "They appear on pages that support actions",
+        "correct": true,
+        "explanation": "Globale Aktionen lassen sich jeder Seite hinzufügen, die Aktionen unterstützt – etwa Home, Chatter, Objekt- und App-Seiten."
       },
       {
         "id": "c",
-        "text": "They can include actions such as creating a record or logging a call",
-        "correct": true,
-        "explanation": "Typische globale Aktionen legen Datensätze an oder protokollieren Anrufe."
+        "text": "They replace every object-specific record page",
+        "correct": false,
+        "explanation": "Globale Aktionen ergänzen Seiten, sie ersetzen keine Objektseiten."
       },
       {
         "id": "d",
-        "text": "They replace the object-specific record pages",
-        "correct": false,
-        "explanation": "Globale Aktionen ergänzen Seiten, sie ersetzen keine Objektseiten."
+        "text": "They can create records or log calls",
+        "correct": true,
+        "explanation": "Typische globale Aktionen legen Datensätze an oder protokollieren Anrufe."
       }
     ],
     "signalWordAnalysis": [
-      "'Home page, the Chatter tab, object pages, and custom Lightning app pages' beschreibt, wo globale Aktionen erscheinen können."
+      "'from multiple areas of Lightning Experience' und 'Which two statements about global actions are correct?' verweisen auf Einsatzort und Funktion globaler Aktionen."
     ],
-    "germanExplanation": "Globale Aktionen sind auf jeder Seite verfügbar, die Aktionen unterstützt – etwa Home, Chatter, Objektseiten und eigene Lightning-App-Seiten. Sie können z. B. Datensätze anlegen oder Anrufe protokollieren, ersetzen aber keine Objektseiten.",
+    "germanExplanation": "Globale Aktionen lassen sich auf jeder Seite einbinden, die Aktionen unterstützt (z. B. Home-Seite, Chatter-Tab, Objektseiten und eigene Lightning-App-Seiten). Sie können unter anderem Datensätze anlegen oder Anrufe protokollieren, ersetzen aber keine Objektseiten.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Global Quick Actions.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
@@ -20478,37 +20498,40 @@
     "options": [
       {
         "id": "a",
-        "text": "Check whether the object or field is searchable",
-        "correct": true,
-        "explanation": "Nicht alle Objekte und Felder sind durchsuchbar; das erklärt leere Treffer."
+        "text": "Disable Dynamic Forms on the record layout",
+        "correct": false,
+        "explanation": "Dynamic Forms steuern die Felddarstellung auf Datensatzseiten, nicht den Suchindex."
       },
       {
         "id": "b",
-        "text": "Make sure the user has access to the record",
+        "text": "Verify the object or field is searchable",
         "correct": true,
-        "explanation": "Die Suche liefert nur Treffer, für die der Nutzer Leseberechtigung hat."
+        "explanation": "Nicht alle Objekte und Felder sind durchsuchbar; das erklärt fehlende Treffer."
       },
       {
         "id": "c",
-        "text": "Delete the record and create it again",
-        "correct": false,
-        "explanation": "Ein Löschen und Neuanlegen ändert nichts an Suchbarkeit oder Zugriff."
+        "text": "Confirm the user has access to the record",
+        "correct": true,
+        "explanation": "Die globale Suche liefert nur Treffer, für die der Nutzer Leseberechtigung hat."
       },
       {
         "id": "d",
-        "text": "Turn off the search index in Setup",
+        "text": "Pin another List View on the object tab",
         "correct": false,
-        "explanation": "Das würde die Suche nicht reparieren, sondern weitere Treffer verhindern."
+        "explanation": "Das Anheften einer Listenansicht ändert die Suchergebnisse von Global Search nicht."
       }
     ],
     "signalWordAnalysis": [
       "'cannot find a record' und 'Global Search' verweisen auf Suchbarkeit und Zugriffsrechte als typische Ursachen."
     ],
-    "germanExplanation": "Wenn die globale Suche nichts findet, prüfe zuerst, ob das Objekt oder Feld durchsuchbar ist und ob der Nutzer auf den Datensatz zugreifen darf. Die Suche gibt nur Ergebnisse zurück, die der Nutzer sehen darf.",
+    "germanExplanation": "Wenn Global Search keinen Treffer liefert, prüfe unter anderem, ob Objekt und Feld durchsuchbar sind und ob der Nutzer Zugriff auf den Datensatz hat. Dynamic Forms oder angeheftete Listenansichten beeinflussen den Suchindex nicht.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started"
+      ],
+      "edition": "Lightning Experience; All editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "global-search"
@@ -20539,9 +20562,9 @@
       },
       {
         "id": "c",
-        "text": "The List View dropdown",
+        "text": "The List View menu",
         "correct": true,
-        "explanation": "Über das List View dropdown erreichst du alle gespeicherten Listenansichten des Objekts."
+        "explanation": "Über das List View dropdown menu erreichst du alle gespeicherten Listenansichten des Objekts."
       },
       {
         "id": "d",
@@ -20570,15 +20593,15 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A consultant works in several customer orgs and wants to switch between them without logging out and in again. Where is this possible?",
-    "questionTextDe": "Ein Berater arbeitet in mehreren Kunden-Orgs und möchte zwischen ihnen wechseln, ohne sich jedes Mal ab- und wieder anzumelden. Wo ist das möglich?",
+    "questionText": "A consultant has already added and authenticated usernames for several customer orgs in Lightning Experience and wants to switch between them without logging out. Where can the consultant switch?",
+    "questionTextDe": "Ein Berater hat bereits Benutzernamen für mehrere Kunden-Orgs in Lightning Experience hinzugefügt und authentifiziert und möchte zwischen ihnen wechseln, ohne sich abzumelden. Wo kann er wechseln?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "In the profile menu in Lightning Experience",
         "correct": true,
-        "explanation": "Über das Profilmenü lassen sich zwischen Nutzerkonten und Orgs wechseln."
+        "explanation": "Über das Avatar-/Profilmenü lassen sich bereits hinzugefügte und authentifizierte Benutzernamen anderer Orgs wechseln, sofern die Funktion nicht in den Session Settings deaktiviert wurde."
       },
       {
         "id": "b",
@@ -20600,13 +20623,13 @@
       }
     ],
     "signalWordAnalysis": [
-      "'switch between them without logging out and in again' verweist auf den Org-Wechsel im Profilmenü."
+      "'added and authenticated usernames' und 'switch between them without logging out' verweisen auf den Kontowechsel im Profilmenü."
     ],
-    "germanExplanation": "Im Profilmenü von Lightning Experience kannst du zwischen Nutzerkonten und zwischen Orgs wechseln, ohne dich neu anzumelden. Voraussetzung ist, dass dein Konto für die jeweiligen Orgs freigeschaltet ist.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "germanExplanation": "Im Profilmenü (Avatar) von Lightning Experience kannst du zwischen bereits hinzugefügten und authentifizierten Benutzernamen anderer Orgs wechseln, ohne dich abzumelden – sofern Systemadministratoren diese Funktion in den Session Settings aktiviert lassen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Switch Between Usernames in Salesforce Lightning Experience (000390269).",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=000390269&language=en_US&type=1",
+      "edition": "Lightning Experience",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "personal-settings"
@@ -20619,46 +20642,46 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator is looking in Setup for the configuration page of a specific feature but knows only its name. Which Setup element finds the page fastest?",
-    "questionTextDe": "Ein Administrator sucht in Setup die Konfigurationsseite für eine bestimmte Funktion, kennt aber nur deren Namen. Welches Setup-Element findet die Seite am schnellsten?",
+    "questionText": "A user changed their email address in Personal Information under Settings and notices their login username did not change. Why does the username stay the same?",
+    "questionTextDe": "Ein Nutzer hat seine E-Mail-Adresse unter „Personal Information“ in den persönlichen Einstellungen geändert und stellt fest, dass sich sein Login-Benutzername nicht geändert hat. Warum bleibt der Benutzername gleich?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "The Object Manager tab",
+        "text": "Email updates apply only in Salesforce Classic",
         "correct": false,
-        "explanation": "Der Object Manager listet Objekte und deren Einstellungen, aber nicht jede Setup-Seite."
+        "explanation": "E-Mail-Änderungen gelten für die Kommunikation in der Org insgesamt, nicht nur für Salesforce Classic."
       },
       {
         "id": "b",
-        "text": "The Setup Home carousel",
+        "text": "Global Search must re-index the user record first",
         "correct": false,
-        "explanation": "Das Karussell zeigt Schnellzugriffe, filtert aber nicht nach einem Begriff."
+        "explanation": "Die Suchindizierung hat keinen Einfluss auf den Zusammenhang zwischen E-Mail-Adresse und Login-Benutzername."
       },
       {
         "id": "c",
-        "text": "The Recent Items list",
-        "correct": false,
-        "explanation": "Recent Items zeigt zuletzt besuchte Einträge, findet aber keine unbekannte Seite."
+        "text": "Username is separate; only admins can change it",
+        "correct": true,
+        "explanation": "Benutzername (Login) und E-Mail-Adresse (Kommunikation) sind getrennt; nur der Administrator ändert den Benutzernamen."
       },
       {
         "id": "d",
-        "text": "The Quick Find box",
-        "correct": true,
-        "explanation": "Quick Find filtert die Setup-Seiten beim Tippen auf die passenden Namen."
+        "text": "The Recycle Bin blocks username edits for 15 days",
+        "correct": false,
+        "explanation": "Der Papierkorb hält gelöschte Datensätze vor und sperrt keine Änderungen am Benutzernamen."
       }
     ],
     "signalWordAnalysis": [
-      "'knows only its name' und 'finds the page fastest' verweisen auf die Quick Find box."
+      "'changed their email address in Personal Information' und 'login username did not change' verweisen auf die Trennung von E-Mail und Benutzername."
     ],
-    "germanExplanation": "Quick Find ist die schnellste Suche nach Setup-Seiten, wenn du den Namen kennst: Beim Tippen zeigt die Liste nur die passenden Seiten. Object Manager, Carousel und Recent Items dienen anderen Zwecken.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "germanExplanation": "In Salesforce können Benutzername (Teil der Login-Daten) und E-Mail-Adresse (für Kommunikation) unterschiedlich sein. Nutzer können ihre E-Mail-Adresse unter Settings | Personal Information aktualisieren (ggf. mit Bestätigungslink), während eine Änderung des Benutzernamens über den Salesforce-Administrator erfolgt.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Update Personal Information (xcloud.usersetup.htm).",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.usersetup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-navigation"
+    "topicKey": "personal-settings"
   },
   {
     "id": "fnd-new-228",
@@ -20717,37 +20740,37 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator needs to work on fields, page layouts, and record types of the Account object. Which two statements about the Object Manager are correct? (Choose two.)",
-    "questionTextDe": "Ein Administrator möchte Felder, Seitenlayouts und Record Types des Account-Objekts bearbeiten. Welche zwei Aussagen über den Object Manager sind korrekt? (Wähle zwei.)",
+    "questionText": "An administrator must adjust the structure of the Account object in Lightning Experience. Which two statements about the Object Manager in Setup are correct? (Choose two.)",
+    "questionTextDe": "Ein Administrator muss die Struktur des Account-Objekts in Lightning Experience anpassen. Welche zwei Aussagen über den Object Manager in Setup sind korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "It lists standard and custom objects in one place",
+        "text": "It lists standard and custom objects together",
         "correct": true,
-        "explanation": "Der Object Manager zeigt Standard- und benutzerdefinierte Objekte an einem Ort."
+        "explanation": "Der Object Manager zeigt sowohl Standard- als auch benutzerdefinierte Objekte an einem Ort."
       },
       {
         "id": "b",
-        "text": "It provides fields, layouts, and record types for each object",
-        "correct": true,
-        "explanation": "Über den Object Manager erreichst du diese objektspezifischen Einstellungen."
+        "text": "It manages only custom objects built by admins",
+        "correct": false,
+        "explanation": "Er umfasst ebenso Standardobjekte wie Account und Contact."
       },
       {
         "id": "c",
-        "text": "It replaces the Setup Home page completely",
+        "text": "It replaces the Setup Home tab for all tasks",
         "correct": false,
-        "explanation": "Der Object Manager ist Teil von Setup und ersetzt die Setup Home nicht."
+        "explanation": "Der Object Manager ergänzt Setup Home und ersetzt sie nicht für allgemeine Einstellungen."
       },
       {
         "id": "d",
-        "text": "It manages only custom objects created by admins",
-        "correct": false,
-        "explanation": "Er umfasst auch Standardobjekte wie Account und Contact."
+        "text": "It opens each object's fields and page layouts",
+        "correct": true,
+        "explanation": "Über den Object Manager erreichst du je Objekt Felder, Seitenlayouts, Record Types und weitere Einstellungen."
       }
     ],
     "signalWordAnalysis": [
-      "'fields, page layouts, and record types' und 'Object Manager' verweisen auf dessen zentrale Objektverwaltung."
+      "'adjust the structure of the Account object' und 'Object Manager in Setup' verweisen auf die zentrale Objektverwaltung."
     ],
     "germanExplanation": "Der Object Manager ist die zentrale Anlaufstelle für alle Objekte – Standard wie benutzerdefiniert – und deren Einstellungen wie Felder, Layouts und Record Types. Die Setup Home ersetzt er dabei nicht.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
@@ -20815,46 +20838,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator opens Setup Home and wants fast shortcuts to the most important setup tools. What does Setup Home provide for this?",
-    "questionTextDe": "Ein Administrator öffnet die Setup Home und möchte schnelle Verknüpfungen zu den wichtigsten Setup-Werkzeugen. Was bietet die Setup Home dafür?",
+    "questionText": "An administrator wants to build a new Lightning app by cloning an existing app in App Manager instead of starting from scratch. Which type of app can be cloned there?",
+    "questionTextDe": "Ein Administrator möchte im App Manager eine neue Lightning-App durch Klonen einer vorhandenen App erstellen, statt von Grund auf neu zu beginnen. Welcher App-Typ lässt sich dort klonen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "The carousel of important setup tools",
-        "correct": true,
-        "explanation": "Das Karussell auf der Setup Home bündelt Schnellzugriffe auf wichtige Werkzeuge."
+        "text": "Standard Salesforce apps like Sales",
+        "correct": false,
+        "explanation": "Standard-Apps wie Sales lassen sich im App Manager nicht klonen."
       },
       {
         "id": "b",
-        "text": "A debug log for every user session",
+        "text": "Salesforce Classic apps in Setup",
         "correct": false,
-        "explanation": "Debug-Logs sind technische Protokolle, keine Schnellzugriffe."
+        "explanation": "Classic-Apps lassen sich im App Manager nicht direkt als Vorlage klonen."
       },
       {
         "id": "c",
-        "text": "The list of all deleted records",
-        "correct": false,
-        "explanation": "Gelöschte Datensätze liegen im Papierkorb, nicht auf der Setup Home."
+        "text": "Custom Lightning apps",
+        "correct": true,
+        "explanation": "Die Klon-Funktion im App Manager steht ausschließlich für bestehende benutzerdefinierte Lightning-Apps zur Verfügung."
       },
       {
         "id": "d",
-        "text": "The email templates of the org",
+        "text": "Installed third-party managed apps",
         "correct": false,
-        "explanation": "E-Mail-Vorlagen sind eine einzelne Funktion und kein Schnellzugriff der Setup Home."
+        "explanation": "Verwaltete, verbundene oder Community-Apps können im App Manager nicht geklont werden."
       }
     ],
     "signalWordAnalysis": [
-      "'fast shortcuts to the most important setup tools' verweist auf das Karussell der Setup Home."
+      "'cloning an existing app in App Manager' fragt nach der Einschränkung auf benutzerdefinierte Lightning-Apps."
     ],
-    "germanExplanation": "Die Setup Home ist als Startpunkt für schnelle Wege gedacht; das Karussell zeigt wichtige Setup-Werkzeuge und Informationen mit direktem Zugriff.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "germanExplanation": "Im App Manager steht die Aktion „Clone“ nur für bestehende benutzerdefinierte Lightning-Apps zur Verfügung – nicht für Standard-, Connected-, Managed-, Community- oder Classic-Apps.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create a Lightning App (platform.apps_lightning_create.htm).",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.apps_lightning_create.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-navigation"
+    "topicKey": "app-manager"
   },
   {
     "id": "fnd-new-232",
@@ -20864,46 +20887,46 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A security review asks how long Setup Audit Trail records are kept before they are deleted. What is the documented retention period?",
-    "questionTextDe": "Eine Sicherheitsprüfung fragt, wie lange Einträge im Setup Audit Trail aufbewahrt werden, bevor sie gelöscht werden. Welche dokumentierte Aufbewahrungsdauer gilt?",
+    "questionText": "A sales rep searches Global Search for a common contact name and gets dozens of matches across different companies in instant results. What narrows the instant results and search matches directly to the right contact?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter sucht in Global Search nach einem häufigen Kontaktnamen und erhält in den Sofortvorschlägen Dutzende Treffer verschiedener Firmen. Was grenzt die Sofortvorschläge und Suchergebnisse direkt auf den richtigen Kontakt ein?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "30 days",
+        "text": "Clearing browser cookies before running search",
         "correct": false,
-        "explanation": "30 Tage nennt die Seite nicht als Aufbewahrungsdauer."
+        "explanation": "Browser-Cookies zu löschen ändert die Treffermenge der globalen Suche nicht."
       },
       {
         "id": "b",
-        "text": "One year",
+        "text": "Switching from Lightning Experience to Classic",
         "correct": false,
-        "explanation": "Ein Jahr ist zu lang; die Einträge werden nach 180 Tagen gelöscht."
+        "explanation": "Beide Oberflächen nutzen denselben Suchindex; ein Wechsel grenzt Namensdubletten nicht ein."
       },
       {
         "id": "c",
-        "text": "Indefinitely until an admin deletes them",
-        "correct": false,
-        "explanation": "Die Einträge werden automatisch nach 180 Tagen gelöscht."
+        "text": "Including the account name in the search",
+        "correct": true,
+        "explanation": "Das Ergänzen des Account-Namens (z. B. „John Smith Acme“) grenzt sowohl die Suchergebnisse als auch Sofortvorschläge in Lightning Experience gezielt ein."
       },
       {
         "id": "d",
-        "text": "180 days",
-        "correct": true,
-        "explanation": "Nach 180 Tagen werden Setup-Einträge gelöscht; bis dahin können sie auch heruntergeladen werden."
+        "text": "Pinning the All Contacts list view as default",
+        "correct": false,
+        "explanation": "Das Anheften einer Listenansicht beeinflusst nur die Standardansicht auf dem Tab, nicht die Treffer von Global Search."
       }
     ],
     "signalWordAnalysis": [
-      "'how long Setup Audit Trail records are kept' fragt nach der dokumentierten Aufbewahrungsdauer."
+      "'dozens of matches across different companies' und 'narrows the instant results and search matches' verweisen auf das Ergänzen des Account-Namens im Suchbegriff."
     ],
-    "germanExplanation": "Der Setup Audit Trail behält Einträge 180 Tage lang. Innerhalb dieser Zeit lassen sie sich herunterladen; danach werden die Einträge automatisch gelöscht.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Setup Changes with Setup Audit Trail.",
+    "germanExplanation": "Bei häufigen Kontaktnamen oder Opportunities liefert die globale Suche gezieltere Treffer und Sofortvorschläge (Instant Results), wenn der Account-Name an den Suchbegriff angehängt wird (z. B. „John Smith Acme“).",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Search for Records in Lightning Experience (xcloud.basics_search_records_lex.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; All editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-audit-trail"
+    "topicKey": "search-results-filtering"
   },
   {
     "id": "fnd-new-233",
@@ -20919,25 +20942,25 @@
     "options": [
       {
         "id": "a",
-        "text": "Under Users | Profiles, then New Profile",
+        "text": "In Quick Find enter Profiles, select Profiles, then New Profile",
         "correct": false,
         "explanation": "Profile steuern Berechtigungen, definieren aber keine globalen Aktionen."
       },
       {
         "id": "b",
-        "text": "Under Objects | Account, then Buttons, Links and Actions",
+        "text": "In Object Manager select Account, then Buttons, Links, Actions",
         "correct": false,
-        "explanation": "Das betrifft objektbezogene Aktionen, nicht globale."
+        "explanation": "Das betrifft objektbezogene Aktionen am Account, keine globalen Aktionen."
       },
       {
         "id": "c",
-        "text": "Under Actions | Global Actions, then New Action",
+        "text": "In Quick Find enter Actions, Global Actions, then New Action",
         "correct": true,
-        "explanation": "Dort legst du globale Aktionen an und konfigurierst sie."
+        "explanation": "In Setup gibst du in Quick Find „Actions“ ein, wählst „Global Actions“ und klickst auf „New Action“."
       },
       {
         "id": "d",
-        "text": "Under Email | Templates, then New Template",
+        "text": "In Quick Find enter Email, select Templates, then New Template",
         "correct": false,
         "explanation": "E-Mail-Vorlagen sind keine globalen Aktionen."
       }
@@ -20945,7 +20968,7 @@
     "signalWordAnalysis": [
       "'custom global action' und 'Where in Setup' verweisen auf Actions | Global Actions."
     ],
-    "germanExplanation": "Globale Aktionen werden in Setup über Actions | Global Actions verwaltet; mit New Action legst du eine neue an.",
+    "germanExplanation": "Um eine globale Aktion zu erstellen, gibst du in Setup im Feld Quick Find „Actions“ ein, wählst „Global Actions“ und klickst anschließend auf „New Action“.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Global Quick Actions.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
@@ -20974,21 +20997,21 @@
       },
       {
         "id": "b",
-        "text": "Clone the existing list view and customize the filters",
+        "text": "Clone the existing list view and add filters",
         "correct": true,
         "explanation": "Klonen übernimmt die vorhandene Konfiguration; danach ergänzt du nur die zwei Filter."
       },
       {
         "id": "c",
-        "text": "Ask the admin to build a new report type",
+        "text": "Ask the admin to build a new custom report type",
         "correct": false,
-        "explanation": "Ein neuer Berichtstyp ist für zwei zusätzliche Filter unnötig aufwändig."
+        "explanation": "Ein neuer Berichtstyp ist für zwei zusätzliche Filter auf einer Listenansicht nicht erforderlich."
       },
       {
         "id": "d",
-        "text": "Edit the existing view and delete the old one",
+        "text": "Save a new Dashboard component with two filters",
         "correct": false,
-        "explanation": "Damit wird die bestehende Ansicht verändert statt eine zweite erzeugt."
+        "explanation": "Eine Dashboard-Komponente ersetzt keine gefilterte Listenansicht auf dem Objekt."
       }
     ],
     "signalWordAnalysis": [
@@ -21017,27 +21040,27 @@
     "options": [
       {
         "id": "a",
-        "text": "Emails, tasks, and events by next steps and past activity",
+        "text": "Emails, tasks, and events for the record",
         "correct": true,
-        "explanation": "Die Activity Timeline gruppiert E-Mails, Aufgaben und Ereignisse nach nächsten Schritten und vergangener Aktivität."
+        "explanation": "Die Activity Timeline gruppiert E-Mails, Aufgaben und Ereignisse nach nächsten Schritten und vergangenen Aktivitäten."
       },
       {
         "id": "b",
-        "text": "Only the files uploaded to the record by users",
+        "text": "Related lists for Contacts and Cases only",
         "correct": false,
-        "explanation": "Dateien sind nicht der Inhalt der Activity Timeline."
+        "explanation": "Related Lists zeigen verknüpfte Datensätze in eigenen Bereichen, nicht als Activity Timeline."
       },
       {
         "id": "c",
-        "text": "The system permissions of the current user",
+        "text": "Key summary fields in the Highlights Panel",
         "correct": false,
-        "explanation": "Berechtigungen zeigt die Timeline nicht."
+        "explanation": "Das Highlights Panel oben auf der Datensatzseite zeigt ausgewählte Schlüsselfelder aus dem Compact Layout."
       },
       {
         "id": "d",
-        "text": "All deleted records of the Contact in the recycle bin",
+        "text": "Field history changes tracked on the object",
         "correct": false,
-        "explanation": "Gelöschte Datensätze liegen im Papierkorb, nicht in der Timeline."
+        "explanation": "Die Feldhistorie protokolliert geänderte Feldwerte in einer eigenen Historienliste, nicht in der Activity Timeline."
       }
     ],
     "signalWordAnalysis": [
@@ -21068,25 +21091,25 @@
         "id": "a",
         "text": "The Performance chart of the sales team",
         "correct": false,
-        "explanation": "Das Performance-Diagramm zeigt Kennzahlen, keine zuletzt geöffneten Datensätze."
+        "explanation": "Das Performance-Diagramm zeigt Umsatz- und Zielkennzahlen, keine zuletzt geöffneten Datensätze."
       },
       {
         "id": "b",
-        "text": "The News section about customers",
+        "text": "Today's Events on the Home page",
         "correct": false,
-        "explanation": "News zeigt aktuelle Nachrichten zu Kunden, keine Datensatzliste."
+        "explanation": "Today's Events zeigt anstehende Kalendereinträge des Tages, keine zuletzt bearbeiteten Datensätze."
       },
       {
         "id": "c",
         "text": "The Assistant with today's tasks",
         "correct": false,
-        "explanation": "Der Assistant hebt Aufgaben hervor, listet aber nicht die letzten Datensätze."
+        "explanation": "Der Assistant hebt fällige Aufgaben und Deal-Hinweise hervor, listet aber nicht die letzten Datensätze."
       },
       {
         "id": "d",
         "text": "The Recent Records component",
         "correct": true,
-        "explanation": "Das Recent Records component zeigt zuletzt verwendete Datensätze zum direkten Wiederöffnen."
+        "explanation": "Die Komponente „Recent Records“ auf der Home-Seite zeigt zuletzt verwendete Datensätze zum direkten Wiederöffnen."
       }
     ],
     "signalWordAnalysis": [
