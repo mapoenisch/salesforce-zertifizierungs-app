@@ -619,9 +619,9 @@
           },
           {
             "id": "a",
-            "text": "Use the conversation preview in Agentforce Builder (formerly Agent Builder) to test responses, and review the agent's permissions.",
+            "text": "Use the preview in Agentforce Builder (formerly Agent Builder) to test responses, and review the agent's permissions.",
             "correct": true,
-            "explanation": "Laut Exam Outline gehören leichtes Testen über die Conversation Preview und die Prüfung von Agent-Berechtigungen explizit zu den Administrator-Aufgaben vor dem Go-Live."
+            "explanation": "Die Preview testet Antworten vor dem Go-Live; die Berechtigungen des Agent-Users bestimmen, welche Daten der Agent lesen oder ändern kann."
           },
           {
             "id": "d",
@@ -637,7 +637,16 @@
       "'must confirm the agent behaves correctly and cannot take unintended actions' verweist auf Testing (Conversation Preview) und Berechtigungsprüfung."
     ],
     "germanExplanation": "Vor dem produktiven Einsatz eines Agentforce-Agenten gehören Testen über die Conversation Preview und die Prüfung der Agent-Berechtigungen zu den Pflichtaufgaben des Administrators.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentforce-trust-layer"
   },
   {
     "id": "read-fnd-001",
@@ -4011,10 +4020,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'using real, current Salesforce order data, rather than... general knowledge alone' ist das zentrale Signal für Grounding."
+      "'using real, current Salesforce order data' und 'general knowledge alone' sind das zentrale Signal für Grounding."
     ],
     "germanExplanation": "Grounding sorgt dafür, dass ein Agent seine Antworten auf verlässliche, echte Salesforce-Daten stützt.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_arch.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.einstein_generative_ai_grounding_setup.htm&language=en_US&type=5"
+      ],
+      "edition": "Enterprise, Performance, and Unlimited Editions with an Einstein for Sales, Einstein for Platform, Einstein for Service, Einstein 1 Service, or Einstein GPT Service add-on",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentforce-trust-layer"
   },
   {
     "id": "read-adm-059",
@@ -4118,10 +4136,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'run a structured series of test conversations... to catch problems before go-live' verweist direkt auf das Agentforce Testing Center."
+      "'run a structured series of test conversations' und 'to catch problems before go-live' verweisen direkt auf das Agentforce Testing Center."
     ],
     "germanExplanation": "Das Agentforce Testing Center ist für systematische, strukturierte Tests eines Agenten vor dem produktiven Einsatz gedacht.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentforce-routing-boundaries-and-testing"
   },
   {
     "id": "read-fnd-036",
@@ -6347,7 +6371,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "A returns agent should answer policy questions and hand off discretionary exceptions. In testing it invokes the standard return action even for exceptions.",
-    "scenarioDe": "Ein Agent beantwortet Rückgabefragen und soll Kulanzanfragen übergeben. Im Test führt er auch bei Ausnahmen die Standardaktion aus.",
+    "scenarioDe": "Ein Rückgabe-Agent soll Fragen zur Rückgaberichtlinie beantworten und Kulanzausnahmen an Menschen übergeben. Im Test ruft er die Standard-Rückgabeaktion auch bei Ausnahmen auf.",
     "questions": [
       {
         "id": "read-adm-exp-a8-q1",
@@ -6386,7 +6410,7 @@
         "id": "read-adm-exp-a8-q2",
         "type": "single-choice",
         "text": "Which test result proves that the exception boundary works?",
-        "questionTextDe": "Welches Testergebnis belegt die korrekte Behandlung von Ausnahmen?",
+        "questionTextDe": "Welches Testergebnis belegt, dass die Ausnahmegrenze funktioniert?",
         "options": [
           {
             "id": "a",
@@ -6417,13 +6441,21 @@
       }
     ],
     "signalWordAnalysis": [
-      "wrong action",
-      "before activation",
-      "test result",
-      "exception boundary"
+      "'invokes the standard return action even for exceptions' im Szenario.",
+      "'improve selection' und 'before activation' in Teilfrage 1.",
+      "'test result' und 'exception boundary' in Teilfrage 2."
     ],
     "germanExplanation": "Präzisere Instruktionen und Tests beider Fälle zeigen, ob die Auswahl passt. Entscheidend sind die tatsächliche Aktion und Weitergabe.",
-    "source": "https://admin.salesforce.com/blog/2026/what-the-salesforce-certified-platform-administrator-exam-update-means-for-admins"
+    "source": "https://admin.salesforce.com/blog/2026/what-the-salesforce-certified-platform-administrator-exam-update-means-for-admins",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentforce-subagent-routing"
   },
   {
     "id": "read-fnd-exp-f1",
