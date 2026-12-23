@@ -1610,11 +1610,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "App Launcher",
-    "definition": "A menu, opened from the grid icon, that lets users quickly switch between different Salesforce apps, such as Sales or Service.",
+    "definition": "A grid-icon menu allowing users to switch between Salesforce apps.",
     "distractorDefinitions": [
-      "The top navigation bar that lists an app's main tabs, such as Accounts or Opportunities.",
-      "A search bar that finds records across multiple objects from a single field.",
-      "The central area, accessed via the gear icon, where administrators configure Salesforce."
+      "A top horizontal bar displaying navigation tabs inside an active app.",
+      "A persistent top search box finding matching records across all objects.",
+      "A central admin workspace accessed via the gear icon to configure orgs."
     ],
     "germanExplanation": "Ein über das Raster-Symbol geöffnetes Menü, mit dem Nutzer schnell zwischen verschiedenen Salesforce-Apps wie Sales oder Service wechseln können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1627,11 +1627,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Navigation Bar",
-    "definition": "The horizontal bar near the top of a Salesforce app that lists its tabs, such as Home, Accounts, or Opportunities, for moving between areas of the app.",
+    "definition": "A horizontal top bar listing an app's tabs to move between sections.",
     "distractorDefinitions": [
-      "A menu that lets users quickly switch between entirely different Salesforce apps.",
-      "A footer bar that gives quick access to tools like a phone dialer or notes without leaving the page.",
-      "A search bar that finds records across multiple objects from a single field."
+      "A grid menu letting users switch between separate Salesforce apps.",
+      "A fixed footer strip providing quick tools without leaving the page.",
+      "A header search input finding matching records across multiple objects."
     ],
     "germanExplanation": "Die horizontale Leiste oben in einer Salesforce-App, die deren Tabs wie Home, Accounts oder Opportunities auflistet, um zwischen Bereichen zu wechseln.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1644,11 +1644,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Setup",
-    "definition": "The central administrative area, accessed via the gear icon, where an administrator configures objects, users, security, and other org-wide settings.",
+    "definition": "A gear-icon admin area for configuring org objects, users, and access.",
     "distractorDefinitions": [
-      "An area where an individual user can update their own profile details, such as email and language.",
-      "A menu that lets users quickly switch between different Salesforce apps.",
-      "A search bar that finds records across multiple objects at once."
+      "A user menu for changing personal language, email, and alerts.",
+      "A grid menu letting users switch quickly between Salesforce apps.",
+      "A header search field querying records across multiple objects."
     ],
     "germanExplanation": "Der zentrale Administrationsbereich, erreichbar über das Zahnrad-Symbol, in dem Objekte, Nutzer, Sicherheit und weitere Org-Einstellungen konfiguriert werden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1661,11 +1661,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Global Search",
-    "definition": "A search bar at the top of every page that lets a user find records across multiple objects at once, based on their access.",
+    "definition": "A top-of-page search bar finding accessible records across objects.",
     "distractorDefinitions": [
-      "A saved, filtered list of records from a single object.",
-      "A footer bar with quick access to tools such as a phone dialer or recent records.",
-      "A menu that lets users quickly switch between different Salesforce apps."
+      "A saved table showing filtered records from a single object.",
+      "A bottom footer strip offering quick tools across app pages.",
+      "A grid menu allowing quick switching between different Salesforce apps."
     ],
     "germanExplanation": "Eine Suchleiste am oberen Seitenrand, mit der ein Nutzer objektübergreifend Datensätze finden kann, entsprechend seinen Zugriffsrechten.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1678,11 +1678,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Kanban View",
-    "definition": "A view that displays records as cards grouped into columns, such as opportunity stages, letting users see progress at a glance and drag cards between columns.",
+    "definition": "A card-column board showing progress and letting users drag records.",
     "distractorDefinitions": [
-      "A saved, filtered list of records from a single object, shown as rows in a table.",
-      "A section on a record's detail page that shows other linked records, such as Contacts on an Account.",
-      "A built-in list view that automatically shows the records a user opened most recently, without any manual setup."
+      "A saved, filtered table displaying single-object records in plain rows.",
+      "A detail-page section displaying child records linked to one parent item.",
+      "An automatic list view displaying records a user opened most recently."
     ],
     "germanExplanation": "Zeigt Datensätze als Karten in Spalten, z. B. Opportunity-Stages, sodass Fortschritt auf einen Blick sichtbar ist und Karten verschoben werden können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1695,11 +1695,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Recently Viewed",
-    "definition": "A built-in list view that automatically shows the records a user opened most recently, without requiring any manual setup.",
+    "definition": "An automatic list showing the records a user opened most recently.",
     "distractorDefinitions": [
-      "A view that displays records as cards grouped into columns, such as opportunity stages.",
-      "A saved, filtered list of records from a single object, such as 'My Open Opportunities'.",
-      "A section on a record's detail page that shows other records linked to it."
+      "A visual column board displaying records as draggable stage cards.",
+      "A saved custom filter displaying matching records from a single object.",
+      "A record-page section showing other records connected to the open item."
     ],
     "germanExplanation": "Eine eingebaute List View, die automatisch die zuletzt geöffneten Datensätze eines Nutzers anzeigt, ohne manuelle Einrichtung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1712,11 +1712,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "List View",
-    "definition": "A filtered, often saved, list of records from a single object, such as 'My Open Opportunities', displayed as rows in a table.",
+    "definition": "A filterable record table for one object showing matching rows inline.",
     "distractorDefinitions": [
-      "A view that displays records as cards grouped into columns, letting users drag cards between stages.",
-      "A section on a record's detail page showing other records linked to it, such as Contacts on an Account.",
-      "A display of records that meet specific criteria, which can combine data from more than one object."
+      "A column board showing cards users drag across workflow stages.",
+      "A detail-page block displaying records linked to a parent record.",
+      "A cross-object summary querying records into grouped charts or rows."
     ],
     "germanExplanation": "Eine gefilterte, oft gespeicherte Liste von Datensätzen eines einzelnen Objekts, z. B. 'My Open Opportunities', dargestellt als Tabellenzeilen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1729,11 +1729,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Related List",
-    "definition": "A section on a record's detail page that shows other records linked to it, such as the list of Contacts related to an Account.",
+    "definition": "A record detail section displaying other records linked to that item.",
     "distractorDefinitions": [
-      "A filtered list of records from a single object, such as 'My Open Opportunities'.",
-      "A built-in list that automatically shows the records a user opened most recently.",
-      "A search bar that finds records across multiple objects at once."
+      "A filterable table showing matching records from a single object.",
+      "A default list automatically showing a user's last opened records.",
+      "A persistent top search field finding records across multiple objects."
     ],
     "germanExplanation": "Ein Bereich auf der Detailseite eines Datensatzes, der verknüpfte Datensätze zeigt, z. B. die Liste der Contacts zu einem Account.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1746,11 +1746,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Lead",
-    "definition": "A standard object representing a person or company that has shown interest but has not yet been qualified as a real sales opportunity.",
+    "definition": "A standard object storing an unqualified prospect showing interest.",
     "distractorDefinitions": [
-      "A standard object representing an individual person, typically linked to the account they work for.",
-      "A standard object representing a potential sale that a sales team actively tracks through defined stages.",
-      "A standard object that represents a company or organization."
+      "A standard object storing an individual person linked to a parent account.",
+      "A standard object tracking an active sales deal through closing stages.",
+      "A standard object representing an established business or household entity."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine Person oder ein Unternehmen repräsentiert, das Interesse gezeigt hat, aber noch nicht als echte Verkaufschance qualifiziert wurde.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1763,11 +1763,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Opportunity",
-    "definition": "A standard object representing a potential sale that a sales team actively tracks through defined stages until it is won or lost.",
+    "definition": "A standard object tracking a qualified deal through sales stages to close.",
     "distractorDefinitions": [
-      "A standard object representing a person or company that has shown interest but is not yet qualified.",
-      "A standard object that tracks a customer's question, feedback, or problem.",
-      "A standard object representing an individual person, typically linked to the account they work for."
+      "A standard object storing an early prospect before sales qualification.",
+      "A standard object managing a customer question, complaint, or support issue.",
+      "A standard object recording an individual person working at an organization."
     ],
     "germanExplanation": "Ein Standardobjekt, das ein potenzielles Geschäft repräsentiert, das ein Vertriebsteam durch definierte Phasen bis zum Gewinn oder Verlust verfolgt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1780,11 +1780,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Case",
-    "definition": "A standard object that tracks a customer's question, feedback, or problem as it moves through a support process.",
+    "definition": "A standard object tracking a customer question or issue through support.",
     "distractorDefinitions": [
-      "A standard object representing a potential sale that a sales team tracks through defined stages.",
-      "A standard object representing a person or company that has shown interest but is not yet qualified.",
-      "A standard object that represents a specific marketing initiative and the people associated with it."
+      "A standard object tracking a revenue deal across pipeline stages.",
+      "A standard object capturing an unqualified buyer showing interest.",
+      "A standard object organizing marketing outreach initiatives and targets."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine Kundenanfrage, ein Feedback oder ein Problem erfasst, während es einen Support-Prozess durchläuft.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1797,11 +1797,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Data Integrity",
-    "definition": "The accuracy, consistency, and quality of the data stored in Salesforce, maintained through tools such as validation rules and duplicate rules.",
+    "definition": "The accuracy, consistency, and overall quality of stored Salesforce data.",
     "distractorDefinitions": [
-      "The set of rules that determine which records a specific user is allowed to see.",
-      "A field that stores free text without any connection to another object.",
-      "A rule that defines the criteria used to identify potential duplicate records."
+      "The security settings deciding which individual records a user may see.",
+      "A basic field capturing unstructured text without cross-object links.",
+      "A rule defining exact or fuzzy criteria to detect possible duplicate entries."
     ],
     "germanExplanation": "Die Genauigkeit, Konsistenz und Qualität der in Salesforce gespeicherten Daten, sichergestellt durch Werkzeuge wie Validation Rules und Duplicate Rules.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1814,11 +1814,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Custom Object",
-    "definition": "An object created by an organization to store data that is not covered by Salesforce's pre-built standard objects, such as Account or Case.",
+    "definition": "An org-created table storing business data outside standard objects.",
     "distractorDefinitions": [
-      "An object that comes pre-built with Salesforce, such as Account, Contact, or Opportunity.",
-      "A layout that controls which fields and buttons appear on a record's detail page.",
-      "A single piece of information stored on a record, such as a name or date."
+      "A built-in Salesforce table included out of the box with every org.",
+      "A user-interface configuration controlling fields shown on a detail page.",
+      "A single typed attribute storing one piece of information on an object."
     ],
     "germanExplanation": "Ein von der Organisation selbst erstelltes Objekt für Daten, die vorgefertigte Standardobjekte wie Account oder Case nicht abdecken.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1831,11 +1831,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Field",
-    "definition": "A single piece of information stored on a record, such as a name, date, or amount, defined by the object it belongs to.",
+    "definition": "A typed attribute storing one specific value on an object's records.",
     "distractorDefinitions": [
-      "A single instance of data stored within an object, such as one specific customer's Account.",
-      "A container that defines the structure for storing a particular type of information.",
-      "An object created by an organization to store data not covered by standard objects."
+      "A single row of stored data belonging to a specific object.",
+      "A structured database table defining what kind of records get stored.",
+      "A user-defined table added for business data beyond built-in objects."
     ],
     "germanExplanation": "Eine einzelne Information eines Datensatzes, z. B. ein Name, ein Datum oder ein Betrag, definiert durch das zugehörige Objekt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1848,11 +1848,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Record",
-    "definition": "A single instance of data stored within an object, such as one specific customer's Account or one specific Opportunity.",
+    "definition": "A single concrete row of data stored inside a Salesforce object.",
     "distractorDefinitions": [
-      "A single piece of information stored on a record, such as a name, date, or amount.",
-      "A container that defines the structure for storing a particular type of information.",
-      "A layout that controls which fields, related lists, and buttons appear on a detail page."
+      "One typed attribute capturing a single property on an object.",
+      "A database structure defining the schema for storing entries.",
+      "An interface arrangement controlling visible fields and lists."
     ],
     "germanExplanation": "Eine einzelne Dateninstanz innerhalb eines Objekts, z. B. der Account eines bestimmten Kunden oder eine bestimmte Opportunity.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1865,11 +1865,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report",
-    "definition": "A display of a set of records that meet specific criteria, arranged in rows and columns, and used as the data source for dashboards.",
+    "definition": "A filtered query displaying matching records as a table for dashboards.",
     "distractorDefinitions": [
-      "A visual display of data from one or more reports using charts, gauges, and tables.",
-      "A filtered list of records from a single object, such as 'My Open Opportunities'.",
-      "The layout style of a report, such as tabular, summary, or matrix."
+      "A visual overview combining charts, gauges, and tables from source reports.",
+      "A single-object table showing filtered records directly on tabs.",
+      "The structural style deciding how rows and columns get grouped."
     ],
     "germanExplanation": "Eine Darstellung von Datensätzen, die bestimmte Kriterien erfüllen, angeordnet in Zeilen und Spalten, als Datenquelle für Dashboards genutzt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1882,11 +1882,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Dashboard",
-    "definition": "A visual display of data from one or more underlying reports, using charts, gauges, and tables to summarize information at a glance.",
+    "definition": "A visual canvas displaying charts, tables, and metrics from reports.",
     "distractorDefinitions": [
-      "A display of records that meet specific criteria, arranged in rows and columns.",
-      "A single chart, table, or metric placed on a dashboard, based on data from one report.",
-      "A folder used to organize and set sharing access for reports."
+      "A criteria-filtered record query displayed in rows, columns, or summaries.",
+      "One individual chart or metric card placed inside a multi-panel canvas.",
+      "A shared storage container managing who can view or edit saved reports."
     ],
     "germanExplanation": "Eine visuelle Darstellung von Daten aus einem oder mehreren zugrundeliegenden Reports mittels Diagrammen, Messanzeigen und Tabellen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1899,11 +1899,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Dashboard Widget",
-    "definition": "A visual element on a Lightning dashboard, covering report-based charts, metrics, or tables as well as rich text and image widgets.",
+    "definition": "A Lightning dashboard element showing report charts, tables, metrics, rich text, or images.",
     "distractorDefinitions": [
-      "The layout style of a report, such as tabular, summary, matrix, or joined.",
-      "A field created directly in a report that groups values into custom categories.",
-      "A storage location for dashboards whose sharing settings control who can view or edit them."
+      "A report layout style deciding whether records appear as plain rows or grouped matrices.",
+      "A custom field built inside a report to categorize numeric or picklist values into groups.",
+      "A shared storage directory whose access permissions decide who can view or edit dashboards."
     ],
     "germanExplanation": "Sammelbegriff für ein visuelles Element auf einem Lightning-Dashboard – neben datenbasierten Dashboard Components (Diagramm, Messanzeige, Kennzahl oder Tabelle aus einem Quellbericht) gehören dazu auch Rich-Text- und Bild-Widgets ohne eigenen Bericht.",
     "source": "Salesforce Help Release Notes: Supercharge Your Visualizations with Images, Rich Text, and Dashboard Widgets (release-notes.rn_rd_dashboards_image_text.htm)",
@@ -1922,11 +1922,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Summary Report",
-    "definition": "A report format that groups records along one or more row groupings and can show subtotals, but does not group by columns.",
+    "definition": "A report format grouping records by rows with subtotals without column groups.",
     "distractorDefinitions": [
-      "A report format that groups records by both rows and columns at the same time.",
-      "A report format that lists records as a simple, ungrouped table without any groupings.",
-      "A report format that combines multiple report types with different views on one page."
+      "A report format grouping records across rows and columns simultaneously.",
+      "A report format listing records in a flat table without any groupings.",
+      "A report format combining multiple report type blocks inside one view."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze nach einer oder mehreren Zeilen-Gruppierungen ordnet und Zwischensummen zeigen kann, aber nicht nach Spalten gruppiert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1939,11 +1939,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Tabular Report",
-    "definition": "A report format that lists records as a simple, ungrouped table of rows and columns, well suited for creating export lists such as mailing lists.",
+    "definition": "A report format displaying records in a simple ungrouped row-column table.",
     "distractorDefinitions": [
-      "A report format that groups records along one dimension and shows subtotals.",
-      "A report format that groups records by both rows and columns at the same time.",
-      "A report format that combines multiple report types with different views on one page."
+      "A report format grouping records along row dimensions with subtotals.",
+      "A report format grouping records simultaneously across both rows and columns.",
+      "A report format stacking separate report-type blocks side by side."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze als einfache, ungruppierte Tabelle aus Zeilen und Spalten auflistet, gut geeignet für Exportlisten wie Mailinglisten.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
