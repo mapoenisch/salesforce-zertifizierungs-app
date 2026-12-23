@@ -2066,6 +2066,56 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-fnd-016",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager clicks a single stage bar inside a stacked column chart on a Lightning dashboard and wants to jump straight to the source report automatically filtered to just that stage. What determines whether this works?",
+    "questionTextDe": "Ein Manager klickt auf einen einzelnen Phasenbalken in einem gestapelten Säulendiagramm auf einem Lightning-Dashboard und möchte direkt zum Quellbericht springen, automatisch gefiltert auf genau diese Phase. Was bestimmt, ob das funktioniert?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Sharing the dashboard folder with edit access for every viewer.",
+        "correct": false,
+        "explanation": "Ordner-Bearbeitungsrechte am Dashboard ändern nicht das Klickverhalten einer einzelnen Komponente."
+      },
+      {
+        "id": "c",
+        "text": "Adding a Rich Text widget next to the chart on the dashboard.",
+        "correct": false,
+        "explanation": "Rich-Text- und Bild-Widgets zeigen statische Inhalte ohne Quellbericht und steuern keinen Chart-Drill-down."
+      },
+      {
+        "id": "a",
+        "text": "The widget Drill Down setting (Filtered Source Report) and report access.",
+        "correct": true,
+        "explanation": "Auf Diagrammen legt die Einstellung ‚Drill Down to: Filtered Source Report‘ das Klickziel auf den gefilterten Quellbericht fest, sofern Zugriffsrechte auf Bericht und Daten bestehen."
+      },
+      {
+        "id": "d",
+        "text": "Refreshing the dashboard manually right before clicking the chart.",
+        "correct": false,
+        "explanation": "Ein Refresh lädt aktuelle Kennzahlen, definiert aber kein Klickziel für den Drill-down."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'clicks a single stage bar' und 'automatically filtered to just that stage' verweisen auf die Komponenteneinstellung 'Drill Down to: Filtered Source Report' und bestehende Berichtsrechte."
+    ],
+    "germanExplanation": "Datenbasierte Dashboard-Diagramme können je nach Drill-Down-Einstellung auf den Quellbericht, den gefilterten Quellbericht (Filtered Source Report), eine Datensatzseite oder eine URL verlinken – vorausgesetzt, die betroffene Person hat Zugriff auf Bericht und Daten. Nicht jedes Dashboard-Widget hat allerdings einen Bericht (z. B. Bild- oder Rich-Text-Widgets).",
+    "source": "Eigene Formulierung; Salesforce Help: Choose Where Users Go When Clicking a Dashboard Component (analytics.faq_dashboards_how_control_where_users_go.htm)",
+    "topicKey": "dashboard-drill-down",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.faq_dashboards_how_control_where_users_go.htm&type=5",
+      "edition": "Lightning Experience; Reports and Dashboards",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-fnd-017",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
@@ -6317,6 +6367,56 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-fnd-050",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A regular sales user, whose profile includes standard user self-service and 'Create and Customize List Views' permissions but no admin permissions, wants to customize how they work. Which two changes can they make on their own, without contacting an administrator?",
+    "questionTextDe": "Ein regulärer Vertriebsnutzer ohne Admin-Berechtigungen, dessen Profil normale Selbstbedienungsrechte sowie die Berechtigung ‚Create and Customize List Views‘ enthält, möchte seine persönliche Arbeitsumgebung anpassen. Welche zwei Änderungen kann er selbst vornehmen, ohne einen Administrator zu kontaktieren?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "Create a brand-new custom field on the Opportunity object.",
+        "correct": false,
+        "explanation": "Erfordert Zugriff auf Setup/Object Manager und damit Administratorrechte."
+      },
+      {
+        "id": "d",
+        "text": "Change the organization-wide sharing default for Opportunities.",
+        "correct": false,
+        "explanation": "Ist eine organisationsweite Sicherheitseinstellung und erfordert Administratorrechte."
+      },
+      {
+        "id": "a",
+        "text": "Update their display language in Personal Settings.",
+        "correct": true,
+        "explanation": "Personal Settings sind Nutzer-Selbstbedienung und erfordern keine Admin-Rechte."
+      },
+      {
+        "id": "b",
+        "text": "Create their own custom list view with specific filters.",
+        "correct": true,
+        "explanation": "Mit der Berechtigung ‚Create and Customize List Views‘ im Profil oder Permission Set kannst du eigene List Views mit persönlichen Filtern anlegen, ohne Admin zu sein."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'without any special admin permissions... on their own' schließt Setup-Änderungen wie neue Felder oder organisationsweite Freigaben aus."
+    ],
+    "germanExplanation": "Die Anzeigesprache änderst du selbst in den Personal Settings. Eigene List Views lassen sich ebenfalls ohne Adminrolle anlegen, sofern das Profil oder ein Permission Set die Berechtigung ‚Create and Customize List Views‘ enthält.",
+    "source": "Eigene Formulierung; Salesforce Help: How to Edit List Views When List View Controls Are Grayed Out (000393179)",
+    "topicKey": "personal-settings-and-list-views",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000393179&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Profiles & Permission Sets",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-fnd-051",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
@@ -7012,6 +7112,56 @@
     ],
     "germanExplanation": "Report Folder organisieren Reports und steuern über ihre Freigabe, wer Zugriff auf die enthaltenen Reports hat.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-fnd-067",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "In Lightning Experience, a sales team wants a dashboard to refresh automatically every morning and email the updated results to team members without anyone opening the dashboard manually. What should be configured?",
+    "questionTextDe": "In Lightning Experience möchte ein Vertriebsteam, dass ein Dashboard jeden Morgen automatisch aktualisiert wird und die aktualisierten Ergebnisse per E-Mail an Teammitglieder sendet, ohne dass jemand es manuell öffnet. Was sollte konfiguriert werden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A new report type on the source object.",
+        "correct": false,
+        "explanation": "Ein Report Type bestimmt verfügbare Objekte und Felder für Berichte, steuert aber keine automatische Dashboard-Aktualisierung."
+      },
+      {
+        "id": "a",
+        "text": "A Dashboard Subscription (Subscribe) in Lightning.",
+        "correct": true,
+        "explanation": "In Lightning Experience richtest du geplante Aktualisierungen und E-Mail-Zustellungen über ‚Subscribe‘ (Dashboard-Abonnement) ein – in Salesforce Classic heißt die Funktion ‚Schedule Refresh‘."
+      },
+      {
+        "id": "c",
+        "text": "A Chatter post reminding someone to refresh.",
+        "correct": false,
+        "explanation": "Eine manuelle Erinnerung automatisiert weder das Aktualisieren noch den E-Mail-Versand."
+      },
+      {
+        "id": "d",
+        "text": "A validation rule on the underlying object.",
+        "correct": false,
+        "explanation": "Validation Rules prüfen Eingaben beim Speichern und aktualisieren keine Dashboards."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'In Lightning Experience' + 'refresh automatically every morning and email the updated results' verweist direkt auf das Dashboard-Abonnement (Subscribe)."
+    ],
+    "germanExplanation": "In Lightning Experience automatisierst du Aktualisierung und E-Mail-Zustellung über ein Dashboard-Abonnement (Subscribe), während Salesforce Classic dafür ‚Schedule Refresh‘ nutzt. Beachte, dass geplante Ausführungen zeitlich im gewählten Fenster laufen und keine minutengenaue Garantie besteht.",
+    "source": "Eigene Formulierung; Salesforce Help: Subscribe to Dashboards in Lightning Experience (analytics.dashboards_subscribe_lex.htm)",
+    "topicKey": "dashboard-subscriptions",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_subscribe_lex.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-068",
@@ -9921,6 +10071,57 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Learn Customer 360 Basics & Platform Fundamentals."
   },
   {
+    "id": "fnd-new-002",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "ApexCare Health wants to deploy autonomous and assistive AI capabilities within their CRM workflow to draft contextual customer replies and trigger action plans securely. Which two components of Salesforce Agentforce and the Salesforce Platform (formerly Einstein 1 Platform) enable autonomous agents to execute CRM actions while maintaining strict data privacy? (Choose two.)",
+    "questionTextDe": "ApexCare Health möchte autonome und unterstützende KI-Funktionen im CRM-Workflow einsetzen, um kontextbezogene Kundenantworten zu entwerfen und Aktionspläne sicher auszulösen. Welche zwei Komponenten von Salesforce Agentforce und der Salesforce Platform (früher Einstein 1 Platform) ermöglichen es autonomen Agenten, CRM-Aktionen auszuführen und dabei strenge Datenschutzrichtlinien einzuhalten? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Legacy Workflow Rules with Apex callout triggers",
+        "correct": false,
+        "explanation": "Workflow Rules sind eine alte Automatisierung und steuern keine KI-Agenten."
+      },
+      {
+        "id": "b",
+        "text": "Einstein Trust Layer with zero data retention agreements for external LLMs",
+        "correct": true,
+        "explanation": "Für Agenten ist muster- und feldbasiertes Data Masking deaktiviert, damit Kontext erhalten bleibt; Zero Data Retention schützt Daten bei externen LLMs vor Speicherung und Training."
+      },
+      {
+        "id": "c",
+        "text": "Agentforce standard subagents (formerly topics), actions, and instructions",
+        "correct": true,
+        "explanation": "Damit legst du fest, welche Aufgaben ein Agent übernimmt und welche Aktionen er ausführen darf."
+      },
+      {
+        "id": "d",
+        "text": "Standard Salesforce Identity Provider without MFA enforcement",
+        "correct": false,
+        "explanation": "Ein Anmeldedienst steuert keine Agenten. Ohne MFA wäre die Anmeldung außerdem schlechter geschützt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"autonomous agents\", \"execute CRM actions\", \"strict data privacy\".",
+      "Achtung bei Agenten: Data Masking ist im Einstein Trust Layer für Agenten deaktiviert; der Schutz externer Modelle läuft über Zero-Data-Retention-Verträge."
+    ],
+    "germanExplanation": "Für Agentforce-Agenten ist muster- und feldbasiertes Data Masking im Einstein Trust Layer deaktiviert, damit der benötigte Kontext für Antworten erhalten bleibt. Gegenüber externen LLMs gilt jedoch Zero Data Retention (keine Speicherung oder Nutzung fürs Training); Agentforce Subagents (früher Topics) und Actions legen fest, welche Aufgaben der Agent ausführen darf.",
+    "source": "Eigene Formulierung; Salesforce Help: Data Masking Limitations in Agentforce (ai.agent_trust_data_masking.htm)",
+    "topicKey": "agentforce-trust-layer",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions (with Agentforce add-on licenses)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "fnd-new-004",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
@@ -10095,6 +10296,207 @@
     ],
     "germanExplanation": "Experience Cloud stellt Portale für externe Zielgruppen bereit. Benutzerzugriff muss passend eingerichtet werden.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate"
+  },
+  {
+    "id": "fnd-new-008",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An insurance brokerage is reviewing AgentExchange (formerly AppExchange) to expand CRM capabilities without writing custom code from scratch. Which two solution types can be discovered, tested, and installed directly from Salesforce AgentExchange? (Choose two.)",
+    "questionTextDe": "Ein Versicherungsvermittler prüft AgentExchange (früher AppExchange), um CRM-Funktionen ohne eigenen Code von Grund auf zu erweitern. Welche zwei Lösungstypen können direkt über Salesforce AgentExchange (früher AppExchange) entdeckt, getestet und installiert werden? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Flow Solutions and reusable Lightning Components",
+        "correct": true,
+        "explanation": "Der Marktplatz bietet fertige Flow Solutions und wiederverwendbare Komponenten zur direkten Installation (im Gegensatz zu Bolt-Lösungen, bei denen Partner die Bereitstellung unterstützen)."
+      },
+      {
+        "id": "b",
+        "text": "Prebuilt Lightning Apps and components",
+        "correct": true,
+        "explanation": "Fertige Apps und Komponenten sind das Kernangebot des Marktplatzes."
+      },
+      {
+        "id": "c",
+        "text": "Additional Salesforce user licenses for new employees",
+        "correct": false,
+        "explanation": "Benutzerlizenzen kaufst du direkt bei Salesforce, nicht als installierbare Lösung."
+      },
+      {
+        "id": "d",
+        "text": "Full Sandboxes for testing new configurations",
+        "correct": false,
+        "explanation": "Sandboxes werden im Setup angelegt und nicht über den Marktplatz installiert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Gesucht sind installierbare Lösungen.",
+      "Distraktoren: Lizenzen und Sandboxes gehören zur Org selbst und werden nicht als Paket installiert."
+    ],
+    "germanExplanation": "Salesforce AgentExchange (früher AppExchange) bietet direkt installierbare Lightning Apps, Components und Flow Solutions an; branchenspezifische Bolt-Lösungen und Consultants unterstützen Projekte hingegen typischerweise mit Partner-Bereitstellung.",
+    "source": "Eigene Formulierung; Trailhead: Discover AgentExchange Solutions (discover-appexchange-solutions)",
+    "topicKey": "agentexchange-solutions",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange-solutions/discover-appexchange-solutions",
+      "edition": "Salesforce Platform (AgentExchange / AppExchange Marketplace)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "fnd-new-015",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A candidate prepares for a Salesforce certification and wants to prove hands-on configuration proficiency through a scenario-based, performance-evaluated credential on Trailhead. Which Trailhead credential format requires learners to complete unguided, complex hands-on business projects in a Trailhead Playground or special Developer Edition org without multiple-choice questions?",
+    "questionTextDe": "Ein Kandidat bereitet sich auf eine Salesforce-Zertifizierung vor und möchte praktische Konfigurationskompetenz durch einen szenariobasierten, leistungsgeprüften Nachweis auf Trailhead belegen. Welches Trailhead-Format verlangt von Lernenden die eigenständige Bearbeitung komplexer Praxisprojekte in einem Trailhead Playground oder einer speziellen Developer Edition Org ohne Multiple-Choice-Fragen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trailhead Quick Look introductory reading badge",
+        "correct": false,
+        "explanation": "Ein Quick Look ist eine kurze Einführung ohne Praxisprojekt."
+      },
+      {
+        "id": "b",
+        "text": "Salesforce Accredited Professional online exam",
+        "correct": false,
+        "explanation": "Das ist eine Online-Prüfung mit Fragen, kein Praxisprojekt."
+      },
+      {
+        "id": "c",
+        "text": "Trailhead Modules with knowledge check quizzes",
+        "correct": false,
+        "explanation": "Module führen Schritt für Schritt und enden oft mit Quizfragen."
+      },
+      {
+        "id": "d",
+        "text": "Trailhead Superbadge hands-on assessment",
+        "correct": true,
+        "explanation": "Bei einem Superbadge löst du ein Praxisszenario ohne Schritt-für-Schritt-Anleitung in einem Playground oder einer speziellen Developer Edition Org."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"unguided, complex hands-on business projects\", \"without multiple-choice questions\". Distraktoren: Module haben einfache Quizfragen oder kurze Schritt-für-Schritt-Prüfungen",
+      "Quick Looks enthalten nur Lesetext."
+    ],
+    "germanExplanation": "Trailhead Superbadges sind szenariobasierte Auszeichnungen, bei denen reale Anforderungen ohne Schritt-für-Schritt-Anleitung in einem Trailhead Playground oder einer speziellen Developer Edition Org (nicht in einer allgemeinen Developer Sandbox) gelöst und automatisiert geprüft werden.",
+    "source": "Eigene Formulierung; Salesforce Help: Superbadge Challenge Help (005299035)",
+    "topicKey": "trailhead-superbadges",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005299035&language=en_US&type=1",
+      "edition": "Trailhead / Trailhead Playground & Special Developer Edition Orgs",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "fnd-new-021",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An enterprise plans test environments that require production record data in addition to metadata, using sandbox templates where needed to select specific objects. Which two sandbox environment types include the ability to copy production record data in addition to metadata? (Choose two.)",
+    "questionTextDe": "Ein Unternehmen plant Testumgebungen, die neben Metadaten auch Produktions-Datensätze benötigen und bei Bedarf Sandbox-Vorlagen zur Objektauswahl nutzen. Welche zwei Sandbox-Umgebungstypen bieten die Möglichkeit, neben Metadaten auch Produktions-Datensätze zu kopieren? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Developer Pro Sandbox",
+        "correct": false,
+        "explanation": "Diese Sandbox kopiert nur Metadaten, also Einstellungen und Aufbau."
+      },
+      {
+        "id": "b",
+        "text": "Standard Developer Sandbox",
+        "correct": false,
+        "explanation": "Auch hier werden nur Metadaten kopiert, keine Datensätze."
+      },
+      {
+        "id": "c",
+        "text": "Partial Copy Sandbox",
+        "correct": true,
+        "explanation": "Sie kopiert Metadaten und über eine Vorlage einen Teil der Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "Full Sandbox",
+        "correct": true,
+        "explanation": "Sie ist ein vollständiges Abbild mit allen Metadaten und Datensätzen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"ability to copy production record data in addition to metadata\". Distraktoren: Developer und Developer Pro Sandboxen kopieren standardmäßig ausschließlich Metadaten (Konfiguration/Code) und keine Datensätze."
+    ],
+    "germanExplanation": "Sowohl Partial Copy als auch Full Sandboxes können Produktions-Datensätze kopieren. Eine Partial Copy Sandbox übernimmt per Sandbox Template einen begrenzten Ausschnitt; eine Full Sandbox kopiert grundsätzlich alle Produktionsdaten, lässt sich über eine Sandbox Template bei Bedarf aber ebenfalls eingrenzen.",
+    "source": "Eigene Formulierung; Salesforce Help: Create or Edit Sandbox Templates (platform.data_sandbox_templates.htm)",
+    "topicKey": "sandbox-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.data_sandbox_templates.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Professional, Enterprise, Performance, Unlimited, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "fnd-new-037",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales executive needs to personalize the navigation bar of the Sales App by pinning the 'Quotes' tab to appear before 'Accounts' for their personal view. Under what circumstance can an end-user reorder or add temporary navigation items in a Lightning App navigation bar?",
+    "questionTextDe": "Eine Vertriebsleitung möchte die Navigationsleiste der Sales-App personalisieren und den Tab ‚Quotes‘ vor ‚Accounts‘ platzieren. Unter welchen Voraussetzungen können Endanwender Navigationselemente in der Navigationsleiste einer Lightning-App neu anordnen oder temporär hinzufügen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only after submitting an IT change ticket and redeploying metadata",
+        "correct": false,
+        "explanation": "Dafür ist weder ein Ticket noch eine Bereitstellung nötig."
+      },
+      {
+        "id": "b",
+        "text": "When app settings allow personalization and the user edits via the pencil icon",
+        "correct": true,
+        "explanation": "Erlaubt die App die Personalisierung, kannst du über das Stiftsymbol Elemente neu anordnen sowie eigene hinzugefügte Elemente umbenennen oder entfernen (Standard-Admin-Reiter lassen sich nicht umbenennen)."
+      },
+      {
+        "id": "c",
+        "text": "Personalization is strictly prohibited in Lightning Experience under all license editions",
+        "correct": false,
+        "explanation": "Lightning erlaubt die Personalisierung, solange sie in der App nicht abgeschaltet ist."
+      },
+      {
+        "id": "d",
+        "text": "Users must possess the 'Modify All Data' system administrative permission",
+        "correct": false,
+        "explanation": "Diese sehr weitreichende Berechtigung ist für die eigene Leiste nicht nötig."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"end-user reorder or add temporary navigation items\", \"Lightning App navigation bar\". Distraktoren: Modify All Data ist nicht nötig",
+      "IT-Tickets sind überflüssig",
+      "Personalisierung ist in Lightning ausdrücklich gestattet."
+    ],
+    "germanExplanation": "Sofern der Admin die Personalisierung für die Lightning-App nicht deaktiviert hat, kannst du über das Stiftsymbol Elemente neu anordnen und selbst hinzugefügte Elemente umbenennen oder entfernen. Standardmäßig vorgegebene Admin-Tabs lassen sich nicht umbenennen oder löschen; temporäre Tabs entstehen separat über ‚Open in New Tab‘.",
+    "source": "Eigene Formulierung; Salesforce Help: Personalize the Navigation Bar in Lightning Experience (xcloud.user_userdisplay_tabs_lex.htm)",
+    "topicKey": "navigation-bar-personalization",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_tabs_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-059",

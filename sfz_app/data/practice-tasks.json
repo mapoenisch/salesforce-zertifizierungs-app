@@ -39,6 +39,25 @@
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Object Relationships' (offiziell, trailhead.salesforce.com)"
   },
   {
+    "id": "task-fnd-001",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "practice-task",
+    "difficulty": "easy",
+    "title": "Navigation im Trailhead Playground erkunden",
+    "instructions": "Melde dich in deinem Trailhead Playground an. Wechsle über den App Launcher zwischen der Sales- und der Service-App. Prüfe in Setup unter App Manager bei der gewählten App im Bereich Utility Items, ob bereits eine Utility Bar mit „Notes“ eingerichtet ist; falls nicht, füge „Notes“ als Utility Item hinzu, speichere und teste das Notizen-Panel in der Fußleiste. Nutze anschließend die Global Search für einen Beispiel-Account und speichere auf einem Objekt eine eigene List View mit mindestens einem Filter.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 20,
+    "source": "Eigene Aufgabenstellung; Salesforce Help: Add a Utility Bar to Lightning Apps (platform.apps_lightning_utilities.htm)",
+    "topicKey": "lightning-navigation-and-utility-bar",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
+      "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "task-fnd-002",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",

@@ -18,24 +18,6 @@
     "reviewStatus": "korrigieren"
   },
   {
-    "id": "def-fnd-009",
-    "certification": "foundations",
-    "examDomainId": "fnd-data-model",
-    "cefr": "B2",
-    "format": "definition-matching",
-    "difficulty": "medium",
-    "term": "Lookup Field",
-    "definition": "A field that creates a loose relationship between two objects, linking a record to another record without requiring it.",
-    "distractorDefinitions": [
-      "A field that stores free text without any connection to another object.",
-      "A relationship where deleting the parent record automatically deletes all related child records.",
-      "A field that automatically calculates a value based on other fields on the same record."
-    ],
-    "germanExplanation": "Ein Feld, das eine lose Verbindung zwischen zwei Objekten herstellt und einen Datensatz mit einem anderen verknüpft, ohne diese Verknüpfung zwingend zu machen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
-    "reviewStatus": "korrigieren"
-  },
-  {
     "id": "def-adm-016",
     "certification": "administrator",
     "examDomainId": "adm-service-support",
@@ -196,23 +178,5 @@
     "germanExplanation": "Im Agentforce Builder (früher Agent Builder) die in natürlicher Sprache verfasste Anleitung innerhalb eines Subagents (früher Topic), die festlegt, wann es zuständig ist und wie sich der Agent verhalten soll.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
     "reviewStatus": "unklar"
-  },
-  {
-    "id": "def-fnd-040",
-    "certification": "foundations",
-    "examDomainId": "fnd-reports-dashboards",
-    "cefr": "B1",
-    "format": "definition-matching",
-    "difficulty": "easy",
-    "term": "Dashboard Widget",
-    "definition": "A general term for a visual element on a dashboard, such as a chart, gauge, metric, or table, that presents data from an underlying report.",
-    "distractorDefinitions": [
-      "The layout style of a report, such as tabular, summary, matrix, or joined.",
-      "A field created directly in a report that groups values into custom categories.",
-      "A storage location for dashboards whose sharing settings control who can view or edit them."
-    ],
-    "germanExplanation": "Sammelbegriff für ein visuelles Element auf einem Dashboard, z. B. Diagramm, Messanzeige oder Tabelle, das Daten aus einem Report darstellt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
-    "reviewStatus": "korrigieren"
   }
 ]

@@ -296,6 +296,63 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
+    "id": "read-fnd-003",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A customer sends a support email to Universal Containers, and Email-to-Case creates a new Case record in Salesforce. When a support agent opens the Case, it is automatically linked to the matching Contact and Account, provided the sender email uniquely matches one Contact.",
+    "questions": [
+      {
+        "id": "read-fnd-003-q1",
+        "type": "single-choice",
+        "text": "What best explains why the Case shows a related Account and Contact?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A dashboard on the case page scans all emails and links Account and Contact.",
+            "correct": false,
+            "explanation": "Dashboards visualisieren Daten, sie erzeugen beim Erstellen eines Case keine Objektverknüpfungen."
+          },
+          {
+            "id": "a",
+            "text": "Case has standard Contact and Account fields, populated by Email-to-Case on unique match.",
+            "correct": true,
+            "explanation": "Case gehört zum Standarddatenmodell mit Lookup-Feldern auf Contact und Account; Email-to-Case verknüpft diese automatisch, wenn die Absender-E-Mail eindeutig genau einem Contact entspricht."
+          },
+          {
+            "id": "c",
+            "text": "A custom Apex trigger is always required before any Case can reference a Contact.",
+            "correct": false,
+            "explanation": "Die Verknüpfungsfelder und der Standardabgleich von Email-to-Case sind eingebaut und erfordern nicht zwingend Apex."
+          },
+          {
+            "id": "d",
+            "text": "Cases cannot be related to Accounts or Contacts by default.",
+            "correct": false,
+            "explanation": "Das widerspricht dem Standarddatenmodell von Salesforce Service."
+          }
+        ],
+        "difficulty": "easy",
+        "questionTextDe": "Was erklärt am besten, warum der Case einen verknüpften Account und Contact anzeigt?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Email-to-Case creates a new Case' + 'uniquely matches one Contact' zeigt das Zusammenspiel aus Standard-Lookup-Feldern am Case und dem konkreten Erstellungsweg Email-to-Case."
+    ],
+    "germanExplanation": "Case besitzt im Standarddatenmodell Lookup-Felder auf Contact und Account. Bei einem konkreten Eingangsweg wie Email-to-Case befüllt Salesforce beide Felder automatisch, sofern die Absender-E-Mail eindeutig genau einem Contact zugeordnet werden kann (bei Trefferlosigkeit oder Duplikaten bleiben sie leer).",
+    "source": "Eigene Formulierung; Salesforce Help: How Salesforce Email-to-Case Matches an Incoming Email to an Existing Contact Record (000385630)",
+    "topicKey": "case-account-contact-model",
+    "scenarioDe": "Ein Kunde sendet eine Support-E-Mail an Universal Containers, und Email-to-Case legt einen neuen Case in Salesforce an. Öffnet ein Support-Agent den Case, ist er automatisch mit dem passenden Contact und Account verknüpft, sofern die Absenderadresse eindeutig genau einem Contact zugeordnet ist.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385630&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Agentforce Service (formerly Service Cloud) / Email-to-Case",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-fnd-004",
     "certification": "foundations",
     "examDomainId": "fnd-reports-dashboards",
@@ -736,6 +793,63 @@
     ],
     "germanExplanation": "Decision-Elemente sind das Flow-Builder-Werkzeug für bedingte Verzweigungen im Ablauf.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+  },
+  {
+    "id": "read-fnd-007",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "At Universal Containers, every Project Milestone record (a custom object) must be linked to exactly one Project record (a custom parent object), and if the Project is deleted, all its related Milestones must be deleted automatically as well.",
+    "questions": [
+      {
+        "id": "read-fnd-007-q1",
+        "type": "single-choice",
+        "text": "Which type of relationship does this describe?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Lookup Relationship",
+            "correct": false,
+            "explanation": "Bei einer Lookup Relationship bleibt das verknüpfte Objekt normalerweise erhalten, wenn der übergeordnete Datensatz gelöscht wird, und die Verknüpfung ist meist optional."
+          },
+          {
+            "id": "a",
+            "text": "Master-Detail Relationship",
+            "correct": true,
+            "explanation": "Bei Master-Detail zwischen zwei eigenen Objekten erbt das Detail-Objekt (Project Milestone) das Löschen vom Master-Objekt (Project), und die Verknüpfung ist verpflichtend."
+          },
+          {
+            "id": "c",
+            "text": "Many-to-Many Relationship",
+            "correct": false,
+            "explanation": "Hier gehört jeder Milestone fest zu genau einem Project, nicht über ein Junction Object zu mehreren."
+          },
+          {
+            "id": "d",
+            "text": "Self-Relationship",
+            "correct": false,
+            "explanation": "Würde bedeuten, dass ein Objekt mit sich selbst verknüpft ist, nicht mit einem anderen Objekt."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welcher Beziehungstyp wird hier beschrieben?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'must be linked to exactly one Project' und 'deleted automatically as well' zeigen eine enge Master-Detail-Abhängigkeit zwischen zwei eigenen Objekten (im Gegensatz zu Standardkontakten, die auch ohne Account existieren können)."
+    ],
+    "germanExplanation": "Master-Detail-Beziehungen sind verpflichtend und vererben das Löschen sowie Zugriffsrechte vom Master- auf das Detail-Objekt. Da Standardkontakte auch ohne Account gespeichert werden können, passt dieses strenge Muster sauber zu zwei eigenen Objekten wie Project und Project Milestone.",
+    "source": "Eigene Formulierung; Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
+    "topicKey": "master-detail-relationship",
+    "scenarioDe": "Bei Universal Containers muss jeder Project-Milestone-Datensatz (ein eigenes Objekt) mit genau einem Project-Datensatz (eigenes übergeordnetes Objekt) verknüpft sein, und beim Löschen des Projects müssen alle zugehörigen Milestones automatisch mitgelöscht werden.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-008",
@@ -2425,6 +2539,64 @@
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
+    "id": "read-fnd-012",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers runs on Salesforce's multi-tenant cloud platform and automatically receives seasonal releases three times a year. However, right after a major release goes live, end users notice that a newly announced AI capability from the Release Notes is not immediately usable in their org.",
+    "questions": [
+      {
+        "id": "read-fnd-012-q1",
+        "type": "single-choice",
+        "text": "What best explains why an announced release feature is not immediately available to users?",
+        "questionTextDe": "Was erklärt am besten, warum eine angekündigte Release-Funktion für Nutzer nicht sofort verfügbar ist?",
+        "options": [
+          {
+            "id": "b",
+            "text": "An on-premise server patch must still be installed locally by IT",
+            "correct": false,
+            "explanation": "Salesforce läuft in der Cloud mit automatischen Plattformupdates – lokale Server-Patches gibt es nicht."
+          },
+          {
+            "id": "c",
+            "text": "Custom Apex code blocks all seasonal platform upgrades automatically",
+            "correct": false,
+            "explanation": "Saisonale Releases werden plattformweit eingespielt; eigener Apex-Code verhindert keine Plattform-Upgrades."
+          },
+          {
+            "id": "a",
+            "text": "Availability also depends on org Edition, required licenses, and Admin activation",
+            "correct": true,
+            "explanation": "Automatische Releases aktualisieren die Plattform für alle Mandanten, doch der tatsächliche Funktionszugang hängt zusätzlich von Edition, Lizenzen und einer möglichen Aktivierung durch den Admin ab."
+          },
+          {
+            "id": "d",
+            "text": "Users must manually download a desktop installer after every release",
+            "correct": false,
+            "explanation": "Es gibt keinen Desktop-Installer für Salesforce-Plattformupdates."
+          }
+        ],
+        "difficulty": "easy"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'automatically receives seasonal releases' vs 'not immediately usable' verweist auf Edition, Lizenzen und Admin-Aktivierung laut Release Notes."
+    ],
+    "germanExplanation": "Auf der Multi-Tenant-Plattform erhalten alle Orgs saisonale Releases automatisch. Ob eine einzelne Neuerung sofort nutzbar ist, hängt laut ‚How and When Do Features Become Available?‘ jedoch zusätzlich von Edition, gebuchten Lizenzen und oft einer vorherigen Einrichtung durch den Admin ab.",
+    "source": "Eigene Formulierung; Salesforce Help Release Notes: How and When Do Features Become Available? (release-notes.rn_feature_impact.htm)",
+    "topicKey": "releases-and-editions",
+    "scenarioDe": "Universal Containers nutzt die Multi-Tenant-Cloud-Plattform von Salesforce und erhält automatisch dreimal im Jahr saisonale Releases. Direkt nach dem Livegang bemerken Endanwender jedoch, dass eine neu angekündigte KI-Funktion aus den Release Notes in ihrer Org nicht sofort nutzbar ist.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_feature_impact.htm&language=en_US&type=5",
+      "edition": "All Editions (feature availability varies by Edition, license, and admin enablement)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-fnd-013",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
@@ -3311,6 +3483,63 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
+    "id": "read-fnd-031",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants to ensure that support agents entering new Cases through the standard Case Page Layout in the Salesforce UI always select a 'Case Origin' (such as Phone or Email) before saving, without adding complex formula logic.",
+    "questions": [
+      {
+        "id": "read-fnd-031-q1",
+        "type": "single-choice",
+        "text": "What should the administrator set on the Case Page Layout to enforce this for UI agents?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Remove the field from the page layout",
+            "correct": false,
+            "explanation": "Würde das Feld für Agenten unsichtbar machen, statt eine Eingabe zu erzwingen."
+          },
+          {
+            "id": "a",
+            "text": "Mark the Case Origin field as Required on the Page Layout",
+            "correct": true,
+            "explanation": "Als Standardfeld lässt sich Case Origin auf dem Page Layout als ‚Required‘ markieren, sodass Agenten in der Oberfläche einen Wert wählen müssen. (Soll eine Pflicht auch für API und Importe gelten, ist zusätzlich eine Validation Rule nötig.)"
+          },
+          {
+            "id": "c",
+            "text": "Make the field read-only for everyone",
+            "correct": false,
+            "explanation": "Ein reines Nur-Lese-Feld verhindert jede Eingabe, auch die geforderte."
+          },
+          {
+            "id": "d",
+            "text": "Change the field to a long text area",
+            "correct": false,
+            "explanation": "Der Feldtyp allein erzwingt keine Pflichteingabe."
+          }
+        ],
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator auf dem Case Page Layout einstellen, um dies für Agenten in der Oberfläche zu erzwingen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'through the standard Case Page Layout in the Salesforce UI' und 'without adding complex formula logic' verweisen auf die Layout-Pflicht; für alle Speicherwege (inkl. API/Import) wäre eine Validation Rule nötig."
+    ],
+    "germanExplanation": "Auf dem Page Layout markierst du Standardfelder wie Case Origin einfach als ‚Required‘, um Agenten in der Oberfläche zur Eingabe zu verpflichten. Soll die Regel jedoch unabhängig von der Oberfläche bei jedem Speicherweg (inkl. API und Importen) greifen, brauchst du eine Validation Rule.",
+    "source": "Eigene Formulierung; Salesforce Help: How to Make a Custom Field Required in Salesforce (000384974)",
+    "topicKey": "required-fields-and-layouts",
+    "scenarioDe": "Universal Containers möchte sicherstellen, dass Support-Mitarbeiter beim Anlegen neuer Cases über das Standard-Case-Page-Layout in der Salesforce-Oberfläche immer eine ‚Case Origin‘ (z. B. Phone oder Email) auswählen, bevor sie speichern können – ohne komplexe Formellogik.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000384974&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Page Layouts & Validation Rules",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-fnd-032",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
@@ -3407,6 +3636,64 @@
     ],
     "germanExplanation": "Summary Reports gruppieren Datensätze nach einem oder mehreren Feldern und zeigen Zwischensummen je Gruppe, im Gegensatz zu ungruppierten Tabular Reports.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+  },
+  {
+    "id": "read-fnd-034",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A regional director using Lightning Experience wants a dashboard refreshed automatically every weekday morning before the 7 a.m. meeting, without sending an email to anyone, and wonders why Salesforce Classic has a separate 'Schedule Refresh' option.",
+    "questions": [
+      {
+        "id": "read-fnd-034-q1",
+        "type": "single-choice",
+        "text": "How should the director configure refresh-only automation in Lightning Experience?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Create a Dashboard Subscription and deselect email delivery on refresh",
+            "correct": true,
+            "explanation": "In Lightning Experience steuert ein Dashboard-Abonnement (Subscribe) die geplante Aktualisierung; deaktivierst du die Option für den E-Mail-Versand, wird das Dashboard nur im Zeitfenster aktualisiert (keine minutengenaue Garantie; in Classic heißt es ‚Schedule Refresh‘)."
+          },
+          {
+            "id": "b",
+            "text": "A new Chatter group for the whole team",
+            "correct": false,
+            "explanation": "Chatter Groups dienen der Zusammenarbeit, nicht der automatischen Dashboard-Aktualisierung."
+          },
+          {
+            "id": "c",
+            "text": "A new level in the Role Hierarchy for managers",
+            "correct": false,
+            "explanation": "Role Hierarchy betrifft Datensichtbarkeit, keine automatische Aktualisierung von Dashboards."
+          },
+          {
+            "id": "d",
+            "text": "A validation rule",
+            "correct": false,
+            "explanation": "Validation Rules prüfen Dateneingaben, sie planen keine Dashboard-Aktualisierungen."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Wie sollte die Leitung die reine Aktualisierungsautomatik in Lightning Experience konfigurieren?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Lightning Experience' + 'without sending an email' verweist auf Dashboard Subscribe mit abgewählter E-Mail-Zustellung statt Classic Schedule Refresh."
+    ],
+    "germanExplanation": "In Lightning Experience übernimmt das Dashboard-Abonnement (Subscribe) auch die reine geplante Aktualisierung, wenn du das E-Mail-Häkchen abwählst; Salesforce Classic bietet dafür ‚Schedule Refresh‘. Eine minutengenaue Ausführung wird nicht garantiert, da der Lauf im verfügbaren Zeitfenster erfolgt.",
+    "source": "Eigene Formulierung; Salesforce Help: Subscribe to Dashboards in Lightning Experience (analytics.dashboards_subscribe_lex.htm) & Schedule a Dashboard Refresh in Salesforce Classic (analytics.dashboards_schedule_refresh.htm)",
+    "topicKey": "dashboard-scheduled-refresh",
+    "scenarioDe": "Eine Regionalleitung nutzt Lightning Experience und möchte, dass ein Dashboard jeden Werktag vor dem Meeting um 7 Uhr automatisch aktualisiert wird – jedoch ohne E-Mail-Versand an Empfänger. Sie fragt zudem, warum Salesforce Classic dafür eine eigene Option ‚Schedule Refresh‘ hat.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_subscribe_lex.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-035",
@@ -4650,5 +4937,131 @@
     ],
     "germanExplanation": "Account steht für das Unternehmen, Contact für die Person. Ein Account kann mehrere Opportunities haben. Die Validierungsregel verhindert das Speichern unzulässiger Werte.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+  },
+  {
+    "id": "read-fnd-exp-f4",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A source report already filters for open Opportunities (Opportunity Status = Open) and summarizes the Amount column (Sum). The manager needs current-quarter totals by owner, and after a rep updates an amount during the meeting, the dashboard still displays earlier totals.",
+    "scenarioDe": "Ein Quellbericht filtert bereits auf offene Opportunities (Opportunity Status = Open) und summiert die Spalte Betrag (Sum). Die Leitung braucht Summen für das aktuelle Quartal je Bearbeiter; nach einer Betragsänderung im Meeting zeigt das Dashboard noch alte Werte.",
+    "questions": [
+      {
+        "id": "read-fnd-exp-f4-q1",
+        "type": "multiple-select",
+        "text": "Which two report changes produce the requested breakdown? (Choose two.)",
+        "questionTextDe": "Welche zwei Berichtsänderungen liefern die Aufschlüsselung? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Group rows by Opportunity Owner",
+            "correct": true,
+            "explanation": "So entsteht eine Summe je Bearbeiter."
+          },
+          {
+            "id": "b",
+            "text": "Sort by Opportunity Name only",
+            "correct": false,
+            "explanation": "Sortieren ändert nur die Reihenfolge und bildet keine Summen."
+          },
+          {
+            "id": "c",
+            "text": "Filter Close Date to the current quarter",
+            "correct": true,
+            "explanation": "Der Filter begrenzt den Bericht auf das laufende Quartal."
+          },
+          {
+            "id": "d",
+            "text": "Duplicate the dashboard component",
+            "correct": false,
+            "explanation": "Eine Kopie der Komponente ändert den Bericht nicht."
+          }
+        ],
+        "difficulty": "hard"
+      },
+      {
+        "id": "read-fnd-exp-f4-q2",
+        "type": "single-choice",
+        "text": "What should the viewer try first to update the displayed totals?",
+        "questionTextDe": "Was sollte der Betrachter zuerst tun, um die Summen zu aktualisieren?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Change the Opportunity Record Type",
+            "correct": false,
+            "explanation": "Der Datensatztyp hat nichts mit veralteten Summen zu tun."
+          },
+          {
+            "id": "b",
+            "text": "Recreate the source report",
+            "correct": false,
+            "explanation": "Der Bericht funktioniert. Nur das Dashboard zeigt einen älteren Stand."
+          },
+          {
+            "id": "c",
+            "text": "Export the dashboard as an image",
+            "correct": false,
+            "explanation": "Ein Bild hält nur den alten Stand fest."
+          },
+          {
+            "id": "d",
+            "text": "Use Dashboard Refresh",
+            "correct": true,
+            "explanation": "Die Aktualisierung lädt die neuesten Werte in das Dashboard."
+          }
+        ],
+        "difficulty": "medium"
+      },
+      {
+        "id": "read-fnd-exp-f4-q3",
+        "type": "single-choice",
+        "text": "Where can the rep inspect the individual records behind the metric?",
+        "questionTextDe": "Wo kann der Mitarbeiter die Datensätze hinter der Kennzahl prüfen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The underlying report, if accessible",
+            "correct": true,
+            "explanation": "Der Quellbericht listet die einzelnen Datensätze auf, sofern Zugriff besteht."
+          },
+          {
+            "id": "b",
+            "text": "The sharing settings of the dashboard folder",
+            "correct": false,
+            "explanation": "Dort steht nur, wer das Dashboard öffnen darf."
+          },
+          {
+            "id": "c",
+            "text": "App Launcher",
+            "correct": false,
+            "explanation": "Der App Launcher öffnet Apps, zeigt aber nicht die Daten hinter einer Kennzahl."
+          },
+          {
+            "id": "d",
+            "text": "Dashboard Properties",
+            "correct": false,
+            "explanation": "Dort änderst du Einstellungen des Dashboards, siehst aber keine Datensätze."
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "current quarter",
+      "by owner",
+      "update displayed totals",
+      "individual records"
+    ],
+    "germanExplanation": "Da der Quellbericht bereits auf offene Opportunities filtert und Amount summiert, liefern Datumsfilter (aktuelles Quartal) und Gruppierung nach Owner die gewünschte Aufschlüsselung. Ein Dashboard-Refresh lädt die aktuellen Zahlen, und im Quellbericht lassen sich die Einzeldatensätze bei entsprechendem Zugriff prüfen.",
+    "source": "Eigene Formulierung; Trailhead: Cert Prep Foundations – Review Reports and Dashboards",
+    "topicKey": "reports-and-dashboard-refresh",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+      "edition": "Lightning Experience; Reports & Dashboards",
+      "checkedAt": "2026-12-23"
+    }
   }
 ]

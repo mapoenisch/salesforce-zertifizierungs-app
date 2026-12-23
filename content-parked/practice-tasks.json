@@ -28,20 +28,6 @@
     "reviewStatus": "unklar"
   },
   {
-    "id": "task-fnd-001",
-    "certification": "foundations",
-    "examDomainId": "fnd-navigation",
-    "cefr": "B1",
-    "format": "practice-task",
-    "difficulty": "easy",
-    "title": "Navigation im Trailhead Playground erkunden",
-    "instructions": "Melde dich in deinem Trailhead Playground an. Wechsle über den App Launcher zwischen der Sales- und der Service-App, öffne die Utility Bar und teste den Telefonwähler oder die Notizen-Funktion. Nutze anschließend die Global Search, um einen beliebigen Beispiel-Account zu finden, und speichere für ein Objekt deiner Wahl eine eigene List View mit mindestens einem Filter.",
-    "environment": "Trailhead Playground oder Developer Edition",
-    "estimatedMinutes": 20,
-    "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Navigate Salesforce' (offiziell, trailhead.salesforce.com)",
-    "reviewStatus": "unklar"
-  },
-  {
     "id": "task-adm-006",
     "certification": "administrator",
     "examDomainId": "adm-agentforce",

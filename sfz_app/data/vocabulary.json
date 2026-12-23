@@ -758,6 +758,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-fnd-007",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Global Search",
+    "clozeSentence": "____ lets a user find accessible, indexed records across searchable objects from a single search bar at the top of the page.",
+    "options": [
+      "Global Search",
+      "List View",
+      "App Launcher",
+      "Kanban View"
+    ],
+    "correctOption": "Global Search",
+    "germanExplanation": "Ermöglicht es, über eine einzige Suchleiste am oberen Seitenrand zugängliche und indexierte Datensätze über durchsuchbare Objekte hinweg zu finden.",
+    "salesforceContext": "In Lightning Experience durch Einstein Search unterstützt; findet nur Datensätze, für die Objekt-Suche aktiviert ist, die indexiert wurden und auf die du per Sharing und Feldrechten Zugriff hast.",
+    "memoryHook": "Global Search = zentrale Suchleiste für zugängliche, durchsuchbare Datensätze.",
+    "confusableTerms": [
+      "List View"
+    ],
+    "source": "Salesforce Help: Search Across Salesforce (xcloud.basics_search_parent.htm)",
+    "topicKey": "global-search",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, Unlimited",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-fnd-008",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
@@ -831,6 +861,36 @@
       "Standard Object"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-011",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Report",
+    "clozeSentence": "A ____ displays records matching specific filter criteria in rows and columns and can group data to calculate subtotals and totals.",
+    "options": [
+      "Report",
+      "Dashboard",
+      "Report Type",
+      "List View"
+    ],
+    "correctOption": "Report",
+    "germanExplanation": "Zeigt Datensätze nach definierten Filterkriterien in Zeilen und Spalten an und kann Ergebnisse gruppieren sowie Zwischen- und Gesamtsummen berechnen.",
+    "salesforceContext": "Im Gegensatz zu einer einfachen List View erlaubt ein Report Gruppierungen, Zwischensummen (Subtotals), Formeln und dient als Datenquelle für Dashboard-Komponenten.",
+    "memoryHook": "Report = Filter + Gruppierung + Zwischensummen in Zeilen und Spalten.",
+    "confusableTerms": [
+      "Dashboard"
+    ],
+    "source": "Salesforce Help: Reports (analytics.rd_reports_overview.htm)",
+    "topicKey": "reports-basics",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-012",
@@ -4257,6 +4317,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-fnd-043",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Developer Edition",
+    "clozeSentence": "A ____ is a free Salesforce org for learning, building, and testing that includes edition limits and expires after prolonged inactivity.",
+    "options": [
+      "Developer Edition",
+      "Free Trial Org",
+      "Sandbox",
+      "Production Org"
+    ],
+    "correctOption": "Developer Edition",
+    "germanExplanation": "Eine kostenlose Salesforce-Org zum Lernen, Bauen und Testen, die Funktions- und Speicherbegrenzungen hat und bei längerer Inaktivität abläuft.",
+    "salesforceContext": "Aktuelle Developer Edition Orgs (mit Agentforce und Data 360, früher Data Cloud) werden nach 45 Tagen Inaktivität gelöscht (Legacy-DE-Orgs nach 180 Tagen, sofern keine Ausnahme wie Dev Hub oder veröffentlichtes Managed Package greift).",
+    "memoryHook": "Developer Edition = kostenlos zum Üben, aber mit Limits und Ablauf bei Inaktivität.",
+    "confusableTerms": [
+      "Free Trial Org"
+    ],
+    "source": "Salesforce Help: Developer Org Expiration (xcloud.admin_de_org_expiration.htm)",
+    "topicKey": "developer-edition",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_de_org_expiration.htm&language=en_US&type=5",
+      "edition": "Developer Edition (Current & Legacy Developer Edition Orgs)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-fnd-044",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
@@ -4351,6 +4441,36 @@
       "User Menu"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-048",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "User Menu",
+    "clozeSentence": "The ____ in the top-right corner lets a user access personal settings, switch between added org usernames, or log out.",
+    "options": [
+      "User Menu",
+      "Notification Bell",
+      "App Launcher",
+      "Setup"
+    ],
+    "correctOption": "User Menu",
+    "germanExplanation": "Ermöglicht oben rechts über den Avatar den Zugriff auf persönliche Einstellungen, das Wechseln zwischen verknüpften Org-Benutzernamen (z. B. zu einer Sandbox) oder das Abmelden.",
+    "salesforceContext": "Ein direkter Wechsel zwischen Produktion und Sandbox im User Menu setzt ‚Enable user switching‘ in den Session Settings und ein hinzugefügtes Konto über ‚Add Username‘ voraus.",
+    "memoryHook": "User Menu = Profil-Menü oben rechts (Einstellungen, Kontowechsel, Logout).",
+    "confusableTerms": [
+      "Notification Bell"
+    ],
+    "source": "Salesforce Help: Switch Between Usernames in Salesforce Lightning Experience (000390269)",
+    "topicKey": "user-menu",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000390269&language=en_US&type=1",
+      "edition": "Lightning Experience",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-049",
@@ -4623,6 +4743,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-fnd-060",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Record Detail Page",
+    "clozeSentence": "A ____ displays the accessible fields, related lists, and activity timeline configured for one specific record.",
+    "options": [
+      "Record Detail Page",
+      "Object Home",
+      "List View",
+      "Setup"
+    ],
+    "correctOption": "Record Detail Page",
+    "germanExplanation": "Zeigt die freigegebenen und platzierten Felder, Related Lists sowie Aktivitäten eines einzelnen, konkreten Datensatzes an.",
+    "salesforceContext": "Es erscheinen nur Felder, die auf dem Page Layout bzw. in Dynamic Forms platziert und per Feldrecht sichtbar sind. Unterscheide die gesamte Datensatzseite (Lightning Record Page) von der einzelnen Komponente ‚Record Detail‘.",
+    "memoryHook": "Record Detail Page = die gesamte Seite für einen Datensatz (mit freigegebenen Feldern).",
+    "confusableTerms": [
+      "Object Home"
+    ],
+    "source": "Salesforce Help: Break Up Your Record Details with Dynamic Forms (platform.dynamic_forms_overview.htm)",
+    "topicKey": "record-detail-page",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.dynamic_forms_overview.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Mobile App; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-fnd-061",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
@@ -4795,6 +4945,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-fnd-068",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Field Type",
+    "clozeSentence": "The ____ of a field, such as Text, Number, or Date, determines what kind of data it can store and how it is displayed.",
+    "options": [
+      "Field Type",
+      "Record Type",
+      "Object Type",
+      "Picklist Value"
+    ],
+    "correctOption": "Field Type",
+    "germanExplanation": "Bestimmt, welche Art von Daten ein Feld speichern kann und wie es angezeigt wird, z. B. Text, Zahl oder Datum.",
+    "salesforceContext": "Wird beim Anlegen eines Feldes einmalig festgelegt und lässt sich später nur eingeschränkt ändern.",
+    "memoryHook": "Field Type = welche Art Daten in dieses Feld passen.",
+    "confusableTerms": [
+      "Record Type"
+    ],
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "topicKey": "custom-field-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Custom Fields",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-fnd-069",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
@@ -4919,6 +5099,39 @@
       "Long Text Area Field"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-074",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Schema",
+    "clozeSentence": "The ____ of an org describes the complete structure of its objects, fields, and relationships.",
+    "options": [
+      "Schema",
+      "Page Layout",
+      "Object Manager",
+      "Record"
+    ],
+    "correctOption": "Schema",
+    "germanExplanation": "Beschreibt die vollständige Struktur der Objekte, Felder und Beziehungen einer Org.",
+    "salesforceContext": "Kann grafisch im Schema Builder betrachtet werden, statt objektweise im Object Manager.",
+    "memoryHook": "Schema = die gesamte Struktur des Datenmodells.",
+    "confusableTerms": [
+      "Object Manager"
+    ],
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
+    "source": "Salesforce Help: Design Your Own Data Model With Schema Builder (platform.schema_builder.htm)",
+    "topicKey": "schema-and-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-075",

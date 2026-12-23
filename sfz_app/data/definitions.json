@@ -289,6 +289,29 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "def-fnd-009",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Lookup Field",
+    "definition": "A relationship field that links two objects without inheriting sharing or roll-up summaries, and can be optional or required.",
+    "distractorDefinitions": [
+      "A field that stores free text without any connection to another object.",
+      "A relationship where deleting the parent record automatically deletes all related child records.",
+      "A field that automatically calculates a value based on other fields on the same record."
+    ],
+    "germanExplanation": "Ein Beziehungsfeld, das zwei Objekte miteinander verknüpft, ohne automatisch Freigaben zu vererben oder Roll-Up-Summary-Felder zu unterstützen, und das optional oder verpflichtend konfiguriert werden kann.",
+    "source": "Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
+    "topicKey": "lookup-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "def-fnd-010",
     "certification": "foundations",
     "examDomainId": "fnd-reports-dashboards",
@@ -1630,6 +1653,29 @@
     ],
     "germanExplanation": "Eine visuelle Darstellung von Daten aus einem oder mehreren zugrundeliegenden Reports mittels Diagrammen, Messanzeigen und Tabellen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "def-fnd-040",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Dashboard Widget",
+    "definition": "A visual element on a Lightning dashboard, covering report-based charts, metrics, or tables as well as rich text and image widgets.",
+    "distractorDefinitions": [
+      "The layout style of a report, such as tabular, summary, matrix, or joined.",
+      "A field created directly in a report that groups values into custom categories.",
+      "A storage location for dashboards whose sharing settings control who can view or edit them."
+    ],
+    "germanExplanation": "Sammelbegriff für ein visuelles Element auf einem Lightning-Dashboard – neben datenbasierten Dashboard Components (Diagramm, Messanzeige, Kennzahl oder Tabelle aus einem Quellbericht) gehören dazu auch Rich-Text- und Bild-Widgets ohne eigenen Bericht.",
+    "source": "Salesforce Help Release Notes: Supercharge Your Visualizations with Images, Rich Text, and Dashboard Widgets (release-notes.rn_rd_dashboards_image_text.htm)",
+    "topicKey": "dashboard-widgets",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_rd_dashboards_image_text.htm&language=en_US&release=248&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, and Developer Editions (also Unlimited & Performance)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-041",
