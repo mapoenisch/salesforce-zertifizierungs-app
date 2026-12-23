@@ -7,7 +7,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants incoming support cases to be automatically routed to the correct queue based on case priority without Apex code. Additionally, cases that remain in status 'New' without a first agent response after 24 business hours (based on configured Business Hours) must be escalated automatically.",
+    "scenario": "Universal Containers wants incoming support cases to be automatically routed to the correct queue based on case priority without writing any Apex code. Additionally, cases that remain open in status 'New' after 24 business hours (based on configured Business Hours) must be escalated automatically.",
     "questions": [
       {
         "id": "read-adm-001-q1",
@@ -18,7 +18,7 @@
             "id": "a",
             "text": "A case assignment rule combined with an escalation rule.",
             "correct": true,
-            "explanation": "Assignment Rules routen Cases deklarativ nach Kriterien wie Priorität; Escalation Rules erledigen die 24-Stunden-SLA. Beides geht ohne Apex."
+            "explanation": "Assignment Rules routen eingehende Cases deklarativ anhand von Kriterien wie Priorität an eine Queue. Escalation Rules prüfen Kriterien (z. B. Status = New) plus konfigurierte Business Hours und eskalieren nach 24 Geschäftsstunden ohne Apex."
           },
           {
             "id": "b",
@@ -44,16 +44,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without writing any Apex code' schließt code-basierte Optionen aus.",
-      "'ensure that' markiert eine Pflichtbedingung (24-Std.-Eskalation)."
+      "'without writing any Apex code' schließt code-basierte Lösungen aus.",
+      "'remain open in status New after 24 business hours' prüft die Bedingung der Escalation Rule (sie misst keine Erstantwort direkt)."
     ],
-    "germanExplanation": "Case Assignment Rules übernehmen die kriterienbasierte Zuweisung. Escalation Rules reagieren auf definierte Bedingungen (z. B. Status noch ‚New‘ / fehlende Erstreaktion, nicht bloßes Fallalter) in Verbindung mit hinterlegten Business Hours – komplett deklarativ ohne Apex.",
-    "source": "Eigene Formulierung; Salesforce Help: Set Up Escalation Rules (service.rules_escalation_create.htm)",
+    "germanExplanation": "Case Assignment Rules übernehmen die kriterienbasierte Zuweisung. Escalation Rules werten definierte Kriterien (hier Status noch ‚New‘ und offener Case) zusammen mit Business Hours nach Fallalter oder letzter Änderung aus – eine Erstantwort direkt messen sie nicht.",
+    "source": "Eigene Formulierung; Salesforce Help (service.rules_escalation_create.htm) & Trailhead (service_lex_case_manage)",
     "topicKey": "assignment-and-escalation-rules",
-    "scenarioDe": "Universal Containers möchte eingehende Support-Cases ohne Apex-Code anhand der Priorität automatisch an die passende Queue routen. Zusätzlich sollen Cases, die nach 24 Geschäftsstunden (gemäß konfigurierten Business Hours) noch im Status ‚New‘ ohne Erstreaktion sind, automatisch eskaliert werden.",
+    "scenarioDe": "Universal Containers möchte eingehende Support-Cases ohne Apex-Code anhand der Priorität automatisch an die passende Queue routen. Zusätzlich sollen Cases, die nach 24 Geschäftsstunden (gemäß konfigurierten Business Hours) noch offen im Status ‚New‘ stehen, automatisch eskaliert werden.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Service Cloud (Agentforce Service)",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/service_lex/service_lex_case_manage"
+      ],
+      "edition": "Lightning Experience & Salesforce Classic, Agentforce Service (formerly Service Cloud)",
       "checkedAt": "2026-12-23"
     }
   },
@@ -390,7 +393,7 @@
     }
   },
   {
-    "id": "read-adm-008",
+    "id": "read-adm-061",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
     "cefr": "B2",
@@ -400,7 +403,7 @@
     "scenario": "A regional sales director builds a Joined Report starting with the Opportunities report type and wants to add a Cases block side by side so both blocks can be grouped by Account Name for a quarterly business review.",
     "questions": [
       {
-        "id": "read-adm-008-q1",
+        "id": "read-adm-061-q1",
         "type": "single-choice",
         "text": "Why can the Opportunities and Cases report types be combined in this Joined Report?",
         "questionTextDe": "Warum lassen sich die Berichtstypen Opportunities und Cases in diesem Joined Report kombinieren?",
@@ -440,10 +443,9 @@
     "source": "Eigene Formulierung; Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
     "topicKey": "joined-reports",
     "scenarioDe": "Eine regionale Vertriebsleitung erstellt einen Joined Report mit dem Berichtstyp Opportunities und möchte daneben einen Cases-Block hinzufügen, sodass beide Blöcke gemeinsam nach Account Name gruppiert werden können.",
-    "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer Editions",
       "checkedAt": "2026-12-23"
     }
   },
@@ -455,52 +457,52 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers runs a webinar campaign that generates hundreds of leads per month. The marketing team wants to know exactly how many of these leads eventually turned into closed-won opportunities, so they can measure whether the webinar campaign is worth repeating.",
+    "scenario": "Universal Containers runs a webinar campaign that generates leads each month. After conversion, the marketing team wants Salesforce to surface which Opportunities are associated with or influenced by that campaign via Opportunity Contact Roles or Primary Campaign Source in standard reporting.",
     "questions": [
       {
         "id": "read-adm-009-q1",
         "type": "single-choice",
-        "text": "What should the administrator make sure is in place to answer this question?",
+        "text": "What should be in place so Opportunities appear as influenced by the campaign?",
         "options": [
           {
             "id": "a",
-            "text": "Leads are Campaign Members and linked via Contact Roles or Primary Campaign Source on Opportunities.",
+            "text": "Contacts are Campaign Members on Contact Roles, or Primary Campaign Source is set.",
             "correct": true,
-            "explanation": "Die Kampagnenmitgliedschaft bleibt bei der Konvertierung über den Contact erhalten; zusammen mit Primary Campaign Source oder Opportunity Contact Roles lässt sich genau zählen, welche gewonnenen Deals aus dem Webinar stammen."
+            "explanation": "Der Standardbericht „Campaigns with Influenced Opportunities“ zeigt Kampagnen, deren Opportunities über Opportunity Contact Roles (bei passenden Campaign Members) oder das Feld Primary Campaign Source verknüpft sind – eine exakte Zählung aller konvertierten Closed-Won-Leads liefert Primary Campaign Source allein nicht."
           },
           {
             "id": "b",
-            "text": "A validation rule that blocks every lead from being saved unless the source field has been filled in with the name of the webinar.",
+            "text": "A validation rule blocking every lead save unless the source field names the webinar.",
             "correct": false,
             "explanation": "Erzwingt nur ein Pflichtfeld, stellt aber keine Verbindung zwischen Kampagne und späterem Opportunity-Erfolg her."
           },
           {
             "id": "c",
-            "text": "An escalation rule on the Lead object that moves unanswered webinar leads to a manager after a set number of hours.",
+            "text": "An escalation rule on Lead moving unanswered webinar leads to a manager after set hours.",
             "correct": false,
             "explanation": "Betrifft zeitbasierte Eskalation, nicht Kampagnen-Erfolgsmessung."
           },
           {
             "id": "d",
-            "text": "A public group containing all webinar attendees.",
+            "text": "A public group containing every marketing rep and all external webinar attendees.",
             "correct": false,
             "explanation": "Ist ein Sharing-Mechanismus, kein Kampagnen-Tracking-Werkzeug."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was muss der Administrator sicherstellen, damit diese Auswertung funktioniert?"
+        "questionTextDe": "Was muss eingerichtet sein, damit Opportunities als durch die Kampagne beeinflusst ausgewertet werden?"
       }
     ],
     "signalWordAnalysis": [
-      "'know exactly how many ... eventually turned into closed-won opportunities' verweist auf Campaign-Member-Tracking über die Konvertierung hinweg."
+      "'associated with or influenced by that campaign' verweist auf Campaign Influence über Contact Roles oder Primary Campaign Source."
     ],
-    "germanExplanation": "Campaign Members bleiben nach der Lead-Konvertierung über den erzeugten Contact mit der Kampagne verknüpft. Für die Zählung gewonnener Geschäfte ordnet Salesforce die Kampagne über Primary Campaign Source oder Opportunity Contact Roles (im Bericht ‚Campaigns with Influenced Opportunities‘) der Opportunity zu.",
+    "germanExplanation": "Der Standardbericht „Campaigns with Influenced Opportunities“ ordnet Kampagnen über Opportunity Contact Roles (mit verknüpften Campaign Members) oder über das Feld Primary Campaign Source den Opportunities zu. Eine exakte Zählung, welche konvertierten Leads später zu Closed Won wurden, bildet Primary Campaign Source allein nicht ab.",
     "source": "Eigene Formulierung; Salesforce Help: Overview of the 'Campaigns with Influenced Opportunities' Report (000382825)",
     "topicKey": "campaign-members-and-conversion",
-    "scenarioDe": "Universal Containers führt eine Webinar-Kampagne durch, die monatlich hunderte Leads generiert. Das Marketingteam möchte exakt auswerten, wie viele dieser Leads schließlich zu gewonnenen Opportunities wurden, um den Kampagnenerfolg zu belegen.",
+    "scenarioDe": "Universal Containers führt monatlich eine Webinar-Kampagne durch, die Leads generiert. Nach der Konvertierung möchte das Marketingteam in Salesforce auswerten können, welche Opportunities über Opportunity Contact Roles oder Primary Campaign Source mit der Kampagne verknüpft bzw. von ihr beeinflusst wurden.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000382825&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic; Sales Cloud (Agentforce Sales) / Campaign Influence",
+      "edition": "Lightning Experience & Salesforce Classic, Agentforce Sales (formerly Sales Cloud) / Campaign Influence",
       "checkedAt": "2026-12-23"
     }
   },
@@ -2265,54 +2267,58 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers sells three product lines at different prices depending on which regional market a customer belongs to. Sales reps in each region should only see the correct prices for their market when adding products to an Opportunity.",
+    "scenario": "Universal Containers sells three product lines at different prices depending on which regional market a customer belongs to. Sales reps in each region should only see and use their regional custom Price Book when adding products to an Opportunity.",
     "questions": [
       {
         "id": "read-adm-033-q1",
         "type": "single-choice",
-        "text": "What should the administrator set up to ensure reps see the correct regional prices?",
+        "text": "What should the administrator configure so reps only see and use their regional Price Books?",
         "options": [
           {
             "id": "b",
-            "text": "A Validation Rule blocking wrong regional prices on save.",
+            "text": "A Validation Rule blocking wrong regional price selections whenever a rep saves a record.",
             "correct": false,
             "explanation": "Verhindert falsches Speichern nachträglich, zeigt den Reps aber nicht proaktiv die richtigen Preise an."
           },
           {
             "id": "c",
-            "text": "A Formula Field calculating regional discount percentages.",
+            "text": "A Formula Field calculating regional discount percentages across all standard product lines.",
             "correct": false,
             "explanation": "Berechnet keinen eigenständigen, marktspezifischen Produktpreis-Katalog."
           },
           {
             "id": "a",
-            "text": "Regional Custom Price Books with restricted OWD and sharing.",
+            "text": "Price Book OWD 'No Access', 'Use' sharing, and no Edit permission on Price Books.",
             "correct": true,
-            "explanation": "Eigene Custom Price Books trennen die Marktpreise; um Sichtbarkeit und Nutzungsrechte je Region einzugrenzen, musst du zusätzlich das Price-Book-OWD auf ‚View Only‘ oder ‚No Access‘ setzen und passende Sharing-Zugriffe (‘Use’) vergeben."
+            "explanation": "Damit Reps fremde Preisbücher gar nicht erst sehen, muss das Price-Book-OWD auf „No Access“ stehen („View Only“ reicht nicht). Regionen erhalten gezielt „Use“-Sharing, und Endnutzer dürfen kein Edit-Recht auf Price Books haben, da Edit alle Preisbücher unabhängig vom OWD sichtbar macht."
           },
           {
             "id": "d",
-            "text": "A separate Opportunity Record Type for each sales market.",
+            "text": "A separate Opportunity Record Type for each sales market without changing sharing settings.",
             "correct": false,
             "explanation": "Steuert Prozesse und Layouts, nicht direkt die verfügbaren Produktpreise."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator einrichten, damit Mitarbeiter nur die passenden regionalen Preisbücher sehen und nutzen?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit Mitarbeiter nur ihre regionalen Preisbücher sehen und nutzen können?"
       }
     ],
     "signalWordAnalysis": [
-      "'three product lines at different prices depending on... regional market' verweist auf mehrere Price Books.",
-      "'should only see the correct prices for their market' bestätigt die marktspezifische Preisbuch-Zuweisung."
+      "'three product lines at different prices depending on ... regional market' verweist auf Custom Price Books.",
+      "'only see and use their regional custom Price Book' erfordert OWD 'No Access', 'Use'-Sharing und fehlendes Edit-Recht auf Price Books."
     ],
-    "germanExplanation": "Regionale Custom Price Books trennen die Preise pro Markt. Damit Vertriebsmitarbeiter ausschließlich ihr regionales Preisbuch nutzen können, setzt du das OWD für Price Book auf ‚View Only‘ bzw. ‚No Access‘ und gibst das jeweilige Preisbuch gezielt für die regionale Gruppe/Rolle frei.",
-    "source": "Eigene Formulierung; Trailhead: Control Access to Price Books and Products & Salesforce Help: Manage Price Books",
+    "germanExplanation": "Reines „View Only“ beim OWD lässt Preisbücher weiter sichtbar. Damit Teams nur ihr regionales Preisbuch sehen und nutzen, setzt du OWD auf „No Access“, gibst regionale Preisbücher mit „Use“ frei und entziehst den Nutzern das Edit-Recht auf Price Books.",
+    "source": "Eigene Formulierung; Salesforce Help (000386177, sales.products_sharing.htm) & Trailhead (control-access-price-books-products)",
     "topicKey": "price-books-and-sharing",
-    "scenarioDe": "Universal Containers verkauft drei Produktlinien zu unterschiedlichen Preisen je nach regionalem Markt. Vertriebsmitarbeiter sollen beim Hinzufügen von Produkten zu einer Opportunity jeweils nur das Preisbuch und die Preise ihres eigenen Marktes sehen und nutzen können.",
+    "scenarioDe": "Universal Containers verkauft drei Produktlinien zu unterschiedlichen Preisen je nach regionalem Markt. Vertriebsmitarbeiter sollen beim Hinzufügen von Produkten zu einer Opportunity ausschließlich das benutzerdefinierte Preisbuch ihres eigenen Marktes sehen und nutzen können.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/projects/manage-products-prices-quotes-orders/control-access-price-books-products",
-      "edition": "Lightning Experience & Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer",
+      "url": "https://help.salesforce.com/s/articleView?id=000386177&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.products_sharing.htm&type=5",
+        "https://trailhead.salesforce.com/content/learn/projects/manage-products-prices-quotes-orders/control-access-price-books-products"
+      ],
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
   },
@@ -3698,20 +3704,20 @@
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
-    "id": "read-fnd-012",
+    "id": "read-fnd-036",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
     "cefr": "B1",
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers runs on Salesforce's multi-tenant cloud platform and automatically receives seasonal releases three times a year. However, right after a major release goes live, end users notice that a newly announced AI capability from the Release Notes is not immediately usable in their org.",
+    "scenario": "Universal Containers runs on Salesforce's multitenant cloud platform and automatically receives seasonal releases three times a year (Spring, Summer, and Winter). However, right after a major release goes live, end users notice that a newly documented capability is not immediately active for them.",
     "questions": [
       {
-        "id": "read-fnd-012-q1",
+        "id": "read-fnd-036-q1",
         "type": "single-choice",
-        "text": "What best explains why an announced release feature is not immediately available to users?",
-        "questionTextDe": "Was erklärt am besten, warum eine angekündigte Release-Funktion für Nutzer nicht sofort verfügbar ist?",
+        "text": "What explains why a newly released feature is not immediately active for users?",
+        "questionTextDe": "Was erklärt, warum eine neu veröffentlichte Funktion für Nutzer nicht sofort aktiv ist?",
         "options": [
           {
             "id": "b",
@@ -3727,9 +3733,9 @@
           },
           {
             "id": "a",
-            "text": "Availability also depends on org Edition, required licenses, and Admin activation",
+            "text": "Some features require administrator setup before users can benefit from them",
             "correct": true,
-            "explanation": "Automatische Releases aktualisieren die Plattform für alle Mandanten, doch der tatsächliche Funktionszugang hängt zusätzlich von Edition, Lizenzen und einer möglichen Aktivierung durch den Admin ab."
+            "explanation": "Saisonale Releases werden zwar automatisch eingespielt, doch viele Funktionen erfordern laut „How and When Do Features Become Available?“ zunächst eine direkte Einrichtung oder Aktivierung durch den Administrator."
           },
           {
             "id": "d",
@@ -3742,16 +3748,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically receives seasonal releases' vs 'not immediately usable' verweist auf Edition, Lizenzen und Admin-Aktivierung laut Release Notes."
+      "'automatically receives seasonal releases' vs 'not immediately active' verweist auf Funktionen mit nötigem Admin-Setup laut Release Notes."
     ],
-    "germanExplanation": "Auf der Multi-Tenant-Plattform erhalten alle Orgs saisonale Releases automatisch. Ob eine einzelne Neuerung sofort nutzbar ist, hängt laut ‚How and When Do Features Become Available?‘ jedoch zusätzlich von Edition, gebuchten Lizenzen und oft einer vorherigen Einrichtung durch den Admin ab.",
-    "source": "Eigene Formulierung; Salesforce Help Release Notes: How and When Do Features Become Available? (release-notes.rn_feature_impact.htm)",
+    "germanExplanation": "Auf der Multi-Tenant-Plattform erhält jede Org automatisch drei saisonale Releases pro Jahr (Spring, Summer, Winter). Ob eine Neuerung direkt greift oder zunächst Einrichtung durch den Administrator verlangt, dokumentieren die Release Notes unter „How and When Do Features Become Available?“.",
+    "source": "Eigene Formulierung; Salesforce Help Release Notes (release=252) & Trailhead (sf_releases_start)",
     "topicKey": "releases-and-editions",
-    "scenarioDe": "Universal Containers nutzt die Multi-Tenant-Cloud-Plattform von Salesforce und erhält automatisch dreimal im Jahr saisonale Releases. Direkt nach dem Livegang bemerken Endanwender jedoch, dass eine neu angekündigte KI-Funktion aus den Release Notes in ihrer Org nicht sofort nutzbar ist.",
-    "keyChangedIn": "2026-12-23.1",
+    "scenarioDe": "Universal Containers nutzt die Multi-Tenant-Cloud-Plattform von Salesforce und erhält dreimal im Jahr automatisch saisonale Releases (Spring, Summer und Winter). Direkt nach dem Livegang bemerken Endanwender jedoch, dass eine neu dokumentierte Funktion für sie nicht sofort aktiv ist.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_feature_impact.htm&language=en_US&type=5",
-      "edition": "All Editions (feature availability varies by Edition, license, and admin enablement)",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_feature_impact.htm&language=en_US&release=252&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/sf_releases/sf_releases_start"
+      ],
+      "edition": "All Editions (Release feature availability)",
       "checkedAt": "2026-12-23"
     }
   },

@@ -3188,39 +3188,43 @@
     "options": [
       {
         "id": "a",
-        "text": "Create a separate Permission Set Group (with Invoice Delete muted) for that user.",
+        "text": "Remove the user from the old group and assign a separate Permission Set Group with Delete muted.",
         "correct": true,
-        "explanation": "Da Muting auf die gesamte Gruppe wirkt, benötigt dieser eine Nutzer eine eigene Permission Set Group (z. B. mit dort stummgeschaltetem Delete-Recht)."
+        "explanation": "Da Berechtigungen aus Permission Set Groups sich addieren, behält die Person sonst Delete über die alte Gruppe. Sie muss aus der alten Gruppe heraus und eine getrennte Permission Set Group (mit stummgeschaltetem Delete) erhalten."
       },
       {
         "id": "c",
-        "text": "Apply a Muting Permission Set inside the shared group only for that one user.",
+        "text": "Keep the user in the shared group and apply a Muting Permission Set only for that single user.",
         "correct": false,
-        "explanation": "Falsch: Ein Muting Permission Set schaltet das Recht für alle Mitglieder derselben Permission Set Group stumm, nicht nur für eine Einzelperson."
+        "explanation": "Falsch: Ein Muting Permission Set wirkt auf alle Mitglieder derselben Permission Set Group, nicht selektiv für eine Einzelperson."
       },
       {
         "id": "d",
-        "text": "Lower the organization-wide default for Invoices to Private.",
+        "text": "Lower the organization-wide default sharing setting for Invoices from Read/Write to Private.",
         "correct": false,
-        "explanation": "OWD steuert die Datensatzsichtbarkeit org-weit, nicht die Objektberechtigung ‚Delete‘."
+        "explanation": "OWD steuert Datensatzsichtbarkeit org-weit, nicht die Objektberechtigung Delete."
       },
       {
         "id": "b",
-        "text": "Verify the user's Profile and other Permission Sets for extra Delete rights.",
+        "text": "Verify the user's Profile and any other assigned Permission Sets for extra Delete rights.",
         "correct": true,
-        "explanation": "Zusätzliche Rechtequellen wie das Profil oder andere zugewiesene Permission Sets müssen ebenfalls geprüft werden, da Berechtigungen sich addieren."
+        "explanation": "Zusätzliche Rechtequellen wie Profil oder weitere Permission Sets müssen ebenfalls geprüft werden, da Berechtigungen additiv wirken."
       }
     ],
     "signalWordAnalysis": [
-      "'without removing it for everyone else in the group' + 'Which two' prüft, dass Muting immer auf die ganze Gruppe wirkt und weitere Rechtequellen geprüft werden müssen."
+      "'without removing it for everyone else in the group' + 'Which two' prüft, dass Muting gruppenweit wirkt, Rechte additiv sind und der Wechsel aus der alten Gruppe nötig ist."
     ],
-    "germanExplanation": "Ein Muting Permission Set schaltet Rechte für alle Mitglieder der Permission Set Group stumm. Soll nur eine Einzelperson ein Recht nicht erhalten, braucht sie eine getrennte Gruppe (oder Zuweisung ohne dieses Permission Set), und alle weiteren Rechtequellen (Profil, weitere Permission Sets) müssen geprüft werden.",
-    "source": "Eigene Formulierung; Trailhead: Mute Permissions in Permission Set Groups",
+    "germanExplanation": "Ein Muting Permission Set schaltet Rechte für alle Mitglieder der Permission Set Group stumm. Bleibt die Person in der alten Gruppe, behält sie Delete durch additive Rechte. Nimm sie daher aus der gemeinsamen Gruppe heraus, weise eine eigene Gruppe mit gemutetem Delete zu und prüfe Profil sowie weitere Permission Sets.",
+    "source": "Eigene Formulierung; Trailhead: Mute Permissions in Permission Set Groups & Salesforce Help (platform.perm_set_groups.htm, xcloud.perm_sets_overview.htm)",
     "topicKey": "permission-set-groups-muting",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/permission-set-groups/mute-permissions-in-permission-set-groups",
-      "edition": "Lightning Experience & Salesforce Classic; Permission Set Groups",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=xcloud.perm_sets_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
   },
@@ -3275,15 +3279,15 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator wants to delete a custom field on the Contact object that is still referenced by a formula field and a roll-up summary field. What happens if the administrator tries to delete it right away?",
-    "questionTextDe": "Ein Administrator möchte ein benutzerdefiniertes Feld auf dem Contact-Objekt löschen, auf das noch ein Formelfeld und ein Roll-Up-Summary-Feld verweisen. Was passiert, wenn der Administrator versucht, es sofort zu löschen?",
+    "questionText": "An administrator wants to delete a custom field on the Contact object that is still referenced by a formula field and Apex code. What happens if the administrator tries to delete it right away?",
+    "questionTextDe": "Ein Administrator möchte ein benutzerdefiniertes Feld auf dem Contact-Objekt löschen, auf das noch ein Formelfeld und Apex-Code verweisen. Was passiert, wenn der Administrator versucht, es sofort zu löschen?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Deleting a lookup field has no effect on formulas or roll-up summaries elsewhere.",
+        "text": "Deleting the custom field has no effect on dependent formulas or Apex code.",
         "correct": false,
-        "explanation": "Falsch herum: Abhängige Elemente werden beeinträchtigt."
+        "explanation": "Falsch herum: Abhängige Elemente verhindern das Löschen, bis alle Referenzen entfernt wurden."
       },
       {
         "id": "c",
@@ -3295,7 +3299,7 @@
         "id": "a",
         "text": "Salesforce blocks the deletion until all references are checked and removed first.",
         "correct": true,
-        "explanation": "Laut Salesforce Help lässt sich ein Custom Field nicht löschen, solange es von anderen Feldern, Feldaktualisierungen oder Apex referenziert wird – Referenzen müssen vorher entfernt werden."
+        "explanation": "Laut Salesforce Help lässt sich ein Custom Field nicht löschen, solange es von einem anderen Feld, einem Field Update oder Apex referenziert wird – Verweise müssen zuerst entfernt werden."
       },
       {
         "id": "d",
@@ -3305,15 +3309,15 @@
       }
     ],
     "signalWordAnalysis": [
-      "'still referenced by a formula field and a roll-up summary field' verweist auf die Löschsperre bei bestehenden Abhängigkeiten."
+      "'still referenced by a formula field and Apex code' verweist auf die Löschsperre bei bestehenden Abhängigkeiten."
     ],
-    "germanExplanation": "Salesforce verhindert das Löschen eines benutzerdefinierten Feldes, solange andere Konfigurationselemente (z. B. Formeln, Roll-Up Summary Fields, Field Updates oder Apex) darauf verweisen. Prüfe und entferne daher zuerst alle Abhängigkeiten.",
+    "germanExplanation": "Salesforce verhindert das Löschen eines benutzerdefinierten Feldes, solange ein anderes Feld, ein Field Update oder Apex darauf verweist. Prüfe und entferne zuerst alle Abhängigkeiten.",
     "source": "Eigene Formulierung; Salesforce Help: Delete a Custom Field (platform.deleting_fields.htm)",
     "topicKey": "deleting-custom-fields",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.deleting_fields.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "edition": "Lightning Experience & Salesforce Classic, All Editions",
       "checkedAt": "2026-12-23"
     }
   },
