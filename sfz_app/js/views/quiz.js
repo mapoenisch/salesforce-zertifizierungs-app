@@ -3,7 +3,7 @@
 import { state, refreshLearningData, domainMap, pathCertifications } from "../state.js";
 import { EXAM_DRAFT, FULL_EXAM_DRAFT, adoptLegacyFullExam, examDraftKey, newSessionId, readDraft, writeDraft } from "../sessionDrafts.js";
 import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
-import { renderItem, scenarioTranslation } from "../itemRenderer.js";
+import { collapsibleCase, renderItem, scenarioTranslation } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, certLabel, disclaimerNote, focusContent, confirmDialog, createSessionChrome, icon, setMarkLabel } from "../utils.js";
 import {
@@ -669,7 +669,18 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   const title = el("h1", { text: exam.label });
   const timer = el("p", { class: "quiz-timer", attrs: { role: "timer" } });
   const answerCount = el("p", { class: "exam-stat-answered", attrs: { role: "status" } });
-  const stats = el("div", { class: "exam-stats" }, [answerCount, timer]);
+  // Kurzansicht für schmale Geräte: erscheint, sobald der Anfang der Frage unter der Leiste verschwindet.
+  const peekLabel = el("span", { class: "exam-peek-label" });
+  const peekBody = el("div", { class: "exam-peek-body" });
+  const peek = el("details", { class: "exam-peek", attrs: { hidden: "" } }, [el("summary", {}, [peekLabel]), peekBody]);
+  const stats = el("div", { class: "exam-stats" }, [answerCount, timer, peek]);
+  const updatePeek = () => {
+    const question = qHost.querySelector(".fallakte-question");
+    const gone = Boolean(question) && question.getBoundingClientRect().top < stats.getBoundingClientRect().bottom - 8;
+    if (gone === !peek.hidden) return;
+    peek.open = false;
+    peek.hidden = !gone;
+  };
   const qHost = el("div");
   const prev = el("button", { class: "secondary-btn", attrs: { type: "button" } }, [
     el("kbd", { class: "keycap", text: "←", attrs: { "aria-hidden": "true" } }),
@@ -747,6 +758,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   window.addEventListener("storage", onStorageChange);
   document.addEventListener("visibilitychange", onVisibilityChange);
   host.addEventListener("keydown", onExamKeydown);
+  window.addEventListener("scroll", updatePeek, { passive: true });
 
   function saveBeforeLeaving() {
     if (superseded || isOutdated()) return false;
@@ -765,6 +777,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
 
   function stop() {
     clearInterval(timerHandle);
+    window.removeEventListener("scroll", updatePeek);
     pendingConfirmation?.abort();
     window.removeEventListener("pagehide", saveBeforeLeaving);
     window.removeEventListener("storage", onStorageChange);
@@ -831,6 +844,12 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     }
   }
 
+  function openOverview() {
+    jumpDetails.open = true;
+    jumpSummary.focus({ preventScroll: true });
+    jump.scrollIntoView({ block: "center" });
+  }
+
   function goTo(index, moveFocus = true) {
     if (activeExam !== attempt) return;
     if (moveFocus) recordElapsed();
@@ -845,12 +864,16 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     const metaLabel = [domain?.name, q.source?.cefr || q.cefr ? `Englisch ${q.source?.cefr || q.cefr}` : ""].filter(Boolean).join(" · ");
     card.appendChild(el("header", { class: "fallakte-head" }, [
       heading,
+      el("button", { class: "exam-jump-link", text: "Fragenübersicht", attrs: { type: "button" }, on: { click: openOverview } }),
       metaLabel ? el("p", { class: "fallakte-source", text: metaLabel }) : null
     ]));
-    const brief = el("div", { class: "fallakte-brief" }, [
-      q.scenario ? el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } }) : null,
-      el("p", { class: "fallakte-question", text: q.questionText || q.text, attrs: { lang: "en" } })
-    ]);
+    const questionText = q.questionText || q.text;
+    const caseParagraph = () => el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } });
+    const question = el("p", { class: "fallakte-question", text: questionText, attrs: { lang: "en" } });
+    const brief = el("div", { class: "fallakte-brief" }, [q.scenario ? collapsibleCase(caseParagraph()) : null, question]);
+    peek.open = false;
+    peekLabel.replaceChildren(`Frage ${current + 1}: `, el("span", { text: questionText, attrs: { lang: "en" } }));
+    peekBody.replaceChildren(...(q.scenario ? [caseParagraph()] : []));
     const response = el("div", { class: "fallakte-response" });
     const multi = q.type === "multiple-select";
     if (multi) response.appendChild(el("p", { class: "item-hint", text: "Wähle alle zutreffenden Antworten." }));
@@ -910,6 +933,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
       return;
     }
     if (moveFocus) focusContent(heading);
+    updatePeek();
   }
 
   async function submit(expired = false) {

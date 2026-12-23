@@ -551,7 +551,7 @@ function renderInteractiveScenario(parent, text) {
   });
 
   bar.append(toggleBtn, hint);
-  parent.append(scenarioEl, bar);
+  parent.append(collapsibleCase(scenarioEl, bar));
   return (analysis) => {
     pattern = signalWordPattern(analysis);
     renderTokens();
@@ -798,6 +798,11 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
 
   container.appendChild(card);
   if (draft.data.checked && selected.size) submit();
+}
+
+/** Fall-Text, aufgeklappt. Einklappen lässt er sich nur in der einspaltigen Ansicht (siehe styles.css). */
+export function collapsibleCase(...content) {
+  return el("details", { class: "case-text", attrs: { open: "" } }, [el("summary", { text: "Fall" }), ...content]);
 }
 
 /** Deutsche Fassung des Lesetextes, zunächst zugeklappt. */

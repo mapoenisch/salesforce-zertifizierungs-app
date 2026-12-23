@@ -2,6 +2,7 @@
 
 import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { dueForPath, summarizeActivity, computeWeakDomains } from "../learning.js";
+import { buildQueue, describeQueue } from "../dailyQueue.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
@@ -42,10 +43,12 @@ export async function render(container, ctx) {
 
   if (coldStart) {
     container.appendChild(withLogo(renderColdStartHero(ctx, { weekTarget, dailyDraft })));
+    container.append(...renderSessionPlan(dailyDraft, dueCount));
   } else {
     container.appendChild(withLogo(renderHero(ctx, {
       weekTarget, dueCount, pathActivity, scoredCount, dailyDraft
     })));
+    container.append(...renderSessionPlan(dailyDraft, dueCount));
     container.appendChild(renderCockpit({ certifications, all, answered, dueCount }));
   }
 
@@ -183,6 +186,34 @@ function renderColdStartHero(ctx, { weekTarget, dailyDraft }) {
   if (weekTarget) card.appendChild(el("p", { class: "dashboard-focus-text", text: weekTarget.focus }));
   appendDraftResumeControls(card, ctx, dailyDraft, "Erste Einheit starten");
   return card;
+}
+
+// ---------- Vorschau der nächsten Einheit ----------
+
+/** Umfang, Zeit und Inhalte der Einheit, die der Startknopf öffnet. Ohne Aufgaben entfällt die Karte. */
+function renderSessionPlan(dailyDraft, dueCount) {
+  const queue = dailyDraft ? dailyDraft.queue.slice(dailyDraft.index) : buildQueue();
+  const plan = describeQueue(queue, state.progressByContentId);
+  if (!plan.total) return [];
+  const repeats = plan.repeats
+    ? `${plan.repeats} ${plan.repeats === 1 ? "Aufgabe" : "Aufgaben"}${dueCount > plan.repeats ? ` von ${dueCount} fälligen` : ""}`
+    : "Keine fällig";
+  const rows = [
+    ["Wiederholungen", repeats],
+    ["Neue Vokabeln", plan.vocabulary.join(", "), "en"],
+    ["Neue Definitionen", plan.definitions.join(", "), "en"],
+    ["Neue Lesetexte", plan.readings ? `${plan.readings} mit Fragen` : ""]
+  ].filter(([, text]) => text);
+  return [el("section", { class: "card session-plan", attrs: { "aria-labelledby": "session-plan-title" } }, [
+    el("div", { class: "card-head-row" }, [
+      el("h2", { text: dailyDraft ? "Das kommt noch" : "Das steckt in der Einheit", attrs: { id: "session-plan-title" } }),
+      el("p", { class: "session-plan-size", text: `${plan.total} ${plan.total === 1 ? "Aufgabe" : "Aufgaben"}, rund ${plan.minutes} Minuten` })
+    ]),
+    el("dl", { class: "session-plan-list" }, rows.map(([label, text, lang]) => el("div", {}, [
+      el("dt", { text: label }),
+      el("dd", { text, attrs: lang ? { lang } : {} })
+    ])))
+  ])];
 }
 
 // ---------- Status-Reihe ----------

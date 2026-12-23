@@ -499,6 +499,35 @@ li,
   margin: 0.65rem 0 0;
 }
 
+.session-plan-size {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-plan-list {
+  margin: 0.5rem 0 0;
+}
+
+.session-plan-list > div {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 0.32fr) minmax(0, 1fr);
+  gap: 0.1rem 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.session-plan-list dt {
+  font-weight: 600;
+}
+
+.session-plan-list dd {
+  margin: 0;
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+
 /* Lern-/Übungselemente */
 
 .item-card {
@@ -1503,7 +1532,22 @@ details[open] > summary::before {
   overflow-wrap: anywhere;
 }
 
-/* Mini-Prüfung: Ergebnisauswertung & deutsche Übersetzung */
+/* Einklappen, Kurzansicht und Verweis gibt es nur in der einspaltigen Ansicht (siehe unten). */
+.exam-peek,
+.exam-jump-link,
+.case-text[open] > summary {
+  display: none;
+}
+
+.case-text > summary {
+  width: fit-content;
+  padding-block: 0.6rem;
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tempotraining und Vollprüfung: Ergebnisauswertung & deutsche Übersetzung */
 
 .exam-result-section {
   margin-block: 1rem;
@@ -2284,6 +2328,102 @@ button[aria-disabled="true"] {
 
   .exam-run h1 {
     margin-bottom: 0.35rem;
+    font-size: 1.35rem;
+  }
+
+  :root:has(.exam-run) {
+    scroll-padding-block: 104px 88px;
+  }
+
+  .case-text[open] > summary {
+    display: list-item;
+  }
+
+  .case-text > summary {
+    margin-top: -0.6rem;
+  }
+
+  .exam-jump-link {
+    display: block;
+    min-height: 44px;
+    margin: -0.65rem 0 -0.65rem auto;
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .exam-jump-link:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .exam-question .fallakte-head {
+    align-items: center;
+  }
+
+  .exam-question .fallakte-source {
+    flex-basis: 100%;
+  }
+
+  /* Hängt unter der haftenden Leiste und verschiebt beim Erscheinen nichts. */
+  .exam-peek:not([hidden]) {
+    display: block;
+    position: absolute;
+    top: 100%;
+    inset-inline: -1px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    background: var(--bg-elevated);
+    box-shadow: var(--card-shadow);
+  }
+
+  .exam-peek > summary {
+    /* Die Leiste haftet schon: Fokus darauf darf die Seite nicht zurückscrollen. */
+    scroll-margin-top: -104px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.3rem 0.65rem;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .exam-peek-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .exam-peek-body {
+    max-height: 45vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0.65rem 0.65rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Aufgeklappt steht die ganze Frage über dem Fall. */
+  .exam-peek[open] .exam-peek-label {
+    white-space: normal;
+  }
+
+  .exam-peek-body:empty {
+    display: none;
+  }
+
+  .session-plan-list > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .exam-run .disclaimer {

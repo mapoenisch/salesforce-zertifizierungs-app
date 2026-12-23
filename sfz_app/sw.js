@@ -20,6 +20,7 @@ const FILES = [
   "js/backupReminder.js",
   "js/confusables.js",
   "js/contentLoader.js",
+  "js/dailyQueue.js",
   "js/db.js",
   "js/examSession.js",
   "js/exportImport.js",

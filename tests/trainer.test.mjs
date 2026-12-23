@@ -6,7 +6,7 @@ import { applyReviewMark, applyReviewUnmark, dueItems, summarizeActivity, comput
 import { selectExamEntries, expandExamItems, aggregateExamAnswers } from "../sfz_app/js/examSession.js";
 import { filterPool } from "../sfz_app/js/quizPools.js";
 import { validateContent } from "../sfz_app/js/contentLoader.js";
-import { selectSessionItems } from "../sfz_app/js/views/learn.js";
+import { selectSessionItems } from "../sfz_app/js/dailyQueue.js";
 import { validateBackup } from "../sfz_app/js/exportImport.js";
 import { DAILY_DRAFT, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
 import { formatDateDE } from "../sfz_app/js/utils.js";

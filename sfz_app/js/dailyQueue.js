@@ -1,0 +1,99 @@
+// dailyQueue.js — Zusammenstellung der Tageseinheit, genutzt von Lernmodus und Startseite.
+
+import { state, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
+import { dueForPath } from "./learning.js";
+import * as weeklyPlan from "./weeklyPlan.js";
+
+const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2 };
+const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
+
+const estimatedMinutes = (item) => ESTIMATED_MINUTES[item.contentType] || 1;
+
+export function buildQueue(minutesOverride) {
+  const path = state.settings.certificationPath;
+  const certifications = pathCertifications(path);
+  const weights = domainWeightMap();
+  const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);
+  const target = weeklyPlan.getWeekTarget(state.content.weeklyPlan, weekNumber, path);
+  const phaseCertifications = target ? [target.phase] : certifications;
+  const focusDomains = target?.focusDomains || [];
+  let fresh = allLearnableContent().filter(({ content }) =>
+    phaseCertifications.includes(content.certification) && !state.progressByContentId.has(content.id));
+  if (fresh.length === 0 && phaseCertifications.length < certifications.length) {
+    fresh = allLearnableContent().filter(({ content }) =>
+      certifications.includes(content.certification) && !state.progressByContentId.has(content.id));
+  }
+  fresh.sort((a, b) => {
+    const aFocused = focusDomains.includes(a.content.examDomainId);
+    const bFocused = focusDomains.includes(b.content.examDomainId);
+    return Number(bFocused) - Number(aFocused) ||
+      (weights.get(b.content.examDomainId) || 0) - (weights.get(a.content.examDomainId) || 0);
+  });
+
+  const due = dueForPath(certifications).slice(0, SESSION_LIMITS.due);
+  const freshItems = [];
+  for (const type of ["vocabulary", "definition", "readingPassage"]) {
+    freshItems.push(...fresh.filter((item) => item.contentType === type)
+      .slice(0, SESSION_LIMITS[type])
+      .map((item) => ({ ...item, introMode: type === "vocabulary" })));
+  }
+
+  return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
+}
+
+/**
+ * Balanciert fällige Wiederholungen und neue Inhalte innerhalb des Tagesbudgets (Minuten),
+ * damit lange Wiederholungs-Warteschlangen neue Inhalte in Runde 1 nicht vollständig verdrängen.
+ */
+export function selectSessionItems(dueCandidates, freshCandidates, minutesTarget) {
+  const cost = estimatedMinutes;
+  const dueBudget = freshCandidates.length > 0 ? Math.floor(minutesTarget * 0.65) : minutesTarget;
+
+  const selectedDue = [];
+  const remainingDue = [];
+  let minutes = 0;
+
+  for (const item of dueCandidates) {
+    const c = cost(item);
+    const fitsDueBudget = minutes + c <= dueBudget || (selectedDue.length === 0 && minutes + c <= minutesTarget);
+    if (fitsDueBudget && minutes + c <= minutesTarget) {
+      selectedDue.push(item);
+      minutes += c;
+    } else {
+      remainingDue.push(item);
+    }
+  }
+
+  const selectedFresh = [];
+  for (const item of freshCandidates) {
+    const c = cost(item);
+    if (minutes + c <= minutesTarget) {
+      selectedFresh.push(item);
+      minutes += c;
+    }
+  }
+
+  for (const item of remainingDue) {
+    const c = cost(item);
+    if (minutes + c <= minutesTarget) {
+      selectedDue.push(item);
+      minutes += c;
+    }
+  }
+
+  return [...selectedDue, ...selectedFresh];
+}
+
+/** Fasst eine Einheit für die Vorschau zusammen. `practicedIds` kennzeichnet Wiederholungen. */
+export function describeQueue(queue, practicedIds) {
+  const fresh = queue.filter((item) => !practicedIds.has(item.content.id));
+  const terms = (type) => fresh.filter((item) => item.contentType === type).map((item) => item.content.term);
+  return {
+    total: queue.length,
+    minutes: queue.reduce((sum, item) => sum + estimatedMinutes(item), 0),
+    repeats: queue.length - fresh.length,
+    vocabulary: terms("vocabulary"),
+    definitions: terms("definition"),
+    readings: fresh.filter((item) => item.contentType === "readingPassage").length
+  };
+}
