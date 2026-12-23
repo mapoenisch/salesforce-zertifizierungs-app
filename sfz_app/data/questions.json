@@ -19315,5 +19315,942 @@
       "checkedAt": "2026-12-23"
     },
     "topicKey": "dashboard-running-user"
+  },
+  {
+    "id": "fnd-new-201",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A developer must connect an external billing system to Salesforce and needs API references, sample code, and developer guides for the integration. Which official Salesforce resource is intended for this work?",
+    "questionTextDe": "Ein Entwickler muss ein externes Abrechnungssystem an Salesforce anbinden und benötigt dafür API-Referenzen, Beispielcode und Entwicklerhandbücher. Welche offizielle Salesforce-Ressource ist für diese Arbeit gedacht?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trailhead learning modules for administrators",
+        "correct": false,
+        "explanation": "Trailhead-Module sind Lerninhalte, aber keine API-Referenz mit Beispielcode."
+      },
+      {
+        "id": "b",
+        "text": "Developer Documentation on developer.salesforce.com",
+        "correct": true,
+        "explanation": "Die Developer Documentation bietet Entwicklerhandbücher, Tutorials, Beispielcode und API-Referenzen."
+      },
+      {
+        "id": "c",
+        "text": "The Trailblazer Community discussion forums",
+        "correct": false,
+        "explanation": "Foren bieten Austausch mit anderen Nutzern, aber keine offizielle API-Referenz."
+      },
+      {
+        "id": "d",
+        "text": "Salesforce Help articles about CRM features",
+        "correct": false,
+        "explanation": "Salesforce Help beschreibt Produktfunktionen für Anwender, nicht die Entwickler-API."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'API references, sample code, and developer guides' verweisen auf die Developer Documentation."
+    ],
+    "germanExplanation": "Für Entwicklerdokumentation, Beispielcode und API-Referenzen ist die Developer Documentation auf developer.salesforce.com die offizielle Anlaufstelle. Salesforce Help ist dagegen für Anwender und Administratoren gedacht.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-documentation"
+  },
+  {
+    "id": "fnd-new-202",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A consultant has completed several Trailhead modules and wants to prove practical skills by solving a realistic, multi-step business challenge that is automatically assessed. What should the consultant complete?",
+    "questionTextDe": "Ein Berater hat mehrere Trailhead-Module abgeschlossen und möchte seine praktischen Fähigkeiten nachweisen, indem er eine realistische, mehrstufige Geschäftsaufgabe löst, die automatisch bewertet wird. Was sollte er abschließen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Trailhead Superbadge",
+        "correct": true,
+        "explanation": "Superbadges wenden erlernte Fähigkeiten auf reale Herausforderungen an und werden automatisch bewertet."
+      },
+      {
+        "id": "b",
+        "text": "A Trailmix",
+        "correct": false,
+        "explanation": "Ein Trailmix ist nur eine kuratierte Sammlung von Lerninhalten, keine bewertete Aufgabe."
+      },
+      {
+        "id": "c",
+        "text": "A Trailblazer Community group",
+        "correct": false,
+        "explanation": "Eine Community-Gruppe dient dem Austausch, nicht dem praktischen Nachweis durch eine Aufgabe."
+      },
+      {
+        "id": "d",
+        "text": "A Salesforce certification maintenance badge",
+        "correct": false,
+        "explanation": "Wartungsabzeichen halten eine bereits erworbene Zertifizierung aktuell, statt praktische Fähigkeiten neu zu prüfen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'multi-step business challenge that is automatically assessed' beschreibt die praktische Prüfungsform eines Superbadge."
+    ],
+    "germanExplanation": "Ein Superbadge ist eine praktische, automatisch bewertete Herausforderung, in der erlernte Trailhead-Inhalte auf eine realistische Geschäftsaufgabe angewendet werden. Ein Trailmix ist dagegen nur eine Lernsammlung.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "trailhead-superbadges"
+  },
+  {
+    "id": "fnd-new-203",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A career changer has up to six months of Salesforce user experience and wants an entry-level credential that confirms a fundamental understanding of an integrated CRM platform before aiming for the administrator credential. Which certification fits this goal?",
+    "questionTextDe": "Ein Quereinsteiger hat bis zu sechs Monate Salesforce-Nutzererfahrung und möchte eine Einstiegszertifizierung, die ein grundlegendes Verständnis einer integrierten CRM-Plattform bestätigt, bevor er die Administrator-Zertifizierung anstrebt. Welche Zertifizierung passt zu diesem Ziel?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Salesforce Certified Platform Administrator",
+        "correct": false,
+        "explanation": "Die Administrator-Zertifizierung ist genau das spätere Ziel, nicht die Einstiegsstufe."
+      },
+      {
+        "id": "b",
+        "text": "Salesforce Certified Platform App Builder",
+        "correct": false,
+        "explanation": "Der App Builder baut auf Administrationswissen auf und ist keine Einstiegszertifizierung."
+      },
+      {
+        "id": "c",
+        "text": "Salesforce Certified Platform Foundations",
+        "correct": true,
+        "explanation": "Die Platform Foundations ist für Nutzer mit grundlegendem Verständnis und bis zu sechs Monaten Erfahrung gedacht."
+      },
+      {
+        "id": "d",
+        "text": "Salesforce Certified Agentforce Specialist",
+        "correct": false,
+        "explanation": "Die Agentforce-Spezialisierung setzt spezifisches Produktwissen voraus und ist kein Einstieg."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'entry-level credential' und 'before aiming for the administrator credential' verweisen auf die Platform Foundations."
+    ],
+    "germanExplanation": "Die Platform Foundations ist die Einstiegszertifizierung: Sie richtet sich an Nutzer mit grundlegendem Verständnis einer integrierten CRM-Plattform und bis zu sechs Monaten Salesforce-Erfahrung. Erst danach ist die Administrator-Zertifizierung der nächste Schritt.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Certified Platform Foundations.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/en/credentials/platformfoundations",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-certifications"
+  },
+  {
+    "id": "fnd-new-204",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A new administrator wants to meet other Salesforce professionals in person and attend local events. Which Salesforce resource is designed for that?",
+    "questionTextDe": "Eine neue Administratorin möchte andere Salesforce-Profis persönlich treffen und lokale Veranstaltungen besuchen. Welche Salesforce-Ressource ist dafür gedacht?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Salesforce Help articles",
+        "correct": false,
+        "explanation": "Hilfeartikel erklären Funktionen, organisieren aber keine persönlichen Treffen."
+      },
+      {
+        "id": "b",
+        "text": "Trailblazer Community Groups",
+        "correct": true,
+        "explanation": "Community Groups finden sich in der Nähe oder online und bringen Trailblazers persönlich zusammen."
+      },
+      {
+        "id": "c",
+        "text": "A Trailhead Playground",
+        "correct": false,
+        "explanation": "Ein Playground ist eine Übungsorg, kein Veranstaltungsformat."
+      },
+      {
+        "id": "d",
+        "text": "AgentExchange (formerly AppExchange)",
+        "correct": false,
+        "explanation": "AgentExchange (formerly AppExchange) ist ein Marktplatz für Apps und Agents, keine Community für Treffen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'meet other Salesforce professionals in person' verweist auf die Trailblazer Community Groups."
+    ],
+    "germanExplanation": "Trailblazer Community Groups sind lokale oder online Gruppen, in denen sich Salesforce-Profis persönlich treffen, austauschen und Veranstaltungen besuchen. Salesforce Help und Trailhead Playground dienen anderen Zwecken.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "trailblazer-community"
+  },
+  {
+    "id": "fnd-new-205",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company wants its new administrators trained by Salesforce experts in instructor-led courses instead of self-paced online modules. Which Salesforce learning offering should it choose?",
+    "questionTextDe": "Ein Unternehmen möchte seine neuen Administratorinnen und Administratoren von Salesforce-Experten in instructor-led Kursen statt in selbstgesteuerten Online-Modulen schulen lassen. Welches Salesforce-Lernangebot sollte es wählen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Trailblazer Community for peer questions",
+        "correct": false,
+        "explanation": "Die Community ist ein Austausch mit Gleichgesinnten, kein geplanter Expertenkurs."
+      },
+      {
+        "id": "b",
+        "text": "Salesforce Help for product documentation",
+        "correct": false,
+        "explanation": "Salesforce Help ist Dokumentation zum Nachschlagen, kein Schulungsangebot."
+      },
+      {
+        "id": "c",
+        "text": "A Trailhead Playground for hands-on practice",
+        "correct": false,
+        "explanation": "Ein Playground ist eine Übungsumgebung, aber kein instructor-led Kurs."
+      },
+      {
+        "id": "d",
+        "text": "Trailhead Academy for expert-led courses",
+        "correct": true,
+        "explanation": "Die Trailhead Academy bietet expertengeführte Kurse und Zertifizierungsvorbereitung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'trained by Salesforce experts in instructor-led courses' verweist auf die Trailhead Academy."
+    ],
+    "germanExplanation": "Die Trailhead Academy bietet expertengeführte, instructor-led Kurse und Zertifizierungsvorbereitung. Community, Help und Playground unterstützen das Lernen, ersetzen aber keinen strukturierten Kurs.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "trailhead-learning"
+  },
+  {
+    "id": "fnd-new-206",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A startup wants to build its own business application with a data model, user interface, and login, but does not want to manage servers or install software. It uses the Lightning platform. Which cloud service model does this describe?",
+    "questionTextDe": "Ein Start-up möchte eine eigene Geschäftsanwendung mit Datenmodell, Benutzeroberfläche und Login bauen, aber keine Server verwalten oder Software installieren. Es nutzt die Lightning Platform. Welches Cloud-Service-Modell beschreibt das?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Infrastructure as a Service (IaaS)",
+        "correct": false,
+        "explanation": "Bei IaaS stellt der Anbieter Rechenressourcen bereit, die Kunden selbst verwalten."
+      },
+      {
+        "id": "b",
+        "text": "Software as a Service (SaaS)",
+        "correct": false,
+        "explanation": "Bei SaaS nutzen Kunden fertige Software, bauen aber keine eigene Anwendung."
+      },
+      {
+        "id": "c",
+        "text": "Platform as a Service (PaaS)",
+        "correct": true,
+        "explanation": "Die Lightning Platform ist eine PaaS: Entwickler bauen Anwendungen auf der bereitgestellten Plattform, ohne Server zu verwalten."
+      },
+      {
+        "id": "d",
+        "text": "On-premises software",
+        "correct": false,
+        "explanation": "On-premises würde bedeuten, dass das Unternehmen die Software selbst installiert und betreibt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'build its own business application' und 'does not want to manage servers' verweisen auf Platform as a Service."
+    ],
+    "germanExplanation": "Die Lightning Platform ist ein Platform-as-a-Service-Angebot (PaaS): Entwickler erstellen Anwendungen auf der Plattform, während Salesforce die Infrastruktur betreibt. SaaS wäre eine fertige Anwendung, IaaS nur Rechenressourcen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Salesforce Concepts and Terms.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "cloud-and-saas"
+  },
+  {
+    "id": "fnd-new-207",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company wants an internal social feed where employees post updates and discuss them in groups. Which statement about Chatter is correct?",
+    "questionTextDe": "Ein Unternehmen möchte einen internen Social Feed, in dem Mitarbeitende Updates posten und in Gruppen diskutieren. Welche Aussage über Chatter ist korrekt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works only for users within the same Salesforce org",
+        "correct": true,
+        "explanation": "Chatter wird je Organisation bereitgestellt; nur Nutzer derselben Org kommunizieren über Chatter miteinander."
+      },
+      {
+        "id": "b",
+        "text": "It is open to everyone on the internet who creates a free account",
+        "correct": false,
+        "explanation": "Chatter ist nicht öffentlich: Er ist je Organisation verfügbar, nicht für beliebige Internetnutzer."
+      },
+      {
+        "id": "c",
+        "text": "It replaces records and stores all company data as posts",
+        "correct": false,
+        "explanation": "Chatter ist ein Kollaborationswerkzeug; Datensätze speichert es nicht als Posts."
+      },
+      {
+        "id": "d",
+        "text": "It is available only in the Salesforce Mobile App",
+        "correct": false,
+        "explanation": "Chatter ist auch in der Desktop-Oberfläche verfügbar, nicht nur in der Mobile App."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'internal social feed' und 'discuss them in groups' verweisen auf Chatter, das je Org bereitgestellt wird."
+    ],
+    "germanExplanation": "Chatter ist das interne Kollaborationswerkzeug von Salesforce. Es ist je Organisation verfügbar, und nur Nutzer innerhalb derselben Salesforce-Organisation können über Chatter miteinander kommunizieren.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-collaboration"
+  },
+  {
+    "id": "fnd-new-208",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company wants its customers and partners to log in to a branded online space and collaborate with its teams. Which Salesforce offering provides these sites?",
+    "questionTextDe": "Ein Unternehmen möchte, dass sich Kunden und Partner in einem gebrandeten Online-Bereich anmelden und mit seinen Teams zusammenarbeiten. Welches Salesforce-Angebot stellt diese Websites bereit?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agentforce Marketing (formerly Marketing Cloud)",
+        "correct": false,
+        "explanation": "Agentforce Marketing (formerly Marketing Cloud) ist für Kampagnen und Kundenansprache gedacht, nicht für Partnerportale."
+      },
+      {
+        "id": "b",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
+        "correct": false,
+        "explanation": "Agentforce Commerce (formerly Commerce Cloud) betreibt Onlineshops und Checkout, keine Kollaborationsportale."
+      },
+      {
+        "id": "c",
+        "text": "Experience Cloud",
+        "correct": true,
+        "explanation": "Experience Cloud stellt gebrandete Sites bereit, in denen auch Kunden- und Partnernutzer arbeiten."
+      },
+      {
+        "id": "d",
+        "text": "MuleSoft",
+        "correct": false,
+        "explanation": "MuleSoft verbindet Systeme über Integrations-APIs, stellt aber keine Benutzerportale bereit."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'customers and partners' und 'branded online space' verweisen auf Experience Cloud sites."
+    ],
+    "germanExplanation": "Experience Cloud ist das Angebot für gebrandete Online-Sites, in denen Kunden- und Partnernutzer arbeiten und mit internen Teams zusammenarbeiten. Marketing, Commerce und MuleSoft decken andere Aufgaben ab.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter und Experience Cloud.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "experience-cloud"
+  },
+  {
+    "id": "fnd-new-209",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A small company already uses Enterprise Edition and wants core sales, service, marketing, commerce, AI, and data tools without buying each product separately. Which offering is included with its edition at no extra cost?",
+    "questionTextDe": "Ein kleineres Unternehmen nutzt bereits die Enterprise Edition und möchte zentrale Werkzeuge für Sales, Service, Marketing, Commerce, KI und Daten nutzen, ohne jedes Produkt einzeln zu kaufen. Welches Angebot ist in seiner Edition ohne Aufpreis enthalten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agentforce Commerce (formerly Commerce Cloud)",
+        "correct": false,
+        "explanation": "Agentforce Commerce (formerly Commerce Cloud) ist ein eigenes Produkt für Onlineshops, kein kostenloses Add-on der Edition."
+      },
+      {
+        "id": "b",
+        "text": "Data 360 (formerly Data Cloud)",
+        "correct": false,
+        "explanation": "Data 360 (formerly Data Cloud) ist über Foundations zugänglich, aber kein eigenständiger kostenloser Bestandteil jeder Edition."
+      },
+      {
+        "id": "c",
+        "text": "Slack",
+        "correct": false,
+        "explanation": "Slack ist ein separates Kollaborationsprodukt und nicht Teil von Salesforce Foundations."
+      },
+      {
+        "id": "d",
+        "text": "Salesforce Foundations",
+        "correct": true,
+        "explanation": "Salesforce Foundations ist als Add-on in Enterprise, Unlimited, Einstein 1 Sales und Einstein 1 Service ohne Aufpreis enthalten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'without buying each product separately' und 'at no extra cost' verweisen auf Salesforce Foundations."
+    ],
+    "germanExplanation": "Salesforce Foundations ist ein integriertes Add-on, das bei Enterprise, Unlimited, Einstein 1 Sales und Einstein 1 Service ohne Aufpreis enthalten ist. Es bündelt zentrale Werkzeuge für Sales, Service, Marketing, Commerce, KI und Daten in der bestehenden CRM-Umgebung.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Get to Know Salesforce Foundations.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-products"
+  },
+  {
+    "id": "fnd-new-210",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A security officer asks how Salesforce keeps one customer's records from being read by another customer, even though both run on the same infrastructure. What is the best answer?",
+    "questionTextDe": "Ein Sicherheitsbeauftragter fragt, wie Salesforce verhindert, dass ein Kunde die Datensätze eines anderen liest, obwohl beide dieselbe Infrastruktur nutzen. Was ist die beste Antwort?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each org gets its own physical server in a separate data center",
+        "correct": false,
+        "explanation": "Multitenanz bedeutet gerade gemeinsame Infrastruktur, nicht eigene Server je Org."
+      },
+      {
+        "id": "b",
+        "text": "A unique identifier tied to the user's session isolates each org's data",
+        "correct": true,
+        "explanation": "Salesforce schützt die Daten jeder Org über eine eindeutige Kennung, die mit der Sitzung des Nutzers verknüpft ist."
+      },
+      {
+        "id": "c",
+        "text": "Customers configure sharing rules that hide records from other companies",
+        "correct": false,
+        "explanation": "Sharing-Regeln steuern Sichtbarkeit innerhalb einer Org, nicht die Trennung zwischen Kunden."
+      },
+      {
+        "id": "d",
+        "text": "Data is separated only by the database schema of each object",
+        "correct": false,
+        "explanation": "Die Trennung erfolgt über die org-spezifische Kennung, nicht nur über das Objektschema."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'same infrastructure' und 'keeps one customer's records from being read by another' verweisen auf die Multitenanz mit org-spezifischer Kennung."
+    ],
+    "germanExplanation": "Salesforce ist eine Multitenant-Plattform: Viele Kunden teilen sich Rechenressourcen. Die Daten jeder Org werden über eine eindeutige Kennung getrennt, die mit der Sitzung des angemeldeten Nutzers verknüpft ist.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Security Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/security_basics/security_basics_features",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "multitenant-architecture"
+  },
+  {
+    "id": "fnd-new-211",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator explains why a new field can be added without changing any database server: fields, page layouts, and security settings are stored as configuration. What is this configuration called?",
+    "questionTextDe": "Ein Administrator erklärt, warum ein neues Feld ohne Änderung am Datenbankserver hinzugefügt werden kann: Felder, Seitenlayouts und Sicherheitseinstellungen liegen als Konfiguration vor. Wie heißt diese Konfiguration?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Production data, because users enter it every day",
+        "correct": false,
+        "explanation": "Produktivdaten sind die Inhalte der Datensätze, nicht deren Struktur."
+      },
+      {
+        "id": "b",
+        "text": "Sandbox data, because it copies production",
+        "correct": false,
+        "explanation": "Sandbox-Daten sind Kopien zu Testzwecken, keine Strukturdefinition."
+      },
+      {
+        "id": "c",
+        "text": "API responses, because systems exchange them",
+        "correct": false,
+        "explanation": "API-Antworten transportieren Daten zwischen Systemen, definieren aber nicht die Org-Struktur."
+      },
+      {
+        "id": "d",
+        "text": "Metadata, because it describes the structure of the org",
+        "correct": true,
+        "explanation": "Metadata sind Daten über Daten: Felder, Layouts und Sicherheitseinstellungen beschreiben den Aufbau der Org."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'fields, page layouts, and security settings' sind Beispiele für Metadaten."
+    ],
+    "germanExplanation": "Metadata ist „data about data“: Sie beschreibt den Aufbau der Org, etwa Felder, Seitenlayouts und Sicherheitseinstellungen. Deshalb lassen sich solche Änderungen deklarativ vornehmen, ohne den Datenbankserver anzupassen.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Architecture.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "platform-customization"
+  },
+  {
+    "id": "fnd-new-212",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A procurement team wants to check a Salesforce cloud service for security information and current service status before signing a contract. Where can it find this official information?",
+    "questionTextDe": "Ein Einkaufsteam möchte einen Salesforce-Cloud-Dienst vor Vertragsabschluss auf Sicherheitsinformationen und aktuellen Dienststatus prüfen. Wo findet es diese offiziellen Informationen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the Trailblazer Community",
+        "correct": false,
+        "explanation": "Die Community ist ein Austauschort, aber keine offizielle Quelle für Compliance-Nachweise."
+      },
+      {
+        "id": "b",
+        "text": "On the Salesforce Trust site",
+        "correct": true,
+        "explanation": "Das Trust site veröffentlicht Status, Security-, Compliance- und Verfügbarkeitsinformationen."
+      },
+      {
+        "id": "c",
+        "text": "In a Trailhead Playground",
+        "correct": false,
+        "explanation": "Ein Playground ist eine Übungsumgebung ohne Compliance-Dokumentation."
+      },
+      {
+        "id": "d",
+        "text": "In the App Launcher",
+        "correct": false,
+        "explanation": "Der App Launcher wechselt zwischen Apps, er dokumentiert keine Sicherheit."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'security information and current service status' verweisen auf das Salesforce Trust site."
+    ],
+    "germanExplanation": "Das Salesforce Trust site ist die offizielle Anlaufstelle für Statusmeldungen sowie Security-, Compliance- und Verfügbarkeitsinformationen zu Salesforce-Diensten.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trust.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trust.salesforce.com"
+      ]
+    },
+    "topicKey": "salesforce-trust"
+  },
+  {
+    "id": "fnd-new-213",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "What are two benefits of Salesforce's multitenant architecture for customers? (Choose two.)",
+    "questionTextDe": "Welche zwei Vorteile hat die Multitenant-Architektur von Salesforce für Kunden? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Shared computing resources serve many customers efficiently",
+        "correct": true,
+        "explanation": "Ein gemeinsamer Ressourcenpool bedient viele Kunden, ohne dass jeder eigene Hardware braucht."
+      },
+      {
+        "id": "b",
+        "text": "Every customer receives a dedicated physical server",
+        "correct": false,
+        "explanation": "Das Gegenteil ist der Fall: Die Infrastruktur wird gemeinsam genutzt."
+      },
+      {
+        "id": "c",
+        "text": "The same core features are available to every company size",
+        "correct": true,
+        "explanation": "Unabhängig von der Unternehmensgröße stehen dieselbe Rechenleistung, derselbe Datenspeicher und dieselben Kernfunktionen bereit."
+      },
+      {
+        "id": "d",
+        "text": "Each customer must install seasonal upgrades manually",
+        "correct": false,
+        "explanation": "Upgrades werden von Salesforce zentral bereitgestellt, nicht von jedem Kunden selbst installiert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'benefits' und 'multitenant architecture' verweisen auf geteilte Ressourcen und gleiche Kernfunktionen für alle Größen."
+    ],
+    "germanExplanation": "Multitenanz bedeutet, dass sich viele Kunden eine Infrastruktur teilen. Das macht den Betrieb effizient, und jede Unternehmensgröße erhält dieselben Kernfunktionen. Eigene Server oder selbst installierte Upgrades gehören nicht dazu.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Architecture und Security Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "multitenant-architecture"
+  },
+  {
+    "id": "fnd-new-214",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company wants its external warehouse system to exchange data with Salesforce automatically. What does the Salesforce API enable in this case?",
+    "questionTextDe": "Ein Unternehmen möchte, dass sein externes Lagersystem automatisch Daten mit Salesforce austauscht. Was ermöglicht die Salesforce API in diesem Fall?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Users configure the org through point-and-click tools",
+        "correct": false,
+        "explanation": "Punkt-und-Klick-Konfiguration ist deklarative Anpassung, keine System-zu-System-Kommunikation."
+      },
+      {
+        "id": "b",
+        "text": "Customers share records through the role hierarchy",
+        "correct": false,
+        "explanation": "Die Rollenhierarchie steuert Sichtbarkeit innerhalb der Org, nicht den Datenaustausch mit externer Software."
+      },
+      {
+        "id": "c",
+        "text": "Agents draft emails inside the service console",
+        "correct": false,
+        "explanation": "Das beschreibt eine Anwendungsfunktion, nicht die Aufgabe einer Schnittstelle."
+      },
+      {
+        "id": "d",
+        "text": "Different pieces of software connect and exchange information",
+        "correct": true,
+        "explanation": "Die API verbindet Softwareteile miteinander und lässt sie Informationen austauschen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'exchange data with Salesforce automatically' verweist auf die API als Schnittstelle zwischen Software."
+    ],
+    "germanExplanation": "Die API (application programming interface) erlaubt es unterschiedlichen Softwareteilen, sich zu verbinden und Informationen auszutauschen. Damit kann das externe Lagersystem automatisch mit Salesforce kommunizieren.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Architecture.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "platform-customization"
+  },
+  {
+    "id": "fnd-new-215",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A candidate wants to know which section of the Salesforce Certified Platform Foundations exam carries the largest weight. Which section is it, and what is its share?",
+    "questionTextDe": "Ein Prüfling möchte wissen, welcher Abschnitt der Prüfung Salesforce Certified Platform Foundations das größte Gewicht hat. Welcher Abschnitt ist es, und wie hoch ist sein Anteil?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Navigation, with 28 percent",
+        "correct": false,
+        "explanation": "Navigation ist mit 28 % gewichtet, also geringer als der Ecosystem-Abschnitt."
+      },
+      {
+        "id": "b",
+        "text": "Data Model, with 25 percent",
+        "correct": false,
+        "explanation": "Das Data Model ist mit 25 % gewichtet und damit kleiner als 32 %."
+      },
+      {
+        "id": "c",
+        "text": "Salesforce Ecosystem, with 32 percent",
+        "correct": true,
+        "explanation": "Der Abschnitt Salesforce Ecosystem macht 32 % der Prüfung aus und ist damit der größte."
+      },
+      {
+        "id": "d",
+        "text": "Reports & Dashboards, with 15 percent",
+        "correct": false,
+        "explanation": "Reports & Dashboards ist mit 15 % der kleinste Abschnitt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'largest weight' verweist auf die offizielle Gewichtung der Prüfungsabschnitte."
+    ],
+    "germanExplanation": "Nach der offiziellen Gewichtung entfallen 32 % auf Salesforce Ecosystem, 28 % auf Navigation, 25 % auf Data Model und 15 % auf Reports & Dashboards. Der Ecosystem-Abschnitt ist also der größte.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem und offizieller Exam Guide.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-certifications"
+  },
+  {
+    "id": "fnd-new-216",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A student wants to explore which Salesforce career fits them and find role-based learning resources. Which Trailhead page should they use?",
+    "questionTextDe": "Ein Student möchte herausfinden, welche Salesforce-Karriere zu ihm passt, und rollenbasierte Lernressourcen finden. Welche Trailhead-Seite sollte er nutzen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trailblazer Community Groups",
+        "correct": false,
+        "explanation": "Gruppen bieten Austausch und Treffen, aber keine strukturierte Rollenübersicht."
+      },
+      {
+        "id": "b",
+        "text": "Career Paths for role-based skills",
+        "correct": true,
+        "explanation": "Die Career Paths zeigen, welche Karriere passt und welche rollenbasierten Fähigkeiten dazugehören."
+      },
+      {
+        "id": "c",
+        "text": "Salesforce Help",
+        "correct": false,
+        "explanation": "Help erklärt Produktfunktionen, nicht Karrierewege."
+      },
+      {
+        "id": "d",
+        "text": "AgentExchange (formerly AppExchange)",
+        "correct": false,
+        "explanation": "AgentExchange (formerly AppExchange) ist ein Marktplatz für Apps und Agents, keine Karriereberatung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which Salesforce career fits them' und 'role-based learning resources' verweisen auf Career Paths."
+    ],
+    "germanExplanation": "Die Trailhead-Seite Career Paths hilft dabei, die passende Salesforce-Karriere zu finden und die zugehörigen rollenbasierten Fähigkeiten zu lernen.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-roles"
+  },
+  {
+    "id": "fnd-new-217",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A team still tracks customers in separate spreadsheets. Which two tasks can a CRM system such as Salesforce support? (Choose two.)",
+    "questionTextDe": "Ein Team pflegt Kundenkontakte noch in getrennten Tabellen. Welche zwei Aufgaben kann ein CRM-System wie Salesforce unterstützen? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keeping customer contacts and interactions in one shared place",
+        "correct": true,
+        "explanation": "Ein CRM bündelt Kundenkontakte und Interaktionen zentral statt in getrennten Tabellen."
+      },
+      {
+        "id": "b",
+        "text": "Preparing statutory payroll statements",
+        "correct": false,
+        "explanation": "Lohnabrechnung ist keine typische CRM-Aufgabe."
+      },
+      {
+        "id": "c",
+        "text": "Managing cases and support requests",
+        "correct": true,
+        "explanation": "Servicefunktionen für Fälle und Supportanfragen gehören zu den CRM-Aufgaben."
+      },
+      {
+        "id": "d",
+        "text": "Designing the company's office buildings",
+        "correct": false,
+        "explanation": "Gebäudeplanung hat keinen Bezug zu Kundenbeziehungen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'separate spreadsheets' und 'CRM system' verweisen auf gemeinsame Kundendaten und Servicefälle."
+    ],
+    "germanExplanation": "Ein CRM-System bündelt Kundenkontakte und Interaktionen an einem Ort und unterstützt auch Servicefälle. Lohnabrechnung und Gebäudeplanung gehören nicht zu seinen Aufgaben.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Get to Know Salesforce Foundations.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "crm-basics"
+  },
+  {
+    "id": "fnd-new-218",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A small business wants sales, service, marketing, and commerce tools in a single CRM suite without buying separate products. Which Salesforce offering is described?",
+    "questionTextDe": "Ein kleineres Unternehmen möchte Werkzeuge für Sales, Service, Marketing und Commerce in einer einzigen CRM-Suite, ohne einzelne Produkte zu kaufen. Welches Salesforce-Angebot ist beschrieben?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Starter Suite",
+        "correct": true,
+        "explanation": "Starter Suite bündelt Marketing-, Sales-, Service- und Commerce-Werkzeuge in einer CRM-Suite."
+      },
+      {
+        "id": "b",
+        "text": "Developer Edition",
+        "correct": false,
+        "explanation": "Die Developer Edition ist eine Entwicklerumgebung, keine gebündelte Business-Suite."
+      },
+      {
+        "id": "c",
+        "text": "Data 360 (formerly Data Cloud)",
+        "correct": false,
+        "explanation": "Data 360 (formerly Data Cloud) vereinheitlicht Daten, enthält aber nicht die genannten Business-Werkzeuge als Suite."
+      },
+      {
+        "id": "d",
+        "text": "MuleSoft Anypoint Platform",
+        "correct": false,
+        "explanation": "MuleSoft ist eine Integrationsplattform, keine CRM-Suite."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'single CRM suite' verweist auf Starter Suite."
+    ],
+    "germanExplanation": "Starter Suite fasst Marketing-, Sales-, Service- und Commerce-Werkzeuge in einer einzigen CRM-Suite zusammen. Developer Edition, Data 360 (formerly Data Cloud) und MuleSoft decken andere Zwecke ab.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce Architecture.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-products"
+  },
+  {
+    "id": "fnd-new-219",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Which two kinds of information does the Salesforce Trust site provide? (Choose two.)",
+    "questionTextDe": "Welche zwei Arten von Informationen stellt das Salesforce Trust site bereit? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Live service status by product",
+        "correct": true,
+        "explanation": "Das Trust site zeigt den aktuellen Status je Produkt."
+      },
+      {
+        "id": "b",
+        "text": "Security advisories and compliance information",
+        "correct": true,
+        "explanation": "Es veröffentlicht Sicherheitshinweise sowie Security- und Compliance-Informationen."
+      },
+      {
+        "id": "c",
+        "text": "User passwords for each org",
+        "correct": false,
+        "explanation": "Passwörter einzelner Nutzer werden dort nicht veröffentlicht."
+      },
+      {
+        "id": "d",
+        "text": "Trailhead badge progress of employees",
+        "correct": false,
+        "explanation": "Lernfortschritt gehört zum Trailblazer-Profil, nicht zum Trust site."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Trust site' und 'information' verweisen auf Statusmeldungen sowie Security- und Compliance-Angaben."
+    ],
+    "germanExplanation": "Das Salesforce Trust site veröffentlicht den aktuellen Dienststatus je Produkt sowie Sicherheitshinweise und Compliance-Informationen. Persönliche Zugangsdaten oder Lernfortschritte sind dort nicht zu finden.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trust.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trust.salesforce.com"
+      ]
+    },
+    "topicKey": "salesforce-trust"
   }
 ]
