@@ -11016,7 +11016,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A nightly cleanup job is needed to identify all Leads in status 'Open - Not Contacted' that have had no activity for 90 days and update their status to 'Closed - Unresponsive'. Which two best practices should the administrator follow when building a Scheduled Flow for this task? (Choose two.)",
-    "questionTextDe": "Welche zwei Best Practices sollte der Administrator beim Erstellen eines Scheduled Flows für diese Aufgabe befolgen? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein nächtlicher Bereinigungsjob soll alle Leads im Status 'Open - Not Contacted' finden, die seit 90 Tagen keine Aktivität hatten, und ihren Status auf 'Closed - Unresponsive' setzen. Welche zwei Best Practices sollte der Administrator beim Erstellen eines Scheduled Flows für diese Aufgabe befolgen? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11048,7 +11048,16 @@
       "Signalbegriffe: \"nightly cleanup job\", \"Scheduled Flow\", \"best practices\". Distraktoren: DML oder SOQL (Get/Update Records) innerhalb von Loops führt zu Governor-Limit-Fehlern."
     ],
     "germanExplanation": "Scheduled Flows verarbeiten Datensätze automatisch in Batches, wenn Objekt und Filter im Start-Element definiert sind. Zudem gilt die Grundregel: niemals DML- oder Get-Records-Elemente innerhalb eines Loops platzieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Flow Best Practices & Bulkification."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Flow Best Practices & Bulkification.",
+    "topicKey": "schedule-triggered-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_bulkification.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-052",
@@ -11058,8 +11067,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales manager wants an automated email notification sent to the Account Owner 7 days before an Opportunity's `CloseDate` if the Opportunity is still open. Which Flow feature should the administrator configure on a Record-Triggered Flow?",
-    "questionTextDe": "Welche Flow-Funktion sollte der Administrator in einem Record-Triggered Flow konfigurieren?",
+    "questionText": "A sales manager wants an automated email notification sent to the Account Owner 7 days before an Opportunity's CloseDate if the Opportunity is still open. Which Flow feature should the administrator configure on a Record-Triggered Flow?",
+    "questionTextDe": "Ein Vertriebsleiter möchte dem Account-Inhaber automatisch eine E-Mail-Benachrichtigung sieben Tage vor dem CloseDate einer Opportunity senden, solange die Opportunity noch offen ist. Welche Flow-Funktion sollte der Administrator in einem Record-Triggered Flow konfigurieren?",
     "type": "single-choice",
     "options": [
       {
@@ -11084,14 +11093,20 @@
         "id": "d",
         "text": "A Fast Field Update path that runs before the record is saved and sends the reminder email immediately when the record is edited",
         "correct": false,
-        "explanation": "Dieser Pfad läuft sofort beim Speichern und kann keine E-Mails verschicken."
+        "explanation": "Fast Field Updates (Before-Save) kann nur den auslösenden Datensatz ändern; E-Mails verschicken ist dort nicht möglich."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"7 days before an Opportunity's CloseDate if the Opportunity is still open\"."
+      "'7 days before an Opportunity's CloseDate' und 'if the Opportunity is still open' benennen Zeitpunkt und Bedingung des geplanten Pfads."
     ],
     "germanExplanation": "Mit Scheduled Paths in Record-Triggered Flows lassen sich Aktionen zeitversetzt relativ zu einem Datumsfeld des Datensatzes (hier `CloseDate minus 7 Tage`) planen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Add a Scheduled Path to a Record-Triggered Flow."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Add a Scheduled Path to a Record-Triggered Flow.",
+    "topicKey": "scheduled-path",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-053",
@@ -11102,14 +11117,14 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Two Lead Assignment Rules exist. Web-to-Lead still uses the old active rule. How should the administrator switch to the new routing?",
-    "questionTextDe": "Zwei Lead-Zuweisungsregeln existieren; Web-to-Lead nutzt noch die aktive alte Regel. Wie wechselt der Admin?",
+    "questionTextDe": "Es existieren zwei Lead-Zuweisungsregeln. Web-to-Lead nutzt noch die aktive alte Regel. Wie stellt der Administrator auf das neue Routing um?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Activate the new Lead Assignment Rule so it is the only active rule",
         "correct": true,
-        "explanation": "Mit der Aktivierung wird die alte Regel automatisch inaktiv."
+        "explanation": "Nur eine Regel kann zugleich aktiv sein; sobald die neue aktiv ist, gilt sie statt der alten."
       },
       {
         "id": "b",
@@ -11135,7 +11150,16 @@
       "switch"
     ],
     "germanExplanation": "Pro Objekt ist nur eine Zuweisungsregel aktiv.",
-    "source": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&type=5",
+    "topicKey": "lead-assignment-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.customize_leadrules.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-054",
@@ -11146,7 +11170,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A record-triggered automation must create a child Task record and update a field on the parent Account whenever a Case is closed. Which two Flow configurations are required to accomplish this? (Choose two.)",
-    "questionTextDe": "Welche zwei Flow-Konfigurationen sind erforderlich, um dies zu erreichen? (Wählen Sie zwei.)",
+    "questionTextDe": "Eine Record-Triggered-Automatisierung soll einen untergeordneten Task anlegen und ein Feld am übergeordneten Account aktualisieren, sobald ein Case geschlossen wird. Welche zwei Flow-Konfigurationen sind erforderlich, um das zu erreichen? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11178,7 +11202,13 @@
       "Signalbegriffe: \"create a child Task record and update a field on the parent Account\". Distraktoren: Before-Save Flows können keine anderen (verwandten) Datensätze erstellen oder aktualisieren."
     ],
     "germanExplanation": "Sobald verwandte Datensätze (wie ein übergeordneter Account oder eine neue Aufgabe) erstellt oder aktualisiert werden müssen, ist der After-Save-Modus ('Actions and Related Records') erforderlich.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Record-Triggered Flow Optimization."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Record-Triggered Flow Optimization.",
+    "topicKey": "record-triggered-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-055",
@@ -11189,7 +11219,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator wants to reuse a standardized address-validation and geocoding logic block across three different Screen Flows and two Autolaunched Flows without duplicating the elements. Which Flow Builder element enables modular reuse of another Flow?",
-    "questionTextDe": "Welches Flow-Builder-Element ermöglicht die modulare Wiederverwendung eines anderen Flows?",
+    "questionTextDe": "Ein Administrator möchte einen standardisierten Logikblock zur Adressprüfung und Geokodierung in drei verschiedenen Screen Flows und zwei Autolaunched Flows wiederverwenden, ohne die Elemente zu duplizieren. Welches Flow-Builder-Element ermöglicht die modulare Wiederverwendung eines anderen Flows?",
     "type": "single-choice",
     "options": [
       {
@@ -11221,7 +11251,13 @@
       "Signalbegriffe: \"reuse a standardized ... logic block across three different Screen Flows and two Autolaunched Flows\"."
     ],
     "germanExplanation": "Mit dem Subflow-Element kann ein Flow einen anderen (z. B. Autolaunched) Flow aufrufen, Eingabevariablen übergeben und Ausgabewerte zurückerhalten.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Flow Core Action & Subflow Element."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Flow Core Action & Subflow Element.",
+    "topicKey": "subflow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_subflow.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-056",
@@ -11265,7 +11301,13 @@
       "separate route"
     ],
     "germanExplanation": "Ein Fault-Pfad leitet die Ausführung bei Fehlern des Elements weiter.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/flow-implementation-1/handle-flow-errors"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/flow-implementation-1/handle-flow-errors",
+    "topicKey": "fault-path",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-059",

@@ -100,7 +100,8 @@
             "explanation": "Approval Processes sind für Freigabe-Workflows gedacht, nicht für allgemeine Feldupdates und E-Mail-Alerts."
           }
         ],
-        "difficulty": "hard"
+        "difficulty": "hard",
+        "questionTextDe": "Auf welches Werkzeug sollte der Administrator diese Logik migrieren?"
       }
     ],
     "signalWordAnalysis": [
@@ -108,7 +109,17 @@
       "'display a screen to collect additional input' verweist auf Screen-Flow-Fähigkeiten."
     ],
     "germanExplanation": "Flow ist der offizielle Nachfolger von Workflow Rules und Process Builder und deckt sowohl Hintergrundautomatisierung als auch geführte Bildschirmeingaben ab.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "scenarioDe": "Universal Containers stellt einen alten Prozess ab, der Workflow Rules und Process Builder zum Versenden von E-Mail-Warnungen und zum Aktualisieren von Feldern auf Opportunities nutzte. Das Unternehmen möchte diese Logik in einem einzigen modernen Automatisierungswerkzeug bündeln, das bei Bedarf auch einen Bildschirm zur Eingabe zusätzlicher Informationen durch den Vertriebsmitarbeiter anzeigen kann und das auch in künftigen Releases neue Funktionen erhält.",
+    "topicKey": "migrate-to-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow_best_practices.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "read-adm-003",
@@ -1372,14 +1383,22 @@
             "explanation": "Setzt Variablenwerte, verzweigt aber nicht selbst den Ablauf."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Flow-Builder-Element sollte der Administrator für diese Verzweigung verwenden?"
       }
     ],
     "signalWordAnalysis": [
-      "'depending on the result, either... or...' ist das direkte Signal für eine Verzweigung, also ein Decision-Element."
+      "'depending on the result, either route it to one approval path or skip approval' ist das direkte Signal für eine Verzweigung, also ein Decision-Element."
     ],
     "germanExplanation": "Decision-Elemente sind das Flow-Builder-Werkzeug für bedingte Verzweigungen im Ablauf.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "scenarioDe": "Ein Flow muss prüfen, ob der Amount einer Opportunity größer als 100.000 $ ist, und je nach Ergebnis entweder einen Genehmigungspfad ansteuern oder die Genehmigung überspringen und automatisch fortfahren.",
+    "topicKey": "decision-element",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_decision.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-007",
@@ -3409,15 +3428,22 @@
             "explanation": "Wird von einem anderen Flow aufgerufen, startet nicht eigenständig nach Zeitplan."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welchen Flow-Typ sollte der Administrator für diese nächtliche Prüfung erstellen?"
       }
     ],
     "signalWordAnalysis": [
-      "'run every night at 1 a.m.... independent of whether any individual record was just edited' verweist direkt auf einen Schedule-Triggered Flow."
+      "'run every night at 1 a.m.' und 'independent of whether any individual record was just edited' verweisen auf einen Schedule-Triggered Flow."
     ],
     "germanExplanation": "Schedule-Triggered Flows sind für zeitgesteuerte, wiederkehrende Prüfungen unabhängig von Datensatzänderungen gedacht.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "topicKey": "schedule-triggered-flow"
+    "topicKey": "schedule-triggered-flow",
+    "scenarioDe": "Universal Containers braucht einen neuen Opportunity-Genehmigungsprozess, der jede Nacht um 1 Uhr läuft und alle Opportunities auf eine bestimmte Überfälligkeitsbedingung prüft, unabhängig davon, ob an diesem Tag ein einzelner Datensatz bearbeitet wurde.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-052",
@@ -3459,14 +3485,25 @@
             "explanation": "Approval Processes dienen Genehmigungen, nicht der allgemeinen Ausführungsreihenfolge von Automatisierungen."
           }
         ],
-        "difficulty": "hard"
+        "difficulty": "hard",
+        "questionTextDe": "Womit sollte der Administrator die Ausführungsreihenfolge dieser Flows ansehen und steuern?"
       }
     ],
     "signalWordAnalysis": [
       "'unsure which one runs first' und 'one flow depends on a field value that another flow sets' verweisen direkt auf Flow Trigger Explorer und Flow Trigger Order."
     ],
     "germanExplanation": "Flow Trigger Explorer zeigt die Reihenfolge, Flow Trigger Order erlaubt deren gezielte Steuerung bei mehreren Flows auf demselben Objekt.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers hat drei separate Record-Triggered Flows auf dem Case-Objekt, die alle nach einer Aktualisierung eines Cases auslösen. Zwei davon liefern gelegentlich widersprüchliche Ergebnisse, weil ein Flow von einem Feldwert abhängt, den ein anderer Flow setzt, und der Administrator ist unsicher, welcher zuerst läuft.",
+    "topicKey": "flow-trigger-order",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_trigger_explorer.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_task_trigger_run_order.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "read-adm-053",
@@ -3508,14 +3545,22 @@
             "explanation": "Ruft die Datensätze ab, verarbeitet sie aber nicht einzeln nacheinander."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Element sollte der Administrator verwenden, um jeden abgerufenen Case einzeln zu verarbeiten?"
       }
     ],
     "signalWordAnalysis": [
       "'for each one individually' ist das Signalwort für ein Loop Element."
     ],
     "germanExplanation": "Ein Loop Element verarbeitet jedes Element einer zuvor abgerufenen Sammlung einzeln nacheinander.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein Flow bei Universal Containers ruft eine Liste aller offenen Cases für einen bestimmten Account ab und muss für jeden einzelnen Case vor dem Ende eine Erinnerungs-E-Mail senden.",
+    "topicKey": "loop-element",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_loop.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-054",
@@ -3557,20 +3602,28 @@
             "explanation": "Ein Fault Path definiert, was der Flow tun soll, wenn ein Element wie eine Datensatzaktualisierung fehlschlägt, z. B. eine verständliche Fehlermeldung anzeigen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator ergänzen, um diesen Fehler kontrolliert zu behandeln?"
       }
     ],
     "signalWordAnalysis": [
       "'the entire flow simply stops with no explanation' beschreibt fehlendes Fehlerhandling, gelöst durch einen Fault Path."
     ],
     "germanExplanation": "Ein Fault Path fängt Fehler an einem bestimmten Element ab und ermöglicht eine kontrollierte, verständliche Reaktion statt eines stillen Abbruchs.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein Record-Triggered Flow bei Universal Containers aktualisiert als einen seiner Schritte einen verknüpften Datensatz. Gelegentlich schlägt diese Aktualisierung wegen einer Validierungsregel am Zieldatensatz fehl, und derzeit bricht der gesamte Flow ohne sichtbare Erklärung für den Nutzer ab, was Verwirrung stiftet.",
+    "topicKey": "fault-path",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-055",
     "certification": "administrator",
     "examDomainId": "adm-automation",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -3606,14 +3659,22 @@
             "explanation": "Escalation Rules gehören zu Cases und reagieren auf Zeitüberschreitung, nicht auf Genehmigungsstufen bei Opportunities."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zwei Freigabestufen abzubilden?"
       }
     ],
     "signalWordAnalysis": [
       "'require sign-off... additionally require sign-off... afterward' beschreibt zwei aufeinanderfolgende Approval Steps."
     ],
     "germanExplanation": "Ein Approval Process mit mehreren Approval Steps bildet gestufte Genehmigungsanforderungen mit unterschiedlichen Schwellenwerten ab.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers möchte, dass Opportunities über 50.000 $ eine Freigabe durch einen Regionalleiter benötigen und nur Opportunities über 200.000 $ zusätzlich danach eine Freigabe des VP of Sales, bevor der Rabatt angewendet werden kann.",
+    "topicKey": "approval-process",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_creating_approval_steps.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-056",
@@ -3655,14 +3716,22 @@
             "explanation": "Würde unnötig verzögert und indirekt reagieren, statt sofort bei Abschluss der Genehmigung zu handeln."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit diese Schritte nach Abschluss der Genehmigung automatisch ausgeführt werden?"
       }
     ],
     "signalWordAnalysis": [
       "'Once an Opportunity discount is fully approved... automatically be locked... without any manual follow-up step' verweist direkt auf eine Final Approval Action."
     ],
     "germanExplanation": "Final Approval Actions führen automatisch definierte Schritte aus, sobald ein Datensatz vollständig genehmigt wurde.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Sobald ein Opportunity-Rabatt bei Universal Containers vollständig genehmigt ist, soll der Datensatz automatisch für weitere Bearbeitungen gesperrt und ein Bestätigungsfeld auf 'Approved' gesetzt werden, ohne manuellen Folgeschritt.",
+    "topicKey": "approval-process",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_automated_actions_groups.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-057",
@@ -5724,8 +5793,8 @@
       {
         "id": "read-adm-exp-a4-q2",
         "type": "multiple-select",
-        "text": "Which two settings create the task only on the status transition? (Choose two.)",
-        "questionTextDe": "Welche zwei Einstellungen erstellen die Aufgabe nur beim Statuswechsel? (Wähle zwei.)",
+        "text": "Which two settings ensure that the task is created only on the status transition? (Choose two.)",
+        "questionTextDe": "Welche zwei Einstellungen stellen sicher, dass die Aufgabe nur beim Statuswechsel erstellt wird? (Wähle zwei.)",
         "options": [
           {
             "id": "a",
@@ -5789,15 +5858,22 @@
       }
     ],
     "signalWordAnalysis": [
-      "triggering record",
-      "before save",
-      "create a task",
-      "transition",
-      "test pair",
-      "transition"
+      "'before save' im Szenario nennt den Zeitpunkt der Feldaktualisierung.",
+      "'triggering record' in Teilfrage 1 bezeichnet den Datensatz, den der Flow ändert.",
+      "'status transition' in Teilfrage 2 meint den Wechsel auf Failed.",
+      "'test pair' in Teilfrage 3 verlangt einen Positiv- und einen Negativfall."
     ],
     "germanExplanation": "Fast Field Updates aktualisiert das auslösende Objekt im Speichervorgang. After-Save kann andere Datensätze anlegen. Die Startbedingung erkennt den Übergang. Statuswechsel und unveränderter Status sind der Positiv- und Negativfall.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow",
+    "topicKey": "record-triggered-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_working_with_conditions_record_triggered_flows.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "read-adm-exp-a5",
