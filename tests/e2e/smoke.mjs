@@ -146,14 +146,15 @@ try {
   await page.locator("button:has-text('Foundations starten')").click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
   assert.match(await page.locator(".quiz-timer").textContent(), /Restzeit (70:00|69:\d\d)/, "Vollprüfung startet nicht mit 70 Minuten");
-  assert.equal(await page.locator(".exam-jump-list button").count(), 40, "Vollprüfung enthält nicht 40 Fragen");
+  assert.equal(await page.locator(".exam-jump-list button").count(), 45, "Vollprüfung enthält nicht 40 gewertete und 5 ungewertete Fragen");
+  assert.doesNotMatch(await page.locator(".exam-run").textContent(), /Wertung|gewertet/, "Ungewertete Fragen sind während der Prüfung erkennbar");
   await page.locator(".exam-question .fall-option").first().click();
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector("h2:has-text('Laufende Vollprüfung Foundations gefunden')", { timeout: 15000 });
   assert.ok(await page.locator("button:has-text('Foundations starten')").isDisabled(), "Zweite Prüfung lässt sich parallel starten");
   await page.locator("button:has-text('Prüfung fortsetzen')").click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
-  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 40 beantwortet/, "Antwort ging beim Neuladen verloren");
+  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 45 beantwortet/, "Antwort ging beim Neuladen verloren");
   await page.locator("button:has-text('Abgeben')").click();
   assert.match(await page.locator("dialog[open] .primary-btn").textContent(), /Weiterprüfen/,
     "Bei offenen Fragen muss Weiterprüfen der betonte Knopf sein");
@@ -161,6 +162,8 @@ try {
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations ausgewertet')", { timeout: 15000 });
   const fullText = await page.locator("#app").textContent();
   assert.match(fullText, /[01] von 40/, "Vollprüfung zeigt kein Ergebnis");
+  assert.equal(await page.locator(".exam-review > summary", { hasText: "ohne Wertung" }).count(), 5,
+    "Das Ergebnis kennzeichnet die ungewerteten Fragen nicht");
   assert.match(fullText, /Bestehensgrenze nicht erreicht: 25 von 40/, "Vollprüfung nennt die Bestehensgrenze nicht");
   assert.match(fullText, /Reports & Dashboards \(15 %\): \d+ von 6 richtig/, "Vollprüfung zeigt kein Ergebnis je Thema");
 
@@ -173,13 +176,15 @@ try {
   await page.waitForSelector("button:has-text('Prüfung fortsetzen')");
   await page.evaluate(() => {
     const draft = JSON.parse(localStorage.getItem("sfz_mini_exam_v1"));
-    draft.examKeys[39] = "entfernte-frage";
+    // Die letzte gewertete Frage, damit sich das Ergebnis auf 39 verkürzt.
+    const index = draft.examKeys.findLastIndex((key) => !draft.unscoredKeys.includes(key));
+    draft.examKeys[index] = "entfernte-frage";
     localStorage.setItem("sfz_mini_exam_v1", JSON.stringify(draft));
   });
   await page.reload({ waitUntil: "networkidle" });
   await page.locator("button:has-text('Prüfung fortsetzen')").click();
-  await page.waitForSelector("text=/Überarbeitete Fragen seit dem Start: 1\\. .* übrigen 39/");
-  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 39 beantwortet/,
+  await page.waitForSelector("text=/Überarbeitete Fragen seit dem Start: 1\\. .* übrigen 44/");
+  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 44 beantwortet/,
     "Eine entfernte Frage verwirft die übrigen Antworten");
   await page.locator("button:has-text('Abgeben')").click();
   await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();

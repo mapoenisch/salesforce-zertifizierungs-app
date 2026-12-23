@@ -17,6 +17,7 @@ import {
   isExamEligible,
   restoreExamEntries,
   reviewPracticeItems,
+  scoredResults,
   selectExamEntries,
   summarizeExamDomains
 } from "../examSession.js";
@@ -162,9 +163,9 @@ export async function render(container, ctx) {
       title: "Vollprüfung",
       text: "So umfangreich wie die echte Prüfung, auf Englisch und mit allen Themen.",
       metas: certifications.map((certification) => {
-        const { count, seconds } = examConfig(certification, state.content.exams);
+        const { count, unscored, seconds } = examConfig(certification, state.content.exams);
         const prefix = certifications.length > 1 ? `${certLabel(certification)}: ` : "";
-        return el("p", { class: "mode-card-meta", text: `${prefix}${count} Fragen in ${seconds / 60} Minuten` });
+        return el("p", { class: "mode-card-meta", text: `${prefix}${count + unscored} Fragen in ${seconds / 60} Minuten, davon ${unscored} ohne Wertung` });
       }),
       buttons: fullExamBtns
     })
@@ -322,8 +323,8 @@ export async function render(container, ctx) {
   });
 
   function startFullExam(certification) {
-    const { count } = examConfig(certification, state.content.exams);
-    const entries = selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count);
+    const { count, unscored } = examConfig(certification, state.content.exams);
+    const entries = selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored);
     setup.hidden = true;
     startExam(runHost, entries, showSetup, pauseToSetup, null, ctx.navigate, { type: certification });
   }
@@ -652,6 +653,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
       deadline,
       current,
       examKeys: examQuestions.map((entry) => entry.key),
+      unscoredKeys: examQuestions.filter((entry) => entry.scored === false).map((entry) => entry.key),
       optionOrders: Object.fromEntries(optionOrderByKey),
       answers: [...answers.entries()].map(([k, set]) => [k, [...set]]),
       timeByKey: [...timeByKey.entries()]
@@ -710,7 +712,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   if (restored?.removed) {
     stats.after(el("p", {
       class: "item-hint",
-      text: `Überarbeitete Fragen seit dem Start: ${restored.removed}. Sie entfallen, gewertet werden die übrigen ${examQuestions.length}.`
+      text: `Überarbeitete Fragen seit dem Start: ${restored.removed}. Sie entfallen, die Prüfung läuft mit den übrigen ${examQuestions.length} weiter.`
     }));
   }
 
@@ -928,7 +930,12 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     const answered = graded.filter(({ selected }) => selected.size);
     const wrong = answered.filter(({ correct }) => !correct);
     const open = graded.filter(({ selected }) => !selected.size);
-    const correctCount = answered.length - wrong.length;
+    // Ungewertete Fragen zählen für den Lernstand und die Wiederholung, nicht für das Ergebnis.
+    const scored = scoredResults(graded);
+    const extra = graded.filter((entry) => !entry.scored);
+    const scoredWrong = scoredResults(wrong);
+    const scoredOpen = scoredResults(open);
+    const correctCount = scored.length - scoredWrong.length - scoredOpen.length;
     let saveError = false;
 
     const aggregated = aggregateExamAnswers(graded, timeByKey);
@@ -946,22 +953,22 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     if (!saveError && readDraft(EXAM_DRAFT)?.sessionId === sessionId) writeDraft(EXAM_DRAFT, null);
     if (!host.isConnected) return;
 
-    const pct = graded.length ? Math.round((correctCount / graded.length) * 100) : 0;
+    const pct = scored.length ? Math.round((correctCount / scored.length) * 100) : 0;
     const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen: Ergebnisse" : `${exam.label} ausgewertet` });
 
     // 1) Ergebnis
     const scoreCard = el("section", { class: "card studio-celebration-card exam-result-section" }, [
       el("p", {
         class: "big-number",
-        text: `${correctCount} von ${graded.length}`,
-        attrs: { "aria-label": `${correctCount} von ${graded.length} richtig` }
+        text: `${correctCount} von ${scored.length}`,
+        attrs: { "aria-label": `${correctCount} von ${scored.length} richtig` }
       }),
-      el("p", { text: `Prüfungsergebnis · alle Fragen: ${pct} %` }),
-      ...(exam.passing == null ? [] : [el("p", { class: "exam-score", text: passingText(exam, correctCount, graded.length) })]),
+      el("p", { text: `Prüfungsergebnis · alle ${extra.length ? "gewerteten " : ""}Fragen: ${pct} %` }),
+      ...(exam.passing == null ? [] : [el("p", { class: "exam-score", text: passingText(exam, correctCount, scored.length) })]),
       el("p", {
         class: "item-hint",
         text: exam.passing != null
-          ? "Lernindikator, keine Bestehensgarantie: Die Fragen sind selbst formuliert. Die echte Prüfung enthält zusätzlich bis zu fünf ungewertete Fragen."
+          ? `Lernindikator, keine Bestehensgarantie: Die Fragen sind selbst formuliert.${unscoredText(extra)}`
           : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen) bzw. 68 % (Administrator, 60 Fragen). Hinweis: Dieses Ergebnis beruht auf einer kleinen Stichprobe (${graded.length} Fragen).`
       })
     ]);
@@ -969,13 +976,13 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     // 2) Beobachtung — nur belegbare Fakten, keine Ursachen-Vermutungen
     const observationItems = [
       `${answered.length} von ${graded.length} Fragen beantwortet`,
-      `${wrong.length} falsche Antwort${wrong.length === 1 ? "" : "en"}`
+      `${scoredWrong.length} falsche Antwort${scoredWrong.length === 1 ? "" : "en"}${extra.length ? " in der Wertung" : ""}`
     ];
-    if (open.length) {
-      observationItems.push(`${open.length} unbeantwortet, sie zählen im Ergebnis als nicht richtig`);
+    if (scoredOpen.length) {
+      observationItems.push(`${scoredOpen.length} ${extra.length ? "gewertete Fragen " : ""}unbeantwortet, sie zählen im Ergebnis als nicht richtig`);
     }
     const wrongByDomain = new Map();
-    for (const entry of wrong) {
+    for (const entry of scoredWrong) {
       const id = entry.item.content.examDomainId;
       wrongByDomain.set(id, (wrongByDomain.get(id) || 0) + 1);
     }
@@ -1100,11 +1107,18 @@ function passingText({ passing }, correct, total) {
   return `${verdict}: ${Math.ceil(passing * total / 100)} von ${total} nötig (${passing} %)`;
 }
 
-function renderExamReview({ q, index, selected, correct }, optionOrder = null, topic = "") {
+/** Erst nach der Abgabe erkennbar: Wie viele Fragen liefen ohne Wertung mit? */
+function unscoredText(extra) {
+  if (!extra.length) return "";
+  const correct = extra.filter((entry) => entry.correct).length;
+  return ` Wie in der echten Prüfung liefen Fragen ohne Wertung mit, hier ${extra.length} (davon ${correct} richtig). Sie sind unten mit „ohne Wertung“ gekennzeichnet und zählen nur für deinen Lernstand.`;
+}
+
+function renderExamReview({ q, index, selected, correct, scored }, optionOrder = null, topic = "") {
   const label = !selected.size ? "Unbeantwortet" : correct ? "Richtig" : "Falsch";
   const detail = el("details", { class: "exam-review" });
   detail.appendChild(el("summary", {}, [
-    document.createTextNode([`Frage ${index + 1}`, label, topic].filter(Boolean).join(" · ")),
+    document.createTextNode([`Frage ${index + 1}`, label, scored ? "" : "ohne Wertung", topic].filter(Boolean).join(" · ")),
     el("span", { class: "exam-review-question", text: q.questionText || q.text, attrs: { lang: "en" } })
   ]));
   if (q.scenario) detail.appendChild(el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } }));

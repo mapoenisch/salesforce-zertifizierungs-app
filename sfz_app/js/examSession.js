@@ -18,10 +18,10 @@ const FULL_EXAM_LABELS = {
  */
 export function examConfig(type, exams) {
   if (Object.hasOwn(FULL_EXAM_LABELS, type) && exams?.[type]) {
-    const { questions, minutes, passing } = exams[type];
-    return { type, label: FULL_EXAM_LABELS[type], count: questions, seconds: minutes * 60, passing };
+    const { questions, unscoredQuestions = 0, minutes, passing } = exams[type];
+    return { type, label: FULL_EXAM_LABELS[type], count: questions, unscored: unscoredQuestions, seconds: minutes * 60, passing };
   }
-  return { type: "mini", label: "Mini-Prüfung", count: MINI_EXAM_COUNT, seconds: MINI_EXAM_SECONDS, passing: null };
+  return { type: "mini", label: "Mini-Prüfung", count: MINI_EXAM_COUNT, unscored: 0, seconds: MINI_EXAM_SECONDS, passing: null };
 }
 
 /** Alle prüfbaren Inhalte einer Zertifizierung, unabhängig von den Übungsfiltern. */
@@ -85,10 +85,12 @@ export function restoreExamEntries(saved, items) {
     // Alte Entwürfe speicherten Passagenteilfragen über den Array-Index (`passage#0`).
     if (entry.legacyKey !== entry.key) byKey.set(entry.legacyKey, entry);
   }
+  const unscoredKeys = new Set(Array.isArray(saved.unscoredKeys) ? saved.unscoredKeys : []);
   const restored = saved.examKeys.map((key) => {
     const entry = byKey.get(key);
     const changedIn = entry?.item.content.keyChangedIn;
-    return changedIn && isOlderVersion(saved.contentVersion, changedIn) ? undefined : entry;
+    if (!entry || (changedIn && isOlderVersion(saved.contentVersion, changedIn))) return undefined;
+    return unscoredKeys.has(key) ? { ...entry, scored: false } : entry;
   });
   const entries = restored.filter(Boolean);
   const position = Number.isInteger(saved.current) ? Math.max(0, saved.current) : 0;
@@ -99,28 +101,34 @@ export function restoreExamEntries(saved, items) {
 /**
  * Verteilt die Plätze nach Exam-Gewicht. Die Zähleinheit ist die einzelne sichtbare Frage,
  * nicht die übergeordnete Passage: Acht dreiteilige Passagen ergeben 24 Fragen, von denen
- * genau `limit` ausgewählt werden.
+ * genau `limit` ausgewählt werden. `unscored` weitere Fragen kommen wie in der echten Prüfung
+ * ohne Wertung dazu (`scored: false`) und stehen verstreut zwischen den gewerteten.
  */
-export function selectExamEntries(pool, domains, limit) {
-  const entries = expandExamItems(pool);
+export function selectExamEntries(pool, domains, limit, unscored = 0) {
   const groups = new Map();
-  for (const entry of shuffle(entries)) {
+  for (const entry of shuffle(expandExamItems(pool))) {
     const id = entry.item.content.examDomainId;
-    if (!groups.has(id)) groups.set(id, { items: [], weight: domains.get(id)?.weightPercent || 1, used: 0 });
+    if (!groups.has(id)) groups.set(id, { items: [], weight: domains.get(id)?.weightPercent || 1 });
     groups.get(id).items.push(entry);
   }
-  const groupList = [...groups.values()];
-  const totalWeight = groupList.reduce((total, group) => total + group.weight, 0);
+  const scored = takeByWeight([...groups.values()], limit);
+  const extra = takeByWeight([...groups.values()], unscored).map((entry) => ({ ...entry, scored: false }));
+  return shuffle([...scored, ...extra]);
+}
+
+/** Entnimmt den Gruppen bis zu `limit` Fragen, möglichst nah an den Gewichten. */
+function takeByWeight(groups, limit) {
+  const totalWeight = groups.reduce((total, group) => total + group.weight, 0);
+  const count = Math.min(limit, groups.reduce((total, group) => total + group.items.length, 0));
+  const used = new Map(groups.map((group) => [group, 0]));
+  const priority = (group) => count * group.weight / totalWeight - used.get(group);
   const selection = [];
-  const count = Math.min(limit, entries.length);
   while (selection.length < count) {
-    const priority = (group) => count * group.weight / totalWeight - group.used;
-    const [next] = groupList.filter((group) => group.items.length)
-      .sort((a, b) => priority(b) - priority(a));
+    const [next] = groups.filter((group) => group.items.length).sort((a, b) => priority(b) - priority(a));
     selection.push(next.items.pop());
-    next.used += 1;
+    used.set(next, used.get(next) + 1);
   }
-  return shuffle(selection);
+  return selection;
 }
 
 /** Behält Lernstand-ID und Szenario einer Passage, übt aber nur die betroffenen Teilfragen. */
@@ -152,18 +160,23 @@ export function reviewPracticeItems(entries) {
 
 /** Bewertet jede sichtbare Frage. Unbeantwortete Fragen gelten als nicht richtig. */
 export function gradeExamEntries(entries, answers) {
-  return entries.map(({ item, key, q, subIndex, subTotal }, index) => {
+  return entries.map(({ item, key, q, subIndex, subTotal, scored }, index) => {
     const selected = answers.get(key) || new Set();
     const correctIds = q.options.filter((option) => option.correct).map((option) => option.id);
     const correct = correctIds.length === selected.size && correctIds.every((id) => selected.has(id));
-    return { item, key, q, index, selected, correct, subIndex, subTotal };
+    return { item, key, q, index, selected, correct, subIndex, subTotal, scored: scored !== false };
   });
 }
 
-/** Zählt richtige und gestellte Fragen je Exam-Domain, das schwächste Thema zuerst. */
+/** Nur diese Antworten bestimmen das Prüfungsergebnis. */
+export function scoredResults(graded) {
+  return graded.filter(({ scored }) => scored !== false);
+}
+
+/** Zählt richtige und gestellte gewertete Fragen je Exam-Domain, das schwächste Thema zuerst. */
 export function summarizeExamDomains(graded) {
   const byDomain = new Map();
-  for (const { item, correct } of graded) {
+  for (const { item, correct } of scoredResults(graded)) {
     const id = item.content.examDomainId;
     if (!byDomain.has(id)) byDomain.set(id, { id, correct: 0, total: 0 });
     const domain = byDomain.get(id);
