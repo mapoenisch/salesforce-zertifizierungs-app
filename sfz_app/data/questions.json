@@ -21144,27 +21144,27 @@
       },
       {
         "id": "b",
-        "text": "A completed data import file",
+        "text": "A custom record type for each user profile",
         "correct": false,
-        "explanation": "Importdateien erstellt der Administrator selbst; sie gehören nicht zum neuen Objekt."
+        "explanation": "Record Types legt der Administrator bei Bedarf gezielt an, nicht automatisch mit jedem Objekt."
       },
       {
         "id": "c",
-        "text": "A dashboard with rental metrics",
+        "text": "A sharing rule granting team access",
         "correct": false,
-        "explanation": "Dashboards werden separat erstellt und nicht automatisch mit einem Objekt angelegt."
+        "explanation": "Sharing Rules werden manuell unter Sharing Settings konfiguriert, nicht automatisch erzeugt."
       },
       {
         "id": "d",
-        "text": "A validation rule for every field",
+        "text": "A validation rule for custom fields",
         "correct": false,
-        "explanation": "Validierungsregeln legt der Administrator bei Bedarf selbst an."
+        "explanation": "Validierungsregeln erstellt der Administrator selbst, wenn Eingabebedingungen gelten sollen."
       }
     ],
     "signalWordAnalysis": [
       "'build automatically' und 'custom object' verweisen auf die automatisch erzeugte Oberfläche (page layout)."
     ],
-    "germanExplanation": "Beim Erstellen eines benutzerdefinierten Objekts erzeugt die Plattform automatisch die zugehörige Infrastruktur für die Oberfläche, zum Beispiel das Seitenlayout. Importdateien, Dashboards und Validierungsregeln entstehen nicht automatisch.",
+    "germanExplanation": "Beim Erstellen eines benutzerdefinierten Objekts erzeugt die Plattform automatisch die zugehörige Infrastruktur für die Oberfläche, zum Beispiel das Seitenlayout. Record Types, Sharing Rules und Validierungsregeln entstehen nicht automatisch.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Data Modeling – Objects.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
@@ -21199,7 +21199,7 @@
       },
       {
         "id": "c",
-        "text": "On the Invoice Line, the detail object",
+        "text": "On Invoice Line, the detail",
         "correct": true,
         "explanation": "Bei Master-Detail-Beziehungen wird das Beziehungsfeld immer auf dem Detailobjekt angelegt."
       },
@@ -21291,9 +21291,9 @@
       },
       {
         "id": "b",
-        "text": "Which page layout is displayed",
+        "text": "Which page layout applies with a profile",
         "correct": true,
-        "explanation": "Record Types können unterschiedlichen Nutzern unterschiedliche Seitenlayouts zuweisen."
+        "explanation": "Über die Zuweisungstabelle bestimmt die Kombination aus Profil und Record Type, welches Seitenlayout angezeigt wird."
       },
       {
         "id": "c",
@@ -21311,10 +21311,13 @@
     "signalWordAnalysis": [
       "'record types' und 'control' verweisen auf picklist values und page layouts."
     ],
-    "germanExplanation": "Record Types bündeln je Nutzergruppe unterschiedliche Geschäftsprozesse, Auswahllistenwerte und Seitenlayouts. Feldberechtigungen und Org-Wide Defaults werden an anderer Stelle gesteuert.",
+    "germanExplanation": "Record Types bündeln je Geschäftsprozess eigene Auswahllistenwerte und bestimmen in Kombination mit dem Profil des Nutzers, welches Seitenlayout angezeigt wird. Feldberechtigungen und Org-Wide Defaults werden getrennt gesteuert.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Record Types.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=layouts_assigning.htm&language=en_US&type=5"
+      ],
       "edition": "Sold in Lightning Experience: Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
@@ -21328,43 +21331,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company uses record types for two sales divisions. Where is a user's access to a record type specified?",
-    "questionTextDe": "Ein Unternehmen nutzt Record Types für zwei Vertriebsbereiche. Wo wird der Zugriff eines Nutzers auf einen Record Type festgelegt?",
+    "questionText": "A company uses record types for two sales divisions. Where is a user's default record type specified?",
+    "questionTextDe": "Ein Unternehmen nutzt Record Types für zwei Vertriebsbereiche. Wo wird der Standard-Record-Type (Default Record Type) eines Nutzers festgelegt?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "In the user's Chatter settings",
         "correct": false,
-        "explanation": "Chatter-Einstellungen steuern Benachrichtigungen, nicht Record Types."
+        "explanation": "Chatter-Einstellungen steuern Benachrichtigungen, keine Record Types."
       },
       {
         "id": "b",
         "text": "In the user's profile",
         "correct": true,
-        "explanation": "Record Types und Seitenlayouts werden über das Profil zugewiesen."
+        "explanation": "Der Standard-Record-Type wird im Profil festgelegt; zusätzliche Record Types lassen sich über Permission Sets (und Permission Set Groups) zuweisen. Bestehende Datensätze bleiben auch ohne Erstellzuweisung sichtbar."
       },
       {
         "id": "c",
         "text": "In the object's page layout",
         "correct": false,
-        "explanation": "Das Layout wird vom Record Type ausgewählt, nicht umgekehrt."
+        "explanation": "Die Kombination aus Profil und Record Type wählt das Seitenlayout aus, nicht umgekehrt."
       },
       {
         "id": "d",
         "text": "In the organization-wide defaults",
         "correct": false,
-        "explanation": "Org-Wide Defaults regeln Datensatzsichtbarkeit, nicht den Record-Type-Zugriff."
+        "explanation": "Org-Wide Defaults regeln Datensatzsichtbarkeit, nicht die Zuweisung von Record Types."
       }
     ],
     "signalWordAnalysis": [
-      "'record types for two sales divisions' und 'access' verweisen auf das Profil."
+      "'default record type' verweist auf die Standardzuweisung im Profil."
     ],
-    "germanExplanation": "Record Types werden über Profile (und Berechtigungen) zugewiesen. Das Profil bestimmt, welche Record Types und Seitenlayouts ein Nutzer sieht.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Record Types.",
+    "germanExplanation": "Der Standard-Record-Type (Default Record Type) eines Nutzers wird im Profil festgelegt, während zusätzliche Record-Type-Zuweisungen über Permission Sets (oder Permission Set Groups) vergeben werden. Diese Zuweisung regelt das Auswählen beim Anlegen/Bearbeiten, nicht den Lesezugriff auf bestehende Datensätze.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permissions and Access Settings & Record Types.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
-      "edition": "Sold in Lightning Experience: Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=permissions_about_users_access.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "record-types"
@@ -21377,37 +21383,37 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator sets the organization-wide default for Accounts. Which two access levels can be configured separately? (Choose two.)",
-    "questionTextDe": "Ein Administrator setzt den Organization-Wide Default für Accounts. Welche zwei Zugriffsebenen lassen sich getrennt konfigurieren? (Wähle zwei.)",
+    "questionText": "An administrator sets the organization-wide default for Accounts. For which two user groups can access be configured separately? (Choose two.)",
+    "questionTextDe": "Ein Administrator setzt den Organization-Wide Default für Accounts. Für welche zwei Nutzergruppen lässt sich der Zugriff getrennt konfigurieren? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Access for internal users",
-        "correct": true,
-        "explanation": "Für interne Nutzer gilt der interne Org-Wide Default."
+        "text": "Users on the Salesforce developers team",
+        "correct": false,
+        "explanation": "Eine eigene OWD-Ebene nur für Entwickler gibt es nicht."
       },
       {
         "id": "b",
-        "text": "Access for external users",
-        "correct": true,
-        "explanation": "Für externe Nutzer kann ein eigener External Org-Wide Default gesetzt werden."
+        "text": "Anonymous visitors without any login",
+        "correct": false,
+        "explanation": "Unauthentifizierte Besucher werden nicht über diese beiden OWD-Ebenen getrennt."
       },
       {
         "id": "c",
-        "text": "Access for Salesforce developers only",
-        "correct": false,
-        "explanation": "Eine eigene Ebene nur für Entwickler gibt es nicht."
+        "text": "Internal users in the organization",
+        "correct": true,
+        "explanation": "Für interne Nutzer gilt der interne Organization-Wide Default."
       },
       {
         "id": "d",
-        "text": "Access for anonymous website visitors",
-        "correct": false,
-        "explanation": "Anonyme Besucher sind keine konfigurierte OWD-Zielgruppe."
+        "text": "External users such as site members",
+        "correct": true,
+        "explanation": "Für externe authentifizierte Nutzer lässt sich ein eigener External Org-Wide Default setzen."
       }
     ],
     "signalWordAnalysis": [
-      "'organization-wide default' und 'configured separately' verweisen auf interne und externe Nutzer."
+      "'organization-wide default' und 'two user groups' verweisen auf interne und externe Nutzer."
     ],
     "germanExplanation": "Organization-Wide Defaults lassen sich getrennt für interne und externe Nutzer festlegen. So kann der interne Zugriff offen sein, während externe Nutzer strenger beschränkt bleiben.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Organization-Wide Sharing Defaults.",
@@ -21434,25 +21440,25 @@
         "id": "a",
         "text": "Private, Public Read Only, or Public Read/Write",
         "correct": true,
-        "explanation": "Das sind die üblichen Stufen für die meisten Objekte."
+        "explanation": "Das sind die üblichen OWD-Basisstufen für die meisten Objekte."
       },
       {
         "id": "b",
-        "text": "Draft, Review, or Published for reports",
+        "text": "View All, Modify All, or Delete All permissions",
         "correct": false,
-        "explanation": "Das beschreibt Berichtsstatus, nicht OWD-Stufen."
+        "explanation": "View All und Modify All sind Objektberechtigungen auf Profilen oder Permission Sets, keine OWD-Stufen."
       },
       {
         "id": "c",
-        "text": "Low, Medium, or High for data volumes",
+        "text": "Sharing Rules, Role Hierarchy, or Public Groups",
         "correct": false,
-        "explanation": "Suchstufen für Datenmengen gibt es bei OWD nicht."
+        "explanation": "Das sind Werkzeuge zum Erweitern von Datensatzzugriff über die OWD hinaus, keine OWD-Stufen."
       },
       {
         "id": "d",
-        "text": "Read, Write, or Delete as the only permissions",
+        "text": "Visible, Read-Only, or Required field settings",
         "correct": false,
-        "explanation": "OWD beschreibt Zugriffsebenen wie Private oder Public Read/Write, nicht eine reine Rechteaufzählung."
+        "explanation": "Das sind Feldeigenschaften im Seitenlayout oder in der Field-Level Security, keine OWD-Stufen."
       }
     ],
     "signalWordAnalysis": [
@@ -21475,43 +21481,43 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A user needs an extra permission, but the administrator does not want to change the user's profile. What should the administrator use?",
-    "questionTextDe": "Ein Nutzer benötigt eine zusätzliche Berechtigung, aber der Administrator möchte das Profil des Nutzers nicht ändern. Was sollte er verwenden?",
+    "questionText": "A single user needs the Export Reports user permission, but the administrator does not want to change the user's profile. What should the administrator use?",
+    "questionTextDe": "Ein einzelner Nutzer benötigt die Benutzerberechtigung „Export Reports“, aber der Administrator möchte das Profil des Nutzers nicht ändern. Was sollte er verwenden?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "A new page layout for the user",
         "correct": false,
-        "explanation": "Ein Seitenlayout steuert die Anzeige von Feldern, nicht zusätzliche Berechtigungen."
+        "explanation": "Ein Seitenlayout steuert die Anzeige von Feldern, keine funktionalen Benutzerberechtigungen."
       },
       {
         "id": "b",
         "text": "A record type for the user",
         "correct": false,
-        "explanation": "Ein Record Type wählt Prozesse und Layouts, erweitert aber nicht die Berechtigungen des Profils."
+        "explanation": "Ein Record Type wählt Prozesse und Layouts, vergibt aber keine Benutzerberechtigung wie Export Reports."
       },
       {
         "id": "c",
         "text": "A sharing rule for the user",
         "correct": false,
-        "explanation": "Sharing-Regeln geben Datensatz-Zugriff, aber keine funktionalen Berechtigungen."
+        "explanation": "Sharing-Regeln öffnen Datensatzzugriff, vergeben aber keine funktionalen Benutzerberechtigungen."
       },
       {
         "id": "d",
-        "text": "A permission set assigned to the user",
+        "text": "A permission set for the user",
         "correct": true,
-        "explanation": "Permission Sets erweitern den funktionalen Zugriff, ohne das Profil zu ändern."
+        "explanation": "Permission Sets erweitern funktionale Benutzerberechtigungen (wie Export Reports), ohne das Profil zu ändern."
       }
     ],
     "signalWordAnalysis": [
-      "'extra permission' verweist auf die Erweiterung durch ein Permission Set, ohne das Profil zu ändern."
+      "'Export Reports user permission' und 'not want to change the user's profile' verweisen auf ein Permission Set."
     ],
-    "germanExplanation": "Permission Sets erweitern die funktionalen Berechtigungen eines Nutzers, ohne sein Profil zu verändern – genau für solche zusätzlichen Rechte sind sie gedacht.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permission Sets.",
+    "germanExplanation": "Permission Sets eignen sich für funktionale Benutzer- und Objektberechtigungen wie „Export Reports“, wenn ein einzelner Nutzer zusätzliche Rechte braucht, ohne dass sein Profil geändert wird.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permissions and Access Settings & Permission Sets.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=permissions_about_users_access.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "permission-sets"
@@ -21520,9 +21526,9 @@
     "id": "fnd-new-245",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator wants to bundle several permission sets for a group of users with the same job function. Which feature is designed for this?",
     "questionTextDe": "Ein Administrator möchte mehrere Permission Sets für eine Gruppe von Nutzern mit derselben Jobfunktion bündeln. Welche Funktion ist dafür gedacht?",
@@ -21573,46 +21579,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator writes a validation rule that should block saving when the Amount is negative. What does the rule do when its formula returns TRUE on save?",
-    "questionTextDe": "Ein Administrator schreibt eine Validierungsregel, die das Speichern bei einem negativen Amount verhindern soll. Was tut die Regel, wenn ihre Formel beim Speichern TRUE zurückgibt?",
+    "questionText": "A sales rep qualifies a Lead for a promising potential deal and converts the Lead in Lightning Experience. Besides creating or selecting an Account and a Contact, which third core sales record can be created or selected during conversion?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter qualifiziert einen Lead mit einer vielversprechenden Verkaufschance und konvertiert den Lead in Lightning Experience. Welcher dritte Standarddatensatz kann dabei neben dem Erstellen oder Auswählen eines Accounts und eines Contacts angelegt oder ausgewählt werden?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "It displays the error message and does not save the record",
-        "correct": true,
-        "explanation": "Bei TRUE gilt der Datensatz als ungültig: Die Fehlermeldung erscheint und er wird nicht gespeichert."
+        "text": "A Case support record",
+        "correct": false,
+        "explanation": "Cases dienen Support-Anfragen und werden bei der Lead-Konvertierung nicht mitangelegt."
       },
       {
         "id": "b",
-        "text": "It saves the record and only logs the error message",
+        "text": "A Marketing Campaign",
         "correct": false,
-        "explanation": "Bei TRUE wird gerade nicht gespeichert; die Meldung erscheint für den Nutzer."
+        "explanation": "Kampagnen werden nicht im Konvertierungsdialog als neuer Datensatz aus dem Lead erzeugt."
       },
       {
         "id": "c",
-        "text": "It deletes the record permanently from the database",
-        "correct": false,
-        "explanation": "Eine Validierungsregel verhindert das Speichern, löscht aber keine Datensätze."
+        "text": "An Opportunity record",
+        "correct": true,
+        "explanation": "Bei vielversprechenden Deals lässt sich während der Lead-Konvertierung direkt eine neue Opportunity erstellen oder in Lightning Experience eine vorhandene auswählen."
       },
       {
         "id": "d",
-        "text": "It sends an email with the error to the record owner",
+        "text": "A Contract renewal record",
         "correct": false,
-        "explanation": "Die Fehlermeldung wird im Formular angezeigt, nicht per E-Mail verschickt."
+        "explanation": "Verträge (Contracts) gehören zu späteren Vertragsphasen und entstehen nicht bei der Lead-Konvertierung."
       }
     ],
     "signalWordAnalysis": [
-      "'returns TRUE on save' verweist auf die angezeigte Fehlermeldung und das verhinderte Speichern."
+      "'promising potential deal' und 'during conversion' verweisen auf das Anlegen oder Auswählen einer Opportunity."
     ],
-    "germanExplanation": "Validierungsregeln prüfen die Daten beim Speichern. Gibt die Formel TRUE zurück, ist der Datensatz ungültig: Die Fehlermeldung wird angezeigt und er wird nicht gespeichert.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Validation Rules.",
+    "germanExplanation": "Bei der Konvertierung eines qualifizierten Leads entsteht ein Contact, der einem neuen oder bestehenden Account zugeordnet wird. Wenn bereits ein konkreter Deal ansteht, kann in demselben Schritt zusätzlich eine neue Opportunity angelegt (oder in Lightning Experience eine passende vorhandene ausgewählt) werden; die Konvertierung lässt sich nicht rückgängig machen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Convert Qualified Leads (sales.leads_convert.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_convert.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "validation-rules"
+    "topicKey": "leads"
   },
   {
     "id": "fnd-new-247",
@@ -21630,7 +21636,7 @@
         "id": "a",
         "text": "The error message is displayed",
         "correct": false,
-        "explanation": "Die Fehlermeldung erscheint nur, wenn die Regel TRUE zurückgibt."
+        "explanation": "Die Fehlermeldung dieser Regel erscheint nur, wenn ihre Formel TRUE zurückgibt."
       },
       {
         "id": "b",
@@ -21640,21 +21646,21 @@
       },
       {
         "id": "c",
-        "text": "The record can be saved",
+        "text": "This rule allows saving",
         "correct": true,
-        "explanation": "FALSE bedeutet gültige Daten; das Speichern ist möglich."
+        "explanation": "FALSE bedeutet, dass diese Regel keinen Fehler meldet und das Speichern nicht blockiert (sofern keine andere Regel auslöst)."
       },
       {
         "id": "d",
         "text": "The rule is deactivated",
         "correct": false,
-        "explanation": "Die Regel bleibt aktiv; nur ihre Bedingung ist nicht erfüllt."
+        "explanation": "Die Regel bleibt aktiv; nur ihre Fehlerbedingung trifft für diesen Datensatz nicht zu."
       }
     ],
     "signalWordAnalysis": [
-      "'returns FALSE' ist die Bedingung für gültige Daten."
+      "'returns FALSE' bedeutet, dass diese Validierungsregel keinen ungültigen Zustand erkennt."
     ],
-    "germanExplanation": "Eine Validierungsregel blockiert das Speichern nur, wenn ihre Formel TRUE zurückgibt. Bei FALSE sind die Daten gültig und der Datensatz kann gespeichert werden.",
+    "germanExplanation": "Eine Validierungsregel zeigt ihre Fehlermeldung und blockiert das Speichern nur, wenn ihre Formel TRUE zurückgibt. Gibt sie FALSE zurück, löst diese einzelne Regel keinen Fehler aus (andere aktive Regeln oder Pflichtfelder werden unabhängig davon geprüft).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Validation Rules.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&language=en_US&type=5",
@@ -21671,95 +21677,95 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator wants a roll-up summary field on an Account that totals invoice amounts from a child Invoice object. What must exist first?",
-    "questionTextDe": "Ein Administrator möchte ein Roll-up-Summary-Feld am Account, das Rechnungsbeträge eines untergeordneten Invoice-Objekts summiert. Was muss zuerst vorhanden sein?",
+    "questionText": "A consultant works primarily for one client company, yet also advises a second company in Salesforce. Which feature relates that single Contact directly to their primary Account and indirectly to the second Account without creating duplicate Contacts?",
+    "questionTextDe": "Ein Berater arbeitet hauptsächlich für ein Kundenunternehmen, berät aber auch ein zweites Unternehmen in Salesforce. Welche Funktion verknüpft diesen einen Contact direkt mit seinem primären Account und indirekt mit dem zweiten Account, ohne doppelte Contact-Datensätze anzulegen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "A validation rule on the Invoice object for amounts",
+        "text": "Lead Conversion on both Accounts",
         "correct": false,
-        "explanation": "Eine Validierungsregel prüft Daten, ist aber keine Voraussetzung für Roll-up Summary."
+        "explanation": "Lead Conversion ordnet einen konvertierten Contact genau einem Account zu und schafft keine indirekten Mehrfachbeziehungen."
       },
       {
         "id": "b",
-        "text": "A record type on the Account object for invoices",
-        "correct": false,
-        "explanation": "Record Types steuern Prozesse und Layouts, nicht die Aggregation."
+        "text": "Contacts to Multiple Accounts",
+        "correct": true,
+        "explanation": "Contacts to Multiple Accounts verknüpft einen Contact direkt mit dem primären Account und indirekt mit weiteren Accounts über Account Contact Relationships."
       },
       {
         "id": "c",
-        "text": "A dashboard with invoice metrics for managers",
+        "text": "Master-Detail lookup on Contact",
         "correct": false,
-        "explanation": "Ein Dashboard zeigt Werte an, ersetzt aber keine Roll-up-Beziehung."
+        "explanation": "Auf Standardobjekten lässt sich keine benutzerdefinierte Master-Detail-Beziehung als Elternteil von Contact erzwingen; dafür gibt es Contacts to Multiple Accounts."
       },
       {
         "id": "d",
-        "text": "A master-detail relationship between Account and Invoice",
-        "correct": true,
-        "explanation": "Der Detaildatensatz muss über eine Master-Detail-Beziehung am Master hängen."
+        "text": "Campaign Member tracking rules",
+        "correct": false,
+        "explanation": "Campaign Members verknüpfen Leads oder Contacts mit Kampagnen, nicht einen Contact mit mehreren Accounts."
       }
     ],
     "signalWordAnalysis": [
-      "'totals invoice amounts from a child Invoice object' verweist auf die nötige Master-Detail-Beziehung."
+      "'primary Account', 'indirectly to the second Account' und 'without creating duplicate Contacts' verweisen auf Contacts to Multiple Accounts."
     ],
-    "germanExplanation": "Roll-up-Summary-Felder aggregieren Werte von Detaildatensätzen. Dafür muss der Detaildatensatz über eine Master-Detail-Beziehung mit dem Master verbunden sein.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field.",
+    "germanExplanation": "Mit „Contacts to Multiple Accounts“ behält jeder Contact seinen primären Account als direkte Beziehung und kann zusätzlich indirekt mit weiteren Accounts verknüpft werden – ohne doppelte Contact-Datensätze anzulegen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Contacts to Multiple Accounts (sales.shared_contacts_overview.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=sales.shared_contacts_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "roll-up-summary"
+    "topicKey": "account-and-contact"
   },
   {
     "id": "fnd-new-249",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Where can an administrator create a roll-up summary field?",
-    "questionTextDe": "Wo kann ein Administrator ein Roll-up-Summary-Feld anlegen?",
+    "questionText": "A support agent opens a new Case, selects the customer's Contact in Contact Name without filling in Account Name, and saves the Case. What happens to the Case's Account Name field?",
+    "questionTextDe": "Ein Support-Mitarbeiter legt einen neuen Case an, wählt im Feld „Contact Name“ den Contact des Kunden aus, lässt „Account Name“ leer und speichert den Case. Was passiert mit dem Feld „Account Name“ am Case?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "On the detail object of a master-detail relationship",
+        "text": "The Case fails to save with a validation error",
         "correct": false,
-        "explanation": "Auf der Detail-Seite ist kein Roll-up-Summary-Feld möglich."
+        "explanation": "Das Speichern scheitert nicht automatisch, wenn Account Name beim Anlegen mit Contact leer gelassen wird."
       },
       {
         "id": "b",
-        "text": "On the master object of a master-detail relationship",
+        "text": "Salesforce adds the Contact's Account Name",
         "correct": true,
-        "explanation": "Roll-up-Summary-Felder entstehen auf der Master-Seite und aggregieren die Details."
+        "explanation": "Beim Verknüpfen und Speichern eines Case mit einem Contact trägt Salesforce den dem Contact zugeordneten Account automatisch in „Account Name“ ein."
       },
       {
         "id": "c",
-        "text": "On any object without a relationship",
+        "text": "A new Account record is created automatically",
         "correct": false,
-        "explanation": "Ohne Beziehung gibt es keine Detaildatensätze zu aggregieren."
+        "explanation": "Salesforce legt beim Speichern eines Case keinen neuen Account an, sondern übernimmt den vorhandenen Account des Contacts."
       },
       {
         "id": "d",
-        "text": "Only on the User object",
+        "text": "Salesforce copies the Case Owner into Account Name",
         "correct": false,
-        "explanation": "Das User-Objekt ist keine Vorgabe für Roll-up-Summary-Felder."
+        "explanation": "Der Case Owner ist der zuständige interne Nutzer, nicht der Kunden-Account des Contacts."
       }
     ],
     "signalWordAnalysis": [
-      "'Where' und 'roll-up summary field' verweisen auf die Master-Seite."
+      "'selects the customer's Contact in Contact Name' und 'Account Name' verweisen auf die automatische Übernahme des zum Contact gehörenden Accounts."
     ],
-    "germanExplanation": "Roll-up-Summary-Felder werden auf dem Master-Objekt einer Master-Detail-Beziehung angelegt. Sie zählen, summieren oder ermitteln Minimum und Maximum aus den Detaildatensätzen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field.",
+    "germanExplanation": "Wenn ein Case mit einem Contact verknüpft und gespeichert wird, übernimmt Salesforce den dem Contact zugeordneten Account automatisch in das Feld „Account Name“ (und schreibgeschützte Kontaktdaten wie Contact Email); bei Bedarf lässt sich beim Aktualisieren des Case ein anderer Account wählen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Case Fields (service.cases_fields.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=service.cases_fields.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "roll-up-summary"
+    "topicKey": "case-account-contact-model"
   },
   {
     "id": "fnd-new-250",
@@ -21769,39 +21775,39 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator adds a formula field that calculates the days since an Opportunity was created. How is the field value determined?",
-    "questionTextDe": "Ein Administrator fügt ein Formelfeld hinzu, das die Tage seit dem Anlegen einer Opportunity berechnet. Wie wird der Feldwert bestimmt?",
+    "questionText": "An administrator adds a custom read-only field on Opportunity that displays the number of days since the record was created without manual user entry. How is the field value determined?",
+    "questionTextDe": "Ein Administrator fügt an Opportunity ein schreibgeschütztes benutzerdefiniertes Feld hinzu, das ohne manuelle Eingabe anzeigt, wie viele Tage seit dem Anlegen des Datensatzes vergangen sind. Wie wird der Feldwert bestimmt?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "It is automatically calculated from the formula",
+        "text": "Automatically calculated by a formula",
         "correct": true,
-        "explanation": "Formelfelder berechnen ihren Wert automatisch nach der hinterlegten Formel."
+        "explanation": "Ein Formelfeld berechnet den aktuellen Wert dynamisch nach der hinterlegten Formel (z. B. aus CreatedDate)."
       },
       {
         "id": "b",
-        "text": "It is typed in manually by each user",
+        "text": "Populated only by a default field value",
         "correct": false,
-        "explanation": "Ein Formelfeld ist kein Eingabefeld für Nutzer."
+        "explanation": "Ein Standardwert (Default Value) wird nur beim Anlegen einmalig gesetzt und zählt spätere Tage nicht weiter."
       },
       {
         "id": "c",
-        "text": "It is imported from an external system",
+        "text": "Aggregated from child records via roll-up",
         "correct": false,
-        "explanation": "Der Wert entsteht in Salesforce aus der Formel, nicht durch Import."
+        "explanation": "Roll-Up Summary-Felder aggregieren Werte von Detaildatensätzen in einer Master-Detail-Beziehung, nicht das eigene Erstelldatum."
       },
       {
         "id": "d",
-        "text": "It is copied from the page layout",
+        "text": "Entered manually by users on the layout",
         "correct": false,
-        "explanation": "Das Layout zeigt Felder an, es berechnet keine Werte."
+        "explanation": "Der Fall verlangt ausdrücklich ein schreibgeschütztes Feld ohne manuelle Eingabe."
       }
     ],
     "signalWordAnalysis": [
-      "'formula field' und 'calculates' verweisen auf den automatisch berechneten Wert."
+      "'read-only field' und 'without manual user entry' verweisen auf die automatische Berechnung über ein Formelfeld."
     ],
-    "germanExplanation": "Ein Formelfeld speichert keinen manuell eingegebenen Wert, sondern berechnet ihn automatisch nach der hinterlegten Formel – hier die Tage seit dem Anlegen der Opportunity.",
+    "germanExplanation": "Ein Formelfeld speichert keinen manuell eingegebenen Wert und keinen einmaligen Standardwert, sondern berechnet seinen Wert dynamisch aus dem hinterlegten Ausdruck – hier den Tagen seit Erstellung der Opportunity.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Data Modeling – Objects.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
@@ -21873,37 +21879,40 @@
     "options": [
       {
         "id": "a",
-        "text": "Reports are shared through folders",
-        "correct": true,
-        "explanation": "Berichte liegen in Ordnern; wer Zugriff auf den Ordner hat, sieht auch den Bericht."
+        "text": "Every report is visible to all users by default",
+        "correct": false,
+        "explanation": "Berichte liegen zunächst in privaten Ordnern; Sichtbarkeit außerhalb privater Ordner hängt von Ordnerfreigaben und Berechtigungen ab."
       },
       {
         "id": "b",
-        "text": "The report builder is where you choose the report type, format, and fields",
+        "text": "Folder access and Run Reports control viewing",
         "correct": true,
-        "explanation": "Der Report Builder ist das visuelle Werkzeug zum Erstellen und Bearbeiten von Berichten."
+        "explanation": "Um einen Bericht zu öffnen/auszuführen, braucht ein Nutzer Zugriff auf den Berichtsordner sowie die erforderliche Benutzerberechtigung (z. B. Run Reports)."
       },
       {
         "id": "c",
-        "text": "Every report is automatically visible to all users",
-        "correct": false,
-        "explanation": "Die Sichtbarkeit hängt an den Ordnerfreigaben, nicht an einer globalen Freigabe."
+        "text": "Lightning builder updates format on grouping",
+        "correct": true,
+        "explanation": "Im Lightning Report Builder wählst du Berichtstyp und Felder; das Berichtsformat aktualisiert sich automatisch, sobald du Daten gruppierst."
       },
       {
         "id": "d",
-        "text": "Reports can only be created in Setup",
+        "text": "Reports can only be built inside Setup menus",
         "correct": false,
-        "explanation": "Berichte werden im Report Builder im Bereich Reports erstellt, nicht in Setup."
+        "explanation": "Berichte werden über den Reports- oder Analytics-Tab im Report Builder erstellt, nicht in Setup."
       }
     ],
     "signalWordAnalysis": [
       "'how reports are organized and built' verweist auf Ordnerfreigabe und Report Builder."
     ],
-    "germanExplanation": "Berichte liegen in Ordnern, und der Zugriff folgt der Ordnerfreigabe. Erstellt und bearbeitet werden sie im Report Builder, wo du Berichtstyp, Format und Felder wählst.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports.",
+    "germanExplanation": "Berichte werden über Ordner geteilt; zum Öffnen und Ausführen sind Ordnerzugriff und die passende Benutzerberechtigung (z. B. Run Reports) nötig. Im Lightning Report Builder wählst du Berichtstyp und Felder, und das Berichtsformat passt sich beim Gruppieren automatisch an.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Report in Lightning Experience & Report and Dashboard Folders.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.reports_build_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.analytics_sharing.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer Editions, Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "reports-basics"
@@ -21922,37 +21931,40 @@
     "options": [
       {
         "id": "a",
-        "text": "A joined report is made up of up to five blocks",
+        "text": "Joined reports are limited to one single block",
+        "correct": false,
+        "explanation": "Joined Reports unterstützen bis zu fünf Blöcke (sie beginnen mit einem Block und erlauben weitere Blöcke nach Bedarf)."
+      },
+      {
+        "id": "b",
+        "text": "A joined report holds up to five blocks",
         "correct": true,
         "explanation": "Ein Joined Report besteht aus bis zu fünf Blöcken."
       },
       {
-        "id": "b",
-        "text": "Several blocks can use the same report type",
-        "correct": true,
-        "explanation": "Blöcke dürfen denselben Berichtstyp verwenden, etwa drei Case-Blöcke mit unterschiedlichen Filtern."
-      },
-      {
         "id": "c",
-        "text": "Each joined report can contain only one block",
+        "text": "Every block must use a distinct report type",
         "correct": false,
-        "explanation": "Ein Block wäre kein Joined Report; das Format ist gerade für mehrere Blöcke gedacht."
+        "explanation": "Mehrere Blöcke dürfen denselben Berichtstyp nutzen und können bei Bedarf unterschiedlich gefiltert werden."
       },
       {
         "id": "d",
-        "text": "All blocks must use different report types",
-        "correct": false,
-        "explanation": "Mehrere Blöcke desselben Berichtstyps sind erlaubt, solange sie sinnvoll gefiltert werden."
+        "text": "Multiple blocks can share one report type",
+        "correct": true,
+        "explanation": "Blöcke können denselben Berichtstyp nutzen (z. B. mehrere Case-Blöcke, die bei Bedarf unterschiedlich gefiltert werden)."
       }
     ],
     "signalWordAnalysis": [
       "'combine several views' und 'joined report' verweisen auf mehrere Blöcke und gemeinsame Berichtstypen."
     ],
-    "germanExplanation": "Joined Reports bestehen aus bis zu fünf Blöcken. Jeder Block kann einen eigenen Berichtstyp nutzen, aber auch mehrere Blöcke desselben Typs sind zulässig, wenn sie unterschiedlich gefiltert sind.",
+    "germanExplanation": "Joined Reports unterstützen bis zu fünf Blöcke. Jeder Block verwendet einen Standard- oder benutzerdefinierten Berichtstyp; mehrere Blöcke können denselben Berichtstyp nutzen und bei Bedarf unterschiedlich gefiltert werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: How Joined Reports Work.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5",
-      "edition": "keine Angabe auf der Seite",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=reports_joined_create.htm&language=en_US&type=5"
+      ],
+      "edition": "both Lightning Experience and Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "joined-reports"
@@ -21971,27 +21983,27 @@
     "options": [
       {
         "id": "a",
-        "text": "A standard filter such as Show Me or date range",
-        "correct": true,
-        "explanation": "Standardfilter wie Show Me oder der Datumsbereich gehören zu den meisten Objekten."
+        "text": "A dashboard filter on widgets",
+        "correct": false,
+        "explanation": "Dashboard-Filter wirken auf Dashboard-Komponenten, nicht als Filter innerhalb des Berichts."
       },
       {
         "id": "b",
-        "text": "A field filter on a specific field value",
-        "correct": true,
-        "explanation": "Feld-Filter setzen Feld, Operator und Wert, etwa Amount größer als 50.000."
+        "text": "A list view filter on object tabs",
+        "correct": false,
+        "explanation": "List-View-Filter grenzen Listenansichten auf Objekt-Tabs ein, keine Berichte."
       },
       {
         "id": "c",
-        "text": "A dashboard filter",
-        "correct": false,
-        "explanation": "Dashboard-Filter wirken auf Dashboards, nicht innerhalb eines Berichts."
+        "text": "A standard Show Me or date filter",
+        "correct": true,
+        "explanation": "Standardfilter wie Show Me oder der Datumsbereich grenzen Berichte standardmäßig ein."
       },
       {
         "id": "d",
-        "text": "A validation rule filter",
-        "correct": false,
-        "explanation": "Validierungsregeln prüfen Daten beim Speichern; sie sind keine Berichtsfilter."
+        "text": "A field filter on a record field",
+        "correct": true,
+        "explanation": "Feld-Filter wählen ein Feld, einen Operator und einen Wert (z. B. Amount > 50.000)."
       }
     ],
     "signalWordAnalysis": [
@@ -22020,41 +22032,42 @@
     "options": [
       {
         "id": "a",
-        "text": "Summary reports can group rows, show subtotals, and create charts",
-        "correct": true,
-        "explanation": "Summary Reports gruppieren Zeilen, zeigen Zwischensummen und erlauben Diagramme."
+        "text": "Matrix reports group rows without any columns",
+        "correct": false,
+        "explanation": "Matrix Reports gruppieren nach Zeilen und Spalten, nicht nur nach Zeilen."
       },
       {
         "id": "b",
-        "text": "Tabular reports can't be used to create groups of data or charts",
+        "text": "Summary reports group rows for report charts",
         "correct": true,
-        "explanation": "Tabular Reports sind flache Listen ohne Gruppierung oder Diagramme."
+        "explanation": "Summary Reports gruppieren Zeilen und erfüllen damit im Report Builder die Gruppierungs-Voraussetzung für Diagramme."
       },
       {
         "id": "c",
-        "text": "Matrix reports cannot group data by columns",
+        "text": "Joined reports always stop at one single block",
         "correct": false,
-        "explanation": "Matrix Reports gruppieren gerade nach Zeilen und Spalten."
+        "explanation": "Joined Reports erlauben bis zu fünf Blöcke; weitere Blöcke lassen sich im Report Builder nach Bedarf hinzufügen."
       },
       {
         "id": "d",
-        "text": "Joined reports are limited to a single block",
-        "correct": false,
-        "explanation": "Joined Reports bestehen aus mehreren Blöcken, bis zu fünf."
+        "text": "Tabular reports list records without grouping",
+        "correct": true,
+        "explanation": "Tabular Reports listen Datensätze ohne Gruppierung auf."
       }
     ],
     "signalWordAnalysis": [
       "'compares report formats' verweist auf die Unterschiede zwischen tabular, summary und matrix."
     ],
-    "germanExplanation": "Tabular Reports sind flache Listen und eignen sich nicht für Gruppierungen oder Diagramme. Summary Reports gruppieren Zeilen, zeigen Zwischensummen und erlauben Diagramme; Matrix Reports gruppieren zusätzlich nach Spalten.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Report Formats.",
+    "germanExplanation": "In Lightning Experience unterscheidet Salesforce vier Berichtsformate: Tabular (ohne Gruppierung), Summary (nach Zeilen gruppiert; im Report Builder ist für Diagramme mindestens eine Gruppierung nötig), Matrix (nach Zeilen und Spalten gruppiert) und Joined (bis zu fünf Blöcke, nach Bedarf erweiterbar).",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports Overview, Build a Report in Lightning Experience & Create a Joined Report.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.reports_changing_format.htm&type=5",
-      "edition": "Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
-      "checkedAt": "2026-12-23",
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats"
-      ]
+        "https://help.salesforce.com/s/articleView?id=sf.reports_build_lex.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=reports_joined_create.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer Editions, Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
     },
     "topicKey": "report-formats"
   },
@@ -22072,27 +22085,27 @@
     "options": [
       {
         "id": "a",
-        "text": "It appears when the source report opens from the dashboard",
+        "text": "It opens as a linked filter on the report",
         "correct": true,
         "explanation": "Das angeklickte Segment plus aktive Dashboard-Filter erscheinen als verknüpfte Filter im Bericht."
       },
       {
         "id": "b",
-        "text": "It does not persist after leaving the report",
-        "correct": true,
-        "explanation": "Verknüpfte Filter gelten nur für die geöffnete Berichtsansicht und verschwinden danach."
+        "text": "It edits the saved source report filters",
+        "correct": false,
+        "explanation": "Verknüpfte Filter lassen sich im geöffneten Quellbericht nicht direkt dauerhaft bearbeiten."
       },
       {
         "id": "c",
-        "text": "It can be edited directly in the report",
-        "correct": false,
-        "explanation": "Verknüpfte Filter lassen sich im Bericht nicht direkt bearbeiten."
+        "text": "It disappears once you leave the report",
+        "correct": true,
+        "explanation": "Verknüpfte Filter gelten nur vorübergehend für die geöffnete Ansicht und verschwinden beim Verlassen."
       },
       {
         "id": "d",
-        "text": "It changes the dashboard for all other users",
+        "text": "It changes the dashboard for every viewer",
         "correct": false,
-        "explanation": "Der Filter wirkt nur lokal auf die geöffnete Berichtsansicht, nicht auf das Dashboard anderer Nutzer."
+        "explanation": "Der verknüpfte Filter wirkt nur in deiner eigenen Berichtsansicht, nicht für andere Nutzer."
       }
     ],
     "signalWordAnalysis": [
@@ -22115,46 +22128,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales team asks who can open one of their saved reports. What determines access to a report?",
-    "questionTextDe": "Ein Vertriebsteam fragt, wer einen gespeicherten Bericht öffnen kann. Was bestimmt den Zugriff auf einen Bericht?",
+    "questionText": "A manager wants one Lightning dashboard that displays open Opportunities in one chart and open Cases in a second chart side by side. How do dashboard widgets connect to source reports?",
+    "questionTextDe": "Ein Manager möchte ein Lightning-Dashboard, das in einem Diagramm offene Opportunities und in einem zweiten Diagramm offene Cases nebeneinander zeigt. Wie verbinden sich Dashboard-Widgets mit Quellberichten?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "The permission on the folder the report is saved in",
-        "correct": true,
-        "explanation": "Wer Zugriff auf den Ordner hat, hat auch Zugriff auf den darin gespeicherten Bericht."
+        "text": "All widgets on one dashboard share one report",
+        "correct": false,
+        "explanation": "Ein Dashboard ist nicht auf einen einzigen Quellbericht beschränkt; verschiedene Widgets dürfen eigene Quellberichte nutzen."
       },
       {
         "id": "b",
-        "text": "The number of fields shown in the report",
-        "correct": false,
-        "explanation": "Die Feldanzahl beeinflusst nicht, wer den Bericht sehen darf."
+        "text": "Each widget links to one own source report",
+        "correct": true,
+        "explanation": "Jedes Dashboard-Widget besitzt genau einen Quellbericht, und verschiedene Widgets auf demselben Dashboard können unterschiedliche Quellberichte nutzen."
       },
       {
         "id": "c",
-        "text": "The chart type selected for the report",
+        "text": "Widgets pull records directly without reports",
         "correct": false,
-        "explanation": "Der Diagrammtyp hat keinen Einfluss auf Berechtigungen."
+        "explanation": "Dashboard-Widgets beziehen ihre Daten in Salesforce aus zugrunde liegenden Quellberichten, nicht direkt ohne Bericht."
       },
       {
         "id": "d",
-        "text": "The report format used (tabular, summary, matrix)",
+        "text": "Joined reports are required for every dashboard",
         "correct": false,
-        "explanation": "Das Format ändert die Darstellung, nicht die Zugriffsrechte."
+        "explanation": "Ein Joined Report ist dafür nicht nötig; getrennte Widgets nutzen einfach getrennte Quellberichte (bei Joined Reports ließe sich ohnehin nur deren Diagramm einbinden)."
       }
     ],
     "signalWordAnalysis": [
-      "'who can open' und 'saved reports' verweisen auf die Ordnerfreigabe."
+      "'open Opportunities in one chart and open Cases in a second chart' und 'connect to source reports' verweisen auf die Zuordnung je Widget."
     ],
-    "germanExplanation": "Berichte werden über Ordner geteilt: Wer Berechtigung auf den Ordner hat, in dem ein Bericht liegt, kann auf diesen Bericht zugreifen. Deshalb sollte ein Bericht im passenden Ordner gespeichert werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports.",
+    "germanExplanation": "Auf einem Lightning-Dashboard hat jedes Widget genau einen Quellbericht, während verschiedene Widgets desselben Dashboards unterschiedliche Quellberichte nutzen können (z. B. einen Opportunity-Bericht und einen Case-Bericht). Für Betrachter müssen die Quellberichte zudem in zugänglichen Ordnern liegen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Lightning Experience Dashboard (sf.dashboards_create_lex.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.dashboards_create_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-and-dashboard-folders"
+    "topicKey": "dashboards-basics"
   },
   {
     "id": "fnd-new-258",
@@ -22164,43 +22177,43 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A user opens the report builder to adjust a report. Which two tasks can the user do there? (Choose two.)",
-    "questionTextDe": "Ein Nutzer öffnet den Report Builder, um einen Bericht anzupassen. Welche zwei Aufgaben kann er dort erledigen? (Wähle zwei.)",
+    "questionText": "A sales analyst starts creating a new report from the Reports tab in Lightning Experience. Which two steps are part of building and saving a new report? (Choose two.)",
+    "questionTextDe": "Ein Vertriebsanalyst beginnt auf dem Tab „Reports“ in Lightning Experience einen neuen Bericht zu erstellen. Welche zwei Schritte gehören zum Erstellen und Speichern eines neuen Berichts? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Choose a report type",
-        "correct": true,
-        "explanation": "Im Report Builder wählst du den Berichtstyp, der die verfügbaren Objekte und Felder bestimmt."
+        "text": "Create a dashboard widget inside Report Builder",
+        "correct": false,
+        "explanation": "Dashboard-Widgets entstehen auf einem Dashboard, nicht im Report Builder beim Anlegen eines Berichts."
       },
       {
         "id": "b",
-        "text": "Choose the fields that make up the report",
-        "correct": true,
-        "explanation": "Der Report Builder ist genau das Werkzeug, um Felder auszuwählen und anzuordnen."
+        "text": "Delete source records directly in the preview",
+        "correct": false,
+        "explanation": "Der Report Builder dient der Analyse und Berichterstellung, nicht dem Löschen von Datensätzen."
       },
       {
         "id": "c",
-        "text": "Create a dashboard widget",
-        "correct": false,
-        "explanation": "Dashboard-Komponenten entstehen im Dashboard, nicht im Report Builder."
+        "text": "Choose a report type before starting",
+        "correct": true,
+        "explanation": "Beim Anlegen eines neuen Berichts wählst du zuerst den Berichtstyp aus und klickst auf „Start Report“."
       },
       {
         "id": "d",
-        "text": "Delete records from the object",
-        "correct": false,
-        "explanation": "Der Report Builder zeigt Daten an; Datensätze löschst du in der Objektansicht."
+        "text": "Save the report into an appropriate folder",
+        "correct": true,
+        "explanation": "Beim Speichern eines neuen Berichts vergibst du einen Namen und wählst einen passenden Berichtsordner."
       }
     ],
     "signalWordAnalysis": [
-      "'report builder' und 'adjust a report' verweisen auf Berichtstyp und Felder."
+      "'creating a new report' und 'building and saving a new report' verweisen auf die Auswahl des Berichtstyps und das Speichern im Ordner."
     ],
-    "germanExplanation": "Der Report Builder ist das visuelle Drag-and-drop-Werkzeug, in dem du Berichte erstellst und bearbeitest und Berichtstyp, Format und Felder wählst.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports.",
+    "germanExplanation": "Beim Erstellen eines neuen Berichts im Lightning Report Builder wählst du zunächst den Berichtstyp (über „Start Report“) und speicherst den neuen Bericht anschließend mit Namen im passenden Berichtsordner.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Report in Lightning Experience (sf.reports_build_lex.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.reports_build_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer Editions, Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "reports-basics"
@@ -22225,7 +22238,7 @@
       },
       {
         "id": "b",
-        "text": "Data can only be grouped by fields common to the blocks",
+        "text": "Only fields common across the blocks",
         "correct": true,
         "explanation": "Die Gruppierung erfolgt über Blöcke hinweg und ist nur mit gemeinsamen Feldern möglich."
       },
@@ -22262,45 +22275,45 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator needs a flat list of contacts with a single grand total at the bottom and no grouping. Which report format is best suited?",
-    "questionTextDe": "Ein Administrator braucht eine flache Liste von Kontakten mit einer einzigen Gesamtsumme am Ende und ohne Gruppierung. Welches Berichtsformat eignet sich am besten?",
+    "questionText": "A regional sales manager opens a shared Opportunity report in Lightning Experience and wants to adjust a filter right on the report run page without opening Report Builder to edit the saved report. What does Lightning Experience allow?",
+    "questionTextDe": "Ein regionaler Vertriebsleiter öffnet in Lightning Experience einen freigegebenen Opportunity-Bericht und möchte direkt auf der Berichtsseite einen Filter anpassen, ohne den Report Builder zum Ändern des gespeicherten Berichts zu öffnen. Was erlaubt Lightning Experience?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "A summary report",
+        "text": "Only administrators can filter saved reports",
         "correct": false,
-        "explanation": "Summary Reports sind für Gruppierungen und Zwischensummen gedacht, die hier nicht gewünscht sind."
+        "explanation": "Auch lesende Nutzer können in Lightning Experience beim Betrachten eines Berichts Filter anpassen."
       },
       {
         "id": "b",
-        "text": "A matrix report",
+        "text": "Users must clone the report before filtering",
         "correct": false,
-        "explanation": "Matrix Reports gruppieren nach Zeilen und Spalten und sind hier zu komplex."
+        "explanation": "Ein Klonen des Berichts ist für das Filtern beim Lesen in Lightning Experience nicht nötig."
       },
       {
         "id": "c",
-        "text": "A joined report",
-        "correct": false,
-        "explanation": "Joined Reports kombinieren mehrere Blöcke und sind für eine einfache Liste unnötig aufwändig."
+        "text": "Users can add or edit filters while reading",
+        "correct": true,
+        "explanation": "In Lightning Experience lassen sich Filter auch während des Lesens eines Berichts hinzufügen, bearbeiten oder entfernen."
       },
       {
         "id": "d",
-        "text": "A tabular report",
-        "correct": true,
-        "explanation": "Tabular Reports eignen sich für Listen von Datensätzen oder eine Liste mit einer einzigen Gesamtsumme."
+        "text": "Reports accept filters only inside dashboards",
+        "correct": false,
+        "explanation": "Berichte unterstützen Filter direkt beim Lesen und im Report Builder, nicht nur auf Dashboards."
       }
     ],
     "signalWordAnalysis": [
-      "'flat list' und 'single grand total' verweisen auf das tabellarische Format."
+      "'right on the report run page' und 'without opening Report Builder' verweisen auf das Filtern während des Lesens in Lightning Experience."
     ],
-    "germanExplanation": "Tabular Reports eignen sich am besten für eine einfache Liste von Datensätzen oder eine Liste mit einer einzigen Gesamtsumme. Gruppierte Formate wie Summary, Matrix oder Joined wären hier unnötig komplex.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Report Formats.",
+    "germanExplanation": "In Lightning Experience können Nutzer beim Lesen (Ausführen) eines Berichts direkt Filter hinzufügen, bearbeiten oder entfernen, ohne den Report Builder zur Bearbeitung der gespeicherten Berichtsdefinition zu öffnen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports (analytics.rd_reports_overview.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.reports_changing_format.htm&type=5",
-      "edition": "Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer Editions, Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-formats"
+    "topicKey": "report-filters"
   }
 ]
