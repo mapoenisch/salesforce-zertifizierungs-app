@@ -12391,7 +12391,7 @@
     "id": "fnd-new-025",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -12429,7 +12429,16 @@
       "Grid View ist die Standardtabelle."
     ],
     "germanExplanation": "Die Kanban-Ansicht wandelt Tabellendaten in visuelle Karten um, die nach Phasen/Status (z. B. Opportunity Stage, Lead Status) gruppiert sind. Benutzer können Datensätze einfach per Drag-and-Drop in die nächste Phase verschieben.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Work with the Kanban View in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Work with the Kanban View in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.kanban.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ]
+    },
+    "topicKey": "kanban-view"
   },
   {
     "id": "fnd-new-027",
@@ -12567,7 +12576,13 @@
       "Distraktoren: Fehlermeldungen und Berichtsabos geben Rückmeldungen, führen aber nicht durch die Oberfläche."
     ],
     "germanExplanation": "Mit In-App Guidance können Administratoren Prompts (Hinweisfenster an bestimmten UI-Elementen) und mehrstufige Walkthroughs (geführte Touren über mehrere Seiten hinweg) direkt per Klick im In-App Guidance Builder erstellen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: In-App Guidance Prompts and Walkthroughs."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: In-App Guidance Prompts and Walkthroughs.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customhelp_lex_in_app_guidance.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "in-app-guidance"
   },
   {
     "id": "fnd-new-031",
@@ -12612,7 +12627,13 @@
       "App Launcher startet Endanwender-Apps."
     ],
     "germanExplanation": "Der 'Object Manager' (Objekt-Manager) im Salesforce-Setup ist der zentrale Ausgangspunkt für die Administration von Objekten, Feldern, Beziehungen, Validierungsregeln, Page Layouts und Datensatztypen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Use the Object Manager in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Use the Object Manager in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "Salesforce Help, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "object-manager-and-setup"
   },
   {
     "id": "fnd-new-032",
@@ -12701,7 +12722,13 @@
       "Web Tabs binden URLs ein."
     ],
     "germanExplanation": "Über das Stern-Symbol (Favorites) in der Kopfzeile von Lightning Experience können Benutzer jeden beliebigen Datensatz, Bericht, jedes Dashboard oder Listenansichten mit einem Klick favorisieren und organisieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create and Manage Favorites in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create and Manage Favorites in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_favorites.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "favorites"
   },
   {
     "id": "fnd-new-035",
@@ -12745,7 +12772,13 @@
       "Distraktoren: Einzelne Namen und Chatter-Follower stehen bei der Freigabe nicht zur Auswahl."
     ],
     "germanExplanation": "Beim Freigeben von Listenansichten gibt es drei Stufen: 'Only I can see this list view', 'All users can see this list view' und 'Share list view with groups of users' (öffentliche Gruppen, Rollen und Untergeordnete).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Who Sees a List View in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Who Sees a List View in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-view-sharing"
   },
   {
     "id": "fnd-new-036",
@@ -12790,7 +12823,13 @@
       "Schema Builder visualisiert Objekte."
     ],
     "germanExplanation": "Das 'Quick Find'-Suchfeld im linken Navigationsbaum des Setup-Bereichs filtert alle administrativen Menüeinträge (z. B. Users, Profiles, Session Settings, Object Manager) während des Tippens in Sekundenschnelle.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Find What You Need in Setup with Quick Find."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Find What You Need in Setup with Quick Find.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
   },
   {
     "id": "fnd-new-038",
@@ -12834,7 +12873,13 @@
       "Distraktoren: Audit Trail und Object Manager gehören zum Setup und zeigen keine zuletzt geöffneten Datensätze."
     ],
     "germanExplanation": "Zuletzt angesehene Datensätze sind über den Dropdown-Pfeil des jeweiligen Objekt-Reiters in der Navigationsleiste und sofort beim Hineinklicken in das globale Suchfeld (Recent Items) griffbereit.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Access Recent Records and Lists in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Access Recent Records and Lists in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com and Starter",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "recently-viewed"
   },
   {
     "id": "fnd-new-040",
@@ -14278,7 +14323,13 @@
       "'past' und 'upcoming' in einer Reihenfolge deuten auf eine Zeitleiste hin."
     ],
     "germanExplanation": "Die Aktivitätszeitleiste auf dem Datensatz zeigt E-Mails, Anrufe, Aufgaben und Termine in zeitlicher Ordnung.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.lex_pro_tips_activity_timeline.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "activity-timeline"
   },
   {
     "id": "fnd-new-079",
@@ -14321,7 +14372,13 @@
       "'help topics' und 'without leaving' führen zum Hilfemenü."
     ],
     "germanExplanation": "Das Fragezeichen in der Kopfzeile öffnet Hilfethemen zur aktuellen Seite.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customhelp_lexhelpmenu.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "help-menu"
   },
   {
     "id": "fnd-new-080",
@@ -14364,7 +14421,13 @@
       "'only to this user' verlangt eine persönliche Einstellung."
     ],
     "germanExplanation": "Im Profilmenü wählst du zwischen Comfy und Compact. Compact zeigt mehr Inhalt auf derselben Fläche.",
-    "source": "https://developer.salesforce.com/docs/platform/aura-platform/guide/data-service-display-density.html"
+    "source": "https://developer.salesforce.com/docs/platform/aura-platform/guide/data-service-display-density.html",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/aura-platform/guide/data-service-display-density.html",
+      "edition": "Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "display-density"
   },
   {
     "id": "fnd-new-081",
@@ -14407,7 +14470,13 @@
       "'fastest way' heißt: Mehrere Wege sind möglich, gesucht ist der kürzeste."
     ],
     "germanExplanation": "In vielen Listenansichten lassen sich Felder direkt in der Zeile bearbeiten. Voraussetzung ist das Recht zum Bearbeiten. Enthält die Liste mehrere Record Types, kann die Bearbeitung in der Zeile gesperrt sein.",
-    "source": "https://help.salesforce.com/s/articleView?id=xcloud.basics_customviews_lv_lex_considerations.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=xcloud.basics_customviews_lv_lex_considerations.htm&type=5",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.basics_customviews_lv_lex_considerations.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "inline-editing-list-views"
   },
   {
     "id": "fnd-new-082",
@@ -14493,7 +14562,13 @@
       "'its own app' und 'tabs' beziehen sich auf eine App, nicht auf eine einzelne Seite."
     ],
     "germanExplanation": "Apps bündeln Registerkarten für eine Aufgabe oder ein Team. Erstellt und bearbeitet werden sie im App Manager.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.apps_lightning_customize.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "app-manager"
   },
   {
     "id": "fnd-new-084",
@@ -14536,7 +14611,13 @@
       "'needs only Contacts' verlangt eine Einschränkung auf ein Objekt."
     ],
     "germanExplanation": "Die globale Suche durchsucht mehrere Objekte. Auf der Ergebnisseite grenzt du die Treffer auf ein Objekt ein.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.search_refine.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; All Editions except Database.com",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "search-results-filtering"
   },
   {
     "id": "fnd-new-085",
@@ -14579,7 +14660,13 @@
       "'without building a report' schließt Berichte und Dashboards aus."
     ],
     "germanExplanation": "Listenansichten in Lightning Experience können Daten direkt als Diagramm zeigen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.customviews_listview_chart_create_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-view-charts"
   },
   {
     "id": "fnd-new-086",
