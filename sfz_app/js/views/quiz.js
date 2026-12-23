@@ -557,7 +557,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
   const contentVersion = state.content.manifest.contentVersion;
-  const restored = savedExam && restoreExamEntries(savedExam, allQuizItems(), contentVersion);
+  const restored = savedExam && restoreExamEntries(savedExam, allQuizItems());
   const examQuestions = restored ? restored.entries : entries;
   if (!examQuestions.length) {
     writeDraft(EXAM_DRAFT, null);

@@ -323,3 +323,15 @@ export function createSessionChrome({ onOpenRef }) {
 
   return { statusBar, progressLabel, sessionTrack, sessionFill, update, setHidden };
 }
+
+/** Vergleicht Inhaltsversionen wie `2026-12-23.1`. Ein Entwurf ohne Version gilt als älter. */
+export function isOlderVersion(version, reference) {
+  const parts = (value) => String(value ?? "").split(/[-.]/).map(Number);
+  const own = parts(version);
+  const other = parts(reference);
+  for (let i = 0; i < Math.max(own.length, other.length); i += 1) {
+    const difference = (own[i] || 0) - (other[i] || 0);
+    if (difference) return difference < 0;
+  }
+  return false;
+}

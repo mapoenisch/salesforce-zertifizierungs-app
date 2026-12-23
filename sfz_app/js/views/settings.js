@@ -175,7 +175,7 @@ export async function render(container, ctx) {
       const confirmed = await confirmDialog(
         backup.settingsOnly
           ? (backup.skipped.progress || backup.skipped.activity
-            ? "Der Lernstand in dieser Sicherung gehört nur zu nicht mehr vorhandenen Inhalten. Übernommen werden nur die Einstellungen."
+            ? "Der Lernstand in dieser Sicherung gehört nur zu nicht mehr vorhandenen Inhalten. Übernommen werden nur Einstellungen und erledigte Praxisaufgaben."
             : "Diese Sicherung enthält nur Einstellungen.") + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
           : `Die Sicherung enthält ${backup.progress.length} Fortschrittsdatensätze und ` +
             `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand, deine Praxisaufgaben und verwirft deine Sitzungsentwürfe.` +

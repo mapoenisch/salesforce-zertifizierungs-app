@@ -86,12 +86,12 @@ export function validateContent(content) {
   }
   for (const question of content.questions) requireAnswers(question, "questions");
   for (const { id, distractorDefinitions } of content.definitions) {
-    if (!Array.isArray(distractorDefinitions) || !distractorDefinitions.length) {
+    if (!isTextList(distractorDefinitions)) {
       throw new Error(`Content-Datei „definitions“: ${id} hat keine falschen Definitionen.`);
     }
   }
   for (const { id, options, correctOption } of content.vocabulary) {
-    if (!Array.isArray(options)) throw new Error(`Content-Datei „vocabulary“: ${id} hat keine Antwortoptionen.`);
+    if (!isTextList(options)) throw new Error(`Content-Datei „vocabulary“: ${id} hat keine Antwortoptionen.`);
     if (!options.includes(correctOption)) {
       throw new Error(`Content-Datei „vocabulary“: „correctOption“ steht bei ${id} nicht in der Auswahl.`);
     }
@@ -118,6 +118,9 @@ function requireAnswers(question, name) {
     throw new Error(`Content-Datei „${name}“: ${question.id} hat keine Antwortoptionen.`);
   }
   requireFields(question.options, `${name}/${question.id}/options`, ["id", "text"]);
+  if (question.options.some(({ correct }) => typeof correct !== "boolean")) {
+    throw new Error(`Content-Datei „${name}“: „correct“ muss bei ${question.id} true oder false sein.`);
+  }
   if (!uniqueIds(question.options)) {
     throw new Error(`Content-Datei „${name}“: Doppelte Options-ID bei ${question.id}.`);
   }
@@ -128,6 +131,7 @@ function requireAnswers(question, name) {
   }
 }
 
+const isTextList = (list) => Array.isArray(list) && list.length > 0 && list.every((text) => typeof text === "string" && text.trim());
 const uniqueIds = (records) => new Set(records.map(({ id }) => id)).size === records.length;
 
 /** Der Lernstand hängt an der ID, die Auswahl am Thema: Beides muss über alle Dateien stimmen. */
