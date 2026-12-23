@@ -16391,10 +16391,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'deliver upgrades' und 'keep … code hidden' sind die Merkmale eines Managed Package."
+      "'deliver upgrades' und 'keep its Apex code hidden' sind die Merkmale eines Managed Package."
     ],
     "germanExplanation": "Kommerzielle Apps auf AgentExchange (früher AppExchange) werden als Managed Package verteilt. Unmanaged Packages eignen sich für einmalige Vorlagen.",
-    "source": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_manpkgs_dev.htm"
+    "source": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_manpkgs_dev.htm",
+    "topicKey": "agentexchange-solutions",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-dev.html",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_install"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-107",
@@ -16437,7 +16446,16 @@
       "'wireframes' und 'easy-to-use screens' sind Signalwörter für Design."
     ],
     "germanExplanation": "Salesforce Designer richten Lösungen an den Bedürfnissen der Nutzenden aus.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/ux-basics/create-ux-artifacts"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-108",
@@ -16477,10 +16495,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'Only', 'Both' und 'Neither' unterscheiden die Antworten. Prüfe jede Zertifizierung einzeln."
+      "'statement about maintenance is correct' verlangt den Vergleich der Auffrischungspflicht für beide Zertifizierungen."
     ],
     "germanExplanation": "Foundations ist eine Einstiegszertifizierung ohne vorgeschriebene Auffrischung. Bei Administrator kann sie ablaufen, wenn du Module versäumst.",
-    "source": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1"
+    "source": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
+    "topicKey": "salesforce-certifications",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-109",
@@ -16523,7 +16547,16 @@
       "'point-and-click' und 'before it writes Apex' beschreiben das Prinzip Clicks, not Code."
     ],
     "germanExplanation": "Deklarative Anpassungen sind meist schneller erstellt und leichter zu pflegen als eigener Code.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "platform-customization",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-110",
@@ -16566,7 +16599,16 @@
       "'Log in to' zeigt, dass es um eine Umgebung geht."
     ],
     "germanExplanation": "'Org' ist die Kurzform von 'organization' und meint die eigene, abgegrenzte Salesforce-Umgebung.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "crm-basics",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-111",
@@ -16609,7 +16651,13 @@
       "'responsible use' fragt nach Kontrolle und Vertrauen, nicht nach Tempo."
     ],
     "germanExplanation": "KI-Entwürfe können Fehler enthalten. Eine Prüfung durch Menschen gehört deshalb zum verantwortungsvollen Einsatz.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "agentforce-trust-layer",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/secure-use-of-generative-artificial-intelligence-in-the-workplace/use-human-in-the-loop-practices-in-your-business",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-112",
@@ -16652,7 +16700,13 @@
       "'stay with the company' fragt nach Aufgaben des Kunden, nicht des Anbieters."
     ],
     "germanExplanation": "Salesforce betreibt die Plattform. Der Kunde entscheidet über Zugriffe und pflegt seine Daten.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-trust",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/security_basics/security_basics_features",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-113",
@@ -16695,13 +16749,22 @@
       "'campaigns' und 'target groups' gehören zum Marketing."
     ],
     "germanExplanation": "Salesforce bietet Berufswege für viele Bereiche. Marketer arbeiten zum Beispiel mit Agentforce Marketing (früher Marketing Cloud).",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-114",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -16738,7 +16801,13 @@
       "'login page for sandboxes' grenzt sie von der Anmeldung bei Production ab."
     ],
     "germanExplanation": "Production nutzt standardmäßig login.salesforce.com, eine Sandbox test.salesforce.com. Viele Unternehmen haben zusätzlich eine eigene Anmeldeadresse.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Log In to Your Sandbox."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Log In to Your Sandbox.",
+    "topicKey": "sandbox-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.data_sandbox_create.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-115",
@@ -16781,7 +16850,13 @@
       "'official product documentation' verlangt eine offizielle Quelle."
     ],
     "germanExplanation": "Salesforce Help erklärt Funktionen, Voraussetzungen und Grenzen. Trailhead ist dagegen auf das Lernen ausgerichtet.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-documentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/?language=en_US",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-116",
@@ -16824,7 +16899,13 @@
       "'banking, insurance, and wealth management' nennt die Branche direkt."
     ],
     "germanExplanation": "Salesforce bietet Produkte für einzelne Branchen an. Für Finanzdienstleister ist es Agentforce Financial Services (früher Financial Services Cloud).",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/financial-services-cloud-basics/explore-financial-services-cloud-sectors",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-117",
@@ -16868,7 +16949,16 @@
       "'reduce the risk' schließt Schritte aus, die Daten oder Zugriffe gefährden."
     ],
     "germanExplanation": "Vor der Installation prüfst du Anforderungen und Edition und testest die App in einer Sandbox.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "agentexchange-solutions",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_listings",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_install"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-118",

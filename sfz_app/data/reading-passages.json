@@ -658,7 +658,16 @@
       "'well-known, free, official path to build the right skills' beschreibt direkt Trailhead."
     ],
     "germanExplanation": "Trailhead ist der zentrale, kostenlose Einstiegspunkt, um sich ohne Programmierkenntnisse auf eine Rolle wie Administrator vorzubereiten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "topicKey": "trailhead-learning",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/career-path"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-002",
@@ -874,10 +883,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'mainly through clicks, without writing code' ist das entscheidende Signal für 'Administrator' statt 'Developer'."
+      "'mainly through clicks, without writing code' ist das entscheidende Signal für die deklarative Admin-Rolle statt der Code-Entwicklung."
     ],
     "germanExplanation": "Administratoren konfigurieren Salesforce deklarativ ('clicks not code'), Developer erweitern die Plattform zusätzlich mit Code wie Apex.",
-    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')"
+    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-006",
@@ -1502,10 +1520,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'free, self-paced online courses with... badges and points' beschreibt exakt Trailhead."
+      "'free, self-paced online courses with hands-on practice' sowie 'badges, and points' beschreiben exakt Trailhead."
     ],
     "germanExplanation": "Trailhead ist Salesforces kostenlose Lernplattform mit Modulen, praktischen Aufgaben und einem Belohnungssystem aus Badges und Punkten.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "topicKey": "trailhead-learning",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/help?article=Trailhead-Profile-Overview"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-010",
@@ -3871,7 +3898,13 @@
       "'instead of writing new code' schließt Eigenentwicklung als bevorzugte Option aus."
     ],
     "germanExplanation": "AgentExchange (früher AppExchange) ist Salesforces Marktplatz für vorgefertigte Apps und Integrationen, mit denen sich Anforderungen oft schneller lösen lassen als durch komplette Eigenentwicklung.",
-    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')"
+    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
+    "topicKey": "agentexchange-solutions",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange-solutions/discover-appexchange-solutions",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-014",
@@ -3921,7 +3954,16 @@
       "'before these updates reach the live environment' verweist auf das Testen in einer Sandbox vor der Produktivumgebung."
     ],
     "germanExplanation": "Salesforce liefert mehrmals jährlich planmäßige Releases aus; Administratoren lesen die Release Notes und testen Neuerungen vorab in einer Sandbox, bevor sie produktiv wirken.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "topicKey": "releases-and-editions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000391927&language=en_US&type=1",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/nonprofit-success-pack-maintenance/set-up-a-sandbox-in-your-salesforce-org"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-015",
@@ -3971,7 +4013,16 @@
       "'known, wider issue affecting many Salesforce customers' verweist auf die öffentliche Statusseite trust.salesforce.com."
     ],
     "germanExplanation": "trust.salesforce.com zeigt in Echtzeit den Systemstatus, aktuelle Störungen und geplante Wartungsfenster und hilft, unternehmensweite Plattformausfälle von individuellen Problemen zu unterscheiden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "topicKey": "salesforce-trust",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.trust_status_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic (not available in all orgs), All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-016",
@@ -4021,7 +4072,16 @@
       "'separate from the tools the sales team uses' grenzt bewusst von Agentforce Sales (früher Sales Cloud) ab."
     ],
     "germanExplanation": "Salesforce bietet mehrere spezialisierte Clouds innerhalb derselben Plattform; Agentforce Service (früher Service Cloud) ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-017",
@@ -4070,7 +4130,13 @@
       "'ask questions whenever they get stuck' und 'meet other Trailblazers in their own city' verweisen auf die Trailblazer Community mit lokalen User Groups."
     ],
     "germanExplanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über Foren, Events und lokale User Groups zum gegenseitigen Lernen und Netzwerken.",
-    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')"
+    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
+    "topicKey": "trailblazer-community",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/trailblazercommunity",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-018",
@@ -4119,7 +4185,13 @@
       "'has never written a line of code' und 'entirely by using point-and-click tools' sind Signale für ein Low-Code/No-Code-Plattformkonzept."
     ],
     "germanExplanation": "Salesforce ist als Low-Code-Plattform konzipiert, sodass auch fachfremde Nutzer ohne Programmierkenntnisse eigene, einfache Lösungen wie Genehmigungsprozesse deklarativ umsetzen können.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "topicKey": "platform-customization",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-019",
@@ -4165,10 +4237,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'formal, official proof... that employers will recognize and trust' verweist auf eine offizielle Salesforce-Zertifizierung, nicht nur auf Trailhead-Abzeichen."
+      "'formal, official proof of her Salesforce skills that employers will recognize and trust' verweist auf eine offizielle Salesforce-Zertifizierung, nicht nur auf Trailhead-Abzeichen."
     ],
     "germanExplanation": "Salesforce-Zertifizierungen sind das offiziell anerkannte Nachweisformat für geprüfte Fähigkeiten und werden von Arbeitgebern als verlässliches Qualifikationsmerkmal genutzt.",
-    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')"
+    "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
+    "topicKey": "salesforce-certifications",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-020",
@@ -6027,7 +6108,17 @@
       "packaged extension"
     ],
     "germanExplanation": "Agentforce Sales (früher Sales Cloud) deckt Deals ab, Agentforce Service (früher Service Cloud) die Fallbearbeitung. Trailhead bietet Praxisübungen; die Zertifikatsprüfung bestätigt Nachweise. Der Salesforce-Marktplatz listet installierbare Erweiterungen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/",
+        "https://trailhead.salesforce.com/content/learn/modules/appexchange-solutions/discover-appexchange-solutions"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-fnd-exp-f2",
