@@ -79,10 +79,19 @@ export function validateContent(content) {
       throw new Error(`Content-Datei „readingPassages“: ${passage.id} hat keine Teilfragen.`);
     }
     requireFields(passage.questions, `readingPassages/${passage.id}/questions`, ["id", "text", "options"]);
+    if (!uniqueIds(passage.questions)) {
+      throw new Error(`Content-Datei „readingPassages“: Doppelte Teilfragen-ID bei ${passage.id}.`);
+    }
     for (const question of passage.questions) requireAnswers(question, "readingPassages");
   }
   for (const question of content.questions) requireAnswers(question, "questions");
+  for (const { id, distractorDefinitions } of content.definitions) {
+    if (!Array.isArray(distractorDefinitions) || !distractorDefinitions.length) {
+      throw new Error(`Content-Datei „definitions“: ${id} hat keine falschen Definitionen.`);
+    }
+  }
   for (const { id, options, correctOption } of content.vocabulary) {
+    if (!Array.isArray(options)) throw new Error(`Content-Datei „vocabulary“: ${id} hat keine Antwortoptionen.`);
     if (!options.includes(correctOption)) {
       throw new Error(`Content-Datei „vocabulary“: „correctOption“ steht bei ${id} nicht in der Auswahl.`);
     }
@@ -109,10 +118,17 @@ function requireAnswers(question, name) {
     throw new Error(`Content-Datei „${name}“: ${question.id} hat keine Antwortoptionen.`);
   }
   requireFields(question.options, `${name}/${question.id}/options`, ["id", "text"]);
-  if (!question.options.some((option) => option.correct)) {
-    throw new Error(`Content-Datei „${name}“: ${question.id} hat keine richtige Antwort.`);
+  if (!uniqueIds(question.options)) {
+    throw new Error(`Content-Datei „${name}“: Doppelte Options-ID bei ${question.id}.`);
+  }
+  const correct = question.options.filter((option) => option.correct).length;
+  if (!correct) throw new Error(`Content-Datei „${name}“: ${question.id} hat keine richtige Antwort.`);
+  if (question.type === "single-choice" && correct > 1) {
+    throw new Error(`Content-Datei „${name}“: ${question.id} braucht genau eine richtige Antwort.`);
   }
 }
+
+const uniqueIds = (records) => new Set(records.map(({ id }) => id)).size === records.length;
 
 /** Der Lernstand hängt an der ID, die Auswahl am Thema: Beides muss über alle Dateien stimmen. */
 function requireUniqueIdsAndDomains(content) {

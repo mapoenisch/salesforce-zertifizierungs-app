@@ -74,6 +74,29 @@ export function expandExamItems(pool) {
 }
 
 /**
+ * Stellt die Fragen eines gespeicherten Prüfungsentwurfs wieder her. Fragen, die seit dem Start
+ * entfernt wurden oder eine andere Lösung haben, entfallen und zählen nicht zum Ergebnis.
+ * Die gespeicherten Antworten passen bei ihnen nicht mehr zu den Optionen.
+ */
+export function restoreExamEntries(saved, items, contentVersion) {
+  const byKey = new Map();
+  for (const entry of expandExamItems(items.filter(isExamEligible))) {
+    byKey.set(entry.key, entry);
+    // Alte Entwürfe speicherten Passagenteilfragen über den Array-Index (`passage#0`).
+    if (entry.legacyKey !== entry.key) byKey.set(entry.legacyKey, entry);
+  }
+  const updated = saved.contentVersion !== contentVersion;
+  const restored = saved.examKeys.map((key) => {
+    const entry = byKey.get(key);
+    return updated && entry?.item.content.keyChangedIn ? undefined : entry;
+  });
+  const entries = restored.filter(Boolean);
+  const position = Number.isInteger(saved.current) ? Math.max(0, saved.current) : 0;
+  const kept = restored.slice(0, position).filter(Boolean).length;
+  return { entries, removed: restored.length - entries.length, current: Math.max(0, Math.min(entries.length - 1, kept)) };
+}
+
+/**
  * Verteilt die Plätze nach Exam-Gewicht. Die Zähleinheit ist die einzelne sichtbare Frage,
  * nicht die übergeordnete Passage: Acht dreiteilige Passagen ergeben 24 Fragen, von denen
  * genau `limit` ausgewählt werden.

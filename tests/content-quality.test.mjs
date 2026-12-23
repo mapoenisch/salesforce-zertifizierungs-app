@@ -71,7 +71,17 @@ const broken = [
   ["Lesefrage ohne richtige Antwort", (c) => {
     c.readingPassages[0].questions[0].options.forEach((o) => { o.correct = false; });
   }, /readingPassages.*richtige Antwort/],
-  ["Vokabellösung fehlt in der Auswahl", (c) => { c.vocabulary[0].correctOption = "Nicht dabei"; }, /vocabulary.*correctOption/]
+  ["Vokabellösung fehlt in der Auswahl", (c) => { c.vocabulary[0].correctOption = "Nicht dabei"; }, /vocabulary.*correctOption/],
+  ["Vokabelauswahl ist keine Liste", (c) => { c.vocabulary[0].options = { a: "x" }; }, /vocabulary.*Antwortoptionen/],
+  ["leere falsche Definitionen", (c) => { c.definitions[0].distractorDefinitions = []; }, /definitions.*falschen Definitionen/],
+  ["doppelte Options-ID", (c) => { c.questions[0].options[1].id = c.questions[0].options[0].id; }, /questions.*Options-ID/],
+  ["doppelte Teilfragen-ID", (c) => {
+    const { questions } = c.readingPassages[0];
+    questions.push(structuredClone(questions[0]));
+  }, /readingPassages.*Teilfragen-ID/],
+  ["zwei richtige Antworten bei Einfachauswahl", (c) => {
+    c.questions.find((q) => q.type === "single-choice").options.forEach((o) => { o.correct = true; });
+  }, /questions.*genau eine/]
 ];
 for (const [name, damage, message] of broken) {
   test(`Ladeprüfung meldet: ${name}`, () => {
