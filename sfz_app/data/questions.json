@@ -1201,13 +1201,19 @@
       "'company record and the individual people who work there' beschreibt exakt Account und Contact."
     ],
     "germanExplanation": "Account und Contact sind die Kernobjekte für Firma und zugehörige Personen im Salesforce-Datenmodell.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "account-and-contact"
   },
   {
     "id": "q-fnd-008",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -1241,10 +1247,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'should see... but not... other teams' beschreibt direkt Data Visibility."
+      "'should see records owned by their team' und 'not records owned by other teams' verweisen direkt auf Data Visibility."
     ],
     "germanExplanation": "Data Visibility bestimmt anhand von Sharing-Mechanismen, welche Datensätze ein Nutzer sehen darf.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "data-visibility"
   },
   {
     "id": "q-fnd-009",
@@ -1287,7 +1299,13 @@
       "'entering the same customer twice' ist das Signal für Duplicate/Matching Rules zur Datenintegrität."
     ],
     "germanExplanation": "Duplicate Rules in Kombination mit Matching Rules sind das Standardwerkzeug gegen doppelte Datensätze.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "duplicate-rules"
   },
   {
     "id": "q-fnd-010",
@@ -1563,7 +1581,13 @@
       "'companies it sells to' und 'individual people working at those companies' beschreiben exakt Account und Contact."
     ],
     "germanExplanation": "Account und Contact sind die zentralen Standardobjekte für Unternehmen und die dort arbeitenden Personen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "account-and-contact"
   },
   {
     "id": "q-adm-021",
@@ -2595,7 +2619,7 @@
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A trade show visitor gives their business card to a Universal Containers rep. They have shown interest but have not been qualified as a real sales opportunity yet, and no company or person record exists for them in Salesforce. What should the rep create?",
-    "questionTextDe": "Ein Besucher auf einer Fachmesse gibt einem Mitarbeiter von Universal Containers seine Visitenkarte. Er hat Interesse gezeigt, wurde aber noch nicht als echtes Verkaufsargument qualifiziert, und es existieren weder Firmen- noch Personen-Datensätze für ihn in Salesforce. Was sollte der Mitarbeiter anlegen?",
+    "questionTextDe": "Ein Besucher auf einer Fachmesse gibt einem Mitarbeiter von Universal Containers seine Visitenkarte. Er hat Interesse gezeigt, wurde aber noch nicht als echte Verkaufschance qualifiziert, und es existieren weder Firmen- noch Personen-Datensätze für ihn in Salesforce. Was sollte der Mitarbeiter anlegen?",
     "type": "single-choice",
     "options": [
       {
@@ -2624,10 +2648,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'shown interest but have not been qualified... yet' ist das klare Signal für Lead."
+      "'shown interest' und 'have not been qualified as a real sales opportunity yet' sind die klaren Signale für einen Lead."
     ],
     "germanExplanation": "Ein Lead ist der richtige Einstiegspunkt für noch nicht qualifizierte, neue Kontakte.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_def.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "leads"
   },
   {
     "id": "q-fnd-022",
@@ -7740,14 +7770,23 @@
         "id": "d",
         "text": "Campaign Member",
         "correct": false,
-        "explanation": "Eine Campaign ist eine Marketingaktivität, kein einzelnes Verkaufsgeschäft."
+        "explanation": "Ein Campaign Member verknüpft einen Lead oder Contact mit einer Marketingkampagne, nicht mit einem Verkaufsgeschäft."
       }
     ],
     "signalWordAnalysis": [
       "'estimated value, sales stage, and expected close date' sind die typischen Felder eines Opportunity-Datensatzes."
     ],
     "germanExplanation": "Opportunity ist das Standardobjekt für konkrete, laufende Verkaufschancen mit Wert, Phase und Abschlussdatum.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.opportunities.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.opp_fields.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "opportunities"
   },
   {
     "id": "q-fnd-053",
@@ -7787,10 +7826,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'track the issue until it's resolved' ist das klare Signal für ein Case."
+      "'track the issue until it's resolved' ist das klare Signal für einen Case."
     ],
     "germanExplanation": "Case ist das Standardobjekt für Support-Anfragen bestehender Kunden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.cases_intro.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "cases"
   },
   {
     "id": "q-fnd-054",
@@ -7833,7 +7878,13 @@
       "'five different people who all work at that company' zeigt eine 1-zu-viele-Beziehung von Account zu Contact."
     ],
     "germanExplanation": "Ein Account kann mit mehreren Contacts verknüpft sein, das ist eine 1-zu-viele-Beziehung.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "account-and-contact"
   },
   {
     "id": "q-fnd-055",
@@ -7876,13 +7927,22 @@
       "'three separate deals in progress' verweist auf mehrere Opportunity-Datensätze, die zu einem Account gehören."
     ],
     "germanExplanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, je nach Anzahl laufender Geschäfte.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.opportunities.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.opp_fields.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "opportunities"
   },
   {
     "id": "q-fnd-056",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -7919,7 +7979,13 @@
       "'details that don't fit any existing Salesforce object' schließt Standardobjekte aus und verweist auf ein Custom Object."
     ],
     "germanExplanation": "Wenn kein Standardobjekt passt, ist ein Custom Object die richtige Lösung, um unternehmensspezifische Daten abzubilden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "custom-objects"
   },
   {
     "id": "q-fnd-057",
@@ -7979,7 +8045,7 @@
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A support case needs to clearly show exactly which individual customer reported the problem, not just which company they work for. Which field/relationship on the Case makes this possible?",
-    "questionTextDe": "Ein Support-Case muss klar zeigen, welcher einzelne Kunde das Problem gemeldet hat – nicht nur bei welcher Firma er arbeitet. Welches Feld/die welche Beziehung auf dem Case ermöglicht dies?",
+    "questionTextDe": "Ein Support-Case muss klar zeigen, welcher einzelne Kunde das Problem gemeldet hat – nicht nur bei welcher Firma er arbeitet. Welches Feld beziehungsweise welche Beziehung auf dem Case ermöglicht dies?",
     "type": "single-choice",
     "options": [
       {
@@ -8011,7 +8077,16 @@
       "'exactly which individual customer' verweist auf die Contact-Ebene statt auf die Firmenebene (Account)."
     ],
     "germanExplanation": "Case-Datensätze verweisen typischerweise per Lookup auf den konkreten Contact, der das Problem gemeldet hat.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.cases_fields.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_case.htm"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "case-account-contact-model"
   },
   {
     "id": "q-fnd-059",
@@ -8051,10 +8126,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'not able to see... even though both work at the same company' verweist auf Sichtbarkeitssteuerung, nicht auf Datenqualität."
+      "'not able to see Opportunities that belong to a colleague on a different team' und 'even though both work at the same company' verweisen auf Sichtbarkeitssteuerung, nicht auf Datenqualität."
     ],
     "germanExplanation": "Data Visibility bestimmt, welche Datensätze ein Nutzer basierend auf Sharing-Einstellungen und Rollen sehen darf.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "data-visibility"
   },
   {
     "id": "q-fnd-060",
@@ -8097,7 +8181,13 @@
       "'one specific piece of information' beschreibt exakt die Definition eines Feldes."
     ],
     "germanExplanation": "Ein Field (Feld) ist eine einzelne Dateneigenschaft eines Datensatzes, z. B. die E-Mail-Adresse eines Contacts.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "schema-and-data-model"
   },
   {
     "id": "q-fnd-061",
@@ -8140,7 +8230,13 @@
       "'one single entry' ist die direkte Definition eines Records."
     ],
     "germanExplanation": "Ein Record ist eine einzelne, konkrete Dateninstanz innerhalb eines Objekts, z. B. ein bestimmter Contact.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "schema-and-data-model"
   },
   {
     "id": "q-fnd-062",
@@ -8180,11 +8276,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
+      "'Which two' markiert eine Multiple-Select-Frage.",
       "'come built into Salesforce by default' schließt unternehmensspezifische, selbst angelegte Objekte aus."
     ],
     "germanExplanation": "Account und Opportunity sind Standardobjekte, die bereits ab Werk existieren, im Gegensatz zu unternehmensspezifischen Custom Objects.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "schema-and-data-model"
   },
   {
     "id": "q-fnd-063",
@@ -8224,11 +8326,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
-      "'stop bad data from entering... in the first place' verweist auf präventive Datenqualitätswerkzeuge statt reine Auswertungswerkzeuge wie Reports/Dashboards."
+      "'Which two' markiert eine Multiple-Select-Frage.",
+      "'stop bad data from entering Salesforce in the first place' verweist auf präventive Datenqualitätswerkzeuge statt reine Auswertungswerkzeuge wie Reports/Dashboards."
     ],
     "germanExplanation": "Validation Rules und Duplicate Rules sind die zentralen Werkzeuge zur Sicherstellung der Datenintegrität, im Gegensatz zu Reports/Dashboards, die nur Daten auswerten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "validation-rules"
   },
   {
     "id": "q-fnd-064",
@@ -12973,7 +13084,16 @@
       "start and end"
     ],
     "germanExplanation": "Events stehen für Termine mit festem Zeitfenster. Tasks bilden zu erledigende Arbeit ab.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.events_and_calendars.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.event_fields_lex.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, All Editions except Personal and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "activities-tasks-and-events"
   },
   {
     "id": "fnd-new-041",
@@ -13013,17 +13133,23 @@
       }
     ],
     "signalWordAnalysis": [
-      "yes/no",
-      "calendar day"
+      "'whether a customer opted in' verweist auf ein boolesches Checkbox-Feld.",
+      "'calendar day' und 'time of day is not needed' verweisen auf Date statt Date/Time."
     ],
     "germanExplanation": "Checkbox speichert einen booleschen Wert. Date speichert den Tag ohne Uhrzeit.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "custom-field-types"
   },
   {
     "id": "fnd-new-042",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -13057,18 +13183,26 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"calculate and display values dynamically\", \"strictly read-only for end users\". Distraktoren: Auto-Number vergibt sequentielle IDs",
-      "Picklists sind Auswahllisten",
-      "Encrypted Text verschlüsselt statische Eingaben."
+      "Signalbegriffe: \"calculate and display values dynamically\" und \"strictly read-only for end users\" verweisen auf ein Formula Field.",
+      "Distraktoren: Auto-Number vergibt fortlaufende Nummern, Picklists sind Auswahllisten, Encrypted Text verschlüsselt Eingaben."
     ],
     "germanExplanation": "Formelfelder (Formula Fields) sind schreibgeschützte Felder, deren Wert bei jedem Aufruf dynamisch zur Laufzeit anhand einer Formel (z. B. IF(Score__c > 80, \"PASSED\", \"FAILED\")) berechnet wird.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Calculate Field Values with Formulas."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Calculate Field Values with Formulas.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "formula-fields"
   },
   {
     "id": "fnd-new-043",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -13102,18 +13236,23 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"interactive entity-relationship diagram (ERD) canvas\", \"design and modify schema entities\". Distraktoren: Process Builder ist für Workflows (deprecated)",
-      "Object Importer lädt Tabellen",
-      "Data Export erstellt wöchentliche Backups."
+      "Signalbegriffe: \"interactive entity-relationship diagram (ERD) canvas\" und \"design and modify schema entities\" beschreiben den Schema Builder.",
+      "Distraktoren: Process Builder diente der Automatisierung, Importer und Data Export bearbeiten kein Datenmodell-Diagramm."
     ],
     "germanExplanation": "Der Schema Builder ist das grafische Modellierungswerkzeug in Salesforce Setup, das alle Standard- und Custom-Objekte samt ihren Beziehungen in einem ERD visualisiert und das Erstellen von Objekten und Feldern per Drag & Drop erlaubt.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design and View Your Data Model in Schema Builder."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design and View Your Data Model in Schema Builder.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "schema-and-data-model"
   },
   {
     "id": "fnd-new-044",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -13147,17 +13286,26 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"required when defining a custom Validation Rule\". Distraktoren: Apex Testklassen gelten für Apex-Entwicklung",
-      "Data Cleanup bereinigt Altdaten, erzwingt aber keine UI-Eingaben."
+      "Signalbegriffe: \"required when defining a custom Validation Rule\" fragt nach den Pflichtbestandteilen.",
+      "Distraktoren: Apex-Testabdeckung gilt für Code und Data Cleanup bereinigt nachträglich."
     ],
-    "germanExplanation": "Eine Validierungsregel besteht immer aus einer Fehlerformel (Error Condition Formula), die bei Vorliegen eines ungültigen Zustands TRUE zurückgibt, und einer Fehlermeldung, die am oberen Seitenrand oder direkt am fehlerhaften Feld ausgegeben wird.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Validation Rules and Formulas."
+    "germanExplanation": "Eine Validierungsregel besteht immer aus einer Fehlerformel (Error Condition Formula), die bei einem ungültigen Zustand TRUE zurückgibt, und einer Fehlermeldung mit Anzeigeort (Top of Page oder bestimmtes Feld; in Lightning Experience erscheint Top of Page am Seitenende).",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Validation Rules and Formulas.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_defining_field_validation_rules.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.fields_validation_rules_fields.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "validation-rules"
   },
   {
     "id": "fnd-new-045",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -13191,10 +13339,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'values of one picklist field to be dynamically filtered based on the selection in a preceding field'. Distraktoren: Global Value Sets teilen Werte über Objekte hinweg, Restricted Picklists verhindern nicht definierte Werte über die API."
+      "Signalbegriffe: 'values of one picklist field to be dynamically filtered based on the selection in a preceding field' beschreibt Controlling and Dependent Picklists."
     ],
     "germanExplanation": "Bei abhängigen Auswahllisten (Dependent Picklists) steuert ein übergeordnetes Steuerungsfeld (Controlling Field: z. B. Country oder eine Checkbox), welche Optionen im abhängigen Feld (Dependent Picklist: z. B. State) zur Auswahl stehen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Dependent Picklists."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Dependent Picklists.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dependent-picklists"
   },
   {
     "id": "fnd-new-047",
@@ -13238,7 +13392,13 @@
       "'whole-number quantity' beschreibt das Zahlenfeld."
     ],
     "germanExplanation": "Eine Auswahl beschränkt Gründe auf einheitliche Werte. Ein Zahlenfeld mit null Dezimalstellen erfasst Stückzahlen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "custom-field-types"
   },
   {
     "id": "fnd-new-048",
