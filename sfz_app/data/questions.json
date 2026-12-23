@@ -9453,7 +9453,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A compliance officer requests automated weekly backups of all Salesforce org data, including attachments and Chatter files, stored securely outside Salesforce. Which two statements accurately describe the capabilities and constraints of the native Data Export Service? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben die Funktionen und Einschränkungen des nativen Data Export Service korrekt? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Compliance-Beauftragter verlangt automatische wöchentliche Backups aller Salesforce-Daten der Org, einschließlich Anhängen und Chatter-Dateien, sicher außerhalb von Salesforce gespeichert. Welche zwei Aussagen beschreiben die Möglichkeiten und Grenzen des nativen Data Export Service korrekt? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -9486,7 +9486,13 @@
       "wöchentliche Exporte sind nicht in allen Editionen (z. B. nicht Professional/Developer) verfügbar."
     ],
     "germanExplanation": "Der Data Export Service erzeugt CSV-Dateien in ZIP-Archiven und bietet die Option, Anhänge, Dokumente und Bilder einzuschließen. Die Dateien müssen jedoch innerhalb von 48 Stunden heruntergeladen werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Export Backup Data from Salesforce."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Export Backup Data from Salesforce.",
+    "topicKey": "data-export-service",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_exportdata.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Weekly export: Enterprise, Performance, and Unlimited Editions, Monthly export: All editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-009",
@@ -9497,7 +9503,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "When a user attempts to delete a custom lookup record, Salesforce blocks the deletion with an error message because child records still reference it. Which Lookup relationship deletion option is currently configured on that field?",
-    "questionTextDe": "Welche Löschoption für Lookup-Beziehungen ist derzeit für dieses Feld konfiguriert?",
+    "questionTextDe": "Wenn ein Benutzer einen benutzerdefinierten Lookup-Datensatz löschen will, blockiert Salesforce das Löschen mit einer Fehlermeldung, weil noch untergeordnete Datensätze darauf verweisen. Welche Löschoption für Lookup-Beziehungen ist derzeit für dieses Feld konfiguriert?",
     "type": "single-choice",
     "options": [
       {
@@ -9530,7 +9536,13 @@
       "Cascade Delete ist für Standard-Lookups nicht standardmäßig aktiv."
     ],
     "germanExplanation": "Bei Lookup-Beziehungen verhindert die Option 'Don't allow deletion of the lookup record that's part of a lookup relationship' das Löschen des übergeordneten Datensatzes, solange noch verknüpfte Kind-Datensätze existieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Object Relationships Overview & Lookup Options."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Object Relationships Overview & Lookup Options.",
+    "topicKey": "lookup-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-010",
@@ -9541,7 +9553,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales operations specialist wants to group Opportunity records in a report into 'Small (<25k)', 'Mid-Market (25k-100k)', and 'Enterprise (>100k)' tiers without creating a new custom formula field on the Opportunity object. Which report builder feature should be used?",
-    "questionTextDe": "Welche Funktion im Report Builder sollte verwendet werden?",
+    "questionTextDe": "Ein Spezialist für Vertriebsoperationen möchte Opportunity-Datensätze in einem Bericht in die Stufen 'Small (<25k)', 'Mid-Market (25k-100k)' und 'Enterprise (>100k)' gruppieren, ohne ein neues benutzerdefiniertes Formelfeld am Opportunity-Objekt anzulegen. Welche Funktion im Report Builder sollte verwendet werden?",
     "type": "single-choice",
     "options": [
       {
@@ -9570,10 +9582,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"group Opportunity records in a report into ... tiers without creating a new custom formula field\". Distraktoren: Conditional Highlighting färbt nur Zellen ein."
+      "'group Opportunity records in a report' und 'without creating a new custom formula field' verweisen auf eine Bucket Column; Conditional Highlighting färbt nur Zellen ein."
     ],
     "germanExplanation": "Mit einer Bucket Column lassen sich numerische Felder, Picklisten oder Textfelder direkt im Report Builder in benutzerdefinierte Kategorien einteilen, ohne das Datenmodell zu erweitern.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Categorize Data with Bucket Columns."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Categorize Data with Bucket Columns.",
+    "topicKey": "report-bucketing",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-011",
@@ -9584,7 +9602,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to import 35,000 new Lead records from a trade show CSV file and assign them using active Lead Assignment Rules while preventing duplicate Leads. Which two capabilities make the Data Import Wizard suitable for this task? (Choose two.)",
-    "questionTextDe": "Welche zwei Funktionen machen den Data Import Wizard für diese Aufgabe geeignet? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator muss 35.000 neue Lead-Datensätze aus einer CSV-Datei einer Messe importieren, sie über aktive Lead-Zuweisungsregeln zuweisen und dabei doppelte Leads verhindern. Welche zwei Fähigkeiten machen den Data Import Wizard für diese Aufgabe geeignet? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -9601,7 +9619,7 @@
       },
       {
         "id": "c",
-        "text": "It allows triggering Lead Assignment Rules directly during the import setup",
+        "text": "It runs active Lead Assignment Rules on the imported leads",
         "correct": true,
         "explanation": "Die Zuweisungsregel lässt sich beim Import direkt auswählen."
       },
@@ -9616,7 +9634,16 @@
       "Signalbegriffe: \"35,000 new Lead records\", \"assign them using active Lead Assignment Rules\". Distraktoren: Data Import Wizard hat keine SFTP-Zeitplanung und unterstützt weder Opportunities noch Cases."
     ],
     "germanExplanation": "Der Data Import Wizard verarbeitet bis zu 50.000 Datensätze pro Durchlauf, unterstützt Leads, Accounts, Contacts, Solutions, Campaign Members und Custom Objects und erlaubt die direkte Aktivierung von Assignment Rules.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data Import Wizard Limits & Capabilities."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data Import Wizard Limits & Capabilities.",
+    "topicKey": "data-import-wizard",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, All Editions except Database.com",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.customize_leadrules.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-012",
@@ -9627,7 +9654,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The service director wants the Friday case backlog written to historical records even if source Cases change later. Which feature meets the requirement?",
-    "questionTextDe": "Die Serviceleitung möchte den Freitagsbestand an offenen Fällen als historische Datensätze festhalten. Welche Funktion passt?",
+    "questionTextDe": "Die Serviceleitung möchte den Freitagsbestand an offenen Fällen als historische Datensätze festhalten, auch wenn sich die Quell-Cases später ändern. Welche Funktion passt?",
     "type": "single-choice",
     "options": [
       {
@@ -9656,11 +9683,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "historical records",
-      "source changes"
+      "'historical records' und 'source Cases change later' verweisen auf Reporting Snapshots."
     ],
     "germanExplanation": "Reporting Snapshots schreiben Berichtswerte nach Zeitplan in ein Zielobjekt.",
-    "source": "https://help.salesforce.com/s/articleView?id=data_about_analytic_snap.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=analytics.data_about_analytic_snap.htm&language=en_US&type=5",
+    "topicKey": "reporting-snapshots",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.data_about_analytic_snap.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-013",
@@ -9671,7 +9703,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales manager complains that a validation rule formula `ISBLANK(Phone)` on Contact fails to prevent users from saving records when a space character is entered in the Phone field. How should the administrator update the validation rule formula to catch whitespace-only entries?",
-    "questionTextDe": "Wie sollte der Administrator die Formel der Validation Rule anpassen, um auch reine Leerzeichen-Eingaben abzufangen?",
+    "questionTextDe": "Ein Vertriebsleiter beklagt, dass die Validation-Rule-Formel `ISBLANK(Phone)` am Contact das Speichern nicht verhindert, wenn im Feld Phone ein Leerzeichen eingegeben wird. Wie sollte der Administrator die Formel anpassen, um auch Eingaben aus reinen Leerzeichen abzufangen?",
     "type": "single-choice",
     "options": [
       {
@@ -9700,11 +9732,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"ISBLANK(Phone) fails\", \"when a space character is entered\". Distraktoren: ISNULL ist veraltet",
-      "LEN ohne TRIM zählt Leerzeichen mit."
+      "'fails to prevent users from saving records' und 'when a space character is entered' verweisen auf TRIM in Kombination mit ISBLANK; ISNULL ist laut Doku in neuen Formeln nicht mehr zu verwenden."
     ],
     "germanExplanation": "TRIM() entfernt führende und nachfolgende Leerzeichen aus einem Textstring. In Kombination mit ISBLANK(TRIM(Phone)) wird ein Feld mit nur Leerzeichen zuverlässig als leer erkannt.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Formula Operators and Functions (TRIM, ISBLANK)."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Formula Operators and Functions (TRIM, ISBLANK).",
+    "topicKey": "validation-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_functions.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-014",
@@ -9715,7 +9752,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator deleted a custom field on the Account object by mistake and realizes two days later that critical historical data needs to be recovered. What happens when the administrator undeletes the custom field within the 15-day retention window?",
-    "questionTextDe": "Was passiert, wenn der Administrator das benutzerdefinierte Feld innerhalb der 15-tägigen Aufbewahrungsfrist wiederherstellt?",
+    "questionTextDe": "Ein Administrator hat versehentlich ein benutzerdefiniertes Feld am Account-Objekt gelöscht und bemerkt zwei Tage später, dass wichtige historische Daten wiederhergestellt werden müssen. Was geschieht, wenn der Administrator das Feld innerhalb der 15-tägigen Aufbewahrungsfrist wiederherstellt?",
     "type": "single-choice",
     "options": [
       {
@@ -9744,10 +9781,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"deleted a custom field\", \"undeletes ... within the 15-day retention window\"."
+      "'deleted a custom field' und 'within the 15-day retention window' verweisen auf die Wiederherstellung im Papierkorb für Felder."
     ],
     "germanExplanation": "Gelöschte Custom Fields verbleiben 15 Tage im Papierkorb für gelöschte Felder. Beim Wiederherstellen bleiben die Daten erhalten, jedoch müssen Attribute wie Required, Unique oder External ID manuell neu gesetzt werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Manage Deleted Custom Fields."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Manage Deleted Custom Fields.",
+    "topicKey": "deleting-custom-fields",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_managing_deleted_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.fields_manually_restore_attributes.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-015",

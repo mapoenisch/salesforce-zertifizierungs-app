@@ -1334,14 +1334,22 @@
             "explanation": "Kombiniert mehrere Report-Typen, löst aber nicht gezielt die Zwei-Dimensionen-Gruppierung."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Berichtsformat sollte der Administrator verwenden?"
       }
     ],
     "signalWordAnalysis": [
-      "'broken down by both Region... and Quarter... at the same time' ist das Matrix-Report-Signal."
+      "'broken down by both Region (rows) and Quarter (columns) at the same time' ist das Matrix-Report-Signal."
     ],
     "germanExplanation": "Matrix Reports sind genau für die gleichzeitige Gruppierung nach zwei Dimensionen gedacht.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "scenarioDe": "Das Finanzteam möchte einen Bericht, der die gesamte Opportunity-Summe gleichzeitig nach Region (Zeilen) und Quartal (Spalten) aufschlüsselt, um Muster über zwei Dimensionen hinweg zu erkennen.",
+    "topicKey": "report-formats",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-019",
@@ -3134,14 +3142,22 @@
             "explanation": "Gruppiert eine einzelne Datenquelle, bietet keine separaten Blöcke für unabhängige Objekte."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Berichtsformat sollte der Administrator verwenden?"
       }
     ],
     "signalWordAnalysis": [
-      "'completely unrelated Case data... arranged as two separate blocks side by side' ist das zentrale Signal für einen Joined Report."
+      "'completely unrelated Case data' und 'arranged as two separate blocks side by side' ist das zentrale Signal für einen Joined Report."
     ],
     "germanExplanation": "Joined Reports sind speziell dafür gedacht, mehrere unabhängige Datenquellen als eigene Blöcke in einem Report zu kombinieren.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein Regionaldirektor bei Universal Containers möchte einen einzigen Bericht, der Opportunity-Daten neben völlig unabhängigen Case-Daten für dieselben Accounts zeigt, als zwei getrennte Blöcke nebeneinander für einen Quartalsreview.",
+    "topicKey": "joined-reports",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5",
+      "edition": "both Lightning Experience and Salesforce Classic, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-046",
@@ -3183,14 +3199,22 @@
             "explanation": "Bucket Fields gruppieren Report-Werte in selbst definierte Kategorien, ohne ein dauerhaftes neues Feld am Objekt anzulegen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator verwenden, um diese Kategorien zu erstellen?"
       }
     ],
     "signalWordAnalysis": [
       "'purely for this quarter's review, without permanently adding a new field' schließt eine dauerhafte Feldlösung aus und verweist auf ein Bucket Field."
     ],
     "germanExplanation": "Bucket Fields sind die richtige Wahl für temporäre, nur reportinterne Kategorisierung von Werten.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein Vertriebsleiter möchte einen einmaligen Bericht, der Opportunities anhand des Amount-Felds in die Größenkategorien 'Small', 'Medium' und 'Large' einteilt, nur für den Review dieses Quartals und ohne dauerhaft ein neues Feld am Opportunity-Objekt anzulegen.",
+    "topicKey": "report-bucketing",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-047",
@@ -3232,14 +3256,22 @@
             "explanation": "Berechnet einen Wert je Zeile, hat nichts mit automatischem E-Mail-Versand zu tun."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
       }
     ],
     "signalWordAnalysis": [
-      "'automatically emails her every Monday... without her having to log in and run it manually' ist das zentrale Signal für eine Report Subscription."
+      "'automatically emails her every Monday' und 'without her having to log in and run it manually' ist das zentrale Signal für eine Report Subscription."
     ],
     "germanExplanation": "Eine Report Subscription versendet den Report automatisch nach Zeitplan per E-Mail, ohne manuelles Ausführen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein Vertriebsleiter bei Universal Containers möchte einen Bericht, der ihm jeden Montag um 7 Uhr automatisch per E-Mail alle Opportunities schickt, die in dieser Woche schließen, ohne dass er sich einloggen und ihn manuell ausführen muss.",
+    "topicKey": "report-subscriptions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Group, Platform, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-048",
@@ -3281,14 +3313,22 @@
             "explanation": "Berechnet einen Wert pro Zeile, filtert aber nicht nach fehlenden verknüpften Opportunities."
           }
         ],
-        "difficulty": "hard"
+        "difficulty": "hard",
+        "questionTextDe": "Was sollte der Administrator dem Bericht hinzufügen, um diese Accounts zu finden?"
       }
     ],
     "signalWordAnalysis": [
       "'currently have no related Opportunities at all' ist das Anwendungsbeispiel für einen Cross Filter."
     ],
     "germanExplanation": "Ein Cross Filter kann gezielt Datensätze ohne verknüpfte Kind-Datensätze herausfiltern, was ein normaler Filter nicht leistet.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Das Sales-Operations-Team möchte einen Bericht, der alle Accounts auflistet, die derzeit überhaupt keine verknüpften Opportunities haben, um Accounts zu finden, die Vertriebsmitarbeiter möglicherweise vernachlässigen.",
+    "topicKey": "report-cross-filters",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_cross_filters.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-049",
@@ -3330,14 +3370,22 @@
             "explanation": "Wirkt nur auf künftige Speicherungen, nicht auf die bereits importierten 500 Datensätze."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator verwenden, um diese Datensätze effizient zu entfernen?"
       }
     ],
     "signalWordAnalysis": [
       "'remove exactly these records based on a shared criteria' verweist auf eine kriterienbasierte Mass Delete."
     ],
     "germanExplanation": "Mass Delete ist das Werkzeug, um viele Datensätze gezielt anhand von Kriterien effizient zu entfernen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein Administrator bei Universal Containers hat versehentlich 500 Test-Contact-Datensätze mit offensichtlich falschen Namen in die Produktion importiert und muss genau diese Datensätze anhand eines gemeinsamen Kriteriums, etwa einer bestimmten Checkbox 'Test Data', wieder entfernen, ohne echte Kundendatensätze zu beeinflussen.",
+    "topicKey": "mass-delete",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_massdelete.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-050",
@@ -3379,14 +3427,22 @@
             "explanation": "Conditional Highlighting färbt Report-Zellen automatisch je nach definiertem Wertebereich ein, direkt im Report."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator direkt am Bericht konfigurieren?"
       }
     ],
     "signalWordAnalysis": [
       "'stand out visually in red immediately, without exporting the report' verweist direkt auf Conditional Highlighting innerhalb des Reports."
     ],
     "germanExplanation": "Conditional Highlighting ist die eingebaute Funktion, um Report-Werte direkt farblich nach Bedingung hervorzuheben.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Eine Finanzmanagerin prüft einen Summary Report über Opportunity-Beträge und möchte jede Summe unter dem Quartalsziel sofort rot hervorheben, ohne den Bericht vorher in ein anderes Werkzeug zu exportieren.",
+    "topicKey": "conditional-highlighting",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_highlighting.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-051",
@@ -5473,15 +5529,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "only",
-      "EMEA",
-      "by owner",
-      "at least 40",
-      "total",
-      "without scrolling"
+      "'only', 'EMEA', 'by owner', 'at least 40', 'total' und 'without scrolling' sind die Schlüsselbegriffe der drei Teilfragen."
     ],
     "germanExplanation": "EMEA muss für beide Prioritäten gelten. Gruppierung zählt je Bearbeiter. Die Abo-Bedingung steuert den Versand. Ausblenden der Detailzeilen lässt die Gesamtsumme sichtbar.",
-    "source": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&type=5 ; https://help.salesforce.com/s/articleView?id=reports_subscribe_lex.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&type=5 ; https://help.salesforce.com/s/articleView?id=reports_subscribe_lex.htm&type=5",
+    "topicKey": "report-filter-logic",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_show_hide_details.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "read-adm-exp-a2",
