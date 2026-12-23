@@ -165,7 +165,11 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rule_types.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.perm_sets_overview.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -389,7 +393,10 @@
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/exporting-data.html",
       "edition": "Salesforce Platform (Data Loader)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html"
+      ]
     }
   },
   {
@@ -1586,7 +1593,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers needs Salesforce to securely call an external shipping provider's API to check delivery status. The integration must store the endpoint URL and authentication details in one place, without hard-coding credentials anywhere, so they can be updated later without changing any automation logic.",
+    "scenario": "Universal Containers needs Salesforce to securely call an external shipping provider's API to check delivery status. The integration must store the endpoint URL and authentication details centrally in decoupled configurations, without hard-coding credentials anywhere, so they can be updated later without changing any automation logic.",
     "questions": [
       {
         "id": "read-adm-020-q1",
@@ -1623,13 +1630,13 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without hard-coding credentials anywhere' schließt Lösungen aus, die Zugangsdaten direkt im Code oder in einem einfachen Feld speichern.",
-      "'in one place' deutet auf eine zentrale, wiederverwendbare Konfiguration statt verteilter Einstellungen hin."
+      "'without hard-coding credentials anywhere' schließt Lösungen aus, die Zugangsdaten direkt im Code oder einem ungeschützten Feld speichern.",
+      "'store the endpoint URL and authentication details centrally' verweist auf Named Credential (Endpunkt) verknüpft mit External Credential (Authentifizierung)."
     ],
     "germanExplanation": "In der modernen Salesforce-Architektur speichert ein Named Credential die Endpunkt-URL und verknüpft ein External Credential für die eigentliche Authentifizierung (z. B. OAuth oder benutzerdefinierte Header), getrennt von Flow oder Apex.",
     "source": "Eigene Formulierung; Salesforce Developers: Named Credentials Glossary (nc-glossary.html)",
     "topicKey": "named-credentials",
-    "scenarioDe": "Universal Containers benötigt eine sichere Verbindung von Salesforce zu einer externen Versand-API zur Lieferstatus-Abfrage. Endpunkt-URL und Authentifizierungsdaten sollen zentral und ohne hartcodierte Zugangsdaten verwaltet werden, damit Änderungen ohne Eingriff in die Automatisierungslogik möglich sind.",
+    "scenarioDe": "Universal Containers benötigt eine sichere Verbindung von Salesforce zu einer externen Versand-API zur Lieferstatus-Abfrage. Endpunkt-URL und Authentifizierungsdaten sollen zentral und getrennt von Code oder Flows verwaltet werden, ohne hartcodierte Zugangsdaten zu hinterlegen.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/named-credentials/references/named-credentials-reference/nc-glossary.html",
@@ -1790,8 +1797,12 @@
     "scenarioDe": "Universal Containers möchte, dass Vertriebsmitarbeiter sich aus dem Firmennetzwerk ohne zusätzliche Geräteaktivierung anmelden können, während Anmeldungen von unterwegs oder im Homeoffice mit Multi-Faktor-Authentifizierung (MFA) weiterhin erlaubt bleiben. Profil-IP-Bereiche dürfen externe Anmeldungen nicht komplett blockieren.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=000386441&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000397125&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
   },
@@ -2424,8 +2435,12 @@
     "scenarioDe": "Die Vertriebsleitung bei Universal Containers möchte, dass das gesamte Team automatisch und sofort in Chatter benachrichtigt wird, sobald eine Opportunity über 250.000 $ auf ‚Closed Won‘ gesetzt wird – ohne manuelle Beiträge.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/platform/api-action/guide/actions-obj-post-to-chatter.html",
+        "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
   },
@@ -2739,7 +2754,11 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000380330&language=en_US&type=1",
-      "edition": "Lightning Experience; New Salesforce Orgs since Winter '21 (Einstein Activity Capture)",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.aac_guidelines_sync.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=000380739&language=en_US&type=1"
+      ],
+      "edition": "Lightning Experience, New Salesforce Orgs since Winter '21 (Einstein Activity Capture)",
       "checkedAt": "2026-12-23"
     }
   },
@@ -3242,7 +3261,8 @@
       "'run every night at 1 a.m.... independent of whether any individual record was just edited' verweist direkt auf einen Schedule-Triggered Flow."
     ],
     "germanExplanation": "Schedule-Triggered Flows sind für zeitgesteuerte, wiederkehrende Prüfungen unabhängig von Datensatzänderungen gedacht.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "schedule-triggered-flow"
   },
   {
     "id": "read-adm-052",
@@ -3507,9 +3527,9 @@
         "options": [
           {
             "id": "b",
-            "text": "Add more guardrails prohibiting competitor mentions.",
+            "text": "Add extra behavioral Instructions detailing greeting phrasing after routing.",
             "correct": false,
-            "explanation": "Guardrails setzen Sicherheits- und Verhaltensgrenzen, steuern aber nicht die fachliche Zuordnung zum Subagent."
+            "explanation": "Instructions steuern das Verhalten nach der Auswahl eines Subagenten, helfen dem Agent Router aber nicht beim Auswählen."
           },
           {
             "id": "c",
@@ -3519,9 +3539,9 @@
           },
           {
             "id": "a",
-            "text": "Write a clear Classification Description and Scope instructions for the subagent.",
+            "text": "Refine the subagent's Name and Classification Description for the Agent Router.",
             "correct": true,
-            "explanation": "Agentforce wählt Subagents anhand ihrer Classification Description und Scope-/Verhaltensanweisungen aus; Beispieläußerungen dienen als Testfälle, nicht als separates Modelltraining."
+            "explanation": "Die Auswahl des richtigen Subagenten durch den Agent Router basiert ausschließlich auf Name und Classification Description des Subagenten (während Instructions erst das Verhalten danach steuern und Beispieläußerungen als Testfälle dienen)."
           },
           {
             "id": "d",
@@ -3534,16 +3554,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "'reliably selects this subagent at runtime' verweist auf Classification Description und Scope; Beispieläußerungen sind Testfälle, kein separates Training."
+      "'reliably selects this subagent at runtime' verweist auf Name und Classification Description für den Agent Router – klar getrennt von Instructions (Verhalten nach Auswahl)."
     ],
-    "germanExplanation": "Die Subagent-Auswahl steuerst du über eine präzise Classification Description (Zuständigkeitsbeschreibung) und klare Scope-Anweisungen. Beispieläußerungen helfen beim Testen des Agenten, trainieren aber kein eigenes Klassifikationsmodell.",
+    "germanExplanation": "Name und Classification Description legen fest, wann der Agent Router einen Subagenten auswählt; die Instructions bestimmen erst danach, wie sich der Subagent im Gespräch verhält und welche Actions er ausführt. Beispieläußerungen sind Testfälle, kein separates Training.",
     "source": "Eigene Formulierung; Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
     "topicKey": "agentforce-subagent-routing",
     "scenarioDe": "Ein Administrator entwirft einen benutzerdefinierten Subagent (früher Topic) für Sendungsverfolgung in Agentforce. Während Beispielsätze wie ‚Wo ist meine Bestellung?‘ als Testfälle nützlich sind, muss der Administrator sicherstellen, dass der Agent Router zur Laufzeit zuverlässig diesen Subagent auswählt.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
-      "edition": "Lightning Experience; Agentforce",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_topics_routing.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
+        "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (Agentforce)",
       "checkedAt": "2026-12-23"
     }
   },

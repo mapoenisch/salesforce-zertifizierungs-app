@@ -456,7 +456,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_predefine_team.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -1217,13 +1220,17 @@
       "A dashboard setting that shows each viewer their own data by running under the logged-in user.",
       "A field created directly in a report that groups values into custom categories."
     ],
-    "germanExplanation": "Die zeitgesteuerte Dashboard-Aktualisierung in Salesforce Classic. In Lightning Experience übernimmt diese Aufgabe stattdessen ein Dashboard-Abonnement (Subscribe), mit dem du Aktualisierungszeitpunkt und E-Mail-Versand gemeinsam planst.",
+    "germanExplanation": "Die zeitgesteuerte Dashboard-Aktualisierung in Salesforce Classic. In Lightning Experience übernimmt diese Aufgabe stattdessen ein Dashboard-Abonnement (Subscribe), mit dem du Aktualisierungszeitpunkt und E-Mail-Versand gemeinsam planst. Dynamische Dashboards („View Dashboard As: The dashboard viewer“) lassen sich weder zeitgesteuert aktualisieren noch abonnieren.",
     "source": "Salesforce Help (analytics.dashboards_subscribe_overview.htm) zu Dashboard Subscriptions vs. Scheduled Refresh, geprüft am 2026-12-23",
     "topicKey": "dashboard-scheduled-refresh",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=002575860&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5"
+      ]
     }
   },
   {
