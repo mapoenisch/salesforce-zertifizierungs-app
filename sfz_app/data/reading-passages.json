@@ -1747,7 +1747,8 @@
             "explanation": "Health Check bewertet die Sicherheitseinstellungen gegen einen Salesforce-Baseline-Standard und liefert konkrete Empfehlungen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Tool sollte der Administrator verwenden, um diese Bewertung und Empfehlungen zu erhalten?"
       }
     ],
     "signalWordAnalysis": [
@@ -1755,7 +1756,14 @@
       "'without manually reviewing every single setting' schließt rein manuelle Prüfungsansätze aus."
     ],
     "germanExplanation": "Health Check liefert genau diese standardisierte Bewertung mit konkreten Handlungsempfehlungen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "security-health-check",
+    "scenarioDe": "Das Sicherheitsteam bei Universal Containers möchte eine schnelle, standardisierte Bewertung dazu, wie die aktuellen Sicherheitseinstellungen der Org im Vergleich zu der von Salesforce empfohlenen Baseline abschneiden – inklusive konkreter, umsetzbarer Empfehlungen für alles unterhalb des Standards, ohne jede einzelne Einstellung manuell prüfen zu müssen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_health_check.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-022",
@@ -1797,7 +1805,8 @@
             "explanation": "Public Groups steuern reine Datensichtbarkeit, keine Verwaltungsrechte über Nutzer und Objekte."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
       }
     ],
     "signalWordAnalysis": [
@@ -1805,7 +1814,14 @@
       "'reset passwords and unlock accounts... and also manage a specific custom object' beschreibt exakt den Umfang von Delegated Administration."
     ],
     "germanExplanation": "Delegated Administration ist dafür gedacht, begrenzte Admin-Aufgaben gezielt an Nicht-Admins zu übertragen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "delegated-administration",
+    "scenarioDe": "Universal Containers hat regionale Teamleiter, die Passwörter zurücksetzen und Konten entsperren können sollen für Benutzer in ihrer eigenen Region und außerdem ein bestimmtes benutzerdefiniertes Objekt verwalten sollen, das nur ihr Team nutzt. Die Geschäftsleitung möchte diesen Teamleitern jedoch keinen vollen Systemadministrator-Zugriff gewähren.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_delegate.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-023",
@@ -1966,14 +1982,22 @@
             "explanation": "Enthält gelöschte Datensätze, keine Konfigurationsänderungen."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Wo sollte der Administrator zuerst nachsehen, um dies zu untersuchen?"
       }
     ],
     "signalWordAnalysis": [
-      "'exactly which administrator made the configuration change... and when' verweist direkt auf den Zweck des Setup Audit Trail."
+      "'exactly which administrator made the configuration change' und 'and when' verweisen direkt auf den Zweck des Setup Audit Trail."
     ],
     "germanExplanation": "Der Setup Audit Trail ist die richtige Anlaufstelle, um Konfigurationsänderungen samt Urheber und Zeitpunkt nachzuvollziehen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "setup-audit-trail",
+    "scenarioDe": "Ein Manager bei Universal Containers bemerkt, dass letzte Woche ein Feld auf mehreren Opportunity-Datensätzen unerwartet geändert wurde, und möchte genau wissen, welcher Administrator die Konfigurationsänderung vorgenommen hat, die das erklären könnte, und wann dies geschah.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-026",

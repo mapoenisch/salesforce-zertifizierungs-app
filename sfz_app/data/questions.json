@@ -187,7 +187,13 @@
       "'temporary' und 'different profiles' schließen profilbasierte Lösungen aus."
     ],
     "germanExplanation": "Permission Sets sind das Standardwerkzeug für zusätzliche, zeitlich begrenzte oder profilübergreifende Berechtigungen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "permission-sets",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-005",
@@ -227,11 +233,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
+      "'Which two' markiert eine Multiple-Select-Frage.",
       "'without changing the OWD itself' schließt jede Änderung der Organization-Wide Defaults aus."
     ],
     "germanExplanation": "OWD ist die restriktive Basis; Role Hierarchy und Sharing Rules sind die beiden Standardmechanismen, um sie zu erweitern, ohne sie zu verändern.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "organization-wide-defaults",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_owd_about.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-006",
@@ -274,7 +286,13 @@
       "'automatically' und 'without any manual sharing setup' verweisen direkt auf Role Hierarchy."
     ],
     "germanExplanation": "Role Hierarchy ist der Mechanismus für automatische, hierarchiebasierte Sichtbarkeit ohne manuelles Einrichten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "data-visibility",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-007",
@@ -1892,10 +1910,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'test... before applying it to the live company data' ist das Signal für eine Sandbox."
+      "'test a major change' und 'before applying it to the live company data' sind die Signale für eine Sandbox."
     ],
     "germanExplanation": "Eine Sandbox ist die Standardlösung, um Änderungen sicher zu testen, bevor sie live gehen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "sandbox-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.create_test_instance.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-027",
@@ -2863,7 +2887,16 @@
       "'stop counting overnight and on weekends' ist das klare Signal für Business Hours."
     ],
     "germanExplanation": "Business Hours legen fest, während welcher Zeiten Eskalations- und Entitlement-Fristen tatsächlich laufen; außerhalb dieser Zeiten pausiert die Uhr.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "case-escalation-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_rule_entry.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_business_hours.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-041",
@@ -2907,7 +2940,13 @@
       "'roll up total pipeline value into a single corporate currency' verweist auf die Umrechnungsfunktion von Multiple Currencies."
     ],
     "germanExplanation": "Multiple Currencies ist die native Lösung, um Datensätze in unterschiedlichen Währungen zu erfassen und dennoch konsolidiert in einer Corporate Currency auszuwerten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "company-settings",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_currency.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-042",
@@ -3003,7 +3042,13 @@
       "'visible only to members of the support department and not to the rest of the company' verweist auf die Sharing-Einstellung der List View selbst."
     ],
     "germanExplanation": "List Views lassen sich beim Erstellen gezielt mit bestimmten Rollen, Gruppen oder Nutzern teilen, statt automatisch für die gesamte Organisation sichtbar zu sein.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "list-view-sharing",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.customviews_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-044",
@@ -3151,7 +3196,13 @@
       "'most likely implication' verlangt eine Ableitung aus dem Lizenztyp, keine reine Definition."
     ],
     "germanExplanation": "Der User-Lizenztyp (z. B. Salesforce vs. Salesforce Platform) bestimmt grundlegend, auf welche Standardobjekte ein Nutzer zugreifen kann.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "company-settings",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_license_types_available.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience (Salesforce Platform: Enterprise, Unlimited, Performance, and Developer Editions)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-047",
@@ -3193,8 +3244,17 @@
     "signalWordAnalysis": [
       "'confirm their identity with a second factor' ist die direkte Definition von Multi-Factor Authentication."
     ],
-    "germanExplanation": "Multi-Factor Authentication (Teil der Identity Verification) verlangt beim Login einen zweiten Faktor und ist der Standardmechanismus für diese Anforderung.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Multi-Factor Authentication (Teil der Identity Verification) verlangt beim Login einen zweiten Faktor und ist der Standardmechanismus für diese Anforderung. Für Admins und privilegierte Nutzer verlangt Salesforce seit 2026 phishing-resistente MFA (Passkeys/Security Keys).",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "ip-ranges-and-mfa",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_identity_mfa.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000388982&language=en_US&type=1"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-048",
@@ -3234,10 +3294,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'exactly who changed... and when' verweist direkt auf ein Änderungsprotokoll, also Setup Audit Trail."
+      "'exactly who changed a validation rule' und 'and when' verweisen direkt auf das Änderungsprotokoll Setup Audit Trail."
     ],
     "germanExplanation": "Der Setup Audit Trail zeichnet administrative Konfigurationsänderungen wie das Bearbeiten von Validation Rules mit Nutzer und Zeitpunkt auf.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "setup-audit-trail",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-049",
@@ -3280,7 +3346,13 @@
       "'only be able to log into Salesforce between 7 AM and 7 PM' ist das direkte Signal für Login Hours."
     ],
     "germanExplanation": "Login Hours werden auf Profilebene definiert und legen fest, in welchem Zeitfenster sich Nutzer mit diesem Profil anmelden dürfen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "login-ip-ranges-and-hours",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.login_hours.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-050",
@@ -9390,7 +9462,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "At FinGuard Bank, the Organization-Wide Default (OWD) for the Opportunity object is set to 'Private'. A sales operations analyst needs 'Read/Write' access to all Opportunities owned by members of the EMEA Sales role, even though the analyst sits in a parallel Operations branch of the Role Hierarchy. Which sharing mechanism should the administrator configure to grant this access?",
-    "questionTextDe": "Welchen Freigabemechanismus sollte der Administrator konfigurieren, um diesen Zugriff zu gewähren?",
+    "questionTextDe": "Bei der FinGuard Bank ist der Organization-Wide Default (OWD) für das Objekt Opportunity auf 'Private' gesetzt. Ein Sales-Operations-Analyst benötigt Lese- und Schreibzugriff ('Read/Write') auf alle Opportunities, die Mitgliedern der Rolle 'EMEA Sales' gehören, obwohl der Analyst in einem parallelen Operations-Zweig der Rollenhierarchie sitzt. Welchen Freigabemechanismus sollte der Administrator konfigurieren, um diesen Zugriff zu gewähren?",
     "type": "single-choice",
     "options": [
       {
@@ -9419,10 +9491,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"OWD ... Private\", \"parallel Operations branch of the Role Hierarchy\", \"Read/Write access to all Opportunities owned by members of the EMEA Sales role\". Distraktoren: Modify All gibt Zugriff auf ALLE Opportunities weltweit, nicht nur EMEA."
+      "Signalbegriffe: 'Organization-Wide Default (OWD)', 'Private', 'parallel Operations branch of the Role Hierarchy', 'Read/Write access to all Opportunities owned by members of the EMEA Sales role'. Distraktoren: Modify All gibt Zugriff auf alle Opportunities weltweit, nicht nur EMEA."
     ],
     "germanExplanation": "Da die Rollenhierarchie nur vertikal nach oben öffnet, ist für den seitlichen Zugriff zwischen parallelen Rollenzweigen eine Owner-Based Sharing Rule die gezielte Best-Practice-Lösung.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sharing Rules Overview & Record-Level Access."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sharing Rules Overview & Record-Level Access.",
+    "topicKey": "organization-wide-defaults",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-016",
@@ -9462,11 +9540,21 @@
       }
     ],
     "signalWordAnalysis": [
-      "only from VPN",
-      "inactivity"
+      "'only from the corporate VPN IP ranges' verlangt Login IP Ranges im Profil statt bloß org-weiter Trusted IP Ranges.",
+      "'Idle sessions must end after 30 minutes' verweist auf das Session-Timeout im Profil oder der Org.",
+      "'MFA stays enabled' schließt das Abschalten von MFA aus."
     ],
     "germanExplanation": "Profil-IP-Bereiche verweigern andere IP-Adressen. Der wirksame Timeout steuert die Inaktivität.",
-    "source": "https://help.salesforce.com/s/articleView?id=platform.login_ip_ranges.htm&language=en_US ; https://help.salesforce.com/s/articleView?id=platform.users_profiles_session.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=platform.login_ip_ranges.htm&language=en_US ; https://help.salesforce.com/s/articleView?id=platform.users_profiles_session.htm&type=5",
+    "topicKey": "login-ip-ranges-and-hours",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.login_ip_ranges.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.users_profiles_session.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, all editions (Login IP Ranges), Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions (Session Settings in Profiles)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-018",
@@ -9477,7 +9565,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Following Salesforce's modern permission architecture best practices, an administrator is refactoring legacy monolithic profiles into a modular permission model using Permission Set Groups. Which two capabilities are valid when working with Permission Set Groups? (Choose two.)",
-    "questionTextDe": "Welche zwei Funktionen sind bei der Arbeit mit Permission Set Groups gültig? (Wählen Sie zwei.)",
+    "questionTextDe": "Gemäß den Best Practices von Salesforce für eine moderne Berechtigungsarchitektur zerlegt ein Administrator alte, monolithische Profile in ein modulares Berechtigungsmodell mit Permission Set Groups. Welche zwei Funktionen sind bei der Arbeit mit Permission Set Groups gültig? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -9510,7 +9598,13 @@
       "Permission Sets steuern Objekt-/Feld-/Systemrechte, keine OWDs."
     ],
     "germanExplanation": "Permission Set Groups bündeln wiederverwendbare Permission Sets und erlauben über Muting Permission Sets das gezielte Stummschalten einzelner Berechtigungen innerhalb der Gruppe.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permission Set Groups & Muting Permission Sets."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permission Set Groups & Muting Permission Sets.",
+    "topicKey": "permission-set-groups-muting",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic (not available in all orgs) and Lightning Experience, Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-019",
@@ -9521,7 +9615,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A regional HR manager in Germany needs the ability to create new users, reset passwords, and assign users to specific roles within the EMEA division, without having full System Administrator privileges. Which feature should the System Administrator configure?",
-    "questionTextDe": "Welche Funktion sollte der Systemadministrator konfigurieren?",
+    "questionTextDe": "Ein regionaler HR-Manager in Deutschland benötigt die Möglichkeit, neue Benutzer anzulegen, Passwörter zurückzusetzen und Benutzer bestimmten Rollen innerhalb der EMEA-Abteilung zuzuweisen, ohne volle Systemadministrator-Rechte zu besitzen. Welche Funktion sollte der Systemadministrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
@@ -9553,7 +9647,13 @@
       "Signalbegriffe: \"create new users, reset passwords, and assign users to specific roles within the EMEA division\", \"without having full System Administrator privileges\"."
     ],
     "germanExplanation": "Delegated Administration erlaubt es, ausgewählten Nicht-Admins eingeschränkte Benutzerverwaltungs- und Objektadministrationsrechte für definierte Rollen und Profile zu übertragen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Delegate Administrative Duties."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Delegate Administrative Duties.",
+    "topicKey": "delegated-administration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_delegate.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-020",
@@ -9564,7 +9664,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A user has 'Read' and 'Edit' object permissions on the Account object via their Profile, and the Account OWD is 'Public Read/Write'. However, the user cannot see the 'Annual Revenue' field on Account records or in reports. What is the most likely reason the user cannot view the 'Annual Revenue' field?",
-    "questionTextDe": "Was ist der wahrscheinlichste Grund, warum der Benutzer das Feld 'Annual Revenue' nicht sehen kann?",
+    "questionTextDe": "Ein Benutzer hat über sein Profil die Objektberechtigungen 'Read' und 'Edit' für Account, und der Account-OWD steht auf 'Public Read/Write'. Dennoch kann der Benutzer das Feld 'Annual Revenue' weder auf Account-Datensätzen noch in Berichten sehen. Was ist der wahrscheinlichste Grund, warum der Benutzer das Feld 'Annual Revenue' nicht sehen kann?",
     "type": "single-choice",
     "options": [
       {
@@ -9593,11 +9693,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"cannot see the Annual Revenue field on Account records or in reports\". Distraktoren: Page/Compact Layouts verbergen Felder nicht in Reports",
-      "FLS wirkt plattformweit (Detailseite, Listen, Reports, API)."
+      "Signalbegriffe: \"cannot see the 'Annual Revenue' field on Account records or in reports\". Distraktoren: Page/Compact Layouts verbergen Felder nicht in Reports; FLS wirkt plattformweit (Detailseite, Listen, Reports, API)."
     ],
     "germanExplanation": "Field-Level Security (FLS) steuert die Sichtbarkeit eines Feldes in der gesamten Org, einschließlich Datensatzseiten, Listenansichten, Berichten und Suchergebnissen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Field-Level Security Overview."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Field-Level Security Overview.",
+    "topicKey": "field-level-security",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_fields",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-023",
@@ -9608,7 +9713,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A custom object named `Project_Audit__c` has its Organization-Wide Default set to 'Private'. The administrator notices that managers above a record owner in the Role Hierarchy can still view and edit `Project_Audit__c` records, and wants to stop automatic upward hierarchy access for this custom object. Where should the administrator change this setting?",
-    "questionTextDe": "Wo sollte der Administrator diese Einstellung ändern?",
+    "questionTextDe": "Für das benutzerdefinierte Objekt `Project_Audit__c` ist der Organization-Wide Default auf 'Private' gesetzt. Der Administrator bemerkt, dass Führungskräfte oberhalb eines Datensatzinhabers in der Rollenhierarchie Datensätze von `Project_Audit__c` weiterhin sehen und bearbeiten können, und möchte den automatischen Zugriff nach oben über die Hierarchie für dieses benutzerdefinierte Objekt stoppen. Wo sollte der Administrator diese Einstellung ändern?",
     "type": "single-choice",
     "options": [
       {
@@ -9640,7 +9745,16 @@
       "Signalbegriffe: \"custom object\", \"stop automatic upward hierarchy access\"."
     ],
     "germanExplanation": "Für Custom Objects (im Gegensatz zu Standardobjekten) lässt sich unter Setup > Sharing Settings die Option 'Grant Access Using Hierarchies' deaktivieren, um den automatischen Zugriff über die Rollenhierarchie zu unterbinden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Access Using Hierarchies."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Access Using Hierarchies.",
+    "topicKey": "organization-wide-defaults",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.security_sharing_queue_hierarchy.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-024",
@@ -9651,7 +9765,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "During a security audit, an administrator needs to verify which admin modified a specific Validation Rule three weeks ago and check the current org security benchmark score. Which pair of Setup tools provides this information?",
-    "questionTextDe": "Welches Paar von Setup-Tools liefert diese Informationen?",
+    "questionTextDe": "Während eines Sicherheitsaudits muss ein Administrator prüfen, welcher Admin vor drei Wochen eine bestimmte Validierungsregel geändert hat, und den aktuellen Sicherheits-Benchmark-Wert der Org kontrollieren. Welches Paar von Setup-Tools liefert diese Informationen?",
     "type": "single-choice",
     "options": [
       {
@@ -9683,7 +9797,16 @@
       "Signalbegriffe: \"which admin modified a specific Validation Rule\", \"current org security benchmark score\"."
     ],
     "germanExplanation": "Der Setup Audit Trail protokolliert alle Konfigurationsänderungen im Setup der letzten 180 Tage, während der Salesforce Health Check die Sicherheitseinstellungen gegen Benchmarks bewertet.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Setup Changes & Security Health Check."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Setup Changes & Security Health Check.",
+    "topicKey": "security-health-check",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.security_health_check.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions (Health Check), Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions (Setup Audit Trail)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-025",
@@ -9694,7 +9817,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A company sets up Custom Fiscal Years because its accounting calendar follows a 4-4-5 retail quarter structure rather than standard Gregorian calendar months. Which two considerations apply when enabling Custom Fiscal Years in Salesforce? (Choose two.)",
-    "questionTextDe": "Welche zwei Besonderheiten gelten bei der Aktivierung von Custom Fiscal Years in Salesforce? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Unternehmen richtet Custom Fiscal Years ein, weil sein Buchhaltungskalender einer 4-4-5-Einzelhandelsquartalsstruktur statt regulären gregorianischen Kalendermonaten folgt. Welche zwei Besonderheiten gelten bei der Aktivierung von Custom Fiscal Years in Salesforce? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -9725,8 +9848,14 @@
     "signalWordAnalysis": [
       "Signalbegriffe: \"Custom Fiscal Years\", \"4-4-5 retail quarter structure\"."
     ],
-    "germanExplanation": "Wie Multi-Currency ist auch die Aktivierung von Custom Fiscal Years permanent. Außerdem müssen alle zukünftigen Geschäftsjahresperioden manuell gepflegt werden, damit Prognosen und Berichte korrekt funktionieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Custom Fiscal Years."
+    "germanExplanation": "Die Aktivierung von Custom Fiscal Years lässt sich nicht wieder abschalten. Zudem müssen die Custom-Fiscal-Year-Perioden definiert werden, weil sich dies auf Prognosen, Berichte und Quoten auswirkt.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Custom Fiscal Years.",
+    "topicKey": "fiscal-year",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.setting_the_fiscal_year.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, All Editions except for Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-026",
@@ -9766,11 +9895,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "already signed in",
-      "login hours end"
+      "'already signed-in' und 'login hours end' zeigen den Fall einer bestehenden Sitzung bei Ablauf der Anmeldezeiten."
     ],
     "germanExplanation": "Nach Ende der Login Hours bleibt die aktuelle Seite sichtbar, weitere Aktionen sind nicht möglich.",
-    "source": "https://help.salesforce.com/s/articleView?id=sf.login_hours.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=sf.login_hours.htm&type=5",
+    "topicKey": "login-ip-ranges-and-hours",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.login_hours.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-027",
@@ -9781,7 +9915,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to deploy a newly built custom object, two Flows, and three Permission Sets from a Developer Sandbox to Production without using external CLI tools. Which prerequisite must be completed in Production before an Outbound Change Set can be uploaded from the Sandbox?",
-    "questionTextDe": "Welche Voraussetzung muss in der Production-Org erfüllt sein, bevor ein Outbound Change Set aus der Sandbox hochgeladen werden kann?",
+    "questionTextDe": "Ein Administrator muss ein neu erstelltes benutzerdefiniertes Objekt, zwei Flows und drei Permission Sets ohne externe CLI-Tools aus einer Developer Sandbox nach Production bereitstellen. Welche Voraussetzung muss in der Production-Org erfüllt sein, bevor ein Outbound Change Set aus der Sandbox hochgeladen werden kann?",
     "type": "single-choice",
     "options": [
       {
@@ -9810,10 +9944,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Outbound Change Set\", \"Sandbox to Production\", \"prerequisite\"."
+      "Signalbegriffe: \"Outbound Change Set\", \"Developer Sandbox to Production\", \"prerequisite\"."
     ],
     "germanExplanation": "Damit eine Ziel-Org (z. B. Production) ein Change Set empfangen kann, muss unter Setup > Deployment Settings die entsprechende Deployment Connection für eingehende Change Sets autorisiert sein.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Authorize a Deployment Connection."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Authorize a Deployment Connection.",
+    "topicKey": "sandbox-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.changesets_implementation_notes.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000385608&language=en_US&type=1"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-028",
@@ -9824,7 +9967,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An employee forgot a password and is leaving the company at the end of the week. Today IT must block login immediately but will handle record ownership before deactivating the account. What should IT do now?",
-    "questionTextDe": "IT muss die Anmeldung sofort blockieren. Der Nutzer soll erst nach Klärung der Datensatzverantwortung deaktiviert werden. Was tut IT jetzt?",
+    "questionTextDe": "Ein Mitarbeiter hat sein Passwort vergessen und verlässt das Unternehmen Ende der Woche. Heute muss die IT die Anmeldung sofort blockieren, wird die Datensatz-Inhaberschaft aber erst klären, bevor das Konto deaktiviert wird. Was sollte die IT jetzt tun?",
     "type": "single-choice",
     "options": [
       {
@@ -9853,11 +9996,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "block now",
-      "deactivate later"
+      "'block login immediately' und 'before deactivating the account' zeigen den Bedarf für eine sofortige Sperre per Freeze vor der Deaktivierung."
     ],
     "germanExplanation": "Freeze unterbindet die Anmeldung. Deaktivierung und Übergabe bleiben getrennte Schritte.",
-    "source": "https://help.salesforce.com/s/articleView?id=users_freeze.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=users_freeze.htm&type=5",
+    "topicKey": "user-deactivation-and-freeze",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_freeze.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-029",
