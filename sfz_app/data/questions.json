@@ -11835,7 +11835,7 @@
     "id": "fnd-new-005",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -11869,18 +11869,22 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"real-time platform availability\", \"service disruptions\", \"scheduled maintenance windows\". Distraktoren: AgentExchange (früher AppExchange) bewertet Apps",
-      "Storage Usage zeigt Speicherplatz",
-      "Developer Console dient dem Apex-Debugging."
+      "Signalbegriffe: 'real-time platform availability', 'service disruptions' und 'scheduled maintenance windows'. Distraktoren: AgentExchange (früher AppExchange) bewertet Apps, Storage Usage zeigt Speicherplatz und Developer Console dient dem Apex-Debugging."
     ],
     "germanExplanation": "Auf status.salesforce.com (Salesforce Trust) können Administratoren den aktuellen Betriebsstatus, Vorfälle und Wartungspläne für jede Salesforce-Instanz (z. B. EU45, NA200) transparent einsehen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Trust: Platform Status and Security Transparency Documentation."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trust: Platform Status and Security Transparency Documentation.",
+    "topicKey": "salesforce-trust",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.trust_status_overview.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-006",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -11917,7 +11921,17 @@
       "Signalbegriffe: 'major release cycle each year' und 'test new features in advance'. Distraktoren: Salesforce ist Cloud-SaaS und bietet drei planbare Haupt-Releases (Spring, Summer, Winter) mit Sandbox Preview, keine lokalen Installationen."
     ],
     "germanExplanation": "Salesforce stellt dreimal jährlich kostenlose, automatische Major Releases bereit (Spring, Summer, Winter). Über das Sandbox Preview-Fenster können Unternehmen neue Versionen vorab in Sandboxen auf Kompatibilität prüfen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Release Management and Sandbox Preview Instructions."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Release Management and Sandbox Preview Instructions.",
+    "topicKey": "releases-and-editions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000391927&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
+        "https://trailhead.salesforce.com/content/learn/modules/isvforce_basics/isvforce_basics_partner_program"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-007",
@@ -11961,7 +11975,13 @@
       "sign in"
     ],
     "germanExplanation": "Experience Cloud stellt Portale für externe Zielgruppen bereit. Benutzerzugriff muss passend eingerichtet werden.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate",
+    "topicKey": "experience-cloud",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=service.support_communities.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-008",
@@ -12256,7 +12276,16 @@
       "'official resources' schließt inoffizielle Quellen aus."
     ],
     "germanExplanation": "Der Exam Guide zeigt, was geprüft wird und wie stark jedes Thema zählt. Trailhead vermittelt die Inhalte dazu mit Übungen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Certified Platform Foundations Exam Guide: https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1"
+    "source": "Synthetisches Prüfungsszenario; Salesforce Certified Platform Foundations Exam Guide: https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1",
+    "topicKey": "salesforce-certifications",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-011",
@@ -12296,18 +12325,25 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"data storage, file storage, and active licenses consumed across the organization\". Distraktoren: Lightning App Builder verwaltet UI-Seiten",
-      "Schema Builder visualisiert Objekte",
-      "Health Check prüft Passwörter und Sicherheitsrichtlinien."
+      "Signalbegriffe: 'data storage, file storage, and active licenses consumed across the organization'. Distraktoren: Lightning App Builder verwaltet UI-Seiten, Schema Builder visualisiert Objekte und Health Check prüft Sicherheitsrichtlinien."
     ],
     "germanExplanation": "Unter 'Company Information' und dem untergeordneten Menüpunkt 'Storage Usage' im Setup finden Administratoren genaue Tabellen über Daten- (Datensätze) und Dateispeicher (Anhänge, Files) sowie Lizenzkontingente.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Data and File Storage Usage in Setup."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Data and File Storage Usage in Setup.",
+    "topicKey": "company-settings",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000386943&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.company_information_fields.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-012",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -12341,12 +12377,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"consulting, solution architecture, and custom CRM deployment services\". Distraktoren: ISVs entwickeln Softwarepakete zum Verkauf",
-      "OEMs vertreiben Standalone-Software auf der Plattform",
-      "Mentoren bieten Training."
+      "Signalbegriffe: 'consulting, solution architecture, and custom CRM deployment services'. Distraktoren: ISVs entwickeln Softwarepakete zum Verkauf, OEMs vertreiben Standalone-Software auf der Plattform und Mentoren bieten Training."
     ],
     "germanExplanation": "Systemintegratoren (SIs) bzw. Salesforce Consulting Partner unterstützen Unternehmen bei der Anforderungsanalyse, Architektur, Konfiguration und Implementierung von Salesforce-Clouds und Custom-Lösungen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Partner Program Documentation: Consulting vs. ISV Partners."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Partner Program Documentation: Consulting vs. ISV Partners.",
+    "topicKey": "salesforce-partners",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/the-salesforce-ecosystem-quick-look/discover-the-salesforce-ecosystem",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/sf_partner_community/sf_partner_community_manage"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-144",
@@ -12389,13 +12432,22 @@
       "'combine this data' und 'one unified profile' beschreiben das Zusammenführen von Daten aus mehreren Quellen."
     ],
     "germanExplanation": "Data 360 (früher Data Cloud) verbindet Kundendaten aus verschiedenen Systemen. So sehen Vertrieb, Service und Marketing dasselbe Kundenprofil.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data 360 (formerly Data Cloud) Overview."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data 360 (formerly Data Cloud) Overview.",
+    "topicKey": "customer-360",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-016",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -12433,7 +12485,16 @@
       "Distraktoren: Weder eine Zertifizierung der Kunden noch offener Quellcode ist Voraussetzung."
     ],
     "germanExplanation": "Alle im AgentExchange (früher AppExchange) öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Partner Community: AppExchange Security Review and Publishing Guide."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Partner Community: AppExchange Security Review and Publishing Guide.",
+    "topicKey": "agentexchange-solutions",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/isvforce_basics/isvforce_basics_partner_program"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-017",
@@ -12473,12 +12534,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"escalation rules that only count active working hours\", \"excluding regional public holidays\". Distraktoren: Omni-Channel steuert Routing",
-      "persönliche Zeitzonen verändern keine SLA-Berechnungen",
-      "Delegierte Administration dient Admin-Rechten."
+      "Signalbegriffe: 'escalation rules that only count active working hours' und 'excluding regional public holidays'. Distraktoren: Omni-Channel steuert Routing, persönliche Zeitzonen verändern keine SLA-Berechnungen und delegierte Administration dient Admin-Rechten."
     ],
     "germanExplanation": "Unter 'Business Hours' und 'Holidays' im Setup wird definiert, wann ein Support-Team arbeitet. Eskalationsregeln und Entitlements nutzen diese Geschäftszeiten, um Fristen an Feiertagen und Wochenenden automatisch anzuhalten.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Business Hours and Associate Holidays."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Business Hours and Associate Holidays.",
+    "topicKey": "company-settings",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.customizesupport_holidays.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-018",
@@ -12521,18 +12589,24 @@
       "Signalbegriffe: 'strictly requires social collaboration, Chatter feed access, and file sharing' und 'without consuming a standard CRM license'. Distraktoren: Platform-Lizenzen kosten mehr und sind für Custom Objects gedacht."
     ],
     "germanExplanation": "Die Chatter Free-Lizenz ist kostenlos für interne Mitarbeiter verfügbar. Sie erlaubt die Teilnahme an Chatter-Diskussionen, Gruppen und Dateifreigaben, blockiert aber jeglichen Zugriff auf CRM- und Custom Objects.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter User Licenses Overview."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter User Licenses Overview.",
+    "topicKey": "chatter-collaboration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000384799&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-019",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Corporate InfoSec policy requires all Salesforce users to comply with mandatory Multi-Factor Authentication (MFA) to prevent compromised credential attacks. Which two verification methods are officially supported as valid MFA verification factors for logging into Salesforce? (Choose two.)",
-    "questionTextDe": "Die Informationssicherheitsrichtlinie des Unternehmens verlangt für alle Salesforce-Benutzer eine verpflichtende Multi-Faktor-Authentifizierung (MFA), um Angriffe mit kompromittierten Zugangsdaten zu verhindern. Welche zwei Verifizierungsmethoden werden offiziell als gültige MFA-Faktoren für die Anmeldung bei Salesforce unterstützt? (Wählen Sie zwei.)",
+    "questionText": "Corporate InfoSec policy requires all internal employee Salesforce users to comply with mandatory Multi-Factor Authentication (MFA) to prevent compromised credential attacks. Which two verification methods are officially supported as valid MFA verification factors for internal employee logins? (Choose two.)",
+    "questionTextDe": "Die Informationssicherheitsrichtlinie des Unternehmens verlangt für alle internen Salesforce-Mitarbeitenden eine verpflichtende Multi-Faktor-Authentifizierung (MFA), um Angriffe mit kompromittierten Zugangsdaten zu verhindern. Welche zwei Verifizierungsmethoden werden offiziell als gültige MFA-Faktoren für die Anmeldung interner Mitarbeitender unterstützt? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12545,7 +12619,7 @@
         "id": "b",
         "text": "One-time passcode sent to the user in an SMS text message",
         "correct": false,
-        "explanation": "SMS-Codes lassen sich abfangen und erfüllen die MFA-Vorgabe von Salesforce nicht."
+        "explanation": "SMS-Einmalcodes sind laut Salesforce-Dokumentation nicht für interne Mitarbeitende zugelassen, sondern optional nur für externe Nutzer (z. B. Experience Cloud)."
       },
       {
         "id": "c",
@@ -12561,16 +12635,22 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"officially supported as valid MFA verification factors for logging into Salesforce\". Distraktoren: Codes per SMS oder E-Mail sind bekannt, erfüllen die MFA-Vorgabe von Salesforce aber nicht."
+      "Signalbegriffe: 'officially supported as valid MFA verification factors for internal employee logins'. Distraktoren: SMS-Codes erlaubt Salesforce optional nur für externe Nutzer, E-Mail-Codes erfüllen die MFA-Anforderungen für Mitarbeitende nicht."
     ],
     "germanExplanation": "Salesforce verlangt sichere MFA-Methoden: Die Salesforce Authenticator App (Push-Bestätigung), TOTP-Apps (z. B. Google Authenticator) oder hardwarebasierte Sicherheitsschlüssel (FIDO2 / WebAuthn wie YubiKey).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Multi-Factor Authentication (MFA) Verification Methods."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Multi-Factor Authentication (MFA) Verification Methods.",
+    "topicKey": "ip-ranges-and-mfa",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.mfa_config_available_verifiers.htm&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-020",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -12608,7 +12688,16 @@
       "Distraktoren: Single-Tenant und On-Premises bedeuten eigene Systeme je Kunde. Eine Sandbox dient nur zum Testen."
     ],
     "germanExplanation": "Die Multi-Tenant-Architektur von Salesforce sorgt dafür, dass alle Kunden dieselbe Software-Infrastruktur und Hardware-Ressourcen teilen, während Metadaten und Sicherheitslayer dafür sorgen, dass Daten strikt voneinander isoliert bleiben.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Understanding the Salesforce Multi-Tenant Architecture."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Understanding the Salesforce Multi-Tenant Architecture.",
+    "topicKey": "multitenant-architecture",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/security_basics/security_basics_features"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-022",
@@ -14332,7 +14421,13 @@
       "'custom learning path' und 'share' weisen auf einen Trailmix hin."
     ],
     "germanExplanation": "Mit einem Trailmix stellst du Trails, Module und Projekte aus Trailhead selbst zusammen und teilst sie.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones",
+    "topicKey": "trailhead-learning",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-067",
@@ -14372,10 +14467,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'connect … systems' und 'reusable APIs' sind Signalwörter für Integration."
+      "'connect Salesforce with its ERP and warehouse systems' und 'reusable APIs' sind Signalwörter für Integration."
     ],
     "germanExplanation": "MuleSoft verbindet Salesforce mit anderen Systemen wie ERP oder Lagerverwaltung.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/api-design-with-mulesoft/discover-application-networks-1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-068",
@@ -14418,7 +14519,13 @@
       "'shared channels' und 'in real time' beschreiben kanalbasierte Kommunikation."
     ],
     "germanExplanation": "Slack gehört zu Salesforce und bringt Personen, Kanäle und CRM-Daten zusammen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-channels/discover-salesforce-channels",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-069",
@@ -14461,7 +14568,13 @@
       "'spreadsheets, and SQL databases' zeigt: Die Daten liegen nicht nur in Salesforce."
     ],
     "germanExplanation": "Tableau verbindet unterschiedliche Datenquellen und macht sie in interaktiven Grafiken sichtbar.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/learn-about-tableau/get-to-know-tableau-basics",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-070",
@@ -14504,7 +14617,13 @@
       "'number one value' fragt nach dem obersten Wert, nicht nach irgendeinem Wert."
     ],
     "germanExplanation": "Trust steht bei Salesforce an erster Stelle. Weitere Kernwerte sind Customer Success, Innovation, Equality und Sustainability.",
-    "source": "Eigene Formulierung nach den veröffentlichten Unternehmenswerten von Salesforce"
+    "source": "Eigene Formulierung nach den veröffentlichten Unternehmenswerten von Salesforce",
+    "topicKey": "salesforce-trust",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/security_basics/security_basics_features",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-071",
@@ -14547,7 +14666,13 @@
       "'without affecting the records' verlangt eine getrennte Umgebung."
     ],
     "germanExplanation": "Änderungen werden zuerst in einer Sandbox getestet und danach in die Production-Org übernommen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "sandbox-types",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/nonprofit-success-pack-maintenance/set-up-a-sandbox-in-your-salesforce-org",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-072",
@@ -14590,13 +14715,19 @@
       "'hands-on challenges' und 'free, safe environment' weisen auf den Playground hin."
     ],
     "germanExplanation": "Im Trailhead Playground löst du praktische Aufgaben, ohne echte Daten zu gefährden.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "trailhead-learning",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/create-a-trailhead-playground",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-073",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -14631,10 +14762,16 @@
     ],
     "signalWordAnalysis": [
       "'on its own' beschreibt selbstständiges Handeln.",
-      "'hands … over' bedeutet: an eine andere Person übergeben."
+      "'hands complex requests over to a service rep' bedeutet: an eine Mitarbeiterin oder einen Mitarbeiter übergeben."
     ],
     "germanExplanation": "Agentforce ist das Angebot von Salesforce für KI-Agenten, die Aufgaben erledigen und bei Bedarf an Menschen übergeben.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-074",
@@ -14677,7 +14814,16 @@
       "'typical for this role' fragt nach dem Schwerpunkt, nicht nach Ausnahmen."
     ],
     "germanExplanation": "Administratoren verwalten Benutzer, Daten und Konfiguration. Code schreiben vor allem Developer, die Server betreibt Salesforce.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_welcome"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-075",
@@ -14720,7 +14866,13 @@
       "'separate spreadsheets' beschreibt das Problem: verteilte Daten."
     ],
     "germanExplanation": "Ein CRM sammelt Kundendaten und Kontakte an einem Ort. Absolute Aussagen wie 'no longer any' oder 'every' sind hier falsch.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "crm-basics",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sales-cloud-platform-quick-look/get-to-know-the-sales-cloud-platform",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-076",
@@ -14763,7 +14915,13 @@
       "'sales deals' gehört zu Agentforce Sales (früher Sales Cloud), 'support requests' zu Agentforce Service (früher Service Cloud)."
     ],
     "germanExplanation": "Die beiden Anforderungen gehören zu zwei Produkten: Vertrieb zu Agentforce Sales (früher Sales Cloud), Kundenservice zu Agentforce Service (früher Service Cloud).",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-077",
@@ -14806,7 +14964,13 @@
       "'badges' und 'public page' weisen auf das Trailblazer-Profil hin."
     ],
     "germanExplanation": "Das Trailblazer-Profil ist die öffentliche Seite mit Lernerfolgen und Zertifizierungen einer Person.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+    "topicKey": "trailhead-learning",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/help?article=Trailhead-Profile-Overview",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-078",
