@@ -59,6 +59,25 @@ try {
   assert.equal((await draft(first)).answers.length, 2, "Veraltete Karte hat Antworten verworfen");
   await first.close();
 
+  // Entwürfe aus älteren Fassungen haben weder Kennung noch Zähler.
+  await second.goto("about:blank");
+  const third = await openQuiz(context);
+  await third.evaluate(() => {
+    const { sessionId: _id, revision: _revision, ownerId: _owner, ...old } = JSON.parse(localStorage.getItem("sfz_full_exam_v1"));
+    localStorage.setItem("sfz_full_exam_v1", JSON.stringify(old));
+  });
+  await second.goto(BASE + "/#/quiz");
+  await second.locator("button:has-text('Verwerfen')").waitFor();
+  await third.reload();
+  await third.locator("button:has-text('fortsetzen')").click();
+  await third.waitForSelector(".exam-question");
+  await second.locator("button:has-text('Verwerfen')").click();
+  await second.waitForTimeout(300);
+  assert.equal(await second.locator("dialog[open]").count(), 0, "Veraltete Karte eines alten Entwurfs fragt nach dem Verwerfen");
+  assert.equal((await draft(third)).answers.length, 2);
+  const { sessionId: adopted } = await draft(third);
+  await third.close();
+
   // Anderer Lernpfad: Die Prüfung ist dort nicht sichtbar, wird aber nicht stillschweigend ersetzt.
   await second.evaluate(() => {
     const key = "salesforce-trainer-settings";
@@ -67,7 +86,7 @@ try {
   await second.reload();
   await startButton(second, "Administrator").click();
   await second.locator("dialog[open] button:has-text('Abbrechen')").click();
-  assert.equal((await draft(second)).sessionId, sessionId, "Prüfung des anderen Lernpfads ist weg");
+  assert.equal((await draft(second)).sessionId, adopted, "Prüfung des anderen Lernpfads ist weg");
   await startButton(second, "Administrator").click();
   await second.locator("dialog[open] button:has-text('Verwerfen und neu starten')").click();
   await second.waitForSelector(".exam-question");

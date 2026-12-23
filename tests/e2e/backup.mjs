@@ -33,14 +33,15 @@ const readFile = (page) => page.evaluate(async () => {
   return (await (await root.getFileHandle("salesforce-lernstand.json")).getFile()).text();
 });
 
-/** Wartet, bis die Sicherung im Hintergrund die erwartete Zahl an Antworten enthält. */
-async function savedEntries(page, count) {
+/** Wartet, bis eine Sicherung mit der erwarteten Zahl an Antworten vorliegt, bei `after` eine neuere als diese. */
+async function savedEntries(page, count, after = null) {
   let found;
   for (let attempt = 0; attempt < 50; attempt += 1) {
     // Beim Austausch der Datei ist sie im privaten Dateisystem kurz nicht da.
     const text = await readFile(page).catch(() => "");
-    found = text ? JSON.parse(text).activityLog.length : null;
-    if (found === count) return;
+    const saved = text ? JSON.parse(text) : null;
+    found = saved?.activityLog.length;
+    if (found === count && saved.exportedAt !== after) return saved;
     await page.waitForTimeout(100);
   }
   assert.equal(found, count, "Zahl der gesicherten Antworten");
@@ -109,8 +110,7 @@ async function withFolder() {
   await page.locator("dialog[open] button", { hasText: "Lernstand ersetzen" }).click();
   await page.waitForSelector("text=Lernstand importiert");
   await page.locator("button:has-text('Jetzt sichern')").click();
-  await savedEntries(page, before.activityLog.length);
-  const after = JSON.parse(await readFile(page));
+  const after = await savedEntries(page, before.activityLog.length, before.exportedAt);
   assert.equal(after.activityLog.length, before.activityLog.length, "Aktivitäten nach dem Rückweg");
   assert.equal(after.learningProgress.length, before.learningProgress.length, "Fortschrittseinträge nach dem Rückweg");
 

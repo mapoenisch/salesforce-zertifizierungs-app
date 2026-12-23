@@ -68,11 +68,11 @@ self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
-/** Aus dem früheren gemeinsamen Speicher verschwinden nur die eigenen Dateien. */
+/** Aus dem früheren gemeinsamen Speicher verschwinden nur die eigenen Dateien, auch wenn eine andere Ausgabe darunter liegt. */
 async function clearLegacyCache() {
   if (!(await caches.has(LEGACY_CACHE))) return;
   const cache = await caches.open(LEGACY_CACHE);
-  await Promise.all((await cache.keys()).filter(({ url }) => url.startsWith(SCOPE.href)).map((request) => cache.delete(request)));
+  await Promise.all(FILES.map((file) => cache.delete(file, { ignoreSearch: true })));
   if (!(await cache.keys()).length) await caches.delete(LEGACY_CACHE);
 }
 

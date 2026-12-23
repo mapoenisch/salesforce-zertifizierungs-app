@@ -109,6 +109,18 @@ test("zwei aufgehobene Stände mit gleichem Zeitpunkt überschreiben sich nicht"
   assert.equal(read(target, second.keptAs).activityLog.length, 3);
 });
 
+test("zwei Geräte im selben Ordner: je Gerät bleibt eine aktuelle Kopie", async () => {
+  const device = (source, day, count) => ({ ...backup(activity(count, day)), backupSource: source, exportedAt: new Date().toISOString() });
+  const target = folder();
+  for (let round = 1; round <= 4; round += 1) {
+    await writeToFolder(target, device("111-1", "2026-11-01", round));
+    await writeToFolder(target, device("222-2", "2026-11-02", round));
+  }
+  assert.equal(target.store.size, 3);
+  assert.equal(read(target, "salesforce-lernstand-alt-1111.json").activityLog.length, 4);
+  assert.equal(read(target, "salesforce-lernstand-alt-2222.json").activityLog.length, 3);
+});
+
 test("scheitert das Schreiben, bleibt die letzte Sicherung stehen", async () => {
   const target = folder();
   await writeToFolder(target, backup(activity(2)));

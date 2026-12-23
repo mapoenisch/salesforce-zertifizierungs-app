@@ -224,7 +224,10 @@ export async function render(container, ctx) {
     };
     const discard = async () => {
       // Läuft der Versuch in einem anderen Tab weiter, zeigt die Auswahl erst den aktuellen Stand.
-      const isCurrent = () => currentDraft()?.revision === saved.revision;
+      const isCurrent = () => {
+        const latest = currentDraft();
+        return Boolean(latest) && latest.revision === saved.revision;
+      };
       if (!isCurrent()) {
         close();
         pauseToSetup();

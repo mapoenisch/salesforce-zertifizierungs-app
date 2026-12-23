@@ -102,7 +102,11 @@ async function open(context, address = BASE + "/") {
 async function migrates() {
   Object.assign(site, { version: "A", oldWorker: true });
   const page = await open(await browser.newContext());
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    // Eine zweite Ausgabe unterhalb dieses Pfads nutzt noch den gemeinsamen Speicher.
+    await (await caches.open("sfz-trainer")).put("/zweit/app.js", new Response("zweite Ausgabe"));
+  });
   Object.assign(site, { version: "B", build: "b2", oldWorker: false, fails: (file) => file === "js/views/quiz/setup.js" ? 503 : null });
   await page.reload();
   await page.locator("text=lade die Seite neu").waitFor();
@@ -110,10 +114,9 @@ async function migrates() {
   await page.reload();
   await page.waitForSelector(".active-path-banner");
   await waitForRelease(page, "b2");
-  for (let attempt = 0; (await cacheNames(page)).includes("sfz-trainer"); attempt += 1) {
-    assert.ok(attempt < 50, "Alter Speicher bleibt liegen");
-    await page.waitForTimeout(100);
-  }
+  const legacy = () => page.evaluate(async () => (await (await caches.open("sfz-trainer")).keys()).map(({ url }) => new URL(url).pathname));
+  for (let attempt = 0; (await legacy()).length > 1 && attempt < 50; attempt += 1) await page.waitForTimeout(100);
+  assert.deepEqual(await legacy(), ["/zweit/app.js"], "Alter Speicher: nur die eigenen Dateien verschwinden");
   site.fails = () => "abbruch";
   await page.reload();
   await page.waitForSelector(".active-path-banner");

@@ -114,7 +114,7 @@ export async function writeToFolder(folder, backup) {
   const existing = await readText(folder, FILE_NAME);
   let keptAs = null;
   if (existing.trim() && !isOlderCopy(existing, backup)) {
-    keptAs = await freeName(folder, `salesforce-lernstand-alt-${stamp(existing)}`, existing);
+    keptAs = await copyName(folder, existing);
     await writeText(folder, keptAs, existing);
   }
   await writeText(folder, FILE_NAME, JSON.stringify(backup, null, 2));
@@ -142,11 +142,17 @@ async function writeText(folder, name, text) {
   await writable.close();
 }
 
-/** Nimmt einen Namen, unter dem noch nichts oder genau derselbe Inhalt liegt. */
-async function freeName(folder, base, text) {
+/**
+ * Name für die Kopie. Je Gerät genügt eine: Eine ältere Kopie desselben Lernstands wird ersetzt, eine
+ * mit anderem Inhalt nie.
+ */
+async function copyName(folder, text) {
+  const kept = parse(text);
+  const source = String(kept?.backupSource ?? "").replace(/\W/g, "").slice(0, 8);
   for (let number = 1; ; number += 1) {
-    const name = `${base}${number > 1 ? `-${number}` : ""}.json`;
-    if (["", text].includes(await readText(folder, name))) return name;
+    const name = `salesforce-lernstand-alt-${source || stamp(text)}${number > 1 ? `-${number}` : ""}.json`;
+    const present = await readText(folder, name);
+    if (!present.trim() || present === text || (Array.isArray(kept?.activityLog) && isOlderCopy(present, kept))) return name;
   }
 }
 
@@ -167,7 +173,7 @@ function isOlderCopy(text, backup) {
   if (!Array.isArray(old?.activityLog)) return false;
   if (!containsAll(backup.activityLog.map(withoutId), old.activityLog.map(withoutId))) return false;
   return (Boolean(old.backupSource) && old.backupSource === backup.backupSource) ||
-    (containsAll(backup.learningProgress, old.learningProgress) && containsAll(backup.practiceTaskState, old.practiceTaskState));
+    (containsAll(backup.learningProgress ?? [], old.learningProgress) && containsAll(backup.practiceTaskState ?? [], old.practiceTaskState));
 }
 
 /** Die laufende Nummer vergibt jede Datenbank selbst. */
