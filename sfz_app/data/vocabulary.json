@@ -25,6 +25,37 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-002",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Organization-Wide Default",
+    "clozeSentence": "The ____ setting defines the baseline, most restrictive level of record access before any sharing rules are applied.",
+    "options": [
+      "Organization-Wide Default",
+      "Role Hierarchy",
+      "Permission Set Group",
+      "Field-Level Security"
+    ],
+    "correctOption": "Organization-Wide Default",
+    "germanExplanation": "Legt die restriktivste Grundeinstellung für Datensatzsichtbarkeit fest, bevor Sharing Rules oder Role Hierarchy sie erweitern.",
+    "salesforceContext": "Typischerweise 'Private' oder 'Public Read Only' für sensible Objekte. Sharing Rules und Role Hierarchy können den Grundzugriff nur erweitern; auf unterstützten Objekten (z. B. Custom Objects, Contracts, Tasks, Events, Quotes) können Restriction Rules das Ergebnis nachträglich wieder einschränken.",
+    "memoryHook": "OWD = die engste Ausgangstür beim Sharing (Restriction Rules können unterstützte Objekte danach noch filtern).",
+    "confusableTerms": [
+      "Sharing Rule",
+      "Role Hierarchy"
+    ],
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
+    "topicKey": "organization-wide-defaults",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, All Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-003",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -57,7 +88,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Sharing Rule",
-    "clozeSentence": "A ____ can extend record access beyond the role hierarchy, for example to a public group, but it can never be more restrictive than the org-wide default.",
+    "clozeSentence": "Using ____, you can extend record access beyond the role hierarchy, for example to a public group, without making it more restrictive than the org-wide default.",
     "options": [
       "Sharing Rule",
       "Validation Rule",
@@ -73,6 +104,37 @@
       "Assignment Rule"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-005",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Lookup Relationship",
+    "clozeSentence": "A ____ loosely connects two objects; deletion behavior is configurable, and an optional lookup can clear the field if the parent is deleted.",
+    "options": [
+      "Lookup Relationship",
+      "Master-Detail Relationship",
+      "Junction Object",
+      "Record Type"
+    ],
+    "correctOption": "Lookup Relationship",
+    "germanExplanation": "Verknüpft zwei Objekte locker: Das Löschverhalten ist konfigurierbar – bei einem optionalen Lookup bleibt der Kind-Datensatz erhalten (z. B. mit geleertem Feld), wenn der Eltern-Datensatz gelöscht wird.",
+    "salesforceContext": "Im Gegensatz zu Master-Detail werden Freigaben nicht automatisch vererbt, und das Löschverhalten lässt sich konfigurieren (Feld leeren, Löschen verhindern oder nur bei Custom Objects kaskadierend löschen).",
+    "memoryHook": "Lookup = lose Verbindung, jeder überlebt für sich.",
+    "confusableTerms": [
+      "Master-Detail Relationship",
+      "Junction Object"
+    ],
+    "source": "Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
+    "topicKey": "lookup-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-006",
@@ -107,7 +169,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Record Type",
-    "clozeSentence": "A ____ lets different business processes and picklist values apply to the same object, for example separate sales processes for B2B and B2C.",
+    "clozeSentence": "Each ____ lets different business processes and picklist values apply to the same object, for example separate sales processes for B2B and B2C.",
     "options": [
       "Record Type",
       "Page Layout",
@@ -122,7 +184,9 @@
       "Page Layout",
       "Business Process"
     ],
-    "confusableNotes": {"Business Process": "Legt für Leads, Opportunities oder Cases fest, welche Status- oder Phasenwerte zur Auswahl stehen, und wird einem Record Type zugeordnet."},
+    "confusableNotes": {
+      "Business Process": "Legt für Leads, Opportunities oder Cases fest, welche Status- oder Phasenwerte zur Auswahl stehen, und wird einem Record Type zugeordnet."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -148,7 +212,9 @@
       "Cross-Object Formula",
       "Bucket Field"
     ],
-    "confusableNotes": {"Cross-Object Formula": "Formelfeld, das Werte aus einem verknüpften übergeordneten Datensatz anzeigt. Es fasst keine untergeordneten Datensätze zusammen."},
+    "confusableNotes": {
+      "Cross-Object Formula": "Formelfeld, das Werte aus einem verknüpften übergeordneten Datensatz anzeigt. Es fasst keine untergeordneten Datensätze zusammen."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -184,7 +250,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Approval Process",
-    "clozeSentence": "An ____ routes a record to one or more approvers who must accept or reject it before it can proceed.",
+    "clozeSentence": "Configuring ____ routes a record to one or more approvers who must accept or reject it before it can proceed.",
     "options": [
       "Approval Process",
       "Assignment Rule",
@@ -199,7 +265,9 @@
       "Assignment Rule",
       "Escalation Rule"
     ],
-    "confusableNotes": {"Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."},
+    "confusableNotes": {
+      "Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -210,7 +278,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Assignment Rule",
-    "clozeSentence": "An ____ automatically routes new leads or cases to the correct owner or queue based on defined criteria.",
+    "clozeSentence": "Using ____ automatically routes new leads or cases to the correct owner or queue based on defined criteria.",
     "options": [
       "Assignment Rule",
       "Escalation Rule",
@@ -219,13 +287,15 @@
     ],
     "correctOption": "Assignment Rule",
     "germanExplanation": "Weist neue Leads oder Cases automatisch anhand von Kriterien einem Besitzer oder einer Queue zu.",
-    "salesforceContext": "Häufig kombiniert mit Queues und Escalation Rules für vollautomatischen Case-/Lead-Workflow.",
+    "salesforceContext": "Häufig kombiniert mit Queues; Escalation Rules gibt es nur für Cases.",
     "memoryHook": "Assignment Rule = wer bekommt den neuen Datensatz automatisch?",
     "confusableTerms": [
       "Escalation Rule",
       "Sharing Rule"
     ],
-    "confusableNotes": {"Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."},
+    "confusableNotes": {
+      "Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -253,6 +323,39 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-013",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Data Loader",
+    "clozeSentence": "For loading more than 50,000 records at once, or standard objects like Opportunities, an administrator should use ____ rather than the Data Import Wizard.",
+    "options": [
+      "Data Loader",
+      "Import Wizard",
+      "Report Export",
+      "Duplicate Rule"
+    ],
+    "correctOption": "Data Loader",
+    "germanExplanation": "Werkzeug für große, wiederkehrende Datenoperationen (Import, Update, Export, Löschung) über die Benutzeroberfläche hinaus.",
+    "salesforceContext": "Der Data Import Wizard importiert bis einschließlich 50.000 Datensätze (Accounts, Contacts, Leads, Solutions, Campaign Members, Person Accounts, Custom Objects); für mehr Datensätze oder weitere Standardobjekte nutzt du Data Loader.",
+    "memoryHook": "Data Loader = das schwere Geschütz für große Datenmengen.",
+    "confusableTerms": [
+      "Import Wizard"
+    ],
+    "source": "Salesforce Help: Data Import Wizard (xcloud.data_import_wizard.htm)",
+    "topicKey": "data-loader-vs-import-wizard",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions except Database.com",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html"
+      ]
+    }
+  },
+  {
     "id": "vocab-adm-014",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -260,7 +363,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Duplicate Rule",
-    "clozeSentence": "A ____ works together with a matching rule to warn users or block them from saving a likely duplicate record.",
+    "clozeSentence": "Enabling ____ works together with a matching rule to warn users or block them from saving a likely duplicate record.",
     "options": [
       "Duplicate Rule",
       "Validation Rule",
@@ -276,6 +379,36 @@
       "Validation Rule"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-015",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "topicKey": "validation-rules",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Validation Rule",
+    "clozeSentence": "Configuring ____ displays an error message and blocks saving whenever its error-condition formula evaluates to true.",
+    "options": [
+      "Validation Rule",
+      "Duplicate Rule",
+      "Sharing Rule",
+      "Assignment Rule"
+    ],
+    "correctOption": "Validation Rule",
+    "germanExplanation": "Prüft Datensätze über eine Fehlerformel (Error Condition Formula): Ergibt die Formel TRUE, liegt ein ungültiger Wert vor – Salesforce zeigt die Fehlermeldung an und verhindert das Speichern.",
+    "salesforceContext": "Wichtiger Unterschied: Die Formel beschreibt nicht die gewünschte Geschäftsregel, sondern den Fehlerfall (z. B. ISPICKVAL(StageName, \"Closed Lost\") && ISBLANK(Close_Reason__c) ergibt TRUE und blockiert das Speichern).",
+    "memoryHook": "Validation Rule = Fehlerformel: TRUE bedeutet Fehler erkannt, Speichern wird gestoppt.",
+    "confusableTerms": [
+      "Duplicate Rule"
+    ],
+    "source": "Trailhead: Optimize Data Entry with Validation Rules; Salesforce Help: Define Validation Rules",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/point_click_business_logic/validation_rules",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-016",
@@ -347,7 +480,9 @@
     "confusableTerms": [
       "Lead Assignment Rule"
     ],
-    "confusableNotes": {"Lead Assignment Rule": "Weist neue Leads anhand von Kriterien einem Nutzer oder einer Queue zu. Umgewandelt wird der Lead dabei nicht."},
+    "confusableNotes": {
+      "Lead Assignment Rule": "Weist neue Leads anhand von Kriterien einem Nutzer oder einer Queue zu. Umgewandelt wird der Lead dabei nicht."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -358,7 +493,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Opportunity",
-    "clozeSentence": "An ____ represents a potential sale that a sales team is actively tracking through defined stages.",
+    "clozeSentence": "Each ____ record represents a potential sale that a sales team is actively tracking through defined stages.",
     "options": [
       "Opportunity",
       "Lead",
@@ -454,7 +589,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Case Escalation Rule",
-    "clozeSentence": "A ____ automatically reassigns or notifies someone when a case has not been resolved within a defined time limit.",
+    "clozeSentence": "Configuring ____ automatically reassigns or notifies someone when a case has not been resolved within a defined time limit.",
     "options": [
       "Case Escalation Rule",
       "Case Assignment Rule",
@@ -484,7 +619,7 @@
       "AgentExchange (formerly AppExchange)",
       "Managed Package",
       "Lightning App Builder",
-      "App Menu"
+      "Lightning Experience App Manager"
     ],
     "correctOption": "AgentExchange (formerly AppExchange)",
     "germanExplanation": "Salesforce-Marktplatz für Drittanbieter-Apps und -Komponenten, die in eine Org installiert werden können.",
@@ -503,7 +638,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Managed Package",
-    "clozeSentence": "A ____ from the AgentExchange (formerly AppExchange) has locked, upgradeable components that the installing org typically cannot modify.",
+    "clozeSentence": "Installing ____ from AgentExchange (formerly AppExchange) brings locked, upgradeable components that the installing org typically cannot modify.",
     "options": [
       "Managed Package",
       "Unmanaged Package",
@@ -685,7 +820,9 @@
     "confusableTerms": [
       "Navigation Bar"
     ],
-    "confusableNotes": {"Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."},
+    "confusableNotes": {
+      "Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -710,8 +847,40 @@
     "confusableTerms": [
       "Personal Settings"
     ],
-    "confusableNotes": {"Personal Settings": "Eigene Einstellungen wie Sprache und Zeitzone. Sie gelten nur für die eigene Person."},
+    "confusableNotes": {
+      "Personal Settings": "Eigene Einstellungen wie Sprache und Zeitzone. Sie gelten nur für die eigene Person."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-007",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Global Search",
+    "clozeSentence": "____ lets a user find accessible, indexed records across searchable objects from a single search bar at the top of the page.",
+    "options": [
+      "Global Search",
+      "List View",
+      "App Launcher",
+      "Kanban View"
+    ],
+    "correctOption": "Global Search",
+    "germanExplanation": "Ermöglicht es, über eine einzige Suchleiste am oberen Seitenrand zugängliche und indexierte Datensätze über durchsuchbare Objekte hinweg zu finden.",
+    "salesforceContext": "In Lightning Experience durch Einstein Search unterstützt; findet nur Datensätze, für die Objekt-Suche aktiviert ist, die indexiert wurden und auf die du per Sharing und Feldrechten Zugriff hast.",
+    "memoryHook": "Global Search = zentrale Suchleiste für zugängliche, durchsuchbare Datensätze.",
+    "confusableTerms": [
+      "List View"
+    ],
+    "source": "Salesforce Help: Search Across Salesforce (xcloud.basics_search_parent.htm)",
+    "topicKey": "global-search",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, Unlimited",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-008",
@@ -721,7 +890,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Account",
-    "clozeSentence": "An ____ represents a company or organization that Salesforce data is tracked against, such as a customer or partner.",
+    "clozeSentence": "Each ____ record represents a company or organization that Salesforce data is tracked against, such as a customer or partner.",
     "options": [
       "Account",
       "Contact",
@@ -759,7 +928,9 @@
     "confusableTerms": [
       "Data Integrity"
     ],
-    "confusableNotes": {"Data Integrity": "Beschreibt, ob Daten korrekt, vollständig und einheitlich sind, nicht wer sie sehen darf."},
+    "confusableNotes": {
+      "Data Integrity": "Beschreibt, ob Daten korrekt, vollständig und einheitlich sind, nicht wer sie sehen darf."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 3.2 und 7.2"
   },
   {
@@ -785,6 +956,39 @@
       "Standard Object"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-011",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Report",
+    "clozeSentence": "A ____ displays records matching specific filter criteria in rows and columns and can group data across summary or matrix formats.",
+    "options": [
+      "Report",
+      "Dashboard",
+      "Report Type",
+      "List View"
+    ],
+    "correctOption": "Report",
+    "germanExplanation": "Zeigt Datensätze nach definierten Filterkriterien in Zeilen und Spalten an und kann Ergebnisse gruppieren sowie Zwischen- und Gesamtsummen berechnen.",
+    "salesforceContext": "Im Gegensatz zu einer einfachen List View erlaubt ein Report Gruppierungen, Zwischensummen (Subtotals), Formeln und dient als Datenquelle für Dashboard-Komponenten.",
+    "memoryHook": "Report = Filter + Gruppierung + Zwischensummen in Zeilen und Spalten.",
+    "confusableTerms": [
+      "Dashboard"
+    ],
+    "source": "Salesforce Help: Reports (analytics.rd_reports_overview.htm)",
+    "topicKey": "reports-basics",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_fields_formulas.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "vocab-fnd-012",
@@ -818,7 +1022,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Trailblazer",
-    "clozeSentence": "A ____ is a member of the Salesforce community who learns, connects, and grows their career using Trailhead and other Salesforce resources.",
+    "clozeSentence": "Each ____ is a member of the Salesforce community who learns, connects, and grows their career using Trailhead and other Salesforce resources.",
     "options": [
       "Trailblazer",
       "Trailhead",
@@ -857,7 +1061,9 @@
     "confusableTerms": [
       "Salesforce Classic"
     ],
-    "confusableNotes": {"Salesforce Classic": "Die ältere Benutzeroberfläche von Salesforce vor Lightning Experience."},
+    "confusableNotes": {
+      "Salesforce Classic": "Die ältere Benutzeroberfläche von Salesforce vor Lightning Experience."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -883,7 +1089,9 @@
       "PaaS",
       "CRM"
     ],
-    "confusableNotes": {"PaaS": "Platform as a Service: eine Plattform, auf der Unternehmen eigene Anwendungen entwickeln und betreiben."},
+    "confusableNotes": {
+      "PaaS": "Platform as a Service: eine Plattform, auf der Unternehmen eigene Anwendungen entwickeln und betreiben."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -919,7 +1127,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Related List",
-    "clozeSentence": "A ____ appears on a record's detail page and shows other records linked to it, such as Contacts related to an Account.",
+    "clozeSentence": "Adding ____ displays on a record's detail page the other records linked to it, such as Contacts related to an Account.",
     "options": [
       "Related List",
       "List View",
@@ -943,7 +1151,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Field",
-    "clozeSentence": "A ____ stores a single piece of information on a record, such as a name, date, or amount.",
+    "clozeSentence": "Each ____ stores a single piece of information on a record, such as a name, date, or amount.",
     "options": [
       "Field",
       "Record",
@@ -968,7 +1176,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Record",
-    "clozeSentence": "A ____ is a single instance of data stored in an object, such as one specific customer's Account.",
+    "clozeSentence": "Each ____ is a single instance of data stored in an object, such as one specific customer's Account.",
     "options": [
       "Record",
       "Field",
@@ -1010,6 +1218,40 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-adm-028",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Agentforce Builder (formerly Agent Builder)",
+    "clozeSentence": "____ is the authoring tool used to build, customize, and test an AI agent's subagents (formerly topics), actions, channels, and conversation behavior with preview.",
+    "options": [
+      "Agentforce Builder (formerly Agent Builder)",
+      "Agentforce",
+      "Flow Builder",
+      "Data 360 (formerly Data Cloud)"
+    ],
+    "correctOption": "Agentforce Builder (formerly Agent Builder)",
+    "germanExplanation": "Werkzeug zum Erstellen, Anpassen und Testen eines KI-Agenten samt Subagents (früher Topics), Actions, Kanälen und Konversationsvorschau.",
+    "salesforceContext": "Im Agentforce Builder (früher Agent Builder) baust und testest du die Bausteine des Agenten; wiederverwendbare Prompt-Vorlagen selbst erstellst du hingegen im Prompt Builder.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = die Werkstatt, in der ein Agentforce-Agent zusammengebaut wird.",
+    "confusableTerms": [
+      "Agentforce",
+      "Flow Builder"
+    ],
+    "confusableNotes": {
+      "Flow Builder": "Werkzeug zum Erstellen automatisierter Abläufe (Flows), nicht von KI-Agenten."
+    },
+    "source": "Salesforce Help: Explore Agentforce Builder (ai.agent_builder_tour.htm)",
+    "topicKey": "agentforce-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_builder_tour.htm&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, Developer Editions (with Agentforce licenses)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-029",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -1045,12 +1287,12 @@
     "options": [
       "Multi-Factor Authentication",
       "Permission Set",
-      "Role Hierarchy",
-      "Sharing Rule"
+      "Organization-Wide Default",
+      "Field-Level Security"
     ],
     "correctOption": "Multi-Factor Authentication",
     "germanExplanation": "Verlangt von Nutzern, ihre Identität zusätzlich zu Benutzername und Passwort über einen zweiten Faktor zu bestätigen, z. B. eine Authenticator-App.",
-    "salesforceContext": "Seit 2022 von Salesforce für alle direkten UI-Logins verpflichtend vorgeschrieben, unabhängig vom Lizenztyp.",
+    "salesforceContext": "Für alle direkten UI-Logins in aktiven Produktions- und Sandbox-Orgs verpflichtend (Non-Revenue-Orgs wie Developer Edition und Playgrounds sind ausgenommen); Admins und privilegierte Nutzer brauchen seit 2026 phishing-resistente Methoden (Passkeys).",
     "memoryHook": "MFA = Passwort + ein zweiter Nachweis (z. B. Handy-App), bevor der Login klappt.",
     "confusableTerms": [
       "Permission Set"
@@ -1080,7 +1322,9 @@
       "Object Manager",
       "Schema Builder"
     ],
-    "confusableNotes": {"Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."},
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1091,7 +1335,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Workflow Rule",
-    "clozeSentence": "A ____ is a legacy automation tool that can send email alerts, update fields, or create tasks based on record criteria, but is no longer recommended for new automations.",
+    "clozeSentence": "Legacy ____ automation can send email alerts, update fields, or create tasks based on record criteria, but is no longer recommended for new automations.",
     "options": [
       "Workflow Rule",
       "Flow",
@@ -1107,6 +1351,66 @@
       "Process Builder"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-033",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Outlook Integration",
+    "clozeSentence": "____ lets users view Salesforce records like Contacts and Opportunities inside Outlook and log emails and calendar events directly to them.",
+    "options": [
+      "Outlook Integration",
+      "Chatter Group",
+      "Managed Package",
+      "AgentExchange (formerly AppExchange)"
+    ],
+    "correctOption": "Outlook Integration",
+    "germanExplanation": "Ermöglicht es Nutzern, Salesforce-Datensätze wie Contacts und Opportunities direkt in Outlook anzuzeigen sowie E-Mails und Kalendertermine zu ihnen zu protokollieren.",
+    "salesforceContext": "Zeigt Kontakte, Leads, Opportunities und Cases im Postfach an und protokolliert E-Mails und Termine mit einem Klick am passenden Salesforce-Datensatz.",
+    "memoryHook": "Outlook Integration = Salesforce-Daten direkt im E-Mail-Postfach sichtbar machen.",
+    "confusableTerms": [
+      "Chatter Group"
+    ],
+    "source": "Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
+    "topicKey": "outlook-integration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
+      "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-034",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Prompt Builder",
+    "clozeSentence": "____ is the tool administrators use to build, ground with CRM merge fields, and test reusable prompt templates.",
+    "options": [
+      "Prompt Builder",
+      "Agentforce Builder (formerly Agent Builder)",
+      "Flow Builder",
+      "Lightning App Builder"
+    ],
+    "correctOption": "Prompt Builder",
+    "germanExplanation": "Werkzeug, mit dem Administratoren wiederverwendbare Prompt-Vorlagen (Prompt Templates) erstellen, mit echten CRM-Daten (Grounding) verbinden und testen.",
+    "salesforceContext": "Ergänzt den Agentforce Builder (früher Agent Builder): Agentforce Builder konfiguriert den Agenten (Subagents, früher Topics, sowie Actions); Prompt Builder gestaltet und verwaltet wiederverwendbare Prompt Templates.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = Agenten & Actions; Prompt Builder = wiederverwendbare Prompt-Vorlagen.",
+    "confusableTerms": [
+      "Agentforce Builder (formerly Agent Builder)"
+    ],
+    "source": "Salesforce Help: Prompt Builder Key Concepts (ai.prompt_builder_key_concepts.htm)",
+    "topicKey": "prompt-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.prompt_builder_key_concepts.htm&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited Editions (with Einstein/Agentforce add-ons)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-035",
@@ -1131,7 +1435,9 @@
       "Permission Set",
       "Role"
     ],
-    "confusableNotes": {"Role": "Position in der Role Hierarchy. Sie beeinflusst, welche Datensätze jemand sieht, nicht welche Objektrechte gelten."},
+    "confusableNotes": {
+      "Role": "Position in der Role Hierarchy. Sie beeinflusst, welche Datensätze jemand sieht, nicht welche Objektrechte gelten."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1157,7 +1463,10 @@
       "Trailhead Playground",
       "Production Org"
     ],
-    "confusableNotes": {"Trailhead Playground": "Kostenlose Übungs-Org für Trailhead-Aufgaben, keine Kopie der eigenen Firmen-Org.", "Production Org": "Die echte Org mit Live-Daten, in der das Unternehmen täglich arbeitet."},
+    "confusableNotes": {
+      "Trailhead Playground": "Kostenlose Übungs-Org für Trailhead-Aufgaben, keine Kopie der eigenen Firmen-Org.",
+      "Production Org": "Die echte Org mit Live-Daten, in der das Unternehmen täglich arbeitet."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1283,6 +1592,37 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-042",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Autolaunched Flow",
+    "clozeSentence": "Using ____ (No Trigger) runs automation without screens and is launched by Apex, another flow (as a subflow), or the REST API rather than automatically on a record change.",
+    "options": [
+      "Autolaunched Flow",
+      "Screen Flow",
+      "Record-Triggered Flow",
+      "Scheduled Flow"
+    ],
+    "correctOption": "Autolaunched Flow",
+    "germanExplanation": "Ein Autolaunched Flow (No Trigger) läuft ohne Bildschirme und wird gezielt per Apex, als Subflow aus einem anderen Flow oder über die REST-API gestartet – nicht automatisch durch eine Datensatzänderung.",
+    "salesforceContext": "Präzise Bezeichnung: ‚Autolaunched Flow (No Trigger)‘. Eine normale Flow-Quick-Action startet dagegen typischerweise einen Screen Flow mit Benutzerinteraktion.",
+    "memoryHook": "Autolaunched = kein Bildschirm, aber auch kein automatischer Auslöser bei Datensatzänderung.",
+    "confusableTerms": [
+      "Screen Flow",
+      "Record-Triggered Flow"
+    ],
+    "source": "Salesforce Admin Blog: What Is an Autolaunched Flow? (admin.salesforce.com)",
+    "topicKey": "autolaunched-flow",
+    "evidence": {
+      "url": "https://admin.salesforce.com/blog/2023/what-is-an-autolaunched-flow",
+      "edition": "Salesforce Platform (Flow Builder)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-043",
     "certification": "administrator",
     "examDomainId": "adm-sales-marketing",
@@ -1338,7 +1678,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Knowledge Article",
-    "clozeSentence": "A ____ is a reusable piece of content, such as a how-to guide or FAQ answer, that agents or customers can search for while resolving a case.",
+    "clozeSentence": "Publishing ____ gives agents or customers reusable content, such as a how-to guide or FAQ answer, that they can search while resolving a case.",
     "options": [
       "Knowledge Article",
       "Case",
@@ -1425,7 +1765,9 @@
     "confusableTerms": [
       "Chatter Feed"
     ],
-    "confusableNotes": {"Chatter Feed": "Zeigt vor allem Beiträge, Kommentare und Fragen, keine geplanten Aufgaben oder Termine."},
+    "confusableNotes": {
+      "Chatter Feed": "Zeigt vor allem Beiträge, Kommentare und Fragen, keine geplanten Aufgaben oder Termine."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1436,7 +1778,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Subagent (formerly Topic)",
-    "clozeSentence": "In Agentforce, a ____ groups related instructions and actions around a single job the agent can do, such as answering shipping questions.",
+    "clozeSentence": "In Agentforce, each ____ groups related instructions and actions around a single job the agent can do, such as answering shipping questions.",
     "options": [
       "Subagent (formerly Topic)",
       "Prompt",
@@ -1451,7 +1793,10 @@
       "Action",
       "Prompt"
     ],
-    "confusableNotes": {"Action": "Eine einzelne Aufgabe, die ein Agent ausführen kann, etwa einen Datensatz suchen oder eine E-Mail entwerfen.", "Prompt": "Text mit einer Anweisung an das KI-Modell, nicht die Bündelung mehrerer Anweisungen und Actions."},
+    "confusableNotes": {
+      "Action": "Eine einzelne Aufgabe, die ein Agent ausführen kann, etwa einen Datensatz suchen oder eine E-Mail entwerfen.",
+      "Prompt": "Text mit einer Anweisung an das KI-Modell, nicht die Bündelung mehrerer Anweisungen und Actions."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1559,7 +1904,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Lead",
-    "clozeSentence": "A ____ represents a person or company that has shown interest but has not yet been qualified as a real customer opportunity.",
+    "clozeSentence": "Each ____ represents a person or company that has shown interest but has not yet been qualified as a real customer opportunity.",
     "options": [
       "Lead",
       "Contact",
@@ -1584,7 +1929,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Campaign",
-    "clozeSentence": "A ____ tracks a specific marketing initiative, such as an email newsletter or trade show, and the leads or contacts associated with it.",
+    "clozeSentence": "Each ____ tracks a specific marketing initiative, such as an email newsletter or trade show, and the leads or contacts associated with it.",
     "options": [
       "Campaign",
       "Lead",
@@ -1651,6 +1996,37 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-052",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Field-Level Security",
+    "clozeSentence": "____ is its own access layer controlling visibility and editability of a specific field, though effective access still requires permission on the object.",
+    "options": [
+      "Field-Level Security",
+      "Object Permissions",
+      "Page Layout",
+      "Validation Rule"
+    ],
+    "correctOption": "Field-Level Security",
+    "germanExplanation": "Eigene Sicherheitsebene für Sichtbarkeit und Bearbeitbarkeit einzelner Felder; ein effektiver Feldzugriff setzt jedoch immer auch passende Objektberechtigungen voraus.",
+    "salesforceContext": "Wird über Profile oder Permission Sets vergeben. Selbst bei sichtbarem Feld im Page Layout sperrt FLS den Zugriff – und ohne Objekt-Lese-/Schreibrecht greift das Feldrecht ebenfalls nicht.",
+    "memoryHook": "Field-Level Security = die feinste Sicherheitsebene, pro einzelnem Feld.",
+    "confusableTerms": [
+      "Object Permissions",
+      "Page Layout"
+    ],
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
+    "topicKey": "field-level-security",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Security & Sharing",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-053",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -1699,6 +2075,40 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-055",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Login IP Ranges",
+    "clozeSentence": "____ restrict a profile so users can only log in from listed IP addresses and are denied from any other address.",
+    "options": [
+      "Login IP Ranges",
+      "Login Hours",
+      "Trusted IP Range",
+      "Session Settings"
+    ],
+    "correctOption": "Login IP Ranges",
+    "germanExplanation": "Beschränken ein Profil auf bestimmte IP-Adressbereiche: Logins von außerhalb dieser Adressen werden vollständig verweigert.",
+    "salesforceContext": "Anders als org-weite Trusted IP Ranges unter Network Access (die dort nur die Identitätsprüfung/Security-Token-Abfrage überspringen, ohne fremde IPs zu sperren) blockieren Profil-Login-IP-Ranges jede Anmeldung von außerhalb.",
+    "memoryHook": "Login IP Ranges = von wo aus darf ich rein.",
+    "confusableTerms": [
+      "Login Hours",
+      "Trusted IP Range"
+    ],
+    "confusableNotes": {
+      "Trusted IP Range": "Org-weit unter Network Access: Aus diesen IP-Bereichen entfällt der Verifizierungscode bzw. Security Token; andere IPs bleiben nach Verifizierung erlaubt."
+    },
+    "source": "Salesforce Help: Salesforce Network Access and Profile-Based IP Restrictions (000386441)",
+    "topicKey": "ip-ranges-and-mfa",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000386441&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-056",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -1721,6 +2131,36 @@
       "Multi-Factor Authentication"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-057",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Delegated Administration",
+    "clozeSentence": "____ lets non-admin users manage assigned users (such as resetting passwords or unlocking user accounts) and administer specified custom objects without full System Administrator access.",
+    "options": [
+      "Delegated Administration",
+      "Permission Set Group",
+      "Role Hierarchy",
+      "Public Group"
+    ],
+    "correctOption": "Delegated Administration",
+    "germanExplanation": "Ermöglicht es delegierten Nicht-Admins, zugewiesene Benutzer zu verwalten (z. B. Passwörter zurücksetzen, gesperrte Benutzerkonten entsperren) und ausgewählte Custom Objects zu administrieren – ohne volle Systemadministrator-Rechte.",
+    "salesforceContext": "Entsperrt werden Benutzerkonten (mit der Berechtigung ‚Reset User Passwords and Unlock Users‘, nicht jedoch bei Salesforce-Platform-Lizenzen), während für delegierte Custom Objects Aufgaben wie Felder/Layouts verwaltet werden.",
+    "memoryHook": "Delegated Administration = Admin-Rechte gezielt abgeben, ohne alles freizugeben.",
+    "confusableTerms": [
+      "Permission Set Group"
+    ],
+    "source": "Salesforce Help: Set up a Delegated Administrator (000385384)",
+    "topicKey": "delegated-administration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385384&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Delegated Administration",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-058",
@@ -1769,6 +2209,36 @@
       "Setup Audit Trail"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-060",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "hard",
+    "term": "Named Credential",
+    "clozeSentence": "A ____ defines the callout endpoint URL and links to an External Credential for authentication so Salesforce can call external systems securely.",
+    "options": [
+      "Named Credential",
+      "Connected App",
+      "Single Sign-On",
+      "Trusted IP Range"
+    ],
+    "correctOption": "Named Credential",
+    "germanExplanation": "Definiert die Endpunkt-URL für Callouts und verknüpft im modernen Modell ein External Credential für die Authentifizierung, sodass Zugangsdaten nicht hartcodiert werden müssen.",
+    "salesforceContext": "Im aktuellen Architekturmodell kapselt das verknüpfte External Credential Protokoll (z. B. OAuth) und Principals, während das Named Credential den sicheren Endpunkt bereitstellt.",
+    "memoryHook": "Named Credential = der sichere Schlüsselbund für externe Systeme.",
+    "confusableTerms": [
+      "Connected App"
+    ],
+    "source": "Salesforce Developers: Named Credentials Glossary (nc-glossary.html)",
+    "topicKey": "named-credentials",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/named-credentials/references/named-credentials-reference/nc-glossary.html",
+      "edition": "Salesforce Platform (Named Credentials & External Credentials)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-061",
@@ -1907,7 +2377,7 @@
     ],
     "correctOption": "Compact Layout",
     "germanExplanation": "Bestimmt, welche Felder im Highlights-Bereich oben auf einer Datensatzseite angezeigt werden.",
-    "salesforceContext": "Anders als das Page Layout, das die gesamte Detailseite steuert, betrifft die Compact Layout nur den kompakten Vorschaubereich.",
+    "salesforceContext": "Anders als das Page Layout, das die gesamte Detailseite steuert, betrifft das Compact Layout nur das reguläre Highlights Panel (beim Dynamic Highlights Panel werden die Felder im Lightning App Builder gewählt).",
     "memoryHook": "Compact Layout = die kurze Kurzfassung oben, Page Layout = alles darunter.",
     "confusableTerms": [
       "Page Layout"
@@ -2058,7 +2528,9 @@
     "confusableTerms": [
       "Object Manager"
     ],
-    "confusableNotes": {"Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."},
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2069,7 +2541,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "External ID",
-    "clozeSentence": "An ____ field is marked so it can be used to match records against an external system during data import.",
+    "clozeSentence": "Marking the ____ attribute on a field allows matching records against an external system during data import.",
     "options": [
       "External ID",
       "Formula Field",
@@ -2093,7 +2565,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Custom Tab",
-    "clozeSentence": "A ____ makes a custom object, a web page, or a Lightning component accessible from the navigation bar.",
+    "clozeSentence": "Creating ____ makes a custom object, web page, or Lightning component accessible directly from the navigation bar.",
     "options": [
       "Custom Tab",
       "Custom Object",
@@ -2134,6 +2606,66 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-076",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Path",
+    "clozeSentence": "A ____ visually guides users through picklist steps of a record, such as Case Status stages, with key fields and guidance at each step.",
+    "options": [
+      "Path",
+      "Kanban View",
+      "Compact Layout",
+      "Record Type"
+    ],
+    "correctOption": "Path",
+    "germanExplanation": "Führt Nutzer visuell durch die Auswahllisten-Schritte eines Datensatzes, z. B. Case Status, inklusive Schlüsselfeldern und Hinweisen je Schritt.",
+    "salesforceContext": "Path funktioniert nicht nur bei Opportunities (Sales Path), sondern u. a. auch bei Cases, Leads, Accounts und Custom Objects – konfigurierbar je Objekt, Picklist und Record Type.",
+    "memoryHook": "Path = der Fortschrittsbalken mit Tipps oben auf der Detailseite.",
+    "confusableTerms": [
+      "Kanban View"
+    ],
+    "source": "Salesforce Help: Guide Users with Path (sales.path_overview.htm)",
+    "topicKey": "path-guidance",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-077",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Quick Action",
+    "clozeSentence": "An object-specific ____ lets a user create a related child record or log an activity directly on an open record page, automatically linking it to that parent record.",
+    "options": [
+      "Quick Action",
+      "Global Action",
+      "Custom Tab",
+      "Path"
+    ],
+    "correctOption": "Quick Action",
+    "germanExplanation": "Eine objektbezogene Quick Action erlaubt es direkt auf einer geöffneten Datensatzseite, einen verknüpften Unterdatensatz anzulegen oder eine Aktivität zu protokollieren, wobei die Beziehung zum Elterndatensatz automatisch gesetzt wird.",
+    "salesforceContext": "Im Gegensatz zu einer Global Action ist eine objektbezogene Quick Action an ein bestimmtes Objekt gebunden und verknüpft neu angelegte Datensätze automatisch mit dem aktuellen Elterndatensatz.",
+    "memoryHook": "Quick Action = die schnelle Ein-Klick-Aktion direkt auf der Seite.",
+    "confusableTerms": [
+      "Global Action"
+    ],
+    "source": "Salesforce Help: Object-Specific Actions (platform.actions_overview_object_specific.htm)",
+    "topicKey": "object-specific-quick-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.actions_overview_object_specific.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-078",
     "certification": "administrator",
     "examDomainId": "adm-object-manager",
@@ -2165,7 +2697,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Lightning Record Page",
-    "clozeSentence": "A ____ is the customizable layout of components, built in Lightning App Builder, that makes up a record's detail view.",
+    "clozeSentence": "Configuring ____ sets up the customizable layout of components, built in Lightning App Builder, that makes up a record's detail view.",
     "options": [
       "Lightning Record Page",
       "Page Layout",
@@ -2180,6 +2712,36 @@
       "Page Layout"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-080",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "App Manager",
+    "clozeSentence": "The ____ in Setup lists Lightning apps and External Client Apps (or existing Connected Apps) so an administrator can create or configure them.",
+    "options": [
+      "App Manager",
+      "Object Manager",
+      "App Launcher",
+      "Lightning App Builder"
+    ],
+    "correctOption": "App Manager",
+    "germanExplanation": "Listet in Setup Lightning Apps sowie External Client Apps (und bestehende Connected Apps) auf und erlaubt Administratoren deren Einrichtung und Bearbeitung.",
+    "salesforceContext": "Unterscheide vom App Launcher für Endnutzer. Seit Spring ’26 ist das Neuanlegen von Connected Apps standardmäßig deaktiviert bzw. abgelöst – für neue Integrationen nutzt man External Client Apps (ECAs).",
+    "memoryHook": "App Manager = die Verwaltung der Apps, App Launcher = das Wechseln zwischen ihnen.",
+    "confusableTerms": [
+      "App Launcher"
+    ],
+    "source": "Salesforce Help: New Connected Apps Can No Longer Be Created in Spring '26 (005228017)",
+    "topicKey": "app-manager-and-ecas",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+      "edition": "Lightning Experience; Spring '26 (External Client Apps & App Manager)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-081",
@@ -2237,7 +2799,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Campaign Member",
-    "clozeSentence": "A ____ record links a specific lead or contact to a campaign and tracks their individual status, such as 'Responded'.",
+    "clozeSentence": "Each ____ record links a specific lead or contact to a campaign and tracks their individual status, such as 'Responded'.",
     "options": [
       "Campaign Member",
       "Campaign Influence",
@@ -2275,8 +2837,43 @@
     "confusableTerms": [
       "Lead Status"
     ],
-    "confusableNotes": {"Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."},
+    "confusableNotes": {
+      "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-085",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Sales Path",
+    "clozeSentence": "A ____ guides sales reps through opportunity stages with tips and key fields shown at each step.",
+    "options": [
+      "Sales Path",
+      "Lead Process",
+      "Kanban View",
+      "Sales Process"
+    ],
+    "correctOption": "Sales Path",
+    "germanExplanation": "Führt Vertriebsmitarbeiter mit Tipps und wichtigen Feldern durch die Opportunity-Stages.",
+    "salesforceContext": "Konkrete, für Opportunities konfigurierte Ausprägung des allgemeinen Path-Features.",
+    "memoryHook": "Sales Path = Path speziell für Opportunities.",
+    "confusableTerms": [
+      "Path"
+    ],
+    "source": "Salesforce Help: Guide Users with Path (sales.path_overview.htm)",
+    "topicKey": "path-guidance",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000388000&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-086",
@@ -2286,12 +2883,12 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Opportunity Contact Role",
-    "clozeSentence": "An ____ specifies how a particular contact is involved in a deal, such as 'Decision Maker' or 'Influencer'.",
+    "clozeSentence": "This ____ record specifies how a particular contact is involved in a deal, such as 'Decision Maker' or 'Influencer'.",
     "options": [
       "Opportunity Contact Role",
       "Campaign Member",
-      "Lead Source",
-      "Case Team"
+      "Account Team Member",
+      "Campaign Member Status"
     ],
     "correctOption": "Opportunity Contact Role",
     "germanExplanation": "Gibt an, welche Rolle ein bestimmter Contact bei einem Geschäft spielt, z. B. 'Entscheider' oder 'Einflussnehmer'.",
@@ -2310,7 +2907,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Product",
-    "clozeSentence": "A ____ record represents an item or service that can be added as an opportunity line item on a deal.",
+    "clozeSentence": "Each ____ record represents an item or service that can be added as an opportunity line item on a deal.",
     "options": [
       "Product",
       "Price Book",
@@ -2334,7 +2931,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Price Book",
-    "clozeSentence": "A ____ defines which products are available for sale and at which price for a given opportunity.",
+    "clozeSentence": "Each ____ defines which products are available for sale and at which price for a given opportunity.",
     "options": [
       "Price Book",
       "Product",
@@ -2358,7 +2955,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Quote",
-    "clozeSentence": "A ____ is a formal, printable or emailable document listing the products, prices, and terms proposed to a customer.",
+    "clozeSentence": "Each ____ is a formal, printable or emailable document listing the products, prices, and terms proposed to a customer.",
     "options": [
       "Quote",
       "Order",
@@ -2372,7 +2969,9 @@
     "confusableTerms": [
       "Order"
     ],
-    "confusableNotes": {"Order": "Auftrag, nachdem der Kunde zugesagt hat. Ein Quote ist nur das Angebot."},
+    "confusableNotes": {
+      "Order": "Auftrag, nachdem der Kunde zugesagt hat. Ein Quote ist nur das Angebot."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2397,7 +2996,9 @@
     "confusableTerms": [
       "Lead Status"
     ],
-    "confusableNotes": {"Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."},
+    "confusableNotes": {
+      "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2425,6 +3026,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-092",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Big Deal Alert",
+    "clozeSentence": "Configuring ____ automatically sends a plain-text email alert to specified recipients when an opportunity reaches configured amount and probability thresholds.",
+    "options": [
+      "Big Deal Alert",
+      "Approval Process",
+      "Escalation Rule",
+      "Forecasting"
+    ],
+    "correctOption": "Big Deal Alert",
+    "germanExplanation": "Sendet automatisch eine reine Text-E-Mail an hinterlegte Empfänger, sobald eine Opportunity festgelegte Schwellenwerte bei Betrag und Wahrscheinlichkeit erreicht.",
+    "salesforceContext": "Big Deal Alerts versenden E-Mails (keine Chatter-Posts) und greifen beim Erreichen von Betrag + Wahrscheinlichkeit – auch bevor die Opportunity zwingend Closed Won ist.",
+    "memoryHook": "Big Deal Alert = automatische E-Mail bei Betrags- und Wahrscheinlichkeitsschwelle.",
+    "confusableTerms": [
+      "Approval Process"
+    ],
+    "source": "Salesforce Help: Set Up Big Deal Alerts for Opportunities (sales.activating_big_deal_alerts.htm)",
+    "topicKey": "big-deal-alerts",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-093",
     "certification": "administrator",
     "examDomainId": "adm-service-support",
@@ -2432,7 +3063,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Case Assignment Rule",
-    "clozeSentence": "A ____ automatically routes a new case to the correct queue or agent based on criteria like priority or product.",
+    "clozeSentence": "Using ____ automatically routes a new case to the correct queue or agent based on criteria like priority or product.",
     "options": [
       "Case Assignment Rule",
       "Case Escalation Rule",
@@ -2456,7 +3087,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Auto-Response Rule",
-    "clozeSentence": "An ____ automatically sends a confirmation email to a customer as soon as their case is created.",
+    "clozeSentence": "Configuring ____ automatically sends a confirmation email to a customer as soon as their case is created.",
     "options": [
       "Auto-Response Rule",
       "Case Assignment Rule",
@@ -2480,7 +3111,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "hard",
     "term": "Entitlement Process",
-    "clozeSentence": "An ____ tracks the specific customer support terms a case is eligible for, such as response times based on a purchased service level.",
+    "clozeSentence": "Configuring ____ tracks the specific customer support terms a case is eligible for, such as response times based on a purchased service level.",
     "options": [
       "Entitlement Process",
       "Milestone",
@@ -2505,7 +3136,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Milestone",
-    "clozeSentence": "A ____ represents a required step in an entitlement process, such as 'First Response', with its own deadline.",
+    "clozeSentence": "Each ____ represents a required step in an entitlement process, such as 'First Response', with its own deadline.",
     "options": [
       "Milestone",
       "Entitlement Process",
@@ -2529,7 +3160,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Service Level Agreement",
-    "clozeSentence": "A ____ defines the response and resolution times a company promises its customers for support cases.",
+    "clozeSentence": "Each ____ defines the response and resolution times a company promises its customers for support cases.",
     "options": [
       "Service Level Agreement",
       "Entitlement Process",
@@ -2577,7 +3208,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Case Comment",
-    "clozeSentence": "A ____ lets an agent add an internal or customer-visible note to a case without changing its status.",
+    "clozeSentence": "Adding ____ lets an agent attach an internal or customer-visible note to a case without changing its status.",
     "options": [
       "Case Comment",
       "Case Team",
@@ -2601,7 +3232,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Support Process",
-    "clozeSentence": "A ____ defines the specific case statuses available for a particular record type, such as a simplified flow for a self-service case type.",
+    "clozeSentence": "Configuring ____ defines the specific case statuses available for a particular record type, such as a simplified flow for a self-service case type.",
     "options": [
       "Support Process",
       "Entitlement Process",
@@ -2697,7 +3328,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Unmanaged Package",
-    "clozeSentence": "Unlike a managed package, an ____ installs components that the org can freely edit afterward, but it cannot be automatically upgraded.",
+    "clozeSentence": "Unlike a managed package, installing ____ adds components that the org can freely edit afterward, though it cannot be automatically upgraded.",
     "options": [
       "Unmanaged Package",
       "Managed Package",
@@ -2714,6 +3345,66 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-105",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Lightning Sync",
+    "clozeSentence": "____ is a legacy sync service (unavailable to new Salesforce customers since Winter '21) that synchronizes contacts and events between Salesforce and Microsoft or Google accounts.",
+    "options": [
+      "Lightning Sync",
+      "Salesforce Inbox",
+      "Outlook Integration",
+      "Shared Activities"
+    ],
+    "correctOption": "Lightning Sync",
+    "germanExplanation": "Historischer Synchronisationsdienst (für Neukunden seit Winter ’21 nicht mehr verfügbar), der Contacts und Events zwischen Salesforce und Microsoft- oder Google-Konten abgleicht.",
+    "salesforceContext": "Für Bestandskunden vor Winter ’21 weiter aktiv, aber ohne neue Funktionen; Neukunden nutzen stattdessen Einstein Activity Capture.",
+    "memoryHook": "Lightning Sync = Vorgänger-Sync (seit Winter ’21 für Neukunden durch Einstein Activity Capture ersetzt).",
+    "confusableTerms": [
+      "Outlook Integration"
+    ],
+    "source": "Salesforce Help: Lightning Sync Retirement (000380330)",
+    "topicKey": "einstein-activity-capture",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000380330&language=en_US&type=1",
+      "edition": "Salesforce Classic & Lightning Experience (Legacy for pre-Winter '21 orgs; Einstein Activity Capture for new orgs)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-106",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Salesforce Inbox",
+    "clozeSentence": "____ extends the Outlook or Gmail integration with productivity add-on features such as email open tracking, Send Later scheduling, and calendar sync.",
+    "options": [
+      "Salesforce Inbox",
+      "Lightning Sync",
+      "Outlook Integration",
+      "Email Template"
+    ],
+    "correctOption": "Salesforce Inbox",
+    "germanExplanation": "Erweitert die Outlook- oder Gmail-Integration um Zusatzfunktionen wie E-Mail-Öffnungstracking, zeitversetztes Senden (Send Later) und Kalendersynchronisation.",
+    "salesforceContext": "Während schon die Basis-Outlook-Integration CRM-Daten anzeigt und E-Mails protokolliert, erfordert ____ eine Inbox-Lizenz und die Berechtigung ‚Use Inbox‘ für Send Later, Tracking und Kalender-Sync.",
+    "memoryHook": "Salesforce Inbox = Salesforce direkt im E-Mail-Postfach.",
+    "confusableTerms": [
+      "Lightning Sync"
+    ],
+    "source": "Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
+    "topicKey": "salesforce-inbox",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited (with Inbox license)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-107",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -2721,7 +3412,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Email Template",
-    "clozeSentence": "An ____ lets users send consistently formatted emails with merge fields that automatically pull in record data.",
+    "clozeSentence": "Using ____ lets users send consistently formatted emails with merge fields that automatically pull in record data.",
     "options": [
       "Email Template",
       "Quick Action",
@@ -2735,7 +3426,9 @@
     "confusableTerms": [
       "Quote Template"
     ],
-    "confusableNotes": {"Quote Template": "Vorlage für das PDF eines Angebots, nicht für E-Mails."},
+    "confusableNotes": {
+      "Quote Template": "Vorlage für das PDF eines Angebots, nicht für E-Mails."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2794,7 +3487,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Task",
-    "clozeSentence": "A ____ represents a to-do item with a due date, such as 'Follow up with customer', that can be linked to a record.",
+    "clozeSentence": "Each ____ represents a to-do item with a due date, such as 'Follow up with customer', that can be linked to a record.",
     "options": [
       "Task",
       "Event",
@@ -2818,7 +3511,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Event",
-    "clozeSentence": "An ____ represents a scheduled meeting or call with a specific start and end time, linked to a record.",
+    "clozeSentence": "Each ____ represents a scheduled meeting or call with a specific start and end time, linked to a record.",
     "options": [
       "Event",
       "Task",
@@ -2931,6 +3624,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-116",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Joined Report",
+    "clozeSentence": "A ____ combines data from multiple report types that share a common object (such as Account) into separate blocks on a single report.",
+    "options": [
+      "Joined Report",
+      "Matrix Report",
+      "Custom Report Type",
+      "Dashboard Component"
+    ],
+    "correctOption": "Joined Report",
+    "germanExplanation": "Kombiniert Daten aus mehreren Berichtstypen, die ein gemeinsames Objekt (wie Account) teilen, als separate Blöcke in einem einzigen Bericht.",
+    "salesforceContext": "Typisches Beispiel: Opportunities und Cases über das gemeinsame Objekt Account nebeneinander darstellen (völlig unverbundene Berichtstypen gehen nicht).",
+    "memoryHook": "Joined Report = mehrere Report-Blöcke nebeneinander in einem Report.",
+    "confusableTerms": [
+      "Matrix Report"
+    ],
+    "source": "Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
+    "topicKey": "joined-reports",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-117",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -2977,6 +3700,66 @@
       "Filter Logic"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-119",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Report Subscription",
+    "clozeSentence": "In Lightning Experience, a ____ (Subscribe) emails refreshed report results—optionally with .xlsx/.csv attachments or threshold conditions—on a schedule.",
+    "options": [
+      "Report Subscription",
+      "Scheduled Report",
+      "Dashboard Refresh",
+      "Report Export"
+    ],
+    "correctOption": "Report Subscription",
+    "germanExplanation": "In Lightning Experience sendet ein Berichtsabonnement (Subscribe) aktualisierte Berichtsergebnisse nach Zeitplan per E-Mail – optional mit .xlsx-/.csv-Anhang oder Schwellenwertbedingungen.",
+    "salesforceContext": "Während Salesforce Classic geplante Berichte über ‚Schedule Future Runs‘ versendet, bietet Lightning Experience dafür ‚Subscribe‘ mit optionalen Dateianhängen und Versandbedingungen.",
+    "memoryHook": "Report Subscription = der Report kommt automatisch per E-Mail zu mir.",
+    "confusableTerms": [
+      "Scheduled Report"
+    ],
+    "source": "Salesforce Help: Subscribe to Reports in Lightning Experience (analytics.reports_subscribe_lex.htm)",
+    "topicKey": "report-subscriptions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Platform, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-120",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Scheduled Report",
+    "clozeSentence": "In Salesforce Classic, a ____ runs a report on a daily, weekly, or monthly schedule and can email the HTML results to specified users.",
+    "options": [
+      "Scheduled Report",
+      "Report Subscription",
+      "Dashboard Refresh",
+      "Dynamic Dashboard"
+    ],
+    "correctOption": "Scheduled Report",
+    "germanExplanation": "Führt in Salesforce Classic einen Bericht täglich, wöchentlich oder monatlich zum gewählten Termin aus und kann die HTML-Ergebnisse per E-Mail an Nutzer senden.",
+    "salesforceContext": "Ein Scheduled Report läuft zum geplanten Zeitpunkt (garantiert also keine laufende Echtzeit-Aktualität dazwischen) und unterstützt ebenfalls E-Mail-Versand; in Lightning Experience nutzt man ‚Subscribe‘ (Report Subscription).",
+    "memoryHook": "Scheduled Report = Classic-Berichtsplan (kann zum Termin laufen und per E-Mail senden).",
+    "confusableTerms": [
+      "Report Subscription"
+    ],
+    "source": "Salesforce Help: Schedule a Report for Refresh (analytics.reports_schedule.htm)",
+    "topicKey": "scheduled-reports",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_schedule.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-121",
@@ -3274,12 +4057,12 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Screen Flow",
-    "clozeSentence": "A ____ collects input from a user through one or more screens before completing an automated process.",
+    "clozeSentence": "Using ____ collects input from a user through one or more screens before completing an automated process.",
     "options": [
       "Screen Flow",
       "Autolaunched Flow",
       "Record-Triggered Flow",
-      "Scheduled-Triggered Flow"
+      "Schedule-Triggered Flow"
     ],
     "correctOption": "Screen Flow",
     "germanExplanation": "Sammelt über eine oder mehrere Bildschirmseiten Eingaben von einem Nutzer, bevor ein automatisierter Prozess abgeschlossen wird.",
@@ -3302,7 +4085,7 @@
     "options": [
       "Record-Triggered Flow",
       "Screen Flow",
-      "Scheduled-Triggered Flow",
+      "Schedule-Triggered Flow",
       "Subflow"
     ],
     "correctOption": "Record-Triggered Flow",
@@ -3310,9 +4093,40 @@
     "salesforceContext": "Kann 'before save' (schneller, gleicher Datensatz) oder 'after save' (kann auch andere Datensätze ändern) konfiguriert werden.",
     "memoryHook": "Record-Triggered Flow = reagiert automatisch auf Datensatzänderungen.",
     "confusableTerms": [
-      "Scheduled-Triggered Flow"
+      "Schedule-Triggered Flow"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-135",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Schedule-Triggered Flow",
+    "clozeSentence": "Configuring ____ runs automation automatically at a specific date and time, or on a recurring schedule, independent of any record change.",
+    "options": [
+      "Schedule-Triggered Flow",
+      "Record-Triggered Flow",
+      "Screen Flow",
+      "Autolaunched Flow"
+    ],
+    "correctOption": "Schedule-Triggered Flow",
+    "germanExplanation": "Läuft automatisch zu einem festen Zeitpunkt oder wiederkehrend, unabhängig von einer Datensatzänderung.",
+    "salesforceContext": "Typischer Anwendungsfall: täglich prüfen, ob Verträge in den nächsten 30 Tagen auslaufen.",
+    "memoryHook": "Schedule-Triggered Flow = startet nach der Uhr, nicht durch Datensatzänderung.",
+    "confusableTerms": [
+      "Record-Triggered Flow"
+    ],
+    "source": "Salesforce Help: Schedule-Triggered Flows (platform.flow_concepts_trigger_schedule.htm)",
+    "topicKey": "schedule-triggered-flow",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Flow Builder",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-136",
@@ -3394,7 +4208,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Get Records Element",
-    "clozeSentence": "A ____ retrieves records from Salesforce that match specified filter criteria for use later in the flow.",
+    "clozeSentence": "Using the ____ retrieves records from Salesforce that match specified filter criteria for use later in the flow.",
     "options": [
       "Get Records Element",
       "Decision Element",
@@ -3490,7 +4304,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Approval Step",
-    "clozeSentence": "An ____ defines a single stage in an approval process, including who the approver is and what criteria apply.",
+    "clozeSentence": "Each ____ defines a single stage in an approval process, including who the approver is and what criteria apply.",
     "options": [
       "Approval Step",
       "Final Approval Action",
@@ -3514,12 +4328,12 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Final Approval Action",
-    "clozeSentence": "A ____ automatically fires once a record is fully approved, such as updating a field or locking the record.",
+    "clozeSentence": "Configuring ____ automatically runs actions once a record is fully approved, such as updating a field or locking the record.",
     "options": [
       "Final Approval Action",
       "Approval Step",
-      "Reminder",
-      "Fault Path"
+      "Initial Submission Action",
+      "Record-Triggered Flow"
     ],
     "correctOption": "Final Approval Action",
     "germanExplanation": "Wird automatisch ausgelöst, sobald ein Datensatz vollständig genehmigt wurde, z. B. Feldaktualisierung oder Sperrung des Datensatzes.",
@@ -3586,7 +4400,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Assignment Element",
-    "clozeSentence": "An ____ sets or changes the value of a variable or record field while a flow is running.",
+    "clozeSentence": "Using the ____ sets or changes the value of a variable or record field while a flow is running.",
     "options": [
       "Assignment Element",
       "Decision Element",
@@ -3614,7 +4428,7 @@
     "options": [
       "Paused Flow Interview",
       "Fault Path",
-      "Scheduled-Triggered Flow",
+      "Schedule-Triggered Flow",
       "Subflow"
     ],
     "correctOption": "Paused Flow Interview",
@@ -3622,7 +4436,7 @@
     "salesforceContext": "Nutzer mit passenden Rechten können pausierte Flow-Läufe in Setup einsehen und bei Bedarf abbrechen.",
     "memoryHook": "Paused Flow Interview = der Flow wartet gerade, läuft aber später weiter.",
     "confusableTerms": [
-      "Scheduled-Triggered Flow"
+      "Schedule-Triggered Flow"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -3634,7 +4448,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Agent Action",
-    "clozeSentence": "An ____ is a specific task an Agentforce agent can perform, such as looking up an order or updating a case.",
+    "clozeSentence": "In Agentforce, each ____ is a specific task an agent can perform, such as looking up an order or updating a case.",
     "options": [
       "Agent Action",
       "Subagent (formerly Topic)",
@@ -3686,7 +4500,7 @@
     "options": [
       "Data 360 (formerly Data Cloud)",
       "Data Loader",
-      "Customer 360",
+      "AgentExchange (formerly AppExchange)",
       "Schema Builder"
     ],
     "correctOption": "Data 360 (formerly Data Cloud)",
@@ -3706,7 +4520,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Large Language Model",
-    "clozeSentence": "A ____ is the underlying AI model that interprets natural language and generates an agent's responses.",
+    "clozeSentence": "Behind Agentforce, the ____ is the underlying AI model that interprets natural language and generates an agent's responses.",
     "options": [
       "Large Language Model",
       "Agentforce Builder (formerly Agent Builder)",
@@ -3747,6 +4561,39 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-154",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Utterance",
+    "clozeSentence": "Each ____ is an example phrase a customer might type or say, used in tests and evaluations to check whether an agent selects the intended subagent (formerly topic).",
+    "options": [
+      "Utterance",
+      "Instructions",
+      "Guardrail",
+      "Prompt"
+    ],
+    "correctOption": "Utterance",
+    "germanExplanation": "Eine Beispieläußerung eines Kunden, die vor allem in Tests und Auswertungen genutzt wird, um zu prüfen, ob der Agent den passenden Subagent (früher Topic) und die richtige Action wählt.",
+    "salesforceContext": "Utterances dienen als Test- und Prüfbeispiele; die eigentliche Auswahl im Betrieb steuerst du über Beschreibung und Anweisungen des Subagenten (kein eigenes Modelltraining durch Beispielsätze).",
+    "memoryHook": "Utterance = Test-Beispielsatz eines Kunden (kein ML-Training, sondern Prüfung der Subagent-Auswahl).",
+    "confusableTerms": [
+      "Instructions"
+    ],
+    "source": "Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
+    "topicKey": "agentforce-utterances",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_test_prep.htm&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (Agentforce)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-155",
     "certification": "administrator",
     "examDomainId": "adm-agentforce",
@@ -3778,7 +4625,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Guardrail",
-    "clozeSentence": "A ____ is an explicit restriction that prevents an agent from taking a certain action or discussing a certain topic.",
+    "clozeSentence": "Configuring ____ sets an explicit restriction that prevents an agent from taking a certain action or discussing a certain topic.",
     "options": [
       "Guardrail",
       "Instructions",
@@ -3816,7 +4663,9 @@
     "confusableTerms": [
       "Trailhead Badge"
     ],
-    "confusableNotes": {"Trailhead Badge": "Abzeichen für ein abgeschlossenes Lernmodul oder Projekt auf Trailhead, keine offizielle Prüfung."},
+    "confusableNotes": {
+      "Trailhead Badge": "Abzeichen für ein abgeschlossenes Lernmodul oder Projekt auf Trailhead, keine offizielle Prüfung."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -3827,7 +4676,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Trailblazer Community",
-    "clozeSentence": "The ____ is Salesforce's online forum where users ask questions, share knowledge, and connect with other Trailblazers.",
+    "clozeSentence": "The ____ connects Salesforce users in Slack and local groups to ask questions, share knowledge, and connect with other Trailblazers.",
     "options": [
       "Trailblazer Community",
       "Trailhead",
@@ -3835,13 +4684,22 @@
       "Chatter"
     ],
     "correctOption": "Trailblazer Community",
-    "germanExplanation": "Salesforces Online-Forum, in dem Nutzer Fragen stellen, Wissen teilen und sich mit anderen Trailblazern vernetzen.",
+    "germanExplanation": "Salesforces weltweite Community (Austausch in Slack und lokalen Community Groups), in der Nutzer Fragen stellen, Wissen teilen und sich mit anderen Trailblazern vernetzen; das frühere Webforum ist seit 30.10.2026 nur noch als Archiv lesbar.",
     "salesforceContext": "Ergänzt Trailhead um den sozialen, community-getriebenen Austausch.",
-    "memoryHook": "Trailblazer Community = das Forum, Trailhead = die Lernplattform.",
+    "memoryHook": "Trailblazer Community = Austausch in Slack & Gruppen, Trailhead = die Lernplattform.",
     "confusableTerms": [
       "Trailhead"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "topicKey": "trailblazer-community",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/trailblazercommunity",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-029",
@@ -4009,7 +4867,9 @@
     "confusableTerms": [
       "Programmatic"
     ],
-    "confusableNotes": {"Programmatic": "Anpassung mit Code, etwa mit Apex oder Lightning Web Components."},
+    "confusableNotes": {
+      "Programmatic": "Anpassung mit Code, etwa mit Apex oder Lightning Web Components."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4020,7 +4880,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Ecosystem Partner",
-    "clozeSentence": "An ____ is a company that builds apps, provides consulting, or otherwise extends the value of the Salesforce Platform.",
+    "clozeSentence": "Each ____ is a company that builds apps, provides consulting, or otherwise extends the value of the Salesforce Platform.",
     "options": [
       "Ecosystem Partner",
       "Implementation Partner",
@@ -4044,7 +4904,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Implementation Partner",
-    "clozeSentence": "An ____ is a consulting company that helps customers configure and roll out Salesforce for their specific business.",
+    "clozeSentence": "Working with this ____ brings in a consulting company that helps customers configure and roll out Salesforce for their specific business.",
     "options": [
       "Implementation Partner",
       "ISV",
@@ -4068,7 +4928,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "ISV",
-    "clozeSentence": "An ____ (Independent Software Vendor) builds and sells its own packaged product on the Salesforce Platform, often via the AgentExchange (formerly AppExchange).",
+    "clozeSentence": "Every ____ (Independent Software Vendor) builds and sells its own packaged product on the Salesforce Platform, often via AgentExchange (formerly AppExchange).",
     "options": [
       "ISV",
       "Implementation Partner",
@@ -4116,7 +4976,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Administrator",
-    "clozeSentence": "An ____ is the person inside an organization who configures, maintains, and supports its Salesforce org day to day.",
+    "clozeSentence": "The ____ is the person inside an organization who configures, maintains, and supports its Salesforce org day to day.",
     "options": [
       "Administrator",
       "Developer",
@@ -4140,7 +5000,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Developer",
-    "clozeSentence": "A ____ writes custom code, such as Apex or Lightning components, to extend Salesforce beyond point-and-click configuration.",
+    "clozeSentence": "The ____ writes custom code, such as Apex or Lightning components, to extend Salesforce beyond point-and-click configuration.",
     "options": [
       "Developer",
       "Administrator",
@@ -4179,6 +5039,36 @@
       "Developer Edition"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-043",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Developer Edition",
+    "clozeSentence": "A ____ is a free Salesforce org for learning, building, and testing that includes edition limits and expires after prolonged inactivity.",
+    "options": [
+      "Developer Edition",
+      "Free Trial Org",
+      "Sandbox",
+      "Production Org"
+    ],
+    "correctOption": "Developer Edition",
+    "germanExplanation": "Eine kostenlose Salesforce-Org zum Lernen, Bauen und Testen, die Funktions- und Speicherbegrenzungen hat und bei längerer Inaktivität abläuft.",
+    "salesforceContext": "Aktuelle Developer Edition Orgs (mit Agentforce und Data 360, früher Data Cloud) werden nach 45 Tagen Inaktivität gelöscht (Legacy-DE-Orgs nach 180 Tagen, sofern keine Ausnahme wie Dev Hub oder veröffentlichtes Managed Package greift).",
+    "memoryHook": "Developer Edition = kostenlos zum Üben, aber mit Limits und Ablauf bei Inaktivität.",
+    "confusableTerms": [
+      "Free Trial Org"
+    ],
+    "source": "Salesforce Help: Developer Org Expiration (xcloud.admin_de_org_expiration.htm)",
+    "topicKey": "developer-edition",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_de_org_expiration.htm&language=en_US&type=5",
+      "edition": "Developer Edition (Current & Legacy Developer Edition Orgs)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-044",
@@ -4277,6 +5167,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-fnd-048",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "User Menu",
+    "clozeSentence": "The ____ in the top-right corner lets a user access personal settings, switch between added org usernames, or log out.",
+    "options": [
+      "User Menu",
+      "Notification Bell",
+      "App Launcher",
+      "Setup"
+    ],
+    "correctOption": "User Menu",
+    "germanExplanation": "Ermöglicht oben rechts über den Avatar den Zugriff auf persönliche Einstellungen, das Wechseln zwischen verknüpften Org-Benutzernamen (z. B. zu einer Sandbox) oder das Abmelden.",
+    "salesforceContext": "Ein direkter Wechsel zwischen Produktion und Sandbox im User Menu setzt ‚Enable user switching‘ in den Session Settings und ein hinzugefügtes Konto über ‚Add Username‘ voraus.",
+    "memoryHook": "User Menu = Profil-Menü oben rechts (Einstellungen, Kontowechsel, Logout).",
+    "confusableTerms": [
+      "Notification Bell"
+    ],
+    "source": "Salesforce Help: Switch Between Usernames in Salesforce Lightning Experience (000390269)",
+    "topicKey": "user-menu",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000390269&language=en_US&type=1",
+      "edition": "Lightning Experience",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-fnd-049",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
@@ -4364,8 +5284,8 @@
       "Activity Timeline"
     ],
     "correctOption": "Highlights Panel",
-    "germanExplanation": "Erscheint oben auf einer Datensatzseite und fasst die wichtigsten Felder zusammen, gesteuert durch die Compact Layout.",
-    "salesforceContext": "Erste Information, die ein Nutzer beim Öffnen eines Datensatzes sieht.",
+    "germanExplanation": "Erscheint oben auf einer Datensatzseite und fasst die wichtigsten Felder zusammen, beim regulären Highlights Panel gesteuert durch das Compact Layout.",
+    "salesforceContext": "Erste Information, die ein Nutzer beim Öffnen eines Datensatzes sieht; beim neueren Dynamic Highlights Panel werden die Felder direkt im Lightning App Builder gewählt.",
     "memoryHook": "Highlights Panel = die Kurzübersicht ganz oben auf der Detailseite.",
     "confusableTerms": [
       "Utility Bar"
@@ -4418,7 +5338,9 @@
     "confusableTerms": [
       "Mass Edit"
     ],
-    "confusableNotes": {"Mass Edit": "Ändert ein Feld bei mehreren ausgewählten Datensätzen einer Liste gleichzeitig."},
+    "confusableNotes": {
+      "Mass Edit": "Ändert ein Feld bei mehreren ausgewählten Datensätzen einer Liste gleichzeitig."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4443,7 +5365,9 @@
     "confusableTerms": [
       "Navigation Bar"
     ],
-    "confusableNotes": {"Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."},
+    "confusableNotes": {
+      "Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4543,6 +5467,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-fnd-060",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Record Detail Page",
+    "clozeSentence": "Opening ____ displays the accessible fields, related lists, and activity timeline configured for one specific record.",
+    "options": [
+      "Record Detail Page",
+      "Object Home",
+      "Lightning App Builder",
+      "Related List Quick Links"
+    ],
+    "correctOption": "Record Detail Page",
+    "germanExplanation": "Zeigt die freigegebenen und platzierten Felder, Related Lists sowie Aktivitäten eines einzelnen, konkreten Datensatzes an.",
+    "salesforceContext": "Es erscheinen nur Felder, die auf dem Page Layout bzw. in Dynamic Forms platziert und per Feldrecht sichtbar sind. Unterscheide die gesamte Datensatzseite (Lightning Record Page) von der einzelnen Komponente ‚Record Detail‘.",
+    "memoryHook": "Record Detail Page = die gesamte Seite für einen Datensatz (mit freigegebenen Feldern).",
+    "confusableTerms": [
+      "Object Home"
+    ],
+    "source": "Salesforce Help: Break Up Your Record Details with Dynamic Forms (platform.dynamic_forms_overview.htm)",
+    "topicKey": "record-detail-page",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.dynamic_forms_overview.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Mobile App; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-fnd-061",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
@@ -4574,7 +5528,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Contact",
-    "clozeSentence": "A ____ represents an individual person, usually linked to an account, such as a specific employee of a customer company.",
+    "clozeSentence": "Each ____ represents an individual person, usually linked to an account, such as a specific employee of a customer company.",
     "options": [
       "Contact",
       "Account",
@@ -4599,7 +5553,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Standard Object",
-    "clozeSentence": "A ____ is an object Salesforce provides by default, such as Account, Contact, or Opportunity.",
+    "clozeSentence": "Each ____ is an object Salesforce provides by default, such as Account, Contact, or Opportunity.",
     "options": [
       "Standard Object",
       "Custom Object",
@@ -4623,7 +5577,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Object Relationship",
-    "clozeSentence": "An ____ connects two objects so that records of one object can reference records of the other, such as Contacts linked to an Account.",
+    "clozeSentence": "Configuring ____ connects two objects so that records of one object can reference records of the other, such as Contacts linked to an Account.",
     "options": [
       "Object Relationship",
       "Field Dependency",
@@ -4695,7 +5649,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Required Field",
-    "clozeSentence": "A ____ must contain a value before a user can save the record, enforced automatically by Salesforce.",
+    "clozeSentence": "Configuring ____ ensures a field must contain a value before a user can save the record, enforced automatically by Salesforce.",
     "options": [
       "Required Field",
       "Read-Only Field",
@@ -4709,8 +5663,40 @@
     "confusableTerms": [
       "Read-Only Field"
     ],
-    "confusableNotes": {"Read-Only Field": "Kann auf dem Layout angesehen, aber nicht bearbeitet werden."},
+    "confusableNotes": {
+      "Read-Only Field": "Kann auf dem Layout angesehen, aber nicht bearbeitet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-068",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Field Type",
+    "clozeSentence": "The ____ of a field, such as Text, Number, or Date, determines what kind of data it can store and how it is displayed.",
+    "options": [
+      "Field Type",
+      "Record Type",
+      "Object Type",
+      "Picklist Value"
+    ],
+    "correctOption": "Field Type",
+    "germanExplanation": "Bestimmt, welche Art von Daten ein Feld speichern kann und wie es angezeigt wird, z. B. Text, Zahl oder Datum.",
+    "salesforceContext": "Wird beim Anlegen eines Feldes einmalig festgelegt und lässt sich später nur eingeschränkt ändern.",
+    "memoryHook": "Field Type = welche Art Daten in dieses Feld passen.",
+    "confusableTerms": [
+      "Record Type"
+    ],
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "topicKey": "custom-field-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Custom Fields",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-069",
@@ -4720,7 +5706,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Auto-Number Field",
-    "clozeSentence": "An ____ automatically generates a unique, sequential value for each new record, such as 'CASE-00001'.",
+    "clozeSentence": "Configuring ____ automatically generates a unique, sequential value for each new record, such as 'CASE-00001'.",
     "options": [
       "Auto-Number Field",
       "External ID",
@@ -4782,7 +5768,9 @@
     "confusableTerms": [
       "Date/Time Field"
     ],
-    "confusableNotes": {"Date/Time Field": "Speichert Datum und Uhrzeit."},
+    "confusableNotes": {
+      "Date/Time Field": "Speichert Datum und Uhrzeit."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4807,7 +5795,9 @@
     "confusableTerms": [
       "Number Field"
     ],
-    "confusableNotes": {"Number Field": "Speichert eine Zahl ohne Währung."},
+    "confusableNotes": {
+      "Number Field": "Speichert eine Zahl ohne Währung."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4833,6 +5823,39 @@
       "Long Text Area Field"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "vocab-fnd-074",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Schema",
+    "clozeSentence": "The ____ of an org describes the complete structure of its objects, fields, and relationships.",
+    "options": [
+      "Schema",
+      "Page Layout",
+      "Object Manager",
+      "Record"
+    ],
+    "correctOption": "Schema",
+    "germanExplanation": "Beschreibt die vollständige Struktur der Objekte, Felder und Beziehungen einer Org.",
+    "salesforceContext": "Kann grafisch im Schema Builder betrachtet werden, statt objektweise im Object Manager.",
+    "memoryHook": "Schema = die gesamte Struktur des Datenmodells.",
+    "confusableTerms": [
+      "Object Manager"
+    ],
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
+    "source": "Salesforce Help: Design Your Own Data Model With Schema Builder (platform.schema_builder.htm)",
+    "topicKey": "schema-and-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-075",

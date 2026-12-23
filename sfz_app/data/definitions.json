@@ -7,11 +7,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Matching Rule",
-    "definition": "A rule that defines the criteria used to identify potential duplicate records, such as matching on name and email.",
+    "definition": "A rule comparing specified record fields in order to identify potential duplicate matches.",
     "distractorDefinitions": [
-      "A rule that decides whether a duplicate is blocked or only produces a warning.",
-      "A rule that prevents a record from being saved if a formula condition is not met.",
-      "A rule that automatically assigns new leads to the correct owner."
+      "A rule acting on detected field matches to either block saving or display a duplicate alert.",
+      "A rule evaluating a boolean formula condition to block saving with an error message.",
+      "A rule checking entry filter criteria to route incoming records to a target owner or queue."
     ],
     "germanExplanation": "Definiert die Kriterien, nach denen mögliche Duplikate erkannt werden, z. B. Übereinstimmung bei Name und E-Mail.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -24,11 +24,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Bucket Field",
-    "definition": "A field created directly in a report that groups values into custom categories without changing the underlying data.",
+    "definition": "A report-only field categorizing values without editing source records.",
     "distractorDefinitions": [
-      "A field on the parent object that sums values from related child records.",
-      "A field that references a record on a different object.",
-      "A field type used to store large text values."
+      "A parent-object field aggregating numeric totals from related child rows.",
+      "A relationship field linking each record to a parent record on another object.",
+      "A read-only object field calculating dynamic values from existing fields."
     ],
     "germanExplanation": "Ein im Report selbst erstelltes Feld, das Werte in eigene Kategorien gruppiert, ohne die zugrundeliegenden Daten zu verändern.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -41,11 +41,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Public Group",
-    "definition": "A named collection of users, roles, or other groups that can be used as a target for sharing rules.",
+    "definition": "A named set of users, roles, or groups used as a sharing rule target.",
     "distractorDefinitions": [
-      "A hierarchical structure that defines which manager can see which subordinate's records.",
-      "The baseline access level applied to a record before any sharing is added.",
-      "A set of permissions that can be layered on top of a user's profile."
+      "A vertical reporting structure passing record visibility upward.",
+      "The baseline org access setting applied before sharing rules open.",
+      "An assignable collection granting users additional object or app rights."
     ],
     "germanExplanation": "Eine benannte Sammlung von Nutzern, Rollen oder anderen Gruppen, die als Ziel für Sharing Rules genutzt werden kann.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -58,11 +58,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Permission Set Group",
-    "definition": "A bundle of multiple permission sets that can be assigned to a user in a single step, with the option to mute specific permissions.",
+    "definition": "A bundle assigning multiple permission sets together with optional muting.",
     "distractorDefinitions": [
-      "A single permission set assigned to exactly one user.",
-      "A profile that defines the baseline object and field access for a user.",
-      "A hierarchy of roles that controls record-level visibility."
+      "A standalone set extending object and system rights for specific users.",
+      "A required baseline template defining core object and app permissions.",
+      "A management hierarchy opening record visibility up to senior roles."
     ],
     "germanExplanation": "Bündelt mehrere Permission Sets, die in einem Schritt zugewiesen werden können; einzelne Berechtigungen lassen sich dabei gezielt stummschalten (muten).",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -75,11 +75,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Junction Object",
-    "definition": "A custom object with two master-detail relationships that connects two other objects in a many-to-many relationship.",
+    "definition": "A custom object with two master-detail links forming a many-to-many link.",
     "distractorDefinitions": [
-      "An object that loosely references another object without affecting its security.",
-      "A field that automatically sums related child record values.",
-      "A layout that controls which fields are visible to which profile."
+      "An object loosely referencing a parent record without security inheritance.",
+      "A parent-level field summarizing numeric totals across child records.",
+      "An object variation controlling picklist options and assigned page layouts."
     ],
     "germanExplanation": "Ein Custom Object mit zwei Master-Detail-Beziehungen, das zwei andere Objekte in einer Many-to-Many-Beziehung verbindet.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -92,11 +92,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Schema Builder",
-    "definition": "A visual tool that lets administrators view and create objects, fields, and relationships on a drag-and-drop canvas.",
+    "definition": "A visual canvas for inspecting and building objects, fields, and links.",
     "distractorDefinitions": [
-      "A tool that visually assembles screens, flows, and business logic for automation.",
-      "A tool used to design page layouts for a specific record type.",
-      "A tool that imports large volumes of records from a CSV file."
+      "A visual automation canvas for assembling record logic, screens, and actions.",
+      "A drag-and-drop editor arranging detail fields and related lists on layouts.",
+      "A client utility for bulk importing and exporting records from CSV files."
     ],
     "germanExplanation": "Visuelles Werkzeug, mit dem Objekte, Felder und Beziehungen auf einer Drag-and-Drop-Oberfläche betrachtet und erstellt werden können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -109,11 +109,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Screen Flow",
-    "definition": "A flow type that displays one or more screens to collect input from a user during the automation.",
+    "definition": "A flow presenting interactive screens to gather user input mid-process.",
     "distractorDefinitions": [
-      "A flow type that runs automatically in the background when a record is created or updated.",
-      "A flow type that can only be launched from Apex or another flow, never directly by a user.",
-      "A legacy automation tool that has been officially retired."
+      "A background flow launching automatically whenever records are saved or deleted.",
+      "A headless flow invoked only by another flow, schedule, or Apex code.",
+      "A legacy point-and-click automation builder replaced by Flow Builder."
     ],
     "germanExplanation": "Flow-Typ, der eine oder mehrere Bildschirmmasken anzeigt, um während der Automatisierung Eingaben von einem Nutzer zu erfassen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -126,14 +126,37 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Lead Scoring",
-    "definition": "A feature that automatically ranks leads by likelihood to convert, based on defined criteria or AI predictions.",
+    "definition": "A feature ranking leads by conversion likelihood using rules or AI models.",
     "distractorDefinitions": [
-      "A process that automatically turns a qualified lead into an account and contact.",
-      "A rule that automatically assigns new leads to the correct sales rep.",
-      "A guided, step-by-step visual path shown on the opportunity record."
+      "A process converting a qualified lead into Account and Contact records.",
+      "An automation rule routing incoming leads to owners when criteria match.",
+      "A visual stage bar guiding sales reps through key opportunity steps."
     ],
     "germanExplanation": "Bewertet Leads automatisch nach ihrer Konversionswahrscheinlichkeit, basierend auf definierten Kriterien oder KI-Prognosen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-009",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Support Process",
+    "definition": "A setup picking Case Status values per Record Type without enforcing sequence or stages.",
+    "distractorDefinitions": [
+      "A routing automation rule checking incoming case fields to assign cases to reps or queues.",
+      "A time-based automation rule evaluating unresolved case age to trigger an escalation.",
+      "An automated email rule checking new case fields to send an initial customer confirmation."
+    ],
+    "germanExplanation": "Ein Support Process steuert, welche Statuswerte im Feld Case Status für bestimmte Case Record Types verfügbar sind. Er erzwingt dabei keine feste Reihenfolge und definiert keine zusätzlichen Phasen.",
+    "source": "Salesforce Help (000380709) zu Support Processes, geprüft am 2026-12-23",
+    "topicKey": "support-process",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000380709&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-010",
@@ -143,11 +166,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Salesforce Mobile App",
-    "definition": "The official Salesforce app that gives users access to records, Lightning pages, and notifications from a phone or tablet.",
+    "definition": "The mobile app giving users access to records, pages, and alerts.",
     "distractorDefinitions": [
-      "A marketplace for installing third-party apps built by other companies.",
-      "A collaboration feature for group discussions and file sharing.",
-      "A tool for building custom pages using drag-and-drop components."
+      "A digital marketplace for installing third-party Salesforce add-ons.",
+      "A built-in social feed for team updates and collaborative file sharing.",
+      "A drag-and-drop builder for designing custom Lightning record screens."
     ],
     "germanExplanation": "Offizielle Salesforce-App, mit der Nutzer von Smartphone oder Tablet aus auf Datensätze, Lightning-Seiten und Benachrichtigungen zugreifen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -160,11 +183,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Trailblazer Community",
-    "definition": "An online community where Salesforce users, admins, and developers connect, ask questions, and share knowledge.",
+    "definition": "An online community where Salesforce users connect, ask questions, and share ideas.",
     "distractorDefinitions": [
-      "Salesforce's free official learning platform with modules and hands-on challenges.",
-      "The marketplace where third-party apps for Salesforce are listed.",
-      "The product family focused on managing sales pipelines and opportunities."
+      "Salesforce's free official learning platform offering modules and hands-on challenges.",
+      "The official online marketplace where third-party Salesforce apps are listed.",
+      "The product family dedicated to managing sales pipelines and opportunities."
     ],
     "germanExplanation": "Online-Community, in der sich Salesforce-Nutzer, Admins und Entwickler vernetzen, Fragen stellen und Wissen teilen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -177,11 +200,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Agentforce Sales (formerly Sales Cloud)",
-    "definition": "The Salesforce product family focused on managing leads, opportunities, and the sales pipeline.",
+    "definition": "A product family focused on managing leads, opportunities, and pipelines.",
     "distractorDefinitions": [
-      "The Salesforce product family focused on customer support and case management.",
-      "Salesforce's vision of one unified view of the customer across departments.",
-      "The category of software used to manage customer relationships in general."
+      "A Salesforce product family dedicated to managing customer support and case routing.",
+      "A unified platform vision connecting customer data across every business team.",
+      "A general software category used to organize customer interactions and deals."
     ],
     "germanExplanation": "Salesforce-Produktfamilie mit Fokus auf Leads, Opportunities und die Vertriebspipeline.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -194,11 +217,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Personal Settings",
-    "definition": "An area where an individual user can update their own profile details, such as email, language, and notifications.",
+    "definition": "A user-level menu for updating personal account details and preferences.",
     "distractorDefinitions": [
-      "The central admin area where the whole organization is configured.",
-      "A grid that lets a user quickly switch between different Salesforce apps.",
-      "A search bar that finds records across all objects at once."
+      "A central admin workspace where the entire Salesforce org is configured.",
+      "A grid-based menu that lets users switch between installed Salesforce apps.",
+      "A top-bar lookup tool that finds matching records across multiple objects."
     ],
     "germanExplanation": "Bereich, in dem ein einzelner Nutzer seine eigenen Profildaten anpassen kann, z. B. E-Mail, Sprache und Benachrichtigungen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -211,11 +234,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Standard Object",
-    "definition": "An object that comes pre-built with Salesforce, such as Account, Contact, or Opportunity.",
+    "definition": "A pre-built data table included out of the box with every Salesforce org.",
     "distractorDefinitions": [
-      "An object created by an organization to store data not covered by pre-built objects.",
-      "A layout that controls which fields appear on a record page.",
-      "A rule that automatically assigns records to the correct owner."
+      "A user-created table built to store organization-specific business data.",
+      "A configuration screen controlling where fields appear on a record.",
+      "An automation rule routing new records to the appropriate owner."
     ],
     "germanExplanation": "Ein bereits von Salesforce mitgeliefertes Objekt, z. B. Account, Contact oder Opportunity.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -228,11 +251,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report Format",
-    "definition": "The layout style of a report, such as tabular, summary, matrix, or joined, which determines how rows and groupings are displayed.",
+    "definition": "The layout structure deciding how report rows and groupings display.",
     "distractorDefinitions": [
-      "A small visual element inside a dashboard, such as a chart or gauge.",
-      "The object and field selection available when building a report.",
-      "A folder used to organize and set sharing access for reports."
+      "The visual widget showing data from one underlying report on a dashboard.",
+      "The object and field template determining which records a report can query.",
+      "The shared storage container controlling who can view or manage reports."
     ],
     "germanExplanation": "Bestimmt die Darstellungsform eines Reports (tabellarisch, zusammenfassend, Matrix, verbunden) und damit, wie Zeilen und Gruppierungen angezeigt werden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -245,11 +268,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Agentforce Service (formerly Service Cloud)",
-    "definition": "A Salesforce product focused on customer support, including Cases, Knowledge articles, and omni-channel routing.",
+    "definition": "A product suite built for customer support teams handling service requests.",
     "distractorDefinitions": [
-      "A Salesforce product focused on managing the sales pipeline, from Lead to closed Opportunity.",
-      "A free online learning platform with guided modules and hands-on challenges.",
-      "A marketplace for installing third-party apps built on the Salesforce platform."
+      "A Salesforce product suite built for sales teams managing active pipelines.",
+      "A free online learning portal with guided modules and hands-on tasks.",
+      "A digital marketplace for installing third-party Salesforce add-ons."
     ],
     "germanExplanation": "Ein Salesforce-Produkt mit Fokus auf Kundenservice, u. a. mit Cases, Knowledge-Artikeln und Omni-Channel-Routing.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -262,11 +285,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Trailhead Playground",
-    "definition": "A free, full-featured Salesforce org used for hands-on learning and practice, separate from any production environment.",
+    "definition": "A free Salesforce org used for hands-on practice apart from production.",
     "distractorDefinitions": [
-      "A paid sandbox environment used to test changes before deploying them to production.",
-      "The official Salesforce online marketplace for third-party apps.",
-      "A section of Trailhead that tracks a learner's earned badges and points."
+      "A paid test environment copied from production to validate upcoming changes.",
+      "A Slack-based community where Salesforce practitioners exchange ideas and answers.",
+      "A Trailhead profile dashboard tracking earned points and completed badges."
     ],
     "germanExplanation": "Eine kostenlose, voll funktionsfähige Salesforce-Org zum praktischen Üben, getrennt von jeder produktiven Umgebung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -279,14 +302,37 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Utility Bar",
-    "definition": "A footer bar in Lightning Experience that gives quick access to tools like a phone dialer, notes, or recent records without leaving the current page.",
+    "definition": "A fixed footer strip giving instant access to tools across any app page.",
     "distractorDefinitions": [
-      "The top navigation bar that lists an app's main tabs, such as Accounts or Opportunities.",
-      "The search field at the very top of every Lightning Experience page.",
-      "The area in Setup where administrators manage users and their profiles."
+      "A top header bar displaying an app's main tabs across every screen.",
+      "A persistent search input at the top of pages for finding records.",
+      "A dedicated admin console for managing org users and permissions."
     ],
     "germanExplanation": "Eine Fußleiste in Lightning Experience mit Schnellzugriff auf Werkzeuge wie Telefonwähler, Notizen oder zuletzt genutzte Datensätze, ohne die aktuelle Seite zu verlassen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "def-fnd-009",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Lookup Field",
+    "definition": "A field linking two objects, optional or required, without roll-ups or sharing inheritance.",
+    "distractorDefinitions": [
+      "A tightly coupled relationship where deleting the parent record deletes all child records.",
+      "A read-only field that automatically calculates its value from fields on the record.",
+      "A standalone input field storing typed values without referencing another object."
+    ],
+    "germanExplanation": "Ein Beziehungsfeld, das zwei Objekte miteinander verknüpft, ohne automatisch Freigaben zu vererben oder Roll-Up-Summary-Felder zu unterstützen, und das optional oder verpflichtend konfiguriert werden kann.",
+    "source": "Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
+    "topicKey": "lookup-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-010",
@@ -296,11 +342,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Dashboard Component",
-    "definition": "A single chart, table, or metric placed on a dashboard, based on the data from one underlying report.",
+    "definition": "A single visual element on a dashboard powered by one underlying report.",
     "distractorDefinitions": [
-      "The saved folder location where a dashboard is stored and shared.",
-      "A field within a report that groups values into custom ranges.",
-      "The automatic email sent to a user whenever a dashboard refreshes."
+      "A shared storage container defining who can view or edit saved dashboards.",
+      "A custom field inside a report that groups values into defined categories.",
+      "A scheduled notification emailing refreshed dashboard results to recipients."
     ],
     "germanExplanation": "Ein einzelnes Diagramm, eine Tabelle oder eine Kennzahl auf einem Dashboard, basierend auf den Daten eines zugrundeliegenden Reports.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -313,11 +359,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Report Subscription",
-    "definition": "A feature that automatically emails a report to a user on a defined schedule, such as every Monday morning.",
+    "definition": "A schedule automatically emailing updated report results to recipients.",
     "distractorDefinitions": [
-      "A dashboard setting that refreshes its data automatically every time it is opened.",
-      "A rule that blocks a report from running if it would return too many records.",
-      "A folder setting that controls which users can edit a shared report."
+      "A scheduled job recalculating dashboard charts without emailing reports.",
+      "A condition limiting which rows appear when a user executes a report.",
+      "A folder permission setting deciding who can view or edit saved reports."
     ],
     "germanExplanation": "Eine Funktion, die einen Report automatisch nach einem festgelegten Zeitplan per E-Mail versendet, z. B. jeden Montagmorgen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -330,11 +376,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Record-Triggered Flow",
-    "definition": "A Flow that runs automatically in the background whenever a record is created, updated, or deleted, without any user interaction.",
+    "definition": "A background flow launching automatically when records are saved or deleted.",
     "distractorDefinitions": [
-      "A Flow that displays a series of screens for a user to fill in manually.",
-      "A Flow that only runs when a user clicks a button on a record page.",
-      "A Flow that can only be started by another Flow, never by a record change."
+      "An interactive flow displaying screens for users to enter data manually.",
+      "A user-triggered flow launched when someone clicks a record action button.",
+      "A subflow invoked only from another automation process rather than edits."
     ],
     "germanExplanation": "Ein Flow, der automatisch im Hintergrund läuft, sobald ein Datensatz erstellt, geändert oder gelöscht wird, ohne Nutzerinteraktion.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -347,11 +393,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Sales Path",
-    "definition": "A guided, visual set of stages shown at the top of a record, such as Opportunity, that highlights key fields and best practices for the current stage.",
+    "definition": "A visual stage bar highlighting key fields and guidance per deal stage.",
     "distractorDefinitions": [
-      "A rule that automatically ranks leads by their likelihood to convert.",
-      "A feature that shows how much credit a marketing campaign gets for a won deal.",
-      "A report that projects expected revenue based on open opportunities."
+      "A predictive tool scoring open leads automatically by conversion odds.",
+      "A multi-touch attribution feature crediting campaigns for closed deals.",
+      "A planning dashboard projecting expected revenue from open opportunity rows."
     ],
     "germanExplanation": "Eine geführte, visuelle Abfolge von Phasen oben auf einem Datensatz wie Opportunity, die wichtige Felder und Best Practices für die aktuelle Phase hervorhebt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -364,11 +410,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Web-to-Lead",
-    "definition": "A feature that automatically creates a new Lead record in Salesforce whenever a visitor submits a form on the company's public website.",
+    "definition": "A web-form integration generating Lead records when visitors submit.",
     "distractorDefinitions": [
-      "A rule that assigns existing leads to the correct sales rep based on criteria.",
-      "A feature that scores leads automatically using AI predictions.",
-      "A process that converts a qualified lead into an account and contact."
+      "An automation rule routing existing leads to reps when criteria match.",
+      "An analytics model ranking inbound leads by predicted conversion likelihood.",
+      "A sales step turning qualified leads into Account and Contact records."
     ],
     "germanExplanation": "Erzeugt automatisch einen neuen Lead-Datensatz in Salesforce, sobald ein Besucher ein Formular auf der öffentlichen Unternehmenswebsite ausfüllt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -381,14 +427,40 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Entitlement Process",
-    "definition": "A timeline of milestones, such as first response or resolution deadlines, that tracks the customer service level a case is entitled to.",
+    "definition": "A milestone timeline tracking required customer support service levels.",
     "distractorDefinitions": [
-      "A rule that automatically reassigns a case after a fixed time limit.",
-      "A sequence of case status values that a case moves through.",
-      "An automated email confirming that a case was received."
+      "A time-based rule checking age criteria to reassign unresolved support cases.",
+      "A configuration filtering valid Case Status picklist options per type.",
+      "A trigger rule emailing instant receipt confirmations to new case senders."
     ],
     "germanExplanation": "Ein Zeitplan aus Meilensteinen wie Erstantwort- oder Lösungsfristen, der den Service-Level nachverfolgt, auf den ein Case Anspruch hat.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-016",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Case Team",
+    "definition": "A role-and-access group of users or contacts on one Case, added directly or via template.",
+    "distractorDefinitions": [
+      "A holding pool where unassigned support records wait until an available agent claims them.",
+      "A reusable sharing target grouping users or roles for criteria-based visibility rules.",
+      "A rule evaluating new case criteria to automatically route records to a rep or queue."
+    ],
+    "germanExplanation": "Eine Gruppe aus Benutzenden oder Kontakten mit definierten Rollen und Zugriffsrechten für die Zusammenarbeit an einem einzelnen Case. Ein Case Team lässt sich direkt am Einzelfall zusammenstellen oder als Predefined Case Team anwenden.",
+    "source": "Salesforce Help (service.caseteam_predefine_team.htm) zu Case Teams und Predefined Case Teams, geprüft am 2026-12-23",
+    "topicKey": "case-team",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_predefine_team.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "def-adm-017",
@@ -398,11 +470,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Feed Tracking",
-    "definition": "A setting on an object that determines which field changes automatically appear as updates in that record's Chatter feed.",
+    "definition": "An object setting posting selected field updates to a record feed.",
     "distractorDefinitions": [
-      "A private discussion group limited to selected users.",
-      "A setting that controls who can see a record based on ownership.",
-      "A tool for building custom pages using drag-and-drop components."
+      "A private collaboration room limited to invited workspace members.",
+      "A baseline security rule controlling record visibility across the org.",
+      "A page layout canvas used to assemble custom Lightning record pages."
     ],
     "germanExplanation": "Eine Objekteinstellung, die festlegt, welche Feldänderungen automatisch als Updates im Chatter-Feed dieses Datensatzes erscheinen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -415,11 +487,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Custom App",
-    "definition": "A collection of tabs and pages, accessible from the App Launcher, built to support a specific team's workflow, such as a Marketing app.",
+    "definition": "A collection of tabs and pages built to support a team's workflow.",
     "distractorDefinitions": [
-      "A third-party application installed from the AgentExchange (formerly AppExchange) marketplace.",
-      "A page built with drag-and-drop components for a single record type.",
-      "A permission set granting access to specific objects."
+      "A third-party add-on package installed from AgentExchange (formerly AppExchange).",
+      "A layout built with drag-and-drop components for a single record page.",
+      "A permission bundle granting selected users access to specific objects."
     ],
     "germanExplanation": "Eine Sammlung von Tabs und Seiten, erreichbar über den App Launcher, die für den Workflow eines bestimmten Teams gebaut wird, z. B. eine Marketing-App.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -432,11 +504,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Compact Layout",
-    "definition": "A condensed set of key fields shown at the top of a record or on a mobile card, separate from the full page layout.",
+    "definition": "A condensed strip of key fields shown atop a record or mobile card.",
     "distractorDefinitions": [
-      "The complete set of fields, related lists, and buttons on a record's detail page.",
-      "A feature that automatically calculates a value from other fields.",
-      "A relationship type where the child record cannot exist without the parent."
+      "A full arrangement of detail fields, buttons, and related lists.",
+      "A formula field automatically calculating values from other record fields.",
+      "A tight relationship deleting child records if the parent is deleted."
     ],
     "germanExplanation": "Eine verkürzte Auswahl wichtiger Felder oben auf einem Datensatz oder auf einer mobilen Karte, unabhängig vom vollständigen Page Layout.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -449,11 +521,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Decision Element",
-    "definition": "A Flow Builder element that splits the flow into different paths based on defined conditions, similar to an if/else branch.",
+    "definition": "A Flow Builder element branching a flow across paths using conditional checks.",
     "distractorDefinitions": [
-      "A Flow element that pauses execution and waits for a defined event.",
-      "A Flow element that displays a screen for user input.",
-      "A Flow element that creates a new record in Salesforce."
+      "A Flow Builder element pausing flow execution until a specified event hits.",
+      "A Flow Builder element rendering an interactive screen for user data entry.",
+      "A Flow Builder element inserting new Salesforce records into the database."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das den Flow anhand definierter Bedingungen in unterschiedliche Pfade aufteilt, ähnlich einer if/else-Verzweigung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -466,14 +538,23 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Action",
-    "definition": "In Agentforce, a specific task the agent can perform, such as looking up an order or creating a case, usually connected to a Flow or Apex.",
+    "definition": "An Agentforce task backed by a flow, prompt, Apex, API, or standard capability.",
     "distractorDefinitions": [
-      "A subagent (formerly topic) that groups related instructions around one job the agent can do.",
-      "The tool used to write and test an agent's response wording.",
-      "The security profile assigned to the agent's underlying user."
+      "An Agentforce subagent grouping related rules around one clear user task.",
+      "A dedicated workspace studio used to author, ground, and test reusable prompts.",
+      "The security profile assigned to govern an autonomous AI agent's permissions."
     ],
-    "germanExplanation": "In Agentforce eine konkrete Aufgabe, die der Agent ausführen kann, z. B. eine Bestellung nachschlagen oder einen Case anlegen, meist verbunden mit einem Flow oder Apex.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "In Agentforce eine konkrete Aufgabe, die der Agent ausführen kann – als Standard-Action oder als benutzerdefinierte Action auf Basis von Flow, Prompt Template, Apex oder API.",
+    "source": "Eigene Formulierung; Salesforce Help: Standard Agent Action Reference (ai.copilot_actions_ref.htm)",
+    "topicKey": "agent-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.copilot_actions_ref.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_actions_custom.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-011",
@@ -483,11 +564,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Notification",
-    "definition": "A short alert, shown via the bell icon, that informs a user about relevant activity, such as being mentioned in Chatter or assigned a task.",
+    "definition": "A bell-icon alert informing a user about relevant record activity.",
     "distractorDefinitions": [
-      "A saved, filtered list of records from a single object.",
-      "A footer bar with quick access to tools like a phone dialer.",
-      "A search bar that finds records across multiple objects at once."
+      "A saved table filtering records from one object by criteria.",
+      "A bottom app bar providing quick access to productivity widgets.",
+      "A header search box locating matching records across many objects."
     ],
     "germanExplanation": "Ein kurzer Hinweis über das Glockensymbol, der Nutzer über relevante Aktivitäten informiert, z. B. eine Erwähnung in Chatter oder eine zugewiesene Aufgabe.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -500,11 +581,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Contact",
-    "definition": "A standard object representing an individual person, typically linked to the Account they work for.",
+    "definition": "A standard object storing an individual usually linked to a parent Account.",
     "distractorDefinitions": [
-      "A standard object representing a company or organization.",
-      "A standard object representing a potential sale a team is tracking.",
-      "A standard object representing an unqualified person or company that has shown interest."
+      "A standard object representing a business, household, or organization.",
+      "A standard object tracking an active sales deal through closing stages.",
+      "A standard object capturing an unqualified prospect showing interest."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine einzelne Person repräsentiert, typischerweise verknüpft mit dem Account, für den sie arbeitet.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -517,14 +598,60 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Matrix Report",
-    "definition": "A report format that groups records by both rows and columns at the same time, useful for comparing two dimensions, such as region and product.",
+    "definition": "A report format grouping records across both rows and columns together.",
     "distractorDefinitions": [
-      "A report format that lists records as a simple, ungrouped table.",
-      "A report format that groups records along one dimension only, with subtotals.",
-      "A report format that combines multiple report types with different views on one page."
+      "A report format listing records as a plain, ungrouped data table.",
+      "A report format grouping records along rows only to show subtotals.",
+      "A report format displaying blocks from multiple report types side by side."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze gleichzeitig nach Zeilen und Spalten gruppiert. Damit lassen sich zwei Dimensionen wie Region und Produkt vergleichen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "def-adm-022",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Company Settings",
+    "definition": "Org-wide Company Information storing defaults for Language, Locale, Time Zone, and Corporate Currency.",
+    "distractorDefinitions": [
+      "A support calendar specifying the active working days and hours used for tracking case handling.",
+      "An org-wide setup enabling multiple active currencies and managing exchange rates across transactions.",
+      "A core user license assignment controlling which baseline platform features and standard objects apply."
+    ],
+    "germanExplanation": "Unternehmensweite Grundeinstellungen im Setup (Company Information), in denen neben Firmendaten unter anderem Standardsprache (Default Language), Standard-Gebietsschema (Default Locale), Standardzeitzone und Unternehmenswährung festgelegt werden.",
+    "source": "Salesforce Help (xcloud.admin_language_locale_currency.htm) zu Language, Locale und Currency Settings, geprüft am 2026-12-23",
+    "topicKey": "company-settings",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.admin_language_locale_currency.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "def-adm-023",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Fiscal Year",
+    "definition": "An org accounting calendar for reports and forecasts, set as standard 12-month Gregorian or custom.",
+    "distractorDefinitions": [
+      "A service schedule specifying the days and hours support teams are active on cases.",
+      "An accounting option allowing an organization to maintain multiple active currencies.",
+      "A central Setup page storing an organization's default locale, address, and time zone."
+    ],
+    "germanExplanation": "Der Abrechnungszeitraum eines Unternehmens für Berichte und Forecasts. Er lässt sich entweder als Standard-Geschäftsjahr nach dem gregorianischen Kalender (12 Monate) oder als benutzerdefiniertes Geschäftsjahr (z. B. mit 13 Perioden oder 4-4-5-Struktur) einrichten.",
+    "source": "Salesforce Help (xcloud.admin_about_cfy.htm) zu Custom Fiscal Years, geprüft am 2026-12-23",
+    "topicKey": "fiscal-year",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_about_cfy.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-024",
@@ -534,11 +661,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Business Hours",
-    "definition": "A defined schedule of days and times, often per time zone, used to calculate entitlements, case escalation, and support process timing.",
+    "definition": "A schedule of active working days and times used for support and SLAs.",
     "distractorDefinitions": [
-      "The 12-month accounting period an organization uses for financial reporting.",
-      "A timeline of milestones that tracks the service level a case is entitled to.",
-      "A rule that automatically reassigns a case after it has not been resolved within a time limit."
+      "An annual financial accounting calendar used for organizational reporting.",
+      "A milestone timeline tracking required customer service levels on open cases.",
+      "A time-based rule checking unresolved case age to trigger reassignment."
     ],
     "germanExplanation": "Ein festgelegter Zeitplan aus Tagen und Uhrzeiten, oft je Zeitzone, der für Entitlements, Case-Eskalation und Support-Prozesszeiten genutzt wird.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -551,11 +678,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Currency Management",
-    "definition": "A setting that lets an organization enable multiple currencies, define conversion rates, and let users enter amounts in different currencies.",
+    "definition": "A setup allowing multiple currencies, exchange rates, and multi-currency values.",
     "distractorDefinitions": [
-      "The 12-month accounting period an organization uses for reporting and forecasting.",
-      "The area in Setup that stores an organization's default locale, address, and time zone.",
-      "A license type that determines which standard features a user profile can access."
+      "A financial accounting calendar organizing annual reporting and forecasts.",
+      "A Setup screen storing default org locale, address, and primary time zone.",
+      "A baseline user license controlling which standard objects and tools users get."
     ],
     "germanExplanation": "Ermöglicht einer Organisation, mehrere Währungen zu aktivieren, Umrechnungskurse festzulegen und Beträge in verschiedenen Währungen zu erfassen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -568,11 +695,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "User License",
-    "definition": "A license assigned to every user that determines the baseline set of features and standard objects available to them, such as Salesforce or Platform license.",
+    "definition": "A mandatory user assignment defining available baseline features and objects.",
     "distractorDefinitions": [
-      "An optional add-on license that unlocks one specific feature, independent of the base license.",
-      "A named collection of object, field, and system permissions assigned to exactly one user as their base access.",
-      "A record of every configuration change made in Setup, including who made it and when."
+      "An optional add-on license unlocking one specialized capability beyond the base.",
+      "A named permission template defining a user's baseline object and field access.",
+      "A chronological change log recording recent Setup updates and editing admins."
     ],
     "germanExplanation": "Jedem Nutzer zugewiesene Lizenz, die den grundlegenden Funktions- und Objektumfang festlegt, z. B. Salesforce- oder Platform-Lizenz.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -585,11 +712,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Session Settings",
-    "definition": "Setup options that control session security behavior, such as session timeout duration, session locking to the IP address, and clickjack protection.",
+    "definition": "Setup controls governing idle session timeouts, IP binding, and security.",
     "distractorDefinitions": [
-      "A log that records configuration changes made by administrators in Setup, including who made the change and when.",
-      "A defined window of days and times during which a user is allowed to log in to Salesforce.",
-      "A process that requires users to confirm their identity with an extra verification step during login."
+      "A chronological log recording Setup changes, timestamps, and editing admins.",
+      "A profile window restricting the days and hours when users may sign in.",
+      "An authentication requirement prompting users for a second login verification."
     ],
     "germanExplanation": "Setup-Optionen, die das Sitzungsverhalten steuern, z. B. Session-Timeout, Bindung der Sitzung an die IP-Adresse und Clickjack-Schutz.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -602,11 +729,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Setup Audit Trail",
-    "definition": "A log that tracks recent configuration changes made in Setup, including which administrator made the change and when.",
+    "definition": "A log recording recent Setup configuration changes, editing admin, and time.",
     "distractorDefinitions": [
-      "Setup options that control how long a user session stays active before it times out.",
-      "A defined window of days and times during which a user is permitted to log in.",
-      "A rule that defines which second verification factor a user must provide during login."
+      "Org-wide security controls governing session duration and IP lock policies.",
+      "A profile schedule specifying permitted days and hours for user sign-ins.",
+      "A login verification step requiring a second factor alongside credentials."
     ],
     "germanExplanation": "Ein Protokoll, das kürzlich vorgenommene Konfigurationsänderungen in Setup nachverfolgt, inklusive Administrator und Zeitpunkt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -619,11 +746,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Object",
-    "definition": "A container in Salesforce that defines the structure for storing a particular type of information, made up of fields, and whose instances are called records.",
+    "definition": "A structured data container made of fields whose instances store records.",
     "distractorDefinitions": [
-      "A single piece of information stored on a record, such as a name or date.",
-      "One specific instance of data stored within an object, such as one customer's Account.",
-      "A visual tool that lets administrators view and create objects, fields, and relationships on a canvas."
+      "A single typed attribute capturing one value on each stored record.",
+      "One concrete data instance saved inside a table for a specific entry.",
+      "A visual canvas letting admins inspect and create objects, fields, and links."
     ],
     "germanExplanation": "Ein Container in Salesforce, der die Struktur für einen bestimmten Datentyp festlegt, besteht aus Feldern; einzelne Instanzen heißen Records.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -635,15 +762,21 @@
     "cefr": "B2",
     "format": "definition-matching",
     "difficulty": "medium",
-    "term": "Quick Action",
-    "definition": "A button, configurable on a page layout, that lets a user quickly create a record, log a call, or update a record without navigating away from the current page.",
+    "term": "Object-Specific Quick Action",
+    "definition": "An object-specific action to create, update, log calls, or email on a record.",
     "distractorDefinitions": [
-      "A button available almost anywhere in Salesforce, not tied to a specific record's page layout, used to create a record or log a call.",
-      "A condensed set of key fields shown at the top of a record or on a mobile card.",
-      "The complete set of fields, related lists, and buttons on a record's detail page."
+      "A global menu action unconnected to a record page for creating unlinked records.",
+      "A condensed highlight strip displaying key fields atop record headers and mobile.",
+      "The full field, button, and related-list blueprint for a record detail view."
     ],
-    "germanExplanation": "Ein auf einem Page Layout konfigurierbarer Button, mit dem ein Nutzer schnell einen Datensatz anlegen oder aktualisieren kann, ohne die Seite zu verlassen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Eine auf dem Page Layout eines Objekts konfigurierbare Aktion (Object-Specific Quick Action), mit der Nutzer im Kontext eines bestimmten Objekts u. a. Datensätze anlegen oder aktualisieren, Anrufe protokollieren oder E-Mails senden – anders als eine Global Quick Action ohne Objektbezug.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "topicKey": "object-specific-quick-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.actions_overview_object_specific.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Quick actions: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-031",
@@ -653,11 +786,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Cross-Object Formula",
-    "definition": "A formula field that references and calculates a value using fields from a related object, such as pulling a field from a parent Account onto a child record.",
+    "definition": "A formula field calculating values dynamically from linked object fields.",
     "distractorDefinitions": [
-      "A field on the parent object that automatically sums, counts, or averages values from related child records on a master-detail relationship.",
-      "A field that creates a loose relationship between two objects without requiring the link.",
-      "A field created directly in a report that groups values into custom categories."
+      "A parent-object field aggregating counts or sums from master-detail children.",
+      "A relationship field linking two objects loosely without mandatory cascades.",
+      "A report-only grouping field organizing report rows into custom categories."
     ],
     "germanExplanation": "Ein Formelfeld, das Werte aus Feldern eines verknüpften Objekts referenziert und berechnet, z. B. ein Feld vom übergeordneten Account auf einem Kind-Datensatz.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -670,11 +803,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Picklist Dependency",
-    "definition": "A relationship between two picklist fields where the available values in one field, the dependent picklist, change based on the value selected in another field, the controlling field.",
+    "definition": "A field pairing where controlling selections filter available dependent options.",
     "distractorDefinitions": [
-      "A rule that lets different business processes and picklist values apply to the same object based on record type.",
-      "A formula field that calculates a value using fields from a related object.",
-      "A field that stores a value chosen from a predefined list, with no relationship to other fields."
+      "A process assigning valid status or stage picklists by record type.",
+      "A read-only formula computing output using fields on a linked parent.",
+      "A single predefined dropdown list functioning independently of other fields."
     ],
     "germanExplanation": "Eine Beziehung zwischen zwei Auswahllistenfeldern, bei der die verfügbaren Werte im abhängigen Feld vom gewählten Wert des steuernden Felds abhängen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -687,11 +820,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Business Process",
-    "definition": "A defined set of picklist values, such as sales stages or lead statuses, that can be assigned to specific record types to reflect different workflows on the same object.",
+    "definition": "A curated set of stage or status picklist values tied to record types.",
     "distractorDefinitions": [
-      "A set of status values and stages that a case moves through, which can differ by case record type.",
-      "A guided, visual set of stages shown at the top of a record that highlights key fields for the current stage.",
-      "A visual tool that lets administrators view and create objects, fields, and relationships on a canvas."
+      "An automated review workflow routing records to managers for sign-off.",
+      "A visual stage bar guiding reps through fields and coaching per stage.",
+      "A drag-and-drop canvas displaying object models and field relationships."
     ],
     "germanExplanation": "Eine festgelegte Menge von Picklist-Werten, z. B. Vertriebsphasen, die bestimmten Record Types zugeordnet werden, um unterschiedliche Abläufe auf demselben Objekt abzubilden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -704,11 +837,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Lightning Record Page",
-    "definition": "A page built with the Lightning App Builder for a specific object that arranges components such as related lists, fields, and charts for viewing a record.",
+    "definition": "A Lightning App Builder page arranging record components for one object.",
     "distractorDefinitions": [
-      "A collection of tabs and pages, accessible from the App Launcher, built for a specific team's workflow.",
-      "The complete set of fields, related lists, and buttons defined for a record's detail and edit page.",
-      "A condensed set of key fields shown at the top of a record or on a mobile card."
+      "A navigation container grouping tabs and pages for a dedicated business team.",
+      "The classic field, button, and related-list configuration on record details.",
+      "A brief summary strip showing key fields in record headers and mobile."
     ],
     "germanExplanation": "Eine mit dem Lightning App Builder für ein bestimmtes Objekt erstellte Seite, auf der Komponenten wie Related Lists, Felder und Diagramme angeordnet werden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -721,11 +854,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Field-Level Security",
-    "definition": "Security settings, controlled through profiles and permission sets, that determine whether a specific field is visible, editable, or hidden for a given user.",
+    "definition": "Profile and permission set controls governing field visibility and edits.",
     "distractorDefinitions": [
-      "Settings that determine which records a user can see, based on ownership and sharing rules.",
-      "The complete set of fields, related lists, and buttons shown on a record's page layout.",
-      "A named collection of object, field, and system permissions assigned as a user's baseline access."
+      "Ownership and sharing controls governing which individual records users view.",
+      "Interface arrangement rules organizing visible fields, sections, and buttons.",
+      "A baseline user template bundling assigned app, tab, and object permissions."
     ],
     "germanExplanation": "Sicherheitseinstellungen über Profile und Permission Sets, die festlegen, ob ein bestimmtes Feld für einen Nutzer sichtbar, bearbeitbar oder verborgen ist.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -738,11 +871,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Opportunity Scoring",
-    "definition": "An Einstein-powered feature that automatically predicts the likelihood of an open opportunity being won, based on historical data patterns.",
+    "definition": "A predictive AI feature estimating how likely an open opportunity is to win.",
     "distractorDefinitions": [
-      "A feature that automatically ranks leads by likelihood to convert, based on defined criteria or AI predictions.",
-      "A guided, visual set of stages shown at the top of an opportunity that highlights key fields for the current stage.",
-      "A feature that shows how much credit one or more marketing campaigns get for a won opportunity."
+      "A predictive tool scoring open leads by their expected conversion likelihood.",
+      "A visual stage guidance bar highlighting key fields across deal milestones.",
+      "An attribution model dividing closed-deal credit across marketing touches."
     ],
     "germanExplanation": "Eine Einstein-gestützte Funktion, die automatisch die Gewinnwahrscheinlichkeit einer offenen Opportunity anhand historischer Datenmuster prognostiziert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -755,14 +888,37 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Lead Assignment Rule",
-    "definition": "A rule that automatically assigns new leads to the correct owner or queue based on criteria such as territory, industry, or lead source.",
+    "definition": "A rule evaluating new lead criteria to route incoming leads to an owner or queue.",
     "distractorDefinitions": [
-      "A process that automatically turns a qualified lead into an account, contact, and optionally an opportunity.",
-      "A feature that automatically creates a new lead whenever a visitor submits a form on the company website.",
-      "A rule that automatically ranks leads by likelihood to convert."
+      "A workflow checking lead qualification status to create Account and Contact records.",
+      "A website form submission trigger capturing visitor inputs to create new leads.",
+      "An automated evaluation checking lead attributes to assign a predictive conversion score."
     ],
     "germanExplanation": "Weist neue Leads automatisch anhand von Kriterien wie Gebiet, Branche oder Lead-Quelle dem richtigen Besitzer oder einer Queue zu.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-038",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Campaign Member",
+    "definition": "A junction record linking a Lead, Contact, or enabled Account to a Campaign with participation status.",
+    "distractorDefinitions": [
+      "A standard marketing object organizing outbound initiatives, budgets, and aggregate responses.",
+      "An attribution model measuring how much credit participating campaigns receive for closed-won deals.",
+      "A standard sales object representing an unqualified prospect who has expressed initial purchase interest."
+    ],
+    "germanExplanation": "Ein Verknüpfungsdatensatz, der standardmäßig einen Lead oder Contact mit einer Kampagne verbindet und dessen Teilnahmestatus (z. B. Sent oder Responded) speichert. Bei aktivierter Funktion Accounts as Campaign Members können auch Accounts Kampagnenmitglieder sein.",
+    "source": "Salesforce Help (sales.campaigns_account_campaign_member_considerations.htm) zu Accounts as Campaign Members, geprüft am 2026-12-23",
+    "topicKey": "campaign-member",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_account_campaign_member_considerations.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-039",
@@ -772,11 +928,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Einstein for Sales",
-    "definition": "A set of AI-powered features for Agentforce Sales (formerly Sales Cloud), such as opportunity scoring and forecasting insights, that help sales reps prioritize and close deals.",
+    "definition": "Predictive AI tools inside Agentforce Sales (formerly Sales Cloud) for deal insights.",
     "distractorDefinitions": [
-      "A set of AI-powered features for Agentforce Service (formerly Service Cloud) that help agents resolve cases faster, such as reply recommendations.",
-      "Salesforce's platform for building and deploying AI agents that can act autonomously within defined permissions.",
-      "A rolled-up projection of expected revenue based on the value and stage of open opportunities."
+      "Predictive AI tools inside Agentforce Service (formerly Service Cloud) helping support reps.",
+      "A platform suite for deploying autonomous AI agents acting within user permissions.",
+      "A pipeline projection calculating expected revenue across active sales team opportunities."
     ],
     "germanExplanation": "Eine Reihe KI-gestützter Funktionen für Agentforce Sales (früher Sales Cloud), z. B. Opportunity Scoring und Forecasting-Insights, die Vertriebsmitarbeitern helfen zu priorisieren.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -789,11 +945,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Opportunity Contact Role",
-    "definition": "A record that links a contact to an opportunity and specifies that contact's role in the deal, such as Decision Maker or Economic Buyer.",
+    "definition": "A record linking a contact to a deal and defining that contact's role.",
     "distractorDefinitions": [
-      "A lead or contact associated with a specific campaign, tracked with a status such as 'Sent' or 'Responded'.",
-      "A rule that automatically assigns new leads to the correct owner or queue based on criteria.",
-      "A guided, visual set of stages shown at the top of a record that highlights key fields for the current stage."
+      "A junction record linking prospects to a campaign with response state.",
+      "An automation rule evaluating lead fields to route records to owners.",
+      "A visual stage guide highlighting key fields along sales stages."
     ],
     "germanExplanation": "Verknüpft einen Contact mit einer Opportunity und legt dessen Rolle im Geschäft fest, z. B. Entscheider oder wirtschaftlicher Käufer.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -806,11 +962,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Case Assignment Rule",
-    "definition": "A rule that automatically assigns new cases to the correct owner or queue based on criteria such as case origin, type, or priority.",
+    "definition": "A rule evaluating new case fields to route matching cases to an owner or queue.",
     "distractorDefinitions": [
-      "A rule that automatically reassigns or notifies someone when a case has not been resolved within a time limit.",
-      "A timeline of milestones that tracks the customer service level a case is entitled to.",
-      "A holding area where unassigned cases wait until a team member picks them up."
+      "A rule checking unresolved case age to trigger reassignment or alerts.",
+      "A milestone schedule checking SLA deadlines to track support compliance on cases.",
+      "A rule inspecting incoming case fields to send automated customer confirmation."
     ],
     "germanExplanation": "Weist neue Cases automatisch anhand von Kriterien wie Ursprung, Typ oder Priorität dem richtigen Besitzer oder einer Queue zu.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -823,14 +979,20 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Auto-Response Rule",
-    "definition": "A rule that automatically sends a templated email reply to a customer when they submit a case or lead through a specific channel, such as a web form.",
+    "definition": "A rule sending templated email replies to incoming lead or case requests.",
     "distractorDefinitions": [
-      "A rule that automatically assigns a new case to the correct owner or queue based on criteria.",
-      "A rule that automatically reassigns a case after it has not been resolved within a defined time limit.",
-      "A reusable piece of content, such as a how-to guide, that agents or customers can search for while resolving a case."
+      "A rule checking incoming case fields to route cases to a rep or queue.",
+      "A time-based rule evaluating open case age to reassign overdue support tickets.",
+      "A reusable help guide stored in Knowledge for agents or customers searching."
     ],
-    "germanExplanation": "Sendet automatisch eine vorlagenbasierte E-Mail-Antwort, sobald ein Kunde über einen bestimmten Kanal, z. B. ein Webformular, einen Case oder Lead einreicht.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Sendet automatisch eine vorlagenbasierte E-Mail-Antwort auf eingehende Leads (Web-to-Lead) oder Cases (z. B. über Web-to-Case, Email-to-Case oder Self-Service-/Kundenportale) anhand der Datensatzattribute.",
+    "source": "Eigene Formulierung; Salesforce Help: Set Up Auto-Response Rules (service.creating_auto-response_rules.htm)",
+    "topicKey": "auto-response-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-043",
@@ -840,11 +1002,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Einstein for Service",
-    "definition": "A set of AI-powered features for Agentforce Service (formerly Service Cloud), such as case classification and reply recommendations, that help agents resolve cases faster.",
+    "definition": "AI tools inside Agentforce Service (formerly Service Cloud) helping support reps.",
     "distractorDefinitions": [
-      "A set of AI-powered features for Agentforce Sales (formerly Sales Cloud) that predict which open opportunities are likely to close.",
-      "Salesforce's platform for building and deploying AI agents that can act autonomously within defined permissions.",
-      "A feature that automatically assigns incoming cases or chats to the best-matched available agent."
+      "Predictive AI tools inside Agentforce Sales (formerly Sales Cloud) for deal insights.",
+      "A platform framework for deploying autonomous AI agents acting within permissions.",
+      "A real-time routing engine matching incoming support work to available service agents."
     ],
     "germanExplanation": "KI-gestützte Funktionen für Agentforce Service (früher Service Cloud), z. B. Case-Klassifizierung und Antwortvorschläge, die Agents helfen, Cases schneller zu lösen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -857,14 +1019,37 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Milestone",
-    "definition": "A required step in an entitlement process, such as first response or case resolution, with a target completion time that can trigger alerts if missed.",
+    "definition": "A timed entitlement step tracking a required SLA deadline with alerts.",
     "distractorDefinitions": [
-      "A timeline that tracks the overall customer service level a case is entitled to.",
-      "A rule that automatically reassigns a case after it has not been resolved within a defined time limit.",
-      "A set of status values and stages that a case moves through."
+      "An SLA timeline organizing customer support commitments on cases.",
+      "A rule evaluating unresolved case age to reassign overdue cases.",
+      "A Case Status picklist configuration assigned to specific Case Record Types."
     ],
     "germanExplanation": "Ein Pflichtschritt innerhalb eines Entitlement Process, z. B. Erstantwort oder Lösung, mit Zielzeit, die bei Überschreitung Alarme auslösen kann.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-045",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Queue",
+    "definition": "A shared holding pool acting as temporary Owner of unassigned records until claimed.",
+    "distractorDefinitions": [
+      "A reusable named collection of users, roles, or subgroups acting as a sharing target.",
+      "A predefined role-based group of users or contacts collaborating together on one Case.",
+      "An automation rule inspecting new case fields to route records to an owner."
+    ],
+    "germanExplanation": "Eine gemeinsame Warteschlange, die selbst als aktueller Datensatzinhaber (Owner) von Cases, Leads oder weiteren unterstützten Objekten eingetragen ist, bis ein Mitglied der Queue oder eine übergeordnete Rolle die persönliche Zuweisung übernimmt.",
+    "source": "Salesforce Help (service.queues_overview.htm) zu Set Up Queues, geprüft am 2026-12-23",
+    "topicKey": "queue",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.queues_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-046",
@@ -874,11 +1059,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Task",
-    "definition": "An activity record representing a to-do item, such as a follow-up call, that can be assigned a due date and owner and linked to a related record.",
+    "definition": "An assignable to-do activity record with a due date linked to records.",
     "distractorDefinitions": [
-      "A calendar-based activity record representing a scheduled meeting or appointment with a start and end time.",
-      "A chronological view on a record showing past and upcoming activities and emails in one place.",
-      "A short alert shown via the bell icon that informs a user about relevant activity."
+      "A calendar activity tracking a meeting with start and end times.",
+      "A chronological record feed displaying past calls, tasks, and events.",
+      "A bell-icon alert informing a user about relevant record activity."
     ],
     "germanExplanation": "Ein Aktivitätsdatensatz für eine To-do-Aufgabe, z. B. ein Follow-up-Anruf, mit Fälligkeitsdatum, Besitzer und Verknüpfung zu einem Datensatz.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -891,11 +1076,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Event",
-    "definition": "A calendar-based activity record representing a scheduled meeting or appointment, with a defined start and end time.",
+    "definition": "A calendar activity for a scheduled meeting with start and end times.",
     "distractorDefinitions": [
-      "An activity record representing a to-do item with a due date but no specific start or end time.",
-      "A chronological view on a record showing past and upcoming tasks, events, and emails.",
-      "A footer bar with quick access to tools like a phone dialer or notes."
+      "A to-do activity record with a due date and no scheduled time window.",
+      "A chronological panel displaying past and upcoming tasks, meetings, and emails.",
+      "A persistent footer strip giving users quick tools across Lightning app pages."
     ],
     "germanExplanation": "Ein kalenderbasierter Aktivitätsdatensatz für einen geplanten Termin mit festgelegtem Start- und Endzeitpunkt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -908,11 +1093,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Unmanaged Package",
-    "definition": "An AgentExchange (formerly AppExchange) package whose components become fully editable once installed, unlike a managed package, and which typically cannot receive automatic upgrades.",
+    "definition": "An AgentExchange (formerly AppExchange) package whose components become editable without automatic upgrades.",
     "distractorDefinitions": [
-      "An AgentExchange (formerly AppExchange) package with locked, upgradeable components that the installing org typically cannot modify.",
-      "Salesforce's online marketplace for third-party apps and components.",
-      "A bundle of multiple permission sets that can be assigned to a user in one step."
+      "An AgentExchange (formerly AppExchange) package whose components stay locked for automatic vendor upgrades.",
+      "An online Salesforce marketplace listing reviewed third-party add-ons and installable business components.",
+      "A bundled assignment uniting several permission sets so admins can grant or mute permissions together."
     ],
     "germanExplanation": "Ein AgentExchange-Paket (früher AppExchange), dessen Komponenten nach der Installation frei bearbeitbar sind, im Gegensatz zum Managed Package; meist ohne automatische Updates.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -925,14 +1110,37 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "AgentExchange (formerly AppExchange)",
-    "definition": "Salesforce's online marketplace where organizations can browse, review, and install third-party apps and components built on the platform.",
+    "definition": "Salesforce's marketplace for browsing and installing third-party platform apps.",
     "distractorDefinitions": [
-      "A package format whose components stay locked and can be automatically upgraded by the publisher.",
-      "A tool that visually assembles screens, flows, and business logic for automation.",
-      "A collection of tabs and pages built to support a specific team's workflow."
+      "A locked package format allowing publishers to push automatic vendor upgrades.",
+      "A declarative builder assembling screens, logic, and actions into automations.",
+      "A curated collection of tabs and pages tailored for a specific team's workflow."
     ],
     "germanExplanation": "Salesforces Online-Marktplatz, auf dem Organisationen Drittanbieter-Apps und -Komponenten durchsuchen, bewerten und installieren können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-050",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Data Export",
+    "definition": "A native Setup service generating weekly, monthly, or on-demand ZIP backup archives for admin download.",
+    "distractorDefinitions": [
+      "A client tool executing high-volume CSV bulk inserts, updates, exports, and deletes beyond UI limits.",
+      "An automated retention strategy moving infrequently accessed historical records out of active org storage.",
+      "A guided Setup wizard helping admins import smaller CSV batches into standard and custom objects cleanly."
+    ],
+    "germanExplanation": "Eine Setup-Funktion, die manuell oder nach wöchentlichem bzw. monatlichem Zeitplan herunterladbare ZIP-Archive mit CSV-Sicherungsdateien in Salesforce erzeugt. Der Download auf einen externen Speicher erfolgt manuell und wird nicht automatisch angestoßen.",
+    "source": "Salesforce Help (000383962) zu Data Export Service, geprüft am 2026-12-23",
+    "topicKey": "data-export",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000383962&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-051",
@@ -942,11 +1150,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Data Archival",
-    "definition": "The practice of moving older, less frequently accessed records out of an org's active storage to manage storage limits while retaining access when needed.",
+    "definition": "Moving older, rarely used records from active storage to preserve limits.",
     "distractorDefinitions": [
-      "A feature that lets an organization download a full or partial backup of its data as CSV files.",
-      "A tool for large-volume, repeatable data operations such as bulk import and mass deletion.",
-      "A rule that defines the criteria used to identify potential duplicate records."
+      "Generating downloadable CSV backup archives manually or on a recurring schedule.",
+      "Running high-volume bulk imports, updates, and hard deletes from local CSV files.",
+      "Checking incoming field criteria to detect and flag candidate duplicate records."
     ],
     "germanExplanation": "Praxis, ältere, selten genutzte Datensätze aus dem aktiven Speicher der Org zu verschieben, um Speichergrenzen zu managen, bei weiterhin möglichem Zugriff.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -959,11 +1167,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Joined Report",
-    "definition": "A report format that combines data from multiple report types with different blocks on a single page, allowing side-by-side comparison of related data sets.",
+    "definition": "A report format combining multiple report-type blocks side by side on one view.",
     "distractorDefinitions": [
-      "A report format that groups records by both rows and columns at the same time.",
-      "The layout style of a report that determines how rows and groupings are displayed.",
-      "A field created directly in a report that groups values into custom categories."
+      "A report format grouping matching records across both rows and columns together.",
+      "The structural style deciding how rows and summary groupings display in reports.",
+      "A report-level calculated field categorizing row values into custom user brackets."
     ],
     "germanExplanation": "Ein Report-Format, das Daten mehrerer Report-Typen in unterschiedlichen Blöcken auf einer Seite kombiniert und so den direkten Vergleich ermöglicht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -976,11 +1184,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Chart Settings",
-    "definition": "Configuration options on a report or dashboard chart, such as chart type, axis fields, and grouping, that control how the underlying data is visualized.",
+    "definition": "Report or dashboard chart options controlling chart layout and axes.",
     "distractorDefinitions": [
-      "A single chart, table, or metric placed on a dashboard, based on data from one underlying report.",
-      "A field created directly in a report that groups values into custom categories.",
-      "The layout style of a report, such as tabular, summary, or matrix."
+      "An individual chart, gauge, or table widget fed by one source report.",
+      "An in-report field organizing row values into custom reporting groups.",
+      "A structural layout controlling how rows and columns group in a report."
     ],
     "germanExplanation": "Konfigurationsoptionen für ein Report- oder Dashboard-Diagramm, z. B. Diagrammtyp, Achsenfelder und Gruppierung, die die Visualisierung steuern.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -993,11 +1201,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report Folder",
-    "definition": "A storage location for reports whose sharing settings determine which users can view, edit, or manage the reports inside it.",
+    "definition": "A shared directory whose access settings control who views or edits reports.",
     "distractorDefinitions": [
-      "A field on a report that groups values into custom categories without changing the underlying data.",
-      "A single chart or metric placed on a dashboard, based on data from an underlying report.",
-      "A feature that automatically emails a report to a user on a defined schedule."
+      "A report-level grouping field organizing source values without data edits.",
+      "A single dashboard widget visualizing metrics from one underlying report.",
+      "An automated schedule emailing refreshed report snapshots to subscribers."
     ],
     "germanExplanation": "Speicherort für Reports, dessen Freigabeeinstellungen bestimmen, wer die enthaltenen Reports ansehen, bearbeiten oder verwalten darf.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1010,14 +1218,41 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Custom Report Type",
-    "definition": "A report type created by an administrator that defines a specific combination of related objects and fields, such as Accounts with Opportunities, available for building reports.",
+    "definition": "An admin-defined template choosing related objects and fields for reports.",
     "distractorDefinitions": [
-      "A field created directly in a report that groups values into custom categories.",
-      "A storage location for reports with its own sharing settings.",
-      "A rule that defines the criteria used to identify potential duplicate records."
+      "A report-level formula column categorizing raw values into custom groupings.",
+      "A shared storage container governing who can view, edit, or manage reports.",
+      "A quality check comparing incoming records to block saving or warn the user."
     ],
     "germanExplanation": "Ein von einem Administrator erstellter Report-Typ, der eine bestimmte Kombination verknüpfter Objekte und Felder festlegt, z. B. Accounts mit Opportunities.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-056",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Scheduled Refresh",
+    "definition": "A Classic automation option updating dashboard metrics periodically, replaced by Subscriptions.",
+    "distractorDefinitions": [
+      "An automated schedule emailing updated report snapshots to subscribed users on recurring mornings.",
+      "A dashboard mode showing data based on each individual logged-in viewer's own record access.",
+      "A report-specific grouping field categorizing row values without modifying stored records."
+    ],
+    "germanExplanation": "Die zeitgesteuerte Dashboard-Aktualisierung in Salesforce Classic. In Lightning Experience übernimmt diese Aufgabe stattdessen ein Dashboard-Abonnement (Subscribe), mit dem du Aktualisierungszeitpunkt und E-Mail-Versand gemeinsam planst. Dynamische Dashboards („View Dashboard As: The dashboard viewer“) lassen sich weder zeitgesteuert aktualisieren noch abonnieren.",
+    "source": "Salesforce Help (analytics.dashboards_subscribe_overview.htm) zu Dashboard Subscriptions vs. Scheduled Refresh, geprüft am 2026-12-23",
+    "topicKey": "dashboard-subscriptions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=002575860&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "def-adm-057",
@@ -1027,14 +1262,37 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Running User",
-    "definition": "The user whose record access and security settings determine which data a static dashboard displays to all of its viewers.",
+    "definition": "The fixed user whose permissions govern what data a static dashboard shows.",
     "distractorDefinitions": [
-      "A dashboard setting that shows each viewer their own data instead of a fixed user's data.",
-      "A user assigned by default to run certain automated flows so they do not depend on the triggering user's permissions.",
-      "A named collection of users, roles, or groups used as a target for sharing rules."
+      "A dashboard setting displaying records using each logged-in viewer's permissions.",
+      "A fallback automation user running scheduled flow paths when a user becomes inactive.",
+      "A named set of users, roles, or subgroups used as a sharing rule recipient."
     ],
     "germanExplanation": "Der Nutzer, dessen Zugriffs- und Sicherheitseinstellungen bestimmen, welche Daten ein statisches Dashboard allen Betrachtern anzeigt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-058",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "hard",
+    "term": "Default Workflow User",
+    "definition": "The fallback account for delayed flow or workflow actions and all schedule-triggered flows.",
+    "distractorDefinitions": [
+      "The fixed dashboard account whose own sharing permissions decide which metrics static viewers see.",
+      "A mandatory profile template bundling baseline object, field, app, and administrative permissions for users.",
+      "A multi-step governance workflow routing submitted records to designated approvers before changes finish."
+    ],
+    "germanExplanation": "Der in den Process Automation Settings hinterlegte Standardbenutzer (Default Workflow User). Er springt ein, wenn die ursprünglich auslösende Person bei Scheduled Paths oder zeitgesteuerten Workflow-Aktionen inaktiv ist, und führt Schedule-Triggered Flows immer aus.",
+    "source": "Salesforce Help (platform.automation_about_settings.htm) zu Process Automation Settings und Default Workflow User, geprüft am 2026-12-23",
+    "topicKey": "default-workflow-user",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automation_about_settings.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-059",
@@ -1044,11 +1302,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Fault Path",
-    "definition": "A branch in Flow Builder that defines what happens when an element, such as a record update, fails to execute, allowing errors to be handled gracefully.",
+    "definition": "A Flow Builder error branch handling what runs when an element fails.",
     "distractorDefinitions": [
-      "A Flow Builder element that splits the flow into different paths based on defined conditions.",
-      "A Flow that can only be launched from Apex or another flow, never directly by a user.",
-      "A Flow element that pauses execution and waits for a defined event before continuing."
+      "A Flow Builder conditional branch routing execution down matching paths.",
+      "A background flow triggered only by Apex, schedules, or subflow calls.",
+      "A Flow Builder pause element suspending execution until a trigger fires."
     ],
     "germanExplanation": "Ein Zweig im Flow Builder, der festlegt, was passiert, wenn ein Element wie ein Datensatz-Update fehlschlägt, um Fehler kontrolliert abzufangen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1061,11 +1319,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Get Records Element",
-    "definition": "A Flow Builder element that retrieves one or more records from Salesforce that match specified filter criteria, for use later in the flow.",
+    "definition": "A Flow Builder element querying records matching filters for flow use.",
     "distractorDefinitions": [
-      "A Flow Builder element that creates a new record in Salesforce.",
-      "A Flow Builder element that splits the flow into different paths based on defined conditions.",
-      "A Flow element that displays a screen for user input."
+      "A Flow Builder element inserting new Salesforce records directly.",
+      "A Flow Builder element routing the flow down conditional branches.",
+      "A Flow Builder screen component gathering input interactively from a user."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das einen oder mehrere Datensätze anhand von Filterkriterien abruft, um sie später im Flow zu verwenden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1078,11 +1336,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Loop Element",
-    "definition": "A Flow Builder element that repeats a set of actions once for each item in a collection, such as processing every record in a list.",
+    "definition": "A Flow Builder element repeating actions once per item in a collection.",
     "distractorDefinitions": [
-      "A Flow Builder element that retrieves records from Salesforce matching filter criteria.",
-      "A Flow Builder element that splits the flow into different paths based on conditions.",
-      "A Flow that runs automatically in the background whenever a record is created, updated, or deleted."
+      "A Flow Builder element retrieving records matching filter rules.",
+      "A Flow Builder element branching flow execution along conditional routes.",
+      "A background automation launching automatically whenever records change."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das eine Reihe von Aktionen für jedes Element einer Sammlung wiederholt, z. B. für jeden Datensatz einer Liste.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1095,11 +1353,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Schedule-Triggered Flow",
-    "definition": "A Flow that runs automatically at a specified date, time, and frequency, independent of any specific record being created or updated.",
+    "definition": "A Flow running on a fixed date, time, and frequency without record edits.",
     "distractorDefinitions": [
-      "A Flow that runs automatically in the background whenever a record is created, updated, or deleted.",
-      "A Flow that runs without displaying any screens and is typically triggered by Apex or another flow.",
-      "A Flow type that displays one or more screens to collect input from a user."
+      "A background Flow launching whenever records are created, saved, or deleted.",
+      "A headless Flow invoked directly from Apex code or another running Flow.",
+      "An interactive Flow rendering screens to collect guided input from users."
     ],
     "germanExplanation": "Ein Flow, der automatisch zu einem festgelegten Datum, Zeitpunkt und in einer definierten Häufigkeit läuft, unabhängig von einer Datensatzänderung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1112,11 +1370,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Approval Step",
-    "definition": "A single stage within an approval process that defines its entry criteria and the specific approver or approvers responsible for that stage.",
+    "definition": "An approval process stage setting entry criteria and assigned approvers.",
     "distractorDefinitions": [
-      "A process that routes a record to one or more approvers who must accept or reject it before it can proceed.",
-      "A rule that automatically reassigns or notifies someone when a time limit is exceeded.",
-      "A Flow Builder element that splits the flow into different paths based on conditions."
+      "A multi-stage workflow routing records to approvers before proceeding.",
+      "A time-based rule checking overdue age to reassign unresolved cases.",
+      "A Flow Builder element routing execution paths by conditional criteria."
     ],
     "germanExplanation": "Eine einzelne Stufe innerhalb eines Approval Process, die Eintrittskriterien und den zuständigen Genehmiger oder die Genehmiger dieser Stufe festlegt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1129,11 +1387,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Subflow",
-    "definition": "A Flow element that calls another, separate flow from within the current flow, allowing reusable automation logic to be shared across multiple flows.",
+    "definition": "A Flow element invoking another separate Flow to share reusable logic.",
     "distractorDefinitions": [
-      "A Flow that runs automatically at a specified date, time, and frequency.",
-      "A Flow Builder element that repeats a set of actions for each item in a collection.",
-      "A Flow element that pauses and waits for a defined event before continuing."
+      "A Flow running automatically on a configured date, time, and cadence.",
+      "A Flow Builder element repeating actions across every item in a list.",
+      "A Flow Builder element pausing execution until a scheduled time or event."
     ],
     "germanExplanation": "Ein Flow-Element, das einen anderen, separaten Flow innerhalb des aktuellen Flows aufruft, sodass wiederverwendbare Automatisierungslogik geteilt werden kann.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1146,11 +1404,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Prompt",
-    "definition": "In Agentforce, the instructions and context that guide how an AI agent interprets a request and generates its response.",
+    "definition": "In Agentforce, instructions and context guiding how an AI agent responds.",
     "distractorDefinitions": [
-      "In Agentforce, a specific task the agent can perform, such as looking up an order, usually connected to a Flow or Apex.",
-      "In Agentforce, a subagent (formerly topic) that groups related instructions around one job the agent can do.",
-      "The tool used to create, test, and update prompts and instructions for an agent, including a conversation preview."
+      "In Agentforce, an executable task connected to Flow or Apex for real work.",
+      "In Agentforce, a subagent grouping instructions around one distinct user job.",
+      "A studio workspace used to author, test, and refine reusable agent prompts."
     ],
     "germanExplanation": "In Agentforce die Anweisungen und der Kontext, die steuern, wie ein KI-Agent eine Anfrage interpretiert und seine Antwort formuliert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1163,11 +1421,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Conversation Preview",
-    "definition": "A testing feature inside Agentforce Builder (formerly Agent Builder) that lets an administrator simulate a conversation with an agent to check its responses before deployment.",
+    "definition": "A testing view in Agentforce Builder (formerly Agent Builder) simulating agent chats pre-launch.",
     "distractorDefinitions": [
-      "The tool used to create, test, and update prompts and instructions for an AI agent.",
-      "In Agentforce, a subagent (formerly topic) that groups related instructions around one job the agent can do.",
-      "A specific task the agent can perform, usually connected to a Flow or Apex."
+      "A dedicated authoring studio used to write, ground, and test reusable generative prompt templates.",
+      "A focused subagent bundling instructions and actions around one specific customer request.",
+      "An executable capability wired to Flow or Apex allowing an AI agent to modify records."
     ],
     "germanExplanation": "Eine Testfunktion im Agentforce Builder (früher Agent Builder), mit der ein Administrator eine Konversation mit einem Agenten simulieren kann, bevor dieser live geht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1180,14 +1438,37 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Agent Permission",
-    "definition": "The set of access rights, based on the agent's underlying user, that determines which objects, fields, and actions an Agentforce agent is allowed to use.",
+    "definition": "User-based access rights governing which objects and actions an agent uses.",
     "distractorDefinitions": [
-      "The instructions and context that guide how an AI agent interprets a request and generates its response.",
-      "A testing feature that lets an administrator simulate a conversation with an agent before deployment.",
-      "A subagent (formerly topic) that groups related instructions around one job the agent can do."
+      "Written instructions and grounding context guiding how an AI agent responds.",
+      "A builder simulation panel letting admins test agent replies before rollout.",
+      "A modular Agentforce subagent grouping related rules around one task domain."
     ],
     "germanExplanation": "Die auf dem zugrundeliegenden Nutzer basierenden Zugriffsrechte, die festlegen, welche Objekte, Felder und Actions ein Agentforce-Agent nutzen darf.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-068",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Instructions",
+    "definition": "Natural-language rules (and optional Agent Script) in an Agentforce Subagent (formerly Topic) guiding selected tasks, distinct from Router Name/Description.",
+    "distractorDefinitions": [
+      "In Agentforce, a callable task wired to Flow or Apex that lets an Agentforce Subagent (formerly Topic) retrieve records, send updates, or trigger automation.",
+      "The user permissions and assigned profile governing which Salesforce objects, record fields, and Agentforce actions an autonomous AI agent is allowed to invoke.",
+      "An interactive test panel in Agentforce Builder (formerly Agent Builder) where admins simulate user messages to verify replies before live deployment."
+    ],
+    "germanExplanation": "In natürlicher Sprache verfasste Verhaltensanweisungen (ggf. ergänzt durch Agent-Script-Logik) innerhalb eines Agentforce-Subagenten (früher Topic). Sie geben vor, wie er nach der Auswahl arbeitet und Actions nutzt – klar getrennt von Name und Beschreibung für die Zuständigkeitsprüfung durch den Agent Router.",
+    "source": "Salesforce Help (ai.agent_topics.htm) zu Subagents, Classification Description und Instructions, geprüft am 2026-12-23",
+    "topicKey": "agentforce-subagent-instructions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (with Agentforce add-ons)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-014",
@@ -1197,11 +1478,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Customer 360",
-    "definition": "Salesforce's vision and set of connected products that give companies one unified view of the customer across sales, service, marketing, and other departments.",
+    "definition": "A connected product vision delivering one shared customer view across teams.",
     "distractorDefinitions": [
-      "The category of software used to manage customer relationships in general.",
-      "Salesforce's free official learning platform with modules and hands-on challenges.",
-      "An architecture principle where many customer organizations share the same infrastructure while their data stays separated."
+      "A software category focused on tracking customer interactions and pipeline.",
+      "A free online learning portal with guided modules and hands-on exercises.",
+      "A shared cloud architecture keeping each customer organization's data isolated."
     ],
     "germanExplanation": "Salesforces Vision und verbundene Produktfamilie, die Unternehmen eine einheitliche Kundensicht über Sales, Service, Marketing und mehr ermöglicht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1214,11 +1495,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "CRM",
-    "definition": "Customer Relationship Management, the category of software focused on managing a company's interactions and relationships with customers and prospects.",
+    "definition": "Business software built to organize customer relationships and dealings.",
     "distractorDefinitions": [
-      "Salesforce's vision of one unified view of the customer across departments.",
-      "A delivery model where users access software over the internet instead of installing it locally.",
-      "An architecture principle where many organizations share the same infrastructure while data stays separated."
+      "Salesforce's unified product vision connecting data across departments.",
+      "A cloud delivery model providing online software via recurring subscription.",
+      "A multi-tenant architecture separating each organization's stored records."
     ],
     "germanExplanation": "Customer Relationship Management, die Softwarekategorie, die sich auf die Verwaltung von Kundenbeziehungen und Interessenten konzentriert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1231,11 +1512,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Multi-Tenancy",
-    "definition": "An architecture in which many different customer organizations share the same underlying infrastructure, while each organization's data remains logically separated from the others.",
+    "definition": "An architecture sharing platform infrastructure while keeping each org isolated.",
     "distractorDefinitions": [
-      "A delivery model where software is accessed over the internet instead of being installed locally.",
-      "Salesforce's vision of a single unified view of the customer across departments.",
-      "The category of software used to manage customer relationships."
+      "A subscription model delivering applications directly over the internet.",
+      "A connected suite uniting sales and service data around each customer.",
+      "A business software category built for managing customer relationships."
     ],
     "germanExplanation": "Eine Architektur, bei der sich viele Kunden-Organisationen dieselbe Infrastruktur teilen, während ihre Daten logisch voneinander getrennt bleiben.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1248,11 +1529,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Cloud Computing",
-    "definition": "The delivery of computing resources, such as storage, servers, and software, over the internet instead of running them on local hardware.",
+    "definition": "On-demand delivery of computing resources over the internet rather than locally.",
     "distractorDefinitions": [
-      "A delivery model in which software specifically is provided as a subscription service over the internet.",
-      "An architecture where many organizations share infrastructure while their data stays logically separated.",
-      "The category of software focused on managing customer relationships."
+      "Subscription access to ready-made applications hosted online by a vendor.",
+      "Shared platform hosting where each customer organization's data stays isolated.",
+      "Software designed to organize company interactions with buyers and prospects."
     ],
     "germanExplanation": "Die Bereitstellung von Rechenressourcen wie Speicher, Servern und Software über das Internet, statt sie auf lokaler Hardware zu betreiben.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1265,11 +1546,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "SaaS",
-    "definition": "Software as a Service, a delivery model in which users access software over the internet on a subscription basis instead of installing and maintaining it locally.",
+    "definition": "A cloud delivery model providing subscription apps online without local setup.",
     "distractorDefinitions": [
-      "The broader delivery of computing resources like storage and servers over the internet.",
-      "An architecture where many organizations share infrastructure while data stays logically separated.",
-      "The category of software used to manage customer relationships."
+      "The broader internet delivery of raw servers, storage, and platform infrastructure.",
+      "An architecture where multiple orgs share infrastructure with isolated data.",
+      "A software category focused on managing buyer interactions and customer support."
     ],
     "germanExplanation": "Software as a Service, ein Liefermodell, bei dem Nutzer Software abonnementbasiert über das Internet verwenden, statt sie lokal zu installieren.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1282,11 +1563,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Career Path",
-    "definition": "The range of job roles, such as administrator, developer, or consultant, that a person can pursue within the Salesforce ecosystem, often supported by specific Trailhead trails and certifications.",
+    "definition": "A structured progression of Salesforce ecosystem roles supported by Trailhead.",
     "distractorDefinitions": [
-      "An online community where Salesforce users, admins, and developers connect and share knowledge.",
-      "A credential that verifies a person's skills and knowledge on the Salesforce platform.",
-      "Salesforce's free official learning platform with modules and hands-on challenges."
+      "An online network where Salesforce professionals ask questions and share tips.",
+      "An official credential validating platform knowledge through a proctored exam.",
+      "A free online learning hub offering interactive modules and hands-on challenges."
     ],
     "germanExplanation": "Die Bandbreite an Rollen, z. B. Administrator, Entwickler oder Berater, die eine Person im Salesforce-Ökosystem verfolgen kann, oft unterstützt durch Trailhead-Trails.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1299,11 +1580,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Salesforce Certification",
-    "definition": "A credential earned by passing an official exam that verifies a person's knowledge and skills on a specific area of the Salesforce platform.",
+    "definition": "An official exam-verified credential proving skills in a Salesforce domain.",
     "distractorDefinitions": [
-      "The range of job roles a person can pursue within the Salesforce ecosystem.",
-      "An online community where Salesforce users, admins, and developers connect and share knowledge.",
-      "A free, full-featured Salesforce org used for hands-on learning and practice."
+      "A range of ecosystem job roles supported by guided learning paths.",
+      "An online community where practitioners connect and solve problems.",
+      "A free practice org used for completing hands-on platform exercises."
     ],
     "germanExplanation": "Ein durch das Bestehen einer offiziellen Prüfung erworbener Nachweis, der Kenntnisse und Fähigkeiten in einem bestimmten Salesforce-Bereich bestätigt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1316,11 +1597,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Trailhead",
-    "definition": "Salesforce's free, official online learning platform that offers modules, trails, and hands-on challenges for building platform skills.",
+    "definition": "Salesforce's free learning platform offering guided modules and practice tasks.",
     "distractorDefinitions": [
-      "An online community where Salesforce users, admins, and developers connect and share knowledge.",
-      "A free, full-featured Salesforce org used for hands-on learning, separate from a production environment.",
-      "Salesforce's online marketplace for third-party apps and components."
+      "A Slack-based community where Salesforce users connect and answer product questions.",
+      "A free personal Salesforce org used for building and testing real configurations.",
+      "An online marketplace offering third-party apps built for the platform."
     ],
     "germanExplanation": "Salesforces kostenlose, offizielle Online-Lernplattform mit Modulen, Trails und praktischen Übungen zum Aufbau von Plattform-Kenntnissen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1333,11 +1614,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Chatter",
-    "definition": "Salesforce's built-in collaboration tool that lets users post updates, follow records, and comment in a feed similar to a social network.",
+    "definition": "A built-in feed tool allowing users to post updates and discuss records.",
     "distractorDefinitions": [
-      "A named collaboration space where users discuss a specific topic and share files, similar to a group on a social network.",
-      "A setting on an object that determines which field changes automatically appear as feed updates.",
-      "A chronological view on a record showing past and upcoming tasks, events, and emails."
+      "A dedicated space where team members discuss a shared topic and exchange files.",
+      "An object setting that posts automatic updates whenever selected fields change.",
+      "A chronological record panel listing completed calls, emails, and open tasks."
     ],
     "germanExplanation": "Salesforces eingebautes Kollaborationswerkzeug, mit dem Nutzer Updates posten, Datensätzen folgen und kommentieren können, ähnlich einem sozialen Feed.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1350,11 +1631,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "App Launcher",
-    "definition": "A menu, opened from the grid icon, that lets users quickly switch between different Salesforce apps, such as Sales or Service.",
+    "definition": "A grid-icon menu allowing users to switch between Salesforce apps.",
     "distractorDefinitions": [
-      "The top navigation bar that lists an app's main tabs, such as Accounts or Opportunities.",
-      "A search bar that finds records across multiple objects from a single field.",
-      "The central area, accessed via the gear icon, where administrators configure Salesforce."
+      "A top horizontal bar displaying navigation tabs inside an active app.",
+      "A persistent top search box finding matching records across all objects.",
+      "A central admin workspace accessed via the gear icon to configure orgs."
     ],
     "germanExplanation": "Ein über das Raster-Symbol geöffnetes Menü, mit dem Nutzer schnell zwischen verschiedenen Salesforce-Apps wie Sales oder Service wechseln können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1367,11 +1648,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Navigation Bar",
-    "definition": "The horizontal bar near the top of a Salesforce app that lists its tabs, such as Home, Accounts, or Opportunities, for moving between areas of the app.",
+    "definition": "A horizontal top bar listing an app's tabs to move between sections.",
     "distractorDefinitions": [
-      "A menu that lets users quickly switch between entirely different Salesforce apps.",
-      "A footer bar that gives quick access to tools like a phone dialer or notes without leaving the page.",
-      "A search bar that finds records across multiple objects from a single field."
+      "A grid menu letting users switch between separate Salesforce apps.",
+      "A fixed footer strip providing quick tools without leaving the page.",
+      "A header search input finding matching records across multiple objects."
     ],
     "germanExplanation": "Die horizontale Leiste oben in einer Salesforce-App, die deren Tabs wie Home, Accounts oder Opportunities auflistet, um zwischen Bereichen zu wechseln.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1384,11 +1665,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Setup",
-    "definition": "The central administrative area, accessed via the gear icon, where an administrator configures objects, users, security, and other org-wide settings.",
+    "definition": "A gear-icon admin area for configuring org objects, users, and access.",
     "distractorDefinitions": [
-      "An area where an individual user can update their own profile details, such as email and language.",
-      "A menu that lets users quickly switch between different Salesforce apps.",
-      "A search bar that finds records across multiple objects at once."
+      "A user menu for changing personal language, email, and alerts.",
+      "A grid menu letting users switch quickly between Salesforce apps.",
+      "A header search field querying records across multiple objects."
     ],
     "germanExplanation": "Der zentrale Administrationsbereich, erreichbar über das Zahnrad-Symbol, in dem Objekte, Nutzer, Sicherheit und weitere Org-Einstellungen konfiguriert werden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1401,11 +1682,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Global Search",
-    "definition": "A search bar at the top of every page that lets a user find records across multiple objects at once, based on their access.",
+    "definition": "A top-of-page search bar finding accessible records across objects.",
     "distractorDefinitions": [
-      "A saved, filtered list of records from a single object.",
-      "A footer bar with quick access to tools such as a phone dialer or recent records.",
-      "A menu that lets users quickly switch between different Salesforce apps."
+      "A saved table showing filtered records from a single object.",
+      "A bottom footer strip offering quick tools across app pages.",
+      "A grid menu allowing quick switching between different Salesforce apps."
     ],
     "germanExplanation": "Eine Suchleiste am oberen Seitenrand, mit der ein Nutzer objektübergreifend Datensätze finden kann, entsprechend seinen Zugriffsrechten.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1418,11 +1699,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Kanban View",
-    "definition": "A view that displays records as cards grouped into columns, such as opportunity stages, letting users see progress at a glance and drag cards between columns.",
+    "definition": "A card-column board showing progress and letting users drag records.",
     "distractorDefinitions": [
-      "A saved, filtered list of records from a single object, shown as rows in a table.",
-      "A section on a record's detail page that shows other linked records, such as Contacts on an Account.",
-      "A built-in list view that automatically shows the records a user opened most recently, without any manual setup."
+      "A saved, filtered table displaying single-object records in plain rows.",
+      "A detail-page section displaying child records linked to one parent item.",
+      "An automatic list view displaying records a user opened most recently."
     ],
     "germanExplanation": "Zeigt Datensätze als Karten in Spalten, z. B. Opportunity-Stages, sodass Fortschritt auf einen Blick sichtbar ist und Karten verschoben werden können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1435,11 +1716,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Recently Viewed",
-    "definition": "A built-in list view that automatically shows the records a user opened most recently, without requiring any manual setup.",
+    "definition": "An automatic list showing the records a user opened most recently.",
     "distractorDefinitions": [
-      "A view that displays records as cards grouped into columns, such as opportunity stages.",
-      "A saved, filtered list of records from a single object, such as 'My Open Opportunities'.",
-      "A section on a record's detail page that shows other records linked to it."
+      "A visual column board displaying records as draggable stage cards.",
+      "A saved custom filter displaying matching records from a single object.",
+      "A record-page section showing other records connected to the open item."
     ],
     "germanExplanation": "Eine eingebaute List View, die automatisch die zuletzt geöffneten Datensätze eines Nutzers anzeigt, ohne manuelle Einrichtung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1452,13 +1733,13 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "List View",
-    "definition": "A filtered, often saved, list of records from a single object, such as 'My Open Opportunities', displayed as rows in a table.",
+    "definition": "A filtered object view showing matching records as a table or Kanban board.",
     "distractorDefinitions": [
-      "A view that displays records as cards grouped into columns, letting users drag cards between stages.",
-      "A section on a record's detail page showing other records linked to it, such as Contacts on an Account.",
-      "A display of records that meet specific criteria, which can combine data from more than one object."
+      "A header search bar finding accessible records across multiple objects.",
+      "A detail-page section displaying child records linked to a parent record.",
+      "A cross-object query grouping matching records into grouped summary totals."
     ],
-    "germanExplanation": "Eine gefilterte, oft gespeicherte Liste von Datensätzen eines einzelnen Objekts, z. B. 'My Open Opportunities', dargestellt als Tabellenzeilen.",
+    "germanExplanation": "Eine gefilterte, oft gespeicherte Ansicht der Datensätze eines einzelnen Objekts (z. B. 'My Open Opportunities'), darstellbar als Tabelle oder Kanban-Board.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -1469,11 +1750,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Related List",
-    "definition": "A section on a record's detail page that shows other records linked to it, such as the list of Contacts related to an Account.",
+    "definition": "A record detail section displaying other records linked to that item.",
     "distractorDefinitions": [
-      "A filtered list of records from a single object, such as 'My Open Opportunities'.",
-      "A built-in list that automatically shows the records a user opened most recently.",
-      "A search bar that finds records across multiple objects at once."
+      "A filterable table showing matching records from a single object.",
+      "A default list automatically showing a user's last opened records.",
+      "A persistent top search field finding records across multiple objects."
     ],
     "germanExplanation": "Ein Bereich auf der Detailseite eines Datensatzes, der verknüpfte Datensätze zeigt, z. B. die Liste der Contacts zu einem Account.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1486,11 +1767,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Lead",
-    "definition": "A standard object representing a person or company that has shown interest but has not yet been qualified as a real sales opportunity.",
+    "definition": "A standard object storing an unqualified prospect showing interest.",
     "distractorDefinitions": [
-      "A standard object representing an individual person, typically linked to the account they work for.",
-      "A standard object representing a potential sale that a sales team actively tracks through defined stages.",
-      "A standard object that represents a company or organization."
+      "A standard object storing an individual person linked to a parent account.",
+      "A standard object tracking an active sales deal through closing stages.",
+      "A standard object representing an established business or household entity."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine Person oder ein Unternehmen repräsentiert, das Interesse gezeigt hat, aber noch nicht als echte Verkaufschance qualifiziert wurde.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1503,11 +1784,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Opportunity",
-    "definition": "A standard object representing a potential sale that a sales team actively tracks through defined stages until it is won or lost.",
+    "definition": "A standard object tracking a qualified deal through sales stages to close.",
     "distractorDefinitions": [
-      "A standard object representing a person or company that has shown interest but is not yet qualified.",
-      "A standard object that tracks a customer's question, feedback, or problem.",
-      "A standard object representing an individual person, typically linked to the account they work for."
+      "A standard object storing an early prospect before sales qualification.",
+      "A standard object managing a customer question, complaint, or support issue.",
+      "A standard object recording an individual person working at an organization."
     ],
     "germanExplanation": "Ein Standardobjekt, das ein potenzielles Geschäft repräsentiert, das ein Vertriebsteam durch definierte Phasen bis zum Gewinn oder Verlust verfolgt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1520,11 +1801,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Case",
-    "definition": "A standard object that tracks a customer's question, feedback, or problem as it moves through a support process.",
+    "definition": "A standard object tracking a customer question or issue through support.",
     "distractorDefinitions": [
-      "A standard object representing a potential sale that a sales team tracks through defined stages.",
-      "A standard object representing a person or company that has shown interest but is not yet qualified.",
-      "A standard object that represents a specific marketing initiative and the people associated with it."
+      "A standard object tracking a revenue deal across pipeline stages.",
+      "A standard object capturing an unqualified buyer showing interest.",
+      "A standard object organizing marketing outreach initiatives and targets."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine Kundenanfrage, ein Feedback oder ein Problem erfasst, während es einen Support-Prozess durchläuft.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1537,11 +1818,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Data Integrity",
-    "definition": "The accuracy, consistency, and quality of the data stored in Salesforce, maintained through tools such as validation rules and duplicate rules.",
+    "definition": "The accuracy, consistency, and overall quality of stored Salesforce data.",
     "distractorDefinitions": [
-      "The set of rules that determine which records a specific user is allowed to see.",
-      "A field that stores free text without any connection to another object.",
-      "A rule that defines the criteria used to identify potential duplicate records."
+      "The security settings deciding which individual records a user may see.",
+      "A basic field capturing unstructured text without cross-object links.",
+      "A rule defining exact or fuzzy criteria to detect possible duplicate entries."
     ],
     "germanExplanation": "Die Genauigkeit, Konsistenz und Qualität der in Salesforce gespeicherten Daten, sichergestellt durch Werkzeuge wie Validation Rules und Duplicate Rules.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1554,11 +1835,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Custom Object",
-    "definition": "An object created by an organization to store data that is not covered by Salesforce's pre-built standard objects, such as Account or Case.",
+    "definition": "An org-created table storing business data outside standard objects.",
     "distractorDefinitions": [
-      "An object that comes pre-built with Salesforce, such as Account, Contact, or Opportunity.",
-      "A layout that controls which fields and buttons appear on a record's detail page.",
-      "A single piece of information stored on a record, such as a name or date."
+      "A built-in Salesforce table included out of the box with every org.",
+      "A user-interface configuration controlling fields shown on a detail page.",
+      "A single typed attribute storing one piece of information on an object."
     ],
     "germanExplanation": "Ein von der Organisation selbst erstelltes Objekt für Daten, die vorgefertigte Standardobjekte wie Account oder Case nicht abdecken.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1571,11 +1852,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Field",
-    "definition": "A single piece of information stored on a record, such as a name, date, or amount, defined by the object it belongs to.",
+    "definition": "A typed attribute storing one specific value on an object's records.",
     "distractorDefinitions": [
-      "A single instance of data stored within an object, such as one specific customer's Account.",
-      "A container that defines the structure for storing a particular type of information.",
-      "An object created by an organization to store data not covered by standard objects."
+      "A single row of stored data belonging to a specific object.",
+      "A structured database table defining what kind of records get stored.",
+      "A user-defined table added for business data beyond built-in objects."
     ],
     "germanExplanation": "Eine einzelne Information eines Datensatzes, z. B. ein Name, ein Datum oder ein Betrag, definiert durch das zugehörige Objekt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1588,11 +1869,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Record",
-    "definition": "A single instance of data stored within an object, such as one specific customer's Account or one specific Opportunity.",
+    "definition": "A single concrete row of data stored inside a Salesforce object.",
     "distractorDefinitions": [
-      "A single piece of information stored on a record, such as a name, date, or amount.",
-      "A container that defines the structure for storing a particular type of information.",
-      "A layout that controls which fields, related lists, and buttons appear on a detail page."
+      "One typed attribute capturing a single property on an object.",
+      "A database structure defining the schema for storing entries.",
+      "An interface arrangement controlling visible fields and lists."
     ],
     "germanExplanation": "Eine einzelne Dateninstanz innerhalb eines Objekts, z. B. der Account eines bestimmten Kunden oder eine bestimmte Opportunity.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1605,13 +1886,13 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report",
-    "definition": "A display of a set of records that meet specific criteria, arranged in rows and columns, and used as the data source for dashboards.",
+    "definition": "A filtered query displaying matching records as structured rows and groups.",
     "distractorDefinitions": [
-      "A visual display of data from one or more reports using charts, gauges, and tables.",
-      "A filtered list of records from a single object, such as 'My Open Opportunities'.",
-      "The layout style of a report, such as tabular, summary, or matrix."
+      "A visual overview combining charts, gauges, and tables from source data.",
+      "A single-object view showing filtered records directly on object tabs.",
+      "The layout option deciding whether rows appear flat, grouped, or matrixed."
     ],
-    "germanExplanation": "Eine Darstellung von Datensätzen, die bestimmte Kriterien erfüllen, angeordnet in Zeilen und Spalten, als Datenquelle für Dashboards genutzt.",
+    "germanExplanation": "Eine gefilterte Abfrage von Datensätzen, dargestellt in strukturierten Zeilen, Spalten und Gruppierungen – eigenständig nutzbar oder als Datenquelle für Dashboards.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -1622,14 +1903,37 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Dashboard",
-    "definition": "A visual display of data from one or more underlying reports, using charts, gauges, and tables to summarize information at a glance.",
+    "definition": "A visual canvas displaying charts, tables, and metrics from reports.",
     "distractorDefinitions": [
-      "A display of records that meet specific criteria, arranged in rows and columns.",
-      "A single chart, table, or metric placed on a dashboard, based on data from one report.",
-      "A folder used to organize and set sharing access for reports."
+      "A criteria-filtered record query displayed in rows, columns, or summaries.",
+      "One individual chart or metric card placed inside a multi-panel canvas.",
+      "A shared storage container managing who can view or edit saved reports."
     ],
     "germanExplanation": "Eine visuelle Darstellung von Daten aus einem oder mehreren zugrundeliegenden Reports mittels Diagrammen, Messanzeigen und Tabellen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "def-fnd-040",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Dashboard Widget",
+    "definition": "A Lightning dashboard element showing report charts, tables, metrics, rich text, or images.",
+    "distractorDefinitions": [
+      "A report layout style deciding whether records appear as plain rows or grouped matrices.",
+      "A custom field built inside a report to categorize numeric or picklist values into groups.",
+      "A shared storage directory whose access permissions decide who can view or edit dashboards."
+    ],
+    "germanExplanation": "Sammelbegriff für ein visuelles Element auf einem Lightning-Dashboard – neben datenbasierten Dashboard Components (Diagramm, Messanzeige, Kennzahl oder Tabelle aus einem Quellbericht) gehören dazu auch Rich-Text- und Bild-Widgets ohne eigenen Bericht.",
+    "source": "Salesforce Help Release Notes: Supercharge Your Visualizations with Images, Rich Text, and Dashboard Widgets (release-notes.rn_rd_dashboards_image_text.htm)",
+    "topicKey": "dashboard-widgets",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_rd_dashboards_image_text.htm&language=en_US&release=248&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, and Developer Editions (also Unlimited & Performance)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-041",
@@ -1639,11 +1943,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Summary Report",
-    "definition": "A report format that groups records along one or more row groupings and can show subtotals, but does not group by columns.",
+    "definition": "A report format grouping records by rows with subtotals without column groups.",
     "distractorDefinitions": [
-      "A report format that groups records by both rows and columns at the same time.",
-      "A report format that lists records as a simple, ungrouped table without any groupings.",
-      "A report format that combines multiple report types with different views on one page."
+      "A report format grouping records across rows and columns simultaneously.",
+      "A report format listing records in a flat table without any groupings.",
+      "A report format combining multiple report type blocks inside one view."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze nach einer oder mehreren Zeilen-Gruppierungen ordnet und Zwischensummen zeigen kann, aber nicht nach Spalten gruppiert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1656,11 +1960,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Tabular Report",
-    "definition": "A report format that lists records as a simple, ungrouped table of rows and columns, well suited for creating export lists such as mailing lists.",
+    "definition": "A report format displaying records in a simple ungrouped row-column table.",
     "distractorDefinitions": [
-      "A report format that groups records along one dimension and shows subtotals.",
-      "A report format that groups records by both rows and columns at the same time.",
-      "A report format that combines multiple report types with different views on one page."
+      "A report format grouping records along row dimensions with subtotals.",
+      "A report format grouping records simultaneously across both rows and columns.",
+      "A report format stacking separate report-type blocks side by side."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze als einfache, ungruppierte Tabelle aus Zeilen und Spalten auflistet, gut geeignet für Exportlisten wie Mailinglisten.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"

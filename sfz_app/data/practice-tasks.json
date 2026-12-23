@@ -13,6 +13,38 @@
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Build Flows with Flow Builder' (offiziell, trailhead.salesforce.com)"
   },
   {
+    "id": "task-adm-002",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Record-Triggered Flow mit Case-Eskalation seit Erstellung kombinieren",
+    "instructions": "Baue einen Record-Triggered Flow, der bei einem neuen Case mit Priorität High automatisch ein Kennzeichnungsfeld setzt. Richte zusätzlich eine Case Escalation Rule ein, die offene Cases nach 24 Stunden seit Erstellung eskaliert (Based on when the case is created). Beachte dabei, dass die Option Last Modification Time auf jede beliebige Feldänderung reagiert und ein echtes Zeitfenster ohne Statusänderung ein separates Status-Zeitstempelfeld erfordern würde. Prüfe anhand von zwei Testfällen, wie beide Automatisierungen zusammenwirken.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 40,
+    "source": "Salesforce Help (service.rules_escalation_rule_entry.htm) zu Escalation Rule Entries, geprüft am 2026-12-23",
+    "topicKey": "case-escalation-rules",
+    "steps": [
+      "Erstelle einen Record-Triggered Flow auf Case (Create), der bei Priority = High ein benutzerdefiniertes Kontrollfeld setzt, und aktiviere ihn.",
+      "Lege unter Setup > Escalation Rules eine aktive Escalation Rule mit einer Rule Entry für Priority = High und IsClosed = false an.",
+      "Stelle unter Specify how escalation times are set die Option Based on when the case is created ein und definiere eine Escalation Action nach 24 Stunden (oder kleinstem Testintervall).",
+      "Erstelle zwei Test-Cases mit Priority = High: Schließe den ersten sofort und lasse den zweiten offen.",
+      "Prüfe unter Setup > Case Escalations, dass nur für den offenen Case ein ausstehender Eskalationseintrag in der Warteschlange steht."
+    ],
+    "verificationCriteria": [
+      "Der Record-Triggered Flow setzt das Kontrollfeld bei neuen High-Priority-Cases zuverlässig.",
+      "Die Escalation Rule Entry nutzt eindeutig das Erstellungsdatum als Zeitbasis und keine ungenaue Last-Modification-Annahme.",
+      "Unter Setup > Case Escalations erscheint nur der noch offene Test-Case."
+    ],
+    "hint": "Die Einstellung Based on last modification time wird bei jeder beliebigen Feldänderung am Case zurückgesetzt, nicht nur bei Statuswechseln. Wenn du gezielt Zeit ohne Statusänderung messen willst, musst du den Statuswechsel-Zeitpunkt über ein separates Feld und einen Flow oder eine Workflow-Regel festhalten.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_rule_entry.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "task-adm-003",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -37,6 +69,30 @@
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 40,
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Object Relationships' (offiziell, trailhead.salesforce.com)"
+  },
+  {
+    "id": "task-fnd-001",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "practice-task",
+    "difficulty": "easy",
+    "title": "Navigation im Trailhead Playground erkunden",
+    "instructions": "Melde dich in deinem Trailhead Playground oder deiner Developer Edition an. Wechsle über den App Launcher zwischen der Sales-App (Typ „Lightning“) und der Service-Console-App (in Developer-Orgs ist „Service“ oft eine Classic-App ohne Utility Items, die Lightning-App heißt „Service Console“). Öffne in Setup den App Manager, wähle die Sales-App vom Typ „Lightning“ aus und prüfe im Bereich Utility Items, ob bereits eine Utility Bar mit „Notes“ eingerichtet ist; falls nicht, füge „Notes“ als Utility Item hinzu, speichere und teste das Notizen-Panel in der Fußleiste. Nutze anschließend die Global Search für einen Beispiel-Account und speichere auf einem Objekt eine eigene List View mit mindestens einem Filter.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 20,
+    "source": "Eigene Aufgabenstellung; Salesforce Help: Add a Utility Bar to Lightning Apps (platform.apps_lightning_utilities.htm)",
+    "topicKey": "lightning-navigation-and-utility-bar",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
+      "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_app_launcher_lex.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5"
+      ]
+    }
   },
   {
     "id": "task-fnd-002",
@@ -78,6 +134,82 @@
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Salesforce Platform Basics' (offiziell, trailhead.salesforce.com)"
   },
   {
+    "id": "task-adm-005",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Data Import Wizard, Duplikatprüfung und Dynamic Dashboard testen",
+    "instructions": "Prüfe vorab unter Setup > Duplicate Rules, ob eine aktive Standard-Contact-Duplicate-Rule mit Action Block den Import-Test überlagert, deaktiviere konkurrierende Regeln gezielt für die Übung und stelle sie am Ende wieder her. Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit Alert) ein und vergleiche Data Import Wizard gegen manuelle UI-Anlage. Konfiguriere danach ein Dynamic Dashboard (benötigte Berechtigung: ‚Manage Dynamic Dashboards‘; zum Wechseln der Benutzersicht: ‚View My Team’s Dashboards‘ oder ‚View All Data‘): Wähle unter View Dashboard As zuerst ‚The dashboard viewer‘ und aktiviere die Umschalt-Option separat.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 35,
+    "source": "Salesforce Help (000391118 und analytics.dashboards_dynamic_setting_up.htm) zu Data Import und Dynamic Dashboards, geprüft am 2026-12-23",
+    "topicKey": "import-duplicates-and-dynamic-dashboard",
+    "steps": [
+      "Vorprüfung: Öffne Setup > Duplicate Rules für Contact; falls eine aktive Standard-Duplicate-Rule (z. B. mit Block) den Test überlagert, notiere ihren Namen und deaktiviere sie vorübergehend.",
+      "Aktiviere auf Contact eine Matching Rule sowie eine eigene Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
+      "Lege einen ersten Kontakt manuell an, teste die interaktive Duplikatwarnung bei manueller Anlage und importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard.",
+      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs / Import-Status-E-Mail und vergleiche den Importbericht mit der interaktiven UI-Warnung.",
+      "Stelle zum Abschluss des Duplikat-Tests unter Setup > Duplicate Rules den ursprünglichen Aktivierungsstatus der vorübergehend deaktivierten Standard-Contact-Duplicate-Rule wieder her.",
+      "Prüfe, ob dein Admin-Profil/Permission Set ‚Manage Dynamic Dashboards‘ (sowie ‚View My Team’s Dashboards‘ oder ‚View All Data‘ für den Viewer-Wechsel) besitzt, erstelle ein Dashboard und wähle in den Dashboard Properties unter View Dashboard As zuerst ‚The dashboard viewer‘.",
+      "Aktiviere anschließend separat die Checkbox ‚Let dashboard viewers choose whom they view the dashboard as‘ (sofern deine Edition Dynamic Dashboards unterstützt), speichere und schalte über Change zwischen zwei verschiedenen Testusern um."
+    ],
+    "verificationCriteria": [
+      "Du hast sowohl die interaktive Duplikatwarnung als auch das Ergebnisprotokoll des Data Import Wizard separat geprüft und etwaig deaktivierte Standard-Duplicate-Rules wiederhergestellt.",
+      "Dein Profil/Permission Set besitzt ‚Manage Dynamic Dashboards‘ und das Dynamic Dashboard lässt sich zwischen zwei Benutzern umschalten (sofern die Edition Dynamic Dashboards unterstützt).",
+      "Unterschiedliche Sichtbarkeiten zeigen nachvollziehbar unterschiedliche Kennzahlen oder den erwarteten Rollenumfang."
+    ],
+    "hint": "Hinweis zu Editionen & Berechtigungen: Dynamic Dashboards stehen in Enterprise, Performance, Unlimited und Developer Edition zur Verfügung und erfordern 'Manage Dynamic Dashboards' (Viewer benötigen zum Umschalten 'View My Team’s Dashboards' oder 'View All Data'). CSV-Importe öffnen keine interaktive Alert-Box, sondern zeigen Ergebnisse in den Import-Logs; konkurrierende Standard-Duplicate-Rules auf Contact vorab prüfen und nach dem Test wieder aktivieren.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000391118&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_view_as.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "task-adm-006",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Agentforce-Subagent mit direkter Tonalität und Preview testen",
+    "instructions": "Erstelle in einer Übungsorg mit aktivem Agentforce über Agentforce Builder (früher Agent Builder) einen einfachen Agenten mit einem Subagent (früher Topic), etwa für Öffnungszeiten oder Rückfragen. Passe die gewünschte Tonalität direkt in den Subagent Instructions an – oder binde ein Prompt Template explizit über eine verknüpfte Agent Action ein, da ein Prompt Template den Agenten erst bei tatsächlicher Einbindung beeinflusst – und teste das Verhalten in der Conversation Preview mit drei unterschiedlichen Fragen.",
+    "environment": "Trailhead Playground mit aktivierter Agentforce-Funktion (Verfügbarkeit je nach Edition/Playground-Typ unterschiedlich)",
+    "estimatedMinutes": 35,
+    "source": "Salesforce Help (ai.agent_builder_tour.htm und ai.prompt_builder_key_concepts.htm) zu Agentforce Builder und Prompt Builder, geprüft am 2026-12-23",
+    "topicKey": "agentforce-subagent-tone-and-preview",
+    "steps": [
+      "Prüfe vorab, ob deine Übungsorg Agentforce aktiviert hat (z. B. ein spezieller Trailhead Playground für Agentforce-Module), und öffne Agentforce Builder (früher Agent Builder) im Setup.",
+      "Lege einen neuen Agenten an und füge einen benutzerdefinierten Subagent (früher Topic) inklusive klarer Classification Description hinzu.",
+      "Steuere die Tonalität direkt in den Subagent Instructions (oder verknüpfe eine Custom Agent Action, die ein aktives Prompt Template aufruft, damit dieses tatsächlich greift).",
+      "Öffne rechts die Conversation Preview und gib mindestens drei unterschiedliche Testfragen rund um dein gewähltes Thema ein.",
+      "Prüfe anhand der Event Logs / Tracer-Ansicht, ob dein Subagent gewählt wurde und die definierte Tonalität in jeder Antwort sichtbar ist."
+    ],
+    "verificationCriteria": [
+      "Der Agent wählt in der Preview anhand der Classification Description den passenden Subagent aus.",
+      "Die definierte Tonalität wird sichtbar über Instructions oder eine explizit eingebundene Prompt-Template-Action angewendet.",
+      "Drei verschiedene Testfragen wurden protokolliert und bewertet."
+    ],
+    "hint": "Ein isoliertes Prompt Template ändert am Agenten noch nichts: Erst wenn es über eine Agent Action im Subagent verdrahtet wird – oder du die Tonalitätsregeln direkt in die Subagent Instructions schreibst –, siehst du die Wirkung in der Conversation Preview.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (with Agentforce add-ons)",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=ai.prompt_builder_key_concepts.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5"
+      ]
+    }
+  },
+  {
     "id": "task-adm-007",
     "certification": "administrator",
     "examDomainId": "adm-sales-marketing",
@@ -89,6 +221,41 @@
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 30,
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Module 'Lead Management' und 'Sales Productivity' (offiziell, trailhead.salesforce.com)"
+  },
+  {
+    "id": "task-adm-008",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Case Team, Entitlement-Zuordnung und Milestone im Case Layout prüfen",
+    "instructions": "Erstelle im Playground eine Case Team Role, ergänze bei Bedarf die Related List Case Team auf dem Case Page Layout und füge einem Test-Case direkt ein Case Team mit zwei Mitgliedern hinzu. Richte anschließend einen einfachen Entitlement Process mit dem Meilenstein First Response ein, ordne einem Test-Account ein aktives Entitlement zu, verknüpfe es am neuen Test-Case und prüfe die Milestone-Anzeige im Case Page Layout (über die Komponente Milestones oder die Related List Case Milestones).",
+    "environment": "Trailhead Playground oder Developer Edition (Entitlement-Funktionen ggf. editionsabhängig)",
+    "estimatedMinutes": 35,
+    "source": "Salesforce Help (service.entitlements_parent_admin.htm und service.caseteam_predefine_team.htm) zu Entitlement Management und Case Teams, geprüft am 2026-12-23",
+    "topicKey": "case-team-and-entitlement-milestone",
+    "steps": [
+      "Lege unter Setup > Case Team Roles eine Rolle (z. B. Support Specialist) mit passendem Case-Zugriff an.",
+      "Prüfe im Case Page Layout, dass die Related List Case Team eingeblendet ist, öffne danach einen Test-Case und füge darüber zwei interne Benutzer mit definierten Rollen direkt hinzu.",
+      "Aktiviere Entitlement Management (falls noch nicht aktiv), lege einen Milestone (First Response) sowie einen aktiven Entitlement Process mit diesem Meilenstein an und hinterlege diesen auf einem neuen Entitlement beim Test-Account.",
+      "Ergänze im Case Page Layout (bzw. Lightning Record Page) die Komponente Milestones oder die Related List Case Milestones, damit laufende Meilensteine sichtbar werden.",
+      "Erstelle einen neuen Case zum Test-Account, wähle im Lookup-Feld Entitlement das gültige Entitlement aus und prüfe, dass der Milestone First Response samt Countdown angezeigt wird."
+    ],
+    "verificationCriteria": [
+      "Am ersten Test-Case sind zwei Teammitglieder über Case Team Roles hinterlegt.",
+      "Dem Test-Case ist ein aktives Entitlement zugeordnet, dessen Entitlement Process den Meilenstein First Response enthält.",
+      "Das Case Layout zeigt den laufenden Meilenstein First Response sichtbar an."
+    ],
+    "hint": "Ohne zwei Dinge bleibt der Milestone-Bereich am Case leer: Erstens braucht der Case eine Verknüpfung zu einem gültigen, aktiven Entitlement (meist über den Account), und zweitens muss die Komponente Milestones bzw. Related List Case Milestones auf der Case-Seite eingeblendet sein.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_parent_admin.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer (Agentforce Service / Service Cloud)",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "task-adm-009",
@@ -104,6 +271,41 @@
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Lightning Experience Customization' (offiziell, trailhead.salesforce.com)"
   },
   {
+    "id": "task-adm-010",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Opportunity-Matrix-Report mit Filter Logic und Berichtsordner",
+    "instructions": "Erstelle im Playground einen Matrix-Report auf Basis von Opportunities, gruppiert nach Opportunity Owner (Zeilen) und Close Date mit Gruppierung nach Kalendermonat (Spalten). Ergänze zwei Report-Filter mit realen Feldwerten (z. B. Stage equals Negotiation/Review und Amount greater than 50000) und verknüpfe sie über Filter Logic mit einem ODER (1 OR 2). Speichere den Bericht in einem neuen, freigegebenen Report Folder (Dashboard Folders sind ausschließlich für Dashboards gedacht).",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 35,
+    "source": "Salesforce Help (analytics.analytics_sharing.htm) zu Report und Dashboard Folders, geprüft am 2026-12-23",
+    "topicKey": "matrix-report-folders",
+    "steps": [
+      "Lege im Bereich Reports zuerst einen neuen Report Folder an und teile ihn mit einer Testrolle oder Public Group.",
+      "Erstelle einen neuen Report vom Typ Opportunities und wechsle in der Vorschau über Zeilen- und Spaltengruppierungen in das Matrix-Format.",
+      "Gruppiere die Zeilen nach Opportunity Owner und die Spalten nach Close Date (unter Group Date By... auf Calendar Month umstellen).",
+      "Füge die beiden Filter Stage equals Negotiation/Review und Amount greater than 50000 hinzu und klicke auf Add Filter Logic.",
+      "Setze die Filter Logic auf 1 OR 2, prüfe die angezeigten Datensätze und speichere den Report in deinem neu angelegten Report Folder."
+    ],
+    "verificationCriteria": [
+      "Der Matrix-Report zeigt Spaltengruppen je Kalendermonat auf Basis von Close Date.",
+      "Filter Logic (1 OR 2) nutzt einen gültigen Standard-Stage-Namen wie Negotiation/Review und liefert Treffer für beide Teilbedingungen.",
+      "Der Report liegt sauber in einem freigegebenen Report Folder (nicht in einem Dashboard Folder)."
+    ],
+    "hint": "Berichte gehören in Report Folders, Dashboards in Dashboard Folders. Achte beim Stage-Filter auf den exakten Org-Picklistwert (standardmäßig Negotiation/Review statt nur Negotiation) und stelle am Datumsfeld Close Date explizit Calendar Month ein.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report"
+      ]
+    }
+  },
+  {
     "id": "task-adm-011",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -115,6 +317,72 @@
     "environment": "Trailhead Playground, Developer Edition oder Sandbox (falls verfügbar)",
     "estimatedMinutes": 35,
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Module 'Data Security' und 'Environment Management' (offiziell, trailhead.salesforce.com)"
+  },
+  {
+    "id": "task-adm-012",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "practice-task",
+    "difficulty": "easy",
+    "title": "Login Hours und Login IP Ranges sicher an Testprofil prüfen",
+    "instructions": "Klone im Setup ein Standardprofil für einen separaten Testbenutzer und prüfe Login Hours sowie Login IP Ranges sauber nacheinander (nicht gleichzeitig), damit jederzeit eindeutig erkennbar ist, welche Sperre greift. Bearbeite niemals direkt dein aktives System-Administrator-Profil und halte während des gesamten Tests eine zweite Sitzung als uneingeschränkter Administrator angemeldet, damit du dich nicht selbst aussperrst.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 20,
+    "source": "Salesforce Help (xcloud.login_ip_ranges.htm) zu Login IP Ranges in Profiles, geprüft am 2026-12-23",
+    "topicKey": "login-ip-ranges-and-hours",
+    "steps": [
+      "Stelle sicher, dass dein eigener System-Administrator-Zugang ohne IP- oder Zeitbeschränkung aktiv bleibt (halte ein separates Browser-Fenster angemeldet), und klone im Setup unter Profiles ein Testprofil für einen separaten Testbenutzer.",
+      "Schritt 1 – Nur Login Hours testen: Trage auf dem Testprofil enge Login Hours außerhalb der aktuellen Uhrzeit ein (Login IP Ranges leer lassen), teste die Anmeldung im Inkognito-Fenster, dokumentiere die Sperre und setze die Login Hours wieder zurück.",
+      "Schritt 2 – Nur Login IP Range testen: Lege nun auf demselben Testprofil eine enge Login IP Range fest (ohne restriktive Login Hours), versuche den Login von einer abweichenden IP bzw. prüfe die Sperrmeldung im Login History-Protokoll.",
+      "Entferne die restriktive Login IP Range wieder über dein offenes Administrator-Fenster.",
+      "Prüfe abschließend, dass sich der Testbenutzer nach dem Zurücksetzen beider Einstellungen wieder regulär anmelden kann."
+    ],
+    "verificationCriteria": [
+      "Die Einschränkungen lagen ausschließlich auf dem geklonten Testprofil, nie auf dem aktiven Admin-Profil.",
+      "Login Hours und Login IP Range wurden getrennt nacheinander getestet und eindeutig jeweils als Ursache im Login-Test/Protokoll bestätigt.",
+      "Der Testbenutzer kann sich nach dem Zurücksetzen wieder normal anmelden."
+    ],
+    "hint": "Ändere Login IP Ranges oder restriktive Login Hours nie auf dem Profil deines eigenen aktiven Admins, sonst sperrst du dich sofort aus. Ein separater Testbenutzer mit eigenem Profil plus eine offene Admin-Sitzung schützt zuverlässig vor Aussperrung.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.login_hours.htm&type=5"
+      ]
+    }
+  },
+  {
+    "id": "task-adm-013",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Security Health Check analysieren und Baseline-Einstellungen vergleichen",
+    "instructions": "Führe im Setup unter Security > Health Check einen Scan deiner Org durch und notiere den Gesamt-Score sowie die Einstufung der vier Risikokategorien aus dem Salesforce Baseline Standard (High-Risk, Medium-Risk, Low-Risk und Informational). Entscheide je nach Ausgangslage deiner Übungsorg: Bestehen Abweichungen vom Baseline Standard, verbessere gezielt eine sichere Einstellung (z. B. Session Timeout oder Password Policies) und miss den Score erneut; ist deine Org bereits weitgehend konform, vergleiche bestehende High-Risk-, Medium-Risk- und Low-Risk-Einstellungen direkt mit den empfohlenen Standardwerten.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 25,
+    "source": "Salesforce Help (xcloud.security_health_check.htm) zu Security Health Check, geprüft am 2026-12-23",
+    "topicKey": "security-health-check",
+    "steps": [
+      "Öffne Setup > Health Check und notiere deinen aktuellen Prozent-Score sowie konkrete Einstellungen in den vier Kategorien der Quelle (High-Risk, Medium-Risk, Low-Risk und Informational Security Settings).",
+      "Prüfe die Liste der Abweichungen gegenüber dem Salesforce Baseline Standard.",
+      "Wenn Abweichungen vorhanden sind (Änderungspfad): Bearbeite eine sichere Einstellung wie Session Timeout oder Password Policies über den Edit-Link, lade Health Check neu und dokumentiere den neuen Score (bei Bedarf danach zurücksetzen).",
+      "Wenn die Org bereits fast oder ganz konform ist (Vergleichspfad): Vergleiche mindestens drei Einstellungen aus High-Risk, Medium-Risk und Low-Risk direkt mit ihren empfohlenen Standardwerten und notiere ihre Bedeutung.",
+      "Prüfe optional über das Baseline-Menü (Export/Import Baseline), wie eigene Baselines die Bewertung steuern."
+    ],
+    "verificationCriteria": [
+      "Gesamt-Score und konkrete Einstellungen aus High-Risk, Medium-Risk, Low-Risk und Informational wurden erfasst.",
+      "Je nach Zustand der Test-Org wurde entweder eine Abweichung behoben und erneut gemessen oder ein Vergleich von mindestens drei Einstellungen mit dem Salesforce Baseline Standard dokumentiert."
+    ],
+    "hint": "In frischen Trailhead Playgrounds oder Developer-Orgs ist die Baseline oft schon fast vollständig erfüllt, sodass nicht zwingend zwei Abweichungen existieren. Der alternative Auswertungsweg über High/Medium-Risk-Einstellungen und Baseline-Vergleich liefert denselben Lerneffekt.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.security_health_check.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "task-adm-014",
@@ -167,6 +435,166 @@
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 25,
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Case Management' (offiziell, trailhead.salesforce.com)"
+  },
+  {
+    "id": "task-adm-018",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "practice-task",
+    "difficulty": "easy",
+    "title": "Chatter-Gruppe mit Testnutzer und getrenntem Feed Tracking testen",
+    "instructions": "Erstelle eine private Chatter-Gruppe, füge einen zweiten Testbenutzer als Gruppenmitglied hinzu (da du als Ersteller bereits automatisch Gruppeninhaber bist), poste ein Update und teile eine Datei. Aktiviere danach getrennt unter Setup > Feed Tracking die Nachverfolgung für ein Feld eines Objekts und prüfe direkt am Datensatz-Feed, wie Wertänderungen protokolliert werden.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 20,
+    "source": "Salesforce Help (experience.collab_group_creating.htm) zu Chatter Groups, geprüft am 2026-12-23",
+    "topicKey": "chatter-groups-and-feed-tracking",
+    "steps": [
+      "Öffne in der App den Tab Groups, erstelle eine neue Private Chatter Group und prüfe, dass du selbst automatisch als Owner/Member eingetragen bist.",
+      "Füge über Add Members einen zweiten aktiven Testbenutzer deiner Org als Mitglied hinzu und teile einen Beitrag inklusive Dateianhang in der Gruppe.",
+      "Öffne getrennt Setup > Feed Tracking, wähle ein Standard- oder Custom Object (z. B. Account oder Case) und aktiviere die Nachverfolgung für mindestens ein Feld.",
+      "Öffne einen Datensatz dieses Objekts, ändere den Wert des verfolgten Felds und speichere.",
+      "Prüfe direkt im Feed des Datensatzes, dass der Feldwechsel dort protokolliert wird – unabhängig von der zuvor erstellten Chatter-Gruppe."
+    ],
+    "verificationCriteria": [
+      "Die private Chatter-Gruppe enthält dich als Inhaber sowie einen zweiten Testbenutzer und zeigt Beitrag plus Dateianhang.",
+      "Feed Tracking ist für mindestens ein Feld aktiviert und erzeugt bei Änderung einen Feed-Eintrag direkt am Datensatz.",
+      "Gruppen-Feed und Datensatz-Feed sind klar getrennt verstanden und beobachtet."
+    ],
+    "hint": "Als Gruppenersteller bist du bereits Eigentümer und Mitglied – eine Selbsteinladung funktioniert daher nicht. Beobachte außerdem Gruppennachrichten (Chatter-Gruppe) getrennt vom Feed Tracking am Datensatz.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_creating.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_chatter/lex_implementation_chatter_feed_tracking"
+      ]
+    }
+  },
+  {
+    "id": "task-adm-019",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "topicKey": "joined-reports",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Joined Report über Account gruppieren und Bucket Field separat üben",
+    "instructions": "Erstelle einen Joined Report, der Opportunity-Daten und Case-Daten gemeinsam über Account Name gruppiert in zwei Blöcken nebeneinander zeigt (Joined Reports unterstützen keine neuen Bucket-Felder und keine Cross-Filter). Erstelle danach einen separaten Standard-Opportunity-Bericht und lege dort ein Bucket Field für Amount ('Klein', 'Mittel', 'Groß') an.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 30,
+    "source": "Eigene Aufgabenstellung; Salesforce Help: Joined Report Limits, Limitations, and Allocations",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_unavailable_with_joined_reports.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5"
+      ]
+    }
+  },
+  {
+    "id": "task-adm-020",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Duplikatwarnung mit Action Allow und Alert auf Contact testen",
+    "instructions": "Prüfe vor dem Anlegen zuerst unter Setup > Duplicate Rules, ob in deinem Playground bereits eine aktive Standard- oder Test-Duplicate-Rule für Contact greift, deaktiviere konkurrierende Regeln gezielt für diese Übung und stelle ihren ursprünglichen Status am Ende wieder her. Konfiguriere anschließend auf Contact eine Matching Rule auf Name und E-Mail sowie eine eigene Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert, lege einen zweiten Kontakt mit denselben Daten an und bestätige Warnung und Speichern.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 25,
+    "source": "Salesforce Help (sales.duplicate_rules_create.htm) zu Create or Edit Duplicate Rules, geprüft am 2026-12-23",
+    "topicKey": "duplicate-and-matching-rules",
+    "steps": [
+      "Vorprüfung: Öffne Setup > Duplicate Rules, filtere auf Contact und prüfe, ob bereits eine aktive Standard- oder Testregel eingeschaltet ist; notiere ihren Namen und deaktiviere konkurrierende Regeln vorübergehend.",
+      "Prüfe oder erstelle unter Setup > Matching Rules eine aktive Matching Rule für Contact (z. B. Abgleich über First Name, Last Name und Email).",
+      "Erstelle unter Setup > Duplicate Rules deine Duplicate Rule für Contact, wähle unter Action on Create den Wert Allow und aktiviere die Checkbox Alert (sowie optional Report).",
+      "Verknüpfe deine Matching Rule im Abschnitt Matching Rules, speichere und aktiviere die Duplicate Rule.",
+      "Lege nacheinander zwei Test-Kontakte mit demselben Namen und derselben E-Mail an, prüfe das Duplikat-Banner, speichere den zweiten Kontakt trotz Warnung und stelle anschließend den vorherigen Aktivierungsstatus der Standard-Contact-Duplicate-Rule wieder her."
+    ],
+    "verificationCriteria": [
+      "Die eigene Duplicate Rule steht während des Tests auf Action = Allow mit aktivem Alert.",
+      "Beim Anlegen des zweiten Kontakts erscheint das Duplikat-Banner und der Kontakt lässt sich trotz Warnung speichern.",
+      "Nach Abschluss des Tests ist eine vorübergehend deaktivierte Standard-Duplicate-Rule auf Contact wieder in ihrem Ausgangszustand."
+    ],
+    "hint": "Wenn bereits eine Standard-Contact-Duplicate-Rule mit Block aktiv ist, greift diese je nach Reihenfolge vor deiner neuen Regel. Prüfe daher Setup > Duplicate Rules vorab und halte für diesen Test nur deine Allow+Alert-Regel aktiv.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "task-adm-021",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Schedule-Triggered Flow per Debug und Fault Path testen",
+    "instructions": "Baue einen Schedule-Triggered Flow auf Opportunity, der einmal täglich offene Datensätze mit überschrittenem Close Date prüft und ein Feld aktualisiert. Ergänze am Update-Element einen Fault Path mit E-Mail-Benachrichtigung, teste den Flow im Flow Builder über Debug mit einem ausgewählten Testdatensatz und prüfe den Fault Path anschließend separat durch einen gezielt ausgelösten Fehler.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 35,
+    "source": "Salesforce Help (platform.flow_test_debug.htm und platform.flow_concepts_trigger_schedule.htm) zu Flow Builder Debugger und Schedule-Triggered Flows, geprüft am 2026-12-23",
+    "topicKey": "schedule-triggered-flow",
+    "steps": [
+      "Erstelle in Setup > Flows einen Schedule-Triggered Flow für das Objekt Opportunity (Start-Bedingung: IsClosed = false und passendes Close Date; täglicher Zeitplan).",
+      "Füge ein Update Records-Element für den aktuellen $Record hinzu und ergänze über das Element-Menü Add Fault Path eine Send Email Action.",
+      "Klicke im Flow Builder auf Debug, wähle im Debug-Dialog gezielt eine passende Test-Opportunity als Datensatz aus und führe den Debug-Lauf aus.",
+      "Prüfe im Debug-Panel rechts, dass der reguläre Update-Pfad ohne Fehler durchläuft.",
+      "Provoziere zum getrennten Test des Fault Paths einen kontrollierten Fehler (z. B. durch eine aktive Validation Rule auf Opportunity oder ein ungültiges Pflichtfeld im Update) und führe erneut Debug mit demselben Testdatensatz aus."
+    ],
+    "verificationCriteria": [
+      "Der Flow verwendet korrekt Schedule-Triggered Flow und lässt sich per Debug auf einen ausgewählten Testdatensatz ausführen.",
+      "Im Normalfall zeigt das Debug-Log ein erfolgreiches Update.",
+      "Beim gezielt provozierten Fehler verzweigt der Flow sauber in den Fault Path und löst die E-Mail-Aktion aus."
+    ],
+    "hint": "Der korrekte Name lautet Schedule-Triggered Flow (ohne -d). Wähle bei Debug einen konkreten Testdatensatz aus und teste Gutfall und Fehlerfall getrennt, indem du für den Fault Path kurzzeitig eine einfache Validation Rule als kontrollierten Fehler auslöst und danach wieder deaktivierst.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_test_debug.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5"
+      ]
+    }
+  },
+  {
+    "id": "task-adm-022",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Agentforce-Subagent mit Abgrenzung und Testäußerungen prüfen",
+    "instructions": "Öffne in einer Org mit Agentforce-Zugang (z. B. einem passenden Agentforce-Playground) einen Agenten im Agentforce Builder (früher Agent Builder). Definiere bei einem Subagent (früher Topic) die Zuständigkeit über Name und Classification Description sowie einen klaren Themenausschluss in den Subagent Instructions. Formuliere anschließend mindestens drei konkrete Beispieläußerungen (Testfälle für erlaubte und ausgeschlossene Anfragen) und prüfe sie in der Conversation Preview.",
+    "environment": "Trailhead Playground oder Developer Edition (Agentforce-Funktionen erforderlich)",
+    "estimatedMinutes": 30,
+    "source": "Trailhead-Module prototype-the-agent und explore-agentforce-guardrails-and-trust-patterns sowie Salesforce Help (ai.agent_topics.htm), geprüft am 2026-12-23",
+    "topicKey": "agentforce-routing-boundaries-and-testing",
+    "steps": [
+      "Voraussetzung prüfen: Stelle sicher, dass Agentforce in deiner Übungsorg freigeschaltet ist und du die nötigen Admin-/Builder-Berechtigungen hast.",
+      "Öffne deinen Agenten im Agentforce Builder (früher Agent Builder) und erstelle oder bearbeite einen Subagent (früher Topic).",
+      "Lege im Feld Description klar fest, für welche Anfragen der Subagent zuständig ist (Routing-Kriterium für den Agent Router), und schreibe in die Instructions explizit, welche Themen abgelehnt oder nicht beantwortet werden dürfen.",
+      "Notiere drei Beispieläußerungen als Testfälle: zwei gültige Kundenanfragen in unterschiedlicher Formulierung und eine klar außerhalb des Geltungsbereichs liegende Anfrage.",
+      "Führe alle drei Testfälle in der Conversation Preview aus und prüfe anhand des Execution-/Tracer-Protokolls, dass gültige Fälle bearbeitet und der ausgeschlossene Fall sauber abgewiesen wird."
+    ],
+    "verificationCriteria": [
+      "Agentforce-Zugang in der Test-Org wurde vorab geprüft.",
+      "Classification Description (Zuständigkeit) und Instructions (Verhaltensgrenzen/Ausschluss) sind sauber getrennt konfiguriert.",
+      "Mindestens drei konkrete Beispieläußerungen (inklusive Ausschlussfall) wurden in der Conversation Preview getestet und ausgewertet."
+    ],
+    "hint": "Achte auf die Aufgabenteilung: Name und Description steuern, ob der Agent Router den Subagent auswählt; die Instructions legen fest, wie sich der Subagent danach verhält und welche Anfragen er abweist.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
+      "edition": "Lightning Experience, Agentforce",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_test_prep.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics_routing.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "task-fnd-005",
