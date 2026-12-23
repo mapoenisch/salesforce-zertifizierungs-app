@@ -8549,43 +8549,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator is asked to make two structural changes: add a new custom field to the Contact object, and rearrange which fields appear on the Case page layout. Which two things does this require?",
-    "questionTextDe": "Ein Administrator soll zwei strukturelle Änderungen vornehmen: ein neues benutzerdefiniertes Feld auf dem Contact-Objekt hinzufügen und ändern, welche Felder auf dem Case-Seitenlayout erscheinen. Welche zwei Dinge braucht er dafür?",
+    "questionText": "An administrator is asked to make two structural changes: add a new custom field to the Contact object, and rearrange which fields appear on the Case page layout. Which two actions should the administrator take in Object Manager?",
+    "questionTextDe": "Ein Administrator soll zwei strukturelle Änderungen vornehmen: ein neues benutzerdefiniertes Feld auf dem Contact-Objekt hinzufügen und ändern, welche Felder auf dem Case-Seitenlayout erscheinen. Welche zwei Aktionen führt der Administrator im Object Manager aus?",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Access to Setup.",
+        "text": "Create the field under Contact → Fields & Relationships",
         "correct": true,
-        "explanation": "Strukturelle Änderungen an Objekten und Layouts finden ausschließlich innerhalb von Setup statt."
+        "explanation": "Neue benutzerdefinierte Felder legst du im Object Manager direkt beim Objekt unter Fields & Relationships an."
       },
       {
         "id": "b",
-        "text": "Access to Object Manager.",
+        "text": "Edit the Case layout under Case → Page Layouts",
         "correct": true,
-        "explanation": "Object Manager ist der konkrete Bereich innerhalb von Setup zum Anlegen von Feldern und Anpassen von Page Layouts."
+        "explanation": "Die Anordnung der Felder auf der Datensatzseite passt du im Object Manager unter Page Layouts des jeweiligen Objekts an."
       },
       {
         "id": "c",
-        "text": "A new Chatter group.",
+        "text": "Create a new Chatter group to share object updates",
         "correct": false,
-        "explanation": "Chatter Groups dienen der Kommunikation, nicht der Objektkonfiguration."
+        "explanation": "Chatter Groups dienen der Kommunikation, nicht der Objektkonfiguration im Object Manager."
       },
       {
         "id": "d",
-        "text": "A saved personal list view.",
+        "text": "Save a personal list view with all Case columns",
         "correct": false,
-        "explanation": "List Views filtern nur die Anzeige bestehender Datensätze, sie ändern keine Feldstruktur oder Layouts."
+        "explanation": "List Views filtern und zeigen nur bestehende Datensätze in Tabellenform an, ändern aber keine Objektfelder oder Page Layouts."
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
-      "'add a new custom field... rearrange which fields appear' beschreibt klassische Object-Manager-Aufgaben innerhalb von Setup."
+      "'Which two actions' markiert eine Multiple-Select-Frage.",
+      "'add a new custom field' und 'Case page layout' verweisen auf Fields & Relationships sowie Page Layouts im Object Manager."
     ],
-    "germanExplanation": "Strukturelle Änderungen wie neue Felder oder Page Layouts finden im Object Manager innerhalb von Setup statt, nicht über Nutzer-Selbstbedienungswerkzeuge.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Strukturelle Änderungen wie neue benutzerdefinierte Felder (Fields & Relationships) und Seitenlayouts (Page Layouts) führst du direkt beim jeweiligen Objekt im Object Manager innerhalb von Setup aus.",
+    "source": "Eigene Formulierung; Trailhead: Learn to Use Setup and the Object Manager.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -14378,7 +14381,7 @@
     ],
     "signalWordAnalysis": [
       "Signalbegriffe: 'specific team members without exposing it to everyone', 'custom List View'.",
-      "Distraktoren: Einzelne Nutzernamen sind nicht wählbar, 'Only I' schließt das Team aus und 'All users' macht sie für alle sichtbar."
+      "Distraktoren: Einzelne Nutzernamen sind nicht wählbar, 'Visible only to me' schließt das Team aus und 'all users' macht sie für alle sichtbar."
     ],
     "germanExplanation": "Beim Freigeben von Listenansichten gibt es drei Stufen: 'Only I can see this list view', 'All users can see this list view' und 'Share list view with groups of users' (öffentliche Gruppen, Rollen und Untergeordnete).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Who Sees a List View in Lightning Experience.",
@@ -15133,7 +15136,7 @@
         "id": "c",
         "text": "Standard Picklist",
         "correct": false,
-        "explanation": "Eine Standard-Picklist (mit unter 300 Werten) darf steuerndes Feld sein und ist deshalb nicht gesucht."
+        "explanation": "Eine geeignete Standard-Picklist mit bis zu 300 Werten kann ein steuerndes Feld sein und ist deshalb nicht gesucht."
       },
       {
         "id": "d",
@@ -15149,9 +15152,9 @@
     "germanExplanation": "Als steuernde Felder (Controlling Fields) für abhängige Auswahllisten können Standard-/Custom-Picklists und Checkboxen dienen. Multi-Select Picklists und Freitext-/Textbereichsfelder (Long Text) können niemals Steuerungsfelder sein.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Dependent Picklist Considerations and Controlling Field Limitations.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.fields_dependent_field_considerations.htm&language=en_US&type=0",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.fields_dependent_field_considerations.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5"
       ],
       "edition": "both Salesforce Classic and Lightning Experience, All Editions",
       "checkedAt": "2026-12-23"
@@ -19342,15 +19345,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Trailhead learning modules for administrators",
+        "text": "Trailhead learning modules and badges for administrators",
         "correct": false,
-        "explanation": "Trailhead-Module sind Lerninhalte, aber keine API-Referenz mit Beispielcode."
+        "explanation": "Trailhead-Module und Badges sind Lerninhalte, aber keine API-Referenz mit Beispielcode."
       },
       {
         "id": "b",
-        "text": "Salesforce Developer Documentation site",
+        "text": "Salesforce Developers for official API reference and code examples",
         "correct": true,
-        "explanation": "Die Developer Documentation auf developer.salesforce.com bietet Entwicklerhandbücher, Tutorials, Beispielcode und API-Referenzen."
+        "explanation": "Salesforce Developers bietet auf developer.salesforce.com Entwicklerhandbücher, Tutorials, Beispielcode und API-Referenzen."
       },
       {
         "id": "c",
@@ -19368,15 +19371,12 @@
     "signalWordAnalysis": [
       "'API references, sample code, and developer guides' verweisen auf die Developer Documentation."
     ],
-    "germanExplanation": "Für Entwicklerdokumentation, Beispielcode und API-Referenzen ist die Developer Documentation auf developer.salesforce.com die offizielle Anlaufstelle. Salesforce Help ist dagegen für Anwender und Administratoren gedacht.",
-    "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Ecosystem.",
+    "germanExplanation": "Für Entwicklerdokumentation, Beispielcode und API-Referenzen ist Salesforce Developers auf developer.salesforce.com die offizielle Anlaufstelle. Salesforce Help ist dagegen für Anwender und Administratoren gedacht.",
+    "source": "Synthetisches Prüfungsszenario. Salesforce Developers, Documentation and APIs.",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
+      "url": "https://developer.salesforce.com/docs",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
-      "furtherUrls": [
-        "https://trailhead.salesforce.com/trailblazercommunity"
-      ]
+      "checkedAt": "2026-12-23"
     },
     "topicKey": "salesforce-documentation"
   },
@@ -19551,7 +19551,7 @@
       },
       {
         "id": "b",
-        "text": "Salesforce Help documentation",
+        "text": "Salesforce Help articles and product documentation",
         "correct": false,
         "explanation": "Salesforce Help ist Produktdokumentation zum Nachschlagen, kein Live-Schulungsangebot."
       },
@@ -19563,7 +19563,7 @@
       },
       {
         "id": "d",
-        "text": "Trailhead Academy training",
+        "text": "Live instructor-led training from Trailhead Academy",
         "correct": true,
         "explanation": "Die Trailhead Academy bietet von Lehrkräften geleitete Kurse durch Experten an."
       }
@@ -19643,9 +19643,9 @@
     "options": [
       {
         "id": "a",
-        "text": "It works only for users within the same Salesforce org",
+        "text": "It respects all security and permission settings in the org",
         "correct": true,
-        "explanation": "Chatter wird je Organisation bereitgestellt; nur Nutzer derselben Org kommunizieren über Chatter miteinander."
+        "explanation": "Chatter arbeitet gemäß allen Sicherheits- und Berechtigungseinstellungen der Salesforce-Org."
       },
       {
         "id": "b",
@@ -19667,9 +19667,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'internal social feed' und 'discuss them in groups' verweisen auf Chatter, das je Org bereitgestellt wird."
+      "'internal social feed' und 'discuss them in groups' verweisen auf Chatter, das gemäß den Sicherheits- und Berechtigungseinstellungen der Org arbeitet."
     ],
-    "germanExplanation": "Chatter ist das interne Kollaborationswerkzeug von Salesforce (seit Summer '26 in neuen Orgs standardmäßig deaktiviert und unter Setup | Chatter Settings aktivierbar). Es ist je Organisation verfügbar, sodass nur Nutzer innerhalb derselben Salesforce-Org über Chatter kommunizieren.",
+    "germanExplanation": "Chatter ist das soziale Kollaborationswerkzeug von Salesforce (seit Summer '26 in neuen Orgs standardmäßig deaktiviert und unter Setup | Chatter Settings aktivierbar). Es arbeitet gemäß allen Sicherheits- und Berechtigungseinstellungen deiner Org.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
@@ -19689,8 +19689,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manufacturer wants to connect its internal sales teams with external distributors, resellers, and suppliers in a branded online portal where Chatter is enabled for collaboration. Which Salesforce offering provides these sites?",
-    "questionTextDe": "Ein Hersteller möchte seine internen Vertriebsteams mit externen Distributoren, Wiederverkäufern und Lieferanten in einem gebrandeten Online-Portal verbinden, in dem Chatter für die Zusammenarbeit aktiviert ist. Welches Salesforce-Angebot stellt diese Websites bereit?",
+    "questionText": "A manufacturer wants resellers to sign in to a portal and submit new sales deals for approval. Its channel team should review those submissions in Salesforce. Which offering provides the partner-facing site?",
+    "questionTextDe": "Ein Hersteller möchte, dass sich Wiederverkäufer in einem Portal anmelden und neue Verkaufschancen zur Genehmigung einreichen. Das interne Partnerteam soll die Anträge in Salesforce bearbeiten. Welches Angebot stellt die Website für Wiederverkäufer bereit?",
     "type": "single-choice",
     "options": [
       {
@@ -19709,7 +19709,7 @@
         "id": "c",
         "text": "Experience Cloud",
         "correct": true,
-        "explanation": "Experience Cloud stellt gebrandete Sites bereit, um Mitarbeiter mit Distributoren, Wiederverkäufern und Lieferanten zu verbinden."
+        "explanation": "Partner Central ist eine Experience-Cloud-Vorlage. Über eine konfigurierte Aktion können Partner Verkaufschancen registrieren."
       },
       {
         "id": "d",
@@ -19719,15 +19719,12 @@
       }
     ],
     "signalWordAnalysis": [
-      "'distributors, resellers, and suppliers' und 'branded online portal' verweisen auf Experience Cloud."
+      "'sign in to a portal' und 'submit new sales deals for approval' verweisen auf eine Partner-Site mit Experience Cloud."
     ],
-    "germanExplanation": "Experience Cloud ermöglicht gebrandete Websites und Portale, um interne Teams mit Distributoren, Wiederverkäufern und Lieferanten zu verbinden. Falls auf der Site Chatter genutzt wird, muss Chatter in neuen Orgs ab Summer '26 unter Setup | Chatter Settings aktiviert werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Experience Cloud Overview & Chatter Default Off.",
+    "germanExplanation": "Partner Central ist eine Experience-Cloud-Vorlage. Über eine konfigurierte Aktion können Partner Verkaufschancen registrieren und zur Genehmigung einreichen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Configure Deal Registration in Partner Central (sf.networks_deal_reg_intro.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sf.networks_overview.htm&language=en_US&type=5",
-      "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
-      ],
+      "url": "https://help.salesforce.com/s/articleView?id=sf.networks_deal_reg_intro.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
@@ -19891,39 +19888,39 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator is planning change management for the coming year and needs to know how Salesforce delivers new standard platform features to production orgs. How does the Salesforce release process work?",
-    "questionTextDe": "Ein Administrator plant das Änderungsmanagement für das kommende Jahr und muss wissen, wie Salesforce neue Standardfunktionen für Produktiv-Orgs bereitstellt. Wie funktioniert der Release-Prozess von Salesforce?",
+    "questionText": "Two production orgs are on different Salesforce instances. Both are due to receive the same seasonal release. What should the administrator check before scheduling training?",
+    "questionTextDe": "Zwei Produktiv-Orgs laufen auf unterschiedlichen Salesforce-Instanzen. Beide erhalten dasselbe saisonale Release. Was sollte der Administrator vor der Schulungsplanung prüfen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Admins manually download and install quarterly patch files",
+        "text": "Which manual feature download link admins must run",
         "correct": false,
-        "explanation": "Upgrades erfolgen automatisch durch Salesforce in der Cloud, nicht manuell per Download."
+        "explanation": "Salesforce installiert Releases automatisch in der Cloud; Administratoren laden keine Update-Pakete manuell herunter."
       },
       {
         "id": "b",
-        "text": "Three automatic major releases roll out each year",
+        "text": "The release maintenance window for each instance",
         "correct": true,
-        "explanation": "Salesforce liefert dreimal jährlich (Spring, Summer, Winter) automatische Haupt-Releases aus; alle Kunden laufen auf derselben Plattformversion."
+        "explanation": "Salesforce liefert Releases automatisch aus, aber verschiedene Instanzen können unterschiedliche Wartungstermine haben."
       },
       {
         "id": "c",
-        "text": "New features arrive once every two years after a server reboot",
+        "text": "Which yearly version catalog users selected locally",
         "correct": false,
-        "explanation": "Neue Funktionen erscheinen dreimal pro Jahr, nicht nur alle zwei Jahre."
+        "explanation": "Alle Kunden laufen auf derselben aktuellen Plattformversion; Nutzer wählen keinen Versionsstand aus einem Katalog."
       },
       {
         "id": "d",
-        "text": "Customers choose which year to upgrade from a version catalog",
+        "text": "The Classic feature pack installed on each desktop",
         "correct": false,
-        "explanation": "Alle Kunden werden automatisch aktualisiert; eine veraltete Einzelversion lässt sich nicht dauerhaft wählen."
+        "explanation": "Salesforce ist eine Cloud-Plattform ohne lokale Desktop-Pakete, und neue Innovationen erscheinen in Lightning Experience."
       }
     ],
     "signalWordAnalysis": [
-      "'delivers new standard platform features' und 'release process' verweisen auf die drei automatischen Haupt-Releases pro Jahr."
+      "'different Salesforce instances' und 'before scheduling training' verweisen darauf, den Release-Wartungstermin für jede Instanz zu prüfen."
     ],
-    "germanExplanation": "Salesforce stellt dreimal im Jahr (Spring, Summer, Winter) automatisch neue Haupt-Releases bereit. Sandboxes erhalten Vorschau-Upgrades bereits 4–6 Wochen vorher, und alle Termine stehen vorab auf der Salesforce-Trust-Website.",
+    "germanExplanation": "Salesforce installiert die Releases automatisch. Die Instanzen können unterschiedliche Wartungstermine haben. Prüfe deshalb den Termin für jede Instanz.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Get to Know the Salesforce Release Process.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/sf_releases/sf_releases_start",
@@ -19998,27 +19995,27 @@
     "options": [
       {
         "id": "a",
-        "text": "Users configure the org through point-and-click tools",
+        "text": "Configure page layouts and fields using point-and-click tools",
         "correct": false,
         "explanation": "Punkt-und-Klick-Konfiguration ist deklarative Anpassung, keine System-zu-System-Kommunikation."
       },
       {
         "id": "b",
-        "text": "Customers share records through the role hierarchy",
+        "text": "Share internal records across teams via the role hierarchy",
         "correct": false,
         "explanation": "Die Rollenhierarchie steuert Sichtbarkeit innerhalb der Org, nicht den Datenaustausch mit externer Software."
       },
       {
         "id": "c",
-        "text": "Agents draft emails inside the service console",
+        "text": "Draft customer reply emails inside the service console",
         "correct": false,
         "explanation": "Das beschreibt eine Anwendungsfunktion, nicht die Aufgabe einer Schnittstelle."
       },
       {
         "id": "d",
-        "text": "Software systems connect and exchange data",
+        "text": "Connect separate software systems so they can exchange data automatically",
         "correct": true,
-        "explanation": "Die API verbindet Softwareteile miteinander und lässt sie Informationen austauschen."
+        "explanation": "Die API verbindet getrennte Softwaresysteme miteinander, sodass sie automatisch Daten austauschen können."
       }
     ],
     "signalWordAnalysis": [
@@ -20142,42 +20139,45 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A regional distributor wants to replace scattered email threads and local files so managers and sales teams share one CRM workspace. Which two capabilities does Salesforce provide out of the box? (Choose two.)",
-    "questionTextDe": "Ein regionaler Großhändler möchte verstreute E-Mail-Verläufe und lokale Dateien ablösen, sodass Führungskräfte und Vertrieb einen gemeinsamen CRM-Arbeitsbereich nutzen. Welche zwei Fähigkeiten bietet Salesforce standardmäßig? (Wähle zwei.)",
+    "questionText": "Chatter is enabled, and the sales team can access the shared Opportunities and their record feeds. Which two built-in features help the team coordinate on an active deal? (Choose two.)",
+    "questionTextDe": "Chatter ist aktiviert, und das Vertriebsteam hat Zugriff auf die gemeinsamen Opportunities samt ihren Datensatz-Feeds. Welche zwei integrierten Funktionen helfen dem Team bei der Abstimmung zu einem laufenden Deal? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Custom API orchestration in MuleSoft Anypoint",
+        "text": "Synchronize local warehouse records",
         "correct": false,
-        "explanation": "MuleSoft ist ein eigenes Integrationsprodukt für APIs, keine Standardfunktion für den täglichen CRM-Arbeitsbereich."
+        "explanation": "Die Synchronisierung lokaler Lagerbestände ist keine integrierte CRM-Standardfunktion für die Deal-Abstimmung."
       },
       {
         "id": "b",
-        "text": "Real-time deal visibility for managers",
+        "text": "View the current Opportunity status",
         "correct": true,
-        "explanation": "Führungskräfte können sich direkt in Salesforce anmelden und aktuelle Deal-Daten in Echtzeit einsehen."
+        "explanation": "Berechtigte Nutzer sehen den aktuellen Stand der Opportunity direkt in Salesforce in Echtzeit."
       },
       {
         "id": "c",
-        "text": "Public uptime monitoring on Salesforce Trust",
+        "text": "Publish a partner registration portal",
         "correct": false,
-        "explanation": "Die Salesforce-Trust-Website zeigt Dienstverfügbarkeit und Wartungen, keine internen Kundendaten."
+        "explanation": "Ein Partnerportal dient externen Wiederverkäufern in Experience Cloud, nicht der internen Abstimmung am Datensatz."
       },
       {
         "id": "d",
-        "text": "Team collaboration right on deals and tasks",
+        "text": "Post an update on the Opportunity feed",
         "correct": true,
-        "explanation": "Teams arbeiten im Kontext einzelner Deals, Aufgaben und Supportfälle direkt in Salesforce zusammen."
+        "explanation": "Bei aktiviertem Chatter und einem verfügbaren Datensatz-Feed können Teammitglieder Updates direkt an der Opportunity teilen."
       }
     ],
     "signalWordAnalysis": [
-      "'share one CRM workspace' und 'out of the box' verweisen auf Echtzeit-Transparenz für Führungskräfte und kontextbezogene Zusammenarbeit direkt an Datensätzen."
+      "'Chatter is enabled', 'record feeds' und 'coordinate on an active deal' verweisen auf Echtzeit-Deal-Sicht und Updates im Opportunity-Feed."
     ],
-    "germanExplanation": "Salesforce bündelt Kundendaten an einem zentralen Ort: Führungskräfte sehen aktuelle Deal-Stände in Echtzeit ohne manuelle Statusabfragen, und Teams arbeiten direkt im Kontext einzelner Deals, Aufgaben und Supportfälle zusammen.",
+    "germanExplanation": "Berechtigte Nutzer sehen den aktuellen Stand der Opportunity. Bei aktiviertem Chatter und einem verfügbaren Datensatz-Feed können sie Updates direkt an der Opportunity teilen.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Learn About the Salesforce Customer Success Platform.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_welcome",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_feed_overview.htm&language=en_US"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -20302,9 +20302,9 @@
     "options": [
       {
         "id": "a",
-        "text": "The profile menu under your upper-right photo",
+        "text": "In the profile menu opened from the upper-right photo",
         "correct": true,
-        "explanation": "Dort liegt der Switcher, mit dem du zwischen Lightning Experience und Salesforce Classic wechselst."
+        "explanation": "Wenn der Wechsel zu Classic für den Nutzer verfügbar ist, steht er im Menü unter dem Profilbild."
       },
       {
         "id": "b",
@@ -20328,10 +20328,13 @@
     "signalWordAnalysis": [
       "'only available in Salesforce Classic' und 'switch' verweisen auf den Switcher im Profilmenü."
     ],
-    "germanExplanation": "Der Switcher im Profilmenü (oben rechts unter dem Foto) wechselt zwischen Lightning Experience und Salesforce Classic. Er merkt sich die zuletzt gewählte Oberfläche als neue Standardeinstellung.",
+    "germanExplanation": "Wenn der Wechsel zu Classic für den Nutzer verfügbar ist, steht er im Menü unter dem Profilbild (sofern die Berechtigung zum Ausblenden des Switchers nicht aktiv ist). Der Switcher merkt sich die zuletzt gewählte Oberfläche.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.lex_turn_off_classic.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -20345,15 +20348,15 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales team and a support team both work in the same Lightning app, but each profile should see different content on its Home page. What should an administrator do?",
-    "questionTextDe": "Ein Vertriebsteam und ein Supportteam arbeiten beide in derselben Lightning-App, sollen aber auf ihrer Home-Seite je Profil unterschiedliche Inhalte sehen. Was sollte ein Administrator tun?",
+    "questionText": "A sales team and a support team both work in the same Lightning app, but each profile should see different content on its Home page. How should an administrator assign two separately built Home pages in that app?",
+    "questionTextDe": "Ein Vertriebsteam und ein Supportteam arbeiten beide in derselben Lightning-App, sollen aber auf ihrer Home-Seite je Profil unterschiedliche Inhalte sehen. Wie weist der Administrator in derselben App zwei separat erstellte Home-Seiten zu?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Use the org default Home page for all users",
+        "text": "Keep the org-default Home page for both profiles",
         "correct": false,
-        "explanation": "Eine gemeinsame Standard-Home-Seite zeigt beiden Profilen innerhalb derselben Lightning-App dieselben Inhalte."
+        "explanation": "Die Org-Standard-Home-Seite zeigt beiden Profilen dieselben Inhalte statt zwei separat erstellter Home-Seiten."
       },
       {
         "id": "b",
@@ -20363,9 +20366,9 @@
       },
       {
         "id": "c",
-        "text": "Assign both teams one shared Home page in Setup",
+        "text": "Assign the same Home page to both profiles without visibility rules",
         "correct": false,
-        "explanation": "Eine einzige geteilte Home-Seite liefert den Profilen keine unterschiedlichen Inhalte."
+        "explanation": "Ohne Sichtbarkeitsregeln auf Komponentenebene zeigt dieselbe Home-Seite beiden Profilen identische Inhalte."
       },
       {
         "id": "d",
@@ -20381,6 +20384,9 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Assign Custom Home Pages to Specific Apps and Profiles.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.admin_home_lex_app_assign.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=lightning_page_components_visibility.htm&language=en_US&type=0"
+      ],
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
@@ -20394,46 +20400,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Whenever a user opens the Cases tab, the Recently Viewed list loads by default, even though the user wants their Open Cases list view to open automatically each time. Which action sets it as the default list?",
-    "questionTextDe": "Immer wenn ein Nutzer den Cases-Tab öffnet, lädt standardmäßig die Liste „Recently Viewed“, obwohl der Nutzer jedes Mal automatisch seine Listenansicht „Open Cases“ öffnen möchte. Welche Aktion legt sie als Standardliste fest?",
+    "questionText": "A service rep can edit a Case field. In the Cases list view, the field shows a pencil icon when the rep hovers over the cell. How can the rep update it without opening the Case?",
+    "questionTextDe": "Ein Service-Mitarbeiter darf ein Case-Feld bearbeiten. Beim Zeigen auf die Zelle in der Cases-Listenansicht erscheint ein Stift. Wie kann er den Wert ändern, ohne den Case zu öffnen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Clone the list view",
+        "text": "Edit the list view filter criteria first",
         "correct": false,
-        "explanation": "Klonen erstellt eine Kopie der Listenansicht, ändert aber nicht die Standardansicht beim Öffnen des Tabs."
+        "explanation": "Listenfilter grenzen an, welche Datensätze in der Ansicht erscheinen, ändern aber keine Feldwerte."
       },
       {
         "id": "b",
-        "text": "Pin the list view",
+        "text": "Edit the cell and save from the list view",
         "correct": true,
-        "explanation": "Durch Anheften (Pin) wird die gewählte Listenansicht als Standardansicht für dieses Objekt geladen."
+        "explanation": "Der Stift kennzeichnet ein Feld, das du direkt in der Listenansicht ändern kannst. Bearbeite die Zelle und klicke auf Save."
       },
       {
         "id": "c",
-        "text": "Sort the list view",
+        "text": "Change the displayed columns in list controls",
         "correct": false,
-        "explanation": "Sortieren ändert nur die Reihenfolge der Zeilen innerhalb der gerade geöffneten Ansicht."
+        "explanation": "Das Ändern der angezeigten Spalten passt nur die Spaltenauswahl der Ansicht an, bearbeitet aber keinen Datensatzwert."
       },
       {
         "id": "d",
-        "text": "Share the list view",
+        "text": "Open Split View before editing any record",
         "correct": false,
-        "explanation": "Freigeben steuert, welche Nutzer die Listenansicht sehen dürfen, setzt sie aber nicht als persönliche Standardansicht."
+        "explanation": "Split View teilt die Ansicht in Liste und Datensatzdetails, ist aber für Inline-Bearbeitung in der Listenansicht nicht nötig."
       }
     ],
     "signalWordAnalysis": [
-      "'open automatically each time' und 'default list' verweisen auf das Anheften (Pin) einer Listenansicht."
+      "'shows a pencil icon' und 'without opening the Case' verweisen auf Inline-Bearbeitung direkt in der Listenansicht."
     ],
-    "germanExplanation": "In Lightning Experience lädt standardmäßig „Recently Viewed“, bis du eine andere Listenansicht anheftest (Pin). Die angeheftete Ansicht öffnet sich künftig automatisch als Standardliste für dieses Objekt.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create a Custom List View in Lightning Experience.",
+    "germanExplanation": "Der Stift kennzeichnet ein Feld, das du direkt in der Listenansicht ändern kannst. Bearbeite die Zelle und klicke auf Save.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Update Records Inline from a List View in Lightning Experience.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.customviews_lex.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=customviews_edit_inline_listview_lex.htm&language=en_US&type=0",
+      "edition": "Lightning Experience; All editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views"
+    "topicKey": "list-view-inline-editing"
   },
   {
     "id": "fnd-new-223",
@@ -20443,8 +20449,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales operations lead wants users to create records or log calls quickly from multiple areas of Lightning Experience without opening a specific record first. Which two statements about global actions are correct? (Choose two.)",
-    "questionTextDe": "Ein Sales-Operations-Leiter möchte, dass Nutzer schnell aus verschiedenen Bereichen von Lightning Experience heraus Datensätze anlegen oder Anrufe protokollieren können, ohne zuerst einen bestimmten Datensatz zu öffnen. Welche zwei Aussagen zu globalen Aktionen sind korrekt? (Wähle zwei.)",
+    "questionText": "A sales team needs shortcuts for routine work across Lightning Experience. Users must be able to start that work without opening a record first. Which two statements about global actions are correct? (Choose two.)",
+    "questionTextDe": "Ein Vertriebsteam braucht Schnellzugriffe für Routineaufgaben in Lightning Experience. Die Nutzer sollen eine Aufgabe beginnen können, ohne zuerst einen Datensatz zu öffnen. Welche zwei Aussagen zu globalen Aktionen sind korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -20473,7 +20479,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'from multiple areas of Lightning Experience' und 'Which two statements about global actions are correct?' verweisen auf Einsatzort und Funktion globaler Aktionen."
+      "'across Lightning Experience', 'without opening a record first' und 'Which two statements about global actions are correct?' verweisen auf Einsatzort und Funktion globaler Aktionen."
     ],
     "germanExplanation": "Globale Aktionen lassen sich auf jeder Seite einbinden, die Aktionen unterstützt (z. B. Home-Seite, Chatter-Tab, Objektseiten und eigene Lightning-App-Seiten). Sie können unter anderem Datensätze anlegen oder Anrufe protokollieren, ersetzen aber keine Objektseiten.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Global Quick Actions.",
@@ -20550,25 +20556,25 @@
     "options": [
       {
         "id": "a",
-        "text": "The App Launcher",
+        "text": "The App Launcher grid in the top-left corner",
         "correct": false,
         "explanation": "Der App Launcher wechselt Apps, nicht Listenansichten innerhalb eines Objekts."
       },
       {
         "id": "b",
-        "text": "The global search box",
+        "text": "The global search bar at the top of the page",
         "correct": false,
         "explanation": "Die Suche findet Datensätze, öffnet aber keine gespeicherte Listenansicht."
       },
       {
         "id": "c",
-        "text": "The List View menu",
+        "text": "The List View dropdown directly above the current list",
         "correct": true,
-        "explanation": "Über das List View dropdown menu erreichst du alle gespeicherten Listenansichten des Objekts."
+        "explanation": "Über das List-View-Dropdown direkt über der aktuellen Liste erreichst du alle für dich zugänglichen Listenansichten und kannst dort suchen, falls eine Ansicht nicht sofort sichtbar ist."
       },
       {
         "id": "d",
-        "text": "The Setup gear icon",
+        "text": "The Setup gear menu in the upper-right header",
         "correct": false,
         "explanation": "Setup dient der Konfiguration und nicht dem Wechsel zwischen Listenansichten."
       }
@@ -20576,10 +20582,13 @@
     "signalWordAnalysis": [
       "'different saved list for the same object' verweist auf das List View dropdown menu."
     ],
-    "germanExplanation": "Alle gespeicherten Listenansichten eines Objekts erreichst du über das List View dropdown menu direkt über der Liste. Dort findest du auch die zuletzt verwendeten und selbst erstellten Ansichten.",
+    "germanExplanation": "Wähle die gewünschte zugängliche Ansicht im List-View-Menü. Suche dort nach ihrem Namen, wenn sie nicht sofort erscheint (in LWC-Listenansichten werden bis zu 100 Listen im Dropdown angezeigt).",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=003960795&language=en_US&type=1"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -20599,13 +20608,13 @@
     "options": [
       {
         "id": "a",
-        "text": "In the profile menu in Lightning Experience",
+        "text": "In the Lightning profile menu, using the list of added usernames",
         "correct": true,
         "explanation": "Über das Avatar-/Profilmenü lassen sich bereits hinzugefügte und authentifizierte Benutzernamen anderer Orgs wechseln, sofern die Funktion nicht in den Session Settings deaktiviert wurde."
       },
       {
         "id": "b",
-        "text": "In the Object Manager of each customer org",
+        "text": "In the Object Manager setup screen of each customer org",
         "correct": false,
         "explanation": "Der Object Manager verwaltet Objekte, aber nicht die Anmeldung in mehreren Orgs."
       },
@@ -20617,7 +20626,7 @@
       },
       {
         "id": "d",
-        "text": "In the list view sharing settings of the org",
+        "text": "In the list view sharing settings of the active org",
         "correct": false,
         "explanation": "Diese Einstellungen betreffen Listenansichten, nicht den Org-Wechsel."
       }
@@ -20660,9 +20669,9 @@
       },
       {
         "id": "c",
-        "text": "Username is separate; only admins can change it",
+        "text": "Email and username are stored separately",
         "correct": true,
-        "explanation": "Benutzername (Login) und E-Mail-Adresse (Kommunikation) sind getrennt; nur der Administrator ändert den Benutzernamen."
+        "explanation": "Die E-Mail-Adresse dient der Kommunikation. Der Benutzername ist Teil der Anmeldedaten und wird bei einer Änderung unter Personal Information nicht mitgeändert. Wenn du deinen Benutzernamen ändern musst, wende dich an deinen Salesforce-Administrator."
       },
       {
         "id": "d",
@@ -20674,10 +20683,13 @@
     "signalWordAnalysis": [
       "'changed their email address in Personal Information' und 'login username did not change' verweisen auf die Trennung von E-Mail und Benutzername."
     ],
-    "germanExplanation": "In Salesforce können Benutzername (Teil der Login-Daten) und E-Mail-Adresse (für Kommunikation) unterschiedlich sein. Nutzer können ihre E-Mail-Adresse unter Settings | Personal Information aktualisieren (ggf. mit Bestätigungslink), während eine Änderung des Benutzernamens über den Salesforce-Administrator erfolgt.",
+    "germanExplanation": "Die E-Mail-Adresse dient der Kommunikation. Der Benutzername ist Teil der Anmeldedaten und wird bei einer Änderung unter Personal Information nicht mitgeändert. Wenn du deinen Benutzernamen ändern musst, wende dich an deinen Salesforce-Administrator.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Update Personal Information (xcloud.usersetup.htm).",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.usersetup.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000325728&language=en_US&type=1"
+      ],
       "edition": "Salesforce Classic and Lightning Experience",
       "checkedAt": "2026-12-23"
     },
@@ -20901,7 +20913,7 @@
         "id": "b",
         "text": "Switching from Lightning Experience to Classic",
         "correct": false,
-        "explanation": "Beide Oberflächen nutzen denselben Suchindex; ein Wechsel grenzt Namensdubletten nicht ein."
+        "explanation": "Ein Wechsel der Oberfläche fügt dem Suchbegriff keinen Account-Namen hinzu. In Lightning Experience kannst du die Treffer gezielt mit dem Account-Namen eingrenzen."
       },
       {
         "id": "c",
@@ -20954,7 +20966,7 @@
       },
       {
         "id": "c",
-        "text": "In Quick Find enter Actions, Global Actions, then New Action",
+        "text": "In Quick Find, type Actions, open Global Actions, then click New Action",
         "correct": true,
         "explanation": "In Setup gibst du in Quick Find „Actions“ ein, wählst „Global Actions“ und klickst auf „New Action“."
       },
@@ -21040,7 +21052,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Emails, tasks, and events for the record",
+        "text": "Emails, tasks, and events linked to that record",
         "correct": true,
         "explanation": "Die Activity Timeline gruppiert E-Mails, Aufgaben und Ereignisse nach nächsten Schritten und vergangenen Aktivitäten."
       },
@@ -21089,13 +21101,13 @@
     "options": [
       {
         "id": "a",
-        "text": "The Performance chart of the sales team",
+        "text": "The Performance chart showing team sales goals",
         "correct": false,
         "explanation": "Das Performance-Diagramm zeigt Umsatz- und Zielkennzahlen, keine zuletzt geöffneten Datensätze."
       },
       {
         "id": "b",
-        "text": "Today's Events on the Home page",
+        "text": "Today's Events card listing upcoming meetings",
         "correct": false,
         "explanation": "Today's Events zeigt anstehende Kalendereinträge des Tages, keine zuletzt bearbeiteten Datensätze."
       },
@@ -21107,13 +21119,13 @@
       },
       {
         "id": "d",
-        "text": "The Recent Records component",
+        "text": "The Recent Records component on the Lightning Home page",
         "correct": true,
         "explanation": "Die Komponente „Recent Records“ auf der Home-Seite zeigt zuletzt verwendete Datensätze zum direkten Wiederöffnen."
       }
     ],
     "signalWordAnalysis": [
-      "'reopen a record they worked with recently' verweist auf das Recent Records component."
+      "'reopen a record they worked with recently' verweist auf 'The Recent Records component on the Lightning Home page'."
     ],
     "germanExplanation": "Auf der Home-Seite zeigt das Recent Records component die zuletzt verwendeten Datensätze. Ein Klick auf den Eintrag öffnet den Datensatz wieder.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Open Items You've Recently Viewed.",
@@ -21337,25 +21349,25 @@
     "options": [
       {
         "id": "a",
-        "text": "In the user's Chatter settings",
+        "text": "In the user's personal Chatter notification settings",
         "correct": false,
         "explanation": "Chatter-Einstellungen steuern Benachrichtigungen, keine Record Types."
       },
       {
         "id": "b",
-        "text": "In the user's profile",
+        "text": "In the profile assigned to the user for whom the default is set",
         "correct": true,
-        "explanation": "Der Standard-Record-Type wird im Profil festgelegt; zusätzliche Record Types lassen sich über Permission Sets (und Permission Set Groups) zuweisen. Bestehende Datensätze bleiben auch ohne Erstellzuweisung sichtbar."
+        "explanation": "Der Standard-Record-Type steht im Profil. Permission Sets und Permission Set Groups können zusätzliche Record Types zuweisen. Ob du bestehende Datensätze lesen kannst, bestimmen Objektberechtigungen und Datensatzfreigaben."
       },
       {
         "id": "c",
-        "text": "In the object's page layout",
+        "text": "In the page layout assigned to that custom object",
         "correct": false,
         "explanation": "Die Kombination aus Profil und Record Type wählt das Seitenlayout aus, nicht umgekehrt."
       },
       {
         "id": "d",
-        "text": "In the organization-wide defaults",
+        "text": "In the organization-wide default sharing settings",
         "correct": false,
         "explanation": "Org-Wide Defaults regeln Datensatzsichtbarkeit, nicht die Zuweisung von Record Types."
       }
@@ -21363,14 +21375,14 @@
     "signalWordAnalysis": [
       "'default record type' verweist auf die Standardzuweisung im Profil."
     ],
-    "germanExplanation": "Der Standard-Record-Type (Default Record Type) eines Nutzers wird im Profil festgelegt, während zusätzliche Record-Type-Zuweisungen über Permission Sets (oder Permission Set Groups) vergeben werden. Diese Zuweisung regelt das Auswählen beim Anlegen/Bearbeiten, nicht den Lesezugriff auf bestehende Datensätze.",
+    "germanExplanation": "Der Standard-Record-Type steht im Profil. Permission Sets und Permission Set Groups können zusätzliche Record Types zuweisen. Ob du bestehende Datensätze lesen kannst, bestimmen Objektberechtigungen und Datensatzfreigaben.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permissions and Access Settings & Record Types.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=permissions_about_users_access.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.permissions_record_type_access.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=permissions_about_users_access.htm&language=en_US&type=5"
       ],
-      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "record-types"
@@ -21579,43 +21591,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales rep qualifies a Lead for a promising potential deal and converts the Lead in Lightning Experience. Besides creating or selecting an Account and a Contact, which third core sales record can be created or selected during conversion?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter qualifiziert einen Lead mit einer vielversprechenden Verkaufschance und konvertiert den Lead in Lightning Experience. Welcher dritte Standarddatensatz kann dabei neben dem Erstellen oder Auswählen eines Accounts und eines Contacts angelegt oder ausgewählt werden?",
+    "questionText": "A sales rep has qualified a Lead and found the existing Account and Contact, but there is no active deal. Can the rep convert the Lead without adding an Opportunity?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter hat einen Lead qualifiziert und den vorhandenen Account und Contact gefunden. Es gibt noch keinen konkreten Deal. Kann er den Lead konvertieren, ohne eine Opportunity hinzuzufügen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "A Case support record",
+        "text": "No. Converting a Lead always requires creating a new Opportunity record.",
         "correct": false,
-        "explanation": "Cases dienen Support-Anfragen und werden bei der Lead-Konvertierung nicht mitangelegt."
+        "explanation": "Eine Opportunity ist bei der Lead-Konvertierung optional; wenn es keinen aktiven Deal gibt, kannst du sie weglassen."
       },
       {
         "id": "b",
-        "text": "A Marketing Campaign",
+        "text": "No. Lead conversion always creates a new Account instead of reusing one.",
         "correct": false,
-        "explanation": "Kampagnen werden nicht im Konvertierungsdialog als neuer Datensatz aus dem Lead erzeugt."
+        "explanation": "Beim Konvertieren kannst du einen vorhandenen Account auswählen und musst keinen neuen Account anlegen."
       },
       {
         "id": "c",
-        "text": "An Opportunity record",
+        "text": "Yes. Use the existing Account and Contact and skip the Opportunity.",
         "correct": true,
-        "explanation": "Bei vielversprechenden Deals lässt sich während der Lead-Konvertierung direkt eine neue Opportunity erstellen oder in Lightning Experience eine vorhandene auswählen."
+        "explanation": "Du kannst einen vorhandenen Account und Contact auswählen. Eine Opportunity ist optional."
       },
       {
         "id": "d",
-        "text": "A Contract renewal record",
+        "text": "No. The existing Contact must be deleted before converting the Lead.",
         "correct": false,
-        "explanation": "Verträge (Contracts) gehören zu späteren Vertragsphasen und entstehen nicht bei der Lead-Konvertierung."
+        "explanation": "Den vorhandenen Contact musst du nicht löschen; du ordnest den konvertierten Lead direkt diesem Contact zu."
       }
     ],
     "signalWordAnalysis": [
-      "'promising potential deal' und 'during conversion' verweisen auf das Anlegen oder Auswählen einer Opportunity."
+      "'no active deal' und 'without adding an Opportunity' verweisen darauf, dass bei der Lead-Konvertierung eine Opportunity optional ist."
     ],
-    "germanExplanation": "Bei der Konvertierung eines qualifizierten Leads entsteht ein Contact, der einem neuen oder bestehenden Account zugeordnet wird. Wenn bereits ein konkreter Deal ansteht, kann in demselben Schritt zusätzlich eine neue Opportunity angelegt (oder in Lightning Experience eine passende vorhandene ausgewählt) werden; die Konvertierung lässt sich nicht rückgängig machen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Convert Qualified Leads (sales.leads_convert.htm).",
+    "germanExplanation": "Du kannst einen vorhandenen Account und Contact auswählen. Eine Opportunity ist optional.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Leads FAQs (faq_leads.htm) & Convert Qualified Leads (sales.leads_convert.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_convert.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "url": "https://help.salesforce.com/s/articleView?id=faq_leads.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.leads_convert.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Agentforce Sales (formerly Sales Cloud)",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "leads"
@@ -21634,25 +21649,25 @@
     "options": [
       {
         "id": "a",
-        "text": "The error message is displayed",
+        "text": "The rule error message appears on the page right away",
         "correct": false,
         "explanation": "Die Fehlermeldung dieser Regel erscheint nur, wenn ihre Formel TRUE zurückgibt."
       },
       {
         "id": "b",
-        "text": "The record is deleted",
+        "text": "Salesforce deletes the Case record automatically",
         "correct": false,
         "explanation": "Validierungsregeln löschen keine Datensätze."
       },
       {
         "id": "c",
-        "text": "This rule allows saving",
+        "text": "This validation rule raises no error for the entered values",
         "correct": true,
         "explanation": "FALSE bedeutet, dass diese Regel keinen Fehler meldet und das Speichern nicht blockiert (sofern keine andere Regel auslöst)."
       },
       {
         "id": "d",
-        "text": "The rule is deactivated",
+        "text": "The validation rule is deactivated for all users",
         "correct": false,
         "explanation": "Die Regel bleibt aktiv; nur ihre Fehlerbedingung trifft für diesen Datensatz nicht zu."
       }
@@ -21695,9 +21710,9 @@
       },
       {
         "id": "c",
-        "text": "Master-Detail lookup on Contact",
+        "text": "A second Account lookup on Contact",
         "correct": false,
-        "explanation": "Auf Standardobjekten lässt sich keine benutzerdefinierte Master-Detail-Beziehung als Elternteil von Contact erzwingen; dafür gibt es Contacts to Multiple Accounts."
+        "explanation": "Ein zusätzliches Lookup wäre ein separates Feld. Die standardmäßige indirekte Beziehung und die Related Accounts entstehen über Contacts to Multiple Accounts."
       },
       {
         "id": "d",
@@ -21713,6 +21728,9 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Contacts to Multiple Accounts (sales.shared_contacts_overview.htm).",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.shared_contacts_overview.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=shared_contacts_considerations.htm&language=en_US&type=5"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
@@ -21726,8 +21744,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A support agent opens a new Case, selects the customer's Contact in Contact Name without filling in Account Name, and saves the Case. What happens to the Case's Account Name field?",
-    "questionTextDe": "Ein Support-Mitarbeiter legt einen neuen Case an, wählt im Feld „Contact Name“ den Contact des Kunden aus, lässt „Account Name“ leer und speichert den Case. Was passiert mit dem Feld „Account Name“ am Case?",
+    "questionText": "A support agent selects a Contact with a primary Account, leaves Account Name blank, and saves the Case. What happens to Account Name?",
+    "questionTextDe": "Ein Support-Mitarbeiter wählt einen Contact mit primärem Account aus, lässt Account Name leer und speichert den Case. Was passiert mit Account Name?",
     "type": "single-choice",
     "options": [
       {
@@ -21752,11 +21770,11 @@
         "id": "d",
         "text": "Salesforce copies the Case Owner into Account Name",
         "correct": false,
-        "explanation": "Der Case Owner ist der zuständige interne Nutzer, nicht der Kunden-Account des Contacts."
+        "explanation": "Case Owner bezeichnet den zuständigen Nutzer oder die Warteschlange. Account Name bezeichnet das Kundenunternehmen."
       }
     ],
     "signalWordAnalysis": [
-      "'selects the customer's Contact in Contact Name' und 'Account Name' verweisen auf die automatische Übernahme des zum Contact gehörenden Accounts."
+      "'selects a Contact with a primary Account' und 'leaves Account Name blank' verweisen auf die automatische Übernahme des zum Contact gehörenden Accounts."
     ],
     "germanExplanation": "Wenn ein Case mit einem Contact verknüpft und gespeichert wird, übernimmt Salesforce den dem Contact zugeordneten Account automatisch in das Feld „Account Name“ (und schreibgeschützte Kontaktdaten wie Contact Email); bei Bedarf lässt sich beim Aktualisieren des Case ein anderer Account wählen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Case Fields (service.cases_fields.htm).",
@@ -21881,7 +21899,7 @@
         "id": "a",
         "text": "Every report is visible to all users by default",
         "correct": false,
-        "explanation": "Berichte liegen zunächst in privaten Ordnern; Sichtbarkeit außerhalb privater Ordner hängt von Ordnerfreigaben und Berechtigungen ab."
+        "explanation": "Beim Speichern wird ein Ordner gewählt. Wer den Bericht sehen oder ausführen kann, hängt von der Ordnerfreigabe und den jeweiligen Benutzerberechtigungen ab."
       },
       {
         "id": "b",
@@ -21891,7 +21909,7 @@
       },
       {
         "id": "c",
-        "text": "Lightning builder updates format on grouping",
+        "text": "The report format changes when rows are grouped",
         "correct": true,
         "explanation": "Im Lightning Report Builder wählst du Berichtstyp und Felder; das Berichtsformat aktualisiert sich automatisch, sobald du Daten gruppierst."
       },
@@ -22009,7 +22027,7 @@
     "signalWordAnalysis": [
       "'narrow it down' und 'filter types' verweisen auf Standard- und Feld-Filter."
     ],
-    "germanExplanation": "Berichte kennen Standardfilter (etwa Show Me oder Datum) und Feld-Filter auf konkrete Felder. Dashboard-Filter und Validierungsregeln gehören nicht zu den Berichtsfiltern.",
+    "germanExplanation": "Dashboard-Filter wirken auf Dashboard-Widgets. List-View-Filter grenzen Listen auf Objekt-Tabs ein. Im Bericht kannst du Standard- und Feldfilter nutzen.",
     "source": "Synthetisches Prüfungsszenario; Trailhead: Filter Your Report.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
@@ -22128,27 +22146,27 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manager wants one Lightning dashboard that displays open Opportunities in one chart and open Cases in a second chart side by side. How do dashboard widgets connect to source reports?",
-    "questionTextDe": "Ein Manager möchte ein Lightning-Dashboard, das in einem Diagramm offene Opportunities und in einem zweiten Diagramm offene Cases nebeneinander zeigt. Wie verbinden sich Dashboard-Widgets mit Quellberichten?",
+    "questionText": "A manager wants one Lightning dashboard that displays open Opportunities in one chart and open Cases in a second chart side by side. How should the two chart widgets use source reports?",
+    "questionTextDe": "Ein Manager möchte ein Lightning-Dashboard, das in einem Diagramm offene Opportunities und in einem zweiten Diagramm offene Cases nebeneinander zeigt. Wie sollten die beiden Diagramm-Widgets Quellberichte nutzen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "All widgets on one dashboard share one report",
+        "text": "All chart widgets on one dashboard share one report",
         "correct": false,
-        "explanation": "Ein Dashboard ist nicht auf einen einzigen Quellbericht beschränkt; verschiedene Widgets dürfen eigene Quellberichte nutzen."
+        "explanation": "Ein Dashboard ist nicht auf einen einzigen Quellbericht beschränkt; verschiedene Diagramm-Widgets können unterschiedliche Quellberichte nutzen."
       },
       {
         "id": "b",
-        "text": "Each widget links to one own source report",
+        "text": "Give each chart widget its own source report",
         "correct": true,
-        "explanation": "Jedes Dashboard-Widget besitzt genau einen Quellbericht, und verschiedene Widgets auf demselben Dashboard können unterschiedliche Quellberichte nutzen."
+        "explanation": "Jedes der beiden Diagramme verwendet einen Quellbericht. Wähle einen Bericht für offene Opportunities und einen für offene Cases. Text- und Bild-Widgets können ohne Quellbericht hinzugefügt werden."
       },
       {
         "id": "c",
-        "text": "Widgets pull records directly without reports",
+        "text": "Chart widgets pull records directly without reports",
         "correct": false,
-        "explanation": "Dashboard-Widgets beziehen ihre Daten in Salesforce aus zugrunde liegenden Quellberichten, nicht direkt ohne Bericht."
+        "explanation": "Diagramm-Widgets beziehen ihre Daten in Salesforce aus zugrunde liegenden Quellberichten; ohne Quellbericht funktionieren nur Text- und Bild-Widgets."
       },
       {
         "id": "d",
@@ -22158,9 +22176,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'open Opportunities in one chart and open Cases in a second chart' und 'connect to source reports' verweisen auf die Zuordnung je Widget."
+      "'open Opportunities in one chart and open Cases in a second chart' und 'two chart widgets' verweisen auf eigene Quellberichte je Diagramm-Widget."
     ],
-    "germanExplanation": "Auf einem Lightning-Dashboard hat jedes Widget genau einen Quellbericht, während verschiedene Widgets desselben Dashboards unterschiedliche Quellberichte nutzen können (z. B. einen Opportunity-Bericht und einen Case-Bericht). Für Betrachter müssen die Quellberichte zudem in zugänglichen Ordnern liegen.",
+    "germanExplanation": "Jedes der beiden Diagramme verwendet einen Quellbericht. Wähle einen Bericht für offene Opportunities und einen für offene Cases. Text- und Bild-Widgets können ohne Quellbericht hinzugefügt werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Lightning Experience Dashboard (sf.dashboards_create_lex.htm).",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.dashboards_create_lex.htm&language=en_US&type=5",
@@ -22275,43 +22293,43 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A regional sales manager opens a shared Opportunity report in Lightning Experience and wants to adjust a filter right on the report run page without opening Report Builder to edit the saved report. What does Lightning Experience allow?",
-    "questionTextDe": "Ein regionaler Vertriebsleiter öffnet in Lightning Experience einen freigegebenen Opportunity-Bericht und möchte direkt auf der Berichtsseite einen Filter anpassen, ohne den Report Builder zum Ändern des gespeicherten Berichts zu öffnen. Was erlaubt Lightning Experience?",
+    "questionText": "A manager runs a shared Opportunity report and wants to change an existing unlocked field filter for this view. What can the manager do on the report run page?",
+    "questionTextDe": "Ein Manager führt einen freigegebenen Opportunity-Bericht aus und möchte für diese Ansicht einen vorhandenen, ungesperrten Feldfilter ändern. Was kann der Manager auf der Berichtsseite tun?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Only administrators can filter saved reports",
+        "text": "Only admins can edit an unlocked report filter",
         "correct": false,
-        "explanation": "Auch lesende Nutzer können in Lightning Experience beim Betrachten eines Berichts Filter anpassen."
+        "explanation": "Auch Nutzer mit Run Reports können beim Betrachten eines Berichts einen vorhandenen, ungesperrten Feldfilter bearbeiten."
       },
       {
         "id": "b",
-        "text": "Users must clone the report before filtering",
+        "text": "Clone the saved report before changing the filter",
         "correct": false,
-        "explanation": "Ein Klonen des Berichts ist für das Filtern beim Lesen in Lightning Experience nicht nötig."
+        "explanation": "Für das Anpassen eines vorhandenen, ungesperrten Feldfilters auf der Berichtsseite musst du den Bericht nicht klonen."
       },
       {
         "id": "c",
-        "text": "Users can add or edit filters while reading",
+        "text": "Edit the filter in the Filters pane, then apply the change",
         "correct": true,
-        "explanation": "In Lightning Experience lassen sich Filter auch während des Lesens eines Berichts hinzufügen, bearbeiten oder entfernen."
+        "explanation": "Mit Run Reports kannst du einen vorhandenen, ungesperrten Feldfilter im Filterbereich der Laufansicht ändern. Für einen neuen Filter öffnest du den Report Builder."
       },
       {
         "id": "d",
-        "text": "Reports accept filters only inside dashboards",
+        "text": "Open Report Builder because run view is read-only",
         "correct": false,
-        "explanation": "Berichte unterstützen Filter direkt beim Lesen und im Report Builder, nicht nur auf Dashboards."
+        "explanation": "Die Laufansicht erlaubt das Ändern vorhandener, ungesperrter Feldfilter im Filterbereich; den Report Builder brauchst du nur zum Hinzufügen neuer Filter oder Ändern gesperrter Filter."
       }
     ],
     "signalWordAnalysis": [
-      "'right on the report run page' und 'without opening Report Builder' verweisen auf das Filtern während des Lesens in Lightning Experience."
+      "'existing unlocked field filter' und 'report run page' verweisen auf das Bearbeiten im Filterbereich (Filters pane) beim Ausführen des Berichts."
     ],
-    "germanExplanation": "In Lightning Experience können Nutzer beim Lesen (Ausführen) eines Berichts direkt Filter hinzufügen, bearbeiten oder entfernen, ohne den Report Builder zur Bearbeitung der gespeicherten Berichtsdefinition zu öffnen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports (analytics.rd_reports_overview.htm).",
+    "germanExplanation": "Mit Run Reports kannst du einen vorhandenen, ungesperrten Feldfilter im Filterbereich der Laufansicht ändern. Für einen neuen Filter öffnest du den Report Builder.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Filter Reports by Values (sf.reports_builder_filtering.htm).",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
-      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer Editions, Enhanced Folder Sharing",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.reports_builder_filtering.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "report-filters"

@@ -4676,7 +4676,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Trailblazer Community",
-    "clozeSentence": "The ____ connects Salesforce users in Slack and local groups to ask questions, share knowledge, and connect with other Trailblazers.",
+    "clozeSentence": "The ____ brings Salesforce users together in Slack and local groups to ask questions and share what they know.",
     "options": [
       "Trailblazer Community",
       "Trailhead",
@@ -5033,12 +5033,17 @@
     ],
     "correctOption": "Free Trial Org",
     "germanExplanation": "Ermöglicht es einem potenziellen Kunden, Salesforce-Funktionen für begrenzte Zeit zu testen, bevor eine Kaufentscheidung fällt.",
-    "salesforceContext": "Läuft nach einer festgelegten Frist automatisch ab, im Unterschied zur dauerhaft nutzbaren Developer Edition.",
+    "salesforceContext": "Läuft nach einer festgelegten Frist automatisch ab, im Unterschied zur Developer Edition, die ohne feste Testfrist nutzbar ist, solange sie aktiv bleibt.",
     "memoryHook": "Free Trial Org = zeitlich begrenzt zum Ausprobieren.",
     "confusableTerms": [
       "Developer Edition"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_de_org_expiration.htm&language=en_US&type=5",
+      "edition": "Developer Edition (Current & Legacy Developer Edition Orgs)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-043",
