@@ -4585,8 +4585,11 @@
     "source": "Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
     "topicKey": "agentforce-utterances",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
-      "edition": "Lightning Experience; Agentforce",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_test_prep.htm&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (Agentforce)",
       "checkedAt": "2026-12-23"
     }
   },

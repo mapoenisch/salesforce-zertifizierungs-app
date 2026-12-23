@@ -141,7 +141,7 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Data Import Wizard, Duplikatprüfung und Dynamic Dashboard testen",
-    "instructions": "Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit aktiviertem Alert) ein, importiere anschließend eine kleine CSV-Datei mit bewusstem Duplikat über den Data Import Wizard und unterscheide dabei zwischen dem Importprotokoll bei Bulk-Importen und der interaktiven Warnung in der UI. Konfiguriere danach ein Dashboard mit mindestens einer Komponente als Dynamic Dashboard und prüfe zwei verschiedene Datensichten.",
+    "instructions": "Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit aktiviertem Alert) ein, importiere anschließend eine kleine CSV-Datei mit bewusstem Duplikat über den Data Import Wizard und unterscheide dabei zwischen dem Importprotokoll bei Bulk-Importen und der interaktiven Warnung in der UI. Konfiguriere danach ein Dynamic Dashboard: Wähle in den Dashboard Properties unter View Dashboard As zuerst „The dashboard viewer“ und aktiviere zusätzlich die separate Option zum Umschalten des Viewing-Nutzers, um zwei Datensichten zu testen.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (000391118 und analytics.dashboards_dynamic_setting_up.htm) zu Data Import und Dynamic Dashboards, geprüft am 2026-12-23",
@@ -150,8 +150,8 @@
       "Aktiviere auf Contact eine Matching Rule sowie eine Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
       "Lege einen ersten Kontakt manuell an, teste die interaktive Duplikatwarnung bei manueller Anlage und importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard.",
       "Kontrolliere das Ergebnis unter Bulk Data Load Jobs / Import-Status-E-Mail und vergleiche, was beim Import gemeldet wurde gegenüber der interaktiven UI-Warnung.",
-      "Erstelle ein Dashboard mit einer Contact- oder Opportunity-Komponente und stelle in den Dashboard Properties unter View Dashboard As die Dynamic-Option (Let dashboard viewers choose whom they view the dashboard as, sofern in deiner Edition verfügbar) ein.",
-      "Öffne das gespeicherte Dashboard und schalte die Datensicht über Change zwischen zwei verschiedenen Benutzenden um (mindestens zwei Testuser mit unterschiedlicher Datensichtbarkeit)."
+      "Erstelle ein Dashboard mit einer Contact- oder Opportunity-Komponente, öffne die Dashboard Properties und wähle unter View Dashboard As zuerst „The dashboard viewer“.",
+      "Aktiviere anschließend separat die Checkbox „Let dashboard viewers choose whom they view the dashboard as“ (sofern deine Edition Dynamic Dashboards unterstützt), speichere und schalte über Change zwischen zwei verschiedenen Testusern um."
     ],
     "verificationCriteria": [
       "Du hast sowohl die interaktive Duplikatwarnung als auch das Ergebnisprotokoll des Data Import Wizard separat geprüft.",
@@ -161,6 +161,11 @@
     "hint": "Hinweis zu Editionen: Dynamic Dashboards stehen ab Enterprise/Unlimited/Developer zur Verfügung. Achte beim Duplikat-Test darauf, dass ein CSV-Import keine interaktive Alert-Box öffnet, sondern über Bulk-Protokolle oder Block-/Report-Verhalten ausgewertet wird.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000391118&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_view_as.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5"
+      ],
       "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
@@ -194,7 +199,11 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
       "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (with Agentforce add-ons)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=ai.prompt_builder_key_concepts.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -218,14 +227,14 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Case Team, Entitlement-Zuordnung und Milestone im Case Layout prüfen",
-    "instructions": "Erstelle im Playground eine Case Team Role und füge einem Test-Case direkt ein Case Team mit zwei Mitgliedern hinzu. Richte anschließend einen einfachen Entitlement Process mit dem Meilenstein First Response ein, ordne einem Test-Account ein aktives Entitlement zu, verknüpfe es am neuen Test-Case und prüfe die Milestone-Anzeige im Case Page Layout (z. B. über die Komponente Milestones oder die Related List Case Milestones).",
+    "instructions": "Erstelle im Playground eine Case Team Role, ergänze bei Bedarf die Related List Case Team auf dem Case Page Layout und füge einem Test-Case direkt ein Case Team mit zwei Mitgliedern hinzu. Richte anschließend einen einfachen Entitlement Process mit dem Meilenstein First Response ein, ordne einem Test-Account ein aktives Entitlement zu, verknüpfe es am neuen Test-Case und prüfe die Milestone-Anzeige im Case Page Layout (über die Komponente Milestones oder die Related List Case Milestones).",
     "environment": "Trailhead Playground oder Developer Edition (Entitlement-Funktionen ggf. editionsabhängig)",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (service.entitlements_parent_admin.htm und service.caseteam_predefine_team.htm) zu Entitlement Management und Case Teams, geprüft am 2026-12-23",
     "topicKey": "case-team-and-entitlement-milestone",
     "steps": [
       "Lege unter Setup > Case Team Roles eine Rolle (z. B. Support Specialist) mit passendem Case-Zugriff an.",
-      "Öffne einen Test-Case, füge über die Related List Case Team zwei interne Benutzer mit definierten Rollen direkt hinzu und speichere.",
+      "Prüfe im Case Page Layout, dass die Related List Case Team eingeblendet ist, öffne danach einen Test-Case und füge darüber zwei interne Benutzer mit definierten Rollen direkt hinzu.",
       "Aktiviere Entitlement Management (falls noch nicht aktiv), lege einen Milestone (First Response) sowie einen aktiven Entitlement Process mit diesem Meilenstein an und hinterlege diesen auf einem neuen Entitlement beim Test-Account.",
       "Ergänze im Case Page Layout (bzw. Lightning Record Page) die Komponente Milestones oder die Related List Case Milestones, damit laufende Meilensteine sichtbar werden.",
       "Erstelle einen neuen Case zum Test-Account, wähle im Lookup-Feld Entitlement das gültige Entitlement aus und prüfe, dass der Milestone First Response samt Countdown angezeigt wird."
@@ -239,7 +248,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_parent_admin.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer (Agentforce Service / Service Cloud)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -284,7 +296,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report"
+      ]
     }
   },
   {
@@ -308,28 +323,31 @@
     "format": "practice-task",
     "difficulty": "easy",
     "title": "Login Hours und Login IP Ranges sicher an Testprofil prüfen",
-    "instructions": "Klone im Setup ein Standardprofil für einen separaten Testbenutzer und konfiguriere dort Login Hours sowie eine Login IP Range. Bearbeite niemals direkt dein aktives System-Administrator-Profil und halte während des gesamten Tests eine zweite Sitzung als uneingeschränkter Administrator angemeldet, damit du dich bei einer Sperre nicht selbst aus der Org aussperrst.",
+    "instructions": "Klone im Setup ein Standardprofil für einen separaten Testbenutzer und prüfe Login Hours sowie Login IP Ranges sauber nacheinander (nicht gleichzeitig), damit jederzeit eindeutig erkennbar ist, welche Sperre greift. Bearbeite niemals direkt dein aktives System-Administrator-Profil und halte während des gesamten Tests eine zweite Sitzung als uneingeschränkter Administrator angemeldet, damit du dich nicht selbst aussperrst.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 20,
     "source": "Salesforce Help (xcloud.login_ip_ranges.htm) zu Login IP Ranges in Profiles, geprüft am 2026-12-23",
     "topicKey": "login-ip-ranges-and-hours",
     "steps": [
-      "Stelle sicher, dass dein eigener System-Administrator-Zugang ohne Login-IP-Einschränkung aktiv bleibt (idealerweise bleibt ein separates Browser-Fenster angemeldet).",
-      "Klone im Setup unter Profiles ein Testprofil (z. B. Klon von Standard User) und weise es einem separaten Testbenutzer zu.",
-      "Lege auf dem Testprofil Login Hours (z. B. nur Montag bis Freitag außerhalb der aktuellen Uhrzeit) und eine enge Login IP Range fest.",
-      "Versuche dich in einem Inkognito-Fenster als der Testbenutzer anzumelden und dokumentiere die Sperrmeldung.",
-      "Korrigiere Login Hours und Login IP Range wieder über dein offenes Administrator-Fenster und prüfe die erneute Anmeldung des Testbenutzers."
+      "Stelle sicher, dass dein eigener System-Administrator-Zugang ohne IP- oder Zeitbeschränkung aktiv bleibt (halte ein separates Browser-Fenster angemeldet), und klone im Setup unter Profiles ein Testprofil für einen separaten Testbenutzer.",
+      "Schritt 1 – Nur Login Hours testen: Trage auf dem Testprofil enge Login Hours außerhalb der aktuellen Uhrzeit ein (Login IP Ranges leer lassen), teste die Anmeldung im Inkognito-Fenster, dokumentiere die Sperre und setze die Login Hours wieder zurück.",
+      "Schritt 2 – Nur Login IP Range testen: Lege nun auf demselben Testprofil eine enge Login IP Range fest (ohne restriktive Login Hours), versuche den Login von einer abweichenden IP bzw. prüfe die Sperrmeldung im Login History-Protokoll.",
+      "Entferne die restriktive Login IP Range wieder über dein offenes Administrator-Fenster.",
+      "Prüfe abschließend, dass sich der Testbenutzer nach dem Zurücksetzen beider Einstellungen wieder regulär anmelden kann."
     ],
     "verificationCriteria": [
-      "Die Einschränkungen liegen ausschließlich auf dem geklonten Testprofil, nicht auf deinem aktiven Admin-Profil.",
-      "Die blockierte Anmeldung des Testbenutzers außerhalb der Login Hours bzw. IP Range wurde sauber nachgewiesen.",
-      "Der Testbenutzer kann sich nach dem Zurücksetzen der Einschränkung wieder normal anmelden."
+      "Die Einschränkungen lagen ausschließlich auf dem geklonten Testprofil, nie auf dem aktiven Admin-Profil.",
+      "Login Hours und Login IP Range wurden getrennt nacheinander getestet und eindeutig jeweils als Ursache im Login-Test/Protokoll bestätigt.",
+      "Der Testbenutzer kann sich nach dem Zurücksetzen wieder normal anmelden."
     ],
     "hint": "Ändere Login IP Ranges oder restriktive Login Hours nie auf dem Profil deines eigenen aktiven Admins, sonst sperrst du dich sofort aus. Ein separater Testbenutzer mit eigenem Profil plus eine offene Admin-Sitzung schützt zuverlässig vor Aussperrung.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.login_hours.htm&type=5"
+      ]
     }
   },
   {
@@ -340,21 +358,21 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Security Health Check analysieren und Baseline-Einstellungen vergleichen",
-    "instructions": "Führe im Setup unter Security > Health Check einen Scan deiner Org durch und notiere den Gesamt-Score sowie die Einstufung der einzelnen Sicherheitskategorien. Falls deine Übungsorg zwei oder mehr Abweichungen zeigt, verbessere eine Einstellung und miss erneut; falls deine Org bereits weitgehend konform ist, werte alternativ den Vergleich zwischen Salesforce Baseline Standard und den bestehenden High-Risk- oder Medium-Risk-Einstellungen aus und dokumentiere, welche Password Policies den Score direkt beeinflussen.",
+    "instructions": "Führe im Setup unter Security > Health Check einen Scan deiner Org durch und notiere den Gesamt-Score sowie die Einstufung der vier Risikokategorien aus dem Salesforce Baseline Standard (High-Risk, Medium-Risk, Low-Risk und Informational). Entscheide je nach Ausgangslage deiner Übungsorg: Bestehen Abweichungen vom Baseline Standard, verbessere gezielt eine sichere Einstellung (z. B. Session Timeout oder Password Policies) und miss den Score erneut; ist deine Org bereits weitgehend konform, vergleiche bestehende High-Risk-, Medium-Risk- und Low-Risk-Einstellungen direkt mit den empfohlenen Standardwerten.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 25,
     "source": "Salesforce Help (xcloud.security_health_check.htm) zu Security Health Check, geprüft am 2026-12-23",
     "topicKey": "security-health-check",
     "steps": [
-      "Öffne Setup > Health Check und notiere deinen aktuellen Prozent-Score sowie die Risikokategorien (Critical, High Risk, Medium Risk, Low Risk, Informational).",
+      "Öffne Setup > Health Check und notiere deinen aktuellen Prozent-Score sowie konkrete Einstellungen in den vier Kategorien der Quelle (High-Risk, Medium-Risk, Low-Risk und Informational Security Settings).",
       "Prüfe die Liste der Abweichungen gegenüber dem Salesforce Baseline Standard.",
-      "Fall A (mindestens 1 Abweichung vorhanden): Öffne eine sichere Test-Einstellung wie Session Timeout oder Password Policies über den Edit-Link, verschärfe den Wert und lade Health Check neu, um die Score-Änderung abzulesen (danach bei Bedarf wieder auf Übungswert zurückstellen).",
-      "Fall B (Org bereits zu 95–100 % konform ohne zwei Abweichungen): Vergleiche mindestens drei Einstellungen aus High Risk / Medium Risk / Informational direkt mit den empfohlenen Standardwerten und notiere ihre Auswirkung auf den Score.",
-      "Teste optional die Funktion Import Baseline / Switch Baseline (Standard vs. benutzerdefinierte Baseline), um zu sehen, wie sich Bewertungsmaßstäbe ändern."
+      "Wenn Abweichungen vorhanden sind (Änderungspfad): Bearbeite eine sichere Einstellung wie Session Timeout oder Password Policies über den Edit-Link, lade Health Check neu und dokumentiere den neuen Score (bei Bedarf danach zurücksetzen).",
+      "Wenn die Org bereits fast oder ganz konform ist (Vergleichspfad): Vergleiche mindestens drei Einstellungen aus High-Risk, Medium-Risk und Low-Risk direkt mit ihren empfohlenen Standardwerten und notiere ihre Bedeutung.",
+      "Prüfe optional über das Baseline-Menü (Export/Import Baseline), wie eigene Baselines die Bewertung steuern."
     ],
     "verificationCriteria": [
-      "Der aktuelle Health-Check-Score und konkrete Einstellungen aus den Risikogruppen sind erfasst.",
-      "Entweder wurde eine sichere Abweichung behoben und die Score-Steigerung nachgewiesen, oder bei einer bereits konformen Org wurden mindestens drei Baseline-Einstellungen fachlich ausgewertet."
+      "Gesamt-Score und konkrete Einstellungen aus High-Risk, Medium-Risk, Low-Risk und Informational wurden erfasst.",
+      "Je nach Zustand der Test-Org wurde entweder eine Abweichung behoben und erneut gemessen oder ein Vergleich von mindestens drei Einstellungen mit dem Salesforce Baseline Standard dokumentiert."
     ],
     "hint": "In frischen Trailhead Playgrounds oder Developer-Orgs ist die Baseline oft schon fast vollständig erfüllt, sodass nicht zwingend zwei Abweichungen existieren. Der alternative Auswertungsweg über High/Medium-Risk-Einstellungen und Baseline-Vergleich liefert denselben Lerneffekt.",
     "evidence": {
@@ -444,7 +462,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_creating.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_chatter/lex_implementation_chatter_feed_tracking"
+      ]
     }
   },
   {
@@ -463,7 +484,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_unavailable_with_joined_reports.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -474,24 +498,24 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Duplikatwarnung mit Action Allow und Alert auf Contact testen",
-    "instructions": "Konfiguriere für das Contact-Objekt eine Matching Rule auf Name und E-Mail sowie eine Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert. Lege anschließend testweise einen zweiten Kontakt mit denselben Kontaktdaten an und bestätige, dass die Duplikatwarnung erscheint und der zweite Datensatz trotzdem gespeichert werden kann.",
+    "instructions": "Prüfe vor dem Anlegen zuerst unter Setup > Duplicate Rules, ob in deinem Playground bereits eine aktive Standard- oder Test-Duplicate-Rule für Contact mit Aktion Block greift (und deaktiviere sie ggf. für die Übung), damit keine fremde Regel das Testergebnis überlagert. Konfiguriere anschließend auf Contact eine Matching Rule auf Name und E-Mail sowie eine eigene Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert, lege einen zweiten Kontakt mit denselben Daten an und bestätige, dass die Warnung erscheint und das Speichern trotzdem klappt.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 25,
     "source": "Salesforce Help (sales.duplicate_rules_create.htm) zu Create or Edit Duplicate Rules, geprüft am 2026-12-23",
     "topicKey": "duplicate-and-matching-rules",
     "steps": [
+      "Vorprüfung: Öffne Setup > Duplicate Rules, filtere auf Contact und prüfe, ob bereits eine aktive Standard- oder Testregel (insbesondere mit Block) eingeschaltet ist; deaktiviere konkurrierende Testregeln vorübergehend.",
       "Prüfe oder erstelle unter Setup > Matching Rules eine aktive Matching Rule für Contact (z. B. Abgleich über First Name, Last Name und Email).",
-      "Erstelle unter Setup > Duplicate Rules eine Duplicate Rule für Contact, wähle unter Action on Create den Wert Allow und aktiviere die Checkbox Alert (und optional Report).",
+      "Erstelle unter Setup > Duplicate Rules deine Duplicate Rule für Contact, wähle unter Action on Create den Wert Allow und aktiviere die Checkbox Alert (sowie optional Report).",
       "Verknüpfe deine Matching Rule im Abschnitt Matching Rules, speichere und aktiviere die Duplicate Rule.",
-      "Lege einen ersten Test-Kontakt (z. B. Max Beispiel, max.beispiel@example.com) an.",
-      "Lege einen zweiten Kontakt mit demselben Namen und derselben E-Mail-Adresse an, lies die Duplikatwarnung ab und klicke erneut auf Save, um zu prüfen, dass das Speichern trotz Warnung gelingt."
+      "Lege nacheinander zwei Test-Kontakte mit demselben Namen und derselben E-Mail an, prüfe das Duplikat-Banner und speichere den zweiten Kontakt trotz Warnung."
     ],
     "verificationCriteria": [
       "Die Duplicate Rule ist aktiv und steht auf Action = Allow mit aktivem Alert.",
       "Beim Anlegen des zweiten Kontakts zeigt Salesforce das Duplikat-Banner an.",
       "Nach Bestätigung lässt sich der zweite Kontakt trotz Warnung speichern."
     ],
-    "hint": "In Salesforce gibt es zwei Hauptaktionen: Allow (mit optionalem Alert und Report) und Block. Nur Allow mit aktivem Alert zeigt eine Warnung an und lässt dennoch das Speichern nach Bestätigung zu.",
+    "hint": "Wenn bereits eine Standard-Contact-Duplicate-Rule mit Block aktiv ist, greift diese je nach Reihenfolge vor deiner neuen Regel. Prüfe daher Setup > Duplicate Rules vorab und halte für diesen Test nur deine Allow+Alert-Regel aktiv.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
@@ -510,7 +534,7 @@
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (platform.flow_test_debug.htm und platform.flow_concepts_trigger_schedule.htm) zu Flow Builder Debugger und Schedule-Triggered Flows, geprüft am 2026-12-23",
-    "topicKey": "schedule-triggered-flow-debug-and-fault",
+    "topicKey": "schedule-triggered-flow",
     "steps": [
       "Erstelle in Setup > Flows einen Schedule-Triggered Flow für das Objekt Opportunity (Start-Bedingung: IsClosed = false und passendes Close Date; täglicher Zeitplan).",
       "Füge ein Update Records-Element für den aktuellen $Record hinzu und ergänze über das Element-Menü Add Fault Path eine Send Email Action.",
@@ -527,7 +551,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_test_debug.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -559,7 +586,11 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
       "edition": "Lightning Experience, Agentforce",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_test_prep.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics_routing.htm&language=en_US&type=5"
+      ]
     }
   },
   {
