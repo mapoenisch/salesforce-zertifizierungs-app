@@ -2395,7 +2395,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'clicks a single stage bar' und 'filtered to just that clicked stage' verweisen direkt auf die Komponenteneinstellung 'Drill Down to: Filtered Source Report'."
+      "'clicks a single stage bar' und 'filtered to just that clicked stage' verweisen direkt auf die Komponenteneinstellung Drill Down to Filtered Source Report."
     ],
     "germanExplanation": "Über die Einstellung „Drill Down to: Filtered Source Report“ auf der Dashboard-Komponente führt ein Klick auf eine Gruppe, einen X-Achsen-Wert oder einen Legendeneintrag direkt zum entsprechend gefilterten Quellbericht (nicht verfügbar für Gauges, Metrics oder Tables; Bild- und Rich-Text-Widgets besitzen keinen Quellbericht).",
     "source": "Eigene Formulierung; Salesforce Help: Choose Where Users Go When Clicking a Dashboard Component (analytics.faq_dashboards_how_control_where_users_go.htm)",
@@ -2657,7 +2657,7 @@
         "id": "c",
         "text": "Summary report",
         "correct": false,
-        "explanation": "Gruppiert nur entlang einer Dimension."
+        "explanation": "Gruppiert nach Zeilen, auch mehrstufig, aber nicht zusätzlich nach Spalten."
       },
       {
         "id": "d",
@@ -7539,7 +7539,7 @@
         "id": "a",
         "text": "The Home page",
         "correct": true,
-        "explanation": "Die Home Page ist die personalisierte Startseite mit Aufgaben, wichtigen Datensätzen und Assistenten-Widgets."
+        "explanation": "Die Home Page in Lightning Experience bündelt Vertriebsprioritäten und den Assistant als Aufgabenliste."
       },
       {
         "id": "d",
@@ -7549,7 +7549,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'land on a page... tailored to them' beschreibt die personalisierte Home Page."
+      "'quarterly sales performance' und 'Assistant listing things to do' beschreiben die Lightning-Home-Page."
     ],
     "germanExplanation": "Die Home Page in Lightning Experience bündelt Vertriebsprioritäten wie die Quartalsleistung und den Assistant als Aufgabenliste.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
@@ -7641,8 +7641,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
-      "'without any special admin permissions... on their own' schließt Setup-Änderungen wie neue Felder oder organisationsweite Freigaben aus."
+      "'Which two' markiert eine Multiple-Select-Frage.",
+      "'without contacting an administrator' schließt Setup-Änderungen wie neue Felder oder organisationsweite Freigaben aus."
     ],
     "germanExplanation": "Die Anzeigesprache änderst du selbst in den Personal Settings. Eigene List Views lassen sich ebenfalls ohne Adminrolle anlegen, sofern das Profil oder ein Permission Set die Berechtigung ‚Create and Customize List Views‘ enthält.",
     "source": "Eigene Formulierung; Salesforce Help: How to Edit List Views When List View Controls Are Grayed Out (000393179)",
@@ -8528,7 +8528,7 @@
       "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_components_edit_lex.htm&language=en_US&type=5"
       ]
     },
     "topicKey": "dashboard-widgets"
@@ -8567,13 +8567,13 @@
         "id": "a",
         "text": "Summary report",
         "correct": true,
-        "explanation": "Summary Reports gruppieren Datensätze entlang einer Dimension und zeigen Zwischensummen je Gruppe."
+        "explanation": "Summary Reports gruppieren Datensätze nach Zeilen, auch mehrstufig, und zeigen Zwischensummen je Gruppe."
       }
     ],
     "signalWordAnalysis": [
       "'grouped by Sales Rep, with a subtotal... under each rep's name' ist das Summary-Report-Signal."
     ],
-    "germanExplanation": "Summary Reports gruppieren Datensätze entlang einer Dimension und zeigen Zwischensummen je Gruppe.",
+    "germanExplanation": "Summary Reports gruppieren Datensätze nach Zeilen, auch mehrstufig, und zeigen Zwischensummen je Gruppe.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
@@ -11404,7 +11404,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"unified single source of truth\" und \"across sales, service, marketing\". Distraktoren: Lightning Object Creator dient nur dem Tabellenimport, Salesforce Connect bindet externe OData-Quellen ein, AgentExchange (früher AppExchange) Private Listing verteilt interne Pakete."
+      "Signalbegriffe: 'unified single source of truth' und 'across sales, customer service, and marketing'. Distraktoren: Lightning Object Creator dient nur dem Tabellenimport, Salesforce Connect bindet externe OData-Quellen ein, AgentExchange (formerly AppExchange) vermittelt Apps von Partnern."
     ],
     "germanExplanation": "Salesforce Customer 360 ist das integrierte Plattformkonzept, das Kundendaten aus Vertrieb (Agentforce Sales, früher Sales Cloud), Service (Agentforce Service, früher Service Cloud), Marketing und weiteren Clouds verknüpft, um eine ganzheitliche 360-Grad-Kundensicht zu gewährleisten.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Learn Customer 360 Basics & Platform Fundamentals."
@@ -11590,7 +11590,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"major release cycle each year\", \"test in advance\". Distraktoren: Salesforce ist Cloud-SaaS und bietet genau drei planbare Haupt-Releases (Spring, Summer, Winter) mit Sandbox Preview, keine lokalen Installationen."
+      "Signalbegriffe: 'major release cycle each year' und 'test new features in advance'. Distraktoren: Salesforce ist Cloud-SaaS und bietet drei planbare Haupt-Releases (Spring, Summer, Winter) mit Sandbox Preview, keine lokalen Installationen."
     ],
     "germanExplanation": "Salesforce stellt dreimal jährlich kostenlose, automatische Major Releases bereit (Spring, Summer, Winter). Über das Sandbox Preview-Fenster können Unternehmen neue Versionen vorab in Sandboxen auf Kompatibilität prüfen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Release Management and Sandbox Preview Instructions."
@@ -11677,7 +11677,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Gesucht sind installierbare Lösungen.",
+      "Signalbegriffe: 'discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)'. Gesucht sind installierbare Lösungen.",
       "Distraktoren: Lizenzen und Sandboxes gehören zur Org selbst und werden nicht als Paket installiert."
     ],
     "germanExplanation": "Salesforce AgentExchange (früher AppExchange) listet sechs zentrale Lösungstypen: Agents, Apps, Bolt Solutions, Components, Consultants und Flow Solutions. Apps und Flow Solutions lassen sich direkt installieren, während Partnerlösungen wie Consultants oder manche Bolt Solutions zusätzlich Begleitung bieten.",
@@ -12105,7 +12105,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"requirements must an ISV partner fulfill\", \"publicly distributed on AgentExchange (formerly AppExchange)\".",
+      "Signalbegriffe: 'requirements must an ISV partner fulfill' und 'publicly distributed on the Salesforce AgentExchange (formerly AppExchange)'.",
       "Distraktoren: Weder eine Zertifizierung der Kunden noch offener Quellcode ist Voraussetzung."
     ],
     "germanExplanation": "Alle im AgentExchange (früher AppExchange) öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
@@ -12194,8 +12194,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"strictly requires social collaboration, Chatter feed access, and file sharing\", \"without consuming standard CRM license\". Distraktoren: Platform-Lizenzen kosten mehr und sind für Custom Objects gedacht",
-      "Community-Lizenzen sind für externe Partner/Kunden."
+      "Signalbegriffe: 'strictly requires social collaboration, Chatter feed access, and file sharing' und 'without consuming a standard CRM license'. Distraktoren: Platform-Lizenzen kosten mehr und sind für Custom Objects gedacht."
     ],
     "germanExplanation": "Die Chatter Free-Lizenz ist kostenlos für interne Mitarbeiter verfügbar. Sie erlaubt die Teilnahme an Chatter-Diskussionen, Gruppen und Dateifreigaben, blockiert aber jeglichen Zugriff auf CRM- und Custom Objects.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter User Licenses Overview."
@@ -12375,9 +12374,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "list view",
-      "by default",
-      "only for rep"
+      "'list view' und 'by default' beschreiben die Standardansicht.",
+      "'without changing what teammates see' grenzt die Änderung auf die eigene Ansicht ein."
     ],
     "germanExplanation": "Die gewünschte Liste wird ausgewählt und für den eigenen Gebrauch angeheftet.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
@@ -12869,9 +12867,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"locate Setup navigation menu\", \"filter and jump directly to administrative menu links\". Distraktoren: Global Search sucht Geschäftsdatensätze",
-      "App Launcher sucht Apps/Tabs",
-      "Schema Builder visualisiert Objekte."
+      "Signalbegriffe: 'Setup navigation menu' und 'filter and jump directly to administrative menu links'. Distraktoren: Global Search sucht Geschäftsdatensätze, App Launcher sucht Apps/Tabs, Schema Builder visualisiert Objekte."
     ],
     "germanExplanation": "Das 'Quick Find'-Suchfeld im linken Navigationsbaum des Setup-Bereichs filtert alle administrativen Menüeinträge (z. B. Users, Profiles, Session Settings, Object Manager) während des Tippens in Sekundenschnelle.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Find What You Need in Setup with Quick Find.",
@@ -13195,8 +13191,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"values of one picklist field to be dynamically filtered based on selection in preceding field\". Distraktoren: Global Value Sets teilen Werte über Objekte hinweg",
-      "Restricted Picklists verhindern nicht definierte Werte über die API."
+      "Signalbegriffe: 'values of one picklist field to be dynamically filtered based on the selection in a preceding field'. Distraktoren: Global Value Sets teilen Werte über Objekte hinweg, Restricted Picklists verhindern nicht definierte Werte über die API."
     ],
     "germanExplanation": "Bei abhängigen Auswahllisten (Dependent Picklists) steuert ein übergeordnetes Steuerungsfeld (Controlling Field: z. B. Country oder eine Checkbox), welche Optionen im abhängigen Feld (Dependent Picklist: z. B. State) zur Auswahl stehen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Dependent Picklists."
@@ -13239,8 +13234,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "fixed list",
-      "whole number"
+      "'fixed approved list' beschreibt die Picklist.",
+      "'whole-number quantity' beschreibt das Zahlenfeld."
     ],
     "germanExplanation": "Eine Auswahl beschränkt Gründe auf einheitliche Werte. Ein Zahlenfeld mit null Dezimalstellen erfasst Stückzahlen.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
@@ -13384,8 +13379,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales manager notices that API integrations are inserting invalid picklist values like 'Prospecting_v2' into the Lead Stage field. Which setting on a custom picklist field prevents users and API integrations from inserting values that are not explicitly defined in the picklist value list?",
-    "questionTextDe": "Ein Sales Manager stellt fest, dass API-Integrationen ungültige Auswahllistenwerte wie „Prospecting_v2“ in das Feld Lead Stage schreiben. Welche Einstellung bei einem benutzerdefinierten Auswahllistenfeld verhindert, dass Benutzer und API-Integrationen Werte einfügen, die nicht explizit in der Werteliste definiert sind?",
+    "questionText": "A sales manager notices that API integrations are inserting invalid picklist values like 'Prospecting_v2' into a custom picklist field on Lead. Which setting on a custom picklist field prevents users and API integrations from inserting values that are not explicitly defined in the picklist value list?",
+    "questionTextDe": "Ein Sales Manager stellt fest, dass API-Integrationen ungültige Auswahllistenwerte wie „Prospecting_v2“ in ein benutzerdefiniertes Auswahllistenfeld am Lead-Objekt schreiben. Welche Einstellung bei einem benutzerdefinierten Auswahllistenfeld verhindert, dass Benutzer und API-Integrationen Werte einfügen, die nicht explizit in der Werteliste definiert sind?",
     "type": "single-choice",
     "options": [
       {
@@ -13546,9 +13541,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"broken down by Stage along vertical rows and Close Month across horizontal columns\", \"group data simultaneously by rows and by columns\". Distraktoren: Tabular hat keine Gruppierung",
-      "Summary gruppiert nur Zeilen",
-      "Joined kombiniert verschiedene Report-Typen."
+      "Signalbegriffe: 'broken down by Stage along the vertical rows and by Close Month across horizontal column headers', 'group data simultaneously by rows and by columns'. Distraktoren: Tabular hat keine Gruppierung, Summary gruppiert nur Zeilen, Joined kombiniert verschiedene Report-Typen."
     ],
     "germanExplanation": "Ein Matrixbericht (Matrix Report) entsteht in Lightning, sobald mindestens eine Gruppierung nach Zeilen und mindestens eine Gruppierung nach Spalten vorgenommen wird, wodurch eine zweidimensionale Kreuztabelle entsteht.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Format Reports: Tabular, Summary, Matrix, and Joined.",
@@ -13597,9 +13590,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "own",
-      "even when others visible",
-      "subtotal"
+      "'only the opportunities they own' verweist auf den Report-Umfang.",
+      "'subtotal by Stage' verlangt eine Gruppierung nach Stage."
     ],
     "germanExplanation": "Der Umfang beschränkt den Bericht auf eigene Opportunities. Die Gruppierung erzeugt Zwischensummen.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
@@ -13613,7 +13605,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A report must capture a past calendar quarter for a one-time audit. It must not shift next quarter. Which Close Date filter should the rep use?",
-    "questionTextDe": "Ein Bericht für eine einmalige Prüfung darf seinen Zeitraum beim nächsten Quartalswechsel nicht ändern. Welcher Filter passt?",
+    "questionTextDe": "Ein Bericht muss ein vergangenes Kalenderquartal für eine einmalige Prüfung abbilden. Er darf sich im nächsten Quartal nicht verschieben. Welchen Close-Date-Filter sollte der Vertriebsmitarbeiter verwenden?",
     "type": "single-choice",
     "options": [
       {
@@ -13691,8 +13683,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "regions",
-      "without editing reports"
+      "'switch regions' und 'without editing its source reports' beschreiben Dashboard-Filter."
     ],
     "germanExplanation": "Dashboard-Filter ändern die Sicht auf die Daten passender Komponenten, nicht die Quellberichte selbst.",
     "source": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_dashboards_limits.htm&type=5",
@@ -13749,8 +13740,8 @@
     "germanExplanation": "Die Metric-Komponente (Metrik-Kachel) ist darauf spezialisiert, einen einzelnen aggregierten numerischen Wert (wie Gesamtsumme oder Datensatzanzahl) groß und übersichtlich als Headline-KPI darzustellen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Select the Right Dashboard Component.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic; Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_components_edit_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "dashboard-widgets"
@@ -13793,9 +13784,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"email copy delivered automatically every Monday\", \"recurring email updates\". Distraktoren: Manueller Export ist nicht automatisiert",
-      "Cron Trigger ist Entwicklertool",
-      "Workflow Field Update ändert Felder."
+      "Signalbegriffe: 'delivered to their inbox automatically every Monday', 'recurring email updates'. Distraktoren: Manueller Export ist nicht automatisiert, Cron Trigger ist ein Entwicklertool, Workflow Field Update ändert Felder."
     ],
     "germanExplanation": "Über die Schaltfläche 'Subscribe' (Abonnieren) in Berichten können Benutzer einen individuellen Zeitplan (täglich, wöchentlich, monatlich zu fester Uhrzeit) sowie Schwellenwert-Bedingungen für den E-Mail-Versand festlegen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Subscribe to Reports in Lightning Experience.",
@@ -13844,8 +13833,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "run without editing",
-      "control sharing"
+      "'run reports without editing them' verlangt Viewer.",
+      "'control folder sharing' verlangt Manager."
     ],
     "germanExplanation": "Viewer ist für Konsumenten vorgesehen. Manager umfasst die Verwaltung der Ordnerfreigabe.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
@@ -14411,7 +14400,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'past' und 'upcoming' in einer Reihenfolge deuten auf eine Zeitleiste hin."
+      "'past emails' und 'upcoming tasks' zusammen 'in one place' deuten auf eine Zeitleiste hin."
     ],
     "germanExplanation": "Die Aktivitätszeitleiste auf dem Datensatz zeigt vergangene, aktuelle und künftige Aktivitäten übersichtlich an.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
@@ -15198,7 +15187,7 @@
     ],
     "signalWordAnalysis": [
       "'do not own' betrifft Datensätze anderer Personen.",
-      "'can give access' fragt nach einer Erweiterung des Zugriffs."
+      "'can give users access' fragt nach einer Erweiterung des Zugriffs."
     ],
     "germanExplanation": "Bei privater Grundeinstellung öffnen Rollenhierarchie und Freigaberegeln den Zugriff gezielt.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
@@ -15418,8 +15407,8 @@
     "germanExplanation": "Der Berichtstyp wird zuerst gewählt. Für Accounts mit ihren Contacts braucht es einen Typ, der beide Objekte enthält.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_selecting_a_report_type.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_build_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "report-types"
@@ -15840,7 +15829,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'point-and-click' und 'before it writes Apex' beschreiben das Prinzip 'clicks, not code'."
+      "'point-and-click' und 'before it writes Apex' beschreiben das Prinzip Clicks, not Code."
     ],
     "germanExplanation": "Deklarative Anpassungen sind meist schneller erstellt und leichter zu pflegen als eigener Code.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem"
@@ -16271,9 +16260,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'compact links' und 'number of related records' beschreiben die Quick Links."
+      "'compact links' und 'related lists' beschreiben die Related List Quick Links."
     ],
-    "germanExplanation": "Related List Quick Links stehen meist oben auf der Seite und führen direkt zu Contacts, Cases und anderen verwandten Listen.",
+    "germanExplanation": "Related List Quick Links führen direkt zu Contacts, Cases und anderen verwandten Listen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Standard Lightning Page Components.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customizing_related_lists.htm&language=en_US&type=5",
