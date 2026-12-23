@@ -19909,7 +19909,7 @@
         "id": "c",
         "text": "Which yearly version catalog users selected locally",
         "correct": false,
-        "explanation": "Alle Kunden laufen auf derselben aktuellen Plattformversion; Nutzer wählen keinen Versionsstand aus einem Katalog."
+        "explanation": "Salesforce spielt saisonale Releases je Instanz automatisch ein. Die Nutzer wählen keine Version aus einem Katalog."
       },
       {
         "id": "d",
@@ -21592,39 +21592,39 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales rep has qualified a Lead and found the existing Account and Contact, but there is no active deal. Can the rep convert the Lead without adding an Opportunity?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter hat einen Lead qualifiziert und den vorhandenen Account und Contact gefunden. Es gibt noch keinen konkreten Deal. Kann er den Lead konvertieren, ohne eine Opportunity hinzuzufügen?",
+    "questionText": "A sales rep has qualified a Lead and found the existing Account and Contact, but there is no active deal yet. Which conversion setup fits this situation?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter hat einen Lead qualifiziert und den vorhandenen Account und Contact gefunden. Es gibt aber noch keinen konkreten Deal. Welche Einstellung bei der Konvertierung passt zu dieser Situation?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "No. Converting a Lead always requires creating a new Opportunity record.",
+        "text": "Select the existing Account and Contact and create an Opportunity",
         "correct": false,
-        "explanation": "Eine Opportunity ist bei der Lead-Konvertierung optional; wenn es keinen aktiven Deal gibt, kannst du sie weglassen."
+        "explanation": "Eine Opportunity steht für einen konkreten Deal. Den gibt es hier noch nicht, und bei der Konvertierung ist sie optional."
       },
       {
         "id": "b",
-        "text": "No. Lead conversion always creates a new Account instead of reusing one.",
+        "text": "Create a new Account and a new Contact and skip the Opportunity",
         "correct": false,
-        "explanation": "Beim Konvertieren kannst du einen vorhandenen Account auswählen und musst keinen neuen Account anlegen."
+        "explanation": "Account und Contact sind schon vorhanden. Neue Datensätze wären Dubletten."
       },
       {
         "id": "c",
-        "text": "Yes. Use the existing Account and Contact and skip the Opportunity.",
+        "text": "Select the existing Account and Contact and skip the Opportunity",
         "correct": true,
         "explanation": "Du kannst einen vorhandenen Account und Contact auswählen. Eine Opportunity ist optional."
       },
       {
         "id": "d",
-        "text": "No. The existing Contact must be deleted before converting the Lead.",
+        "text": "Create a new Account for the Contact and create an Opportunity",
         "correct": false,
-        "explanation": "Den vorhandenen Contact musst du nicht löschen; du ordnest den konvertierten Lead direkt diesem Contact zu."
+        "explanation": "Der passende Account ist schon vorhanden, und ohne konkreten Deal brauchst du keine Opportunity."
       }
     ],
     "signalWordAnalysis": [
-      "'no active deal' und 'without adding an Opportunity' verweisen darauf, dass bei der Lead-Konvertierung eine Opportunity optional ist."
+      "'existing Account and Contact' spricht gegen neue Datensätze, 'no active deal yet' gegen eine Opportunity."
     ],
-    "germanExplanation": "Du kannst einen vorhandenen Account und Contact auswählen. Eine Opportunity ist optional.",
+    "germanExplanation": "Beim Konvertieren kannst du einen vorhandenen Account und Contact auswählen, statt neue anzulegen. Eine Opportunity ist optional und passt erst, wenn es einen konkreten Deal gibt.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Leads FAQs (faq_leads.htm) & Convert Qualified Leads (sales.leads_convert.htm).",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=faq_leads.htm&language=en_US&type=5",
@@ -22167,7 +22167,7 @@
         "id": "c",
         "text": "Chart widgets pull records directly without reports",
         "correct": false,
-        "explanation": "Diagramm-Widgets beziehen ihre Daten in Salesforce aus zugrunde liegenden Quellberichten; ohne Quellbericht funktionieren nur Text- und Bild-Widgets."
+        "explanation": "Die beiden Standard-Diagramm-Widgets beziehen ihre Daten jeweils aus einem Quellbericht."
       },
       {
         "id": "d",
@@ -22294,8 +22294,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manager runs a shared Opportunity report and wants to change an existing unlocked field filter for this view. What can the manager do on the report run page?",
-    "questionTextDe": "Ein Manager führt einen freigegebenen Opportunity-Bericht aus und möchte für diese Ansicht einen vorhandenen, ungesperrten Feldfilter ändern. Was kann der Manager auf der Berichtsseite tun?",
+    "questionText": "In Lightning Experience, a manager runs a shared Opportunities report. It already has an unlocked Amount filter that the manager wants to change for this view. What can the manager do on the report run page?",
+    "questionTextDe": "Ein Manager führt in Lightning Experience einen freigegebenen Opportunity-Bericht aus. Der Bericht hat bereits einen ungesperrten Filter für Amount, den der Manager für diese Ansicht ändern möchte. Was kann er in der Laufansicht tun?",
     "type": "single-choice",
     "options": [
       {
@@ -22314,7 +22314,7 @@
         "id": "c",
         "text": "Edit the filter in the Filters pane, then apply the change",
         "correct": true,
-        "explanation": "Mit Run Reports kannst du einen vorhandenen, ungesperrten Feldfilter im Filterbereich der Laufansicht ändern. Für einen neuen Filter öffnest du den Report Builder."
+        "explanation": "In Lightning Experience kannst du mit Run Reports einen vorhandenen, ungesperrten Feldfilter im Filterbereich der Laufansicht ändern. Für einen neuen Filter öffnest du den Report Builder."
       },
       {
         "id": "d",
@@ -22324,9 +22324,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'existing unlocked field filter' und 'report run page' verweisen auf das Bearbeiten im Filterbereich (Filters pane) beim Ausführen des Berichts."
+      "'In Lightning Experience', 'already has an unlocked Amount filter' und 'report run page' verweisen auf das Bearbeiten im Filterbereich (Filters pane) beim Ausführen des Berichts."
     ],
-    "germanExplanation": "Mit Run Reports kannst du einen vorhandenen, ungesperrten Feldfilter im Filterbereich der Laufansicht ändern. Für einen neuen Filter öffnest du den Report Builder.",
+    "germanExplanation": "In Lightning Experience kannst du mit Run Reports einen vorhandenen, ungesperrten Feldfilter im Filterbereich der Laufansicht ändern. Für einen neuen Filter öffnest du den Report Builder. In Salesforce Classic filterst du den Bericht dagegen im Report Builder.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Filter Reports by Values (sf.reports_builder_filtering.htm).",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.reports_builder_filtering.htm&language=en_US&type=5",
