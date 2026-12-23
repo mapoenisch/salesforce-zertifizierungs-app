@@ -17,9 +17,6 @@ const pools = {
   }))
 };
 
-// Umbau: Eintrag entfernen, sobald Task C3 die Definitionen angeglichen hat.
-const OPEN = { Definitionen: "Antwortlängen werden in Task C3 angeglichen" };
-
 // Erwartete Trefferquote, wenn man immer die längste bzw. kürzeste Option wählt.
 function hitRate(items, pick) {
   const sum = items.reduce((acc, q) => {
@@ -33,7 +30,7 @@ function hitRate(items, pick) {
 for (const [name, pool] of Object.entries(pools)) {
   for (const certification of ["foundations", "administrator"]) {
     const items = pool.filter((q) => q.certification === certification && q.options.filter((o) => o.correct).length === 1);
-    test(`${name} ${certification}: Antwortlänge verrät die Lösung nicht`, { todo: OPEN[name] }, () => {
+    test(`${name} ${certification}: Antwortlänge verrät die Lösung nicht`, () => {
       for (const [label, pick] of [["längste", Math.max], ["kürzeste", Math.min]]) {
         const rate = hitRate(items, pick);
         assert.ok(rate <= 0.35, `„${label} Option wählen“ trifft ${Math.round(rate * 100)} %`);

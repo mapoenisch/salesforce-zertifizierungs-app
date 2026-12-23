@@ -9,12 +9,10 @@ const domains = load("exam-domains.json").filter((d) => d.certification === "fou
 const added = questions.filter((q) => /^fnd-new-\d+$/.test(q.id) && Number(q.id.slice(8)) >= 66);
 
 test("Foundations-Fragen folgen der offiziellen Themengewichtung", () => {
-  // Umbau: in Task 10 wieder anheben (> 200)
-  assert.ok(questions.length >= 190, `Nur ${questions.length} Foundations-Fragen`);
+  assert.ok(questions.length > 200, `Nur ${questions.length} Foundations-Fragen`);
   for (const { id, weightPercent } of domains) {
     const share = questions.filter((q) => q.examDomainId === id).length / questions.length * 100;
-    // Umbau: in Task 10 wieder auf 1 Prozentpunkt senken
-    assert.ok(Math.abs(share - weightPercent) <= 2, `${id}: ${share.toFixed(1)} % statt ${weightPercent} %`);
+    assert.ok(Math.abs(share - weightPercent) <= 1, `${id}: ${share.toFixed(1)} % statt ${weightPercent} %`);
   }
 });
 

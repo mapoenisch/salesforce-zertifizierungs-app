@@ -39,7 +39,7 @@ Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet
 
 | | Foundations | Administrator | Gesamt |
 |---|---:|---:|---:|
-| Fragen | 200 | 184 | 384 |
+| Fragen | 260 | 184 | 444 |
 | Fachbegriffe | 84 | 156 | 240 |
 | Definitions-Aufgaben | 42 | 68 | 110 |
 | Lesetexte | 39 | 68 | 107 |
@@ -115,7 +115,7 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 | `docs/recherche_kontext/` | Recherche und Quellen |
 | `docs/` | Bilder und Recherche |
 
-**Logiktests** (49 Tests, Node.js 22 oder neuer, keine Installation nötig):
+**Logiktests** (Node.js 22 oder neuer, keine Installation nötig):
 
 ```bash
 npm test
