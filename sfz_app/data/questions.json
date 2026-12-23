@@ -20013,7 +20013,7 @@
       },
       {
         "id": "d",
-        "text": "Connect separate software systems so they can exchange data automatically",
+        "text": "Connect separate software systems so they can share information",
         "correct": true,
         "explanation": "Die API verbindet getrennte Softwaresysteme miteinander, sodass sie automatisch Daten austauschen können."
       }
@@ -21127,7 +21127,7 @@
     "signalWordAnalysis": [
       "'reopen a record they worked with recently' verweist auf 'The Recent Records component on the Lightning Home page'."
     ],
-    "germanExplanation": "Auf der Home-Seite zeigt das Recent Records component die zuletzt verwendeten Datensätze. Ein Klick auf den Eintrag öffnet den Datensatz wieder.",
+    "germanExplanation": "Auf der Home-Seite zeigt die Komponente „Recent Records“ die zuletzt verwendeten Datensätze. Ein Klick auf den Eintrag öffnet den Datensatz wieder.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Open Items You've Recently Viewed.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
