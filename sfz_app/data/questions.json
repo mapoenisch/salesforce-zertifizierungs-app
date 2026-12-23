@@ -1031,7 +1031,10 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro"
+      ]
     }
   },
   {
@@ -6975,7 +6978,10 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro"
+      ]
     }
   },
   {
@@ -12383,9 +12389,9 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Partner Program Documentation: Consulting vs. ISV Partners.",
     "topicKey": "salesforce-partners",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/the-salesforce-ecosystem-quick-look/discover-the-salesforce-ecosystem",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/consultants-on-appexchange/get-started-with-consultants-on-appexchange",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/sf_partner_community/sf_partner_community_manage"
+        "https://trailhead.salesforce.com/content/learn/modules/the-salesforce-ecosystem-quick-look/discover-the-salesforce-ecosystem"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
@@ -14473,7 +14479,10 @@
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
     "topicKey": "salesforce-products",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/api-design-with-mulesoft/discover-application-networks-1",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/anypoint-platform-basics/get-to-know-anypoint-platform",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/application-networks-and-api-led-connectivity-in-mulesoft/discover-application-networks"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     }
@@ -14817,9 +14826,10 @@
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
     "topicKey": "salesforce-roles",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/career-path",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_adding_users-hoc",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_welcome"
+        "https://trailhead.salesforce.com/career-path",
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
@@ -14865,7 +14875,7 @@
     "signalWordAnalysis": [
       "'separate spreadsheets' beschreibt das Problem: verteilte Daten."
     ],
-    "germanExplanation": "Ein CRM sammelt Kundendaten und Kontakte an einem Ort. Absolute Aussagen wie 'no longer any' oder 'every' sind hier falsch.",
+    "germanExplanation": "Ein CRM sammelt Kundendaten und Kontakte an einem Ort. Ein CRM ersetzt aber weder die Datenpflege noch das Aktualisieren der Deals.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
     "topicKey": "crm-basics",
     "evidence": {
@@ -16602,10 +16612,7 @@
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
     "topicKey": "crm-basics",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome",
-      "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&type=5"
-      ],
+      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
       "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
       "checkedAt": "2026-12-23"
     }
@@ -16986,7 +16993,7 @@
       },
       {
         "id": "c",
-        "text": "On the Home tab, via Quick Find or Users",
+        "text": "On the Home tab, by opening Users through Quick Find",
         "correct": true,
         "explanation": "Benutzer, Sicherheit und Unternehmenseinstellungen stehen im Menü der Registerkarte „Home“."
       },
