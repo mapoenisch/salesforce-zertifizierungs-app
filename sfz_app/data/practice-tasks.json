@@ -160,7 +160,7 @@
       "Dein Profil/Permission Set besitzt ‚Manage Dynamic Dashboards‘ und das Dynamic Dashboard lässt sich zwischen zwei Benutzern umschalten (sofern die Edition Dynamic Dashboards unterstützt).",
       "Unterschiedliche Sichtbarkeiten zeigen nachvollziehbar unterschiedliche Kennzahlen oder den erwarteten Rollenumfang."
     ],
-    "hint": "Hinweis zu Editionen & Berechtigungen: Dynamic Dashboards stehen ab Enterprise/Unlimited/Developer zur Verfügung und erfordern ‚Manage Dynamic Dashboards‘ (Viewer benötigen zum Umschalten ‚View My Team’s Dashboards‘ oder ‚View All Data‘). CSV-Importe öffnen keine interaktive Alert-Box, sondern zeigen Ergebnisse in den Import-Logs; konkurrierende Standard-Duplicate-Rules auf Contact vorab prüfen und nach dem Test wieder aktivieren.",
+    "hint": "Hinweis zu Editionen & Berechtigungen: Dynamic Dashboards stehen in Enterprise, Performance, Unlimited und Developer Edition zur Verfügung und erfordern 'Manage Dynamic Dashboards' (Viewer benötigen zum Umschalten 'View My Team’s Dashboards' oder 'View All Data'). CSV-Importe öffnen keine interaktive Alert-Box, sondern zeigen Ergebnisse in den Import-Logs; konkurrierende Standard-Duplicate-Rules auf Contact vorab prüfen und nach dem Test wieder aktivieren.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000391118&language=en_US&type=1",
       "furtherUrls": [

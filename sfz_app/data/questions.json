@@ -1556,8 +1556,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "While working on an Opportunity, a user wants quick access to Notes and their recent records without navigating away from the current page. Where should they look?",
-    "questionTextDe": "Beim Arbeiten an einer Opportunity möchte ein Nutzer schnellen Zugriff auf Notizen und seine zuletzt bearbeiteten Datensätze, ohne die aktuelle Seite zu verlassen. Wo sollte er suchen?",
+    "questionText": "While working on an Opportunity in an app whose Utility Bar includes Notes and Recent Items, a user wants quick access to Notes and their recent records without navigating away from the current page. Where should they look?",
+    "questionTextDe": "Beim Arbeiten an einer Opportunity in einer App, deren Utility Bar mit Notes und Recent Items eingerichtet ist, möchte ein Nutzer schnellen Zugriff auf Notizen und seine zuletzt aufgerufenen Datensätze, ohne die aktuelle Seite zu verlassen. Wo sollte er suchen?",
     "type": "single-choice",
     "options": [
       {
@@ -1588,7 +1588,7 @@
     "signalWordAnalysis": [
       "'without navigating away from the current page' verweist auf ein persistentes UI-Element wie die Utility Bar."
     ],
-    "germanExplanation": "Die Utility Bar ist ein fester Footer in Apps, für die sie eingerichtet wurde, und bietet Schnellzugriff auf häufig genutzte Werkzeuge wie Notizen und zuletzt geöffnete Datensätze.",
+    "germanExplanation": "Die Utility Bar ist ein fester Footer in Apps, für die sie eingerichtet wurde, und bietet Schnellzugriff auf häufig genutzte Werkzeuge wie Notes und zuletzt aufgerufene Datensätze (Recent Items).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
@@ -2452,45 +2452,45 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manager clicks a single stage bar inside a stacked vertical column chart on a dashboard and wants to jump straight to the source report filtered to just that clicked stage. What configuration achieves this?",
-    "questionTextDe": "Ein Manager klickt auf einen einzelnen Phasenbalken in einem gestapelten Säulendiagramm auf einem Dashboard und möchte direkt zum Quellbericht springen, gefiltert auf genau diese angeklickte Phase. Welche Konfiguration erreicht dies?",
+    "questionText": "In Lightning Experience, a manager clicks a single Stage segment inside an Opportunity pipeline chart on a dashboard. What happens next?",
+    "questionTextDe": "In Lightning Experience klickt ein Manager auf ein einzelnes Stage-Segment in einem Opportunity-Pipeline-Diagramm auf einem Dashboard. Was passiert als Nächstes?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Sharing the dashboard folder with edit access for every viewer.",
+        "text": "Only the dashboard folder sharing permissions screen opens.",
         "correct": false,
-        "explanation": "Ordner-Bearbeitungsrechte am Dashboard ändern nicht das Klickverhalten einer einzelnen Komponente."
+        "explanation": "Ein Klick auf ein Diagrammsegment führt zum gefilterten Quellbericht, nicht zu den Ordnerfreigaben."
       },
       {
         "id": "c",
-        "text": "Adding a Rich Text widget next to the chart on the dashboard.",
+        "text": "The dashboard switches into edit mode to add a Rich Text widget.",
         "correct": false,
-        "explanation": "Rich-Text- und Bild-Widgets zeigen statische Inhalte ohne Quellbericht und steuern keinen Chart-Drill-down."
+        "explanation": "Das Klicken im Lesemodus startet keinen Bearbeitungsmodus und fügt keine Widgets hinzu."
       },
       {
         "id": "a",
-        "text": "Setting the component's Drill Down to option to Filtered Source Report.",
+        "text": "The source report opens filtered by that Stage as a linked filter.",
         "correct": true,
-        "explanation": "Laut Salesforce Help leitet die Komponenteneinstellung „Drill Down to: Filtered Source Report“ beim Klick auf eine Gruppe, X-Achse oder Legende direkt zum entsprechend gefilterten Quellbericht weiter."
+        "explanation": "In Lightning Experience öffnet ein Klick auf ein Diagrammsegment automatisch den Quellbericht, gefiltert nach dem angeklickten Segment (plus aktive Dashboard-Filter) als temporärer 'linked filter'."
       },
       {
         "id": "d",
-        "text": "Refreshing the dashboard manually right before clicking the chart.",
+        "text": "The chart refreshes without opening any underlying report.",
         "correct": false,
-        "explanation": "Ein Refresh lädt aktuelle Kennzahlen, definiert aber kein Klickziel für den Drill-down."
+        "explanation": "Ein Segment-Klick öffnet den Quellbericht mit 'linked filter', statt nur das Diagramm neu zu laden."
       }
     ],
     "signalWordAnalysis": [
-      "'clicks a single stage bar' und 'filtered to just that clicked stage' verweisen direkt auf die Komponenteneinstellung Drill Down to Filtered Source Report."
+      "'In Lightning Experience, a manager clicks a single Stage segment' beschreibt den direkten Drill-down auf den gefilterten Quellbericht mit 'linked filter'."
     ],
-    "germanExplanation": "Über die Einstellung „Drill Down to: Filtered Source Report“ auf der Dashboard-Komponente führt ein Klick auf eine Gruppe, einen X-Achsen-Wert oder einen Legendeneintrag direkt zum entsprechend gefilterten Quellbericht (nicht verfügbar für Gauges, Metrics oder Tables; Bild- und Rich-Text-Widgets besitzen keinen Quellbericht).",
-    "source": "Eigene Formulierung; Salesforce Help: Choose Where Users Go When Clicking a Dashboard Component (analytics.faq_dashboards_how_control_where_users_go.htm)",
+    "germanExplanation": "In Lightning Experience öffnet ein Klick auf ein Diagrammsegment, einen Achsenwert oder einen Legendeneintrag direkt den gefilterten Quellbericht. Das gewählte Segment (plus aktive Dashboard-Filter) erscheint dort als temporärer 'linked filter'.",
+    "source": "Eigene Formulierung; Salesforce Help: View Filtered Source Reports in Lightning Experience (sf.dashboards_view_filtered_report.htm)",
     "topicKey": "dashboard-drill-down",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.faq_dashboards_how_control_where_users_go.htm&type=5",
-      "edition": "Lightning Experience; Reports and Dashboards",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.dashboards_view_filtered_report.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     }
   },
@@ -7320,8 +7320,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales rep uses the Opportunities tab constantly but has to scroll through several other tabs to reach it every time. What can they do to fix this?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter nutzt den Opportunities-Tab ständig, muss aber jedes Mal durch mehrere andere Tabs scrollen, um ihn zu erreichen. Was kann er tun, um das zu beheben?",
+    "questionText": "A sales rep uses the Opportunities tab constantly in an app where navigation bar personalization is allowed, and wants to reach it faster without switching apps. What can they do to fix this?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter nutzt den Opportunities-Tab ständig in einer App, in der die Personalisierung der Navigationsleiste erlaubt ist, und möchte ihn schneller erreichen, ohne die App zu wechseln. Was kann er tun, um das zu beheben?",
     "type": "single-choice",
     "options": [
       {
@@ -7350,9 +7350,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'scroll through several other tabs' und 'fix this' verweisen auf individuelles Anpassen der Navigation Bar."
+      "'navigation bar personalization is allowed' und 'without switching apps' verweisen auf das Umsortieren der Tabs in der eigenen Navigation Bar."
     ],
-    "germanExplanation": "Nutzer können ihre eigene Navigation Bar personalisieren (Reihenfolge der Tabs), ohne die Org-weite Konfiguration zu ändern.",
+    "germanExplanation": "Sofern die Personalisierung der Navigationsleiste nicht vom Admin deaktiviert wurde, können Nutzer die Reihenfolge der Tabs in ihrer Navigation Bar selbst anpassen, ohne die App zu wechseln.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_tabs_lex.htm&language=en_US&type=5",
@@ -7597,7 +7597,7 @@
     "signalWordAnalysis": [
       "'immediately see... summarized at the very top' beschreibt genau die Funktion des Highlights Panel."
     ],
-    "germanExplanation": "Das Highlights Panel zeigt die wichtigsten Felder eines Datensatzes kompakt am oberen Rand der Detailseite.",
+    "germanExplanation": "Das Compact Layout steuert die wichtigsten Felder im regulären Highlights Panel kompakt am oberen Rand der Detailseite; beim Dynamic Highlights Panel werden sie direkt im Lightning App Builder gepflegt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts",
@@ -8926,8 +8926,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manager wants a report listing Opportunities grouped by Sales Rep, with a subtotal of total Amount shown under each rep's name. Which report format fits this need?",
-    "questionTextDe": "Ein Manager möchte einen Bericht, der Opportunities nach Vertriebsmitarbeiter gruppiert, mit einer Amount-Zwischensumme unter dem Namen jedes Mitarbeiters. Welches Berichtsformat passt zu diesem Bedarf?",
+    "questionText": "A manager wants the simplest standard report format for a single report type that lists Opportunities grouped by Sales Rep, with a subtotal of total Amount shown under each rep's name. Which report format fits this need?",
+    "questionTextDe": "Ein Manager möchte das einfachste Standard-Berichtsformat für einen einzigen Berichtstyp, das Opportunities nach Vertriebsmitarbeiter gruppiert, mit einer Amount-Zwischensumme unter dem Namen jedes Mitarbeiters. Welches Berichtsformat passt zu diesem Bedarf?",
     "type": "single-choice",
     "options": [
       {
@@ -8940,7 +8940,7 @@
         "id": "c",
         "text": "Joined report",
         "correct": false,
-        "explanation": "Kombiniert mehrere Report-Typen, unnötig für eine einfache Gruppierung nach Sales Rep."
+        "explanation": "Joined Reports verbinden mehrere Berichtstypen in bis zu fünf Blöcken; sie können zwar über gemeinsame Felder ebenfalls gruppieren, sind für einen einzelnen Berichtstyp aber unnötig komplex."
       },
       {
         "id": "d",
@@ -8956,13 +8956,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'grouped by Sales Rep, with a subtotal... under each rep's name' ist das Summary-Report-Signal."
+      "'simplest standard report format for a single report type' und 'grouped by Sales Rep, with a subtotal... under each rep's name' verweisen auf den Summary Report."
     ],
     "germanExplanation": "Summary Reports gruppieren Datensätze nach Zeilen, auch mehrstufig, und zeigen Zwischensummen je Gruppe.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
-      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "report-formats"
@@ -10135,7 +10138,7 @@
       "standard Highlights Panel",
       "detail page unchanged"
     ],
-    "germanExplanation": "Das Compact Layout steuert die Feldauswahl für die Zusammenfassung unabhängig vom Detailseitenlayout.",
+    "germanExplanation": "Das Compact Layout steuert die Feldauswahl für das reguläre Highlights Panel unabhängig vom Detailseitenlayout (beim Dynamic Highlights Panel erfolgt die Feldkonfiguration dagegen direkt im Lightning App Builder).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts"
   },
   {
@@ -12481,7 +12484,7 @@
     "signalWordAnalysis": [
       "Signalbegriffe: 'data storage, file storage, and active licenses consumed across the organization'. Distraktoren: Lightning App Builder verwaltet UI-Seiten, Schema Builder visualisiert Objekte und Health Check prüft Sicherheitsrichtlinien."
     ],
-    "germanExplanation": "Unter 'Company Information' und dem untergeordneten Menüpunkt 'Storage Usage' im Setup finden Administratoren genaue Tabellen über Daten- (Datensätze) und Dateispeicher (Anhänge, Files) sowie Lizenzkontingente.",
+    "germanExplanation": "Im Setup zeigen die zwei getrennten Seiten 'Company Information' (Lizenzen und Org-Eckdaten) und 'Storage Usage' (Daten- und Dateispeicherverbrauch) genaue Übersichten über Speicherbelegung und Lizenzkontingente.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Data and File Storage Usage in Setup.",
     "topicKey": "company-settings",
     "evidence": {
@@ -12605,8 +12608,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A software development partner is publishing a commercial application on AgentExchange (formerly AppExchange) to process credit card payments for Salesforce subscribers. Which two requirements must an ISV partner fulfill before their commercial application can be publicly distributed on the Salesforce AgentExchange? (Choose two.)",
-    "questionTextDe": "Ein Softwareentwicklungspartner veröffentlicht eine kommerzielle Anwendung auf AgentExchange (früher AppExchange), mit der Salesforce-Kunden Kreditkartenzahlungen verarbeiten können. Welche zwei Anforderungen muss ein ISV-Partner erfüllen, bevor seine kommerzielle Anwendung öffentlich im Salesforce AgentExchange vertrieben werden darf? (Wählen Sie zwei.)",
+    "questionText": "A software development partner is publishing a commercial managed package on AgentExchange (formerly AppExchange) to process credit card payments for Salesforce subscribers. Which two requirements must an ISV partner fulfill before this managed package can be publicly distributed on the Salesforce AgentExchange (formerly AppExchange)? (Choose two.)",
+    "questionTextDe": "Ein Softwareentwicklungspartner veröffentlicht ein kommerzielles Managed Package auf AgentExchange (früher AppExchange), mit dem Salesforce-Kunden Kreditkartenzahlungen verarbeiten können. Welche zwei Anforderungen muss ein ISV-Partner erfüllen, bevor dieses Managed Package öffentlich über Salesforce AgentExchange (früher AppExchange) vertrieben werden darf? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12623,9 +12626,9 @@
       },
       {
         "id": "c",
-        "text": "Enroll in the Salesforce Partner Network and link a valid Partner Community account",
+        "text": "Enroll the solution in the AgentExchange (formerly AppExchange) ISV Track",
         "correct": true,
-        "explanation": "Nur registrierte Partner können Apps im Marktplatz veröffentlichen."
+        "explanation": "Laut ISVforce-Leitfaden muss die Lösung im ISV Track angemeldet werden, bevor sie öffentlich vertrieben werden darf."
       },
       {
         "id": "d",
@@ -12635,10 +12638,10 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'requirements must an ISV partner fulfill' und 'publicly distributed on the Salesforce AgentExchange'. AgentExchange (formerly AppExchange) ist der Marktplatz.",
+      "Signalbegriffe: 'requirements must an ISV partner fulfill', 'managed package' und 'publicly distributed on the Salesforce AgentExchange (formerly AppExchange)'.",
       "Distraktoren: Weder eine Zertifizierung der Kunden noch offener Quellcode ist Voraussetzung."
     ],
-    "germanExplanation": "Alle im AgentExchange (früher AppExchange) öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
+    "germanExplanation": "Kommerzielle Managed Packages für die öffentliche Verbreitung auf AgentExchange (früher AppExchange) müssen den Salesforce Security Review bestehen und im AgentExchange ISV Track (früher AppExchange) angemeldet sein.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Partner Community: AppExchange Security Review and Publishing Guide.",
     "topicKey": "agentexchange-solutions",
     "evidence": {
@@ -12648,7 +12651,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "keyChangedIn": "2026-12-23.1"
   },
   {
     "id": "fnd-new-017",
@@ -12759,8 +12763,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Corporate InfoSec policy requires all internal employee Salesforce users to comply with mandatory Multi-Factor Authentication (MFA) to prevent compromised credential attacks. Which two verification methods are officially supported as valid MFA verification factors for internal employee logins? (Choose two.)",
-    "questionTextDe": "Die Informationssicherheitsrichtlinie des Unternehmens verlangt für alle internen Salesforce-Mitarbeitenden eine verpflichtende Multi-Faktor-Authentifizierung (MFA), um Angriffe mit kompromittierten Zugangsdaten zu verhindern. Welche zwei Verifizierungsmethoden werden offiziell als gültige MFA-Faktoren für die Anmeldung interner Mitarbeitender unterstützt? (Wählen Sie zwei.)",
+    "questionText": "Corporate InfoSec policy requires standard internal employee Salesforce users (without System Administrator or privileged permissions) to comply with mandatory Multi-Factor Authentication (MFA) to prevent compromised credential attacks. Which two verification methods are officially supported as valid MFA verification factors for these standard internal employee logins? (Choose two.)",
+    "questionTextDe": "Die Informationssicherheitsrichtlinie des Unternehmens verlangt für reguläre interne Salesforce-Mitarbeitende (ohne Systemadministrator- oder privilegierte Berechtigungen) eine verpflichtende Multi-Faktor-Authentifizierung (MFA), um Angriffe mit kompromittierten Zugangsdaten zu verhindern. Welche zwei Verifizierungsmethoden werden offiziell als gültige MFA-Faktoren für diese regulären internen Mitarbeitenden unterstützt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12789,13 +12793,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'officially supported as valid MFA verification factors for internal employee logins'. Distraktoren: SMS-Codes erlaubt Salesforce optional nur für externe Nutzer, E-Mail-Codes erfüllen die MFA-Anforderungen für Mitarbeitende nicht."
+      "Signalbegriffe: 'standard internal employee Salesforce users (without System Administrator or privileged permissions)' und 'valid MFA verification factors'. Distraktoren: SMS-Codes erlaubt Salesforce optional nur für externe Nutzer, E-Mail-Codes erfüllen die MFA-Anforderungen nicht."
     ],
-    "germanExplanation": "Salesforce verlangt sichere MFA-Methoden: Die Salesforce Authenticator App (Push-Bestätigung), TOTP-Apps (z. B. Google Authenticator) oder hardwarebasierte Sicherheitsschlüssel (FIDO2 / WebAuthn wie YubiKey).",
+    "germanExplanation": "Für reguläre interne Mitarbeitende unterstützt Salesforce unter anderem die Salesforce Authenticator App (Push), TOTP-Apps, Built-in Authenticators sowie FIDO2-/WebAuthn-Sicherheitsschlüssel. Ausnahme: Für Admins und privilegierte Nutzer (z. B. System Administrator, Modify All Data, View All Data, Customize Application, Author Apex) verlangt Salesforce seit 2026 phishing-resistente MFA (Passkeys: Security Key oder Built-in Authenticator), sodass Push allein dort nicht genügt. Developer Edition und Trailhead Playgrounds sind von der MFA-Pflicht ausgenommen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Multi-Factor Authentication (MFA) Verification Methods.",
     "topicKey": "ip-ranges-and-mfa",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.mfa_config_available_verifiers.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000388982&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=xcloud.mfa_make_the_case.htm&language=en_US&type=5"
+      ],
       "edition": "Salesforce Classic and Lightning Experience, all editions",
       "checkedAt": "2026-12-23"
     }
@@ -13286,9 +13294,9 @@
       },
       {
         "id": "c",
-        "text": "Users can create and edit recently cached records offline, which automatically sync when connection is restored",
+        "text": "Users can create new records and edit recently cached records offline, with pending changes syncing automatically when connectivity returns",
         "correct": true,
-        "explanation": "Änderungen werden auf dem Gerät gespeichert und später automatisch übertragen."
+        "explanation": "Neue Datensätze lassen sich offline anlegen und zwischengespeicherte Datensätze bearbeiten; ausstehende Änderungen synchronisieren sich bei Wiederverbindung automatisch."
       },
       {
         "id": "d",
@@ -13301,7 +13309,7 @@
       "Signalbegriffe: \"offline access capabilities in the Salesforce Mobile App\".",
       "Distraktoren: Ohne Netz gibt es keine Echtzeitdaten, und nichts muss doppelt eingegeben werden."
     ],
-    "germanExplanation": "Wenn auf der Setup-Seite „Salesforce Offline“ Caching und Offline Edit aktiviert sind, werden kürzlich besuchte Datensätze im Cache gehalten. Benutzer können diese offline einsehen, bearbeiten und neue Datensätze anlegen; ausstehende Änderungen synchronisieren sich automatisch bei Wiederverbindung.",
+    "germanExplanation": "Wenn auf der Setup-Seite 'Salesforce Offline' Caching und Offline Edit aktiviert sind, können Nutzer offline sowohl neue Datensätze anlegen als auch kürzlich zwischengespeicherte Datensätze bearbeiten. Ausstehende Änderungen und eventuelle Konflikte erscheinen unter 'Pending Changes' und werden bei Wiederverbindung automatisch synchronisiert.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Enable Offline Access for the Salesforce Mobile App.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.salesforce_app_offline.htm",
@@ -13373,9 +13381,9 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A regional sales director wants to share a newly created custom List View showing 'Stalled German Deals' with specific team members without exposing it to everyone. Which two visibility sharing options can be selected when saving or configuring a custom List View in Salesforce? (Choose two.)",
-    "questionTextDe": "Ein regionaler Vertriebsleiter möchte eine neu erstellte benutzerdefinierte Listenansicht „Stalled German Deals“ mit ausgewählten Teammitgliedern teilen, ohne sie allen zugänglich zu machen. Welche zwei Sichtbarkeits- und Freigabeoptionen können beim Speichern oder Konfigurieren einer benutzerdefinierten Listenansicht in Salesforce ausgewählt werden? (Wählen Sie zwei.)",
-    "type": "multiple-select",
+    "questionText": "A regional sales director wants to share a newly created custom List View showing 'Stalled German Deals' with specific team members without exposing it to everyone. Which sharing option meets this requirement?",
+    "questionTextDe": "Ein regionaler Vertriebsleiter möchte eine neu erstellte benutzerdefinierte Listenansicht 'Stalled German Deals' mit ausgewählten Teammitgliedern teilen, ohne sie allen zugänglich zu machen. Welche Freigabeoption erfüllt diese Anforderung?",
+    "type": "single-choice",
     "options": [
       {
         "id": "a",
@@ -13386,34 +13394,35 @@
       {
         "id": "b",
         "text": "Only I can see this list view (Private)",
-        "correct": true,
-        "explanation": "So bleibt die Listenansicht privat."
+        "correct": false,
+        "explanation": "Damit bleibt die Listenansicht privat und ist für die ausgewählten Teammitglieder nicht sichtbar."
       },
       {
         "id": "c",
-        "text": "Share list view with all followers of the records in Chatter",
+        "text": "Share list view with all users",
         "correct": false,
-        "explanation": "Wer einem Datensatz folgt, erhält Meldungen im Feed, aber keine Listenansicht."
+        "explanation": "Damit wäre die Listenansicht für alle Nutzer sichtbar statt nur für das Team."
       },
       {
         "id": "d",
-        "text": "Share list view with specific groups of users (Public Groups, Roles, Roles & Subordinates)",
+        "text": "Share list view with groups of users (Public Groups, Roles, Roles & Subordinates)",
         "correct": true,
-        "explanation": "Über Gruppen und Rollen erreichst du genau das gewünschte Team."
+        "explanation": "Über Gruppen und Rollen gibst du die Listenansicht gezielt für das gewünschte Team frei, ohne sie allen zugänglich zu machen."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"visibility sharing options\", \"custom List View\".",
-      "Distraktoren: Einzelne Namen und Chatter-Follower stehen bei der Freigabe nicht zur Auswahl."
+      "Signalbegriffe: 'specific team members without exposing it to everyone', 'custom List View'.",
+      "Distraktoren: Einzelne Nutzernamen sind nicht wählbar, 'Only I' schließt das Team aus und 'All users' macht sie für alle sichtbar."
     ],
     "germanExplanation": "Beim Freigeben von Listenansichten gibt es drei Stufen: 'Only I can see this list view', 'All users can see this list view' und 'Share list view with groups of users' (öffentliche Gruppen, Rollen und Untergeordnete).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Control Who Sees a List View in Lightning Experience.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5",
-      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-view-sharing"
+    "topicKey": "list-view-sharing",
+    "keyChangedIn": "2026-12-23.1"
   },
   {
     "id": "fnd-new-036",
@@ -13525,8 +13534,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A service team wants to distinguish follow-up work from appointments on the calendar. Which record type represents a scheduled meeting with a start and end time?",
-    "questionTextDe": "Ein Serviceteam möchte Folgeaufgaben von Terminen im Kalender unterscheiden. Welcher Datensatztyp steht für ein geplantes Treffen mit Start- und Endzeit?",
+    "questionText": "A service team wants to distinguish follow-up work from appointments on the calendar. Which activity type represents a scheduled meeting with a start and end time?",
+    "questionTextDe": "Ein Serviceteam möchte Folgeaufgaben von Terminen im Kalender unterscheiden. Welche Aktivitätsart steht für ein geplantes Treffen mit Start- und Endzeit?",
     "type": "single-choice",
     "options": [
       {
@@ -14279,7 +14288,8 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats"
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
+        "https://help.salesforce.com/s/articleView?id=000385141&language=en_US&type=1"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
@@ -16551,7 +16561,7 @@
     "signalWordAnalysis": [
       "'deliver upgrades' und 'keep its Apex code hidden' sind die Merkmale eines Managed Package."
     ],
-    "germanExplanation": "Kommerzielle Apps auf AgentExchange (früher AppExchange) werden als Managed Package verteilt. Unmanaged Packages eignen sich für einmalige Vorlagen.",
+    "germanExplanation": "Ein Managed Package schützt das geistige Eigentum (z. B. verborgenen Apex-Code) und ermöglicht dem Anbieter spätere Upgrades bis hin zu Push-Upgrades. Unmanaged Packages sind dagegen einmalige, offene Vorlagen ohne Update-Möglichkeit.",
     "source": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_manpkgs_dev.htm",
     "topicKey": "agentexchange-solutions",
     "evidence": {
@@ -17665,8 +17675,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator wants different key fields to appear in the highlights panel at the top of the Contact page. Which layout controls these fields?",
-    "questionTextDe": "Eine Administratorin möchte im Highlights Panel oben auf der Contact-Seite andere wichtige Felder zeigen. Welches Layout steuert diese Felder?",
+    "questionText": "An administrator wants different key fields to appear in the standard Highlights Panel component at the top of the Contact page. Which layout controls these fields?",
+    "questionTextDe": "Eine Administratorin möchte in der regulären Komponente 'Highlights Panel' oben auf der Contact-Seite andere wichtige Felder zeigen. Welches Layout steuert diese Felder?",
     "type": "single-choice",
     "options": [
       {
@@ -17695,12 +17705,15 @@
       }
     ],
     "signalWordAnalysis": [
-      "'highlights panel' ist das Signalwort für das Compact Layout."
+      "'Highlights Panel' ist das Signalwort für das Compact Layout."
     ],
-    "germanExplanation": "Das Compact Layout steuert die Schlüsselfelder oben auf der Seite, das Page Layout den ausführlichen Bereich darunter.",
+    "germanExplanation": "Das Compact Layout steuert die Schlüsselfelder im regulären Highlights Panel oben auf der Seite, das Page Layout den ausführlichen Bereich darunter. Hinweis: Beim neueren Dynamic Highlights Panel werden die Felder direkt im Lightning App Builder konfiguriert.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.dynamic_highlights_panel.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
@@ -17726,9 +17739,9 @@
       },
       {
         "id": "b",
-        "text": "One profile and any number of permission sets needed",
+        "text": "One profile and multiple permission sets",
         "correct": true,
-        "explanation": "Das Profil ist Pflicht (genau eines pro Benutzer). Permission Sets ergänzen je nach Edition beliebig viele weitere Rechte."
+        "explanation": "Das Profil ist Pflicht (genau eines pro Benutzer). Permission Sets ergänzen zusätzliche Rechte – allerdings je nach Edition mit Obergrenzen (z. B. 10 in Professional, 1.000 ab Enterprise)."
       },
       {
         "id": "c",
@@ -17746,14 +17759,18 @@
     "signalWordAnalysis": [
       "'How many' verlangt, beide Zahlen in der Antwort zu prüfen."
     ],
-    "germanExplanation": "Jeder Benutzer hat genau ein Profil. Zusätzliche Rechte kommen über Permission Sets.",
+    "germanExplanation": "Jeder Benutzer hat genau ein Profil. Zusätzliche Rechte kommen über mehrere Permission Sets, wobei je nach Salesforce-Edition eine Obergrenze gilt (z. B. 10 in Professional Edition, 1.000 ab Enterprise Edition).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000390856&language=en_US&type=1"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "permission-sets"
+    "topicKey": "permission-sets",
+    "keyChangedIn": "2026-12-23.1"
   },
   {
     "id": "fnd-new-131",

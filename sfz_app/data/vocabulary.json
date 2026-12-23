@@ -1292,7 +1292,7 @@
     ],
     "correctOption": "Multi-Factor Authentication",
     "germanExplanation": "Verlangt von Nutzern, ihre Identität zusätzlich zu Benutzername und Passwort über einen zweiten Faktor zu bestätigen, z. B. eine Authenticator-App.",
-    "salesforceContext": "Seit 2022 von Salesforce für alle direkten UI-Logins verpflichtend vorgeschrieben, unabhängig vom Lizenztyp.",
+    "salesforceContext": "Für alle direkten UI-Logins in aktiven Produktions- und Sandbox-Orgs verpflichtend (Non-Revenue-Orgs wie Developer Edition und Playgrounds sind ausgenommen); Admins und privilegierte Nutzer brauchen seit 2026 phishing-resistente Methoden (Passkeys).",
     "memoryHook": "MFA = Passwort + ein zweiter Nachweis (z. B. Handy-App), bevor der Login klappt.",
     "confusableTerms": [
       "Permission Set"
@@ -2377,7 +2377,7 @@
     ],
     "correctOption": "Compact Layout",
     "germanExplanation": "Bestimmt, welche Felder im Highlights-Bereich oben auf einer Datensatzseite angezeigt werden.",
-    "salesforceContext": "Anders als das Page Layout, das die gesamte Detailseite steuert, betrifft die Compact Layout nur den kompakten Vorschaubereich.",
+    "salesforceContext": "Anders als das Page Layout, das die gesamte Detailseite steuert, betrifft das Compact Layout nur das reguläre Highlights Panel (beim Dynamic Highlights Panel werden die Felder im Lightning App Builder gewählt).",
     "memoryHook": "Compact Layout = die kurze Kurzfassung oben, Page Layout = alles darunter.",
     "confusableTerms": [
       "Page Layout"
@@ -5275,8 +5275,8 @@
       "Activity Timeline"
     ],
     "correctOption": "Highlights Panel",
-    "germanExplanation": "Erscheint oben auf einer Datensatzseite und fasst die wichtigsten Felder zusammen, gesteuert durch die Compact Layout.",
-    "salesforceContext": "Erste Information, die ein Nutzer beim Öffnen eines Datensatzes sieht.",
+    "germanExplanation": "Erscheint oben auf einer Datensatzseite und fasst die wichtigsten Felder zusammen, beim regulären Highlights Panel gesteuert durch das Compact Layout.",
+    "salesforceContext": "Erste Information, die ein Nutzer beim Öffnen eines Datensatzes sieht; beim neueren Dynamic Highlights Panel werden die Felder direkt im Lightning App Builder gewählt.",
     "memoryHook": "Highlights Panel = die Kurzübersicht ganz oben auf der Detailseite.",
     "confusableTerms": [
       "Utility Bar"

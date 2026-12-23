@@ -538,7 +538,7 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Action",
-    "definition": "An Agentforce task backed by a flow, prompt template, Apex, or standard tool.",
+    "definition": "An Agentforce task backed by a flow, prompt, Apex, API, or standard capability.",
     "distractorDefinitions": [
       "An Agentforce subagent grouping related rules around one clear user task.",
       "A dedicated workspace studio used to author, ground, and test reusable prompts.",
@@ -549,7 +549,10 @@
     "topicKey": "agent-actions",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.copilot_actions_ref.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions with Foundations or Agentforce/Einstein 1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_actions_custom.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
   },
@@ -760,14 +763,20 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Object-Specific Quick Action",
-    "definition": "An object-specific button on a record page to create or update related records.",
+    "definition": "An object-specific action to create, update, log calls, or email on a record.",
     "distractorDefinitions": [
       "A global menu action unconnected to a record page for creating unlinked records.",
       "A condensed highlight strip displaying key fields atop record headers and mobile.",
       "The full field, button, and related-list blueprint for a record detail view."
     ],
-    "germanExplanation": "Eine auf dem Page Layout eines Objekts konfigurierbare Aktion (Object-Specific Quick Action), mit der Nutzer direkt auf der Datensatzseite verknüpfte Datensätze anlegen oder aktualisieren – anders als eine Global Quick Action ohne Objektbezug.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Eine auf dem Page Layout eines Objekts konfigurierbare Aktion (Object-Specific Quick Action), mit der Nutzer im Kontext eines bestimmten Objekts u. a. Datensätze anlegen oder aktualisieren, Anrufe protokollieren oder E-Mails senden – anders als eine Global Quick Action ohne Objektbezug.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "topicKey": "object-specific-quick-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.actions_overview_object_specific.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Quick actions: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-031",
@@ -1269,19 +1278,19 @@
     "cefr": "B2",
     "format": "definition-matching",
     "difficulty": "hard",
-    "term": "Default Automation User",
-    "definition": "The Process Automation Settings fallback account running delayed actions if the starter is inactive.",
+    "term": "Default Workflow User",
+    "definition": "The fallback account for delayed flow or workflow actions and all schedule-triggered flows.",
     "distractorDefinitions": [
       "The fixed dashboard account whose own sharing permissions decide which metrics static viewers see.",
       "A mandatory profile template bundling baseline object, field, app, and administrative permissions for users.",
       "A multi-step governance workflow routing submitted records to designated approvers before changes finish."
     ],
-    "germanExplanation": "Der in den Process Automation Settings hinterlegte Ausweichbenutzer (Default Workflow User). Wird die ursprünglich auslösende Person vor dem Start eines Scheduled Path oder einer zeitgesteuerten Aktion inaktiv, übernimmt dieser Benutzer als Ausführungsbenutzer – unabhängig vom Systemkontext für Datenzugriffe.",
-    "source": "Salesforce Help (platform.flow_concepts_trigger_scheduled_path.htm) zu Flow Scheduled Paths und Default Workflow User, geprüft am 2026-12-23",
+    "germanExplanation": "Der in den Process Automation Settings hinterlegte Standardbenutzer (Default Workflow User). Er springt ein, wenn die ursprünglich auslösende Person bei Scheduled Paths oder zeitgesteuerten Workflow-Aktionen inaktiv ist, und führt Schedule-Triggered Flows immer aus.",
+    "source": "Salesforce Help (platform.automation_about_settings.htm) zu Process Automation Settings und Default Workflow User, geprüft am 2026-12-23",
     "topicKey": "default-workflow-user",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automation_about_settings.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     }
   },

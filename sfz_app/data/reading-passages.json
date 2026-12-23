@@ -473,9 +473,9 @@
         "options": [
           {
             "id": "a",
-            "text": "Contacts are Campaign Members on Contact Roles, or Primary Campaign Source is set.",
+            "text": "Campaign Member on an open Opportunity's Contact Role, or Primary Campaign Source set.",
             "correct": true,
-            "explanation": "Der Standardbericht „Campaigns with Influenced Opportunities“ zeigt Kampagnen, deren Opportunities über Opportunity Contact Roles (bei passenden Campaign Members) oder das Feld Primary Campaign Source verknüpft sind – eine exakte Zählung aller konvertierten Closed-Won-Leads liefert Primary Campaign Source allein nicht."
+            "explanation": "Der Standardbericht 'Campaigns with Influenced Opportunities' erfasst Kampagnen u. a., wenn ein Contact als Campaign Member auf einer Contact Role einer offenen Opportunity steht, oder separat, wenn eine Kampagne im Feld Primary Campaign Source eingetragen wurde."
           },
           {
             "id": "b",
@@ -503,7 +503,7 @@
     "signalWordAnalysis": [
       "'standard Campaigns with Influenced Opportunities report' + 'influenced by that campaign' fragt nach den Konfigurationswegen für Campaign Influence im Standardbericht."
     ],
-    "germanExplanation": "Voraussetzung für den Standardbericht ‚Campaigns with Influenced Opportunities‘ ist aktiviertes Campaign Influence: Opportunities werden einer Kampagne zugeordnet, wenn verknüpfte Contacts über Opportunity Contact Roles (als passende Campaign Members) beteiligt sind oder das Feld Primary Campaign Source gepflegt ist. Beachte: Primary Campaign Source allein zählt nicht exakt alle zu Closed Won konvertierten Leads.",
+    "germanExplanation": "Voraussetzung für den Standardbericht 'Campaigns with Influenced Opportunities' ist aktiviertes Campaign Influence. Laut Salesforce Help (000382825) werden Kampagnen dort erfasst, wenn ein Contact auf einer Contact Role einer offenen Opportunity als Campaign Member verknüpft ist, oder separat, wenn eine Kampagne im Feld Primary Campaign Source auf der Opportunity gespeichert wurde (auch nach späterem Entfernen/Ersetzen).",
     "source": "Eigene Formulierung; Salesforce Help: Overview of the 'Campaigns with Influenced Opportunities' Report (000382825)",
     "topicKey": "campaign-members-and-conversion",
     "scenarioDe": "Universal Containers führt eine monatliche Webinar-Kampagne durch, deren Leads später in Opportunities konvertiert werden. Das Marketingteam möchte im Standardbericht ‚Campaigns with Influenced Opportunities‘ sehen, welche Opportunities durch diese Kampagne beeinflusst wurden.",
@@ -511,7 +511,8 @@
       "url": "https://help.salesforce.com/s/articleView?id=000382825&language=en_US&type=1",
       "edition": "Lightning Experience & Salesforce Classic, Agentforce Sales (formerly Sales Cloud) / Campaign Influence",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "keyChangedIn": "2026-12-23.1"
   },
   {
     "id": "read-adm-010",
@@ -2236,7 +2237,7 @@
             "id": "a",
             "text": "The Compact Layout for Opportunities.",
             "correct": true,
-            "explanation": "Die Compact Layout steuert genau, welche Felder im Highlights-Bereich oben angezeigt werden."
+            "explanation": "Das Compact Layout steuert genau, welche Felder im regulären Highlights-Bereich oben angezeigt werden."
           }
         ],
         "difficulty": "easy"
@@ -2245,7 +2246,7 @@
     "signalWordAnalysis": [
       "'highlights panel at the top of the... record page' verweist direkt auf die Compact Layout."
     ],
-    "germanExplanation": "Die Compact Layout ist speziell für den Inhalt des Highlights-Bereichs zuständig, unabhängig vom restlichen Page Layout.",
+    "germanExplanation": "Das Compact Layout ist für den Inhalt des regulären Highlights-Bereichs zuständig, unabhängig vom restlichen Page Layout. Hinweis: Beim Dynamic Highlights Panel kommen die Felder direkt aus dem Lightning App Builder.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
