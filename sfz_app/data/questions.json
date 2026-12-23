@@ -1057,7 +1057,7 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
-      "edition": "Salesforce Help, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "app-launcher"
@@ -1106,7 +1106,7 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
-      "edition": "Salesforce Help, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "setup-navigation"
@@ -1507,7 +1507,7 @@
         "id": "d",
         "text": "The Related List section",
         "correct": false,
-        "explanation": "Related Lists zeigen verknüpfte Datensätze, keine Werkzeuge wie Notizen oder zuletzt geöffnete Datensätze."
+        "explanation": "Related Lists zeigen verknüpfte Datensätze, aber keine zuletzt geöffneten Datensätze oder Werkzeuge wie die Utility Bar."
       }
     ],
     "signalWordAnalysis": [
@@ -7141,7 +7141,7 @@
         "id": "b",
         "text": "Global Search",
         "correct": false,
-        "explanation": "Durchsucht Datensätze, nicht Setup-Konfigurationsseiten."
+        "explanation": "Die globale Suche findet Datensätze; Setup-Seiten findest du über Quick Find."
       },
       {
         "id": "c",
@@ -7168,8 +7168,8 @@
     "germanExplanation": "Die Quick-Find-Suchleiste innerhalb von Setup ermöglicht das direkte Ansteuern einzelner Konfigurationsseiten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
-      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.basics_nav_setup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "setup-navigation"
@@ -7267,7 +7267,7 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_related_lists_parent.htm&language=en_US&type=5",
-      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "related-lists"
@@ -7316,7 +7316,7 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts",
-      "edition": "Trailhead, Salesforce Platform",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "highlights-panel"
@@ -7365,7 +7365,7 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
-      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "global-actions"
@@ -7519,8 +7519,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "When a sales rep logs in each morning, they land on a page showing their key tasks, top deals, and performance assistant widgets tailored to them. What is this landing page called?",
-    "questionTextDe": "Wenn sich ein Vertriebsmitarbeiter jeden Morgen anmeldet, landet er auf einer Seite, die seine wichtigsten Aufgaben, Top-Deals und Performance-Assistent-Widgets zeigt – zugeschnitten auf ihn. Wie heißt diese Landingpage?",
+    "questionText": "When a sales rep logs in each morning, they land on a page that focuses on top sales priorities, including quarterly sales performance, with an Assistant listing things to do. What is this landing page called?",
+    "questionTextDe": "Wenn sich ein Vertriebsmitarbeiter jeden Morgen anmeldet, landet er auf einer Seite, die sich auf die wichtigsten Vertriebsprioritäten konzentriert, darunter die Quartalsleistung, und einen Assistant mit einer Aufgabenliste zeigt. Wie heißt diese Startseite?",
     "type": "single-choice",
     "options": [
       {
@@ -7551,11 +7551,11 @@
     "signalWordAnalysis": [
       "'land on a page... tailored to them' beschreibt die personalisierte Home Page."
     ],
-    "germanExplanation": "Die Home Page ist die personalisierte Startseite mit Aufgaben, wichtigen Datensätzen und Assistenten-Widgets.",
+    "germanExplanation": "Die Home Page in Lightning Experience bündelt Vertriebsprioritäten wie die Quartalsleistung und den Assistant als Aufgabenliste.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_home_page.htm&language=en_US&type=5",
-      "edition": "Lightning Experience, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "home-page"
@@ -7665,7 +7665,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator is asked to make two structural changes: add a new custom field to the Contact object, and rearrange which fields appear on the Case page layout. Which two things does this require?",
-    "questionTextDe": "Ein Administrator soll zwei strukturelle Änderungen vornehmen: ein neues benutzerdefiniertes Feld auf dem Contact-Objekt hinzufügen und umarrangieren, welche Felder auf dem Case-Seitenlayout erscheinen. Was erfordert dies beides?",
+    "questionTextDe": "Ein Administrator soll zwei strukturelle Änderungen vornehmen: ein neues benutzerdefiniertes Feld auf dem Contact-Objekt hinzufügen und ändern, welche Felder auf dem Case-Seitenlayout erscheinen. Welche zwei Dinge braucht er dafür?",
     "type": "multiple-select",
     "options": [
       {
@@ -7701,7 +7701,7 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
-      "edition": "Salesforce Help, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "object-manager-and-setup"
@@ -11375,7 +11375,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "CloudVanguard Corp is evaluating Salesforce CRM to unify their fragmented sales, service, and marketing customer data into a single collaborative cloud environment. Which core Salesforce capability enables organizations to achieve a unified single source of truth across sales, customer service, and marketing interactions?",
-    "questionTextDe": "Welche Kernfunktionalität von Salesforce ermöglicht es Unternehmen, eine einheitliche Datenbasis (Single Source of Truth) über Vertrieb, Kundenservice und Marketing hinweg zu schaffen?",
+    "questionTextDe": "CloudVanguard Corp prüft Salesforce CRM, um seine verstreuten Kundendaten aus Vertrieb, Service und Marketing in einer einzigen kollaborativen Cloud-Umgebung zu bündeln. Welche Kernfunktionalität von Salesforce ermöglicht es Unternehmen, eine einheitliche Datenbasis (Single Source of Truth) über Vertrieb, Kundenservice und Marketing hinweg zu schaffen?",
     "type": "single-choice",
     "options": [
       {
@@ -11472,7 +11472,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A junior Salesforce administrator wants to prepare for platform certifications, resolve daily configuration questions, and network with local Salesforce user groups. Which two official Salesforce resources provide gamified hands-on learning modules and peer-to-peer community collaboration? (Choose two.)",
-    "questionTextDe": "Welche zwei offiziellen Salesforce-Ressourcen bieten spielerische praxisorientierte Lernmodule und den kollegialen Austausch in Fachgruppen? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Junior-Administrator möchte sich auf Zertifizierungen vorbereiten, alltägliche Konfigurationsfragen lösen und sich mit lokalen Salesforce-User-Groups vernetzen. Welche zwei offiziellen Salesforce-Ressourcen bieten spielerische praxisorientierte Lernmodule und den kollegialen Austausch in Fachgruppen? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11516,7 +11516,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Salesforce users at Orion Solar experience intermittent latency during login. The IT security lead asks the administrator where to verify real-time platform availability and scheduled maintenance. Where can an administrator verify real-time system performance, current service disruptions, and scheduled maintenance windows for their specific Salesforce pod/instance?",
-    "questionTextDe": "Wo kann ein Administrator die Systemleistung in Echtzeit, aktuelle Dienstunterbrechungen und geplante Wartungsfenster für seine spezifische Salesforce-Instanz überprüfen?",
+    "questionTextDe": "Bei Orion Solar kommt es beim Login zeitweise zu Verzögerungen. Der Leiter der IT-Sicherheit fragt den Administrator, wo die Verfügbarkeit der Plattform in Echtzeit und geplante Wartungen zu prüfen sind. Wo kann ein Administrator die Systemleistung in Echtzeit, aktuelle Dienstunterbrechungen und geplante Wartungsfenster für seine spezifische Salesforce-Instanz überprüfen?",
     "type": "single-choice",
     "options": [
       {
@@ -11561,7 +11561,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "FinTech Alpha is preparing for the upcoming major Salesforce release. The release team needs to test existing custom configurations against the new release features before production upgrade. How does Salesforce structure its major release cycle each year, and how can administrators test new features in advance?",
-    "questionTextDe": "Wie strukturiert Salesforce seinen jährlichen Release-Zyklus, und wie können Administratoren neue Funktionen vorab testen?",
+    "questionTextDe": "FinTech Alpha bereitet sich auf das kommende große Salesforce-Release vor. Das Release-Team muss bestehende Anpassungen vor dem Produktions-Upgrade gegen die neuen Funktionen testen. Wie strukturiert Salesforce seinen jährlichen Release-Zyklus, und wie können Administratoren neue Funktionen vorab testen?",
     "type": "single-choice",
     "options": [
       {
@@ -11943,7 +11943,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The VP of Operations requests an urgent breakdown of total used file storage versus data storage to determine if an extra storage pack must be purchased. Where in Salesforce Setup can an administrator inspect overall data storage, file storage, and active licenses consumed across the organization?",
-    "questionTextDe": "Wo im Salesforce-Setup kann ein Administrator den gesamten Daten- und Dateispeicher sowie die verbrauchten aktiven Lizenzen der Organisation einsehen?",
+    "questionTextDe": "Der VP of Operations bittet dringend um eine Aufstellung des belegten Datei- und Datenspeichers, um zu entscheiden, ob ein zusätzliches Speicherpaket gekauft werden muss. Wo im Salesforce-Setup kann ein Administrator den gesamten Daten- und Dateispeicher sowie die verbrauchten aktiven Lizenzen der Organisation einsehen?",
     "type": "single-choice",
     "options": [
       {
@@ -11988,7 +11988,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A retail enterprise wants to hire an external consulting agency to implement Agentforce Service (formerly Service Cloud) and customize complex business logic. Which type of Salesforce partner specializes in consulting, solution architecture, and custom CRM deployment services for enterprise clients?",
-    "questionTextDe": "Welche Art von Salesforce-Partner ist auf Beratung, Lösungsarchitektur und kundenspezifische CRM-Implementierungsdienste für Unternehmen spezialisiert?",
+    "questionTextDe": "Ein Einzelhandelsunternehmen möchte eine externe Beratungsagentur beauftragen, Agentforce Service (früher Service Cloud) einzuführen und komplexe Geschäftslogik anzupassen. Welche Art von Salesforce-Partner ist auf Beratung, Lösungsarchitektur und kundenspezifische CRM-Implementierungsdienste für Unternehmen spezialisiert?",
     "type": "single-choice",
     "options": [
       {
@@ -12076,7 +12076,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A software development partner is publishing a commercial application on AgentExchange (formerly AppExchange) to process credit card payments for Salesforce subscribers. Which two requirements must an ISV partner fulfill before their commercial application can be publicly distributed on the Salesforce AgentExchange? (Choose two.)",
-    "questionTextDe": "Welche zwei Anforderungen muss ein ISV-Partner erfüllen, bevor seine kommerzielle Anwendung öffentlich im Salesforce AgentExchange (früher AppExchange) vertrieben werden darf? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Softwareentwicklungspartner veröffentlicht eine kommerzielle Anwendung auf AgentExchange (früher AppExchange), mit der Salesforce-Kunden Kreditkartenzahlungen verarbeiten können. Welche zwei Anforderungen muss ein ISV-Partner erfüllen, bevor seine kommerzielle Anwendung öffentlich im Salesforce AgentExchange vertrieben werden darf? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12120,7 +12120,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Urgent customer support Cases at SolarTech must follow SLA escalation rules that only count active working hours Monday through Friday, 09:00 to 17:00, excluding regional public holidays. Which Salesforce feature allows administrators to ensure case escalation clocks pause outside business operating times and during official holidays?",
-    "questionTextDe": "Welche Salesforce-Funktion stellt sicher, dass Eskalationsfristen für Kundenservicefälle außerhalb der Arbeitszeiten und an Feiertagen pausiert werden?",
+    "questionTextDe": "Dringende Kundenservice-Cases bei SolarTech müssen SLA-Eskalationsregeln folgen, die nur aktive Arbeitszeiten von Montag bis Freitag, 09:00 bis 17:00 Uhr, zählen – ohne regionale Feiertage. Welche Salesforce-Funktion stellt sicher, dass Eskalationsfristen für Kundenservicefälle außerhalb der Arbeitszeiten und an Feiertagen pausiert werden?",
     "type": "single-choice",
     "options": [
       {
@@ -12165,7 +12165,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An internal communications specialist needs to join company-wide Chatter groups, post status updates, and collaborate on files, but has zero need to view CRM Leads, Contacts, or Accounts. Which user license should be assigned to an internal employee who strictly requires social collaboration, Chatter feed access, and file sharing without consuming a standard CRM license?",
-    "questionTextDe": "Welche Benutzerlizenz sollte einem internen Mitarbeiter zugewiesen werden, der ausschließlich Zugriff auf Chatter-Feeds, Gruppen und Dateifreigaben benötigt, ohne eine CRM-Lizenz zu belegen?",
+    "questionTextDe": "Ein Spezialist für interne Kommunikation möchte unternehmensweiten Chatter-Gruppen beitreten, Statusmeldungen posten und an Dateien zusammenarbeiten, braucht aber keinerlei Einsicht in CRM-Leads, Contacts oder Accounts. Welche Benutzerlizenz sollte einem internen Mitarbeiter zugewiesen werden, der ausschließlich Zugriff auf Chatter-Feeds, Gruppen und Dateifreigaben benötigt, ohne eine CRM-Lizenz zu belegen?",
     "type": "single-choice",
     "options": [
       {
@@ -12209,7 +12209,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Corporate InfoSec policy requires all Salesforce users to comply with mandatory Multi-Factor Authentication (MFA) to prevent compromised credential attacks. Which two verification methods are officially supported as valid MFA verification factors for logging into Salesforce? (Choose two.)",
-    "questionTextDe": "Welche zwei Verifizierungsmethoden werden offiziell als gültige MFA-Faktoren für die Anmeldung bei Salesforce unterstützt? (Wählen Sie zwei.)",
+    "questionTextDe": "Die Informationssicherheitsrichtlinie des Unternehmens verlangt für alle Salesforce-Benutzer eine verpflichtende Multi-Faktor-Authentifizierung (MFA), um Angriffe mit kompromittierten Zugangsdaten zu verhindern. Welche zwei Verifizierungsmethoden werden offiziell als gültige MFA-Faktoren für die Anmeldung bei Salesforce unterstützt? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12252,7 +12252,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An executive asks how Salesforce manages software maintenance and upgrades for hundreds of thousands of corporate clients simultaneously on shared infrastructure. Which architectural foundation of cloud computing allows Salesforce customers to securely share common computing infrastructure while maintaining strict logical database isolation?",
-    "questionTextDe": "Welches architektonische Fundament des Cloud-Computings ermöglicht es Salesforce-Kunden, gemeinsame Recheninfrastruktur sicher zu teilen und gleichzeitig eine strikte logische Datenbankisolierung zu wahren?",
+    "questionTextDe": "Eine Führungskraft fragt, wie Salesforce Software-Wartung und Upgrades für Hunderttausende Unternehmenskunden gleichzeitig auf gemeinsamer Infrastruktur verwaltet. Welches architektonische Fundament des Cloud-Computings ermöglicht es Salesforce-Kunden, gemeinsame Recheninfrastruktur sicher zu teilen und gleichzeitig eine strikte logische Datenbankisolierung zu wahren?",
     "type": "single-choice",
     "options": [
       {
@@ -12447,7 +12447,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales manager wants to visually track Opportunities by their sales stages as interactive cards arranged across columns, allowing reps to drag and drop deals to advance them. Which list view display mode presents records as graphical cards organized by picklist status columns and supports drag-and-drop pipeline progression?",
-    "questionTextDe": "Welcher Anzeigemodus für Listenansichten stellt Datensätze als grafische Karten dar, die nach Auswahllisten-Statusspalten sortiert sind und Pipeline-Fortschritte per Drag & Drop ermöglichen?",
+    "questionTextDe": "Ein Sales Manager möchte Opportunities als interaktive Karten in Spalten nach Vertriebsphase verfolgen, damit Vertriebsmitarbeiter Deals per Drag & Drop weiterziehen können. Welcher Anzeigemodus für Listenansichten stellt Datensätze als grafische Karten dar, die nach Auswahllisten-Statusspalten sortiert sind und Pipeline-Fortschritte per Drag & Drop ermöglichen?",
     "type": "single-choice",
     "options": [
       {
@@ -12500,7 +12500,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The customer service team frequently works with a list of open Cases and needs to quickly view Case details without navigating back and forth from the list. Which two capabilities make Split View in Lightning Experience particularly efficient for high-volume record processing? (Choose two.)",
-    "questionTextDe": "Welche zwei Eigenschaften machen die geteilte Ansicht (Split View) in Lightning Experience besonders effizient für die Bearbeitung großer Datenmengen? (Wählen Sie zwei.)",
+    "questionTextDe": "Das Kundenservice-Team arbeitet häufig mit einer Liste offener Cases und muss Case-Details schnell einsehen, ohne zwischen Liste und Datensatz hin und her zu wechseln. Welche zwei Eigenschaften machen die geteilte Ansicht (Split View) in Lightning Experience besonders effizient für die Bearbeitung großer Datenmengen? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12594,7 +12594,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator wants to help onboarding employees learn newly configured quoting workflows directly inside Salesforce without holding classroom trainings. Which two In-App Guidance features can an administrator configure in Lightning Experience to provide context-sensitive guidance to users? (Choose two.)",
-    "questionTextDe": "Welche zwei In-App-Anleitungsfunktionen kann ein Administrator in Lightning Experience konfigurieren, um Benutzern kontextbezogene Hilfestellungen bereitzustellen? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator möchte neuen Mitarbeitern die neu konfigurierten Quote-Workflows direkt in Salesforce näherbringen, ohne Präsenzschulungen abzuhalten. Welche zwei In-App-Anleitungsfunktionen kann ein Administrator in Lightning Experience konfigurieren, um Benutzern kontextbezogene Hilfestellungen bereitzustellen? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12605,7 +12605,7 @@
       },
       {
         "id": "b",
-        "text": "Targeted Single Prompts (Floating, Docked, or Targeted)",
+        "text": "Prompts",
         "correct": true,
         "explanation": "Ein Prompt zeigt an passender Stelle einen kurzen Hinweis."
       },
@@ -12630,7 +12630,7 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: In-App Guidance Prompts and Walkthroughs.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customhelp_lex_in_app_guidance.htm&language=en_US&type=5",
-      "edition": "Lightning Experience, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "in-app-guidance"
@@ -12644,7 +12644,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A system administrator needs to configure fields, validation rules, and page layouts for the custom Equipment Audit object. Where in Salesforce Setup does an administrator configure standard and custom object schema, fields, page layouts, and relationships?",
-    "questionTextDe": "Wo im Salesforce-Setup konfiguriert ein Administrator Standard- und benutzerdefinierte Objektschemata, Felder, Seitenlayouts und Beziehungen?",
+    "questionTextDe": "Ein Systemadministrator muss Felder, Validierungsregeln und Seitenlayouts für das benutzerdefinierte Objekt Equipment Audit konfigurieren. Wo im Salesforce-Setup konfiguriert ein Administrator Standard- und benutzerdefinierte Objektschemata, Felder, Seitenlayouts und Beziehungen?",
     "type": "single-choice",
     "options": [
       {
@@ -12681,7 +12681,7 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Use the Object Manager in Lightning Experience.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
-      "edition": "Salesforce Help, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "object-manager-and-setup"
@@ -12695,7 +12695,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A field technician using the Salesforce Mobile App needs to review customer addresses and work order equipment while on-site in a remote area without cellular reception. Which two statements are true regarding offline access capabilities in the Salesforce Mobile App? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen treffen auf die Offline-Zugriffsfunktionen in der Salesforce Mobile App zu? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Servicetechniker nutzt die Salesforce Mobile App und möchte vor Ort in einem Gebiet ohne Mobilfunkempfang Kundenadressen und Gerätedaten zu Arbeitsaufträgen einsehen. Welche zwei Aussagen treffen auf die Offline-Zugriffsfunktionen in der Salesforce Mobile App zu? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12739,7 +12739,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales rep frequently accesses 5 specific high-priority Accounts and 2 monthly pipeline reports throughout the business day and wants immediate bookmarking. Which Lightning Experience UI feature allows users to bookmark specific records, list views, dashboards, and reports for instant access via a top header menu?",
-    "questionTextDe": "Welche Benutzeroberflächenfunktion in Lightning Experience ermöglicht es Benutzern, bestimmte Datensätze, Listenansichten, Dashboards und Berichte für den Schnellzugriff im oberen Kopfbereich als Lesezeichen zu speichern?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter greift täglich auf fünf bestimmte hochpriorisierte Accounts und zwei monatliche Pipeline-Reports zu und möchte diese sofort als Lesezeichen ablegen. Welche Benutzeroberflächenfunktion in Lightning Experience ermöglicht es Benutzern, bestimmte Datensätze, Listenansichten, Dashboards und Berichte für den Schnellzugriff im oberen Kopfbereich als Lesezeichen zu speichern?",
     "type": "single-choice",
     "options": [
       {
@@ -12790,7 +12790,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A regional sales director wants to share a newly created custom List View showing 'Stalled German Deals' with specific team members without exposing it to everyone. Which two visibility sharing options can be selected when saving or configuring a custom List View in Salesforce? (Choose two.)",
-    "questionTextDe": "Welche zwei Sichtbarkeits- und Freigabeoptionen können beim Speichern oder Konfigurieren einer benutzerdefinierten Listenansicht in Salesforce ausgewählt werden? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein regionaler Vertriebsleiter möchte eine neu erstellte benutzerdefinierte Listenansicht „Stalled German Deals“ mit ausgewählten Teammitgliedern teilen, ohne sie allen zugänglich zu machen. Welche zwei Sichtbarkeits- und Freigabeoptionen können beim Speichern oder Konfigurieren einer benutzerdefinierten Listenansicht in Salesforce ausgewählt werden? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12840,7 +12840,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to quickly locate the 'Session Settings' page within the thousands of links available in the Setup navigation menu. Which Setup feature enables an administrator to filter and jump directly to administrative menu links by typing keywords in real time?",
-    "questionTextDe": "Welche Setup-Funktion ermöglicht es einem Administrator, Menülinks für administrative Einstellungen durch Eingabe von Schlüsselwörtern in Echtzeit zu filtern und direkt aufzurufen?",
+    "questionTextDe": "Ein Administrator muss die Seite „Session Settings“ unter Tausenden Links im Setup-Navigationsmenü schnell finden. Welche Setup-Funktion ermöglicht es einem Administrator, Menülinks für administrative Einstellungen durch Eingabe von Schlüsselwörtern in Echtzeit zu filtern und direkt aufzurufen?",
     "type": "single-choice",
     "options": [
       {
@@ -12876,8 +12876,8 @@
     "germanExplanation": "Das 'Quick Find'-Suchfeld im linken Navigationsbaum des Setup-Bereichs filtert alle administrativen Menüeinträge (z. B. Users, Profiles, Session Settings, Object Manager) während des Tippens in Sekundenschnelle.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Find What You Need in Setup with Quick Find.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
-      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.basics_nav_setup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "setup-navigation"
@@ -12891,7 +12891,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A project manager wants to quickly review their 10 most recently viewed records across Projects, Milestones, and Accounts without entering a query in search. Which two places in the Lightning user interface offer direct access to recently viewed records and items? (Choose two.)",
-    "questionTextDe": "Welche zwei Stellen in der Lightning-Benutzeroberfläche bieten direkten Zugriff auf zuletzt angesehene Datensätze und Elemente? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Projektmanager möchte die 10 zuletzt angesehenen Datensätze aus Projects, Milestones und Accounts schnell überblicken, ohne eine Suchanfrage einzugeben. Welche zwei Stellen in der Lightning-Benutzeroberfläche bieten direkten Zugriff auf zuletzt angesehene Datensätze und Elemente? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12926,9 +12926,12 @@
     "germanExplanation": "Zuletzt angesehene Datensätze sind über den Dropdown-Pfeil des jeweiligen Objekt-Reiters in der Navigationsleiste und sofort beim Hineinklicken in das globale Suchfeld (Recent Items) griffbereit.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Access Recent Records and Lists in Lightning Experience.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com and Starter",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and all versions of the Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5"
+      ]
     },
     "topicKey": "recently-viewed"
   },
@@ -12985,7 +12988,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A service rep must capture whether a customer opted in and, separately, the calendar day of consent. The time of day is not needed. Which two field types should capture the consent decision and its calendar day? (Choose two.)",
-    "questionTextDe": "Der Service muss erfassen, ob eine Einwilligung vorliegt, und an welchem Kalendertag sie erfolgte. Welche zwei Feldtypen passen? (Wähle zwei.)",
+    "questionTextDe": "Ein Service-Mitarbeiter muss erfassen, ob ein Kunde eingewilligt hat, und getrennt dazu den Kalendertag der Einwilligung. Die Uhrzeit wird nicht benötigt. Welche zwei Feldtypen passen für die Einwilligung und ihren Kalendertag? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13029,7 +13032,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator is configuring fields for an automotive inspection app and needs a field that automatically displays 'PASSED' if Score > 80, and 'FAILED' otherwise, without allowing manual user edits. Which custom field type should the administrator create to calculate and display values dynamically based on other record fields while remaining strictly read-only for end users?",
-    "questionTextDe": "Welchen benutzerdefinierten Feldtyp sollte der Administrator anlegen, um Werte basierend auf anderen Feldern dynamisch zu berechnen und anzuzeigen, während das Feld für Endbenutzer schreibgeschützt bleibt?",
+    "questionTextDe": "Ein Administrator konfiguriert Felder für eine App zur Fahrzeugprüfung und braucht ein Feld, das automatisch „PASSED“ anzeigt, wenn Score > 80, sonst „FAILED“ – ohne manuelle Bearbeitung durch Benutzer. Welchen benutzerdefinierten Feldtyp sollte der Administrator anlegen, um Werte basierend auf anderen Feldern dynamisch zu berechnen und anzuzeigen, während das Feld für Endbenutzer schreibgeschützt bleibt?",
     "type": "single-choice",
     "options": [
       {
@@ -13074,7 +13077,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An operations architect wants to review entity relationships and create new custom objects, fields, and relationship lookups in a single interactive visual canvas. Which Salesforce visual modeling tool provides an interactive entity-relationship diagram (ERD) canvas where administrators can design and modify schema entities?",
-    "questionTextDe": "Welches visuelle Modellierungswerkzeug in Salesforce bietet eine interaktive ERD-Arbeitsfläche (Entity-Relationship-Diagramm), auf der Administratoren Schema-Entitäten entwerfen und anpassen können?",
+    "questionTextDe": "Ein Operations-Architekt möchte Entitätsbeziehungen überblicken und neue benutzerdefinierte Objekte, Felder und Beziehungs-Lookups auf einer einzigen interaktiven visuellen Arbeitsfläche anlegen. Welches visuelle Modellierungswerkzeug in Salesforce bietet eine interaktive ERD-Arbeitsfläche (Entity-Relationship-Diagramm), auf der Administratoren Schema-Entitäten entwerfen und anpassen können?",
     "type": "single-choice",
     "options": [
       {
@@ -13119,7 +13122,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The legal compliance director demands that whenever an Opportunity is moved to 'Closed Lost', the sales rep must enter a reason in the 'Loss Reason' text field before saving. Which two components are required when defining a custom Validation Rule to enforce data entry compliance before a record can be saved? (Choose two.)",
-    "questionTextDe": "Welche zwei Komponenten sind beim Definieren einer benutzerdefinierten Validierungsregel erforderlich, um die Datenintegrität vor dem Speichern eines Datensatzes zu erzwingen? (Wählen Sie zwei.)",
+    "questionTextDe": "Der Leiter der Rechtsabteilung verlangt, dass ein Vertriebsmitarbeiter beim Verschieben einer Opportunity nach „Closed Lost“ vor dem Speichern einen Grund im Textfeld „Loss Reason“ eingeben muss. Welche zwei Komponenten sind beim Definieren einer benutzerdefinierten Validierungsregel erforderlich, um die Dateneingabe vor dem Speichern eines Datensatzes zu erzwingen? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13163,7 +13166,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A global consulting firm configures 'Country' and 'State/City' fields. The available options in 'State/City' must dynamically filter according to the selected 'Country'. Which Salesforce picklist configuration allows the values of one picklist field to be dynamically filtered based on the selection in a preceding field?",
-    "questionTextDe": "Welche Salesforce-Auswahllistenkonfiguration ermöglicht es, dass die Werte eines Feldes basierend auf der Auswahl in einem vorherigen Feld dynamisch gefiltert werden?",
+    "questionTextDe": "Ein globales Beratungsunternehmen konfiguriert die Felder „Country“ und „State/City“. Die Auswahl in „State/City“ soll sich dynamisch nach dem gewählten „Country“ filtern. Welche Salesforce-Auswahllistenkonfiguration ermöglicht es, dass die Werte eines Feldes basierend auf der Auswahl in einem vorherigen Feld dynamisch gefiltert werden?",
     "type": "single-choice",
     "options": [
       {
@@ -13207,7 +13210,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A team tracks equipment rentals. Staff may choose a return reason only from a fixed approved list. Each rental also needs a whole-number quantity. Which two field types should capture the approved return reason and quantity? (Choose two.)",
-    "questionTextDe": "Bei Gerätemieten ist ein Rückgabegrund aus einer festen Liste zu wählen. Außerdem wird eine ganzzahlige Menge erfasst. Welche zwei Feldtypen passen? (Wähle zwei.)",
+    "questionTextDe": "Ein Team verwaltet Gerätemieten. Der Rückgabegrund darf nur aus einer festen, genehmigten Liste gewählt werden. Zusätzlich wird eine ganzzahlige Menge erfasst. Welche zwei Feldtypen passen für den genehmigten Rückgabegrund und die Menge? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13251,7 +13254,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The payroll team wants to ensure that a confidential field 'Executive Bonus Percentage' on the Contact object cannot be viewed or edited by general sales reps, even if they use reports or data export. Which security feature is best suited to restrict visibility and editability of an individual field across all interfaces, reports, list views, and APIs?",
-    "questionTextDe": "Welche Sicherheitsfunktion ist am besten geeignet, um die Sichtbarkeit und Bearbeitbarkeit eines einzelnen Feldes über alle Schnittstellen, Berichte, Listenansichten und APIs hinweg einzuschränken?",
+    "questionTextDe": "Das Payroll-Team möchte sicherstellen, dass das vertrauliche Feld „Executive Bonus Percentage“ am Contact-Objekt von normalen Vertriebsmitarbeitern weder gesehen noch bearbeitet werden kann – auch nicht über Berichte oder Datenexport. Welche Sicherheitsfunktion ist am besten geeignet, um die Sichtbarkeit und Bearbeitbarkeit eines einzelnen Feldes über alle Schnittstellen, Berichte, Listenansichten und APIs hinweg einzuschränken?",
     "type": "single-choice",
     "options": [
       {
@@ -13338,7 +13341,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator creates a Roll-Up Summary field on the Account object to aggregate financial numbers from related Opportunities. Which two calculation functions are available when configuring a Roll-Up Summary field on a Master object in a Master-Detail relationship? (Choose two.)",
-    "questionTextDe": "Welche zwei Berechnungsfunktionen stehen beim Konfigurieren eines Rollup-Zusammenfassungsfeldes auf einem Master-Objekt in einer Master-Detail-Beziehung zur Verfügung? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator legt ein Rollup-Zusammenfassungsfeld am Account-Objekt an, um finanzielle Kennzahlen verknüpfter Opportunities zu aggregieren. Welche zwei Berechnungsfunktionen stehen beim Konfigurieren eines Rollup-Zusammenfassungsfeldes auf einem Master-Objekt in einer Master-Detail-Beziehung zur Verfügung? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13382,7 +13385,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales manager notices that API integrations are inserting invalid picklist values like 'Prospecting_v2' into the Lead Stage field. Which setting on a custom picklist field prevents users and API integrations from inserting values that are not explicitly defined in the picklist value list?",
-    "questionTextDe": "Welche Einstellung bei einem benutzerdefinierten Auswahllistenfeld verhindert, dass Benutzer und API-Integrationen Werte einfügen, die nicht explizit in der Werteliste definiert sind?",
+    "questionTextDe": "Ein Sales Manager stellt fest, dass API-Integrationen ungültige Auswahllistenwerte wie „Prospecting_v2“ in das Feld Lead Stage schreiben. Welche Einstellung bei einem benutzerdefinierten Auswahllistenfeld verhindert, dass Benutzer und API-Integrationen Werte einfügen, die nicht explizit in der Werteliste definiert sind?",
     "type": "single-choice",
     "options": [
       {
@@ -13514,7 +13517,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales manager needs to see total Opportunity revenue broken down by Stage along the vertical rows and by Close Month across horizontal column headers. Which report format must be configured in Lightning Report Builder to group data simultaneously by rows and by columns in a two-dimensional grid?",
-    "questionTextDe": "Welches Berichtsformat muss im Lightning Report Builder konfiguriert werden, um Daten gleichzeitig nach Zeilen und Spalten in einem zweidimensionalen Raster zu gruppieren?",
+    "questionTextDe": "Ein Sales Manager möchte den Gesamtumsatz aus Opportunities nach Stage in vertikalen Zeilen und nach Abschlussmonat in horizontalen Spaltenköpfen sehen. Welches Berichtsformat muss im Lightning Report Builder konfiguriert werden, um Daten gleichzeitig nach Zeilen und Spalten in einem zweidimensionalen Raster zu gruppieren?",
     "type": "single-choice",
     "options": [
       {
@@ -13691,7 +13694,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A customer support director wants a single KPI metric on their dashboard displaying the exact total number of escalated Cases opened today. Which dashboard component type is best suited to highlight a single key aggregate number or KPI value prominently on a dashboard?",
-    "questionTextDe": "Welcher Dashboard-Komponententyp ist am besten geeignet, um eine einzelne zentrale Kennzahl (KPI) oder Gesamtsumme prominent auf einem Dashboard hervorzuheben?",
+    "questionTextDe": "Ein Kundensupport-Leiter möchte eine einzelne KPI-Kachel auf seinem Dashboard, die die exakte Gesamtzahl der heute eröffneten eskalierten Cases zeigt. Welcher Dashboard-Komponententyp ist am besten geeignet, um eine einzelne zentrale Kennzahl (KPI) oder Gesamtsumme prominent auf einem Dashboard hervorzuheben?",
     "type": "single-choice",
     "options": [
       {
@@ -13736,7 +13739,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A finance manager wants an email copy of the 'Weekly Billing Reconciliation' report delivered to their inbox automatically every Monday at 08:00 AM. Which feature should the finance manager utilize to receive automated recurring email updates of a specific report?",
-    "questionTextDe": "Welche Funktion sollte der Finanzmanager nutzen, um automatisierte, wiederkehrende E-Mail-Aktualisierungen eines bestimmten Berichts zu erhalten?",
+    "questionTextDe": "Ein Finanzmanager möchte die E-Mail-Kopie des Reports „Weekly Billing Reconciliation“ jeden Montag um 08:00 Uhr automatisch in seinem Posteingang erhalten. Welche Funktion sollte der Finanzmanager nutzen, um automatisierte, wiederkehrende E-Mail-Aktualisierungen eines bestimmten Berichts zu erhalten?",
     "type": "single-choice",
     "options": [
       {
@@ -14341,8 +14344,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A rep opens a Contact and wants to see past emails and upcoming tasks for this person in order of date. Where should the rep look?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter öffnet einen Contact und möchte frühere E-Mails und anstehende Aufgaben zu dieser Person nach Datum sehen. Wo sollte er nachsehen?",
+    "questionText": "A rep opens a Contact and wants to see past emails and upcoming tasks for this person in one place. Where should the rep look?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter öffnet einen Contact und möchte frühere E-Mails und anstehende Aufgaben zu dieser Person an einem Ort sehen. Wo sollte er nachsehen?",
     "type": "single-choice",
     "options": [
       {
@@ -14373,7 +14376,7 @@
     "signalWordAnalysis": [
       "'past' und 'upcoming' in einer Reihenfolge deuten auf eine Zeitleiste hin."
     ],
-    "germanExplanation": "Die Aktivitätszeitleiste auf dem Datensatz zeigt E-Mails, Anrufe, Aufgaben und Termine in zeitlicher Ordnung.",
+    "germanExplanation": "Die Aktivitätszeitleiste auf dem Datensatz zeigt vergangene, aktuelle und künftige Aktivitäten übersichtlich an.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.lex_pro_tips_activity_timeline.htm&language=en_US&type=5",
@@ -14475,7 +14478,7 @@
     "source": "https://developer.salesforce.com/docs/platform/aura-platform/guide/data-service-display-density.html",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/aura-platform/guide/data-service-display-density.html",
-      "edition": "Lightning Experience, all editions",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "display-density"
@@ -14576,7 +14579,7 @@
     "id": "fnd-new-083",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -16162,15 +16165,15 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator wants the Account page to show compact links to the related lists, including the number of related records. Which standard component should be added?",
-    "questionTextDe": "Eine Administratorin möchte auf der Account-Seite kompakte Links zu den verwandten Listen mit der Anzahl der Datensätze zeigen. Welche Standardkomponente sollte sie hinzufügen?",
+    "questionText": "An administrator wants the Account page to show compact links to the related lists. Which standard component should be added?",
+    "questionTextDe": "Eine Administratorin möchte auf der Account-Seite kompakte Links zu den verwandten Listen zeigen. Welche Standardkomponente sollte sie hinzufügen?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Related List Quick Links",
         "correct": true,
-        "explanation": "Diese Komponente zeigt Links zu verwandten Listen mit der Anzahl der Datensätze."
+        "explanation": "Diese Komponente zeigt kompakte Links zu verwandten Listen."
       },
       {
         "id": "b",
