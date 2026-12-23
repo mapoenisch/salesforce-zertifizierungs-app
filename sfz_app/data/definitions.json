@@ -1315,11 +1315,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Loop Element",
-    "definition": "A Flow Builder element that repeats a set of actions once for each item in a collection, such as processing every record in a list.",
+    "definition": "A Flow Builder element repeating actions once per item in a collection.",
     "distractorDefinitions": [
-      "A Flow Builder element that retrieves records from Salesforce matching filter criteria.",
-      "A Flow Builder element that splits the flow into different paths based on conditions.",
-      "A Flow that runs automatically in the background whenever a record is created, updated, or deleted."
+      "A Flow Builder element retrieving records matching filter rules.",
+      "A Flow Builder element branching flow execution along conditional routes.",
+      "A background automation launching automatically whenever records change."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das eine Reihe von Aktionen für jedes Element einer Sammlung wiederholt, z. B. für jeden Datensatz einer Liste.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1332,11 +1332,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Schedule-Triggered Flow",
-    "definition": "A Flow that runs automatically at a specified date, time, and frequency, independent of any specific record being created or updated.",
+    "definition": "A Flow running on a fixed date, time, and frequency without record edits.",
     "distractorDefinitions": [
-      "A Flow that runs automatically in the background whenever a record is created, updated, or deleted.",
-      "A Flow that runs without displaying any screens and is typically triggered by Apex or another flow.",
-      "A Flow type that displays one or more screens to collect input from a user."
+      "A background Flow launching whenever records are created, saved, or deleted.",
+      "A headless Flow invoked directly by Apex, schedules, or another Flow call.",
+      "An interactive Flow rendering screens to collect guided input from users."
     ],
     "germanExplanation": "Ein Flow, der automatisch zu einem festgelegten Datum, Zeitpunkt und in einer definierten Häufigkeit läuft, unabhängig von einer Datensatzänderung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1349,11 +1349,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Approval Step",
-    "definition": "A single stage within an approval process that defines its entry criteria and the specific approver or approvers responsible for that stage.",
+    "definition": "An approval process stage setting entry criteria and assigned approvers.",
     "distractorDefinitions": [
-      "A process that routes a record to one or more approvers who must accept or reject it before it can proceed.",
-      "A rule that automatically reassigns or notifies someone when a time limit is exceeded.",
-      "A Flow Builder element that splits the flow into different paths based on conditions."
+      "A multi-stage workflow routing records to approvers before proceeding.",
+      "A time-based rule checking overdue age to reassign unresolved cases.",
+      "A Flow Builder element routing execution paths by conditional criteria."
     ],
     "germanExplanation": "Eine einzelne Stufe innerhalb eines Approval Process, die Eintrittskriterien und den zuständigen Genehmiger oder die Genehmiger dieser Stufe festlegt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1366,11 +1366,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Subflow",
-    "definition": "A Flow element that calls another, separate flow from within the current flow, allowing reusable automation logic to be shared across multiple flows.",
+    "definition": "A Flow element invoking another separate Flow to share reusable logic.",
     "distractorDefinitions": [
-      "A Flow that runs automatically at a specified date, time, and frequency.",
-      "A Flow Builder element that repeats a set of actions for each item in a collection.",
-      "A Flow element that pauses and waits for a defined event before continuing."
+      "A Flow running automatically on a configured date, time, and cadence.",
+      "A Flow Builder element repeating actions across every item in a list.",
+      "A Flow Builder element pausing execution until a scheduled time or event."
     ],
     "germanExplanation": "Ein Flow-Element, das einen anderen, separaten Flow innerhalb des aktuellen Flows aufruft, sodass wiederverwendbare Automatisierungslogik geteilt werden kann.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1383,11 +1383,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Prompt",
-    "definition": "In Agentforce, the instructions and context that guide how an AI agent interprets a request and generates its response.",
+    "definition": "In Agentforce, instructions and context guiding how an AI agent responds.",
     "distractorDefinitions": [
-      "In Agentforce, a specific task the agent can perform, such as looking up an order, usually connected to a Flow or Apex.",
-      "In Agentforce, a subagent (formerly topic) that groups related instructions around one job the agent can do.",
-      "The tool used to create, test, and update prompts and instructions for an agent, including a conversation preview."
+      "In Agentforce, an executable task connected to Flow or Apex for real work.",
+      "In Agentforce, a subagent grouping instructions around one distinct user job.",
+      "A studio workspace used to author, test, and refine reusable agent prompts."
     ],
     "germanExplanation": "In Agentforce die Anweisungen und der Kontext, die steuern, wie ein KI-Agent eine Anfrage interpretiert und seine Antwort formuliert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1400,11 +1400,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Conversation Preview",
-    "definition": "A testing feature inside Agentforce Builder (formerly Agent Builder) that lets an administrator simulate a conversation with an agent to check its responses before deployment.",
+    "definition": "A testing view in Agentforce Builder (formerly Agent Builder) simulating agent chats pre-launch.",
     "distractorDefinitions": [
-      "The tool used to create, test, and update prompts and instructions for an AI agent.",
-      "In Agentforce, a subagent (formerly topic) that groups related instructions around one job the agent can do.",
-      "A specific task the agent can perform, usually connected to a Flow or Apex."
+      "A dedicated authoring studio used to write, ground, and test reusable generative prompt templates.",
+      "A focused subagent bundling instructions and actions around one specific customer request.",
+      "An executable capability wired to Flow or Apex allowing an AI agent to modify records."
     ],
     "germanExplanation": "Eine Testfunktion im Agentforce Builder (früher Agent Builder), mit der ein Administrator eine Konversation mit einem Agenten simulieren kann, bevor dieser live geht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1417,11 +1417,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Agent Permission",
-    "definition": "The set of access rights, based on the agent's underlying user, that determines which objects, fields, and actions an Agentforce agent is allowed to use.",
+    "definition": "User-based access rights governing which objects and actions an agent uses.",
     "distractorDefinitions": [
-      "The instructions and context that guide how an AI agent interprets a request and generates its response.",
-      "A testing feature that lets an administrator simulate a conversation with an agent before deployment.",
-      "A subagent (formerly topic) that groups related instructions around one job the agent can do."
+      "Written instructions and grounding context guiding how an AI agent responds.",
+      "A builder simulation panel letting admins test agent replies before rollout.",
+      "A modular Agentforce subagent grouping related rules around one task domain."
     ],
     "germanExplanation": "Die auf dem zugrundeliegenden Nutzer basierenden Zugriffsrechte, die festlegen, welche Objekte, Felder und Actions ein Agentforce-Agent nutzen darf.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1434,11 +1434,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Instructions",
-    "definition": "Natural-language guidelines (and optional Agent Script logic) within an Agentforce Subagent (formerly Topic) that tell the subagent how to handle conversations and run actions once selected—separate from the Name and Description used by the Agent Router for classification.",
+    "definition": "Natural-language rules (and optional Agent Script) in an Agentforce Subagent (formerly Topic) guiding selected tasks, distinct from Router Name/Description.",
     "distractorDefinitions": [
-      "In Agentforce, a specific task the agent can perform, such as creating a case, usually connected to a Flow or Apex.",
-      "The set of access rights that determines which objects and actions an agent is allowed to use.",
-      "A testing feature that lets an administrator simulate a conversation with an agent."
+      "In Agentforce, a callable task wired to Flow or Apex that lets an Agentforce Subagent (formerly Topic) retrieve records, send updates, or trigger automation.",
+      "The user permissions and assigned profile governing which Salesforce objects, record fields, and Agentforce actions an autonomous AI agent is allowed to invoke.",
+      "An interactive test panel in Agentforce Builder (formerly Agent Builder) where admins simulate user messages to verify replies before live deployment."
     ],
     "germanExplanation": "In natürlicher Sprache verfasste Verhaltensanweisungen (ggf. ergänzt durch Agent-Script-Logik) innerhalb eines Agentforce-Subagenten (früher Topic). Sie geben vor, wie er nach der Auswahl arbeitet und Actions nutzt – klar getrennt von Name und Beschreibung für die Zuständigkeitsprüfung durch den Agent Router.",
     "source": "Salesforce Help (ai.agent_topics.htm) zu Subagents, Classification Description und Instructions, geprüft am 2026-12-23",
