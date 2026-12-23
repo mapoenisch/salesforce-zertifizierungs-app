@@ -1,0 +1,786 @@
+[
+  {
+    "id": "vocab-adm-002",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Organization-Wide Default",
+    "clozeSentence": "The ____ setting defines the baseline, most restrictive level of record access before any sharing rules are applied.",
+    "options": [
+      "Organization-Wide Default",
+      "Role Hierarchy",
+      "Permission Set",
+      "Public Group"
+    ],
+    "correctOption": "Organization-Wide Default",
+    "germanExplanation": "Legt die restriktivste Grundeinstellung für Datensatzsichtbarkeit fest, bevor Sharing Rules oder Role Hierarchy sie erweitern.",
+    "salesforceContext": "Typischerweise 'Private' oder 'Public Read Only' für sensible Objekte wie Opportunities; alle weiteren Mechanismen können nur erweitern, nie einschränken.",
+    "memoryHook": "OWD = die geschlossenste Tür, alles andere öffnet nur mehr davon.",
+    "confusableTerms": [
+      "Sharing Rule",
+      "Role Hierarchy"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 2 und 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-005",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Lookup Relationship",
+    "clozeSentence": "A ____ loosely connects two objects; the child record can still exist if the parent is deleted.",
+    "options": [
+      "Lookup Relationship",
+      "Master-Detail Relationship",
+      "Junction Object",
+      "Record Type"
+    ],
+    "correctOption": "Lookup Relationship",
+    "germanExplanation": "Lose Objektbeziehung: Der Kind-Datensatz existiert unabhängig vom Eltern-Datensatz weiter, auch wenn dieser gelöscht wird.",
+    "salesforceContext": "Wird genutzt, wenn Datensätze verknüpft, aber nicht in Sicherheit und Löschverhalten voneinander abhängig sein sollen.",
+    "memoryHook": "Lookup = lose Verbindung, jeder überlebt für sich.",
+    "confusableTerms": [
+      "Master-Detail Relationship",
+      "Junction Object"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-013",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Data Loader",
+    "clozeSentence": "For loading 50,000 or more records at once, an administrator should use ____ rather than the Import Wizard.",
+    "options": [
+      "Data Loader",
+      "Import Wizard",
+      "Report Export",
+      "Duplicate Rule"
+    ],
+    "correctOption": "Data Loader",
+    "germanExplanation": "Werkzeug für große, wiederkehrende Datenoperationen (Import, Update, Export, Löschung) über die Benutzeroberfläche hinaus.",
+    "salesforceContext": "Unterstützt beliebige Standard- und Custom-Objekte, im Gegensatz zum eingeschränkteren Import Wizard.",
+    "memoryHook": "Data Loader = das schwere Geschütz für große Datenmengen.",
+    "confusableTerms": [
+      "Import Wizard"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-015",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Validation Rule",
+    "clozeSentence": "A ____ prevents a record from being saved unless the data meets a defined formula-based condition.",
+    "options": [
+      "Validation Rule",
+      "Duplicate Rule",
+      "Sharing Rule",
+      "Assignment Rule"
+    ],
+    "correctOption": "Validation Rule",
+    "germanExplanation": "Verhindert das Speichern eines Datensatzes, wenn eine formelbasierte Bedingung nicht erfüllt ist.",
+    "salesforceContext": "Typisches Beispiel: Pflichtfeld nur bei bestimmtem Picklist-Wert erzwingen.",
+    "memoryHook": "Validation Rule = Türsteher fürs Speichern, prüft Datenqualität.",
+    "confusableTerms": [
+      "Duplicate Rule"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-028",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Agentforce Builder (formerly Agent Builder)",
+    "clozeSentence": "____ is the tool used to create, test, and update prompts and instructions for an AI agent, including a conversation preview.",
+    "options": [
+      "Agentforce Builder (formerly Agent Builder)",
+      "Agentforce",
+      "Flow Builder",
+      "Lightning App Builder"
+    ],
+    "correctOption": "Agentforce Builder (formerly Agent Builder)",
+    "germanExplanation": "Werkzeug zum Erstellen, Testen und Aktualisieren von Prompts und Anweisungen für einen KI-Agenten, inklusive Konversationsvorschau.",
+    "salesforceContext": "Laut Exam Outline gehört das Pflegen/Aktualisieren von Prompts und leichtes Testen (Conversation Preview) explizit dazu.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = die Werkstatt, in der ein Agentforce-Agent zusammengebaut wird.",
+    "confusableTerms": [
+      "Agentforce",
+      "Flow Builder"
+    ],
+    "confusableNotes": {"Flow Builder": "Werkzeug zum Erstellen automatisierter Abläufe (Flows), nicht von KI-Agenten."},
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-fnd-007",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Global Search",
+    "clozeSentence": "____ lets a user find any record across multiple objects from a single search bar at the top of the page.",
+    "options": [
+      "Global Search",
+      "List View",
+      "App Launcher",
+      "Kanban View"
+    ],
+    "correctOption": "Global Search",
+    "germanExplanation": "Ermöglicht es, über eine einzige Suchleiste am oberen Seitenrand Datensätze objektübergreifend zu finden.",
+    "salesforceContext": "Durchsucht standardmäßig alle Objekte, für die der Nutzer Leserechte hat.",
+    "memoryHook": "Global Search = eine Suchleiste, alle Objekte auf einmal.",
+    "confusableTerms": [
+      "List View"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-fnd-011",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Report",
+    "clozeSentence": "A ____ displays a set of records that meet specific criteria, arranged in rows and columns.",
+    "options": [
+      "Report",
+      "Dashboard",
+      "Report Type",
+      "List View"
+    ],
+    "correctOption": "Report",
+    "germanExplanation": "Zeigt eine Menge von Datensätzen, die bestimmte Kriterien erfüllen, in Zeilen und Spalten an.",
+    "salesforceContext": "Grundlage für Dashboards, die Report-Daten grafisch visualisieren.",
+    "memoryHook": "Report = die Tabelle mit den Rohdaten.",
+    "confusableTerms": [
+      "Dashboard"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-033",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Outlook Integration",
+    "clozeSentence": "____ lets users see and log Salesforce records like Contacts and Opportunities directly from within their email and calendar application.",
+    "options": [
+      "Outlook Integration",
+      "Chatter Group",
+      "Managed Package",
+      "AgentExchange (formerly AppExchange)"
+    ],
+    "correctOption": "Outlook Integration",
+    "germanExplanation": "Ermöglicht es Nutzern, Salesforce-Datensätze wie Contacts und Opportunities direkt aus ihrem E-Mail- und Kalenderprogramm heraus zu sehen und zu protokollieren.",
+    "salesforceContext": "Teil der Productivity-Tools, die Vertrieb und Service den Wechsel zwischen E-Mail-Programm und Salesforce ersparen sollen.",
+    "memoryHook": "Outlook Integration = Salesforce-Daten direkt im E-Mail-Postfach sichtbar machen.",
+    "confusableTerms": [
+      "Chatter Group"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-034",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Prompt Builder",
+    "clozeSentence": "____ is the tool administrators use to design and test the instructions (prompts) that guide how an Agentforce agent responds.",
+    "options": [
+      "Prompt Builder",
+      "Agentforce Builder (formerly Agent Builder)",
+      "Flow Builder",
+      "Lightning App Builder"
+    ],
+    "correctOption": "Prompt Builder",
+    "germanExplanation": "Werkzeug, mit dem Administratoren die Anweisungen (Prompts) gestalten und testen, die das Verhalten eines Agentforce-Agenten steuern.",
+    "salesforceContext": "Ergänzt den Agentforce Builder (früher Agent Builder): Agentforce Builder definiert, WAS ein Agent kann (Subagents, früher Topics, sowie Actions), Prompt Builder feilt an WIE er formuliert und antwortet.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = Fähigkeiten festlegen, Prompt Builder = Formulierung/Ton feinschleifen.",
+    "confusableTerms": [
+      "Agentforce Builder (formerly Agent Builder)"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-042",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Autolaunched Flow",
+    "clozeSentence": "An ____ runs without displaying any screens and is typically triggered by Apex, another flow, or a Quick Action rather than running automatically on a record change.",
+    "options": [
+      "Autolaunched Flow",
+      "Screen Flow",
+      "Record-Triggered Flow",
+      "Scheduled Flow"
+    ],
+    "correctOption": "Autolaunched Flow",
+    "germanExplanation": "Läuft ohne Bildschirmmasken und wird typischerweise über Apex, einen anderen Flow oder eine Quick Action gestartet statt automatisch bei einer Datensatzänderung.",
+    "salesforceContext": "Anders als Record-Triggered Flows starten Autolaunched Flows nicht automatisch bei jeder Datensatzänderung, sondern müssen aktiv aufgerufen werden.",
+    "memoryHook": "Autolaunched = kein Bildschirm, aber auch kein automatischer Auslöser bei Datensatzänderung.",
+    "confusableTerms": [
+      "Screen Flow",
+      "Record-Triggered Flow"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-052",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Field-Level Security",
+    "clozeSentence": "____ controls whether a user can view or edit a specific field, independent of object-level permissions.",
+    "options": [
+      "Field-Level Security",
+      "Object Permissions",
+      "Page Layout",
+      "Validation Rule"
+    ],
+    "correctOption": "Field-Level Security",
+    "germanExplanation": "Steuert, ob ein Nutzer ein bestimmtes Feld sehen oder bearbeiten darf, unabhängig von Objektberechtigungen.",
+    "salesforceContext": "Wird über Profile oder Permission Sets gesetzt; ein sichtbares Feld auf dem Page Layout bleibt trotzdem verborgen, wenn Field-Level Security es sperrt.",
+    "memoryHook": "Field-Level Security = die feinste Sicherheitsebene, pro einzelnem Feld.",
+    "confusableTerms": [
+      "Object Permissions",
+      "Page Layout"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-055",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Login IP Ranges",
+    "clozeSentence": "____ restrict a profile so users can only log in from approved network addresses without needing extra identity verification.",
+    "options": [
+      "Login IP Ranges",
+      "Login Hours",
+      "Trusted IP Range",
+      "Session Settings"
+    ],
+    "correctOption": "Login IP Ranges",
+    "germanExplanation": "Beschränken ein Profil auf freigegebene IP-Adressbereiche, aus denen sich Nutzer ohne zusätzliche Identitätsprüfung anmelden können.",
+    "salesforceContext": "Anmeldungen außerhalb dieses Bereichs können zusätzliche Verifizierung verlangen oder ganz blockiert werden.",
+    "memoryHook": "Login IP Ranges = von wo aus darf ich rein.",
+    "confusableTerms": [
+      "Login Hours",
+      "Trusted IP Range"
+    ],
+    "confusableNotes": {"Trusted IP Range": "Gilt für die ganze Org: Aus diesen IP-Bereichen entfällt die zusätzliche Identitätsprüfung. Andere Adressen werden dadurch nicht gesperrt."},
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-057",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Delegated Administration",
+    "clozeSentence": "____ lets non-admin users manage specific users and unlock specific custom objects without granting them full System Administrator access.",
+    "options": [
+      "Delegated Administration",
+      "Permission Set Group",
+      "Role Hierarchy",
+      "Public Group"
+    ],
+    "correctOption": "Delegated Administration",
+    "germanExplanation": "Ermöglicht es Nicht-Admins, bestimmte Nutzer zu verwalten und bestimmte Custom Objects freizuschalten, ohne volle Systemadministrator-Rechte zu erhalten.",
+    "salesforceContext": "Nützlich für größere Organisationen, in denen Teamleiter selbst Nutzer ihres Bereichs zurücksetzen dürfen sollen.",
+    "memoryHook": "Delegated Administration = Admin-Rechte gezielt abgeben, ohne alles freizugeben.",
+    "confusableTerms": [
+      "Permission Set Group"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-060",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "hard",
+    "term": "Named Credential",
+    "clozeSentence": "A ____ stores the endpoint URL and authentication details needed for Salesforce to call an external system securely.",
+    "options": [
+      "Named Credential",
+      "Connected App",
+      "Single Sign-On",
+      "Trusted IP Range"
+    ],
+    "correctOption": "Named Credential",
+    "germanExplanation": "Speichert die Endpunkt-URL und Authentifizierungsdaten, damit Salesforce ein externes System sicher aufrufen kann.",
+    "salesforceContext": "Trennt Verbindungsdetails vom eigentlichen Integrationscode, damit Anmeldedaten nicht hart codiert werden müssen.",
+    "memoryHook": "Named Credential = der sichere Schlüsselbund für externe Systeme.",
+    "confusableTerms": [
+      "Connected App"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-076",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Path",
+    "clozeSentence": "A ____ visually guides users through the stages of a record, such as Opportunity stages, with guidance for each step.",
+    "options": [
+      "Path",
+      "Kanban View",
+      "Compact Layout",
+      "Sales Path"
+    ],
+    "correctOption": "Path",
+    "germanExplanation": "Führt Nutzer visuell durch die Phasen eines Datensatzes, z. B. Opportunity-Stages, inklusive Hinweisen je Schritt.",
+    "salesforceContext": "Lässt sich pro Record Type mit eigenen Leitfäden und Pflichtfeld-Hinweisen konfigurieren.",
+    "memoryHook": "Path = der Fortschrittsbalken mit Tipps oben auf der Detailseite.",
+    "confusableTerms": [
+      "Kanban View"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-077",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Quick Action",
+    "clozeSentence": "A ____ lets a user create a record, log a call, or send an email directly from a button without navigating away from the page.",
+    "options": [
+      "Quick Action",
+      "Global Action",
+      "Custom Tab",
+      "Path"
+    ],
+    "correctOption": "Quick Action",
+    "germanExplanation": "Ermöglicht es, direkt über eine Schaltfläche einen Datensatz anzulegen, einen Anruf zu protokollieren oder eine E-Mail zu senden, ohne die Seite zu verlassen.",
+    "salesforceContext": "Objektspezifische Quick Actions erscheinen auf der jeweiligen Detailseite, Global Actions überall.",
+    "memoryHook": "Quick Action = die schnelle Ein-Klick-Aktion direkt auf der Seite.",
+    "confusableTerms": [
+      "Global Action"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-080",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "App Manager",
+    "clozeSentence": "The ____ in Setup lists all Lightning and connected apps and lets an administrator create or edit them.",
+    "options": [
+      "App Manager",
+      "Object Manager",
+      "App Launcher",
+      "Lightning App Builder"
+    ],
+    "correctOption": "App Manager",
+    "germanExplanation": "Listet in Setup alle Lightning- und Connected Apps auf und erlaubt Administratoren, sie anzulegen oder zu bearbeiten.",
+    "salesforceContext": "Zu unterscheiden vom App Launcher, mit dem Endnutzer zwischen Apps wechseln.",
+    "memoryHook": "App Manager = die Verwaltung der Apps, App Launcher = das Wechseln zwischen ihnen.",
+    "confusableTerms": [
+      "App Launcher"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-085",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Sales Path",
+    "clozeSentence": "A ____ guides sales reps through opportunity stages with tips and key fields shown at each step.",
+    "options": [
+      "Sales Path",
+      "Path",
+      "Kanban View",
+      "Sales Process"
+    ],
+    "correctOption": "Sales Path",
+    "germanExplanation": "Führt Vertriebsmitarbeiter mit Tipps und wichtigen Feldern durch die Opportunity-Stages.",
+    "salesforceContext": "Konkrete, für Opportunities konfigurierte Ausprägung des allgemeinen Path-Features.",
+    "memoryHook": "Sales Path = Path speziell für Opportunities.",
+    "confusableTerms": [
+      "Path"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-092",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Big Deal Alert",
+    "clozeSentence": "A ____ automatically notifies a sales manager in Chatter when an opportunity above a certain amount is won.",
+    "options": [
+      "Big Deal Alert",
+      "Approval Process",
+      "Escalation Rule",
+      "Forecasting"
+    ],
+    "correctOption": "Big Deal Alert",
+    "germanExplanation": "Benachrichtigt automatisch einen Vertriebsleiter in Chatter, wenn eine Opportunity oberhalb eines Schwellenwerts gewonnen wird.",
+    "salesforceContext": "Kleine, deklarative Automatisierung ohne Zusatzsoftware, direkt in den Opportunity-Einstellungen konfigurierbar.",
+    "memoryHook": "Big Deal Alert = automatische Feier-Nachricht bei großen Deals.",
+    "confusableTerms": [
+      "Approval Process"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-105",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Lightning Sync",
+    "clozeSentence": "____ automatically synchronizes contacts and events between Salesforce and a connected Microsoft or Google email account.",
+    "options": [
+      "Lightning Sync",
+      "Salesforce Inbox",
+      "Outlook Integration",
+      "Shared Activities"
+    ],
+    "correctOption": "Lightning Sync",
+    "germanExplanation": "Synchronisiert automatisch Contacts und Events zwischen Salesforce und einem verbundenen Microsoft- oder Google-E-Mail-Konto.",
+    "salesforceContext": "Läuft im Hintergrund, im Unterschied zur direkten Integration innerhalb von Outlook oder Gmail.",
+    "memoryHook": "Lightning Sync = automatischer Abgleich im Hintergrund.",
+    "confusableTerms": [
+      "Outlook Integration"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-106",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Salesforce Inbox",
+    "clozeSentence": "____ is a productivity tool that lets sales reps see Salesforce data and log emails directly inside their email client.",
+    "options": [
+      "Salesforce Inbox",
+      "Lightning Sync",
+      "Outlook Integration",
+      "Email Template"
+    ],
+    "correctOption": "Salesforce Inbox",
+    "germanExplanation": "Produktivitätswerkzeug, mit dem Vertriebsmitarbeiter Salesforce-Daten sehen und E-Mails direkt im E-Mail-Client protokollieren können.",
+    "salesforceContext": "Bietet u. a. E-Mail-Tracking und die Möglichkeit, Salesforce-Datensätze aus dem Posteingang heraus anzulegen.",
+    "memoryHook": "Salesforce Inbox = Salesforce direkt im E-Mail-Postfach.",
+    "confusableTerms": [
+      "Lightning Sync"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-116",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Joined Report",
+    "clozeSentence": "A ____ combines data from multiple, otherwise unrelated report types into separate blocks on a single report.",
+    "options": [
+      "Joined Report",
+      "Matrix Report",
+      "Custom Report Type",
+      "Dashboard Component"
+    ],
+    "correctOption": "Joined Report",
+    "germanExplanation": "Kombiniert Daten aus mehreren, sonst unabhängigen Report-Typen als separate Blöcke innerhalb eines einzigen Reports.",
+    "salesforceContext": "Nützlich, um z. B. Opportunity- und Case-Daten nebeneinander in einer Übersicht darzustellen.",
+    "memoryHook": "Joined Report = mehrere Report-Blöcke nebeneinander in einem Report.",
+    "confusableTerms": [
+      "Matrix Report"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-119",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Report Subscription",
+    "clozeSentence": "A ____ automatically emails a report to a user on a defined schedule, such as every Monday morning.",
+    "options": [
+      "Report Subscription",
+      "Scheduled Report",
+      "Dashboard Refresh",
+      "Report Export"
+    ],
+    "correctOption": "Report Subscription",
+    "germanExplanation": "Versendet einem Nutzer automatisch nach einem festgelegten Zeitplan einen Report per E-Mail, z. B. jeden Montagmorgen.",
+    "salesforceContext": "Kann an Bedingungen geknüpft werden, z. B. nur senden, wenn ein bestimmter Schwellenwert überschritten ist.",
+    "memoryHook": "Report Subscription = der Report kommt automatisch per E-Mail zu mir.",
+    "confusableTerms": [
+      "Scheduled Report"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-adm-120",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Scheduled Report",
+    "clozeSentence": "A ____ automatically runs and refreshes a report's data at set times, so it is always current when opened.",
+    "options": [
+      "Scheduled Report",
+      "Report Subscription",
+      "Dashboard Refresh",
+      "Dynamic Dashboard"
+    ],
+    "correctOption": "Scheduled Report",
+    "germanExplanation": "Lässt einen Report automatisch zu festen Zeiten neu berechnen, damit die Daten beim Öffnen aktuell sind.",
+    "salesforceContext": "Zu unterscheiden von der Report Subscription, die zusätzlich aktiv eine E-Mail verschickt.",
+    "memoryHook": "Scheduled Report aktualisiert, Report Subscription verschickt zusätzlich per Mail.",
+    "confusableTerms": [
+      "Report Subscription"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-135",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Scheduled-Triggered Flow",
+    "clozeSentence": "A ____ runs automatically at a specific date and time, or on a recurring schedule, independent of any record change.",
+    "options": [
+      "Scheduled-Triggered Flow",
+      "Record-Triggered Flow",
+      "Screen Flow",
+      "Autolaunched Flow"
+    ],
+    "correctOption": "Scheduled-Triggered Flow",
+    "germanExplanation": "Läuft automatisch zu einem festen Zeitpunkt oder wiederkehrend, unabhängig von einer Datensatzänderung.",
+    "salesforceContext": "Typischer Anwendungsfall: täglich prüfen, ob Verträge in den nächsten 30 Tagen auslaufen.",
+    "memoryHook": "Scheduled-Triggered Flow = startet nach der Uhr, nicht durch Datensatzänderung.",
+    "confusableTerms": [
+      "Record-Triggered Flow"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-adm-154",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Utterance",
+    "clozeSentence": "An ____ is an example phrase a customer might type or say, used to train an agent to recognize a specific subagent (formerly topic).",
+    "options": [
+      "Utterance",
+      "Instructions",
+      "Guardrail",
+      "Prompt"
+    ],
+    "correctOption": "Utterance",
+    "germanExplanation": "Eine Beispielformulierung, die ein Kunde tippen oder sagen könnte, um einen Agenten auf ein bestimmtes Thema zu trainieren.",
+    "salesforceContext": "Mehrere Utterances pro Subagent (früher Topic) helfen dem Agenten, ähnliche Formulierungen korrekt zuzuordnen.",
+    "memoryHook": "Utterance = das Beispiel dafür, wie ein Kunde es sagen könnte.",
+    "confusableTerms": [
+      "Instructions"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-fnd-043",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Developer Edition",
+    "clozeSentence": "A ____ is a free, full-featured Salesforce org intended for learning, building, and testing, without an expiration date.",
+    "options": [
+      "Developer Edition",
+      "Free Trial Org",
+      "Sandbox",
+      "Production Org"
+    ],
+    "correctOption": "Developer Edition",
+    "germanExplanation": "Eine kostenlose, voll funktionsfähige Salesforce-Org zum Lernen, Bauen und Testen, ohne Ablaufdatum.",
+    "salesforceContext": "Wird oft als Trailhead Playground für praktisches Üben zur Prüfungsvorbereitung genutzt.",
+    "memoryHook": "Developer Edition = dauerhaft kostenlos, ideal zum Üben.",
+    "confusableTerms": [
+      "Free Trial Org"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-fnd-048",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "User Menu",
+    "clozeSentence": "The ____ in the top-right corner lets a user access personal settings, switch to a sandbox, or log out.",
+    "options": [
+      "User Menu",
+      "Notification Bell",
+      "App Launcher",
+      "Setup"
+    ],
+    "correctOption": "User Menu",
+    "germanExplanation": "Ermöglicht oben rechts den Zugriff auf persönliche Einstellungen, den Wechsel in eine Sandbox oder das Abmelden.",
+    "salesforceContext": "Erreichbar über das eigene Profilbild oder Avatar-Icon.",
+    "memoryHook": "User Menu = das eigene Profil-Menü oben rechts.",
+    "confusableTerms": [
+      "Notification Bell"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-fnd-060",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Record Detail Page",
+    "clozeSentence": "A ____ shows all the field values, related lists, and activity for one specific record.",
+    "options": [
+      "Record Detail Page",
+      "Object Home",
+      "List View",
+      "Setup"
+    ],
+    "correctOption": "Record Detail Page",
+    "germanExplanation": "Zeigt alle Feldwerte, Related Lists und Aktivitäten eines einzelnen, konkreten Datensatzes an.",
+    "salesforceContext": "Wird erreicht, indem man auf einen Datensatz in einer List View oder einem Report klickt.",
+    "memoryHook": "Record Detail Page = die Seite für GENAU einen Datensatz.",
+    "confusableTerms": [
+      "Object Home"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "vocab-fnd-068",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Field Type",
+    "clozeSentence": "The ____ of a field, such as Text, Number, or Date, determines what kind of data it can store and how it is displayed.",
+    "options": [
+      "Field Type",
+      "Record Type",
+      "Object Type",
+      "Data Type"
+    ],
+    "correctOption": "Field Type",
+    "germanExplanation": "Bestimmt, welche Art von Daten ein Feld speichern kann und wie es angezeigt wird, z. B. Text, Zahl oder Datum.",
+    "salesforceContext": "Wird beim Anlegen eines Feldes einmalig festgelegt und lässt sich später nur eingeschränkt ändern.",
+    "memoryHook": "Field Type = welche Art Daten in dieses Feld passen.",
+    "confusableTerms": [
+      "Record Type"
+    ],
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "vocab-fnd-074",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Schema",
+    "clozeSentence": "The ____ of an org describes the complete structure of its objects, fields, and relationships.",
+    "options": [
+      "Schema",
+      "Data Model",
+      "Object Manager",
+      "Record"
+    ],
+    "correctOption": "Schema",
+    "germanExplanation": "Beschreibt die vollständige Struktur der Objekte, Felder und Beziehungen einer Org.",
+    "salesforceContext": "Kann grafisch im Schema Builder betrachtet werden, statt objektweise im Object Manager.",
+    "memoryHook": "Schema = die gesamte Struktur des Datenmodells.",
+    "confusableTerms": [
+      "Object Manager"
+    ],
+    "confusableNotes": {"Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."},
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "unklar"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "def-adm-009",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Support Process",
+    "definition": "A set of status values and stages that a case moves through, which can differ by case record type.",
+    "distractorDefinitions": [
+      "A rule that automatically routes a case to the correct queue based on criteria.",
+      "A rule that reassigns or escalates a case after a defined time limit.",
+      "An automated email sent to a customer immediately after a case is created."
+    ],
+    "germanExplanation": "Eine Abfolge von Status-Werten und Phasen, die ein Case durchläuft; kann je nach Case-Record-Type unterschiedlich sein.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "def-fnd-009",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Lookup Field",
+    "definition": "A field that creates a loose relationship between two objects, linking a record to another record without requiring it.",
+    "distractorDefinitions": [
+      "A field that stores free text without any connection to another object.",
+      "A relationship where deleting the parent record automatically deletes all related child records.",
+      "A field that automatically calculates a value based on other fields on the same record."
+    ],
+    "germanExplanation": "Ein Feld, das eine lose Verbindung zwischen zwei Objekten herstellt und einen Datensatz mit einem anderen verknüpft, ohne diese Verknüpfung zwingend zu machen.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "def-adm-016",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Case Team",
+    "definition": "A predefined set of users with specific roles and access levels who collaborate on a single case, such as a support agent and a specialist.",
+    "distractorDefinitions": [
+      "A queue where unassigned cases wait for the next available agent.",
+      "A group of users used only as a target for sharing rules.",
+      "A report that lists all open cases for a team."
+    ],
+    "germanExplanation": "Eine vordefinierte Gruppe von Nutzern mit festgelegten Rollen und Zugriffsrechten, die gemeinsam an einem einzelnen Case arbeiten, z. B. ein Support-Agent und ein Spezialist.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "def-adm-022",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Company Settings",
+    "definition": "The area in Setup that stores organization-wide details such as company name, address, fiscal year, default locale, and default time zone.",
+    "distractorDefinitions": [
+      "A record of the days and times when support agents are considered available for case handling.",
+      "A setting that lets an organization operate with more than one currency at the same time.",
+      "A license type that determines which standard features and objects a user can access."
+    ],
+    "germanExplanation": "Bereich in Setup, in dem organisationsweite Angaben wie Firmenname, Adresse, Geschäftsjahr, Standardsprache und Zeitzone hinterlegt sind.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "def-adm-023",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Fiscal Year",
+    "definition": "The 12-month accounting period an organization uses for reporting and forecasting, which can follow the standard calendar or a custom pattern.",
+    "distractorDefinitions": [
+      "A record of the days and times when support agents are considered available for case handling.",
+      "The setting that lets an organization operate with more than one currency at the same time.",
+      "The area in Setup that stores an organization's default locale, address, and time zone."
+    ],
+    "germanExplanation": "Das 12-Monats-Abrechnungszeitraum, den eine Organisation für Reporting und Forecasting nutzt; kann dem Standardkalender folgen oder individuell definiert sein.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "def-adm-038",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Campaign Member",
+    "definition": "A lead or contact associated with a specific campaign, tracked with a status such as 'Sent' or 'Responded' to measure engagement.",
+    "distractorDefinitions": [
+      "A record that tracks a specific marketing initiative, such as an email newsletter or trade show.",
+      "A feature that shows how much credit one or more campaigns get for contributing to a won opportunity.",
+      "A person or company that has shown interest but has not yet been qualified as a customer opportunity."
+    ],
+    "germanExplanation": "Ein Lead oder Contact, der einer bestimmten Kampagne zugeordnet ist und mit einem Status wie 'Sent' oder 'Responded' verfolgt wird.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "def-adm-045",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Queue",
+    "definition": "A holding area for records such as cases or leads that do not yet have an owner, from which team members can accept and work on items.",
+    "distractorDefinitions": [
+      "A named collection of users, roles, or groups used as a target for sharing rules.",
+      "A predefined set of users with specific roles who collaborate on a single case.",
+      "A rule that automatically assigns new cases to the correct owner based on criteria."
+    ],
+    "germanExplanation": "Sammelbereich für Datensätze wie Cases oder Leads ohne Besitzer, aus dem Teammitglieder Aufgaben übernehmen können.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "def-adm-050",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Data Export",
+    "definition": "A feature that lets an organization download a full or partial backup of its data as CSV files, either manually or on a scheduled basis.",
+    "distractorDefinitions": [
+      "A tool for large-volume, repeatable data operations such as bulk import, update, and deletion beyond the standard UI.",
+      "A feature that automatically identifies and stores older, rarely accessed records outside the main org to save space.",
+      "A wizard-guided tool for importing a limited number of standard object records."
+    ],
+    "germanExplanation": "Ermöglicht einer Organisation, ein vollständiges oder teilweises Backup der Daten als CSV-Dateien herunterzuladen, manuell oder zeitgesteuert.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "def-adm-056",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Scheduled Refresh",
+    "definition": "A dashboard setting that automatically updates the dashboard's data at a defined time interval, without requiring a user to open it manually.",
+    "distractorDefinitions": [
+      "A feature that automatically emails a report to a user on a defined schedule, such as every Monday morning.",
+      "A dashboard setting that shows each viewer their own data by running under the logged-in user.",
+      "A field created directly in a report that groups values into custom categories."
+    ],
+    "germanExplanation": "Eine Dashboard-Einstellung, die die Daten des Dashboards automatisch in festgelegten Zeitabständen aktualisiert, ohne dass es manuell geöffnet werden muss.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "def-adm-058",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "hard",
+    "term": "Default Automation User",
+    "definition": "A dedicated user account that certain automations can run as, so their actions do not depend on the permissions of whichever user triggers them.",
+    "distractorDefinitions": [
+      "The user whose access settings determine what data a static dashboard displays to its viewers.",
+      "A named collection of object, field, and system permissions assigned as a user's baseline access.",
+      "A rule that automatically routes a record to one or more approvers before it can proceed."
+    ],
+    "germanExplanation": "Ein dediziertes Nutzerkonto, unter dem bestimmte Automatisierungen laufen können, sodass deren Aktionen nicht von den Rechten des auslösenden Nutzers abhängen.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "def-adm-068",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Instructions",
+    "definition": "In Agentforce Builder (formerly Agent Builder), the natural-language guidance written within a subagent (formerly topic) that tells the agent when it applies and how it should behave.",
+    "distractorDefinitions": [
+      "In Agentforce, a specific task the agent can perform, such as creating a case, usually connected to a Flow or Apex.",
+      "The set of access rights that determines which objects and actions an agent is allowed to use.",
+      "A testing feature that lets an administrator simulate a conversation with an agent."
+    ],
+    "germanExplanation": "Im Agentforce Builder (früher Agent Builder) die in natürlicher Sprache verfasste Anleitung innerhalb eines Subagents (früher Topic), die festlegt, wann es zuständig ist und wie sich der Agent verhalten soll.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "def-fnd-040",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Dashboard Widget",
+    "definition": "A general term for a visual element on a dashboard, such as a chart, gauge, metric, or table, that presents data from an underlying report.",
+    "distractorDefinitions": [
+      "The layout style of a report, such as tabular, summary, matrix, or joined.",
+      "A field created directly in a report that groups values into custom categories.",
+      "A storage location for dashboards whose sharing settings control who can view or edit them."
+    ],
+    "germanExplanation": "Sammelbegriff für ein visuelles Element auf einem Dashboard, z. B. Diagramm, Messanzeige oder Tabelle, das Daten aus einem Report darstellt.",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "reviewStatus": "korrigieren"
+  }
+]

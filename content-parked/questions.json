@@ -1,0 +1,1605 @@
+[
+  {
+    "id": "q-adm-001",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants to warn users when they try to save a contact that closely matches an existing one, but it should not be blocked automatically since some near-matches are legitimate separate people. What should the administrator configure?",
+    "questionTextDe": "Universal Containers möchte Nutzer warnen, wenn sie einen Kontakt speichern, der einem bestehenden sehr ähnlich ist – das Speichern soll aber nicht automatisch blockiert werden, da manche nahezu identischen Datensätze berechtigte, unterschiedliche Personen sind. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A matching rule combined with a duplicate rule set to 'Alert'.",
+        "correct": true,
+        "explanation": "Die Matching Rule erkennt ähnliche Datensätze, die Duplicate Rule mit Aktion 'Alert' warnt den Nutzer, blockiert aber nicht."
+      },
+      {
+        "id": "b",
+        "text": "A validation rule that blocks saving whenever the email field is not empty.",
+        "correct": false,
+        "explanation": "Betrifft nicht die Duplikaterkennung, sondern eine unabhängige Feldbedingung."
+      },
+      {
+        "id": "c",
+        "text": "A duplicate rule set to 'Block'.",
+        "correct": false,
+        "explanation": "Würde das Speichern verhindern statt nur zu warnen. Das widerspricht der Anforderung."
+      },
+      {
+        "id": "d",
+        "text": "A sharing rule that restricts visibility of similar contacts.",
+        "correct": false,
+        "explanation": "Sharing Rules steuern Sichtbarkeit, nicht Duplikaterkennung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'should not be blocked automatically' schließt eine Duplicate Rule mit der Aktion 'Block' aus.",
+      "'warn' ist das Signalwort für die Aktion 'Alert' statt 'Block'."
+    ],
+    "germanExplanation": "Matching Rule + Duplicate Rule ist die Standardkombination für Duplikaterkennung; die Aktion ('Alert' vs. 'Block') steuert, ob nur gewarnt oder verhindert wird.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-003",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants to share one dashboard with all sales reps, but each rep should only see their own opportunities, not everyone else's. What should the administrator use?",
+    "questionTextDe": "Universal Containers möchte ein Dashboard mit allen Vertriebsmitarbeitern teilen, aber jeder Mitarbeiter soll nur die eigenen Opportunities sehen, nicht die aller anderen. Was sollte der Administrator verwenden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A dashboard with a fixed running user set to the sales manager.",
+        "correct": false,
+        "explanation": "Alle Betrachter würden dann die Daten des Managers sehen, nicht ihre eigenen."
+      },
+      {
+        "id": "c",
+        "text": "A joined report as the dashboard source.",
+        "correct": false,
+        "explanation": "Ein Joined Report kombiniert mehrere Report-Typen, löst aber nicht das Sichtbarkeitsproblem."
+      },
+      {
+        "id": "a",
+        "text": "A dynamic dashboard, running as the logged-in user.",
+        "correct": true,
+        "explanation": "Dynamic Dashboards laufen unter dem jeweils angemeldeten Nutzer, sodass jeder nur seine eigenen Daten sieht."
+      },
+      {
+        "id": "d",
+        "text": "A bucket field grouping opportunities by owner.",
+        "correct": false,
+        "explanation": "Gruppiert nur Werte innerhalb eines Reports, steuert aber nicht die Sichtbarkeit je Betrachter."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'each rep should only see their own' ist das zentrale Anforderungssignal für Dynamic Dashboards."
+    ],
+    "germanExplanation": "Dynamic Dashboards sind speziell dafür gedacht, ein Dashboard an viele Nutzer zu verteilen und dabei personalisierte Daten anzuzeigen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-012",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants to understand why a record-triggered flow ran only after a validation rule had already blocked an invalid save attempt. Which concept explains this behavior?",
+    "questionTextDe": "Ein Administrator möchte verstehen, warum ein datensatzgesteuerter Flow erst lief, nachdem eine Validierungsregel einen ungültigen Speicherversuch bereits blockiert hatte. Welches Konzept erklärt dieses Verhalten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Approval Process",
+        "correct": false,
+        "explanation": "Betrifft Freigabe-Workflows, nicht die technische Reihenfolge beim Speichern."
+      },
+      {
+        "id": "c",
+        "text": "Sharing Rule",
+        "correct": false,
+        "explanation": "Betrifft Sichtbarkeit, nicht die Speicherreihenfolge."
+      },
+      {
+        "id": "a",
+        "text": "Order of Execution",
+        "correct": true,
+        "explanation": "Die Order of Execution legt fest, dass Validation Rules vor bestimmten automatisierten Aktionen wie Record-Triggered Flows laufen."
+      },
+      {
+        "id": "d",
+        "text": "Escalation Rule",
+        "correct": false,
+        "explanation": "Betrifft zeitbasierte Eskalation, nicht die Speicherreihenfolge."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'ran only after a validation rule had already blocked' beschreibt direkt die Order of Execution."
+    ],
+    "germanExplanation": "Die Order of Execution ist die feste Reihenfolge (u. a. Validation Rules vor bestimmten Automatisierungsschritten), in der Salesforce beim Speichern eines Datensatzes vorgeht.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-fnd-016",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager opens a dashboard and wants to see the exact records behind one specific chart. What should they do?",
+    "questionTextDe": "Ein Manager öffnet ein Dashboard und möchte die exakten Datensätze hinter einem bestimmten Diagramm sehen. Was sollte er tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Edit the Dashboard's sharing settings so more users can open the folder.",
+        "correct": false,
+        "explanation": "Sharing-Einstellungen betreffen Zugriffsrechte, nicht die Anzeige einzelner Datensätze."
+      },
+      {
+        "id": "c",
+        "text": "Create a brand-new report from scratch.",
+        "correct": false,
+        "explanation": "Unnötig, da die Komponente bereits auf einem bestehenden Report basiert."
+      },
+      {
+        "id": "a",
+        "text": "Click on the chart component to drill down into its underlying report.",
+        "correct": true,
+        "explanation": "Dashboard-Komponenten basieren immer auf einem Report; ein Klick führt zu den zugrundeliegenden Datensätzen."
+      },
+      {
+        "id": "d",
+        "text": "Refresh the dashboard.",
+        "correct": false,
+        "explanation": "Ein Refresh aktualisiert nur die angezeigten Werte, zeigt aber keine Detaildatensätze."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'see the exact records behind one specific chart' verweist auf das Drill-down-Verhalten von Dashboard-Komponenten."
+    ],
+    "germanExplanation": "Jede Dashboard-Komponente basiert auf einem Report; per Klick lässt sich zu den einzelnen Datensätzen durchklicken.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-025",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants new employees to automatically get baseline object and field access on day one, based on their department, while still being able to grant a handful of individual users extra access to a specific custom object without changing anyone's baseline setup. What combination should the administrator use?",
+    "questionTextDe": "Universal Containers möchte, dass neue Mitarbeiter ab Tag eins Basis-Zugriffe auf Objekte und Felder erhalten – je nach Abteilung –, während einzelne Nutzer zusätzlich Zugriff auf ein bestimmtes benutzerdefiniertes Objekt bekommen sollen, ohne die Basiseinrichtung anderer zu ändern. Welche Kombination sollte der Administrator verwenden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Create one single profile for the whole company and adjust its settings whenever any individual employee needs more access than before.",
+        "correct": false,
+        "explanation": "Würde die Grundrechte für alle verändern, nicht nur für einzelne Nutzer."
+      },
+      {
+        "id": "c",
+        "text": "Use only public groups for both baseline and extra access.",
+        "correct": false,
+        "explanation": "Public Groups sind ein Sharing-Ziel, kein Werkzeug für Objekt-/Feldberechtigungen."
+      },
+      {
+        "id": "d",
+        "text": "Use only role hierarchy for both baseline and extra access.",
+        "correct": false,
+        "explanation": "Role Hierarchy steuert Datensatzsichtbarkeit, nicht Objekt-/Feldrechte."
+      },
+      {
+        "id": "a",
+        "text": "Assign a profile per department for baseline access, and use permission sets for the extra individual access.",
+        "correct": true,
+        "explanation": "Profile liefern die abteilungsbasierte Grundausstattung, Permission Sets ergänzen gezielt einzelne Nutzer, ohne das Profil zu verändern."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'baseline... based on their department' verweist auf Profile.",
+      "'a handful of individual users extra access... without changing anyone's baseline' verweist auf Permission Sets."
+    ],
+    "germanExplanation": "Profile bilden die abteilungsbasierte Grundausstattung, Permission Sets ergänzen punktuell einzelne Nutzer.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-029",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants a report to show only Opportunities that are either in the 'Negotiation' stage OR have an Amount over $100,000, but not simply all Opportunities matching both conditions at once. Which two things does the administrator need to combine?",
+    "questionTextDe": "Ein Administrator möchte, dass ein Bericht nur Opportunities zeigt, die entweder in der Phase ‚Negotiation' sind ODER einen Betrag über 100.000 $ haben – nicht einfach alle Opportunities, die beide Bedingungen gleichzeitig erfüllen. Welche zwei Dinge muss der Administrator kombinieren?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two report filters, one for Stage and one for Amount.",
+        "correct": true,
+        "explanation": "Beide Bedingungen müssen zunächst als eigene Report-Filter definiert werden."
+      },
+      {
+        "id": "c",
+        "text": "A single Bucket Field covering both conditions.",
+        "correct": false,
+        "explanation": "Bucket Fields gruppieren Werte, ersetzen aber keine ODER-Verknüpfung mehrerer Filter."
+      },
+      {
+        "id": "b",
+        "text": "Filter Logic set to '1 OR 2'.",
+        "correct": true,
+        "explanation": "Filter Logic verknüpft mehrere Filter gezielt mit ODER statt der Standard-UND-Verknüpfung."
+      },
+      {
+        "id": "d",
+        "text": "Two separate reports merged manually afterward.",
+        "correct": false,
+        "explanation": "Unnötig aufwendig, wenn Filter Logic dasselbe Ergebnis in einem Report liefert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'OR... but not simply all... matching both' schließt die Standard-UND-Verknüpfung aus und verlangt Filter Logic."
+    ],
+    "germanExplanation": "Zwei einzelne Filter plus eine ODER-Filter Logic sind die Standardlösung für solche Bedingungen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-039",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers operates on a financial year that starts on April 1 instead of January 1, and all revenue reports must align with this period. What should the administrator configure in Company Settings?",
+    "questionTextDe": "Universal Containers rechnet mit einem Geschäftsjahr, das am 1. April statt am 1. Januar beginnt, und alle Umsatzberichte müssen auf diesen Zeitraum ausgerichtet sein. Was sollte der Administrator in den Company Settings konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A new Business Hours entry starting in April.",
+        "correct": false,
+        "explanation": "Business Hours steuern Servicezeiten für Cases, nicht das Geschäftsjahr für Reporting."
+      },
+      {
+        "id": "c",
+        "text": "A Validation Rule blocking dates before April.",
+        "correct": false,
+        "explanation": "Verhindert nur bestimmte Dateneingaben, definiert aber kein Geschäftsjahr."
+      },
+      {
+        "id": "a",
+        "text": "A Custom Fiscal Year starting in April.",
+        "correct": true,
+        "explanation": "Custom Fiscal Year erlaubt ein Geschäftsjahr, das nicht am 1. Januar beginnt, und wird genau für solche abweichenden Zeiträume genutzt."
+      },
+      {
+        "id": "d",
+        "text": "A new Currency Type set to EUR.",
+        "correct": false,
+        "explanation": "Currency Management betrifft Währungen, nicht den Zeitraum des Geschäftsjahres."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'starts on April 1 instead of January 1' verweist direkt auf ein abweichendes Geschäftsjahr statt des Standardkalenders.",
+      "'must align with this period' zeigt, dass die Einstellung org-weit im Company-Settings-Bereich erfolgen muss."
+    ],
+    "germanExplanation": "Company Settings enthalten die Fiscal-Year-Konfiguration; ein Custom Fiscal Year erlaubt beliebige Start-Monate und sogar abweichende Perioden statt der 12 Standardkalendermonate.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-042",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Most users at Universal Containers never use the Marketing app and find it clutters their App Launcher. The administrator wants to hide it from their view without affecting users who do need it. What should be adjusted?",
+    "questionTextDe": "Die meisten Nutzer bei Universal Containers verwenden die Marketing-App nie und finden sie in ihrem App Launcher störend. Der Administrator möchte sie vor deren Blicken ausblenden, ohne Nutzer zu beeinträchtigen, die sie brauchen. Was sollte angepasst werden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "The page layout of the Marketing app's main object.",
+        "correct": false,
+        "explanation": "Page Layouts steuern Felder auf Datensätzen, nicht die Sichtbarkeit einer App im Launcher."
+      },
+      {
+        "id": "a",
+        "text": "The App Menu visibility for the relevant profiles.",
+        "correct": true,
+        "explanation": "Die App-Sichtbarkeit lässt sich pro Profil im App-Menü steuern, sodass nur berechtigte Profile die App im App Launcher sehen."
+      },
+      {
+        "id": "c",
+        "text": "The org-wide default for the Campaign object.",
+        "correct": false,
+        "explanation": "OWD steuert Datensatzsichtbarkeit, nicht die App-Sichtbarkeit selbst."
+      },
+      {
+        "id": "d",
+        "text": "The user's login hours.",
+        "correct": false,
+        "explanation": "Login Hours betreffen Anmeldezeiten, nicht die Sichtbarkeit von Apps."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'hide it from their view without affecting users who do need it' verlangt eine profilspezifische statt globale Änderung."
+    ],
+    "germanExplanation": "Die Sichtbarkeit einzelner Apps im App Launcher lässt sich gezielt pro Profil konfigurieren, ohne den Zugriff für andere Profile zu verändern.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-044",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Sales reps want to log a quick call and create a follow-up task from any record or from the Home page, without navigating to a specific object tab first. What should the administrator add?",
+    "questionTextDe": "Vertriebsmitarbeiter möchten von jedem Datensatz oder der Startseite aus schnell einen Anruf protokollieren und eine Folgeaufgabe erstellen, ohne vorher zu einem bestimmten Objekt-Tab zu navigieren. Was sollte der Administrator hinzufügen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A new Report Type for calls.",
+        "correct": false,
+        "explanation": "Report Types betreffen Auswertungen, nicht schnelle Dateneingabe."
+      },
+      {
+        "id": "c",
+        "text": "A Permission Set granting Task edit access, assigned one by one to every user who logs calls.",
+        "correct": false,
+        "explanation": "Regelt nur Rechte, erzeugt aber keine schnelle Eingabemöglichkeit von überall."
+      },
+      {
+        "id": "d",
+        "text": "A Record Type for the Task object.",
+        "correct": false,
+        "explanation": "Trennt Prozesse auf einem Objekt, bietet aber keinen globalen Zugriffspunkt."
+      },
+      {
+        "id": "a",
+        "text": "A Global Action for logging a call, added to the global publisher layout.",
+        "correct": true,
+        "explanation": "Global Actions sind von überall in Salesforce verfügbar, unabhängig vom aktuell geöffneten Objekt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'from any record or from the Home page' ist das klare Signal für eine Global Action statt einer objektgebundenen Quick Action."
+    ],
+    "germanExplanation": "Global Actions sind objektunabhängig überall in Salesforce verfügbar und eignen sich für schnelle, wiederkehrende Eingaben wie das Loggen eines Anrufs.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-045",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator is creating a new user for a sales rep. Which requirement must be met for the username field?",
+    "questionTextDe": "Ein Administrator legt einen neuen Nutzer für einen Vertriebsmitarbeiter an. Welche Anforderung muss beim Benutzernamen-Feld erfüllt sein?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It must be unique across all Salesforce orgs, typically formatted like an email address.",
+        "correct": true,
+        "explanation": "Salesforce-Benutzernamen müssen org-übergreifend eindeutig sein, nicht nur innerhalb der eigenen Organisation."
+      },
+      {
+        "id": "b",
+        "text": "It must match the user's email address exactly.",
+        "correct": false,
+        "explanation": "Username und E-Mail-Adresse können unterschiedlich sein, solange der Username eindeutig ist."
+      },
+      {
+        "id": "c",
+        "text": "It must be unique only within the current organization, so the same username can exist in other companies' orgs.",
+        "correct": false,
+        "explanation": "Die Eindeutigkeit gilt org-übergreifend über ganz Salesforce, nicht nur intern."
+      },
+      {
+        "id": "d",
+        "text": "It can be reused after a user is deactivated.",
+        "correct": false,
+        "explanation": "Der Username eines deaktivierten Nutzers bleibt reserviert und kann nicht direkt erneut vergeben werden, ohne ihn zu ändern."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'must be met' verlangt die technisch zwingende Regel, nicht nur eine Empfehlung."
+    ],
+    "germanExplanation": "Salesforce-Benutzernamen müssen global über alle Salesforce-Organisationen hinweg eindeutig sein und folgen meist einem E-Mail-ähnlichen Format.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-050",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers is deactivating a user who is leaving the company. Which two things does the administrator need to be aware of regarding this process?",
+    "questionTextDe": "Universal Containers deaktiviert einen Nutzer, der das Unternehmen verlässt. Worüber muss sich der Administrator bei diesem Vorgang über zwei Dinge im Klaren sein?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "Deactivating a user automatically deletes all records they ever owned.",
+        "correct": false,
+        "explanation": "Datensätze bleiben erhalten; sie werden nicht automatisch gelöscht."
+      },
+      {
+        "id": "a",
+        "text": "The user record cannot be deleted, only deactivated (frozen or marked inactive).",
+        "correct": true,
+        "explanation": "Salesforce erlaubt aus Datenintegritätsgründen kein Löschen von Nutzern; sie werden stattdessen deaktiviert."
+      },
+      {
+        "id": "d",
+        "text": "Deactivating a user frees up their username for immediate reuse by anyone.",
+        "correct": false,
+        "explanation": "Der Username bleibt weiterhin reserviert und ist nicht sofort für eine neue Person nutzbar."
+      },
+      {
+        "id": "b",
+        "text": "Ownership of the user's records should be reassigned before or during deactivation.",
+        "correct": true,
+        "explanation": "Datensätze, die dem Nutzer gehören, benötigen weiterhin einen aktiven Owner, deshalb muss die Zuordnung übertragen werden."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'needs to be aware of' verlangt das Erkennen der tatsächlichen technischen Konsequenzen der Deaktivierung."
+    ],
+    "germanExplanation": "Nutzer können in Salesforce nicht gelöscht, sondern nur deaktiviert werden; ihre Datensätze bleiben bestehen und sollten vorher/während der Deaktivierung einem aktiven Owner zugeordnet werden.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-051",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers assigns several permission sets to its finance team through one permission set group, but one specific user in that group must not retain the 'Delete' permission on Invoices that the group would otherwise grant. Which two components should the administrator use together?",
+    "questionTextDe": "Universal Containers weist seinem Finansteam mehrere Permission Sets über eine Permission-Set-Gruppe zu, aber ein bestimmter Nutzer in dieser Gruppe darf die ‚Löschen'-Berechtigung auf Invoices nicht behalten, die die Gruppe sonst gewähren würde. Welche zwei Komponenten sollte der Administrator zusammen verwenden?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Permission Set Group bundling the relevant permission sets.",
+        "correct": true,
+        "explanation": "Die Permission Set Group fasst mehrere Permission Sets zu einer gemeinsam zuweisbaren Einheit zusammen."
+      },
+      {
+        "id": "c",
+        "text": "A separate profile just for that one user.",
+        "correct": false,
+        "explanation": "Unnötig aufwendig und widerspricht der Idee, die bestehende Gruppenzuweisung nur punktuell einzuschränken."
+      },
+      {
+        "id": "d",
+        "text": "Lowering the organization-wide default for Invoice to Private.",
+        "correct": false,
+        "explanation": "OWD betrifft Datensatzsichtbarkeit org-weit, nicht das gezielte Entziehen einer CRUD-Berechtigung bei einem Nutzer."
+      },
+      {
+        "id": "b",
+        "text": "A Muting Permission Set applied within that group for the specific user.",
+        "correct": true,
+        "explanation": "Ein Muting Permission Set entzieht gezielt einzelne, sonst durch die Gruppe gewährte Berechtigungen für bestimmte Nutzer."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'must not retain... that the group would otherwise grant' verweist auf das gezielte Muten einzelner Rechte innerhalb einer Permission Set Group."
+    ],
+    "germanExplanation": "Permission Set Groups bündeln mehrere Permission Sets; ein Muting Permission Set innerhalb der Gruppe kann gezielt einzelne, sonst gewährte Berechtigungen für bestimmte Nutzer wieder entziehen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-053",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator is about to delete a custom lookup field on the Contact object. Several reports use a cross-object formula that references this field, and a roll-up summary field on another object depends on it. What is the most important consideration before deleting the field?",
+    "questionTextDe": "Ein Administrator steht kurz davor, ein benutzerdefiniertes Lookup-Feld auf dem Contact-Objekt zu löschen. Mehrere Berichte verwenden eine bereichsübergreifende Formel, die auf dieses Feld verweist, und ein Roll-up-Summary-Feld auf einem anderen Objekt hängt davon ab. Was ist die wichtigste Überlegung vor dem Löschen des Felds?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Deleting a lookup field has no effect on formulas or roll-up summaries elsewhere.",
+        "correct": false,
+        "explanation": "Falsch herum: Abhängige Elemente werden beeinträchtigt."
+      },
+      {
+        "id": "c",
+        "text": "The field will be automatically recreated if it is referenced elsewhere.",
+        "correct": false,
+        "explanation": "Salesforce erstellt gelöschte Felder nicht automatisch neu."
+      },
+      {
+        "id": "a",
+        "text": "Deleting the field will break the cross-object formulas and the roll-up summary field, which rely on it.",
+        "correct": true,
+        "explanation": "Das Löschen eines referenzierten Feldes macht abhängige Cross-Object-Formeln und Roll-Up Summary Fields ungültig oder liefert Fehler."
+      },
+      {
+        "id": "d",
+        "text": "Only the page layouts that display the field are affected, while formulas and roll-up summary fields keep working with the last stored values.",
+        "correct": false,
+        "explanation": "Auch Formeln und Roll-Up Summary Fields sind betroffen, nicht nur Layouts."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'most important consideration before deleting' verlangt das Erkennen der Lösch-Implikationen für abhängige Konfigurationselemente."
+    ],
+    "germanExplanation": "Vor dem Löschen eines Feldes muss geprüft werden, ob Roll-Up Summary Fields, Cross-Object-Formeln oder Picklist-Abhängigkeiten davon betroffen sind, da diese sonst fehlerhaft werden.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-061",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator is deciding between adding a Global Action and an object-specific Quick Action to a page layout. Which two statements correctly describe a Global Action?",
+    "questionTextDe": "Ein Administrator entscheidet zwischen einer Global Action und einer objektbezogenen Quick Action auf einem Seitenlayout. Welche zwei Aussagen beschreiben eine Global Action korrekt?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "It only ever appears on the Opportunity object's page layout.",
+        "correct": false,
+        "explanation": "Das Gegenteil einer Global Action, denn es beschreibt eine objektgebundene Quick Action."
+      },
+      {
+        "id": "d",
+        "text": "It requires Apex code to function.",
+        "correct": false,
+        "explanation": "Global Actions sind ein deklaratives Feature und benötigen keinen Code."
+      },
+      {
+        "id": "a",
+        "text": "It can be used from many places in Salesforce, such as the Home page or global search, not tied to one record.",
+        "correct": true,
+        "explanation": "Global Actions sind ortsunabhängig verfügbar, z. B. über die Home Page oder die globale Suche, nicht an einen bestimmten Datensatz gebunden."
+      },
+      {
+        "id": "b",
+        "text": "It typically does not automatically pre-fill a relationship field to a specific parent record, unlike an object-specific action.",
+        "correct": true,
+        "explanation": "Da eine Global Action nicht von einem konkreten Datensatz ausgeht, kann sie den Bezug zu einem Elterndatensatz meist nicht automatisch vorausfüllen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'not tied to one record' grenzt Global Actions klar von objektgebundenen Quick Actions ab."
+    ],
+    "germanExplanation": "Global Actions sind ortsunabhängig nutzbar, füllen aber im Gegensatz zu objektgebundenen Quick Actions keinen automatischen Bezug zu einem bestimmten übergeordneten Datensatz vor.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-077",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "For complex cases involving multiple departments, Universal Containers wants a defined set of roles (e.g., technical specialist, account manager) to be automatically added as collaborators to the case record itself. What should the administrator configure?",
+    "questionTextDe": "Für komplexe Cases mit mehreren Abteilungen möchte Universal Containers, dass ein definierter Satz von Rollen (z. B. technischer Spezialist, Account Manager) automatisch als Mitarbeiter am Case-Datensatz selbst hinzugefügt werden. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A Chatter Group for the department.",
+        "correct": false,
+        "explanation": "Ist ein allgemeiner Kollaborationsraum, keine strukturierte Rollenzuordnung auf Case-Ebene."
+      },
+      {
+        "id": "c",
+        "text": "A Public Group shared with all departments.",
+        "correct": false,
+        "explanation": "Ist ein Sharing-Ziel, keine strukturierte Rollenzuweisung auf einem einzelnen Case."
+      },
+      {
+        "id": "d",
+        "text": "A Case Escalation Rule.",
+        "correct": false,
+        "explanation": "Betrifft zeitbasierte Eskalation, nicht die Zusammenstellung eines Bearbeitungsteams."
+      },
+      {
+        "id": "a",
+        "text": "A predefined Case Team.",
+        "correct": true,
+        "explanation": "Case Teams definieren feste Rollen, die einem Case als Mitarbeitende hinzugefügt werden, inklusive automatischer Hinzufügung über Vorlagen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'a defined set of roles... automatically added as collaborators to the case record itself' verweist direkt auf ein Case Team."
+    ],
+    "germanExplanation": "Case Teams definieren feste Rollen, die einem Case als Mitarbeitende zugeordnet werden, ideal für abteilungsübergreifende, komplexe Fälle.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-082",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants to invite a customer to collaborate directly in Chatter on a single specific Opportunity record – commenting and viewing updates – without giving that customer a full internal Salesforce license or access to any other records. What should the administrator use?",
+    "questionTextDe": "Universal Containers möchte einen Kunden einladen, direkt in Chatter an einem einzigen bestimmten Opportunity-Datensatz mitzuwirken – kommentieren und Updates sehen –, ohne diesem Kunden eine vollständige interne Salesforce-Lizenz oder Zugriff auf andere Datensätze zu geben. Was sollte der Administrator verwenden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A full internal Salesforce license for the customer.",
+        "correct": false,
+        "explanation": "Wäre unnötig weitreichend und teuer für reine Chatter-Kollaboration an einem einzelnen Datensatz."
+      },
+      {
+        "id": "c",
+        "text": "Adding the customer to the company's public group.",
+        "correct": false,
+        "explanation": "Public Groups sind für interne Sharing-Zwecke gedacht, nicht für externe Gäste ohne interne Lizenz."
+      },
+      {
+        "id": "d",
+        "text": "Sharing the organization-wide default for Opportunity with everyone.",
+        "correct": false,
+        "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für einen externen Gast auf einem Datensatz."
+      },
+      {
+        "id": "a",
+        "text": "A Chatter External User, invited only to that specific record's Chatter feed.",
+        "correct": true,
+        "explanation": "Externe Chatter-Nutzer erhalten stark eingeschränkten Zugriff nur auf freigegebene Feeds/Datensätze, ohne vollständige interne Lizenz."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'without giving that customer a full internal Salesforce license or access to any other records' schließt eine volle interne Lizenz aus."
+    ],
+    "germanExplanation": "Chatter External Users ermöglichen es, externe Personen gezielt und stark eingeschränkt zu einzelnen Datensätzen einzuladen, ohne eine vollständige interne Lizenz zu vergeben.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-089",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "After a data cleanup project, Universal Containers has identified 40,000 obsolete Lead records that must be permanently removed from the org, not just sent to the Recycle Bin temporarily. What is the most efficient approach?",
+    "questionTextDe": "Nach einem Datenbereinigungsprojekt hat Universal Containers 40.000 veraltete Lead-Datensätze identifiziert, die dauerhaft aus der Organisation entfernt werden müssen – nicht nur vorübergehend in den Papierkorb verschoben. Was ist der effizienteste Ansatz?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Delete each Lead individually through the record's Delete button.",
+        "correct": false,
+        "explanation": "Bei 40.000 Datensätzen völlig ineffizient im Vergleich zu einem Massenwerkzeug."
+      },
+      {
+        "id": "a",
+        "text": "Use the Mass Delete tool (or Data Loader) and then empty the Recycle Bin.",
+        "correct": true,
+        "explanation": "Mass Delete bzw. Data Loader können große Mengen an Datensätzen effizient löschen; ein zusätzliches Leeren des Papierkorbs entfernt sie endgültig."
+      },
+      {
+        "id": "c",
+        "text": "Change the org-wide default for Lead to Private.",
+        "correct": false,
+        "explanation": "Betrifft Sichtbarkeit, nicht das Löschen von Datensätzen."
+      },
+      {
+        "id": "d",
+        "text": "Create a validation rule blocking new Leads.",
+        "correct": false,
+        "explanation": "Verhindert nur künftige Neuanlagen, löscht aber keine bestehenden Datensätze."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'permanently removed... not just sent to the Recycle Bin temporarily' verweist auf Mass Delete plus endgültiges Leeren des Papierkorbs."
+    ],
+    "germanExplanation": "Mass Delete (oder Data Loader für sehr große Mengen) in Kombination mit dem Leeren des Recycle Bin ist der effiziente Weg, große Mengen an Datensätzen endgültig zu entfernen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-090",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "For compliance reasons, Universal Containers must retain a full copy of all Salesforce data outside the org, refreshed automatically on a recurring schedule, without an administrator manually exporting files every time. What should be configured?",
+    "questionTextDe": "Aus Compliance-Gründen muss Universal Containers eine vollständige Kopie aller Salesforce-Daten außerhalb der Organisation aufbewahren, die automatisch nach festem Zeitplan aktualisiert wird, ohne dass ein Administrator jedes Mal Dateien manuell exportiert. Was sollte konfiguriert werden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A one-time manual export with Data Loader that the administrator repeats whenever they remember.",
+        "correct": false,
+        "explanation": "Ein einmaliger manueller Export erfüllt nicht die Anforderung eines wiederkehrenden, automatischen Backups."
+      },
+      {
+        "id": "c",
+        "text": "A Report subscription.",
+        "correct": false,
+        "explanation": "Versendet nur den Inhalt eines einzelnen Reports, kein vollständiges Datenexport-Backup."
+      },
+      {
+        "id": "a",
+        "text": "The Data Export Service with a scheduled weekly export.",
+        "correct": true,
+        "explanation": "Die Data Export Service kann so geplant werden, dass regelmäßig automatisch ein vollständiger Datenexport als Backup erzeugt wird."
+      },
+      {
+        "id": "d",
+        "text": "A Dashboard scheduled refresh.",
+        "correct": false,
+        "explanation": "Aktualisiert nur die Anzeige eines Dashboards, kein Datenexport-Backup."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'refreshed automatically on a recurring schedule, without an administrator manually exporting' verweist auf die geplante Data Export Service statt eines manuellen Exports."
+    ],
+    "germanExplanation": "Die Data Export Service lässt sich für automatische, wiederkehrende vollständige Datenexporte planen und dient als Backup-Mechanismus.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-097",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager wants a single report that shows both Case data and unrelated Opportunity data side by side, using two different report types that are not connected by a lookup or master-detail relationship. What report format allows this?",
+    "questionTextDe": "Ein Manager möchte einen einzelnen Bericht, der Case-Daten und nicht verwandte Opportunity-Daten nebeneinander zeigt – mit zwei verschiedenen Berichtstypen, die durch keine Lookup- oder Master-Detail-Beziehung verbunden sind. Welches Berichtsformat erlaubt dies?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A Tabular Report",
+        "correct": false,
+        "explanation": "Zeigt nur eine flache Liste eines einzelnen Report-Typs, keine Kombination unterschiedlicher Objekte."
+      },
+      {
+        "id": "a",
+        "text": "A Joined Report",
+        "correct": true,
+        "explanation": "Joined Reports können mehrere, auch nicht direkt verbundene Report-Typen als separate Blöcke in einem einzigen Report kombinieren."
+      },
+      {
+        "id": "c",
+        "text": "A Summary Report",
+        "correct": false,
+        "explanation": "Gruppiert Daten eines einzelnen Report-Typs, kombiniert aber keine unverbundenen Objekte."
+      },
+      {
+        "id": "d",
+        "text": "A Matrix Report",
+        "correct": false,
+        "explanation": "Gruppiert nach zwei Dimensionen innerhalb eines Report-Typs, kombiniert aber keine unverbundenen Objekte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'two different report types that are not connected by a lookup or master-detail relationship' ist das Signal für einen Joined Report."
+    ],
+    "germanExplanation": "Joined Reports kombinieren mehrere, auch untereinander unverbundene Report-Typen als separate Datenblöcke innerhalb eines einzigen Reports.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-101",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales director does not want to log into Salesforce every day just to check the latest pipeline dashboard. Which two native features let them receive dashboard data automatically without manually opening it each time?",
+    "questionTextDe": "Ein Vertriebsleiter möchte sich nicht jeden Tag bei Salesforce anmelden müssen, nur um das aktuelle Pipeline-Dashboard zu prüfen. Welche zwei nativen Funktionen lassen ihn Dashboard-Daten automatisch erhalten, ohne es jedes Mal manuell zu öffnen?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "A dashboard filter that limits the data to the current quarter.",
+        "correct": false,
+        "explanation": "Ein Filter ändert nur die Ansicht, verschickt aber keine Daten."
+      },
+      {
+        "id": "a",
+        "text": "A scheduled refresh that keeps the dashboard data current at set times.",
+        "correct": true,
+        "explanation": "Scheduled Refresh aktualisiert die zugrunde liegenden Daten eines Dashboards automatisch zu festgelegten Zeiten."
+      },
+      {
+        "id": "b",
+        "text": "Subscribing to the dashboard to receive an emailed snapshot on a schedule.",
+        "correct": true,
+        "explanation": "Durch ein Abonnement erhält der Nutzer automatisch einen Dashboard-Schnappschuss per E-Mail nach Zeitplan, ohne sich einzuloggen."
+      },
+      {
+        "id": "d",
+        "text": "Adding a bucket field to the underlying report.",
+        "correct": false,
+        "explanation": "Gruppiert nur Werte im Report, sorgt aber für keine automatische Zustellung ohne Login."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'receive dashboard data automatically without manually opening it' verweist auf Scheduled Refresh (aktuelle Daten) und Subscribe (automatischer Versand)."
+    ],
+    "germanExplanation": "Scheduled Refresh hält die Dashboard-Daten automatisch aktuell, während eine Dashboard-Subscription die Ergebnisse automatisch per E-Mail versendet. Zusammen ermöglichen sie den Zugriff ohne manuelles Einloggen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-103",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Whenever a new Case is created, Universal Containers wants a Flow to automatically create a related Task for the assigned agent and send an outbound message to an external system – actions that only make sense once the Case has actually been committed to the database. What type of record-triggered Flow is needed?",
+    "questionTextDe": "Immer wenn ein neuer Case erstellt wird, möchte Universal Containers, dass ein Flow automatisch eine zugehörige Task für den zugewiesenen Mitarbeiter erstellt und eine ausgehende Nachricht an ein externes System sendet – Aktionen, die erst dann sinnvoll sind, wenn der Case tatsächlich in der Datenbank gespeichert wurde. Welcher Typ eines datensatzgesteuerten Flows wird benötigt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A Before-Save record-triggered Flow.",
+        "correct": false,
+        "explanation": "Before-Save-Flows laufen vor dem eigentlichen Speichern und können z. B. keine verlässlichen Folgeaktionen wie das Erstellen verwandter Datensätze mit Bezug auf die bereits gespeicherte ID durchführen."
+      },
+      {
+        "id": "a",
+        "text": "An After-Save record-triggered Flow.",
+        "correct": true,
+        "explanation": "After-Save-Flows laufen, nachdem der Datensatz gespeichert wurde, und eignen sich für Folgeaktionen wie das Erstellen verwandter Datensätze oder externe Aufrufe."
+      },
+      {
+        "id": "c",
+        "text": "A Screen Flow.",
+        "correct": false,
+        "explanation": "Erfordert eine Bildschirminteraktion und läuft nicht automatisch bei jeder Case-Erstellung."
+      },
+      {
+        "id": "d",
+        "text": "A Validation Rule.",
+        "correct": false,
+        "explanation": "Verhindert nur fehlerhafte Speicherungen, erstellt aber keine verwandten Datensätze oder externen Aufrufe."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only make sense once the Case has actually been committed to the database' verweist auf After-Save statt Before-Save."
+    ],
+    "germanExplanation": "After-Save-Flows laufen nach dem eigentlichen Speichern und eignen sich für Folgeaktionen wie das Erstellen verwandter Datensätze oder externe Systemaufrufe.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-105",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An integration user account with a restrictive profile triggers a record-triggered Flow that needs to update fields the integration user itself does not have edit access to, but the automation must still succeed reliably. Which concept explains how Salesforce can still complete this update?",
+    "questionTextDe": "Ein Integrations-Benutzerkonto mit einem restriktiven Profil löst einen datensatzgesteuerten Flow aus, der Felder aktualisieren muss, auf die der Integrations-Nutzer selbst keinen Bearbeitungszugriff hat – die Automation muss dennoch zuverlässig gelingen. Welches Konzept erklärt, wie Salesforce diese Aktualisierung trotzdem abschließen kann?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "The Flow always fails in every case if the triggering user lacks field-level access, so the permission has to be granted to every single user before the automation can run.",
+        "correct": false,
+        "explanation": "Automatisierungen im Systemkontext bzw. mit einem Default Automation User sind gerade dafür gedacht, unabhängig von individuellen Nutzerrechten zuverlässig zu laufen."
+      },
+      {
+        "id": "c",
+        "text": "The user's profile is automatically upgraded permanently.",
+        "correct": false,
+        "explanation": "Es findet keine dauerhafte Rechteänderung am Profil statt."
+      },
+      {
+        "id": "d",
+        "text": "Sharing Rules automatically grant the missing field permissions.",
+        "correct": false,
+        "explanation": "Sharing Rules betreffen Datensatzsichtbarkeit, nicht Feldrechte (Field-Level Security)."
+      },
+      {
+        "id": "a",
+        "text": "The Default Automation User (or running the Flow in system context) can bypass the triggering user's own field-level restrictions for the automation.",
+        "correct": true,
+        "explanation": "Bestimmte Automatisierungen laufen im Systemkontext oder über einen Default Automation User, wodurch sie unabhängig von den individuellen Feldrechten des auslösenden Nutzers zuverlässig ausgeführt werden können."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'must still succeed reliably' trotz fehlender individueller Rechte verweist auf System-Kontext/Default Automation User."
+    ],
+    "germanExplanation": "Automatisierungen können je nach Konfiguration im Systemkontext oder über einen Default Automation User laufen und sind dadurch nicht an die individuellen Feld-/Objektrechte des auslösenden Nutzers gebunden.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-106",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers currently uses a simple Lead Assignment Rule based only on postal code, but now needs leads to be routed based on a combination of postal code, industry, and company size – logic too complex for the assignment rule's criteria rows alone. What is the most appropriate solution?",
+    "questionTextDe": "Universal Containers verwendet derzeit eine einfache Lead-Zuweisungsregel, die nur auf die Postleitzahl beruht, benötigt jetzt aber eine Zuweisung von Leads basierend auf einer Kombination aus Postleitzahl, Branche und Unternehmensgröße – eine Logik, die für die Kriterienzeilen der Zuweisungsregel allein zu komplex ist. Was ist die passendste Lösung?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace or supplement the assignment logic with a record-triggered Flow that evaluates the combined criteria.",
+        "correct": true,
+        "explanation": "Wenn die Routing-Logik komplexer ist als das, was Zuweisungsregeln über einfache Kriterienzeilen abbilden können, ist ein Flow die flexible, deklarative Alternative."
+      },
+      {
+        "id": "b",
+        "text": "Keep using only the Lead Assignment Rule, since it can technically handle any level of complexity.",
+        "correct": false,
+        "explanation": "Assignment Rules sind in ihrer Kriterienlogik begrenzt und nicht für beliebig komplexe, kombinierte Bedingungen ausgelegt."
+      },
+      {
+        "id": "c",
+        "text": "Switch to a Case Assignment Rule instead.",
+        "correct": false,
+        "explanation": "Case Assignment Rules gelten für Cases, nicht für Leads."
+      },
+      {
+        "id": "d",
+        "text": "Use only a Validation Rule to enforce the routing.",
+        "correct": false,
+        "explanation": "Validation Rules verhindern fehlerhafte Eingaben, sie weisen keine Owner zu."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'logic too complex for the assignment rule's criteria rows alone' zeigt die Grenzen von Assignment Rules auf und verweist auf Flow als flexiblere Alternative."
+    ],
+    "germanExplanation": "Wenn Routing-Logik komplexer wird, als es einfache Zuweisungsregeln abbilden können, ist ein Flow die passende, flexible deklarative Alternative zur Automatisierung dieser Logik.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-109",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A submitted approval request is rejected by the approver. By default, what happens to the record's approval status?",
+    "questionTextDe": "Ein eingereichter Genehmigungsantrag wird vom Genehmiger abgelehnt. Was passiert standardmäßig mit dem Genehmigungsstatus des Datensatzes?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "The record is automatically and permanently deleted.",
+        "correct": false,
+        "explanation": "Eine Ablehnung löscht den Datensatz nicht, sie setzt nur den Genehmigungsstatus zurück."
+      },
+      {
+        "id": "c",
+        "text": "The record is automatically approved after 24 hours if the approver does not repeat the rejection within that period.",
+        "correct": false,
+        "explanation": "Eine Ablehnung führt nicht automatisch zu einer späteren Genehmigung."
+      },
+      {
+        "id": "d",
+        "text": "The submitter loses all access to the record.",
+        "correct": false,
+        "explanation": "Der Zugriff des Einreichers wird durch eine Ablehnung nicht entzogen."
+      },
+      {
+        "id": "a",
+        "text": "It returns to its previous, unapproved state, and the submitter can revise and resubmit it.",
+        "correct": true,
+        "explanation": "Bei einer Ablehnung kehrt der Datensatz standardmäßig in seinen vorherigen Status zurück, und der Einreicher kann ihn überarbeiten und erneut einreichen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'what happens to the record's approval status' fragt nach dem Standardverhalten des Approval Process bei Ablehnung."
+    ],
+    "germanExplanation": "Bei einer Ablehnung kehrt ein Datensatz im Approval Process standardmäßig in seinen vorherigen Zustand zurück und kann vom Einreicher überarbeitet und erneut eingereicht werden.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-adm-110",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "When setting up a new Approval Process for expense reports, which two components must the administrator define for it to function?",
+    "questionTextDe": "Beim Einrichten eines neuen Genehmigungsprozesses für Spesenberichte: Welche zwei Komponenten muss der Administrator definieren, damit er funktioniert?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "A Screen element for data entry.",
+        "correct": false,
+        "explanation": "Screen-Elemente gehören zu Screen Flows, nicht zur Grundkonfiguration eines Approval Process."
+      },
+      {
+        "id": "d",
+        "text": "A Record-Triggered Flow running in before-save context.",
+        "correct": false,
+        "explanation": "Ist ein eigenständiges Automatisierungswerkzeug, keine notwendige Komponente eines Approval Process."
+      },
+      {
+        "id": "a",
+        "text": "Entry Criteria that determine which records enter the approval process.",
+        "correct": true,
+        "explanation": "Entry Criteria legen fest, welche Datensätze überhaupt in den Approval Process eintreten, z. B. Betrag über einem Schwellenwert."
+      },
+      {
+        "id": "b",
+        "text": "At least one approval step with a defined approver.",
+        "correct": true,
+        "explanation": "Ohne mindestens einen Schritt mit definiertem Genehmiger kann der Approval Process keine Freigabeentscheidung durchführen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'must the administrator define for it to function' verlangt die zwingend notwendigen Grundbausteine eines Approval Process."
+    ],
+    "germanExplanation": "Ein funktionierender Approval Process benötigt mindestens Entry Criteria, die festlegen, welche Datensätze eintreten, sowie mindestens einen Genehmigungsschritt mit definiertem Genehmiger.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-adm-112",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Considering the Order of Execution when a record is saved, which two of the following happen before the record is actually committed to the database?",
+    "questionTextDe": "Betrachtet man die Reihenfolge der Ausführung beim Speichern eines Datensatzes: Welche zwei der folgenden Vorgänge finden statt, bevor der Datensatz tatsächlich in der Datenbank gespeichert wird?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validation Rules are evaluated.",
+        "correct": true,
+        "explanation": "Validation Rules laufen vor dem eigentlichen Speichern und können den Speichervorgang bei Verletzung blockieren."
+      },
+      {
+        "id": "c",
+        "text": "After-Save record-triggered Flows run.",
+        "correct": false,
+        "explanation": "After-Save-Flows laufen erst, nachdem der Datensatz bereits gespeichert wurde."
+      },
+      {
+        "id": "b",
+        "text": "Before-Save record-triggered Flows run.",
+        "correct": true,
+        "explanation": "Before-Save-Flows laufen ebenfalls vor dem Commit und können Feldwerte des auslösenden Datensatzes anpassen."
+      },
+      {
+        "id": "d",
+        "text": "An Approval Process is submitted for the record.",
+        "correct": false,
+        "explanation": "Eine Approval-Einreichung ist ein separater, meist nachgelagerter Schritt, kein Teil des Speichervorgangs selbst vor dem Commit."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'happen before the record is actually committed to the database' verlangt die genaue Kenntnis der Order of Execution."
+    ],
+    "germanExplanation": "Validation Rules und Before-Save-Flows laufen beide vor dem eigentlichen Speichern des Datensatzes in der Datenbank, während After-Save-Flows und Approval-Einreichungen erst danach ansetzen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-fnd-050",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A regular sales user, without any special admin permissions, wants to make a couple of changes to how they personally work in Salesforce. Which two of these can they do on their own, without contacting an administrator?",
+    "questionTextDe": "Ein normaler Vertriebsnutzer ohne besondere Admin-Berechtigungen möchte ein paar Änderungen daran vornehmen, wie er persönlich in Salesforce arbeitet. Welche zwei der folgenden kann er allein tun, ohne einen Administrator zu kontaktieren?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "Create a brand-new custom field on the Opportunity object.",
+        "correct": false,
+        "explanation": "Erfordert Zugriff auf Setup/Object Manager und damit Administratorrechte."
+      },
+      {
+        "id": "d",
+        "text": "Change the organization-wide sharing default for Opportunities.",
+        "correct": false,
+        "explanation": "Ist eine organisationsweite Sicherheitseinstellung und erfordert Administratorrechte."
+      },
+      {
+        "id": "a",
+        "text": "Update their display language in Personal Settings.",
+        "correct": true,
+        "explanation": "Personal Settings sind Nutzer-Selbstbedienung und erfordern keine Admin-Rechte."
+      },
+      {
+        "id": "b",
+        "text": "Create their own custom list view with specific filters.",
+        "correct": true,
+        "explanation": "Jeder Nutzer kann eigene List Views mit persönlichen Filtern anlegen, ohne Admin-Rechte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'without any special admin permissions... on their own' schließt Setup-Änderungen wie neue Felder oder organisationsweite Freigaben aus."
+    ],
+    "germanExplanation": "Personal Settings und eigene List Views sind Nutzer-Selbstbedienung, während neue Felder oder OWD-Änderungen Admin-Rechte in Setup erfordern.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "q-fnd-057",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Sales reps sometimes save a new Opportunity without entering a Close Date, which causes problems in later reporting. Which type of tool ensures this field can never be left empty?",
+    "questionTextDe": "Vertriebsmitarbeiter speichern manchmal eine neue Opportunity, ohne ein Close Date einzugeben, was später Probleme im Reporting verursacht. Welcher Werkzeugtyp stellt sicher, dass dieses Feld nie leer bleiben kann?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A dashboard filter.",
+        "correct": false,
+        "explanation": "Filtert nur die Anzeige eines Dashboards, verhindert aber nicht das Speichern unvollständiger Datensätze."
+      },
+      {
+        "id": "a",
+        "text": "A validation rule requiring the Close Date field.",
+        "correct": true,
+        "explanation": "Validation Rules erzwingen bestimmte Bedingungen (z. B. Pflichtfelder) beim Speichern eines Datensatzes."
+      },
+      {
+        "id": "c",
+        "text": "A duplicate rule that compares close dates.",
+        "correct": false,
+        "explanation": "Erkennt ähnliche/doppelte Datensätze, erzwingt aber keine Pflichtfelder."
+      },
+      {
+        "id": "d",
+        "text": "A list view.",
+        "correct": false,
+        "explanation": "Zeigt Datensätze gefiltert an, verhindert aber nicht das Speichern unvollständiger Daten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'can never be left empty' ist das Signal für eine erzwungene Dateneingabe über ein Validierungswerkzeug."
+    ],
+    "germanExplanation": "Validation Rules erzwingen bestimmte Bedingungen (z. B. Pflichtfelder) beim Speichern eines Datensatzes und sichern so die Datenintegrität.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "q-fnd-067",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A dashboard should show up-to-date numbers automatically every morning at 6 AM, without anyone having to open it and click refresh manually. What should be configured?",
+    "questionTextDe": "Ein Dashboard soll jeden Morgen um 6 Uhr automatisch aktuelle Zahlen anzeigen, ohne dass jemand es öffnen und manuell aktualisieren muss. Was sollte konfiguriert werden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A new report type.",
+        "correct": false,
+        "explanation": "Bestimmt verfügbare Felder/Objekte eines Reports, sorgt aber nicht für automatische Aktualisierung."
+      },
+      {
+        "id": "a",
+        "text": "A scheduled refresh for the dashboard.",
+        "correct": true,
+        "explanation": "Ein geplanter Refresh aktualisiert die Dashboard-Daten automatisch zu festgelegten Zeiten, ohne manuelles Eingreifen."
+      },
+      {
+        "id": "c",
+        "text": "A Chatter post reminding someone to refresh it.",
+        "correct": false,
+        "explanation": "Ist keine automatisierte, systemseitige Lösung, sondern verlässt sich auf manuelles Handeln."
+      },
+      {
+        "id": "d",
+        "text": "A validation rule on the underlying object.",
+        "correct": false,
+        "explanation": "Betrifft Dateneingabe beim Speichern, nicht die automatische Aktualisierung eines Dashboards."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'automatically every morning at 6 AM, without anyone having to... click refresh manually' ist das Signal für einen geplanten Dashboard-Refresh."
+    ],
+    "germanExplanation": "Ein geplanter Refresh aktualisiert die Dashboard-Daten automatisch zu festgelegten Zeiten, ohne manuelles Eingreifen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "adm-new-004",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A report must list Manufacturing Accounts with no open Opportunities; closed Opportunities are allowed. Which filter setup meets the requirement?",
+    "questionTextDe": "Ein Bericht zeigt Fertigungs-Accounts ohne offene Opportunities. Geschlossene sind erlaubt. Welche Filterung passt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Filter only by Account Industry",
+        "correct": false,
+        "explanation": "Der Branchenfilter prüft nicht, ob offene Opportunities vorhanden sind."
+      },
+      {
+        "id": "b",
+        "text": "Use Accounts WITH Opportunities with child subfilter Is Closed = False",
+        "correct": false,
+        "explanation": "WITH liefert genau die Accounts mit offenen Opportunities, also das Gegenteil."
+      },
+      {
+        "id": "c",
+        "text": "Use Accounts WITHOUT Opportunities with child subfilter Is Closed = False",
+        "correct": true,
+        "explanation": "So fallen nur Accounts mit offenen Opportunities heraus. Geschlossene bleiben erlaubt."
+      },
+      {
+        "id": "d",
+        "text": "Use Accounts WITHOUT Opportunities without a child subfilter",
+        "correct": false,
+        "explanation": "Ohne Unterfilter fallen auch Accounts mit geschlossenen Opportunities heraus."
+      }
+    ],
+    "signalWordAnalysis": [
+      "no open",
+      "closed allowed"
+    ],
+    "germanExplanation": "Der Unterfilter beschränkt den Ausschluss auf offene Opportunities.",
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "fnd-new-002",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "ApexCare Health wants to deploy autonomous and assistive AI capabilities within their CRM workflow to draft contextual customer replies and trigger action plans securely. Which two components of Salesforce Agentforce and the Salesforce Platform (formerly Einstein 1 Platform) enable autonomous agents to execute CRM actions while maintaining strict data privacy? (Choose two.)",
+    "questionTextDe": "Welche zwei Komponenten von Salesforce Agentforce und der Salesforce Platform (früher Einstein 1 Platform) ermöglichen es autonomen Agenten, CRM-Aktionen auszuführen und dabei strenge Datenschutzrichtlinien einzuhalten? (Wählen Sie zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Legacy Workflow Rules with Apex callout triggers",
+        "correct": false,
+        "explanation": "Workflow Rules sind eine alte Automatisierung und steuern keine KI-Agenten."
+      },
+      {
+        "id": "b",
+        "text": "Einstein Trust Layer with dynamic data masking and zero retention",
+        "correct": true,
+        "explanation": "Der Trust Layer maskiert sensible Daten und verhindert, dass das Sprachmodell sie speichert."
+      },
+      {
+        "id": "c",
+        "text": "Agentforce standard subagents (formerly topics), actions, and instructions",
+        "correct": true,
+        "explanation": "Damit legst du fest, welche Aufgaben ein Agent übernimmt und welche Aktionen er ausführen darf."
+      },
+      {
+        "id": "d",
+        "text": "Standard Salesforce Identity Provider without MFA enforcement",
+        "correct": false,
+        "explanation": "Ein Anmeldedienst steuert keine Agenten. Ohne MFA wäre die Anmeldung außerdem schlechter geschützt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"autonomous agents\", \"execute CRM actions\", \"strict data privacy\". Distraktoren: Legacy Workflow Rules sind veraltet und steuern keine KI",
+      "Identity ohne MFA verstößt gegen Sicherheitsvorgaben."
+    ],
+    "germanExplanation": "Der Einstein Trust Layer garantiert Datenschutz durch Maskierung und Zero-Data-Retention gegenüber LLMs. Agentforce Subagents (früher Topics) und Actions definieren die Handlungsspielräume und Aufgaben, die autonome KI-Agenten im CRM ausführen dürfen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Agentforce Basics & Einstein Trust Layer Architecture.",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "fnd-new-008",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An insurance brokerage is reviewing AgentExchange (formerly AppExchange) to expand CRM capabilities without writing custom code from scratch. Which two solution types can be discovered, tested, and installed directly from Salesforce AgentExchange? (Choose two.)",
+    "questionTextDe": "Welche zwei Lösungstypen können direkt über die Salesforce AgentExchange (früher AppExchange) entdeckt, getestet und installiert werden? (Wählen Sie zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Flow Solutions and industry-specific Bolt templates",
+        "correct": true,
+        "explanation": "Der Marktplatz bietet fertige Flows und Branchenvorlagen zum Installieren."
+      },
+      {
+        "id": "b",
+        "text": "Prebuilt Lightning Apps and components",
+        "correct": true,
+        "explanation": "Fertige Apps und Komponenten sind das Kernangebot des Marktplatzes."
+      },
+      {
+        "id": "c",
+        "text": "Additional Salesforce user licenses for new employees",
+        "correct": false,
+        "explanation": "Benutzerlizenzen kaufst du direkt bei Salesforce, nicht als installierbare Lösung."
+      },
+      {
+        "id": "d",
+        "text": "Full Sandboxes for testing new configurations",
+        "correct": false,
+        "explanation": "Sandboxes werden im Setup angelegt und nicht über den Marktplatz installiert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Gesucht sind installierbare Lösungen.",
+      "Distraktoren: Lizenzen und Sandboxes gehören zur Org selbst und werden nicht als Paket installiert."
+    ],
+    "germanExplanation": "Salesforce AgentExchange (früher AppExchange) bietet vorgefertigte Lightning Apps, Komponenten, Flow Solutions, Partner-Integrationen und Bolt-Lösungsvorlagen, die Administratoren per Klick in ihrer Org installieren können.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: AppExchange Basics and Solution Evaluation.",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "fnd-new-015",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A candidate prepares for a Salesforce certification and wants to prove hands-on configuration proficiency through a scenario-based, performance-evaluated credential on Trailhead. Which Trailhead credential format requires learners to complete unguided, complex hands-on business projects in a developer sandbox without multiple-choice questions?",
+    "questionTextDe": "Welches Trailhead-Zertifizierungsformat verlangt von Lernenden die eigenständige Bearbeitung komplexer Praxisprojekte in einer Entwickler-Org ohne Multiple-Choice-Fragen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trailhead Quick Look introductory reading badge",
+        "correct": false,
+        "explanation": "Ein Quick Look ist eine kurze Einführung ohne Praxisprojekt."
+      },
+      {
+        "id": "b",
+        "text": "Salesforce Accredited Professional online exam",
+        "correct": false,
+        "explanation": "Das ist eine Online-Prüfung mit Fragen, kein Praxisprojekt."
+      },
+      {
+        "id": "c",
+        "text": "Trailhead Modules with knowledge check quizzes",
+        "correct": false,
+        "explanation": "Module führen Schritt für Schritt und enden oft mit Quizfragen."
+      },
+      {
+        "id": "d",
+        "text": "Trailhead Superbadge",
+        "correct": true,
+        "explanation": "Bei einem Superbadge löst du ein Praxisszenario ohne Schritt-für-Schritt-Anleitung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"unguided, complex hands-on business projects\", \"without multiple-choice questions\". Distraktoren: Module haben einfache Quizfragen oder kurze Schritt-für-Schritt-Prüfungen",
+      "Quick Looks enthalten nur Lesetext."
+    ],
+    "germanExplanation": "Trailhead Superbadges sind szenariobasierte Auszeichnungen, bei denen reale Unternehmensanforderungen ohne Schritt-für-Schritt-Anleitung in einer Trailhead Playground Org gelöst und per API-Prüfung automatisiert validiert werden.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Superbadge Credential Program Guidelines.",
+    "reviewStatus": "korrigieren"
+  },
+  {
+    "id": "fnd-new-021",
+    "certification": "foundations",
+    "examDomainId": "fnd-ecosystem",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An enterprise wants to test a major integration release that requires a complete replica of all production metadata and all customer transaction records. Which two sandbox environment types include the ability to copy production record data in addition to metadata? (Choose two.)",
+    "questionTextDe": "Welche zwei Sandbox-Umgebungstypen bieten die Möglichkeit, neben Metadaten auch Produktions-Datensätze (Record Data) zu kopieren? (Wählen Sie zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Developer Pro Sandbox",
+        "correct": false,
+        "explanation": "Diese Sandbox kopiert nur Metadaten, also Einstellungen und Aufbau."
+      },
+      {
+        "id": "b",
+        "text": "Standard Developer Sandbox",
+        "correct": false,
+        "explanation": "Auch hier werden nur Metadaten kopiert, keine Datensätze."
+      },
+      {
+        "id": "c",
+        "text": "Partial Copy Sandbox",
+        "correct": true,
+        "explanation": "Sie kopiert Metadaten und über eine Vorlage einen Teil der Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "Full Sandbox",
+        "correct": true,
+        "explanation": "Sie ist ein vollständiges Abbild mit allen Metadaten und Datensätzen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"ability to copy production record data in addition to metadata\". Distraktoren: Developer und Developer Pro Sandboxen kopieren standardmäßig ausschließlich Metadaten (Konfiguration/Code) und keine Datensätze."
+    ],
+    "germanExplanation": "Partial Copy Sandboxen (mittels Sandbox-Vorlage bis zu 10.000 Datensätze pro Objekt) und Full Sandboxen (vollständiges 1:1-Abbild aller Produktionsdaten) sind die einzigen Sandboxen, die Produktivdaten kopieren.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sandbox Types and Storage Limits Overview.",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "fnd-new-037",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales executive needs to personalize the navigation bar of the Sales App by pinning the 'Quotes' tab to appear before 'Accounts' for their personal view. Under what circumstance can an end-user reorder or add temporary navigation items in a Lightning App navigation bar?",
+    "questionTextDe": "Unter welchen Voraussetzungen kann ein Endanwender Navigationselemente in der Navigationsleiste einer Lightning-App neu anordnen oder temporär hinzufügen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only after submitting an IT change ticket and redeploying metadata",
+        "correct": false,
+        "explanation": "Dafür ist weder ein Ticket noch eine Bereitstellung nötig."
+      },
+      {
+        "id": "b",
+        "text": "If the App settings allow user navigation personalization and the user edits items using the pencil icon",
+        "correct": true,
+        "explanation": "Erlaubt die App die Personalisierung, passt du die Leiste über das Stiftsymbol selbst an."
+      },
+      {
+        "id": "c",
+        "text": "Personalization is strictly prohibited in Lightning Experience under all license editions",
+        "correct": false,
+        "explanation": "Lightning erlaubt die Personalisierung, solange sie in der App nicht abgeschaltet ist."
+      },
+      {
+        "id": "d",
+        "text": "Users must possess the 'Modify All Data' system administrative permission",
+        "correct": false,
+        "explanation": "Diese sehr weitreichende Berechtigung ist für die eigene Leiste nicht nötig."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"end-user reorder or add temporary navigation items\", \"Lightning App navigation bar\". Distraktoren: Modify All Data ist nicht nötig",
+      "IT-Tickets sind überflüssig",
+      "Personalisierung ist in Lightning ausdrücklich gestattet."
+    ],
+    "germanExplanation": "Wenn Administratoren in den App-Optionen 'Disable user personalization of nav items' nicht aktiviert haben, können Benutzer über das Stift-Symbol ganz rechts in der Navigationsleiste Reiter umsortieren, umbenennen oder neue Reiter anheften.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Personalize the Navigation Bar in Lightning Experience.",
+    "reviewStatus": "unklar"
+  },
+  {
+    "id": "fnd-new-059",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A business analyst creates a report calculating the commission margin for each individual Opportunity row, and also wants a summary metric calculating average deal size per sales team. Which two statements accurately contrast Row-Level Formulas and Summary Formulas in Salesforce Lightning reports? (Choose two.)",
+    "questionTextDe": "Welche zwei Aussagen stellen den Unterschied zwischen Zeilenebenenformeln (Row-Level Formulas) und Zusammenfassungsformeln (Summary Formulas) in Salesforce-Berichten zutreffend dar? (Wählen Sie zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Summary Formulas can be converted into permanent custom database fields automatically",
+        "correct": false,
+        "explanation": "Summary Formulas gelten nur im Bericht und werden nicht zu Feldern am Objekt."
+      },
+      {
+        "id": "b",
+        "text": "A report can contain only one Row-Level Formula, and it evaluates for every individual record row",
+        "correct": true,
+        "explanation": "Pro Bericht ist eine Row-Level Formula möglich. Sie rechnet für jede einzelne Zeile."
+      },
+      {
+        "id": "c",
+        "text": "Summary Formulas require at least one grouping in the report and calculate metrics at summary and subtotals levels",
+        "correct": true,
+        "explanation": "Sie rechnen mit zusammengefassten Werten und brauchen deshalb eine Gruppierung."
+      },
+      {
+        "id": "d",
+        "text": "Row-Level Formulas can reference fields across up to 10 unrelated custom objects simultaneously",
+        "correct": false,
+        "explanation": "Sie nutzen nur Felder aus dem Berichtstyp, nicht aus beliebigen Objekten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "Signalbegriffe: \"contrast Row-Level Formulas and Summary Formulas\". Distraktoren: Es gibt ein Limit von maximal 1 Row-Level Formula pro Report",
+      "sie binden keine unbezogenen Objekte ein",
+      "Summary Formulas werden nicht zu Datenbankfeldern."
+    ],
+    "germanExplanation": "Ein Bericht darf genau eine Row-Level Formula enthalten, die für jeden einzelnen Datensatzzeile berechnet wird. Summary Formulas hingegen setzen Gruppen voraus und berechnen aggregierte Kennzahlen auf Zwischen- und Gesamtsummen-Ebene.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Compare Row-Level and Summary Formulas in Reports.",
+    "reviewStatus": "korrigieren"
+  }
+]

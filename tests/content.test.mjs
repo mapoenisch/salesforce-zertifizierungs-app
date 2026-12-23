@@ -156,8 +156,10 @@ test("Umbenannte Salesforce-Produkte stehen immer mit neuem und früherem Namen"
 
 test("Jede Verwechslungsgefahr erklärt den ähnlichen Begriff", async () => {
   const { explainConfusables } = await import("../sfz_app/js/confusables.js");
+  // Umbau: in Task 10 wieder nur gegen den Katalog prüfen, ohne content-parked
+  const parked = JSON.parse(fs.readFileSync(path.resolve("content-parked/vocabulary.json"), "utf8"));
   for (const entry of vocabulary) {
-    const explained = explainConfusables(entry, vocabulary);
+    const explained = explainConfusables(entry, [...vocabulary, ...parked]);
     assert.equal(explained.length, entry.confusableTerms?.length || 0);
     for (const { term, note } of explained) assert.ok(note, `${entry.id}: „${term}“ hat keine Erklärung`);
   }
