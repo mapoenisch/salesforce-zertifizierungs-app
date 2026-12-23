@@ -169,6 +169,25 @@
     "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Case Management' (offiziell, trailhead.salesforce.com)"
   },
   {
+    "id": "task-adm-019",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "topicKey": "joined-reports",
+    "cefr": "B2",
+    "format": "practice-task",
+    "difficulty": "medium",
+    "title": "Joined Report über Account gruppieren und Bucket Field separat üben",
+    "instructions": "Erstelle einen Joined Report, der Opportunity-Daten und Case-Daten gemeinsam über Account Name gruppiert in zwei Blöcken nebeneinander zeigt (Joined Reports unterstützen keine neuen Bucket-Felder und keine Cross-Filter). Erstelle danach einen separaten Standard-Opportunity-Bericht und lege dort ein Bucket Field für Amount ('Klein', 'Mittel', 'Groß') an.",
+    "environment": "Trailhead Playground oder Developer Edition",
+    "estimatedMinutes": 30,
+    "source": "Eigene Aufgabenstellung; Salesforce Help: Joined Report Limits, Limitations, and Allocations",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_unavailable_with_joined_reports.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "task-fnd-005",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",

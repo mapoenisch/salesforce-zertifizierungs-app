@@ -122,7 +122,9 @@
       "Page Layout",
       "Business Process"
     ],
-    "confusableNotes": {"Business Process": "Legt für Leads, Opportunities oder Cases fest, welche Status- oder Phasenwerte zur Auswahl stehen, und wird einem Record Type zugeordnet."},
+    "confusableNotes": {
+      "Business Process": "Legt für Leads, Opportunities oder Cases fest, welche Status- oder Phasenwerte zur Auswahl stehen, und wird einem Record Type zugeordnet."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -148,7 +150,9 @@
       "Cross-Object Formula",
       "Bucket Field"
     ],
-    "confusableNotes": {"Cross-Object Formula": "Formelfeld, das Werte aus einem verknüpften übergeordneten Datensatz anzeigt. Es fasst keine untergeordneten Datensätze zusammen."},
+    "confusableNotes": {
+      "Cross-Object Formula": "Formelfeld, das Werte aus einem verknüpften übergeordneten Datensatz anzeigt. Es fasst keine untergeordneten Datensätze zusammen."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -199,7 +203,9 @@
       "Assignment Rule",
       "Escalation Rule"
     ],
-    "confusableNotes": {"Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."},
+    "confusableNotes": {
+      "Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -225,7 +231,9 @@
       "Escalation Rule",
       "Sharing Rule"
     ],
-    "confusableNotes": {"Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."},
+    "confusableNotes": {
+      "Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -276,6 +284,36 @@
       "Validation Rule"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-015",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "topicKey": "validation-rules",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Validation Rule",
+    "clozeSentence": "A ____ displays an error message and blocks saving whenever its error-condition formula evaluates to true.",
+    "options": [
+      "Validation Rule",
+      "Duplicate Rule",
+      "Sharing Rule",
+      "Assignment Rule"
+    ],
+    "correctOption": "Validation Rule",
+    "germanExplanation": "Prüft Datensätze über eine Fehlerformel (Error Condition Formula): Ergibt die Formel TRUE, liegt ein ungültiger Wert vor – Salesforce zeigt die Fehlermeldung an und verhindert das Speichern.",
+    "salesforceContext": "Wichtiger Unterschied: Die Formel beschreibt nicht die gewünschte Geschäftsregel, sondern den Fehlerfall (z. B. AND(ISPICKVAL(StageName, 'Closed Lost'), ISBLANK(Loss_Reason__c)) ergibt TRUE und blockiert).",
+    "memoryHook": "Validation Rule = Fehlerformel: TRUE bedeutet Fehler erkannt, Speichern wird gestoppt.",
+    "confusableTerms": [
+      "Duplicate Rule"
+    ],
+    "source": "Trailhead: Optimize Data Entry with Validation Rules; Salesforce Help: Define Validation Rules",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/point_click_business_logic/validation_rules",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-016",
@@ -347,7 +385,9 @@
     "confusableTerms": [
       "Lead Assignment Rule"
     ],
-    "confusableNotes": {"Lead Assignment Rule": "Weist neue Leads anhand von Kriterien einem Nutzer oder einer Queue zu. Umgewandelt wird der Lead dabei nicht."},
+    "confusableNotes": {
+      "Lead Assignment Rule": "Weist neue Leads anhand von Kriterien einem Nutzer oder einer Queue zu. Umgewandelt wird der Lead dabei nicht."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -685,7 +725,9 @@
     "confusableTerms": [
       "Navigation Bar"
     ],
-    "confusableNotes": {"Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."},
+    "confusableNotes": {
+      "Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -710,7 +752,9 @@
     "confusableTerms": [
       "Personal Settings"
     ],
-    "confusableNotes": {"Personal Settings": "Eigene Einstellungen wie Sprache und Zeitzone. Sie gelten nur für die eigene Person."},
+    "confusableNotes": {
+      "Personal Settings": "Eigene Einstellungen wie Sprache und Zeitzone. Sie gelten nur für die eigene Person."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -759,7 +803,9 @@
     "confusableTerms": [
       "Data Integrity"
     ],
-    "confusableNotes": {"Data Integrity": "Beschreibt, ob Daten korrekt, vollständig und einheitlich sind, nicht wer sie sehen darf."},
+    "confusableNotes": {
+      "Data Integrity": "Beschreibt, ob Daten korrekt, vollständig und einheitlich sind, nicht wer sie sehen darf."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 3.2 und 7.2"
   },
   {
@@ -857,7 +903,9 @@
     "confusableTerms": [
       "Salesforce Classic"
     ],
-    "confusableNotes": {"Salesforce Classic": "Die ältere Benutzeroberfläche von Salesforce vor Lightning Experience."},
+    "confusableNotes": {
+      "Salesforce Classic": "Die ältere Benutzeroberfläche von Salesforce vor Lightning Experience."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -883,7 +931,9 @@
       "PaaS",
       "CRM"
     ],
-    "confusableNotes": {"PaaS": "Platform as a Service: eine Plattform, auf der Unternehmen eigene Anwendungen entwickeln und betreiben."},
+    "confusableNotes": {
+      "PaaS": "Platform as a Service: eine Plattform, auf der Unternehmen eigene Anwendungen entwickeln und betreiben."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -1080,7 +1130,9 @@
       "Object Manager",
       "Schema Builder"
     ],
-    "confusableNotes": {"Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."},
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1131,7 +1183,9 @@
       "Permission Set",
       "Role"
     ],
-    "confusableNotes": {"Role": "Position in der Role Hierarchy. Sie beeinflusst, welche Datensätze jemand sieht, nicht welche Objektrechte gelten."},
+    "confusableNotes": {
+      "Role": "Position in der Role Hierarchy. Sie beeinflusst, welche Datensätze jemand sieht, nicht welche Objektrechte gelten."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1157,7 +1211,10 @@
       "Trailhead Playground",
       "Production Org"
     ],
-    "confusableNotes": {"Trailhead Playground": "Kostenlose Übungs-Org für Trailhead-Aufgaben, keine Kopie der eigenen Firmen-Org.", "Production Org": "Die echte Org mit Live-Daten, in der das Unternehmen täglich arbeitet."},
+    "confusableNotes": {
+      "Trailhead Playground": "Kostenlose Übungs-Org für Trailhead-Aufgaben, keine Kopie der eigenen Firmen-Org.",
+      "Production Org": "Die echte Org mit Live-Daten, in der das Unternehmen täglich arbeitet."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1425,7 +1482,9 @@
     "confusableTerms": [
       "Chatter Feed"
     ],
-    "confusableNotes": {"Chatter Feed": "Zeigt vor allem Beiträge, Kommentare und Fragen, keine geplanten Aufgaben oder Termine."},
+    "confusableNotes": {
+      "Chatter Feed": "Zeigt vor allem Beiträge, Kommentare und Fragen, keine geplanten Aufgaben oder Termine."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -1451,7 +1510,10 @@
       "Action",
       "Prompt"
     ],
-    "confusableNotes": {"Action": "Eine einzelne Aufgabe, die ein Agent ausführen kann, etwa einen Datensatz suchen oder eine E-Mail entwerfen.", "Prompt": "Text mit einer Anweisung an das KI-Modell, nicht die Bündelung mehrerer Anweisungen und Actions."},
+    "confusableNotes": {
+      "Action": "Eine einzelne Aufgabe, die ein Agent ausführen kann, etwa einen Datensatz suchen oder eine E-Mail entwerfen.",
+      "Prompt": "Text mit einer Anweisung an das KI-Modell, nicht die Bündelung mehrerer Anweisungen und Actions."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2058,7 +2120,9 @@
     "confusableTerms": [
       "Object Manager"
     ],
-    "confusableNotes": {"Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."},
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2275,7 +2339,9 @@
     "confusableTerms": [
       "Lead Status"
     ],
-    "confusableNotes": {"Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."},
+    "confusableNotes": {
+      "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2372,7 +2438,9 @@
     "confusableTerms": [
       "Order"
     ],
-    "confusableNotes": {"Order": "Auftrag, nachdem der Kunde zugesagt hat. Ein Quote ist nur das Angebot."},
+    "confusableNotes": {
+      "Order": "Auftrag, nachdem der Kunde zugesagt hat. Ein Quote ist nur das Angebot."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2397,7 +2465,9 @@
     "confusableTerms": [
       "Lead Status"
     ],
-    "confusableNotes": {"Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."},
+    "confusableNotes": {
+      "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -2735,7 +2805,9 @@
     "confusableTerms": [
       "Quote Template"
     ],
-    "confusableNotes": {"Quote Template": "Vorlage für das PDF eines Angebots, nicht für E-Mails."},
+    "confusableNotes": {
+      "Quote Template": "Vorlage für das PDF eines Angebots, nicht für E-Mails."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -3816,7 +3888,9 @@
     "confusableTerms": [
       "Trailhead Badge"
     ],
-    "confusableNotes": {"Trailhead Badge": "Abzeichen für ein abgeschlossenes Lernmodul oder Projekt auf Trailhead, keine offizielle Prüfung."},
+    "confusableNotes": {
+      "Trailhead Badge": "Abzeichen für ein abgeschlossenes Lernmodul oder Projekt auf Trailhead, keine offizielle Prüfung."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4009,7 +4083,9 @@
     "confusableTerms": [
       "Programmatic"
     ],
-    "confusableNotes": {"Programmatic": "Anpassung mit Code, etwa mit Apex oder Lightning Web Components."},
+    "confusableNotes": {
+      "Programmatic": "Anpassung mit Code, etwa mit Apex oder Lightning Web Components."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4418,7 +4494,9 @@
     "confusableTerms": [
       "Mass Edit"
     ],
-    "confusableNotes": {"Mass Edit": "Ändert ein Feld bei mehreren ausgewählten Datensätzen einer Liste gleichzeitig."},
+    "confusableNotes": {
+      "Mass Edit": "Ändert ein Feld bei mehreren ausgewählten Datensätzen einer Liste gleichzeitig."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4443,7 +4521,9 @@
     "confusableTerms": [
       "Navigation Bar"
     ],
-    "confusableNotes": {"Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."},
+    "confusableNotes": {
+      "Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4709,7 +4789,9 @@
     "confusableTerms": [
       "Read-Only Field"
     ],
-    "confusableNotes": {"Read-Only Field": "Kann auf dem Layout angesehen, aber nicht bearbeitet werden."},
+    "confusableNotes": {
+      "Read-Only Field": "Kann auf dem Layout angesehen, aber nicht bearbeitet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4782,7 +4864,9 @@
     "confusableTerms": [
       "Date/Time Field"
     ],
-    "confusableNotes": {"Date/Time Field": "Speichert Datum und Uhrzeit."},
+    "confusableNotes": {
+      "Date/Time Field": "Speichert Datum und Uhrzeit."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -4807,7 +4891,9 @@
     "confusableTerms": [
       "Number Field"
     ],
-    "confusableNotes": {"Number Field": "Speichert eine Zahl ohne Währung."},
+    "confusableNotes": {
+      "Number Field": "Speichert eine Zahl ohne Währung."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {

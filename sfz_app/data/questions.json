@@ -2324,6 +2324,56 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-039",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "topicKey": "fiscal-year",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers follows the standard 12-month Gregorian calendar, but its financial year starts on April 1 instead of January 1. What should the administrator configure in Company Settings?",
+    "questionTextDe": "Universal Containers folgt dem regulären 12-monatigen gregorianischen Kalender, das Geschäftsjahr beginnt jedoch am 1. April statt am 1. Januar. Was sollte der Administrator in den Company Settings konfigurieren?",
+    "type": "single-choice",
+    "keyChangedIn": "2026-12-23.1",
+    "options": [
+      {
+        "id": "b",
+        "text": "A new Business Hours schedule starting in April.",
+        "correct": false,
+        "explanation": "Business Hours steuern Service- und Reaktionszeiten, nicht den Geschäftsjahreskalender für Berichte und Prognosen."
+      },
+      {
+        "id": "c",
+        "text": "A Standard Fiscal Year with April as the start month.",
+        "correct": true,
+        "explanation": "Für einen regulären 12-Monats-Kalender mit abweichendem Startmonat genügt Standard Fiscal Year mit Startmonat April – ohne die dauerhaften Einschränkungen eines Custom Fiscal Year."
+      },
+      {
+        "id": "a",
+        "text": "A Custom Fiscal Year starting in April.",
+        "correct": false,
+        "explanation": "Custom Fiscal Year ist nur für abweichende Periodenstrukturen (z. B. 4-4-5-Kalender) gedacht und lässt sich nach Aktivierung nicht mehr deaktivieren."
+      },
+      {
+        "id": "d",
+        "text": "A Validation Rule blocking opportunities before April.",
+        "correct": false,
+        "explanation": "Eine Validation Rule prüft nur Eingaben beim Speichern und legt kein org-weites Geschäftsjahr fest."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'standard 12-month Gregorian calendar' und 'starts on April 1' verweisen auf Standard Fiscal Year statt auf ein irreversibles Custom Fiscal Year."
+    ],
+    "germanExplanation": "Folgt ein Unternehmen den zwölf regulären Kalendermonaten mit abweichendem Startmonat (hier April), reicht Standard Fiscal Year aus. Custom Fiscal Year wird nur für abweichende Periodenstrukturen benötigt und kann nach Aktivierung nicht mehr abgeschaltet werden.",
+    "source": "Eigene Formulierung; Salesforce Help (Set the Fiscal Year)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.setting_the_fiscal_year.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-040",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -2625,6 +2675,56 @@
     ],
     "germanExplanation": "Login Hours werden auf Profilebene definiert und legen fest, in welchem Zeitfenster sich Nutzer mit diesem Profil anmelden dürfen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-050",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "topicKey": "user-deactivation-and-freeze",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers needs to offboard a user who is leaving the company, while an administrator cannot immediately deactivate the user because of automated references. Which two facts must the administrator consider?",
+    "questionTextDe": "Universal Containers muss einen ausscheidenden Nutzer aus dem System nehmen, während eine sofortige Deaktivierung wegen automatischer Verknüpfungen noch nicht möglich ist. Welche zwei Fakten muss der Administrator dabei beachten?",
+    "type": "multiple-select",
+    "keyChangedIn": "2026-12-23.1",
+    "options": [
+      {
+        "id": "c",
+        "text": "Deactivating a user automatically deletes all records they previously owned.",
+        "correct": false,
+        "explanation": "Die Datensätze bleiben erhalten und behalten zunächst den bisherigen Eigentümer, bis ein Admin sie neu zuweist."
+      },
+      {
+        "id": "a",
+        "text": "Freezing a user account frees up the assigned user license for immediate reuse.",
+        "correct": false,
+        "explanation": "Falsch: Freeze sperrt ausschließlich die Anmeldung. Erst das Deaktivieren gibt die Benutzerlizenz wieder frei."
+      },
+      {
+        "id": "d",
+        "text": "The user cannot be deleted; only deactivating (not freezing) frees the license.",
+        "correct": true,
+        "explanation": "Nutzer lassen sich nicht löschen, sondern nur deaktivieren. Erst Deaktivieren gibt die Lizenz frei, während Freeze nur das Login sperrt."
+      },
+      {
+        "id": "b",
+        "text": "Record ownership transfers must be planned separately because records stay intact.",
+        "correct": true,
+        "explanation": "Deaktivierte Nutzer behalten ihre Datensätze; die Eigentumsübertragung an aktive Nutzer muss der Admin gesondert planen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'cannot immediately deactivate' und 'Which two' testen die Abgrenzung zwischen Freeze (nur Login-Sperre) und Deactivate (Lizenzfreigabe, kein Löschen, Eigentümerwechsel getrennt)."
+    ],
+    "germanExplanation": "Benutzerkonten werden in Salesforce nie gelöscht, sondern deaktiviert. Ist eine Deaktivierung vorübergehend blockiert, sperrt Freeze sofort die Anmeldung – die Lizenz wird aber erst durch die spätere Deaktivierung frei. Vorhandene Datensätze bleiben bestehen und müssen getrennt übertragen werden.",
+    "source": "Eigene Formulierung; Salesforce Help (Deactivate Users; Freeze or Unfreeze User Accounts)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-052",
@@ -4479,6 +4579,56 @@
     ],
     "germanExplanation": "Before-Save-Flows aktualisieren Felder desselben Datensatzes, bevor er gespeichert wird, und vermeiden dadurch einen zusätzlichen, ressourcenintensiveren Speichervorgang.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-103",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "topicKey": "record-triggered-flow-async",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Whenever a new Case is created, Universal Containers wants a record-triggered Flow to send a callout to an external system only after the original Case-saving transaction has been successfully committed to the database. Which Flow configuration is required?",
+    "questionTextDe": "Immer wenn ein neuer Case erstellt wird, soll ein datensatzgesteuerter Flow erst dann eine Anfrage an ein externes System senden, wenn die ursprüngliche Speichertransaktion des Case erfolgreich in die Datenbank geschrieben (committed) wurde. Welche Flow-Konfiguration ist erforderlich?",
+    "type": "single-choice",
+    "keyChangedIn": "2026-12-23.1",
+    "options": [
+      {
+        "id": "b",
+        "text": "A Before-Save record-triggered Flow (Fast Field Updates).",
+        "correct": false,
+        "explanation": "Before-Save-Flows laufen vor dem Speichern desselben Datensatzes und unterstützen keine externen Callouts oder Post-Commit-Ausführung."
+      },
+      {
+        "id": "a",
+        "text": "A synchronous After-Save record-triggered Flow without async paths.",
+        "correct": false,
+        "explanation": "Der synchrone After-Save-Pfad läuft noch innerhalb derselben Datenbanktransaktion vor dem endgültigen Commit und nicht erst danach."
+      },
+      {
+        "id": "c",
+        "text": "An After-Save record-triggered Flow with a Run Asynchronously path.",
+        "correct": true,
+        "explanation": "Der Run-Asynchronously-Pfad in einem After-Save-Flow läuft in einer separaten Transaktion, nachdem die ursprüngliche Speichertransaktion erfolgreich committed wurde."
+      },
+      {
+        "id": "d",
+        "text": "A Screen Flow started manually from the Case record page.",
+        "correct": false,
+        "explanation": "Ein Screen Flow startet nicht automatisch beim Anlegen eines Case, sondern erfordert Benutzerinteraktion."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only after the original Case-saving transaction has been successfully committed' unterscheidet den Run-Asynchronously-Pfad vom synchronen After-Save-Pfad."
+    ],
+    "germanExplanation": "Ein normaler (synchroner) After-Save-Flow läuft zwar nach dem ersten Speicherschritt, aber noch vor dem endgültigen Datenbank-Commit derselben Transaktion. Erst der Run-Asynchronously-Pfad startet in einer eigenen Transaktion nach erfolgreichem Commit.",
+    "source": "Eigene Formulierung; Salesforce Architect Decision Guide (Record-Triggered Automation)",
+    "evidence": {
+      "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered.html",
+      "edition": "Salesforce Platform (Record-Triggered Flow / Architect Decision Guide)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-104",
@@ -6424,6 +6574,55 @@
     ],
     "germanExplanation": "Wenn kein Standardobjekt passt, ist ein Custom Object die richtige Lösung, um unternehmensspezifische Daten abzubilden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-fnd-057",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "topicKey": "validation-rules",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Sales reps sometimes save a Closed Lost Opportunity without filling in the optional custom Loss Reason field, which causes gaps in reporting. Which tool ensures Loss Reason is required only when the Stage is Closed Lost?",
+    "questionTextDe": "Vertriebsmitarbeiter speichern manchmal eine Opportunity in der Phase „Closed Lost“, ohne das optionale benutzerdefinierte Feld „Loss Reason“ auszufüllen, was Lücken im Reporting verursacht. Welches Werkzeug stellt sicher, dass „Loss Reason“ nur bei „Closed Lost“ ausgefüllt werden muss?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A dashboard filter hiding records without a Loss Reason.",
+        "correct": false,
+        "explanation": "Ein Dashboard-Filter blendet Datensätze nur in der Anzeige aus, verhindert aber nicht das Speichern ohne Verlustgrund."
+      },
+      {
+        "id": "a",
+        "text": "A validation rule checking Closed Lost and an empty Loss Reason.",
+        "correct": true,
+        "explanation": "Eine Validation Rule prüft beim Speichern die Kombination aus verlorener Phase und leerem Feld, statt das Feld generell verpflichtend zu machen."
+      },
+      {
+        "id": "c",
+        "text": "A duplicate rule comparing Loss Reason values across Opportunity records.",
+        "correct": false,
+        "explanation": "Eine Duplicate Rule erkennt mögliche Dubletten beim Anlegen oder Bearbeiten, erzwingt aber keine bedingten Pflichtfelder."
+      },
+      {
+        "id": "d",
+        "text": "Making Loss Reason universally required directly at the field level.",
+        "correct": false,
+        "explanation": "Eine allgemeine Feldpflicht würde Loss Reason immer verlangen – auch bei offenen Chancen (im Gegensatz zu Close Date, das im Standard immer Pflicht ist)."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'required only when the Stage is Closed Lost' ist das Signal für eine bedingte Eingabepflicht per Validation Rule statt einer allgemeinen Feldpflicht."
+    ],
+    "germanExplanation": "Das Standardfeld Close Date ist bei Opportunities immer verpflichtend und kann im Standard nicht optional geschaltet werden. Für ein bedingt erforderliches Zusatzfeld wie Loss Reason eignet sich eine Validation Rule, die nur bei Stage = Closed Lost und leerem Feld einen Fehler auslöst.",
+    "source": "Eigene Formulierung; Salesforce Help (000392275, Close Date Is Required; Define Validation Rules)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000392275&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Sales Cloud (Agentforce Sales)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-058",
@@ -9896,6 +10095,56 @@
     ],
     "germanExplanation": "Experience Cloud stellt Portale für externe Zielgruppen bereit. Benutzerzugriff muss passend eingerichtet werden.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate"
+  },
+  {
+    "id": "fnd-new-059",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "topicKey": "report-formulas",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A business analyst creates a report calculating the commission margin for each individual Opportunity row, and also wants a summary metric calculating average deal size per sales team. Which two statements accurately contrast Row-Level Formulas and Summary Formulas in Salesforce Lightning reports? (Choose two.)",
+    "questionTextDe": "Welche zwei Aussagen stellen den Unterschied zwischen Zeilenebenenformeln (Row-Level Formulas) und Zusammenfassungsformeln (Summary Formulas) in Salesforce-Berichten zutreffend dar? (Wählen Sie zwei.)",
+    "type": "multiple-select",
+    "keyChangedIn": "2026-12-23.1",
+    "options": [
+      {
+        "id": "a",
+        "text": "Summary Formulas are automatically saved as permanent custom fields on the object.",
+        "correct": false,
+        "explanation": "Summary Formulas existieren nur im Bericht und werden nicht zu dauerhaften Feldern am Objekt."
+      },
+      {
+        "id": "b",
+        "text": "A report is strictly limited to one Row-Level Formula across all Lightning editions.",
+        "correct": false,
+        "explanation": "Falsch seit Summer ’26 (Release 262): In Lightning Experience (Professional, Enterprise, Unlimited) sind bis zu zwei Row-Level Formulas pro Bericht erlaubt."
+      },
+      {
+        "id": "c",
+        "text": "Summary Formulas require at least one grouping and calculate values across subtotals.",
+        "correct": true,
+        "explanation": "Summary Formulas arbeiten mit aggregierten Gruppenwerten und setzen mindestens eine Zeilen- oder Spaltengruppierung voraus."
+      },
+      {
+        "id": "d",
+        "text": "Lightning Professional, Enterprise, and Unlimited allow up to two Row-Level Formulas.",
+        "correct": true,
+        "explanation": "Seit Release 262 (Summer ’26) unterstützen Berichte in Lightning Experience (Professional, Enterprise, Unlimited) bis zu zwei Row-Level Formulas, die je Datensatzzeile rechnen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'contrast Row-Level Formulas and Summary Formulas' und '(Choose two.)' verlangen je eine zutreffende Aussage zu Zeilenformeln (bis zu zwei in Lightning Professional, Enterprise, Unlimited) und Summenformeln (setzen Gruppierung voraus)."
+    ],
+    "germanExplanation": "Seit Summer ’26 (Release 262) unterstützen Berichte in Lightning Experience (Professional, Enterprise, Unlimited) bis zu zwei Row-Level Formulas, die je einzelner Datensatzzeile rechnen. Summary Formulas benötigen hingegen mindestens eine Gruppierung und berechnen Werte auf Gruppen- und Gesamtsummenebene.",
+    "source": "Eigene Formulierung; Salesforce Help Release Notes (Summer '26 / Release 262: Expand Reporting Capabilities with More Row-Level Formulas)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_rd_increase_row_level_formulas.htm&release=262&language=en_US&type=5",
+      "edition": "Lightning Experience (Professional, Enterprise, Unlimited; Summer '26 / Release 262)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-143",

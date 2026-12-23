@@ -738,6 +738,61 @@
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
   },
   {
+    "id": "read-fnd-008",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "topicKey": "opportunity-report-filters",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A sales manager wants a report that only shows Opportunities that are still open and have an Amount greater than $10,000.",
+    "questions": [
+      {
+        "id": "read-fnd-008-q1",
+        "type": "single-choice",
+        "text": "What should the manager add to the report to achieve this?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A custom object where sales reps manually copy every large open Opportunity.",
+            "correct": false,
+            "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
+          },
+          {
+            "id": "c",
+            "text": "A standalone Dashboard widget created without any underlying source report.",
+            "correct": false,
+            "explanation": "Ein Dashboard braucht immer mindestens einen zugrundeliegenden Report als Datenquelle."
+          },
+          {
+            "id": "a",
+            "text": "Report filters with Opportunity Status = Open and Amount greater than $10,000.",
+            "correct": true,
+            "explanation": "Mit dem Standardfilter Opportunity Status = Open (oder Closed = False) erfasst der Bericht alle Phasen vom Typ Open – ‚Closed‘ selbst ist kein universeller Stage-Name; ergänzt um Amount > 10.000 liefert der Filter die gesuchten Datensätze."
+          },
+          {
+            "id": "d",
+            "text": "A Role Hierarchy rule that limits record visibility to Opportunities over $10,000.",
+            "correct": false,
+            "explanation": "Role Hierarchy betrifft Datensichtbarkeit, nicht die inhaltliche Filterung eines Reports."
+          }
+        ],
+        "difficulty": "easy"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only shows ... that are still open and have an Amount greater than' verlangt Standard-Berichtsfilter (Opportunity Status = Open und Amount > 10.000) statt eines nicht universellen Stage-Werts 'Closed'."
+    ],
+    "germanExplanation": "Berichtsfilter grenzen Datensätze nach Bedingungen ein. Für offene Verkaufschancen nutzt man in Salesforce den Standardfilter Opportunity Status = Open (bzw. Closed = False) statt Stage != Closed, da ‚Closed‘ kein universeller Stage-Wert ist.",
+    "source": "Eigene Formulierung; Salesforce Help (000385922, Opportunity Stage Types in Reporting)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385922&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; All CRM Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-fnd-009",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",

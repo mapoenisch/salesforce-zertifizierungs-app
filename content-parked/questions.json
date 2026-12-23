@@ -267,51 +267,6 @@
     "reviewStatus": "unklar"
   },
   {
-    "id": "q-adm-039",
-    "certification": "administrator",
-    "examDomainId": "adm-config-setup",
-    "cefr": "B1",
-    "format": "scenario-question",
-    "difficulty": "easy",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers operates on a financial year that starts on April 1 instead of January 1, and all revenue reports must align with this period. What should the administrator configure in Company Settings?",
-    "questionTextDe": "Universal Containers rechnet mit einem Geschäftsjahr, das am 1. April statt am 1. Januar beginnt, und alle Umsatzberichte müssen auf diesen Zeitraum ausgerichtet sein. Was sollte der Administrator in den Company Settings konfigurieren?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "b",
-        "text": "A new Business Hours entry starting in April.",
-        "correct": false,
-        "explanation": "Business Hours steuern Servicezeiten für Cases, nicht das Geschäftsjahr für Reporting."
-      },
-      {
-        "id": "c",
-        "text": "A Validation Rule blocking dates before April.",
-        "correct": false,
-        "explanation": "Verhindert nur bestimmte Dateneingaben, definiert aber kein Geschäftsjahr."
-      },
-      {
-        "id": "a",
-        "text": "A Custom Fiscal Year starting in April.",
-        "correct": true,
-        "explanation": "Custom Fiscal Year erlaubt ein Geschäftsjahr, das nicht am 1. Januar beginnt, und wird genau für solche abweichenden Zeiträume genutzt."
-      },
-      {
-        "id": "d",
-        "text": "A new Currency Type set to EUR.",
-        "correct": false,
-        "explanation": "Currency Management betrifft Währungen, nicht den Zeitraum des Geschäftsjahres."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'starts on April 1 instead of January 1' verweist direkt auf ein abweichendes Geschäftsjahr statt des Standardkalenders.",
-      "'must align with this period' zeigt, dass die Einstellung org-weit im Company-Settings-Bereich erfolgen muss."
-    ],
-    "germanExplanation": "Company Settings enthalten die Fiscal-Year-Konfiguration; ein Custom Fiscal Year erlaubt beliebige Start-Monate und sogar abweichende Perioden statt der 12 Standardkalendermonate.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "reviewStatus": "korrigieren"
-  },
-  {
     "id": "q-adm-042",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -440,51 +395,6 @@
       "'must be met' verlangt die technisch zwingende Regel, nicht nur eine Empfehlung."
     ],
     "germanExplanation": "Salesforce-Benutzernamen müssen global über alle Salesforce-Organisationen hinweg eindeutig sein und folgen meist einem E-Mail-ähnlichen Format.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "reviewStatus": "korrigieren"
-  },
-  {
-    "id": "q-adm-050",
-    "certification": "administrator",
-    "examDomainId": "adm-config-setup",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers is deactivating a user who is leaving the company. Which two things does the administrator need to be aware of regarding this process?",
-    "questionTextDe": "Universal Containers deaktiviert einen Nutzer, der das Unternehmen verlässt. Worüber muss sich der Administrator bei diesem Vorgang über zwei Dinge im Klaren sein?",
-    "type": "multiple-select",
-    "options": [
-      {
-        "id": "c",
-        "text": "Deactivating a user automatically deletes all records they ever owned.",
-        "correct": false,
-        "explanation": "Datensätze bleiben erhalten; sie werden nicht automatisch gelöscht."
-      },
-      {
-        "id": "a",
-        "text": "The user record cannot be deleted, only deactivated (frozen or marked inactive).",
-        "correct": true,
-        "explanation": "Salesforce erlaubt aus Datenintegritätsgründen kein Löschen von Nutzern; sie werden stattdessen deaktiviert."
-      },
-      {
-        "id": "d",
-        "text": "Deactivating a user frees up their username for immediate reuse by anyone.",
-        "correct": false,
-        "explanation": "Der Username bleibt weiterhin reserviert und ist nicht sofort für eine neue Person nutzbar."
-      },
-      {
-        "id": "b",
-        "text": "Ownership of the user's records should be reassigned before or during deactivation.",
-        "correct": true,
-        "explanation": "Datensätze, die dem Nutzer gehören, benötigen weiterhin einen aktiven Owner, deshalb muss die Zuordnung übertragen werden."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
-      "'needs to be aware of' verlangt das Erkennen der tatsächlichen technischen Konsequenzen der Deaktivierung."
-    ],
-    "germanExplanation": "Nutzer können in Salesforce nicht gelöscht, sondern nur deaktiviert werden; ihre Datensätze bleiben bestehen und sollten vorher/während der Deaktivierung einem aktiven Owner zugeordnet werden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "reviewStatus": "korrigieren"
   },
@@ -888,50 +798,6 @@
     "reviewStatus": "unklar"
   },
   {
-    "id": "q-adm-103",
-    "certification": "administrator",
-    "examDomainId": "adm-automation",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Whenever a new Case is created, Universal Containers wants a Flow to automatically create a related Task for the assigned agent and send an outbound message to an external system – actions that only make sense once the Case has actually been committed to the database. What type of record-triggered Flow is needed?",
-    "questionTextDe": "Immer wenn ein neuer Case erstellt wird, möchte Universal Containers, dass ein Flow automatisch eine zugehörige Task für den zugewiesenen Mitarbeiter erstellt und eine ausgehende Nachricht an ein externes System sendet – Aktionen, die erst dann sinnvoll sind, wenn der Case tatsächlich in der Datenbank gespeichert wurde. Welcher Typ eines datensatzgesteuerten Flows wird benötigt?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "b",
-        "text": "A Before-Save record-triggered Flow.",
-        "correct": false,
-        "explanation": "Before-Save-Flows laufen vor dem eigentlichen Speichern und können z. B. keine verlässlichen Folgeaktionen wie das Erstellen verwandter Datensätze mit Bezug auf die bereits gespeicherte ID durchführen."
-      },
-      {
-        "id": "a",
-        "text": "An After-Save record-triggered Flow.",
-        "correct": true,
-        "explanation": "After-Save-Flows laufen, nachdem der Datensatz gespeichert wurde, und eignen sich für Folgeaktionen wie das Erstellen verwandter Datensätze oder externe Aufrufe."
-      },
-      {
-        "id": "c",
-        "text": "A Screen Flow.",
-        "correct": false,
-        "explanation": "Erfordert eine Bildschirminteraktion und läuft nicht automatisch bei jeder Case-Erstellung."
-      },
-      {
-        "id": "d",
-        "text": "A Validation Rule.",
-        "correct": false,
-        "explanation": "Verhindert nur fehlerhafte Speicherungen, erstellt aber keine verwandten Datensätze oder externen Aufrufe."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'only make sense once the Case has actually been committed to the database' verweist auf After-Save statt Before-Save."
-    ],
-    "germanExplanation": "After-Save-Flows laufen nach dem eigentlichen Speichern und eignen sich für Folgeaktionen wie das Erstellen verwandter Datensätze oder externe Systemaufrufe.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "reviewStatus": "korrigieren"
-  },
-  {
     "id": "q-adm-105",
     "certification": "administrator",
     "examDomainId": "adm-automation",
@@ -1197,50 +1063,6 @@
     "germanExplanation": "Personal Settings und eigene List Views sind Nutzer-Selbstbedienung, während neue Felder oder OWD-Änderungen Admin-Rechte in Setup erfordern.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "reviewStatus": "unklar"
-  },
-  {
-    "id": "q-fnd-057",
-    "certification": "foundations",
-    "examDomainId": "fnd-data-model",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Sales reps sometimes save a new Opportunity without entering a Close Date, which causes problems in later reporting. Which type of tool ensures this field can never be left empty?",
-    "questionTextDe": "Vertriebsmitarbeiter speichern manchmal eine neue Opportunity, ohne ein Close Date einzugeben, was später Probleme im Reporting verursacht. Welcher Werkzeugtyp stellt sicher, dass dieses Feld nie leer bleiben kann?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "b",
-        "text": "A dashboard filter.",
-        "correct": false,
-        "explanation": "Filtert nur die Anzeige eines Dashboards, verhindert aber nicht das Speichern unvollständiger Datensätze."
-      },
-      {
-        "id": "a",
-        "text": "A validation rule requiring the Close Date field.",
-        "correct": true,
-        "explanation": "Validation Rules erzwingen bestimmte Bedingungen (z. B. Pflichtfelder) beim Speichern eines Datensatzes."
-      },
-      {
-        "id": "c",
-        "text": "A duplicate rule that compares close dates.",
-        "correct": false,
-        "explanation": "Erkennt ähnliche/doppelte Datensätze, erzwingt aber keine Pflichtfelder."
-      },
-      {
-        "id": "d",
-        "text": "A list view.",
-        "correct": false,
-        "explanation": "Zeigt Datensätze gefiltert an, verhindert aber nicht das Speichern unvollständiger Daten."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'can never be left empty' ist das Signal für eine erzwungene Dateneingabe über ein Validierungswerkzeug."
-    ],
-    "germanExplanation": "Validation Rules erzwingen bestimmte Bedingungen (z. B. Pflichtfelder) beim Speichern eines Datensatzes und sichern so die Datenintegrität.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "reviewStatus": "korrigieren"
   },
   {
     "id": "q-fnd-067",
@@ -1555,51 +1377,5 @@
     "germanExplanation": "Wenn Administratoren in den App-Optionen 'Disable user personalization of nav items' nicht aktiviert haben, können Benutzer über das Stift-Symbol ganz rechts in der Navigationsleiste Reiter umsortieren, umbenennen oder neue Reiter anheften.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Personalize the Navigation Bar in Lightning Experience.",
     "reviewStatus": "unklar"
-  },
-  {
-    "id": "fnd-new-059",
-    "certification": "foundations",
-    "examDomainId": "fnd-reports-dashboards",
-    "cefr": "B1",
-    "format": "scenario-question",
-    "difficulty": "hard",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A business analyst creates a report calculating the commission margin for each individual Opportunity row, and also wants a summary metric calculating average deal size per sales team. Which two statements accurately contrast Row-Level Formulas and Summary Formulas in Salesforce Lightning reports? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen stellen den Unterschied zwischen Zeilenebenenformeln (Row-Level Formulas) und Zusammenfassungsformeln (Summary Formulas) in Salesforce-Berichten zutreffend dar? (Wählen Sie zwei.)",
-    "type": "multiple-select",
-    "options": [
-      {
-        "id": "a",
-        "text": "Summary Formulas can be converted into permanent custom database fields automatically",
-        "correct": false,
-        "explanation": "Summary Formulas gelten nur im Bericht und werden nicht zu Feldern am Objekt."
-      },
-      {
-        "id": "b",
-        "text": "A report can contain only one Row-Level Formula, and it evaluates for every individual record row",
-        "correct": true,
-        "explanation": "Pro Bericht ist eine Row-Level Formula möglich. Sie rechnet für jede einzelne Zeile."
-      },
-      {
-        "id": "c",
-        "text": "Summary Formulas require at least one grouping in the report and calculate metrics at summary and subtotals levels",
-        "correct": true,
-        "explanation": "Sie rechnen mit zusammengefassten Werten und brauchen deshalb eine Gruppierung."
-      },
-      {
-        "id": "d",
-        "text": "Row-Level Formulas can reference fields across up to 10 unrelated custom objects simultaneously",
-        "correct": false,
-        "explanation": "Sie nutzen nur Felder aus dem Berichtstyp, nicht aus beliebigen Objekten."
-      }
-    ],
-    "signalWordAnalysis": [
-      "Signalbegriffe: \"contrast Row-Level Formulas and Summary Formulas\". Distraktoren: Es gibt ein Limit von maximal 1 Row-Level Formula pro Report",
-      "sie binden keine unbezogenen Objekte ein",
-      "Summary Formulas werden nicht zu Datenbankfeldern."
-    ],
-    "germanExplanation": "Ein Bericht darf genau eine Row-Level Formula enthalten, die für jeden einzelnen Datensatzzeile berechnet wird. Summary Formulas hingegen setzen Gruppen voraus und berechnen aggregierte Kennzahlen auf Zwischen- und Gesamtsummen-Ebene.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Compare Row-Level and Summary Formulas in Reports.",
-    "reviewStatus": "korrigieren"
   }
 ]

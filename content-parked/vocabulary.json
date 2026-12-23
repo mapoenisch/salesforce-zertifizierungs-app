@@ -77,31 +77,6 @@
     "reviewStatus": "korrigieren"
   },
   {
-    "id": "vocab-adm-015",
-    "certification": "administrator",
-    "examDomainId": "adm-data-analytics",
-    "cefr": "B2",
-    "format": "vocabulary-in-context",
-    "difficulty": "medium",
-    "term": "Validation Rule",
-    "clozeSentence": "A ____ prevents a record from being saved unless the data meets a defined formula-based condition.",
-    "options": [
-      "Validation Rule",
-      "Duplicate Rule",
-      "Sharing Rule",
-      "Assignment Rule"
-    ],
-    "correctOption": "Validation Rule",
-    "germanExplanation": "Verhindert das Speichern eines Datensatzes, wenn eine formelbasierte Bedingung nicht erfüllt ist.",
-    "salesforceContext": "Typisches Beispiel: Pflichtfeld nur bei bestimmtem Picklist-Wert erzwingen.",
-    "memoryHook": "Validation Rule = Türsteher fürs Speichern, prüft Datenqualität.",
-    "confusableTerms": [
-      "Duplicate Rule"
-    ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
-    "reviewStatus": "korrigieren"
-  },
-  {
     "id": "vocab-adm-028",
     "certification": "administrator",
     "examDomainId": "adm-agentforce",
@@ -124,7 +99,9 @@
       "Agentforce",
       "Flow Builder"
     ],
-    "confusableNotes": {"Flow Builder": "Werkzeug zum Erstellen automatisierter Abläufe (Flows), nicht von KI-Agenten."},
+    "confusableNotes": {
+      "Flow Builder": "Werkzeug zum Erstellen automatisierter Abläufe (Flows), nicht von KI-Agenten."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
     "reviewStatus": "unklar"
   },
@@ -303,7 +280,9 @@
       "Login Hours",
       "Trusted IP Range"
     ],
-    "confusableNotes": {"Trusted IP Range": "Gilt für die ganze Org: Aus diesen IP-Bereichen entfällt die zusätzliche Identitätsprüfung. Andere Adressen werden dadurch nicht gesperrt."},
+    "confusableNotes": {
+      "Trusted IP Range": "Gilt für die ganze Org: Aus diesen IP-Bereichen entfällt die zusätzliche Identitätsprüfung. Andere Adressen werden dadurch nicht gesperrt."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
     "reviewStatus": "korrigieren"
   },
@@ -779,7 +758,9 @@
     "confusableTerms": [
       "Object Manager"
     ],
-    "confusableNotes": {"Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."},
+    "confusableNotes": {
+      "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
+    },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
     "reviewStatus": "unklar"
   }

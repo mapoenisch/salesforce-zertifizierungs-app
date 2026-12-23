@@ -126,20 +126,6 @@
     "reviewStatus": "korrigieren"
   },
   {
-    "id": "task-adm-019",
-    "certification": "administrator",
-    "examDomainId": "adm-data-analytics",
-    "cefr": "B2",
-    "format": "practice-task",
-    "difficulty": "medium",
-    "title": "Joined Report mit zwei Report-Typen erstellen",
-    "instructions": "Erstelle einen Joined Report, der Opportunity-Daten und Case-Daten für dieselben Accounts als zwei separate Blöcke nebeneinander zeigt. Ergänze in einem der Blöcke ein Bucket Field, das Beträge in 'Klein', 'Mittel' und 'Groß' kategorisiert.",
-    "environment": "Trailhead Playground oder Developer Edition",
-    "estimatedMinutes": 30,
-    "source": "Eigene Aufgabenstellung, angelehnt an Trailhead-Modul 'Reports & Dashboards for Lightning Experience' (offiziell, trailhead.salesforce.com)",
-    "reviewStatus": "korrigieren"
-  },
-  {
     "id": "task-adm-020",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",

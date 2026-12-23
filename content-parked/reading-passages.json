@@ -456,56 +456,6 @@
     "reviewStatus": "korrigieren"
   },
   {
-    "id": "read-fnd-008",
-    "certification": "foundations",
-    "examDomainId": "fnd-reports-dashboards",
-    "cefr": "B1",
-    "format": "scenario-reading",
-    "difficulty": "easy",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A sales manager wants a report that only shows Opportunities that are still open and have an Amount greater than $10,000.",
-    "questions": [
-      {
-        "id": "read-fnd-008-q1",
-        "type": "single-choice",
-        "text": "What should the manager add to the report to achieve this?",
-        "options": [
-          {
-            "id": "b",
-            "text": "A new custom object in which the team manually copies every large open Opportunity.",
-            "correct": false,
-            "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
-          },
-          {
-            "id": "c",
-            "text": "A Dashboard with no underlying report.",
-            "correct": false,
-            "explanation": "Ein Dashboard braucht immer mindestens einen zugrundeliegenden Report als Datenquelle."
-          },
-          {
-            "id": "a",
-            "text": "Report filters for Stage (not Closed) and Amount (greater than $10,000).",
-            "correct": true,
-            "explanation": "Filter schränken die im Report gezeigten Datensätze anhand konkreter Bedingungen ein, genau wie hier gefordert."
-          },
-          {
-            "id": "d",
-            "text": "A new Role Hierarchy that only lets the sales team see Opportunities above $10,000.",
-            "correct": false,
-            "explanation": "Role Hierarchy betrifft Datensichtbarkeit, nicht die inhaltliche Filterung eines Reports."
-          }
-        ],
-        "difficulty": "easy"
-      }
-    ],
-    "signalWordAnalysis": [
-      "'only shows... that are still open and have an Amount greater than' sind zwei konkrete Filterbedingungen, keine strukturelle Änderung."
-    ],
-    "germanExplanation": "Report-Filter grenzen die angezeigten Datensätze anhand von Bedingungen ein, ohne die Datenstruktur selbst zu verändern.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "reviewStatus": "korrigieren"
-  },
-  {
     "id": "read-adm-012",
     "certification": "administrator",
     "examDomainId": "adm-service-support",
