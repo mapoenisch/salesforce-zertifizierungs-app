@@ -11677,7 +11677,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)'. Gesucht sind installierbare Lösungen.",
+      "Signalbegriffe: 'discovered, tested, and installed directly from Salesforce AgentExchange'. AgentExchange (formerly AppExchange) vermittelt installierbare Lösungen.",
       "Distraktoren: Lizenzen und Sandboxes gehören zur Org selbst und werden nicht als Paket installiert."
     ],
     "germanExplanation": "Salesforce AgentExchange (früher AppExchange) listet sechs zentrale Lösungstypen: Agents, Apps, Bolt Solutions, Components, Consultants und Flow Solutions. Apps und Flow Solutions lassen sich direkt installieren, während Partnerlösungen wie Consultants oder manche Bolt Solutions zusätzlich Begleitung bieten.",
@@ -12105,7 +12105,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'requirements must an ISV partner fulfill' und 'publicly distributed on the Salesforce AgentExchange (formerly AppExchange)'.",
+      "Signalbegriffe: 'requirements must an ISV partner fulfill' und 'publicly distributed on the Salesforce AgentExchange'. AgentExchange (formerly AppExchange) ist der Marktplatz.",
       "Distraktoren: Weder eine Zertifizierung der Kunden noch offener Quellcode ist Voraussetzung."
     ],
     "germanExplanation": "Alle im AgentExchange (früher AppExchange) öffentlich angebotenen Bezahl- und Daten-Apps müssen den strengen Salesforce Security Review bestehen (Schutz vor Injection, Datenlecks) und von einem autorisierten Mitglied des Partnerprogramms registriert sein.",
