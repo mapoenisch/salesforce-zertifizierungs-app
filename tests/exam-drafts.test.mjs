@@ -68,7 +68,7 @@ test("ein importierter Lernstand räumt alle drei Entwürfe weg", () => {
 });
 
 test("der alte Name taucht in der App nicht mehr auf", () => {
-  for (const file of ["js/tourSteps.js", "js/views/quiz.js", "js/examSession.js"]) {
+  for (const file of ["js/tourSteps.js", "js/views/quiz/setup.js", "js/views/quiz/examRun.js", "js/views/quiz/results.js", "js/examSession.js"]) {
     const source = fs.readFileSync(new URL(`../sfz_app/${file}`, import.meta.url), "utf8");
     assert.doesNotMatch(source, /Mini-Prüfung/, file);
   }

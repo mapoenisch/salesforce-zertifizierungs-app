@@ -50,6 +50,11 @@ const FILES = [
   "js/views/practice.js",
   "js/views/progress.js",
   "js/views/quiz.js",
+  "js/views/quiz/examRun.js",
+  "js/views/quiz/navigation.js",
+  "js/views/quiz/practiceRun.js",
+  "js/views/quiz/results.js",
+  "js/views/quiz/setup.js",
   "js/views/settings.js",
   "js/weeklyPlan.js"
 ];
