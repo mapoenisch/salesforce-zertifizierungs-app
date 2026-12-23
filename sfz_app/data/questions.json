@@ -21085,5 +21085,740 @@
       "checkedAt": "2026-12-23"
     },
     "topicKey": "recently-viewed"
+  },
+  {
+    "id": "fnd-new-237",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator creates a new custom object for equipment rentals. Which component does Salesforce build automatically together with the object?",
+    "questionTextDe": "Ein Administrator legt ein neues benutzerdefiniertes Objekt für Gerätevermietungen an. Welche Komponente erstellt Salesforce zusammen mit dem Objekt automatisch?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A page layout for the user interface",
+        "correct": true,
+        "explanation": "Beim Anlegen eines Objekts baut die Plattform unter anderem das Seitenlayout für die Oberfläche."
+      },
+      {
+        "id": "b",
+        "text": "A completed data import file",
+        "correct": false,
+        "explanation": "Importdateien erstellt der Administrator selbst; sie gehören nicht zum neuen Objekt."
+      },
+      {
+        "id": "c",
+        "text": "A dashboard with rental metrics",
+        "correct": false,
+        "explanation": "Dashboards werden separat erstellt und nicht automatisch mit einem Objekt angelegt."
+      },
+      {
+        "id": "d",
+        "text": "A validation rule for every field",
+        "correct": false,
+        "explanation": "Validierungsregeln legt der Administrator bei Bedarf selbst an."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'build automatically' und 'custom object' verweisen auf die automatisch erzeugte Oberfläche (page layout)."
+    ],
+    "germanExplanation": "Beim Erstellen eines benutzerdefinierten Objekts erzeugt die Plattform automatisch die zugehörige Infrastruktur für die Oberfläche, zum Beispiel das Seitenlayout. Importdateien, Dashboards und Validierungsregeln entstehen nicht automatisch.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Data Modeling – Objects.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "custom-objects"
+  },
+  {
+    "id": "fnd-new-238",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator creates a master-detail relationship between Invoice (master) and Invoice Line (detail). On which object is the relationship field created?",
+    "questionTextDe": "Ein Administrator legt eine Master-Detail-Beziehung zwischen Invoice (Master) und Invoice Line (Detail) an. Auf welchem Objekt wird das Beziehungsfeld erstellt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "On the Invoice, the master object",
+        "correct": false,
+        "explanation": "Auf der Master-Seite liegen keine Beziehungsfelder zu den Details; dort entstehen höchstens Roll-up-Summary-Felder."
+      },
+      {
+        "id": "b",
+        "text": "On both objects at the same time",
+        "correct": false,
+        "explanation": "Das Beziehungsfeld existiert nur auf dem Detailobjekt."
+      },
+      {
+        "id": "c",
+        "text": "On the Invoice Line, the detail object",
+        "correct": true,
+        "explanation": "Bei Master-Detail-Beziehungen wird das Beziehungsfeld immer auf dem Detailobjekt angelegt."
+      },
+      {
+        "id": "d",
+        "text": "On a separate junction object",
+        "correct": false,
+        "explanation": "Ein Junction-Objekt braucht man für viele-zu-viele-Beziehungen, nicht für eine einfache Master-Detail-Beziehung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'master-detail relationship' und 'relationship field' verweisen auf das Detailobjekt."
+    ],
+    "germanExplanation": "Bei einer Master-Detail-Beziehung legst du das Beziehungsfeld immer auf dem Detailobjekt an. Wird ein Datensatz des Masters gelöscht, werden die Detaildatensätze mit gelöscht.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Data Modeling – Object Relationships.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "master-detail-relationship"
+  },
+  {
+    "id": "fnd-new-239",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants a hierarchical relationship to model a manager chain between users. Which object supports this relationship type?",
+    "questionTextDe": "Ein Administrator möchte eine hierarchische Beziehung nutzen, um eine Vorgesetztenkette zwischen Nutzern abzubilden. Welches Objekt unterstützt diesen Beziehungstyp?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Account object",
+        "correct": false,
+        "explanation": "Account unterstützt Lookup- und Master-Detail-Beziehungen, aber keine hierarchische Beziehung."
+      },
+      {
+        "id": "b",
+        "text": "The Contact object",
+        "correct": false,
+        "explanation": "Contact ist kein Objekt für hierarchische Beziehungen."
+      },
+      {
+        "id": "c",
+        "text": "The Opportunity object",
+        "correct": false,
+        "explanation": "Opportunity unterstützt diesen speziellen Lookup-Typ nicht."
+      },
+      {
+        "id": "d",
+        "text": "The User object only",
+        "correct": true,
+        "explanation": "Die hierarchische Beziehung ist eine besondere Lookup-Beziehung, die nur beim User-Objekt verfügbar ist."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'hierarchical relationship' und 'manager chain between users' verweisen auf das User-Objekt."
+    ],
+    "germanExplanation": "Die hierarchische Beziehung ist eine spezielle Lookup-Beziehung, die ausschließlich beim User-Objekt verfügbar ist – typisch für Vorgesetztenketten.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Data Modeling – Object Relationships.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lookup-relationship"
+  },
+  {
+    "id": "fnd-new-240",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company uses record types to separate its sales and support processes. Which two things can a record type control for different users? (Choose two.)",
+    "questionTextDe": "Ein Unternehmen nutzt Record Types, um seine Vertriebs- und Supportprozesse zu trennen. Welche zwei Dinge kann ein Record Type für verschiedene Nutzer steuern? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Which picklist values are available",
+        "correct": true,
+        "explanation": "Record Types können unterschiedliche Auswahllistenwerte anbieten."
+      },
+      {
+        "id": "b",
+        "text": "Which page layout is displayed",
+        "correct": true,
+        "explanation": "Record Types können unterschiedlichen Nutzern unterschiedliche Seitenlayouts zuweisen."
+      },
+      {
+        "id": "c",
+        "text": "Which fields are hidden by field-level security",
+        "correct": false,
+        "explanation": "Feldberechtigungen steuert die Field-Level Security, nicht der Record Type."
+      },
+      {
+        "id": "d",
+        "text": "Which organization-wide default applies",
+        "correct": false,
+        "explanation": "Org-Wide Defaults gelten objektspezifisch und hängen nicht am Record Type."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'record types' und 'control' verweisen auf picklist values und page layouts."
+    ],
+    "germanExplanation": "Record Types bündeln je Nutzergruppe unterschiedliche Geschäftsprozesse, Auswahllistenwerte und Seitenlayouts. Feldberechtigungen und Org-Wide Defaults werden an anderer Stelle gesteuert.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Record Types.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "Sold in Lightning Experience: Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "record-types"
+  },
+  {
+    "id": "fnd-new-241",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company uses record types for two sales divisions. Where is a user's access to a record type specified?",
+    "questionTextDe": "Ein Unternehmen nutzt Record Types für zwei Vertriebsbereiche. Wo wird der Zugriff eines Nutzers auf einen Record Type festgelegt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the user's Chatter settings",
+        "correct": false,
+        "explanation": "Chatter-Einstellungen steuern Benachrichtigungen, nicht Record Types."
+      },
+      {
+        "id": "b",
+        "text": "In the user's profile",
+        "correct": true,
+        "explanation": "Record Types und Seitenlayouts werden über das Profil zugewiesen."
+      },
+      {
+        "id": "c",
+        "text": "In the object's page layout",
+        "correct": false,
+        "explanation": "Das Layout wird vom Record Type ausgewählt, nicht umgekehrt."
+      },
+      {
+        "id": "d",
+        "text": "In the organization-wide defaults",
+        "correct": false,
+        "explanation": "Org-Wide Defaults regeln Datensatzsichtbarkeit, nicht den Record-Type-Zugriff."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'record types for two sales divisions' und 'access' verweisen auf das Profil."
+    ],
+    "germanExplanation": "Record Types werden über Profile (und Berechtigungen) zugewiesen. Das Profil bestimmt, welche Record Types und Seitenlayouts ein Nutzer sieht.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Record Types.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "Sold in Lightning Experience: Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "record-types"
+  },
+  {
+    "id": "fnd-new-242",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator sets the organization-wide default for Accounts. Which two access levels can be configured separately? (Choose two.)",
+    "questionTextDe": "Ein Administrator setzt den Organization-Wide Default für Accounts. Welche zwei Zugriffsebenen lassen sich getrennt konfigurieren? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Access for internal users",
+        "correct": true,
+        "explanation": "Für interne Nutzer gilt der interne Org-Wide Default."
+      },
+      {
+        "id": "b",
+        "text": "Access for external users",
+        "correct": true,
+        "explanation": "Für externe Nutzer kann ein eigener External Org-Wide Default gesetzt werden."
+      },
+      {
+        "id": "c",
+        "text": "Access for Salesforce developers only",
+        "correct": false,
+        "explanation": "Eine eigene Ebene nur für Entwickler gibt es nicht."
+      },
+      {
+        "id": "d",
+        "text": "Access for anonymous website visitors",
+        "correct": false,
+        "explanation": "Anonyme Besucher sind keine konfigurierte OWD-Zielgruppe."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'organization-wide default' und 'configured separately' verweisen auf interne und externe Nutzer."
+    ],
+    "germanExplanation": "Organization-Wide Defaults lassen sich getrennt für interne und externe Nutzer festlegen. So kann der interne Zugriff offen sein, während externe Nutzer strenger beschränkt bleiben.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Organization-Wide Sharing Defaults.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_owd_about.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "organization-wide-defaults"
+  },
+  {
+    "id": "fnd-new-243",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "For most objects, which levels can an organization-wide sharing setting use?",
+    "questionTextDe": "Welche Stufen kann eine Organization-Wide Sharing-Einstellung für die meisten Objekte verwenden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Private, Public Read Only, or Public Read/Write",
+        "correct": true,
+        "explanation": "Das sind die üblichen Stufen für die meisten Objekte."
+      },
+      {
+        "id": "b",
+        "text": "Draft, Review, or Published for reports",
+        "correct": false,
+        "explanation": "Das beschreibt Berichtsstatus, nicht OWD-Stufen."
+      },
+      {
+        "id": "c",
+        "text": "Low, Medium, or High for data volumes",
+        "correct": false,
+        "explanation": "Suchstufen für Datenmengen gibt es bei OWD nicht."
+      },
+      {
+        "id": "d",
+        "text": "Read, Write, or Delete as the only permissions",
+        "correct": false,
+        "explanation": "OWD beschreibt Zugriffsebenen wie Private oder Public Read/Write, nicht eine reine Rechteaufzählung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'organization-wide sharing setting' und 'levels' verweisen auf Private, Public Read Only und Public Read/Write."
+    ],
+    "germanExplanation": "Für die meisten Objekte kann der Org-Wide Default auf Private, Public Read Only oder Public Read/Write gesetzt werden. Zusätzliche Freigaben erfolgen danach über Rollenhierarchie oder Sharing-Regeln.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Organization-Wide Sharing Defaults.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_owd_about.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "organization-wide-defaults"
+  },
+  {
+    "id": "fnd-new-244",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user needs an extra permission, but the administrator does not want to change the user's profile. What should the administrator use?",
+    "questionTextDe": "Ein Nutzer benötigt eine zusätzliche Berechtigung, aber der Administrator möchte das Profil des Nutzers nicht ändern. Was sollte er verwenden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new page layout for the user",
+        "correct": false,
+        "explanation": "Ein Seitenlayout steuert die Anzeige von Feldern, nicht zusätzliche Berechtigungen."
+      },
+      {
+        "id": "b",
+        "text": "A record type for the user",
+        "correct": false,
+        "explanation": "Ein Record Type wählt Prozesse und Layouts, erweitert aber nicht die Berechtigungen des Profils."
+      },
+      {
+        "id": "c",
+        "text": "A sharing rule for the user",
+        "correct": false,
+        "explanation": "Sharing-Regeln geben Datensatz-Zugriff, aber keine funktionalen Berechtigungen."
+      },
+      {
+        "id": "d",
+        "text": "A permission set assigned to the user",
+        "correct": true,
+        "explanation": "Permission Sets erweitern den funktionalen Zugriff, ohne das Profil zu ändern."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'extra permission' verweist auf die Erweiterung durch ein Permission Set, ohne das Profil zu ändern."
+    ],
+    "germanExplanation": "Permission Sets erweitern die funktionalen Berechtigungen eines Nutzers, ohne sein Profil zu verändern – genau für solche zusätzlichen Rechte sind sie gedacht.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permission Sets.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "permission-sets"
+  },
+  {
+    "id": "fnd-new-245",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants to bundle several permission sets for a group of users with the same job function. Which feature is designed for this?",
+    "questionTextDe": "Ein Administrator möchte mehrere Permission Sets für eine Gruppe von Nutzern mit derselben Jobfunktion bündeln. Welche Funktion ist dafür gedacht?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Profiles assigned to each user",
+        "correct": false,
+        "explanation": "Profile bleiben die Grundzuordnung; sie bündeln keine Permission Sets."
+      },
+      {
+        "id": "b",
+        "text": "Permission set groups",
+        "correct": true,
+        "explanation": "Permission Set Groups fassen mehrere Permission Sets je Jobfunktion zusammen."
+      },
+      {
+        "id": "c",
+        "text": "Record types for each job function",
+        "correct": false,
+        "explanation": "Record Types steuern Prozesse und Layouts, keine Berechtigungspakete."
+      },
+      {
+        "id": "d",
+        "text": "Sharing rules for the whole organization",
+        "correct": false,
+        "explanation": "Sharing-Regeln verteilen Datensatz-Zugriff, keine funktionalen Berechtigungen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'bundle several permission sets' verweist auf Permission Set Groups."
+    ],
+    "germanExplanation": "Permission Set Groups bündeln mehrere Permission Sets für Nutzer mit derselben Jobfunktion. Das erleichtert die Vergabe, ohne das Profil anzupassen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Permission Sets.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "permission-sets"
+  },
+  {
+    "id": "fnd-new-246",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator writes a validation rule that should block saving when the Amount is negative. What does the rule do when its formula returns TRUE on save?",
+    "questionTextDe": "Ein Administrator schreibt eine Validierungsregel, die das Speichern bei einem negativen Amount verhindern soll. Was tut die Regel, wenn ihre Formel beim Speichern TRUE zurückgibt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It displays the error message and does not save the record",
+        "correct": true,
+        "explanation": "Bei TRUE gilt der Datensatz als ungültig: Die Fehlermeldung erscheint und er wird nicht gespeichert."
+      },
+      {
+        "id": "b",
+        "text": "It saves the record and only logs the error message",
+        "correct": false,
+        "explanation": "Bei TRUE wird gerade nicht gespeichert; die Meldung erscheint für den Nutzer."
+      },
+      {
+        "id": "c",
+        "text": "It deletes the record permanently from the database",
+        "correct": false,
+        "explanation": "Eine Validierungsregel verhindert das Speichern, löscht aber keine Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "It sends an email with the error to the record owner",
+        "correct": false,
+        "explanation": "Die Fehlermeldung wird im Formular angezeigt, nicht per E-Mail verschickt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'returns TRUE on save' verweist auf die angezeigte Fehlermeldung und das verhinderte Speichern."
+    ],
+    "germanExplanation": "Validierungsregeln prüfen die Daten beim Speichern. Gibt die Formel TRUE zurück, ist der Datensatz ungültig: Die Fehlermeldung wird angezeigt und er wird nicht gespeichert.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Validation Rules.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "validation-rules"
+  },
+  {
+    "id": "fnd-new-247",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A validation rule on a Case returns FALSE for the data a user entered. What is the result?",
+    "questionTextDe": "Eine Validierungsregel am Case gibt für die eingegebenen Daten FALSE zurück. Was ist das Ergebnis?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The error message is displayed",
+        "correct": false,
+        "explanation": "Die Fehlermeldung erscheint nur, wenn die Regel TRUE zurückgibt."
+      },
+      {
+        "id": "b",
+        "text": "The record is deleted",
+        "correct": false,
+        "explanation": "Validierungsregeln löschen keine Datensätze."
+      },
+      {
+        "id": "c",
+        "text": "The record can be saved",
+        "correct": true,
+        "explanation": "FALSE bedeutet gültige Daten; das Speichern ist möglich."
+      },
+      {
+        "id": "d",
+        "text": "The rule is deactivated",
+        "correct": false,
+        "explanation": "Die Regel bleibt aktiv; nur ihre Bedingung ist nicht erfüllt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'returns FALSE' ist die Bedingung für gültige Daten."
+    ],
+    "germanExplanation": "Eine Validierungsregel blockiert das Speichern nur, wenn ihre Formel TRUE zurückgibt. Bei FALSE sind die Daten gültig und der Datensatz kann gespeichert werden.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Validation Rules.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "validation-rules"
+  },
+  {
+    "id": "fnd-new-248",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants a roll-up summary field on an Account that totals invoice amounts from a child Invoice object. What must exist first?",
+    "questionTextDe": "Ein Administrator möchte ein Roll-up-Summary-Feld am Account, das Rechnungsbeträge eines untergeordneten Invoice-Objekts summiert. Was muss zuerst vorhanden sein?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A validation rule on the Invoice object for amounts",
+        "correct": false,
+        "explanation": "Eine Validierungsregel prüft Daten, ist aber keine Voraussetzung für Roll-up Summary."
+      },
+      {
+        "id": "b",
+        "text": "A record type on the Account object for invoices",
+        "correct": false,
+        "explanation": "Record Types steuern Prozesse und Layouts, nicht die Aggregation."
+      },
+      {
+        "id": "c",
+        "text": "A dashboard with invoice metrics for managers",
+        "correct": false,
+        "explanation": "Ein Dashboard zeigt Werte an, ersetzt aber keine Roll-up-Beziehung."
+      },
+      {
+        "id": "d",
+        "text": "A master-detail relationship between Account and Invoice",
+        "correct": true,
+        "explanation": "Der Detaildatensatz muss über eine Master-Detail-Beziehung am Master hängen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'totals invoice amounts from a child Invoice object' verweist auf die nötige Master-Detail-Beziehung."
+    ],
+    "germanExplanation": "Roll-up-Summary-Felder aggregieren Werte von Detaildatensätzen. Dafür muss der Detaildatensatz über eine Master-Detail-Beziehung mit dem Master verbunden sein.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "roll-up-summary"
+  },
+  {
+    "id": "fnd-new-249",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Where can an administrator create a roll-up summary field?",
+    "questionTextDe": "Wo kann ein Administrator ein Roll-up-Summary-Feld anlegen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "On the detail object of a master-detail relationship",
+        "correct": false,
+        "explanation": "Auf der Detail-Seite ist kein Roll-up-Summary-Feld möglich."
+      },
+      {
+        "id": "b",
+        "text": "On the master object of a master-detail relationship",
+        "correct": true,
+        "explanation": "Roll-up-Summary-Felder entstehen auf der Master-Seite und aggregieren die Details."
+      },
+      {
+        "id": "c",
+        "text": "On any object without a relationship",
+        "correct": false,
+        "explanation": "Ohne Beziehung gibt es keine Detaildatensätze zu aggregieren."
+      },
+      {
+        "id": "d",
+        "text": "Only on the User object",
+        "correct": false,
+        "explanation": "Das User-Objekt ist keine Vorgabe für Roll-up-Summary-Felder."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Where' und 'roll-up summary field' verweisen auf die Master-Seite."
+    ],
+    "germanExplanation": "Roll-up-Summary-Felder werden auf dem Master-Objekt einer Master-Detail-Beziehung angelegt. Sie zählen, summieren oder ermitteln Minimum und Maximum aus den Detaildatensätzen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "roll-up-summary"
+  },
+  {
+    "id": "fnd-new-250",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator adds a formula field that calculates the days since an Opportunity was created. How is the field value determined?",
+    "questionTextDe": "Ein Administrator fügt ein Formelfeld hinzu, das die Tage seit dem Anlegen einer Opportunity berechnet. Wie wird der Feldwert bestimmt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is automatically calculated from the formula",
+        "correct": true,
+        "explanation": "Formelfelder berechnen ihren Wert automatisch nach der hinterlegten Formel."
+      },
+      {
+        "id": "b",
+        "text": "It is typed in manually by each user",
+        "correct": false,
+        "explanation": "Ein Formelfeld ist kein Eingabefeld für Nutzer."
+      },
+      {
+        "id": "c",
+        "text": "It is imported from an external system",
+        "correct": false,
+        "explanation": "Der Wert entsteht in Salesforce aus der Formel, nicht durch Import."
+      },
+      {
+        "id": "d",
+        "text": "It is copied from the page layout",
+        "correct": false,
+        "explanation": "Das Layout zeigt Felder an, es berechnet keine Werte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'formula field' und 'calculates' verweisen auf den automatisch berechneten Wert."
+    ],
+    "germanExplanation": "Ein Formelfeld speichert keinen manuell eingegebenen Wert, sondern berechnet ihn automatisch nach der hinterlegten Formel – hier die Tage seit dem Anlegen der Opportunity.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Data Modeling – Objects.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "formula-fields"
+  },
+  {
+    "id": "fnd-new-251",
+    "certification": "foundations",
+    "examDomainId": "fnd-data-model",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Which two record types are activities in Salesforce? (Choose two.)",
+    "questionTextDe": "Welche zwei Datensatztypen sind Aktivitäten in Salesforce? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tasks",
+        "correct": true,
+        "explanation": "Aufgaben sind Aktivitäten und erscheinen zum Beispiel in der Activity Timeline."
+      },
+      {
+        "id": "b",
+        "text": "Events",
+        "correct": true,
+        "explanation": "Ereignisse wie Termine sind ebenfalls Aktivitäten."
+      },
+      {
+        "id": "c",
+        "text": "Campaigns",
+        "correct": false,
+        "explanation": "Kampagnen sind Marketing-Objekte, keine Aktivitäten."
+      },
+      {
+        "id": "d",
+        "text": "Reports",
+        "correct": false,
+        "explanation": "Berichte sind Analysewerkzeuge, keine Aktivitäten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'activities' verweist auf Tasks und Events."
+    ],
+    "germanExplanation": "Aufgaben (Tasks) und Ereignisse (Events) sind die zentralen Aktivitäten in Salesforce und werden zum Beispiel in der Activity Timeline eines Datensatzes angezeigt.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "activities-tasks-and-events"
   }
 ]
