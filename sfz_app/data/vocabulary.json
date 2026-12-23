@@ -47,11 +47,11 @@
       "Sharing Rule",
       "Role Hierarchy"
     ],
-    "source": "Salesforce Help: Restriction Rules (platform.security_restriction_rule.htm) & Control Who Sees What (platform.security_data_access.htm)",
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
     "topicKey": "organization-wide-defaults",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, Developer Editions",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, All Editions",
       "checkedAt": "2026-12-23"
     }
   },
@@ -349,7 +349,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
       "edition": "Lightning Experience & Salesforce Classic; All Editions except Database.com",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html"
+      ]
     }
   },
   {
@@ -2864,8 +2867,11 @@
     "source": "Salesforce Help: Guide Users with Path (sales.path_overview.htm)",
     "topicKey": "path-guidance",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "url": "https://help.salesforce.com/s/articleView?id=000388000&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-23"
     }
   },
