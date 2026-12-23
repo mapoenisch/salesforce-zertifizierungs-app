@@ -101,6 +101,8 @@ Der Trainingsumfang ist bewusst eng gefasst auf das, was für das Bestehen der P
 
 Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüfung vorbereiten — unabhängig vom Vorwissen. Beim ersten Start wählt man einen von drei Lernpfaden, die sich in Umfang, Vorkenntnissen und Wochenplanung unterscheiden.
 
+**Zurzeit ist nur der Lernpfad Foundations wählbar.** Die beiden Administrator-Pfade werden überarbeitet und sind in der App als „Under construction“ sichtbar.
+
 **Empfohlen ist Foundations:** Diese Prüfung legst du am Ende der Weiterbildung ab. Die beiden Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest.
 
 | Lernpfad | Für wen geeignet | Inhalt |
@@ -245,7 +247,7 @@ Neue Vokabeln werden beim ersten Kontakt nur als Karteikarte gezeigt (kein Wertu
 |---|---|
 | Fachbegriffe (Vokabular) | 240 |
 | Definitions-Matching-Aufgaben | 110 |
-| Szenariofragen | 384 (200 Foundations, 184 Administrator) |
+| Szenariofragen | 444 (260 Foundations, 184 Administrator) |
 | Reading-Passagen mit Verständnisfragen | 107 (127 Teilfragen) |
 | Praktische Übungsaufgaben (Playground/Developer Edition) | 30 |
 | Exam-Domains (Foundations + Administrator) | 12 |

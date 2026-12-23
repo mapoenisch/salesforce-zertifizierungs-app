@@ -6,23 +6,13 @@ import { validateContent } from "../sfz_app/js/contentLoader.js";
 const FILES = ["questions", "definitions", "vocabulary", "reading-passages", "practice-tasks"];
 const read = (path) => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const catalog = Object.fromEntries(FILES.map((file) => [file, read(`sfz_app/data/${file}.json`)]));
-const parked = Object.fromEntries(FILES.map((file) => [file, read(`content-parked/${file}.json`)]));
 const catalogItems = Object.values(catalog).flat();
-const parkedItems = Object.values(parked).flat();
 
 const OFFICIAL_HOST = /^(?:[a-z0-9-]+\.)*salesforce\.com$/;
 const isoDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
-test("Kein Eintrag steht gleichzeitig im Katalog und in content-parked", () => {
-  const ids = new Set(catalogItems.map(({ id }) => id));
-  assert.deepEqual(parkedItems.filter(({ id }) => ids.has(id)).map(({ id }) => id), []);
-  assert.equal(new Set(parkedItems.map(({ id }) => id)).size, parkedItems.length, "Doppelte ID in content-parked");
-});
-
-test("Nur herausgenommene Einträge tragen einen Prüfstatus", () => {
+test("Kein Eintrag im Katalog trägt einen offenen Prüfstatus", () => {
   assert.deepEqual(catalogItems.filter((item) => "reviewStatus" in item).map(({ id }) => id), []);
-  const invalid = parkedItems.filter(({ reviewStatus }) => !["unklar", "korrigieren"].includes(reviewStatus));
-  assert.deepEqual(invalid.map(({ id }) => id), []);
 });
 
 test("Belege nennen eine offizielle Salesforce-Seite, die Edition und das Prüfdatum", () => {
