@@ -1,9 +1,9 @@
 // views/progress.js — Detaillierte Fortschrittsübersicht.
 
 import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
-import { dueForPath, summarizeActivity, computeWeakDomains } from "../learning.js";
+import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath, markManyForReview, summarizeActivity } from "../learning.js";
 import * as weeklyPlan from "../weeklyPlan.js";
-import { el, clear, progressBar, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
+import { el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
 
 export async function render(container, ctx) {
   clear(container);
@@ -100,9 +100,23 @@ export async function render(container, ctx) {
     return `${threeStep.toFixed(1)} / 3 (${label})`;
   })();
 
+  const pathItems = allLearnableContent().filter((item) => certifications.includes(item.content.certification));
+  const keyChanges = new Map(pathItems.filter(({ content }) => content.keyChangedIn).map(({ content }) => [content.id, content.keyChangedIn]));
+  const performance = computePerformance(activity, domains, keyChanges);
+  const sum = (pick) => performance.reduce((value, domain) => value + pick(domain), 0);
+  const firstTotal = sum((domain) => domain.tasks);
+  const firstCorrect = sum((domain) => domain.firstCorrect);
+
+  const changed = changedSinceAnswer(pathItems, activity);
+  if (changed.length) overviewPanel.appendChild(renderChangedKeys(changed));
+
   const statsGrid = el("div", { class: "cockpit-grid" });
   statsGrid.appendChild(el("div", { class: "card" }, [
-    el("h2", { text: "Gesamtstatistik" }),
+    el("h2", { text: "Leistung: Was du kannst" }),
+    el("p", { text: firstTotal
+      ? `Beim ersten Versuch richtig: ${firstCorrect} von ${firstTotal} Aufgaben (${Math.round(firstCorrect / firstTotal * 100)} %)`
+      : "Beim ersten Versuch richtig: noch keine Antworten" }),
+    el("p", { class: "item-hint", text: "Der erste Versuch sagt mehr aus als die Trefferquote, weil du die Aufgabe da noch nicht kennst." }),
     el("p", { text: accuracy != null ? `Trefferquote: ${accuracy} % (${correct} von ${total} Antworten richtig)` : "Trefferquote: noch keine Antworten" }),
     el("p", { text: `Durchschnittliche Sicherheit: ${confidenceText}` }),
     el("p", { text: `Durchschnittliche Bearbeitungszeit: ${formatDuration(avgTime)}` }),
@@ -133,7 +147,8 @@ export async function render(container, ctx) {
   const recommendation = weeklyPlan.buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains: weekWeakDomains });
 
   const weekGoalCard = el("div", { class: "card" });
-  weekGoalCard.appendChild(el("h2", { text: `Woche ${weekNumber}: Wochenziel (Soll vs. Ist)` }));
+  weekGoalCard.appendChild(el("h2", { text: `Aktivität in Woche ${weekNumber}: Soll und Ist` }));
+  weekGoalCard.appendChild(el("p", { class: "item-hint", text: "Zeigt, ob du den Plan erfüllst. Wie gut du den Stoff beherrschst, steht unter „Leistung“." }));
   for (const [label, actual, target] of weeklyPlan.GOAL_METRICS) {
     if (weekTarget) {
       if (weekTarget[target] === 0 && weekActual[actual] === 0) {
@@ -232,6 +247,8 @@ export async function render(container, ctx) {
   }
   domainsPanel.appendChild(domainCard);
 
+  if (performance.length) domainsPanel.appendChild(renderPerformance(performance, domains));
+
   // Schwachpunktanalyse (direkt anklickbar zum gezielten Üben)
   const weakCard = el("div", { class: "card" });
   weakCard.appendChild(el("h2", { text: "Schwachpunktanalyse" }));
@@ -288,6 +305,65 @@ export async function render(container, ctx) {
   formatsPanel.appendChild(milestoneCard);
 }
 
+/** Leistung je Prüfungsthema, das wichtigste Thema zuerst. */
+function renderPerformance(performance, domains) {
+  const weight = ({ id }) => domains.get(id)?.weightPercent ?? 0;
+  const errorText = ({ confident, language, other }) => [
+    confident && `${confident} sicher, aber falsch`,
+    language && `${language} am Englisch gescheitert`,
+    other && `${other} ${other === 1 ? "sonstiger" : "sonstige"}`
+  ].filter(Boolean).join(", ") || "keine";
+  return el("div", { class: "card" }, [
+    el("h2", { text: "Leistung je Thema" }),
+    el("p", { class: "item-hint", text: "„Sicher, aber falsch“ kommt am nächsten Tag wieder, wenn möglich zusammen mit einer neuen Aufgabe zum selben Thema." }),
+    ...[...performance].sort((a, b) => weight(b) - weight(a)).map((domain) => el("section", { class: "domain-performance" }, [
+      el("h3", { text: domain.name, attrs: { lang: "en" } }),
+      el("dl", { class: "session-plan-list" }, [
+        ["Erster Versuch richtig", `${domain.firstCorrect} von ${domain.tasks} Aufgaben (${Math.round(domain.firstCorrect / domain.tasks * 100)} %)`],
+        ["Unsicher, aber richtig", `${domain.unsureHits} ${domain.unsureHits === 1 ? "Antwort" : "Antworten"}`],
+        ["Fehler", errorText(domain.errors)],
+        ["Zuletzt wiederholt", domain.lastReview ? formatDateDE(todayISO(new Date(domain.lastReview))) : "noch nicht"]
+      ].map(([label, text]) => el("div", {}, [el("dt", { text: label }), el("dd", { text })])))
+    ]))
+  ]);
+}
+
+/** Frühere Antworten auf eine inzwischen korrigierte Lösung sagen nichts über den Wissensstand aus. */
+function renderChangedKeys(changed) {
+  const one = changed.length === 1;
+  const done = "Vorgemerkt. Du bekommst sie in einer der nächsten Lerneinheiten.";
+  const marked = changed.every(({ content }) => state.progressByContentId.get(content.id)?.flag === "later");
+  const status = el("p", { text: marked ? done : "", attrs: { role: "status", tabindex: "-1" } });
+  const button = el("button", {
+    class: "secondary-btn",
+    text: one ? "Aufgabe vormerken" : "Aufgaben vormerken",
+    attrs: { type: "button" },
+    on: {
+      click: async () => {
+        try {
+          await markManyForReview(changed);
+          button.hidden = true;
+          status.textContent = done;
+          status.focus();
+        } catch {
+          status.textContent = "Das Vormerken hat nicht geklappt. Versuche es noch einmal.";
+        }
+      }
+    }
+  });
+  return el("section", { class: "card", attrs: { "aria-labelledby": "changed-keys-title" } }, [
+    el("h2", { text: "Korrigierte Lösungen", attrs: { id: "changed-keys-title" } }),
+    el("p", { text: `Bei ${one ? "einer Aufgabe" : `${changed.length} Aufgaben`}, die du schon beantwortet hast, war die hinterlegte Lösung falsch oder ungenau und wurde korrigiert. Deine früheren Antworten darauf zählen nicht mehr bei den ersten Versuchen und der Leistung je Thema.` }),
+    el("details", { class: "text-details" }, [
+      el("summary", { text: one ? "Aufgabe ansehen" : "Aufgaben ansehen" }),
+      el("ul", {}, changed.map(({ content }) => el("li", {
+        text: content.questionText || content.questions?.[0]?.text || content.term, attrs: { lang: "en" }
+      })))
+    ]),
+    marked ? null : button,
+    status
+  ]);
+}
 
 function averageOf(activity, key) {
   const values = activity.map((event) => event[key]).filter(Number.isFinite);

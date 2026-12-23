@@ -236,6 +236,7 @@ function renderSessionPlan(dailyDraft, dueCount) {
     ["Wiederholungen", repeats],
     ["Neue Vokabeln", plan.vocabulary.join(", "), "en"],
     ["Neue Definitionen", plan.definitions.join(", "), "en"],
+    ["Neue Fragen", plan.questions ? `${plan.questions} zu Themen, bei denen du sicher warst und trotzdem falsch lagst` : ""],
     ["Neue Lesetexte", plan.readings ? `${plan.readings} mit Fragen` : ""]
   ].filter(([, text]) => text);
   return [el("section", { class: "card session-plan", attrs: { "aria-labelledby": "session-plan-title" } }, [

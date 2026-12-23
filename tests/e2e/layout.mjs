@@ -21,6 +21,11 @@ const [longest] = JSON.parse(fs.readFileSync(path.join(APP_DIR, "data/reading-pa
   .sort((a, b) => b.scenario.length - a.scenario.length);
 const longestKey = `${longest.id}#${longest.questions[0].id}`;
 
+const overlappingCards = (page) => page.locator(".onboarding-card").evaluateAll((cards) => cards.filter((card) => {
+  const boxes = [...card.children].map((child) => child.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+  return boxes.some((box, i) => i > 0 && box.top < boxes[i - 1].bottom - 1);
+}).map((card) => card.textContent.slice(0, 40)));
+
 async function open(viewport) {
   const page = await (await browser.newContext({ viewport })).newPage();
   page.setDefaultTimeout(10000);
@@ -28,6 +33,7 @@ async function open(viewport) {
   await page.goto(BASE + "/");
   await page.waitForSelector(".tour-bubble");
   await page.keyboard.press("Escape"); // beendet das Tutorial für alle Ansichten
+  assert.deepEqual(await overlappingCards(page), [], "Lernpfad-Karten: Knopf und Prüfungsdetails überdecken sich");
   await page.locator(".onboarding-card-recommended .onboarding-choose-btn").click();
   await page.waitForSelector(".active-path-banner");
   return page;

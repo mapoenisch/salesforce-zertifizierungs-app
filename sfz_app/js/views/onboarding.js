@@ -1,8 +1,9 @@
 // views/onboarding.js — Pflicht-Auswahl des Lernpfads beim ersten Start (oder nach Reset).
 // Wird von app.js erzwungen angezeigt, solange state.settings.certificationPath nicht gesetzt ist.
 
-import { saveSettings } from "../state.js";
-import { getExams } from "../contentLoader.js";
+import { pathCertifications, saveSettings } from "../state.js";
+import { getExams, getPracticeTasks, getWeeklyPlan } from "../contentLoader.js";
+import { estimatePathMinutes } from "../weeklyPlan.js";
 import { el, clear, startLogo } from "../utils.js";
 
 // Foundations ist die Prüfung am Ende der Weiterbildung und damit der Standardweg.
@@ -37,7 +38,8 @@ const LATER_PATHS = [
 
 export async function render(container, ctx) {
   clear(container);
-  const exams = await getExams();
+  const [exams, weeklyPlan, practiceTasks] = await Promise.all([getExams(), getWeeklyPlan(), getPracticeTasks()]);
+  const effort = (path) => effortText(estimatePathMinutes(weeklyPlan, practiceTasks, path.id, pathCertifications(path.id)));
   container.appendChild(el("div", { class: "start-intro" }, [
     startLogo(),
     el("div", {}, [
@@ -49,18 +51,22 @@ export async function render(container, ctx) {
     ])
   ]));
 
-  container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, { recommended: true }));
+  container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, effort(RECOMMENDED_PATH), { recommended: true }));
   container.appendChild(el("section", { class: "onboarding-later", attrs: { "aria-labelledby": "onboarding-later" } }, [
     el("h2", { text: "Für später: Administrator", attrs: { id: "onboarding-later" } }),
     el("p", {
       class: "onboarding-lead",
       text: "Empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest. Für die Prüfung am Ende der Weiterbildung brauchst du diese Pfade nicht."
     }),
-    el("div", { class: "onboarding-cards" }, LATER_PATHS.map((path) => pathCard(path, exams, ctx)))
+    el("div", { class: "onboarding-cards" }, LATER_PATHS.map((path) => pathCard(path, exams, ctx, effort(path))))
   ]));
 }
 
-function pathCard(path, exams, ctx, { recommended = false } = {}) {
+function effortText({ plan, practice }) {
+  return `Zeitbedarf: rund ${Math.round(plan / 60)} Stunden Lernplan, dazu ${practice} Minuten Praxisaufgaben. Vollprüfungen kommen hinzu.`;
+}
+
+function pathCard(path, exams, ctx, effort, { recommended = false } = {}) {
   return el("section", {
     class: `onboarding-card${recommended ? " onboarding-card-recommended" : ""}`,
     attrs: { "aria-labelledby": `onboarding-${path.id}` }
@@ -69,6 +75,7 @@ function pathCard(path, exams, ctx, { recommended = false } = {}) {
     el(recommended ? "h2" : "h3", { text: path.title, attrs: { id: `onboarding-${path.id}` } }),
     el("p", { class: "onboarding-fit", text: path.subtitle }),
     el("p", { class: "onboarding-focus", text: path.focus }),
+    el("p", { class: "onboarding-focus", text: effort }),
     el("button", {
       class: `${recommended ? "primary-btn" : "secondary-btn"} onboarding-choose-btn`,
       text: path.buttonLabel,

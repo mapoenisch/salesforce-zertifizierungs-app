@@ -1,7 +1,7 @@
 import { state, allLearnableContent, refreshLearningData } from "./state.js";
 import { updateLearningData } from "./db.js";
-import { computeNextProgress, emptyProgress, introProgress, prioritizeDue } from "./sm2.js";
-import { addCalendarDays, todayISO } from "./utils.js";
+import { computeNextProgress, emptyProgress, introProgress, isConfidentError, prioritizeDue } from "./sm2.js";
+import { addCalendarDays, isOlderVersion, todayISO } from "./utils.js";
 
 /** Dieselbe Aufgabenmenge für Einheiten und Anzeigen, einschließlich früherer Markierungen ohne Datum. */
 export function dueItems(items, progressById, today) {
@@ -30,6 +30,8 @@ export function dueForPath(certifications, today = todayISO()) {
  */
 export async function saveAnswers(answers, submissionId) {
   const now = new Date();
+  // Mit der Inhaltsversion lässt sich später erkennen, ob eine Antwort vor einer Korrektur entstand.
+  const contentVersion = state.content?.manifest?.contentVersion ?? null;
   await updateLearningData(answers.map(({ item, result, mode, partial }) => {
     const isPartial = Boolean(partial || result.partial);
     return {
@@ -53,7 +55,8 @@ export async function saveAnswers(answers, submissionId) {
               responseTimeMs: result.responseTimeMs ?? null,
               partial: true,
               answeredSubquestions: result.answeredSubquestions ?? null,
-              totalSubquestions: result.totalSubquestions ?? null
+              totalSubquestions: result.totalSubquestions ?? null,
+              contentVersion
             }
           };
         }
@@ -73,7 +76,9 @@ export async function saveAnswers(answers, submissionId) {
             isIntro: Boolean(item.introMode),
             correct: progress.lastResult == null ? null : result.correct,
             confidence: progress.confidence,
-            responseTimeMs: progress.responseTimeMs
+            responseTimeMs: progress.responseTimeMs,
+            languageSlip: Boolean(progress.languageSlip),
+            contentVersion
           }
         };
       }
@@ -190,4 +195,46 @@ export function summarizeActivity(activity, progressById) {
   }
   const consolidated = new Set([...correctDays].filter(([, days]) => days.size >= 2).map(([id]) => id));
   return { answered, consolidated };
+}
+
+const byTime = (a, b) => Date.parse(a.ts) - Date.parse(b.ts);
+
+/** Bereits beantwortete Inhalte, deren Lösung danach korrigiert wurde. Eine neue Antwort hebt den Hinweis auf. */
+export function changedSinceAnswer(items, activity) {
+  const latest = new Map();
+  for (const event of activity.filter(({ correct }) => typeof correct === "boolean").sort(byTime)) latest.set(event.contentId, event);
+  return items.filter(({ content }) => content.keyChangedIn && latest.has(content.id) &&
+    isOlderVersion(latest.get(content.id).contentVersion, content.keyChangedIn));
+}
+
+/**
+ * Leistung je Prüfungsthema: Es zählt der erste Versuch jeder Aufgabe, denn Wiederholungen derselben
+ * Aufgabe messen auch das Gedächtnis. Antworten auf eine später korrigierte Lösung (`keyChanges`:
+ * Inhalts-ID → Version) bleiben außen vor.
+ */
+export function computePerformance(activity, domains, keyChanges = new Map()) {
+  const byDomain = new Map();
+  const seen = new Set();
+  const answers = activity.filter(({ contentId, contentVersion, correct, examDomainId }) => examDomainId &&
+    typeof correct === "boolean" && !(keyChanges.has(contentId) && isOlderVersion(contentVersion, keyChanges.get(contentId))));
+  for (const event of answers.sort(byTime)) {
+    const { contentId, examDomainId: id } = event;
+    if (!byDomain.has(id)) {
+      byDomain.set(id, {
+        id, name: domains.get(id)?.name || id, tasks: 0, firstCorrect: 0, unsureHits: 0,
+        errors: { confident: 0, language: 0, other: 0 }, lastReview: null
+      });
+    }
+    const domain = byDomain.get(id);
+    if (seen.has(contentId)) {
+      domain.lastReview = event.ts;
+    } else {
+      seen.add(contentId);
+      domain.tasks += 1;
+      if (event.correct) domain.firstCorrect += 1;
+    }
+    if (event.correct && event.confidence != null && event.confidence <= 2) domain.unsureHits += 1;
+    if (!event.correct) domain.errors[event.languageSlip ? "language" : isConfidentError(event) ? "confident" : "other"] += 1;
+  }
+  return [...byDomain.values()];
 }

@@ -499,6 +499,15 @@ li,
   margin: 0.65rem 0 0;
 }
 
+.domain-performance + .domain-performance {
+  margin-top: 1.5rem;
+}
+
+.domain-performance h3 {
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
 .auto-backup {
   margin-block: 0.75rem 1rem;
   padding-block: 0.75rem;
@@ -951,7 +960,7 @@ li,
 .onboarding-card {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 5;
+  grid-row: span 6;
   align-content: start;
   gap: 0.65rem;
   padding: clamp(12px, 3vw, 18px);

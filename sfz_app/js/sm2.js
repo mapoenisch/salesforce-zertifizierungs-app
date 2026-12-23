@@ -16,13 +16,17 @@ export function toQuality(correct, confidence) {
   // Ohne Selbsteinschätzung verwendet SM-2 eine neutrale Qualität.
   const c = Number.isFinite(confidence) ? Math.min(5, Math.max(1, Math.round(confidence))) : 3;
   if (!correct) {
-    if (c <= 2) return 0;
-    if (c <= 4) return 1;
-    return 2;
+    // Sicher und trotzdem falsch ist ein Missverständnis und wiegt schwerer als eine Lücke.
+    return c >= 4 ? 0 : 1;
   }
   if (c === 1) return 3;
   if (c <= 3) return 4;
   return 5;
+}
+
+/** Sehr sicher (4–5) und trotzdem falsch. Gilt für Antworten, Fortschritts- und Aktivitätseinträge. */
+export function isConfidentError({ correct, lastResult, confidence }) {
+  return (correct === false || lastResult === "incorrect") && confidence >= 4;
 }
 
 /**
@@ -56,7 +60,7 @@ export function computeNextProgress(progress, answer, now = new Date()) {
   if (!answer.correct && answer.languageSlip) {
     // Sprachfehler (z. B. englisches Signalwort überlesen): Fachkonzept nicht auf 0 zurücksetzen,
     // sondern nur zur zeitnahen Wiederholung vormerken.
-    intervalDays = Math.max(1, Math.min(3, progress.intervalDays || 1));
+    intervalDays = isConfidentError(answer) ? 1 : Math.max(1, Math.min(3, progress.intervalDays || 1));
     flag = "later";
   } else if (q < 3) {
     repetitions = 0;

@@ -2,9 +2,10 @@
 
 import { state, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
 import { dueForPath } from "./learning.js";
+import { isConfidentError } from "./sm2.js";
 import * as weeklyPlan from "./weeklyPlan.js";
 
-const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2 };
+const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2, variants: 2 };
 const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
 
 const estimatedMinutes = (item) => ESTIMATED_MINUTES[item.contentType] || 1;
@@ -31,9 +32,11 @@ export function buildQueue(minutesOverride) {
   });
 
   const due = dueForPath(certifications).slice(0, SESSION_LIMITS.due);
-  const freshItems = [];
+  const freshItems = findVariants(due, allLearnableContent().filter(({ content }) =>
+    certifications.includes(content.certification)), state.progressByContentId).slice(0, SESSION_LIMITS.variants);
+  const variantIds = new Set(freshItems.map((item) => item.content.id));
   for (const type of ["vocabulary", "definition", "readingPassage"]) {
-    freshItems.push(...fresh.filter((item) => item.contentType === type)
+    freshItems.push(...fresh.filter((item) => item.contentType === type && !variantIds.has(item.content.id))
       .slice(0, SESSION_LIMITS[type])
       .map((item) => ({ ...item, introMode: type === "vocabulary" })));
   }
@@ -84,6 +87,17 @@ export function selectSessionItems(dueCandidates, freshCandidates, minutesTarget
   return [...selectedDue, ...selectedFresh];
 }
 
+/**
+ * Wer sicher war und trotzdem falsch lag, soll nicht nur dieselbe Aufgabe auswendig lernen: Zu jedem
+ * solchen Thema kommt eine noch unbekannte Aufgabe mit gleichem `topicKey` dazu. Vokabeln scheiden
+ * aus, weil sie zuerst als Karte erscheinen und nichts abfragen.
+ */
+export function findVariants(due, pool, practicedIds) {
+  const topics = new Set(due.filter(({ progress }) => isConfidentError(progress)).map(({ content }) => content.topicKey).filter(Boolean));
+  return [...topics].flatMap((topic) => pool.find(({ content, contentType }) =>
+    content.topicKey === topic && contentType !== "vocabulary" && !practicedIds.has(content.id)) ?? []);
+}
+
 /** Fasst eine Einheit für die Vorschau zusammen. `practicedIds` kennzeichnet Wiederholungen. */
 export function describeQueue(queue, practicedIds) {
   const fresh = queue.filter((item) => !practicedIds.has(item.content.id));
@@ -94,6 +108,7 @@ export function describeQueue(queue, practicedIds) {
     repeats: queue.length - fresh.length,
     vocabulary: terms("vocabulary"),
     definitions: terms("definition"),
+    questions: fresh.filter((item) => item.contentType === "question").length,
     readings: fresh.filter((item) => item.contentType === "readingPassage").length
   };
 }
