@@ -981,11 +981,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Einstein for Service",
-    "definition": "A set of AI-powered features for Agentforce Service (formerly Service Cloud), such as case classification and reply recommendations, that help agents resolve cases faster.",
+    "definition": "AI tools inside Agentforce Service (formerly Service Cloud) helping support reps.",
     "distractorDefinitions": [
-      "A set of AI-powered features for Agentforce Sales (formerly Sales Cloud) that predict which open opportunities are likely to close.",
-      "Salesforce's platform for building and deploying AI agents that can act autonomously within defined permissions.",
-      "A feature that automatically assigns incoming cases or chats to the best-matched available agent."
+      "Predictive AI tools inside Agentforce Sales (formerly Sales Cloud) for deal insights.",
+      "A platform framework for deploying autonomous AI agents acting within permissions.",
+      "A real-time routing engine matching incoming support work to available service agents."
     ],
     "germanExplanation": "KI-gestützte Funktionen für Agentforce Service (früher Service Cloud), z. B. Case-Klassifizierung und Antwortvorschläge, die Agents helfen, Cases schneller zu lösen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -998,11 +998,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Milestone",
-    "definition": "A required step in an entitlement process, such as first response or case resolution, with a target completion time that can trigger alerts if missed.",
+    "definition": "A timed entitlement step tracking a required SLA deadline with alerts.",
     "distractorDefinitions": [
-      "A timeline that tracks the overall customer service level a case is entitled to.",
-      "A rule that automatically reassigns a case after it has not been resolved within a defined time limit.",
-      "A set of status values and stages that a case moves through."
+      "An SLA timeline organizing customer support commitments on cases.",
+      "A rule evaluating unresolved case age to reassign overdue cases.",
+      "A Case Status picklist configuration assigned to specific Case Record Types."
     ],
     "germanExplanation": "Ein Pflichtschritt innerhalb eines Entitlement Process, z. B. Erstantwort oder Lösung, mit Zielzeit, die bei Überschreitung Alarme auslösen kann.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1015,11 +1015,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Queue",
-    "definition": "A shared holding area whose name serves as the temporary Owner of unassigned records—such as Cases, Leads, or supported custom objects—until a queue member or manager higher in the role hierarchy takes personal ownership.",
+    "definition": "A holding queue acting as temporary Owner of unassigned records until someone takes ownership.",
     "distractorDefinitions": [
-      "A named collection of users, roles, or groups used as a target for sharing rules.",
-      "A predefined set of users with specific roles who collaborate on a single case.",
-      "A rule that automatically assigns new cases to the correct owner based on criteria."
+      "A reusable named group of users, roles, or nested groups acting as a record sharing target.",
+      "A predefined role-based group of users or contacts collaborating on one individual Case.",
+      "An automation rule evaluating incoming case fields to route matching records to an owner."
     ],
     "germanExplanation": "Eine gemeinsame Warteschlange, die selbst als aktueller Datensatzinhaber (Owner) von Cases, Leads oder weiteren unterstützten Objekten eingetragen ist, bis ein Mitglied der Queue oder eine übergeordnete Rolle die persönliche Zuweisung übernimmt.",
     "source": "Salesforce Help (service.queues_overview.htm) zu Set Up Queues, geprüft am 2026-12-23",
@@ -1038,11 +1038,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Task",
-    "definition": "An activity record representing a to-do item, such as a follow-up call, that can be assigned a due date and owner and linked to a related record.",
+    "definition": "An assignable to-do activity record with a due date linked to records.",
     "distractorDefinitions": [
-      "A calendar-based activity record representing a scheduled meeting or appointment with a start and end time.",
-      "A chronological view on a record showing past and upcoming activities and emails in one place.",
-      "A short alert shown via the bell icon that informs a user about relevant activity."
+      "A calendar activity tracking a meeting with start and end times.",
+      "A chronological record feed displaying past calls, tasks, and events.",
+      "A bell-icon alert informing a user about relevant record activity."
     ],
     "germanExplanation": "Ein Aktivitätsdatensatz für eine To-do-Aufgabe, z. B. ein Follow-up-Anruf, mit Fälligkeitsdatum, Besitzer und Verknüpfung zu einem Datensatz.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1055,11 +1055,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Event",
-    "definition": "A calendar-based activity record representing a scheduled meeting or appointment, with a defined start and end time.",
+    "definition": "A calendar activity for a scheduled meeting with start and end times.",
     "distractorDefinitions": [
-      "An activity record representing a to-do item with a due date but no specific start or end time.",
-      "A chronological view on a record showing past and upcoming tasks, events, and emails.",
-      "A footer bar with quick access to tools like a phone dialer or notes."
+      "A to-do activity record with a due date and no scheduled time window.",
+      "A chronological panel displaying past and upcoming tasks, meetings, and emails.",
+      "A persistent footer strip giving users quick tools across Lightning app pages."
     ],
     "germanExplanation": "Ein kalenderbasierter Aktivitätsdatensatz für einen geplanten Termin mit festgelegtem Start- und Endzeitpunkt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1072,11 +1072,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Unmanaged Package",
-    "definition": "An AgentExchange (formerly AppExchange) package whose components become fully editable once installed, unlike a managed package, and which typically cannot receive automatic upgrades.",
+    "definition": "An AgentExchange (formerly AppExchange) package whose components become editable without automatic upgrades.",
     "distractorDefinitions": [
-      "An AgentExchange (formerly AppExchange) package with locked, upgradeable components that the installing org typically cannot modify.",
-      "Salesforce's online marketplace for third-party apps and components.",
-      "A bundle of multiple permission sets that can be assigned to a user in one step."
+      "An AgentExchange (formerly AppExchange) package whose components stay locked for automatic vendor upgrades.",
+      "An online Salesforce marketplace listing reviewed third-party add-ons and installable business components.",
+      "A bundled assignment uniting several permission sets so admins can grant or mute permissions together."
     ],
     "germanExplanation": "Ein AgentExchange-Paket (früher AppExchange), dessen Komponenten nach der Installation frei bearbeitbar sind, im Gegensatz zum Managed Package; meist ohne automatische Updates.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1089,11 +1089,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "AgentExchange (formerly AppExchange)",
-    "definition": "Salesforce's online marketplace where organizations can browse, review, and install third-party apps and components built on the platform.",
+    "definition": "Salesforce's marketplace for browsing and installing third-party platform apps.",
     "distractorDefinitions": [
-      "A package format whose components stay locked and can be automatically upgraded by the publisher.",
-      "A tool that visually assembles screens, flows, and business logic for automation.",
-      "A collection of tabs and pages built to support a specific team's workflow."
+      "A locked package format allowing publishers to push automatic vendor upgrades.",
+      "A declarative builder assembling screens, logic, and actions into automations.",
+      "A curated collection of tabs and pages tailored for a specific team's workflow."
     ],
     "germanExplanation": "Salesforces Online-Marktplatz, auf dem Organisationen Drittanbieter-Apps und -Komponenten durchsuchen, bewerten und installieren können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1106,11 +1106,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Data Export",
-    "definition": "A native Setup tool that generates downloadable ZIP archives of CSV backup files inside Salesforce manually or on a weekly/monthly schedule, leaving the actual file download to an external machine as a manual administrator step.",
+    "definition": "A Setup tool building weekly, monthly, or manual ZIP CSV backups in Salesforce for manual admin download.",
     "distractorDefinitions": [
-      "A tool for large-volume, repeatable data operations such as bulk import, update, and deletion beyond the standard UI.",
-      "A feature that automatically identifies and stores older, rarely accessed records outside the main org to save space.",
-      "A wizard-guided tool for importing a limited number of standard object records."
+      "A client tool executing high-volume CSV bulk inserts, updates, exports, and deletes beyond UI limits.",
+      "An automated retention strategy moving infrequently accessed historical records out of active org storage.",
+      "A guided Setup wizard helping admins import smaller CSV batches into standard and custom objects cleanly."
     ],
     "germanExplanation": "Eine Setup-Funktion, die manuell oder nach wöchentlichem bzw. monatlichem Zeitplan herunterladbare ZIP-Archive mit CSV-Sicherungsdateien in Salesforce erzeugt. Der Download auf einen externen Speicher erfolgt manuell und wird nicht automatisch angestoßen.",
     "source": "Salesforce Help (000383962) zu Data Export Service, geprüft am 2026-12-23",
@@ -1129,11 +1129,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Data Archival",
-    "definition": "The practice of moving older, less frequently accessed records out of an org's active storage to manage storage limits while retaining access when needed.",
+    "definition": "Moving older, rarely used records from active storage to preserve limits.",
     "distractorDefinitions": [
-      "A feature that lets an organization download a full or partial backup of its data as CSV files.",
-      "A tool for large-volume, repeatable data operations such as bulk import and mass deletion.",
-      "A rule that defines the criteria used to identify potential duplicate records."
+      "Generating downloadable CSV backup archives manually or on a recurring schedule.",
+      "Running high-volume bulk imports, updates, and hard deletes from local CSV files.",
+      "Checking incoming field criteria to detect and flag candidate duplicate records."
     ],
     "germanExplanation": "Praxis, ältere, selten genutzte Datensätze aus dem aktiven Speicher der Org zu verschieben, um Speichergrenzen zu managen, bei weiterhin möglichem Zugriff.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1146,11 +1146,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Joined Report",
-    "definition": "A report format that combines data from multiple report types with different blocks on a single page, allowing side-by-side comparison of related data sets.",
+    "definition": "A report format combining multiple report-type blocks side by side on one view.",
     "distractorDefinitions": [
-      "A report format that groups records by both rows and columns at the same time.",
-      "The layout style of a report that determines how rows and groupings are displayed.",
-      "A field created directly in a report that groups values into custom categories."
+      "A report format grouping matching records across both rows and columns together.",
+      "The structural style deciding how rows and summary groupings display in reports.",
+      "A report-level calculated field categorizing row values into custom user brackets."
     ],
     "germanExplanation": "Ein Report-Format, das Daten mehrerer Report-Typen in unterschiedlichen Blöcken auf einer Seite kombiniert und so den direkten Vergleich ermöglicht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1163,11 +1163,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Chart Settings",
-    "definition": "Configuration options on a report or dashboard chart, such as chart type, axis fields, and grouping, that control how the underlying data is visualized.",
+    "definition": "Report or dashboard chart options controlling chart layout and axes.",
     "distractorDefinitions": [
-      "A single chart, table, or metric placed on a dashboard, based on data from one underlying report.",
-      "A field created directly in a report that groups values into custom categories.",
-      "The layout style of a report, such as tabular, summary, or matrix."
+      "An individual chart, gauge, or table widget fed by one source report.",
+      "An in-report field organizing row values into custom reporting groups.",
+      "A structural layout controlling how rows and columns group in a report."
     ],
     "germanExplanation": "Konfigurationsoptionen für ein Report- oder Dashboard-Diagramm, z. B. Diagrammtyp, Achsenfelder und Gruppierung, die die Visualisierung steuern.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1180,11 +1180,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report Folder",
-    "definition": "A storage location for reports whose sharing settings determine which users can view, edit, or manage the reports inside it.",
+    "definition": "A shared directory whose access settings control who views or edits reports.",
     "distractorDefinitions": [
-      "A field on a report that groups values into custom categories without changing the underlying data.",
-      "A single chart or metric placed on a dashboard, based on data from an underlying report.",
-      "A feature that automatically emails a report to a user on a defined schedule."
+      "A report-level grouping field organizing source values without data edits.",
+      "A single dashboard widget visualizing metrics from one underlying report.",
+      "An automated schedule emailing refreshed report snapshots to subscribers."
     ],
     "germanExplanation": "Speicherort für Reports, dessen Freigabeeinstellungen bestimmen, wer die enthaltenen Reports ansehen, bearbeiten oder verwalten darf.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1197,11 +1197,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Custom Report Type",
-    "definition": "A report type created by an administrator that defines a specific combination of related objects and fields, such as Accounts with Opportunities, available for building reports.",
+    "definition": "An admin-defined template choosing related objects and fields for reports.",
     "distractorDefinitions": [
-      "A field created directly in a report that groups values into custom categories.",
-      "A storage location for reports with its own sharing settings.",
-      "A rule that defines the criteria used to identify potential duplicate records."
+      "A report-level formula column categorizing raw values into custom groupings.",
+      "A shared storage container governing who can view, edit, or manage reports.",
+      "A quality check comparing incoming records to block saving or warn the user."
     ],
     "germanExplanation": "Ein von einem Administrator erstellter Report-Typ, der eine bestimmte Kombination verknüpfter Objekte und Felder festlegt, z. B. Accounts mit Opportunities.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1214,11 +1214,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Scheduled Refresh",
-    "definition": "A Salesforce Classic scheduling option that refreshes a dashboard automatically at set intervals, whereas Lightning Experience replaces this setup with Dashboard Subscriptions (Subscribe) to schedule refreshes and email delivery.",
+    "definition": "A Classic dashboard refresh schedule, replaced in Lightning Experience by Dashboard Subscriptions.",
     "distractorDefinitions": [
-      "A feature that automatically emails a report to a user on a defined schedule, such as every Monday morning.",
-      "A dashboard setting that shows each viewer their own data by running under the logged-in user.",
-      "A field created directly in a report that groups values into custom categories."
+      "An automated schedule emailing updated report snapshots to subscribed users on recurring mornings.",
+      "A dashboard mode showing data based on each individual logged-in viewer's own record access.",
+      "A report-specific grouping field categorizing row values without modifying stored records."
     ],
     "germanExplanation": "Die zeitgesteuerte Dashboard-Aktualisierung in Salesforce Classic. In Lightning Experience übernimmt diese Aufgabe stattdessen ein Dashboard-Abonnement (Subscribe), mit dem du Aktualisierungszeitpunkt und E-Mail-Versand gemeinsam planst. Dynamische Dashboards („View Dashboard As: The dashboard viewer“) lassen sich weder zeitgesteuert aktualisieren noch abonnieren.",
     "source": "Salesforce Help (analytics.dashboards_subscribe_overview.htm) zu Dashboard Subscriptions vs. Scheduled Refresh, geprüft am 2026-12-23",
@@ -1241,11 +1241,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Running User",
-    "definition": "The user whose record access and security settings determine which data a static dashboard displays to all of its viewers.",
+    "definition": "The fixed user whose permissions govern what data a static dashboard shows.",
     "distractorDefinitions": [
-      "A dashboard setting that shows each viewer their own data instead of a fixed user's data.",
-      "A user assigned by default to run certain automated flows so they do not depend on the triggering user's permissions.",
-      "A named collection of users, roles, or groups used as a target for sharing rules."
+      "A dashboard setting displaying records using each logged-in viewer's permissions.",
+      "A fallback automation user running scheduled flow paths when a user becomes inactive.",
+      "A named set of users, roles, or subgroups used as a sharing rule recipient."
     ],
     "germanExplanation": "Der Nutzer, dessen Zugriffs- und Sicherheitseinstellungen bestimmen, welche Daten ein statisches Dashboard allen Betrachtern anzeigt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1258,11 +1258,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Default Automation User",
-    "definition": "The fallback user configured in Process Automation Settings (Default Workflow User) whom Salesforce assigns as the running user for actions—such as Flow scheduled paths or time-dependent actions—if the original triggering user is inactive, distinct from running in system context.",
+    "definition": "The Process Automation Settings fallback user (Default Workflow User) for delayed actions if the starter is inactive.",
     "distractorDefinitions": [
-      "The user whose access settings determine what data a static dashboard displays to its viewers.",
-      "A named collection of object, field, and system permissions assigned as a user's baseline access.",
-      "A rule that automatically routes a record to one or more approvers before it can proceed."
+      "The fixed dashboard user whose own sharing permissions govern which metrics every static dashboard viewer sees.",
+      "A mandatory user template bundling baseline object, field, app, and administrative permissions for assigned users.",
+      "A multi-step governance workflow routing submitted records to designated approvers before status changes finish."
     ],
     "germanExplanation": "Der in den Process Automation Settings hinterlegte Ausweichbenutzer (Default Workflow User). Wird die ursprünglich auslösende Person vor dem Start eines Scheduled Path oder einer zeitgesteuerten Aktion inaktiv, übernimmt dieser Benutzer als Ausführungsbenutzer – unabhängig vom Systemkontext für Datenzugriffe.",
     "source": "Salesforce Help (platform.flow_concepts_trigger_scheduled_path.htm) zu Flow Scheduled Paths und Default Workflow User, geprüft am 2026-12-23",
@@ -1281,11 +1281,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Fault Path",
-    "definition": "A branch in Flow Builder that defines what happens when an element, such as a record update, fails to execute, allowing errors to be handled gracefully.",
+    "definition": "A Flow Builder error branch handling what runs when an element fails.",
     "distractorDefinitions": [
-      "A Flow Builder element that splits the flow into different paths based on defined conditions.",
-      "A Flow that can only be launched from Apex or another flow, never directly by a user.",
-      "A Flow element that pauses execution and waits for a defined event before continuing."
+      "A Flow Builder conditional branch routing execution down matching paths.",
+      "A background flow triggered only by Apex, schedules, or subflow calls.",
+      "A Flow Builder pause element suspending execution until a trigger fires."
     ],
     "germanExplanation": "Ein Zweig im Flow Builder, der festlegt, was passiert, wenn ein Element wie ein Datensatz-Update fehlschlägt, um Fehler kontrolliert abzufangen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -1298,11 +1298,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Get Records Element",
-    "definition": "A Flow Builder element that retrieves one or more records from Salesforce that match specified filter criteria, for use later in the flow.",
+    "definition": "A Flow Builder element querying records matching filters for flow use.",
     "distractorDefinitions": [
-      "A Flow Builder element that creates a new record in Salesforce.",
-      "A Flow Builder element that splits the flow into different paths based on defined conditions.",
-      "A Flow element that displays a screen for user input."
+      "A Flow Builder element inserting new Salesforce records directly.",
+      "A Flow Builder element routing the flow down conditional branches.",
+      "A Flow Builder screen component gathering input interactively from a user."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das einen oder mehrere Datensätze anhand von Filterkriterien abruft, um sie später im Flow zu verwenden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
