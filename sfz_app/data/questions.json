@@ -20252,5 +20252,838 @@
       ]
     },
     "topicKey": "salesforce-trust"
+  },
+  {
+    "id": "fnd-new-220",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user has been working in Lightning Experience but needs a feature that is only available in Salesforce Classic. Where can the user switch to Salesforce Classic?",
+    "questionTextDe": "Ein Nutzer arbeitet in Lightning Experience, benötigt aber eine Funktion, die nur in Salesforce Classic verfügbar ist. Wo kann er zu Salesforce Classic wechseln?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the profile menu under the photo in the upper right",
+        "correct": true,
+        "explanation": "Dort liegt der Switcher, mit dem du zwischen Lightning Experience und Salesforce Classic wechselst."
+      },
+      {
+        "id": "b",
+        "text": "In the App Launcher next to the app tiles",
+        "correct": false,
+        "explanation": "Der App Launcher wechselt zwischen Apps, nicht zwischen den beiden Oberflächen."
+      },
+      {
+        "id": "c",
+        "text": "In Setup under Company Information",
+        "correct": false,
+        "explanation": "Company Information zeigt Firmendaten, bietet aber keinen Oberflächenwechsel."
+      },
+      {
+        "id": "d",
+        "text": "In the utility bar at the bottom of the screen",
+        "correct": false,
+        "explanation": "Die Utility Bar enthält Werkzeuge wie Notizen oder Recent Items, nicht den Wechsel nach Classic."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only available in Salesforce Classic' und 'switch' verweisen auf den Switcher im Profilmenü."
+    ],
+    "germanExplanation": "Der Switcher im Profilmenü (oben rechts unter dem Foto) wechselt zwischen Lightning Experience und Salesforce Classic. Er merkt sich die zuletzt gewählte Oberfläche als neue Standardeinstellung.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lightning-navigation-and-utility-bar"
+  },
+  {
+    "id": "fnd-new-221",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales team and a support team should see different content on their Home pages. What can an administrator do?",
+    "questionTextDe": "Ein Vertriebsteam und ein Supportteam sollen auf ihren Home-Seiten unterschiedliche Inhalte sehen. Was kann ein Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the Home page into a separate app for each team",
+        "correct": false,
+        "explanation": "Die Home-Seite hängt nicht an einer App-Zuordnung, sondern an Profilen und Berechtigungen."
+      },
+      {
+        "id": "b",
+        "text": "Delete the Home tab and rebuild it as a report",
+        "correct": false,
+        "explanation": "Ein Bericht ersetzt keine Home-Seite und steuert ihre Inhalte nicht."
+      },
+      {
+        "id": "c",
+        "text": "Assign both teams the same Home page and hide it in Setup",
+        "correct": false,
+        "explanation": "Ausblenden in Setup liefert den Teams keine unterschiedlichen Inhalte."
+      },
+      {
+        "id": "d",
+        "text": "Create custom Home pages that appear for different profiles",
+        "correct": true,
+        "explanation": "Admins können eigene Home-Seiten anlegen und sie je Profil unterschiedlich anzeigen lassen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'different content on their Home pages' und 'administrator' verweisen auf profileigene Home-Seiten."
+    ],
+    "germanExplanation": "Administratoren können mehrere eigene Home-Seiten erstellen; welche erscheint, hängt vom Profil ab. So sehen Vertrieb und Support jeweils passende Inhalte.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "home-page"
+  },
+  {
+    "id": "fnd-new-222",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A support agent works through a long task list and wants to see the details of a selected task on the right side while keeping all tasks on the left. Which feature should the agent use?",
+    "questionTextDe": "Ein Support-Mitarbeiter arbeitet eine lange Aufgabenliste durch und möchte rechts die Details der ausgewählten Aufgabe sehen, während links alle Aufgaben sichtbar bleiben. Welche Funktion sollte er nutzen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Kanban view of tasks",
+        "correct": false,
+        "explanation": "Kanban ordnet Karten nach Werten in Spalten, aber nicht Liste und Details nebeneinander."
+      },
+      {
+        "id": "b",
+        "text": "Split view in the task list",
+        "correct": true,
+        "explanation": "Split view zeigt alle Aufgaben links und die Details der ausgewählten Aufgabe rechts."
+      },
+      {
+        "id": "c",
+        "text": "A task report sorted by due date",
+        "correct": false,
+        "explanation": "Ein Bericht zeigt Zeilen, aber keine Detailansicht parallel zur Liste."
+      },
+      {
+        "id": "d",
+        "text": "The utility bar with Recent Items",
+        "correct": false,
+        "explanation": "Recent Items öffnet zuletzt verwendete Einträge, keine Detailansicht zur Aufgabe."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'details of a selected task on the right side' und 'all tasks on the left' beschreiben split view."
+    ],
+    "germanExplanation": "In einer Aufgabenliste kannst du die geteilte Ansicht (Split View) nutzen: links alle Aufgaben, rechts die Details der ausgewählten Aufgabe. So bleibst du in der Liste, ohne die Aufgabe zu verlassen.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "split-view"
+  },
+  {
+    "id": "fnd-new-223",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales operations lead wants users to start global actions from the Home page, the Chatter tab, object pages, and custom Lightning app pages. Which statement about global actions is correct? (Choose two.)",
+    "questionTextDe": "Ein Sales-Operations-Leiter möchte, dass Nutzer globale Aktionen von der Home-Seite, vom Chatter-Tab, von Objektseiten und von eigenen Lightning-App-Seiten starten können. Welche zwei Aussagen zu globalen Aktionen sind korrekt? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "They can be added to any page that supports actions",
+        "correct": true,
+        "explanation": "Globale Aktionen lassen sich auf jeder Seite einblenden, die Aktionen unterstützt."
+      },
+      {
+        "id": "b",
+        "text": "They are limited to the Home page of an app",
+        "correct": false,
+        "explanation": "Neben der Home-Seite unterstützen auch Chatter, Objektseiten und eigene Lightning-App-Seiten globale Aktionen."
+      },
+      {
+        "id": "c",
+        "text": "They can include actions such as creating a record or logging a call",
+        "correct": true,
+        "explanation": "Typische globale Aktionen legen Datensätze an oder protokollieren Anrufe."
+      },
+      {
+        "id": "d",
+        "text": "They replace the object-specific record pages",
+        "correct": false,
+        "explanation": "Globale Aktionen ergänzen Seiten, sie ersetzen keine Objektseiten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Home page, the Chatter tab, object pages, and custom Lightning app pages' beschreibt, wo globale Aktionen erscheinen können."
+    ],
+    "germanExplanation": "Globale Aktionen sind auf jeder Seite verfügbar, die Aktionen unterstützt – etwa Home, Chatter, Objektseiten und eigene Lightning-App-Seiten. Sie können z. B. Datensätze anlegen oder Anrufe protokollieren, ersetzen aber keine Objektseiten.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Global Quick Actions.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-actions"
+  },
+  {
+    "id": "fnd-new-224",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user cannot find a record with Global Search. Which two checks help? (Choose two.)",
+    "questionTextDe": "Ein Nutzer findet einen Datensatz mit der globalen Suche nicht. Welche zwei Prüfungen helfen? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check whether the object or field is searchable",
+        "correct": true,
+        "explanation": "Nicht alle Objekte und Felder sind durchsuchbar; das erklärt leere Treffer."
+      },
+      {
+        "id": "b",
+        "text": "Make sure the user has access to the record",
+        "correct": true,
+        "explanation": "Die Suche liefert nur Treffer, für die der Nutzer Leseberechtigung hat."
+      },
+      {
+        "id": "c",
+        "text": "Delete the record and create it again",
+        "correct": false,
+        "explanation": "Ein Löschen und Neuanlegen ändert nichts an Suchbarkeit oder Zugriff."
+      },
+      {
+        "id": "d",
+        "text": "Turn off the search index in Setup",
+        "correct": false,
+        "explanation": "Das würde die Suche nicht reparieren, sondern weitere Treffer verhindern."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'cannot find a record' und 'Global Search' verweisen auf Suchbarkeit und Zugriffsrechte als typische Ursachen."
+    ],
+    "germanExplanation": "Wenn die globale Suche nichts findet, prüfe zuerst, ob das Objekt oder Feld durchsuchbar ist und ob der Nutzer auf den Datensatz zugreifen darf. Die Suche gibt nur Ergebnisse zurück, die der Nutzer sehen darf.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-search"
+  },
+  {
+    "id": "fnd-new-225",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user is on an Opportunity list and wants to open a different saved list for the same object. Which control should the user click?",
+    "questionTextDe": "Ein Nutzer ist in einer Opportunity-Liste und möchte eine andere gespeicherte Liste für dasselbe Objekt öffnen. Auf welches Steuerelement sollte er klicken?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The App Launcher",
+        "correct": false,
+        "explanation": "Der App Launcher wechselt Apps, nicht Listenansichten innerhalb eines Objekts."
+      },
+      {
+        "id": "b",
+        "text": "The global search box",
+        "correct": false,
+        "explanation": "Die Suche findet Datensätze, öffnet aber keine gespeicherte Listenansicht."
+      },
+      {
+        "id": "c",
+        "text": "The List View dropdown",
+        "correct": true,
+        "explanation": "Über das List View dropdown erreichst du alle gespeicherten Listenansichten des Objekts."
+      },
+      {
+        "id": "d",
+        "text": "The Setup gear icon",
+        "correct": false,
+        "explanation": "Setup dient der Konfiguration und nicht dem Wechsel zwischen Listenansichten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'different saved list for the same object' verweist auf das List View dropdown menu."
+    ],
+    "germanExplanation": "Alle gespeicherten Listenansichten eines Objekts erreichst du über das List View dropdown menu direkt über der Liste. Dort findest du auch die zuletzt verwendeten und selbst erstellten Ansichten.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
+  },
+  {
+    "id": "fnd-new-226",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A consultant works in several customer orgs and wants to switch between them without logging out and in again. Where is this possible?",
+    "questionTextDe": "Ein Berater arbeitet in mehreren Kunden-Orgs und möchte zwischen ihnen wechseln, ohne sich jedes Mal ab- und wieder anzumelden. Wo ist das möglich?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the profile menu in Lightning Experience",
+        "correct": true,
+        "explanation": "Über das Profilmenü lassen sich zwischen Nutzerkonten und Orgs wechseln."
+      },
+      {
+        "id": "b",
+        "text": "In the Object Manager of each customer org",
+        "correct": false,
+        "explanation": "Der Object Manager verwaltet Objekte, aber nicht die Anmeldung in mehreren Orgs."
+      },
+      {
+        "id": "c",
+        "text": "In the utility bar of the current app",
+        "correct": false,
+        "explanation": "Die Utility Bar bietet Werkzeuge der aktuellen App, keinen Org-Wechsel."
+      },
+      {
+        "id": "d",
+        "text": "In the list view sharing settings of the org",
+        "correct": false,
+        "explanation": "Diese Einstellungen betreffen Listenansichten, nicht den Org-Wechsel."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'switch between them without logging out and in again' verweist auf den Org-Wechsel im Profilmenü."
+    ],
+    "germanExplanation": "Im Profilmenü von Lightning Experience kannst du zwischen Nutzerkonten und zwischen Orgs wechseln, ohne dich neu anzumelden. Voraussetzung ist, dass dein Konto für die jeweiligen Orgs freigeschaltet ist.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "personal-settings"
+  },
+  {
+    "id": "fnd-new-227",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator is looking in Setup for the configuration page of a specific feature but knows only its name. Which Setup element finds the page fastest?",
+    "questionTextDe": "Ein Administrator sucht in Setup die Konfigurationsseite für eine bestimmte Funktion, kennt aber nur deren Namen. Welches Setup-Element findet die Seite am schnellsten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Object Manager tab",
+        "correct": false,
+        "explanation": "Der Object Manager listet Objekte und deren Einstellungen, aber nicht jede Setup-Seite."
+      },
+      {
+        "id": "b",
+        "text": "The Setup Home carousel",
+        "correct": false,
+        "explanation": "Das Karussell zeigt Schnellzugriffe, filtert aber nicht nach einem Begriff."
+      },
+      {
+        "id": "c",
+        "text": "The Recent Items list",
+        "correct": false,
+        "explanation": "Recent Items zeigt zuletzt besuchte Einträge, findet aber keine unbekannte Seite."
+      },
+      {
+        "id": "d",
+        "text": "The Quick Find box",
+        "correct": true,
+        "explanation": "Quick Find filtert die Setup-Seiten beim Tippen auf die passenden Namen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'knows only its name' und 'finds the page fastest' verweisen auf die Quick Find box."
+    ],
+    "germanExplanation": "Quick Find ist die schnellste Suche nach Setup-Seiten, wenn du den Namen kennst: Beim Tippen zeigt die Liste nur die passenden Seiten. Object Manager, Carousel und Recent Items dienen anderen Zwecken.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
+  },
+  {
+    "id": "fnd-new-228",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "While working in Setup, an administrator wants to jump back to a Setup record opened a few minutes ago. Which Setup Home element helps?",
+    "questionTextDe": "Ein Administrator möchte während der Arbeit in Setup zu einem vor wenigen Minuten geöffneten Setup-Datensatz zurückkehren. Welches Element der Setup Home hilft dabei?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Quick Find box",
+        "correct": false,
+        "explanation": "Quick Find findet Seiten nach Namen, zeigt aber keinen Verlauf zuletzt geöffneter Datensätze."
+      },
+      {
+        "id": "b",
+        "text": "The Recent Items list",
+        "correct": true,
+        "explanation": "Recent Items listet zuletzt besuchte Einträge und springt direkt dorthin zurück."
+      },
+      {
+        "id": "c",
+        "text": "The Object Manager list",
+        "correct": false,
+        "explanation": "Der Object Manager listet alle Objekte, nicht die letzten Besuche."
+      },
+      {
+        "id": "d",
+        "text": "The Setup with Agentforce panel",
+        "correct": false,
+        "explanation": "Das Agentforce-Panel unterstützt bei Aufgaben, zeigt aber keinen Besuchsverlauf."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'jump back to a Setup record opened a few minutes ago' verweist auf die Recent Items list."
+    ],
+    "germanExplanation": "Die Recent Items list auf der Setup Home zeigt zuletzt geöffnete Einträge und führt mit einem Klick zurück. Quick Find, Object Manager und Agentforce helfen bei anderen Aufgaben.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
+  },
+  {
+    "id": "fnd-new-229",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator needs to work on fields, page layouts, and record types of the Account object. Which two statements about the Object Manager are correct? (Choose two.)",
+    "questionTextDe": "Ein Administrator möchte Felder, Seitenlayouts und Record Types des Account-Objekts bearbeiten. Welche zwei Aussagen über den Object Manager sind korrekt? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "It lists standard and custom objects in one place",
+        "correct": true,
+        "explanation": "Der Object Manager zeigt Standard- und benutzerdefinierte Objekte an einem Ort."
+      },
+      {
+        "id": "b",
+        "text": "It provides fields, layouts, and record types for each object",
+        "correct": true,
+        "explanation": "Über den Object Manager erreichst du diese objektspezifischen Einstellungen."
+      },
+      {
+        "id": "c",
+        "text": "It replaces the Setup Home page completely",
+        "correct": false,
+        "explanation": "Der Object Manager ist Teil von Setup und ersetzt die Setup Home nicht."
+      },
+      {
+        "id": "d",
+        "text": "It manages only custom objects created by admins",
+        "correct": false,
+        "explanation": "Er umfasst auch Standardobjekte wie Account und Contact."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'fields, page layouts, and record types' und 'Object Manager' verweisen auf dessen zentrale Objektverwaltung."
+    ],
+    "germanExplanation": "Der Object Manager ist die zentrale Anlaufstelle für alle Objekte – Standard wie benutzerdefiniert – und deren Einstellungen wie Felder, Layouts und Record Types. Die Setup Home ersetzt er dabei nicht.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "object-manager-and-setup"
+  },
+  {
+    "id": "fnd-new-230",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants to create a brand-new custom object to store equipment records. Where does the administrator start?",
+    "questionTextDe": "Ein Administrator möchte ein ganz neues benutzerdefiniertes Objekt für Gerätedatensätze anlegen. Wo beginnt er?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the App Launcher under All Items of the org",
+        "correct": false,
+        "explanation": "Der App Launcher öffnet Apps, legt aber keine Objekte an."
+      },
+      {
+        "id": "b",
+        "text": "In a list view of the Account object in the Sales app",
+        "correct": false,
+        "explanation": "Listenansichten zeigen Datensätze und legen keine Objekte an."
+      },
+      {
+        "id": "c",
+        "text": "In the Object Manager with Create | Custom Object",
+        "correct": true,
+        "explanation": "Von dort öffnet Create | Custom Object die Seite für ein neues Objekt."
+      },
+      {
+        "id": "d",
+        "text": "In the Utility Bar under the Notes tool",
+        "correct": false,
+        "explanation": "Notizen dokumentieren Inhalte, definieren aber keine Objekte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'create a brand-new custom object' verweist auf Create | Custom Object im Object Manager."
+    ],
+    "germanExplanation": "Neue benutzerdefinierte Objekte entstehen im Object Manager über Create | Custom Object. Dort vergibst du Name, API-Namen und weitere Eigenschaften des Objekts.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "object-manager-and-setup"
+  },
+  {
+    "id": "fnd-new-231",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator opens Setup Home and wants fast shortcuts to the most important setup tools. What does Setup Home provide for this?",
+    "questionTextDe": "Ein Administrator öffnet die Setup Home und möchte schnelle Verknüpfungen zu den wichtigsten Setup-Werkzeugen. Was bietet die Setup Home dafür?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The carousel of important setup tools",
+        "correct": true,
+        "explanation": "Das Karussell auf der Setup Home bündelt Schnellzugriffe auf wichtige Werkzeuge."
+      },
+      {
+        "id": "b",
+        "text": "A debug log for every user session",
+        "correct": false,
+        "explanation": "Debug-Logs sind technische Protokolle, keine Schnellzugriffe."
+      },
+      {
+        "id": "c",
+        "text": "The list of all deleted records",
+        "correct": false,
+        "explanation": "Gelöschte Datensätze liegen im Papierkorb, nicht auf der Setup Home."
+      },
+      {
+        "id": "d",
+        "text": "The email templates of the org",
+        "correct": false,
+        "explanation": "E-Mail-Vorlagen sind eine einzelne Funktion und kein Schnellzugriff der Setup Home."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'fast shortcuts to the most important setup tools' verweist auf das Karussell der Setup Home."
+    ],
+    "germanExplanation": "Die Setup Home ist als Startpunkt für schnelle Wege gedacht; das Karussell zeigt wichtige Setup-Werkzeuge und Informationen mit direktem Zugriff.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Setup Quick Look.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
+  },
+  {
+    "id": "fnd-new-232",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A security review asks how long Setup Audit Trail records are kept before they are deleted. What is the documented retention period?",
+    "questionTextDe": "Eine Sicherheitsprüfung fragt, wie lange Einträge im Setup Audit Trail aufbewahrt werden, bevor sie gelöscht werden. Welche dokumentierte Aufbewahrungsdauer gilt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "30 days",
+        "correct": false,
+        "explanation": "30 Tage nennt die Seite nicht als Aufbewahrungsdauer."
+      },
+      {
+        "id": "b",
+        "text": "One year",
+        "correct": false,
+        "explanation": "Ein Jahr ist zu lang; die Einträge werden nach 180 Tagen gelöscht."
+      },
+      {
+        "id": "c",
+        "text": "Indefinitely until an admin deletes them",
+        "correct": false,
+        "explanation": "Die Einträge werden automatisch nach 180 Tagen gelöscht."
+      },
+      {
+        "id": "d",
+        "text": "180 days",
+        "correct": true,
+        "explanation": "Nach 180 Tagen werden Setup-Einträge gelöscht; bis dahin können sie auch heruntergeladen werden."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'how long Setup Audit Trail records are kept' fragt nach der dokumentierten Aufbewahrungsdauer."
+    ],
+    "germanExplanation": "Der Setup Audit Trail behält Einträge 180 Tage lang. Innerhalb dieser Zeit lassen sie sich herunterladen; danach werden die Einträge automatisch gelöscht.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Monitor Setup Changes with Setup Audit Trail.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-audit-trail"
+  },
+  {
+    "id": "fnd-new-233",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants to make a custom global action available to users. Where in Setup is the global action created?",
+    "questionTextDe": "Ein Administrator möchte eine eigene globale Aktion für Nutzer bereitstellen. Wo in Setup wird die globale Aktion angelegt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Under Users | Profiles, then New Profile",
+        "correct": false,
+        "explanation": "Profile steuern Berechtigungen, definieren aber keine globalen Aktionen."
+      },
+      {
+        "id": "b",
+        "text": "Under Objects | Account, then Buttons, Links and Actions",
+        "correct": false,
+        "explanation": "Das betrifft objektbezogene Aktionen, nicht globale."
+      },
+      {
+        "id": "c",
+        "text": "Under Actions | Global Actions, then New Action",
+        "correct": true,
+        "explanation": "Dort legst du globale Aktionen an und konfigurierst sie."
+      },
+      {
+        "id": "d",
+        "text": "Under Email | Templates, then New Template",
+        "correct": false,
+        "explanation": "E-Mail-Vorlagen sind keine globalen Aktionen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'custom global action' und 'Where in Setup' verweisen auf Actions | Global Actions."
+    ],
+    "germanExplanation": "Globale Aktionen werden in Setup über Actions | Global Actions verwaltet; mit New Action legst du eine neue an.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Global Quick Actions.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-actions"
+  },
+  {
+    "id": "fnd-new-234",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A rep wants a list view that is almost identical to an existing one but with two extra filters. What is the fastest approach?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter möchte eine Listenansicht, die fast einer vorhandenen entspricht, aber zwei zusätzliche Filter hat. Was ist der schnellste Weg?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create a new list view from scratch without fields",
+        "correct": false,
+        "explanation": "Das wäre langsamer, weil alle Felder und Filter neu gesetzt werden müssten."
+      },
+      {
+        "id": "b",
+        "text": "Clone the existing list view and customize the filters",
+        "correct": true,
+        "explanation": "Klonen übernimmt die vorhandene Konfiguration; danach ergänzt du nur die zwei Filter."
+      },
+      {
+        "id": "c",
+        "text": "Ask the admin to build a new report type",
+        "correct": false,
+        "explanation": "Ein neuer Berichtstyp ist für zwei zusätzliche Filter unnötig aufwändig."
+      },
+      {
+        "id": "d",
+        "text": "Edit the existing view and delete the old one",
+        "correct": false,
+        "explanation": "Damit wird die bestehende Ansicht verändert statt eine zweite erzeugt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'almost identical to an existing one' und 'two extra filters' verweisen auf Klonen und Anpassen."
+    ],
+    "germanExplanation": "Du kannst eine bestehende Listenansicht klonen und die Kopie anschließend mit Filtern anpassen. Das ist schneller, als alles von Grund auf neu zu konfigurieren.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Considerations for List Views.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.customviews_lex.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
+  },
+  {
+    "id": "fnd-new-235",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A rep opens a Contact and wants to understand what the Activity Timeline groups together. Which statement describes it?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter öffnet einen Contact und möchte verstehen, was die Activity Timeline zusammenfasst. Welche Aussage beschreibt sie?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Emails, tasks, and events by next steps and past activity",
+        "correct": true,
+        "explanation": "Die Activity Timeline gruppiert E-Mails, Aufgaben und Ereignisse nach nächsten Schritten und vergangener Aktivität."
+      },
+      {
+        "id": "b",
+        "text": "Only the files uploaded to the record by users",
+        "correct": false,
+        "explanation": "Dateien sind nicht der Inhalt der Activity Timeline."
+      },
+      {
+        "id": "c",
+        "text": "The system permissions of the current user",
+        "correct": false,
+        "explanation": "Berechtigungen zeigt die Timeline nicht."
+      },
+      {
+        "id": "d",
+        "text": "All deleted records of the Contact in the recycle bin",
+        "correct": false,
+        "explanation": "Gelöschte Datensätze liegen im Papierkorb, nicht in der Timeline."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Activity Timeline' und 'groups together' verweisen auf E-Mails, Aufgaben und Ereignisse."
+    ],
+    "germanExplanation": "Die Activity Timeline fasst E-Mails, Aufgaben und Ereignisse eines Datensatzes zusammen und gruppiert sie nach nächsten Schritten und vergangener Aktivität.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Salesforce User Basics.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "activity-timeline"
+  },
+  {
+    "id": "fnd-new-236",
+    "certification": "foundations",
+    "examDomainId": "fnd-navigation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user is on the Home page and wants to reopen a record they worked with recently. Which Home page element lists recent records?",
+    "questionTextDe": "Ein Nutzer ist auf der Home-Seite und möchte einen kürzlich bearbeiteten Datensatz wieder öffnen. Welches Element der Home-Seite listet die letzten Datensätze?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Performance chart of the sales team",
+        "correct": false,
+        "explanation": "Das Performance-Diagramm zeigt Kennzahlen, keine zuletzt geöffneten Datensätze."
+      },
+      {
+        "id": "b",
+        "text": "The News section about customers",
+        "correct": false,
+        "explanation": "News zeigt aktuelle Nachrichten zu Kunden, keine Datensatzliste."
+      },
+      {
+        "id": "c",
+        "text": "The Assistant with today's tasks",
+        "correct": false,
+        "explanation": "Der Assistant hebt Aufgaben hervor, listet aber nicht die letzten Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "The Recent Records component",
+        "correct": true,
+        "explanation": "Das Recent Records component zeigt zuletzt verwendete Datensätze zum direkten Wiederöffnen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'reopen a record they worked with recently' verweist auf das Recent Records component."
+    ],
+    "germanExplanation": "Auf der Home-Seite zeigt das Recent Records component die zuletzt verwendeten Datensätze. Ein Klick auf den Eintrag öffnet den Datensatz wieder.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Open Items You've Recently Viewed.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "recently-viewed"
   }
 ]
