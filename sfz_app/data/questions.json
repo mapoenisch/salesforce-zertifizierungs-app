@@ -487,7 +487,7 @@
         "id": "d",
         "text": "An escalation rule.",
         "correct": false,
-        "explanation": "Escalation Rules sind zeitbasiert und primär für Cases/Leads gedacht, nicht für Genehmigungsworkflows."
+        "explanation": "Escalation Rules sind zeitbasiert und gelten nur für Cases, nicht für Genehmigungsworkflows."
       }
     ],
     "signalWordAnalysis": [
@@ -3134,7 +3134,7 @@
         "id": "a",
         "text": "The list view's sharing setting, restricted to the specific public group.",
         "correct": true,
-        "explanation": "List Views können gezielt für bestimmte Rollen, Public Groups oder einzelne Nutzer freigegeben werden, statt für alle sichtbar zu sein."
+        "explanation": "List Views können gezielt für bestimmte Rollen oder Public Groups freigegeben werden, statt für alle sichtbar zu sein."
       },
       {
         "id": "d",
@@ -3146,7 +3146,7 @@
     "signalWordAnalysis": [
       "'visible only to members of the support department and not to the rest of the company' verweist auf die Sharing-Einstellung der List View selbst."
     ],
-    "germanExplanation": "List Views lassen sich beim Erstellen gezielt mit bestimmten Rollen, Gruppen oder Nutzern teilen, statt automatisch für die gesamte Organisation sichtbar zu sein.",
+    "germanExplanation": "List Views lassen sich beim Erstellen gezielt mit bestimmten Rollen oder Public Groups teilen, statt automatisch für die gesamte Organisation sichtbar zu sein.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "list-view-sharing",
     "evidence": {
@@ -3317,8 +3317,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers requires every user to confirm their identity with a second factor whenever they log in from a new device, in line with company security policy. Which security control should the administrator enforce?",
-    "questionTextDe": "Universal Containers verlangt, dass sich jeder Nutzer bei der Anmeldung von einem neuen Gerät mit einem zweiten Faktor verifiziert – gemäß der Sicherheitsrichtlinie des Unternehmens. Welche Sicherheitskontrolle sollte der Administrator durchsetzen?",
+    "questionText": "Universal Containers requires every user to confirm their identity with a second factor every time they log in to the user interface, in line with company security policy. Which security control should the administrator enforce?",
+    "questionTextDe": "Universal Containers verlangt, dass jeder Nutzer bei jeder Anmeldung an der Benutzeroberfläche einen zweiten Faktor zur Bestätigung seiner Identität verwendet – gemäß der Sicherheitsrichtlinie des Unternehmens. Welche Sicherheitskontrolle sollte der Administrator durchsetzen?",
     "type": "single-choice",
     "options": [
       {
@@ -3337,7 +3337,7 @@
         "id": "a",
         "text": "Multi-Factor Authentication as part of Identity Verification.",
         "correct": true,
-        "explanation": "Identity Verification/MFA verlangt einen zweiten Faktor beim Login, insbesondere bei neuen Geräten oder verdächtigen Anmeldungen."
+        "explanation": "Identity Verification/MFA verlangt einen zweiten Faktor bei jeder Anmeldung an der Benutzeroberfläche."
       },
       {
         "id": "d",
@@ -3347,7 +3347,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'confirm their identity with a second factor' ist die direkte Definition von Multi-Factor Authentication."
+      "'confirm their identity with a second factor' und 'every time they log in to the user interface' ist die direkte Definition von Multi-Factor Authentication."
     ],
     "germanExplanation": "Multi-Factor Authentication (Teil der Identity Verification) verlangt beim Login einen zweiten Faktor und ist der Standardmechanismus für diese Anforderung. Für Admins und privilegierte Nutzer verlangt Salesforce seit 2026 phishing-resistente MFA (Passkeys/Security Keys).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
@@ -5931,7 +5931,7 @@
         "id": "b",
         "text": "An After-Save record-triggered Flow that updates the same record again.",
         "correct": false,
-        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, da der Datensatz bereits committed wurde. Das ist weniger effizient für dieses Szenario."
+        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, weil die Aktualisierung des auslösenden Datensatzes ein weiteres Speichern im Backend erfordert. Der Datensatz ist dabei gespeichert, aber noch nicht committed. Das ist weniger effizient für dieses Szenario."
       },
       {
         "id": "c",
@@ -9453,7 +9453,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A compliance officer requests automated weekly backups of all Salesforce org data, including attachments and Chatter files, stored securely outside Salesforce. Which two statements accurately describe the capabilities and constraints of the native Data Export Service? (Choose two.)",
-    "questionTextDe": "Ein Compliance-Beauftragter verlangt automatische wöchentliche Backups aller Salesforce-Daten der Org, einschließlich Anhängen und Chatter-Dateien, sicher außerhalb von Salesforce gespeichert. Welche zwei Aussagen beschreiben die Möglichkeiten und Grenzen des nativen Data Export Service korrekt? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Compliance-Beauftragter verlangt automatische wöchentliche Backups aller Salesforce-Daten der Org, einschließlich Anhängen und Chatter-Dateien, sicher außerhalb von Salesforce gespeichert. Welche zwei Aussagen beschreiben die Möglichkeiten und Grenzen des nativen Data Export Service korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -9602,7 +9602,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to import 35,000 new Lead records from a trade show CSV file and assign them using active Lead Assignment Rules while preventing duplicate Leads. Which two capabilities make the Data Import Wizard suitable for this task? (Choose two.)",
-    "questionTextDe": "Ein Administrator muss 35.000 neue Lead-Datensätze aus einer CSV-Datei einer Messe importieren, sie über aktive Lead-Zuweisungsregeln zuweisen und dabei doppelte Leads verhindern. Welche zwei Fähigkeiten machen den Data Import Wizard für diese Aufgabe geeignet? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator muss 35.000 neue Lead-Datensätze aus einer CSV-Datei einer Messe importieren, sie über aktive Lead-Zuweisungsregeln zuweisen und dabei doppelte Leads verhindern. Welche zwei Fähigkeiten machen den Data Import Wizard für diese Aufgabe geeignet? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -9833,7 +9833,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'Organization-Wide Default (OWD)', 'Private', 'parallel Operations branch of the Role Hierarchy', 'Read/Write access to all Opportunities owned by members of the EMEA Sales role'. Distraktoren: Modify All gibt Zugriff auf alle Opportunities weltweit, nicht nur EMEA."
+      "Signalbegriffe: 'Organization-Wide Default (OWD)', 'Private', 'parallel Operations branch of the Role Hierarchy', 'Read/Write' access to all Opportunities owned by members of the EMEA Sales role. Distraktoren: Modify All gibt Zugriff auf alle Opportunities weltweit, nicht nur EMEA."
     ],
     "germanExplanation": "Da die Rollenhierarchie nur vertikal nach oben öffnet, ist für den seitlichen Zugriff zwischen parallelen Rollenzweigen eine Owner-Based Sharing Rule die gezielte Best-Practice-Lösung.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sharing Rules Overview & Record-Level Access.",
@@ -10460,7 +10460,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The product team wants staff opening an Account to see a compact overview in the record highlights. The full detail page should keep its current fields and arrangement. Which two steps meet these requirements in the standard Highlights Panel? (Choose two.)",
-    "questionTextDe": "Beim Öffnen eines Accounts sollen ausgewählte Felder in der kompakten Zusammenfassung stehen. Die Detailseite bleibt unverändert. Welche zwei Schritte passen beim Standard-Highlights-Panel? (Wähle zwei.)",
+    "questionTextDe": "Das Produktteam möchte, dass Mitarbeiter beim Öffnen eines Accounts eine kompakte Übersicht im Highlights-Bereich des Datensatzes sehen. Die vollständige Detailseite soll ihre aktuellen Felder und Anordnung behalten. Welche zwei Schritte erfüllen diese Anforderungen beim Standard-Highlights-Panel? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -10591,7 +10591,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Global Quick Action\", \"cannot see the action\", \"Target Object has multiple Record Types\"."
+      "Signalbegriffe: 'Global Quick Action', 'adds it to the Global Publisher Layout', 'cannot see the action'. Distraktor: Record-Type-Zuordnung der Aktion, nicht Berechtigungen oder Schema Builder."
     ],
     "germanExplanation": "Wenn ein Zielobjekt Record Types verwendet, wird eine Quick Action, die auf '--Master--' eingestellt ist, Benutzern mit zugewiesenen Record Types nicht angezeigt. Sie muss einem konkreten Record Type zugeordnet werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Notes on Predefined Field Values & Quick Action Record Types.",
@@ -10869,7 +10869,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator is customizing the Opportunity Path in Lightning Experience to coach sales reps through each stage of the sales cycle. Which two elements can an administrator configure for each step of a Sales Path? (Choose two.)",
-    "questionTextDe": "Ein Administrator passt den Opportunity Path in Lightning Experience an, um Vertriebsmitarbeiter durch jede Phase des Verkaufszyklus zu führen. Welche zwei Elemente kann ein Administrator für jeden Schritt eines Sales Paths konfigurieren? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator passt den Opportunity Path in Lightning Experience an, um Vertriebsmitarbeiter durch jede Phase des Verkaufszyklus zu führen. Welche zwei Elemente kann ein Administrator für jeden Schritt eines Sales Paths konfigurieren? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11020,7 +11020,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator must check open renewal records every morning at a fixed time. A record can require attention even if nobody has edited it recently. Which two choices meet the requirement? (Choose two.)",
-    "questionTextDe": "Ein Admin muss jeden Morgen offene Verlängerungen prüfen. Auch unveränderte Datensätze können fällig sein. Welche zwei Entscheidungen passen? (Wähle zwei.)",
+    "questionTextDe": "Ein Admin muss jeden Morgen zu einer festen Uhrzeit offene Verlängerungen prüfen. Auch unveränderte Datensätze können fällig sein. Welche zwei Entscheidungen passen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11175,7 +11175,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A nightly cleanup job is needed to identify all Leads in status 'Open - Not Contacted' that have had no activity for 90 days and update their status to 'Closed - Unresponsive'. Which two best practices should the administrator follow when building a Scheduled Flow for this task? (Choose two.)",
-    "questionTextDe": "Ein nächtlicher Bereinigungsjob soll alle Leads im Status 'Open - Not Contacted' finden, die seit 90 Tagen keine Aktivität hatten, und ihren Status auf 'Closed - Unresponsive' setzen. Welche zwei Best Practices sollte der Administrator beim Erstellen eines Scheduled Flows für diese Aufgabe befolgen? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein nächtlicher Bereinigungsjob soll alle Leads im Status 'Open - Not Contacted' finden, die seit 90 Tagen keine Aktivität hatten, und ihren Status auf 'Closed - Unresponsive' setzen. Welche zwei Best Practices sollte der Administrator beim Erstellen eines Scheduled Flows für diese Aufgabe befolgen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11329,7 +11329,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A record-triggered automation must create a child Task record and update a field on the parent Account whenever a Case is closed. Which two Flow configurations are required to accomplish this? (Choose two.)",
-    "questionTextDe": "Eine Record-Triggered-Automatisierung soll einen untergeordneten Task anlegen und ein Feld am übergeordneten Account aktualisieren, sobald ein Case geschlossen wird. Welche zwei Flow-Konfigurationen sind erforderlich, um das zu erreichen? (Wählen Sie zwei.)",
+    "questionTextDe": "Eine Record-Triggered-Automatisierung soll einen untergeordneten Task anlegen und ein Feld am übergeordneten Account aktualisieren, sobald ein Case geschlossen wird. Welche zwei Flow-Konfigurationen sind erforderlich, um das zu erreichen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11563,7 +11563,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A VP of Sales configures Collaborative Forecasts in Lightning Experience so regional managers can roll up expected revenue by Opportunity Owner and Forecast Category. Which two statements accurately describe Collaborative Forecasting behavior? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben das Verhalten von Collaborative Forecasting korrekt? (Wählen Sie zwei.)",
+    "questionTextDe": "Welche zwei Aussagen beschreiben das Verhalten von Collaborative Forecasting korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11692,7 +11692,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A technical support desk wants incoming live chats and high-priority Cases to be routed automatically to available agents based on their current workload capacity and language skills. Which two Omni-Channel configuration components are required to route work items by workload and skills? (Choose two.)",
-    "questionTextDe": "Welche zwei Omni-Channel-Konfigurationskomponenten sind erforderlich, um Arbeitsvorgänge nach Auslastung und Fähigkeiten zu verteilen? (Wählen Sie zwei.)",
+    "questionTextDe": "Welche zwei Omni-Channel-Konfigurationskomponenten sind erforderlich, um Arbeitsvorgänge nach Auslastung und Fähigkeiten zu verteilen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11821,7 +11821,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A company implements Salesforce Knowledge so support agents can attach solution articles to Cases and customers can browse self-service articles in an Experience Cloud portal. Which two statements accurately describe Salesforce Knowledge configuration? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben die Konfiguration von Salesforce Knowledge korrekt? (Wählen Sie zwei.)",
+    "questionTextDe": "Welche zwei Aussagen beschreiben die Konfiguration von Salesforce Knowledge korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12037,7 +12037,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A field sales team relies heavily on the Salesforce Mobile App while visiting customer sites. Which two statements accurately describe Salesforce Mobile App customization and capabilities? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben die Anpassung und Funktionen der Salesforce Mobile App korrekt? (Wählen Sie zwei.)",
+    "questionTextDe": "Welche zwei Aussagen beschreiben die Anpassung und Funktionen der Salesforce Mobile App korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12448,7 +12448,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A junior Salesforce administrator wants to prepare for platform certifications, resolve daily configuration questions, and network with local Salesforce user groups. Which two official Salesforce resources provide gamified hands-on learning modules and peer-to-peer community collaboration? (Choose two.)",
-    "questionTextDe": "Ein Junior-Administrator möchte sich auf Zertifizierungen vorbereiten, alltägliche Konfigurationsfragen lösen und sich mit lokalen Salesforce-User-Groups vernetzen. Welche zwei offiziellen Salesforce-Ressourcen bieten spielerische praxisorientierte Lernmodule und den kollegialen Austausch in Fachgruppen? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Junior-Administrator möchte sich auf Zertifizierungen vorbereiten, alltägliche Konfigurationsfragen lösen und sich mit lokalen Salesforce-User-Groups vernetzen. Welche zwei offiziellen Salesforce-Ressourcen bieten spielerische praxisorientierte Lernmodule und den kollegialen Austausch in Fachgruppen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13576,7 +13576,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The customer service team frequently works with a list of open Cases and needs to quickly view Case details without navigating back and forth from the list. Which two capabilities make Split View in Lightning Experience particularly efficient for high-volume record processing? (Choose two.)",
-    "questionTextDe": "Das Kundenservice-Team arbeitet häufig mit einer Liste offener Cases und muss Case-Details schnell einsehen, ohne zwischen Liste und Datensatz hin und her zu wechseln. Welche zwei Eigenschaften machen die geteilte Ansicht (Split View) in Lightning Experience besonders effizient für die Bearbeitung großer Datenmengen? (Wählen Sie zwei.)",
+    "questionTextDe": "Das Kundenservice-Team arbeitet häufig mit einer Liste offener Cases und muss Case-Details schnell einsehen, ohne zwischen Liste und Datensatz hin und her zu wechseln. Welche zwei Eigenschaften machen die geteilte Ansicht (Split View) in Lightning Experience besonders effizient für die Bearbeitung großer Datenmengen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13679,7 +13679,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator wants to help onboarding employees learn newly configured quoting workflows directly inside Salesforce without holding classroom trainings. Which two In-App Guidance features can an administrator configure in Lightning Experience to provide context-sensitive guidance to users? (Choose two.)",
-    "questionTextDe": "Ein Administrator möchte neuen Mitarbeitern die neu konfigurierten Quote-Workflows direkt in Salesforce näherbringen, ohne Präsenzschulungen abzuhalten. Welche zwei In-App-Anleitungsfunktionen kann ein Administrator in Lightning Experience konfigurieren, um Benutzern kontextbezogene Hilfestellungen bereitzustellen? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator möchte neuen Mitarbeitern die neu konfigurierten Quote-Workflows direkt in Salesforce näherbringen, ohne Präsenzschulungen abzuhalten. Welche zwei In-App-Anleitungsfunktionen kann ein Administrator in Lightning Experience konfigurieren, um Benutzern kontextbezogene Hilfestellungen bereitzustellen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13780,7 +13780,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A field technician using the Salesforce Mobile App needs to review customer addresses and work order equipment while on-site in a remote area without cellular reception. Which two statements are true regarding offline access capabilities in the Salesforce Mobile App? (Choose two.)",
-    "questionTextDe": "Ein Servicetechniker nutzt die Salesforce Mobile App und möchte vor Ort in einem Gebiet ohne Mobilfunkempfang Kundenadressen und Gerätedaten zu Arbeitsaufträgen einsehen. Welche zwei Aussagen treffen auf die Offline-Zugriffsfunktionen in der Salesforce Mobile App zu? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Servicetechniker nutzt die Salesforce Mobile App und möchte vor Ort in einem Gebiet ohne Mobilfunkempfang Kundenadressen und Gerätedaten zu Arbeitsaufträgen einsehen. Welche zwei Aussagen treffen auf die Offline-Zugriffsfunktionen in der Salesforce Mobile App zu? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13985,7 +13985,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A project manager wants to quickly review their 10 most recently viewed records across Projects, Milestones, and Accounts without entering a query in search. Which two places in the Lightning user interface offer direct access to recently viewed records and items? (Choose two.)",
-    "questionTextDe": "Ein Projektmanager möchte die 10 zuletzt angesehenen Datensätze aus Projects, Milestones und Accounts schnell überblicken, ohne eine Suchanfrage einzugeben. Welche zwei Stellen in der Lightning-Benutzeroberfläche bieten direkten Zugriff auf zuletzt angesehene Datensätze und Elemente? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Projektmanager möchte die 10 zuletzt angesehenen Datensätze aus Projects, Milestones und Accounts schnell überblicken, ohne eine Suchanfrage einzugeben. Welche zwei Stellen in der Lightning-Benutzeroberfläche bieten direkten Zugriff auf zuletzt angesehene Datensätze und Elemente? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14091,7 +14091,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A service rep must capture whether a customer opted in and, separately, the calendar day of consent. The time of day is not needed. Which two field types should capture the consent decision and its calendar day? (Choose two.)",
-    "questionTextDe": "Ein Service-Mitarbeiter muss erfassen, ob ein Kunde eingewilligt hat, und getrennt dazu den Kalendertag der Einwilligung. Die Uhrzeit wird nicht benötigt. Welche zwei Feldtypen passen für die Einwilligung und ihren Kalendertag? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Service-Mitarbeiter muss erfassen, ob ein Kunde eingewilligt hat, und getrennt dazu den Kalendertag der Einwilligung. Die Uhrzeit wird nicht benötigt. Welche zwei Feldtypen passen für die Einwilligung und ihren Kalendertag? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14244,7 +14244,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "The legal compliance director demands that whenever an Opportunity is moved to 'Closed Lost', the sales rep must enter a reason in the 'Loss Reason' text field before saving. Which two components are required when defining a custom Validation Rule to enforce data entry compliance before a record can be saved? (Choose two.)",
-    "questionTextDe": "Der Leiter der Rechtsabteilung verlangt, dass ein Vertriebsmitarbeiter beim Verschieben einer Opportunity nach „Closed Lost“ vor dem Speichern einen Grund im Textfeld „Loss Reason“ eingeben muss. Welche zwei Komponenten sind beim Definieren einer benutzerdefinierten Validierungsregel erforderlich, um die Dateneingabe vor dem Speichern eines Datensatzes zu erzwingen? (Wählen Sie zwei.)",
+    "questionTextDe": "Der Leiter der Rechtsabteilung verlangt, dass ein Vertriebsmitarbeiter beim Verschieben einer Opportunity nach „Closed Lost“ vor dem Speichern einen Grund im Textfeld „Loss Reason“ eingeben muss. Welche zwei Komponenten sind beim Definieren einer benutzerdefinierten Validierungsregel erforderlich, um die Dateneingabe vor dem Speichern eines Datensatzes zu erzwingen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14346,7 +14346,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A team tracks equipment rentals. Staff may choose a return reason only from a fixed approved list. Each rental also needs a whole-number quantity. Which two field types should capture the approved return reason and quantity? (Choose two.)",
-    "questionTextDe": "Ein Team verwaltet Gerätemieten. Der Rückgabegrund darf nur aus einer festen, genehmigten Liste gewählt werden. Zusätzlich wird eine ganzzahlige Menge erfasst. Welche zwei Feldtypen passen für den genehmigten Rückgabegrund und die Menge? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Team verwaltet Gerätemieten. Der Rückgabegrund darf nur aus einer festen, genehmigten Liste gewählt werden. Zusätzlich wird eine ganzzahlige Menge erfasst. Welche zwei Feldtypen passen für den genehmigten Rückgabegrund und die Menge? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14498,7 +14498,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator creates a Roll-Up Summary field on the Account object to aggregate financial numbers from related Opportunities. Which two calculation functions are available when configuring a Roll-Up Summary field on a Master object in a Master-Detail relationship? (Choose two.)",
-    "questionTextDe": "Ein Administrator legt ein Rollup-Zusammenfassungsfeld am Account-Objekt an, um finanzielle Kennzahlen verknüpfter Opportunities zu aggregieren. Welche zwei Berechnungsfunktionen stehen beim Konfigurieren eines Rollup-Zusammenfassungsfeldes auf einem Master-Objekt in einer Master-Detail-Beziehung zur Verfügung? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator legt ein Rollup-Zusammenfassungsfeld am Account-Objekt an, um finanzielle Kennzahlen verknüpfter Opportunities zu aggregieren. Welche zwei Berechnungsfunktionen stehen beim Konfigurieren eines Rollup-Zusammenfassungsfeldes auf einem Master-Objekt in einer Master-Detail-Beziehung zur Verfügung? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14651,7 +14651,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to create custom fields on the Account object to track company registration details. Which two custom field types cannot be utilized as controlling fields when configuring dependent picklists? (Choose two.)",
-    "questionTextDe": "Ein Administrator muss benutzerdefinierte Felder am Account-Objekt anlegen, um Firmendaten zur Registrierung zu erfassen. Welche zwei benutzerdefinierten Feldtypen können beim Konfigurieren abhängiger Auswahllisten nicht als steuernde Felder (Controlling Fields) verwendet werden? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator muss benutzerdefinierte Felder am Account-Objekt anlegen, um Firmendaten zur Registrierung zu erfassen. Welche zwei benutzerdefinierten Feldtypen können beim Konfigurieren abhängiger Auswahllisten nicht als steuernde Felder (Controlling Fields) verwendet werden? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {

@@ -287,7 +287,7 @@
     ],
     "correctOption": "Assignment Rule",
     "germanExplanation": "Weist neue Leads oder Cases automatisch anhand von Kriterien einem Besitzer oder einer Queue zu.",
-    "salesforceContext": "Häufig kombiniert mit Queues und Escalation Rules für vollautomatischen Case-/Lead-Workflow.",
+    "salesforceContext": "Häufig kombiniert mit Queues; Escalation Rules gibt es nur für Cases.",
     "memoryHook": "Assignment Rule = wer bekommt den neuen Datensatz automatisch?",
     "confusableTerms": [
       "Escalation Rule",

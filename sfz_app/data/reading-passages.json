@@ -1863,7 +1863,7 @@
     ],
     "signalWordAnalysis": [
       "'does not want to grant these leaders full System Administrator access' schließt das Profil System Administrator aus.",
-      "'reset passwords and unlock accounts... and also manage a specific custom object' beschreibt exakt den Umfang von Delegated Administration."
+      "'reset passwords and unlock accounts' und 'manage a specific custom object' beschreiben exakt den Umfang von Delegated Administration."
     ],
     "germanExplanation": "Delegated Administration ist dafür gedacht, begrenzte Admin-Aufgaben gezielt an Nicht-Admins zu übertragen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
