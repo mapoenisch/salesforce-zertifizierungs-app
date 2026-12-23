@@ -1,7 +1,7 @@
 // examSession.js — DOM-freie Logik für Auswahl, Aufteilung und Bewertung von Prüfungsaufgaben.
 // Wird von Mini- und Vollprüfung (views/quiz.js) genutzt und ist unabhängig testbar.
 
-import { shuffle } from "./utils.js";
+import { isOlderVersion, shuffle } from "./utils.js";
 
 export const MINI_EXAM_COUNT = 10;
 export const MINI_EXAM_SECONDS = 10 * 60;
@@ -54,7 +54,7 @@ export function expandExamItems(pool) {
           item,
           key: `${item.content.id}#${stablePart}`,
           legacyKey: `${item.content.id}#${subIndex}`,
-          q: { ...q, scenario: item.content.scenario, source: item.content },
+          q: { ...q, scenario: item.content.scenario, scenarioDe: item.content.scenarioDe, source: item.content },
           subIndex,
           subTotal: subQuestions.length
         });
@@ -78,17 +78,17 @@ export function expandExamItems(pool) {
  * entfernt wurden oder eine andere Lösung haben, entfallen und zählen nicht zum Ergebnis.
  * Die gespeicherten Antworten passen bei ihnen nicht mehr zu den Optionen.
  */
-export function restoreExamEntries(saved, items, contentVersion) {
+export function restoreExamEntries(saved, items) {
   const byKey = new Map();
   for (const entry of expandExamItems(items.filter(isExamEligible))) {
     byKey.set(entry.key, entry);
     // Alte Entwürfe speicherten Passagenteilfragen über den Array-Index (`passage#0`).
     if (entry.legacyKey !== entry.key) byKey.set(entry.legacyKey, entry);
   }
-  const updated = saved.contentVersion !== contentVersion;
   const restored = saved.examKeys.map((key) => {
     const entry = byKey.get(key);
-    return updated && entry?.item.content.keyChangedIn ? undefined : entry;
+    const changedIn = entry?.item.content.keyChangedIn;
+    return changedIn && isOlderVersion(saved.contentVersion, changedIn) ? undefined : entry;
   });
   const entries = restored.filter(Boolean);
   const position = Number.isInteger(saved.current) ? Math.max(0, saved.current) : 0;

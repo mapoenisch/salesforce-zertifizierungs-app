@@ -16,7 +16,7 @@ export async function render(container, ctx) {
   if (ctx.signal.aborted) return;
   const certification = state.settings.certificationPath;
   const certifications = pathCertifications(certification);
-  const dailyDraft = readDailyDraft(todayISO(), certification, allLearnableContent(), state.content.manifest?.contentVersion);
+  const dailyDraft = readDailyDraft(todayISO(), certification, allLearnableContent());
   const dueCount = dueForPath(certifications).length;
 
   const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);

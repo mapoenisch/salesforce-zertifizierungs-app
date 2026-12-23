@@ -583,6 +583,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
   if (!opts.disclaimerAlreadyShown) {
     if (questionContent.scenario) {
       revealScenarioSignals = renderInteractiveScenario(brief, questionContent.scenario);
+      if (questionContent.scenarioDe) brief.appendChild(scenarioTranslation(questionContent.scenarioDe));
     }
   }
   const questionText = questionContent.questionText || questionContent.text;
@@ -799,6 +800,14 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
   if (draft.data.checked && selected.size) submit();
 }
 
+/** Deutsche Fassung des Lesetextes, zunächst zugeklappt. */
+export function scenarioTranslation(text) {
+  return el("details", { class: "text-details" }, [
+    el("summary", { text: "Lesetext auf Deutsch" }),
+    el("p", { class: "item-question-de", text, attrs: { lang: "de" } })
+  ]);
+}
+
 // ---------- Reading-Passage (Szenario + eine oder mehrere Fragen nacheinander) ----------
 
 function renderReadingPassage(container, content, item, elapsed, onAnswered, draft) {
@@ -811,6 +820,7 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
   ]));
   const brief = el("div", { class: "fallakte-brief" });
   const revealScenarioSignals = renderInteractiveScenario(brief, content.scenario);
+  if (content.scenarioDe) brief.appendChild(scenarioTranslation(content.scenarioDe));
   brief.appendChild(disclaimerNote());
 
   const recapList = el("ul", { class: "passage-recap", attrs: { hidden: "", "aria-live": "polite" } });

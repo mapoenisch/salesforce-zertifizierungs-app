@@ -6,7 +6,7 @@ import * as weeklyPlan from "../weeklyPlan.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE, setMarkLabel } from "../utils.js";
-import { DAILY_DRAFT, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
+import { DAILY_DRAFT, dailySubmissionId, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
 import { readDonePracticeTaskIds, setPracticeTaskDone } from "../practiceTasks.js";
 
 const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2 };
@@ -20,7 +20,7 @@ export async function render(container, ctx) {
   if (ctx.signal.aborted) return;
   const today = todayISO();
   const activePath = state.settings.certificationPath;
-  const resumed = readDailyDraft(today, activePath, allLearnableContent(), state.content?.manifest?.contentVersion);
+  const resumed = readDailyDraft(today, activePath, allLearnableContent());
   const firstQueue = resumed ? resumed.queue : buildQueue();
   if (firstQueue.length === 0) {
     writeDraft(DAILY_DRAFT, null);
@@ -255,7 +255,7 @@ export async function render(container, ctx) {
           const isIntroOnly = Boolean(current.introMode && !result.fastTracked);
           const effectiveItem = isIntroOnly ? current : { ...current, introMode: false };
           try {
-            await saveAnswers([{ item: effectiveItem, result, mode: "daily" }], `daily:${sessionId}:${index}`);
+            await saveAnswers([{ item: effectiveItem, result, mode: "daily" }], dailySubmissionId(sessionId, current));
           } catch {
             if (!ctx.signal.aborted) {
               showSaveError(itemHost, () => ctx.navigate("#/learn"), () => ctx.navigate("#/dashboard"));

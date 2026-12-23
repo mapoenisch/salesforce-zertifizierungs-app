@@ -190,6 +190,9 @@ export async function restoreBackup({ progress, activity, settings, settingsOnly
     });
     draftsCleared = afterCommit.draftsCleared;
     await refreshLearningData();
+  } else if (practiceTaskState.length) {
+    // Der vorhandene Lernstand bleibt, deshalb kommen die Häkchen nur hinzu.
+    importPracticeTaskState([...readDonePracticeTaskIds(), ...practiceTaskState]);
   }
   return { settingsSaved: restoreSettings(settings), draftsCleared };
 }

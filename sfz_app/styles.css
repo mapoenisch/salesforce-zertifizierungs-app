@@ -1534,6 +1534,18 @@ details[open] > summary::before {
   margin-block-end: 0.25rem;
 }
 
+.text-details > summary {
+  display: list-item;
+  width: fit-content;
+  padding-block: 0.7rem;
+  cursor: pointer;
+}
+
+.text-details li {
+  max-width: 60ch;
+  margin-bottom: 0.4rem;
+}
+
 /* Prüfungsenglisch & Lesemaß */
 
 .exam-english-view > .card {

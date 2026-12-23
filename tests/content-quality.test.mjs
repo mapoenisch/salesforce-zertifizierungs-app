@@ -28,9 +28,12 @@ test("Nur herausgenommene Einträge tragen einen Prüfstatus", () => {
 test("Belege nennen eine offizielle Salesforce-Seite, die Edition und das Prüfdatum", () => {
   const invalid = catalogItems.filter(({ evidence }) => {
     if (evidence === undefined) return false;
-    const url = URL.parse(evidence?.url ?? "");
-    return !(url?.protocol === "https:" && OFFICIAL_HOST.test(url.hostname)
-      && evidence.edition?.trim() && isoDate(evidence.checkedAt));
+    // Trägt eine Seite allein nicht die ganze Lösung, stehen weitere in `furtherUrls`.
+    const official = [evidence?.url, ...(evidence?.furtherUrls ?? [])].every((address) => {
+      const url = URL.parse(address ?? "");
+      return url?.protocol === "https:" && OFFICIAL_HOST.test(url.hostname);
+    });
+    return !(official && evidence.edition?.trim() && isoDate(evidence.checkedAt));
   });
   assert.deepEqual(invalid.map(({ id }) => id), []);
 });
@@ -73,6 +76,9 @@ const broken = [
   }, /readingPassages.*richtige Antwort/],
   ["Vokabellösung fehlt in der Auswahl", (c) => { c.vocabulary[0].correctOption = "Nicht dabei"; }, /vocabulary.*correctOption/],
   ["Vokabelauswahl ist keine Liste", (c) => { c.vocabulary[0].options = { a: "x" }; }, /vocabulary.*Antwortoptionen/],
+  ["falsche Definition ohne Text", (c) => { c.definitions[0].distractorDefinitions = [null]; }, /definitions.*falschen Definitionen/],
+  ["Vokabelauswahl ohne Text", (c) => { c.vocabulary[0].options.push(null); }, /vocabulary.*Antwortoptionen/],
+  ["Lösungsangabe als Text", (c) => { c.questions[0].options[0].correct = "false"; }, /questions.*correct/],
   ["leere falsche Definitionen", (c) => { c.definitions[0].distractorDefinitions = []; }, /definitions.*falschen Definitionen/],
   ["doppelte Options-ID", (c) => { c.questions[0].options[1].id = c.questions[0].options[0].id; }, /questions.*Options-ID/],
   ["doppelte Teilfragen-ID", (c) => {

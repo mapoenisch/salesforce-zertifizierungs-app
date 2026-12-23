@@ -3,7 +3,7 @@
 import { state, refreshLearningData, domainMap, pathCertifications } from "../state.js";
 import { EXAM_DRAFT, newSessionId, readDraft, writeDraft } from "../sessionDrafts.js";
 import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
-import { renderItem } from "../itemRenderer.js";
+import { renderItem, scenarioTranslation } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, certLabel, disclaimerNote, focusContent, confirmDialog, createSessionChrome, icon, setMarkLabel } from "../utils.js";
 import {
@@ -557,7 +557,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
   const contentVersion = state.content.manifest.contentVersion;
-  const restored = savedExam && restoreExamEntries(savedExam, allQuizItems(), contentVersion);
+  const restored = savedExam && restoreExamEntries(savedExam, allQuizItems());
   const examQuestions = restored ? restored.entries : entries;
   if (!examQuestions.length) {
     writeDraft(EXAM_DRAFT, null);
@@ -1108,6 +1108,7 @@ function renderExamReview({ q, index, selected, correct }, optionOrder = null, t
     el("span", { class: "exam-review-question", text: q.questionText || q.text, attrs: { lang: "en" } })
   ]));
   if (q.scenario) detail.appendChild(el("p", { class: "item-scenario", text: q.scenario, attrs: { lang: "en" } }));
+  if (q.scenarioDe) detail.appendChild(scenarioTranslation(q.scenarioDe));
   detail.appendChild(el("p", { class: "item-question", text: q.questionText || q.text, attrs: { lang: "en" } }));
   const deText = q.questionTextDe || q.textDe;
   if (deText) detail.appendChild(el("p", { class: "item-question-de", text: deText, attrs: { lang: "de" } }));
