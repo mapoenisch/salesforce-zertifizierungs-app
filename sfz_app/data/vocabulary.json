@@ -88,7 +88,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Sharing Rule",
-    "clozeSentence": "A ____ can extend record access beyond the role hierarchy, for example to a public group, but it can never be more restrictive than the org-wide default.",
+    "clozeSentence": "Using ____, you can extend record access beyond the role hierarchy, for example to a public group, without making it more restrictive than the org-wide default.",
     "options": [
       "Sharing Rule",
       "Validation Rule",
@@ -169,7 +169,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Record Type",
-    "clozeSentence": "A ____ lets different business processes and picklist values apply to the same object, for example separate sales processes for B2B and B2C.",
+    "clozeSentence": "Each ____ lets different business processes and picklist values apply to the same object, for example separate sales processes for B2B and B2C.",
     "options": [
       "Record Type",
       "Page Layout",
@@ -250,7 +250,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Approval Process",
-    "clozeSentence": "An ____ routes a record to one or more approvers who must accept or reject it before it can proceed.",
+    "clozeSentence": "Configuring ____ routes a record to one or more approvers who must accept or reject it before it can proceed.",
     "options": [
       "Approval Process",
       "Assignment Rule",
@@ -278,7 +278,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Assignment Rule",
-    "clozeSentence": "An ____ automatically routes new leads or cases to the correct owner or queue based on defined criteria.",
+    "clozeSentence": "Using ____ automatically routes new leads or cases to the correct owner or queue based on defined criteria.",
     "options": [
       "Assignment Rule",
       "Escalation Rule",
@@ -363,7 +363,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Duplicate Rule",
-    "clozeSentence": "A ____ works together with a matching rule to warn users or block them from saving a likely duplicate record.",
+    "clozeSentence": "Enabling ____ works together with a matching rule to warn users or block them from saving a likely duplicate record.",
     "options": [
       "Duplicate Rule",
       "Validation Rule",
@@ -389,7 +389,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Validation Rule",
-    "clozeSentence": "A ____ displays an error message and blocks saving whenever its error-condition formula evaluates to true.",
+    "clozeSentence": "Configuring ____ displays an error message and blocks saving whenever its error-condition formula evaluates to true.",
     "options": [
       "Validation Rule",
       "Duplicate Rule",
@@ -493,7 +493,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Opportunity",
-    "clozeSentence": "An ____ represents a potential sale that a sales team is actively tracking through defined stages.",
+    "clozeSentence": "Each ____ record represents a potential sale that a sales team is actively tracking through defined stages.",
     "options": [
       "Opportunity",
       "Lead",
@@ -589,7 +589,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Case Escalation Rule",
-    "clozeSentence": "A ____ automatically reassigns or notifies someone when a case has not been resolved within a defined time limit.",
+    "clozeSentence": "Configuring ____ automatically reassigns or notifies someone when a case has not been resolved within a defined time limit.",
     "options": [
       "Case Escalation Rule",
       "Case Assignment Rule",
@@ -638,7 +638,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Managed Package",
-    "clozeSentence": "A ____ from the AgentExchange (formerly AppExchange) has locked, upgradeable components that the installing org typically cannot modify.",
+    "clozeSentence": "Installing ____ from AgentExchange (formerly AppExchange) brings locked, upgradeable components that the installing org typically cannot modify.",
     "options": [
       "Managed Package",
       "Unmanaged Package",
@@ -890,7 +890,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Account",
-    "clozeSentence": "An ____ represents a company or organization that Salesforce data is tracked against, such as a customer or partner.",
+    "clozeSentence": "Each ____ record represents a company or organization that Salesforce data is tracked against, such as a customer or partner.",
     "options": [
       "Account",
       "Contact",
@@ -1022,7 +1022,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Trailblazer",
-    "clozeSentence": "A ____ is a member of the Salesforce community who learns, connects, and grows their career using Trailhead and other Salesforce resources.",
+    "clozeSentence": "Each ____ is a member of the Salesforce community who learns, connects, and grows their career using Trailhead and other Salesforce resources.",
     "options": [
       "Trailblazer",
       "Trailhead",
@@ -1127,7 +1127,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Related List",
-    "clozeSentence": "A ____ appears on a record's detail page and shows other records linked to it, such as Contacts related to an Account.",
+    "clozeSentence": "Adding ____ displays on a record's detail page the other records linked to it, such as Contacts related to an Account.",
     "options": [
       "Related List",
       "List View",
@@ -1151,7 +1151,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Field",
-    "clozeSentence": "A ____ stores a single piece of information on a record, such as a name, date, or amount.",
+    "clozeSentence": "Each ____ stores a single piece of information on a record, such as a name, date, or amount.",
     "options": [
       "Field",
       "Record",
@@ -1176,7 +1176,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Record",
-    "clozeSentence": "A ____ is a single instance of data stored in an object, such as one specific customer's Account.",
+    "clozeSentence": "Each ____ is a single instance of data stored in an object, such as one specific customer's Account.",
     "options": [
       "Record",
       "Field",
@@ -1335,7 +1335,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Workflow Rule",
-    "clozeSentence": "A ____ is a legacy automation tool that can send email alerts, update fields, or create tasks based on record criteria, but is no longer recommended for new automations.",
+    "clozeSentence": "Legacy ____ automation can send email alerts, update fields, or create tasks based on record criteria, but is no longer recommended for new automations.",
     "options": [
       "Workflow Rule",
       "Flow",
@@ -1599,7 +1599,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Autolaunched Flow",
-    "clozeSentence": "An ____ (No Trigger) runs without screens and is launched by Apex, another flow (as a subflow), or the REST API rather than automatically on a record change.",
+    "clozeSentence": "Using ____ (No Trigger) runs automation without screens and is launched by Apex, another flow (as a subflow), or the REST API rather than automatically on a record change.",
     "options": [
       "Autolaunched Flow",
       "Screen Flow",
@@ -1678,7 +1678,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Knowledge Article",
-    "clozeSentence": "A ____ is a reusable piece of content, such as a how-to guide or FAQ answer, that agents or customers can search for while resolving a case.",
+    "clozeSentence": "Publishing ____ gives agents or customers reusable content, such as a how-to guide or FAQ answer, that they can search while resolving a case.",
     "options": [
       "Knowledge Article",
       "Case",
@@ -1778,7 +1778,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Subagent (formerly Topic)",
-    "clozeSentence": "In Agentforce, a ____ groups related instructions and actions around a single job the agent can do, such as answering shipping questions.",
+    "clozeSentence": "In Agentforce, each ____ groups related instructions and actions around a single job the agent can do, such as answering shipping questions.",
     "options": [
       "Subagent (formerly Topic)",
       "Prompt",
@@ -1904,7 +1904,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Lead",
-    "clozeSentence": "A ____ represents a person or company that has shown interest but has not yet been qualified as a real customer opportunity.",
+    "clozeSentence": "Each ____ represents a person or company that has shown interest but has not yet been qualified as a real customer opportunity.",
     "options": [
       "Lead",
       "Contact",
@@ -1929,7 +1929,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Campaign",
-    "clozeSentence": "A ____ tracks a specific marketing initiative, such as an email newsletter or trade show, and the leads or contacts associated with it.",
+    "clozeSentence": "Each ____ tracks a specific marketing initiative, such as an email newsletter or trade show, and the leads or contacts associated with it.",
     "options": [
       "Campaign",
       "Lead",
@@ -2541,7 +2541,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "External ID",
-    "clozeSentence": "An ____ field is marked so it can be used to match records against an external system during data import.",
+    "clozeSentence": "Marking the ____ attribute on a field allows matching records against an external system during data import.",
     "options": [
       "External ID",
       "Formula Field",
@@ -2565,7 +2565,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Custom Tab",
-    "clozeSentence": "A ____ makes a custom object, a web page, or a Lightning component accessible from the navigation bar.",
+    "clozeSentence": "Creating ____ makes a custom object, web page, or Lightning component accessible directly from the navigation bar.",
     "options": [
       "Custom Tab",
       "Custom Object",
@@ -2697,7 +2697,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Lightning Record Page",
-    "clozeSentence": "A ____ is the customizable layout of components, built in Lightning App Builder, that makes up a record's detail view.",
+    "clozeSentence": "Configuring ____ sets up the customizable layout of components, built in Lightning App Builder, that makes up a record's detail view.",
     "options": [
       "Lightning Record Page",
       "Page Layout",
@@ -2799,7 +2799,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Campaign Member",
-    "clozeSentence": "A ____ record links a specific lead or contact to a campaign and tracks their individual status, such as 'Responded'.",
+    "clozeSentence": "Each ____ record links a specific lead or contact to a campaign and tracks their individual status, such as 'Responded'.",
     "options": [
       "Campaign Member",
       "Campaign Influence",
@@ -2883,7 +2883,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Opportunity Contact Role",
-    "clozeSentence": "An ____ specifies how a particular contact is involved in a deal, such as 'Decision Maker' or 'Influencer'.",
+    "clozeSentence": "This ____ record specifies how a particular contact is involved in a deal, such as 'Decision Maker' or 'Influencer'.",
     "options": [
       "Opportunity Contact Role",
       "Campaign Member",
@@ -2907,7 +2907,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Product",
-    "clozeSentence": "A ____ record represents an item or service that can be added as an opportunity line item on a deal.",
+    "clozeSentence": "Each ____ record represents an item or service that can be added as an opportunity line item on a deal.",
     "options": [
       "Product",
       "Price Book",
@@ -2931,7 +2931,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Price Book",
-    "clozeSentence": "A ____ defines which products are available for sale and at which price for a given opportunity.",
+    "clozeSentence": "Each ____ defines which products are available for sale and at which price for a given opportunity.",
     "options": [
       "Price Book",
       "Product",
@@ -2955,7 +2955,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Quote",
-    "clozeSentence": "A ____ is a formal, printable or emailable document listing the products, prices, and terms proposed to a customer.",
+    "clozeSentence": "Each ____ is a formal, printable or emailable document listing the products, prices, and terms proposed to a customer.",
     "options": [
       "Quote",
       "Order",
@@ -3033,7 +3033,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Big Deal Alert",
-    "clozeSentence": "A ____ automatically sends a plain-text email alert to specified recipients when an opportunity reaches configured amount and probability thresholds.",
+    "clozeSentence": "Configuring ____ automatically sends a plain-text email alert to specified recipients when an opportunity reaches configured amount and probability thresholds.",
     "options": [
       "Big Deal Alert",
       "Approval Process",
@@ -3063,7 +3063,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Case Assignment Rule",
-    "clozeSentence": "A ____ automatically routes a new case to the correct queue or agent based on criteria like priority or product.",
+    "clozeSentence": "Using ____ automatically routes a new case to the correct queue or agent based on criteria like priority or product.",
     "options": [
       "Case Assignment Rule",
       "Case Escalation Rule",
@@ -3087,7 +3087,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Auto-Response Rule",
-    "clozeSentence": "An ____ automatically sends a confirmation email to a customer as soon as their case is created.",
+    "clozeSentence": "Configuring ____ automatically sends a confirmation email to a customer as soon as their case is created.",
     "options": [
       "Auto-Response Rule",
       "Case Assignment Rule",
@@ -3111,7 +3111,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "hard",
     "term": "Entitlement Process",
-    "clozeSentence": "An ____ tracks the specific customer support terms a case is eligible for, such as response times based on a purchased service level.",
+    "clozeSentence": "Configuring ____ tracks the specific customer support terms a case is eligible for, such as response times based on a purchased service level.",
     "options": [
       "Entitlement Process",
       "Milestone",
@@ -3136,7 +3136,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Milestone",
-    "clozeSentence": "A ____ represents a required step in an entitlement process, such as 'First Response', with its own deadline.",
+    "clozeSentence": "Each ____ represents a required step in an entitlement process, such as 'First Response', with its own deadline.",
     "options": [
       "Milestone",
       "Entitlement Process",
@@ -3160,7 +3160,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Service Level Agreement",
-    "clozeSentence": "A ____ defines the response and resolution times a company promises its customers for support cases.",
+    "clozeSentence": "Each ____ defines the response and resolution times a company promises its customers for support cases.",
     "options": [
       "Service Level Agreement",
       "Entitlement Process",
@@ -3208,7 +3208,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Case Comment",
-    "clozeSentence": "A ____ lets an agent add an internal or customer-visible note to a case without changing its status.",
+    "clozeSentence": "Adding ____ lets an agent attach an internal or customer-visible note to a case without changing its status.",
     "options": [
       "Case Comment",
       "Case Team",
@@ -3232,7 +3232,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Support Process",
-    "clozeSentence": "A ____ defines the specific case statuses available for a particular record type, such as a simplified flow for a self-service case type.",
+    "clozeSentence": "Configuring ____ defines the specific case statuses available for a particular record type, such as a simplified flow for a self-service case type.",
     "options": [
       "Support Process",
       "Entitlement Process",
@@ -3328,7 +3328,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Unmanaged Package",
-    "clozeSentence": "Unlike a managed package, an ____ installs components that the org can freely edit afterward, but it cannot be automatically upgraded.",
+    "clozeSentence": "Unlike a managed package, installing ____ adds components that the org can freely edit afterward, though it cannot be automatically upgraded.",
     "options": [
       "Unmanaged Package",
       "Managed Package",
@@ -3412,7 +3412,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Email Template",
-    "clozeSentence": "An ____ lets users send consistently formatted emails with merge fields that automatically pull in record data.",
+    "clozeSentence": "Using ____ lets users send consistently formatted emails with merge fields that automatically pull in record data.",
     "options": [
       "Email Template",
       "Quick Action",
@@ -3487,7 +3487,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Task",
-    "clozeSentence": "A ____ represents a to-do item with a due date, such as 'Follow up with customer', that can be linked to a record.",
+    "clozeSentence": "Each ____ represents a to-do item with a due date, such as 'Follow up with customer', that can be linked to a record.",
     "options": [
       "Task",
       "Event",
@@ -3511,7 +3511,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Event",
-    "clozeSentence": "An ____ represents a scheduled meeting or call with a specific start and end time, linked to a record.",
+    "clozeSentence": "Each ____ represents a scheduled meeting or call with a specific start and end time, linked to a record.",
     "options": [
       "Event",
       "Task",
@@ -4057,7 +4057,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Screen Flow",
-    "clozeSentence": "A ____ collects input from a user through one or more screens before completing an automated process.",
+    "clozeSentence": "Using ____ collects input from a user through one or more screens before completing an automated process.",
     "options": [
       "Screen Flow",
       "Autolaunched Flow",
@@ -4105,7 +4105,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Schedule-Triggered Flow",
-    "clozeSentence": "A ____ runs automatically at a specific date and time, or on a recurring schedule, independent of any record change.",
+    "clozeSentence": "Configuring ____ runs automation automatically at a specific date and time, or on a recurring schedule, independent of any record change.",
     "options": [
       "Schedule-Triggered Flow",
       "Record-Triggered Flow",
@@ -4208,7 +4208,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Get Records Element",
-    "clozeSentence": "A ____ retrieves records from Salesforce that match specified filter criteria for use later in the flow.",
+    "clozeSentence": "Using the ____ retrieves records from Salesforce that match specified filter criteria for use later in the flow.",
     "options": [
       "Get Records Element",
       "Decision Element",
@@ -4304,7 +4304,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Approval Step",
-    "clozeSentence": "An ____ defines a single stage in an approval process, including who the approver is and what criteria apply.",
+    "clozeSentence": "Each ____ defines a single stage in an approval process, including who the approver is and what criteria apply.",
     "options": [
       "Approval Step",
       "Final Approval Action",
@@ -4328,7 +4328,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Final Approval Action",
-    "clozeSentence": "A ____ automatically fires once a record is fully approved, such as updating a field or locking the record.",
+    "clozeSentence": "Configuring ____ automatically runs actions once a record is fully approved, such as updating a field or locking the record.",
     "options": [
       "Final Approval Action",
       "Approval Step",
@@ -4400,7 +4400,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Assignment Element",
-    "clozeSentence": "An ____ sets or changes the value of a variable or record field while a flow is running.",
+    "clozeSentence": "Using the ____ sets or changes the value of a variable or record field while a flow is running.",
     "options": [
       "Assignment Element",
       "Decision Element",
@@ -4448,7 +4448,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Agent Action",
-    "clozeSentence": "An ____ is a specific task an Agentforce agent can perform, such as looking up an order or updating a case.",
+    "clozeSentence": "In Agentforce, each ____ is a specific task an agent can perform, such as looking up an order or updating a case.",
     "options": [
       "Agent Action",
       "Subagent (formerly Topic)",
@@ -4520,7 +4520,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Large Language Model",
-    "clozeSentence": "A ____ is the underlying AI model that interprets natural language and generates an agent's responses.",
+    "clozeSentence": "Behind Agentforce, the ____ is the underlying AI model that interprets natural language and generates an agent's responses.",
     "options": [
       "Large Language Model",
       "Agentforce Builder (formerly Agent Builder)",
@@ -4568,7 +4568,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Utterance",
-    "clozeSentence": "An ____ is an example phrase a customer might type or say, used in tests and evaluations to check whether an agent selects the intended subagent (formerly topic).",
+    "clozeSentence": "Each ____ is an example phrase a customer might type or say, used in tests and evaluations to check whether an agent selects the intended subagent (formerly topic).",
     "options": [
       "Utterance",
       "Instructions",
@@ -4625,7 +4625,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Guardrail",
-    "clozeSentence": "A ____ is an explicit restriction that prevents an agent from taking a certain action or discussing a certain topic.",
+    "clozeSentence": "Configuring ____ sets an explicit restriction that prevents an agent from taking a certain action or discussing a certain topic.",
     "options": [
       "Guardrail",
       "Instructions",
@@ -4871,7 +4871,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Ecosystem Partner",
-    "clozeSentence": "An ____ is a company that builds apps, provides consulting, or otherwise extends the value of the Salesforce Platform.",
+    "clozeSentence": "Each ____ is a company that builds apps, provides consulting, or otherwise extends the value of the Salesforce Platform.",
     "options": [
       "Ecosystem Partner",
       "Implementation Partner",
@@ -4895,7 +4895,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Implementation Partner",
-    "clozeSentence": "An ____ is a consulting company that helps customers configure and roll out Salesforce for their specific business.",
+    "clozeSentence": "Working with this ____ brings in a consulting company that helps customers configure and roll out Salesforce for their specific business.",
     "options": [
       "Implementation Partner",
       "ISV",
@@ -4919,7 +4919,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "ISV",
-    "clozeSentence": "An ____ (Independent Software Vendor) builds and sells its own packaged product on the Salesforce Platform, often via the AgentExchange (formerly AppExchange).",
+    "clozeSentence": "Every ____ (Independent Software Vendor) builds and sells its own packaged product on the Salesforce Platform, often via AgentExchange (formerly AppExchange).",
     "options": [
       "ISV",
       "Implementation Partner",
@@ -4967,7 +4967,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Administrator",
-    "clozeSentence": "An ____ is the person inside an organization who configures, maintains, and supports its Salesforce org day to day.",
+    "clozeSentence": "The ____ is the person inside an organization who configures, maintains, and supports its Salesforce org day to day.",
     "options": [
       "Administrator",
       "Developer",
@@ -4991,7 +4991,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Developer",
-    "clozeSentence": "A ____ writes custom code, such as Apex or Lightning components, to extend Salesforce beyond point-and-click configuration.",
+    "clozeSentence": "The ____ writes custom code, such as Apex or Lightning components, to extend Salesforce beyond point-and-click configuration.",
     "options": [
       "Developer",
       "Administrator",
@@ -5465,7 +5465,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Record Detail Page",
-    "clozeSentence": "A ____ displays the accessible fields, related lists, and activity timeline configured for one specific record.",
+    "clozeSentence": "Opening ____ displays the accessible fields, related lists, and activity timeline configured for one specific record.",
     "options": [
       "Record Detail Page",
       "Object Home",
@@ -5519,7 +5519,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Contact",
-    "clozeSentence": "A ____ represents an individual person, usually linked to an account, such as a specific employee of a customer company.",
+    "clozeSentence": "Each ____ represents an individual person, usually linked to an account, such as a specific employee of a customer company.",
     "options": [
       "Contact",
       "Account",
@@ -5544,7 +5544,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Standard Object",
-    "clozeSentence": "A ____ is an object Salesforce provides by default, such as Account, Contact, or Opportunity.",
+    "clozeSentence": "Each ____ is an object Salesforce provides by default, such as Account, Contact, or Opportunity.",
     "options": [
       "Standard Object",
       "Custom Object",
@@ -5568,7 +5568,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Object Relationship",
-    "clozeSentence": "An ____ connects two objects so that records of one object can reference records of the other, such as Contacts linked to an Account.",
+    "clozeSentence": "Configuring ____ connects two objects so that records of one object can reference records of the other, such as Contacts linked to an Account.",
     "options": [
       "Object Relationship",
       "Field Dependency",
@@ -5640,7 +5640,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Required Field",
-    "clozeSentence": "A ____ must contain a value before a user can save the record, enforced automatically by Salesforce.",
+    "clozeSentence": "Configuring ____ ensures a field must contain a value before a user can save the record, enforced automatically by Salesforce.",
     "options": [
       "Required Field",
       "Read-Only Field",
@@ -5697,7 +5697,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Auto-Number Field",
-    "clozeSentence": "An ____ automatically generates a unique, sequential value for each new record, such as 'CASE-00001'.",
+    "clozeSentence": "Configuring ____ automatically generates a unique, sequential value for each new record, such as 'CASE-00001'.",
     "options": [
       "Auto-Number Field",
       "External ID",

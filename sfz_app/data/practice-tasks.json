@@ -141,27 +141,30 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Data Import Wizard, Duplikatprüfung und Dynamic Dashboard testen",
-    "instructions": "Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit aktiviertem Alert) ein, importiere anschließend eine kleine CSV-Datei mit bewusstem Duplikat über den Data Import Wizard und unterscheide dabei zwischen dem Importprotokoll bei Bulk-Importen und der interaktiven Warnung in der UI. Konfiguriere danach ein Dynamic Dashboard: Wähle in den Dashboard Properties unter View Dashboard As zuerst „The dashboard viewer“ und aktiviere zusätzlich die separate Option zum Umschalten des Viewing-Nutzers, um zwei Datensichten zu testen.",
+    "instructions": "Prüfe vorab unter Setup > Duplicate Rules, ob eine aktive Standard-Contact-Duplicate-Rule mit Action Block den Import-Test überlagert, deaktiviere konkurrierende Regeln gezielt für die Übung und stelle sie am Ende wieder her. Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit Alert) ein und vergleiche Data Import Wizard gegen manuelle UI-Anlage. Konfiguriere danach ein Dynamic Dashboard (benötigte Berechtigung: ‚Manage Dynamic Dashboards‘; zum Wechseln der Benutzersicht: ‚View My Team’s Dashboards‘ oder ‚View All Data‘): Wähle unter View Dashboard As zuerst ‚The dashboard viewer‘ und aktiviere die Umschalt-Option separat.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (000391118 und analytics.dashboards_dynamic_setting_up.htm) zu Data Import und Dynamic Dashboards, geprüft am 2026-12-23",
     "topicKey": "import-duplicates-and-dynamic-dashboard",
     "steps": [
-      "Aktiviere auf Contact eine Matching Rule sowie eine Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
+      "Vorprüfung: Öffne Setup > Duplicate Rules für Contact; falls eine aktive Standard-Duplicate-Rule (z. B. mit Block) den Test überlagert, notiere ihren Namen und deaktiviere sie vorübergehend.",
+      "Aktiviere auf Contact eine Matching Rule sowie eine eigene Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
       "Lege einen ersten Kontakt manuell an, teste die interaktive Duplikatwarnung bei manueller Anlage und importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard.",
-      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs / Import-Status-E-Mail und vergleiche, was beim Import gemeldet wurde gegenüber der interaktiven UI-Warnung.",
-      "Erstelle ein Dashboard mit einer Contact- oder Opportunity-Komponente, öffne die Dashboard Properties und wähle unter View Dashboard As zuerst „The dashboard viewer“.",
-      "Aktiviere anschließend separat die Checkbox „Let dashboard viewers choose whom they view the dashboard as“ (sofern deine Edition Dynamic Dashboards unterstützt), speichere und schalte über Change zwischen zwei verschiedenen Testusern um."
+      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs / Import-Status-E-Mail und vergleiche den Importbericht mit der interaktiven UI-Warnung.",
+      "Stelle zum Abschluss des Duplikat-Tests unter Setup > Duplicate Rules den ursprünglichen Aktivierungsstatus der vorübergehend deaktivierten Standard-Contact-Duplicate-Rule wieder her.",
+      "Prüfe, ob dein Admin-Profil/Permission Set ‚Manage Dynamic Dashboards‘ (sowie ‚View My Team’s Dashboards‘ oder ‚View All Data‘ für den Viewer-Wechsel) besitzt, erstelle ein Dashboard und wähle in den Dashboard Properties unter View Dashboard As zuerst ‚The dashboard viewer‘.",
+      "Aktiviere anschließend separat die Checkbox ‚Let dashboard viewers choose whom they view the dashboard as‘ (sofern deine Edition Dynamic Dashboards unterstützt), speichere und schalte über Change zwischen zwei verschiedenen Testusern um."
     ],
     "verificationCriteria": [
-      "Du hast sowohl die interaktive Duplikatwarnung als auch das Ergebnisprotokoll des Data Import Wizard separat geprüft.",
-      "Im Dynamic Dashboard lässt sich die Datensicht zwischen zwei Benutzern umschalten (sofern die Edition Dynamic Dashboards unterstützt).",
+      "Du hast sowohl die interaktive Duplikatwarnung als auch das Ergebnisprotokoll des Data Import Wizard separat geprüft und etwaig deaktivierte Standard-Duplicate-Rules wiederhergestellt.",
+      "Dein Profil/Permission Set besitzt ‚Manage Dynamic Dashboards‘ und das Dynamic Dashboard lässt sich zwischen zwei Benutzern umschalten (sofern die Edition Dynamic Dashboards unterstützt).",
       "Unterschiedliche Sichtbarkeiten zeigen nachvollziehbar unterschiedliche Kennzahlen oder den erwarteten Rollenumfang."
     ],
-    "hint": "Hinweis zu Editionen: Dynamic Dashboards stehen ab Enterprise/Unlimited/Developer zur Verfügung. Achte beim Duplikat-Test darauf, dass ein CSV-Import keine interaktive Alert-Box öffnet, sondern über Bulk-Protokolle oder Block-/Report-Verhalten ausgewertet wird.",
+    "hint": "Hinweis zu Editionen & Berechtigungen: Dynamic Dashboards stehen ab Enterprise/Unlimited/Developer zur Verfügung und erfordern ‚Manage Dynamic Dashboards‘ (Viewer benötigen zum Umschalten ‚View My Team’s Dashboards‘ oder ‚View All Data‘). CSV-Importe öffnen keine interaktive Alert-Box, sondern zeigen Ergebnisse in den Import-Logs; konkurrierende Standard-Duplicate-Rules auf Contact vorab prüfen und nach dem Test wieder aktivieren.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000391118&language=en_US&type=1",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_view_as.htm&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5"
@@ -498,22 +501,22 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Duplikatwarnung mit Action Allow und Alert auf Contact testen",
-    "instructions": "Prüfe vor dem Anlegen zuerst unter Setup > Duplicate Rules, ob in deinem Playground bereits eine aktive Standard- oder Test-Duplicate-Rule für Contact mit Aktion Block greift (und deaktiviere sie ggf. für die Übung), damit keine fremde Regel das Testergebnis überlagert. Konfiguriere anschließend auf Contact eine Matching Rule auf Name und E-Mail sowie eine eigene Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert, lege einen zweiten Kontakt mit denselben Daten an und bestätige, dass die Warnung erscheint und das Speichern trotzdem klappt.",
+    "instructions": "Prüfe vor dem Anlegen zuerst unter Setup > Duplicate Rules, ob in deinem Playground bereits eine aktive Standard- oder Test-Duplicate-Rule für Contact greift, deaktiviere konkurrierende Regeln gezielt für diese Übung und stelle ihren ursprünglichen Status am Ende wieder her. Konfiguriere anschließend auf Contact eine Matching Rule auf Name und E-Mail sowie eine eigene Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert, lege einen zweiten Kontakt mit denselben Daten an und bestätige Warnung und Speichern.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 25,
     "source": "Salesforce Help (sales.duplicate_rules_create.htm) zu Create or Edit Duplicate Rules, geprüft am 2026-12-23",
     "topicKey": "duplicate-and-matching-rules",
     "steps": [
-      "Vorprüfung: Öffne Setup > Duplicate Rules, filtere auf Contact und prüfe, ob bereits eine aktive Standard- oder Testregel (insbesondere mit Block) eingeschaltet ist; deaktiviere konkurrierende Testregeln vorübergehend.",
+      "Vorprüfung: Öffne Setup > Duplicate Rules, filtere auf Contact und prüfe, ob bereits eine aktive Standard- oder Testregel eingeschaltet ist; notiere ihren Namen und deaktiviere konkurrierende Regeln vorübergehend.",
       "Prüfe oder erstelle unter Setup > Matching Rules eine aktive Matching Rule für Contact (z. B. Abgleich über First Name, Last Name und Email).",
       "Erstelle unter Setup > Duplicate Rules deine Duplicate Rule für Contact, wähle unter Action on Create den Wert Allow und aktiviere die Checkbox Alert (sowie optional Report).",
       "Verknüpfe deine Matching Rule im Abschnitt Matching Rules, speichere und aktiviere die Duplicate Rule.",
-      "Lege nacheinander zwei Test-Kontakte mit demselben Namen und derselben E-Mail an, prüfe das Duplikat-Banner und speichere den zweiten Kontakt trotz Warnung."
+      "Lege nacheinander zwei Test-Kontakte mit demselben Namen und derselben E-Mail an, prüfe das Duplikat-Banner, speichere den zweiten Kontakt trotz Warnung und stelle anschließend den vorherigen Aktivierungsstatus der Standard-Contact-Duplicate-Rule wieder her."
     ],
     "verificationCriteria": [
-      "Die Duplicate Rule ist aktiv und steht auf Action = Allow mit aktivem Alert.",
-      "Beim Anlegen des zweiten Kontakts zeigt Salesforce das Duplikat-Banner an.",
-      "Nach Bestätigung lässt sich der zweite Kontakt trotz Warnung speichern."
+      "Die eigene Duplicate Rule steht während des Tests auf Action = Allow mit aktivem Alert.",
+      "Beim Anlegen des zweiten Kontakts erscheint das Duplikat-Banner und der Kontakt lässt sich trotz Warnung speichern.",
+      "Nach Abschluss des Tests ist eine vorübergehend deaktivierte Standard-Duplicate-Rule auf Contact wieder in ihrem Ausgangszustand."
     ],
     "hint": "Wenn bereits eine Standard-Contact-Duplicate-Rule mit Block aktiv ist, greift diese je nach Reihenfolge vor deiner neuen Regel. Prüfe daher Setup > Duplicate Rules vorab und halte für diesen Test nur deine Allow+Alert-Regel aktiv.",
     "evidence": {

@@ -538,14 +538,20 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Action",
-    "definition": "An Agentforce capability executing a defined task via Flow or Apex.",
+    "definition": "An Agentforce task backed by a flow, prompt template, Apex, or standard tool.",
     "distractorDefinitions": [
-      "An Agentforce subagent grouping related rules around one agent job.",
-      "A workspace used to author and test structured generative prompt text.",
-      "The security profile assigned to control an agent's running account."
+      "An Agentforce subagent grouping related rules around one clear user task.",
+      "A dedicated workspace studio used to author, ground, and test reusable prompts.",
+      "The security profile assigned to govern an autonomous AI agent's permissions."
     ],
-    "germanExplanation": "In Agentforce eine konkrete Aufgabe, die der Agent ausführen kann, z. B. eine Bestellung nachschlagen oder einen Case anlegen, meist verbunden mit einem Flow oder Apex.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "In Agentforce eine konkrete Aufgabe, die der Agent ausführen kann – als Standard-Action oder als benutzerdefinierte Action auf Basis von Flow, Prompt Template, Apex oder API.",
+    "source": "Eigene Formulierung; Salesforce Help: Standard Agent Action Reference (ai.copilot_actions_ref.htm)",
+    "topicKey": "agent-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.copilot_actions_ref.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions with Foundations or Agentforce/Einstein 1",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-011",
@@ -753,14 +759,14 @@
     "cefr": "B2",
     "format": "definition-matching",
     "difficulty": "medium",
-    "term": "Quick Action",
-    "definition": "An object-page button letting users create, log, or update records in place.",
+    "term": "Object-Specific Quick Action",
+    "definition": "An object-specific button on a record page to create or update related records.",
     "distractorDefinitions": [
-      "An app-wide button unconnected to a record page for creating records anywhere.",
+      "A global menu action unconnected to a record page for creating unlinked records.",
       "A condensed highlight strip displaying key fields atop record headers and mobile.",
       "The full field, button, and related-list blueprint for a record detail view."
     ],
-    "germanExplanation": "Ein auf einem Page Layout konfigurierbarer Button, mit dem ein Nutzer schnell einen Datensatz anlegen oder aktualisieren kann, ohne die Seite zu verlassen.",
+    "germanExplanation": "Eine auf dem Page Layout eines Objekts konfigurierbare Aktion (Object-Specific Quick Action), mit der Nutzer direkt auf der Datensatzseite verknüpfte Datensätze anlegen oder aktualisieren – anders als eine Global Quick Action ohne Objektbezug.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
@@ -807,7 +813,7 @@
     "term": "Business Process",
     "definition": "A curated set of stage or status picklist values tied to record types.",
     "distractorDefinitions": [
-      "A case-specific value list filtering Case Status options for record types.",
+      "An automated review workflow routing records to managers for sign-off.",
       "A visual stage bar guiding reps through fields and coaching per stage.",
       "A drag-and-drop canvas displaying object models and field relationships."
     ],
@@ -964,14 +970,20 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Auto-Response Rule",
-    "definition": "A rule sending a templated email reply when web-form cases or leads arrive.",
+    "definition": "A rule sending templated email replies to incoming lead or case requests.",
     "distractorDefinitions": [
-      "A rule checking incoming case fields to assign records to a rep or queue.",
+      "A rule checking incoming case fields to route cases to a rep or queue.",
       "A time-based rule evaluating open case age to reassign overdue support tickets.",
       "A reusable help guide stored in Knowledge for agents or customers searching."
     ],
-    "germanExplanation": "Sendet automatisch eine vorlagenbasierte E-Mail-Antwort, sobald ein Kunde über einen bestimmten Kanal, z. B. ein Webformular, einen Case oder Lead einreicht.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Sendet automatisch eine vorlagenbasierte E-Mail-Antwort auf eingehende Leads (Web-to-Lead) oder Cases (z. B. über Web-to-Case, Email-to-Case oder Self-Service-/Kundenportale) anhand der Datensatzattribute.",
+    "source": "Eigene Formulierung; Salesforce Help: Set Up Auto-Response Rules (service.creating_auto-response_rules.htm)",
+    "topicKey": "auto-response-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-043",
@@ -1015,11 +1027,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Queue",
-    "definition": "A holding queue acting as temporary Owner of unassigned records until someone takes ownership.",
+    "definition": "A shared holding pool acting as temporary Owner of unassigned records until claimed.",
     "distractorDefinitions": [
-      "A reusable named group of users, roles, or nested groups acting as a record sharing target.",
-      "A predefined role-based group of users or contacts collaborating on one individual Case.",
-      "An automation rule evaluating incoming case fields to route matching records to an owner."
+      "A reusable named collection of users, roles, or subgroups acting as a sharing target.",
+      "A predefined role-based group of users or contacts collaborating together on one Case.",
+      "An automation rule inspecting new case fields to route records to an owner."
     ],
     "germanExplanation": "Eine gemeinsame Warteschlange, die selbst als aktueller Datensatzinhaber (Owner) von Cases, Leads oder weiteren unterstützten Objekten eingetragen ist, bis ein Mitglied der Queue oder eine übergeordnete Rolle die persönliche Zuweisung übernimmt.",
     "source": "Salesforce Help (service.queues_overview.htm) zu Set Up Queues, geprüft am 2026-12-23",
@@ -1106,7 +1118,7 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Data Export",
-    "definition": "A Setup tool building weekly, monthly, or manual ZIP CSV backups in Salesforce for manual admin download.",
+    "definition": "A native Setup service generating weekly, monthly, or on-demand ZIP backup archives for admin download.",
     "distractorDefinitions": [
       "A client tool executing high-volume CSV bulk inserts, updates, exports, and deletes beyond UI limits.",
       "An automated retention strategy moving infrequently accessed historical records out of active org storage.",
@@ -1214,7 +1226,7 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Scheduled Refresh",
-    "definition": "A Classic dashboard refresh schedule, replaced in Lightning Experience by Dashboard Subscriptions.",
+    "definition": "A Classic automation option updating dashboard metrics periodically, replaced by Subscriptions.",
     "distractorDefinitions": [
       "An automated schedule emailing updated report snapshots to subscribed users on recurring mornings.",
       "A dashboard mode showing data based on each individual logged-in viewer's own record access.",
@@ -1258,11 +1270,11 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Default Automation User",
-    "definition": "The Process Automation Settings fallback user (Default Workflow User) for delayed actions if the starter is inactive.",
+    "definition": "The Process Automation Settings fallback account running delayed actions if the starter is inactive.",
     "distractorDefinitions": [
-      "The fixed dashboard user whose own sharing permissions govern which metrics every static dashboard viewer sees.",
-      "A mandatory user template bundling baseline object, field, app, and administrative permissions for assigned users.",
-      "A multi-step governance workflow routing submitted records to designated approvers before status changes finish."
+      "The fixed dashboard account whose own sharing permissions decide which metrics static viewers see.",
+      "A mandatory profile template bundling baseline object, field, app, and administrative permissions for users.",
+      "A multi-step governance workflow routing submitted records to designated approvers before changes finish."
     ],
     "germanExplanation": "Der in den Process Automation Settings hinterlegte Ausweichbenutzer (Default Workflow User). Wird die ursprünglich auslösende Person vor dem Start eines Scheduled Path oder einer zeitgesteuerten Aktion inaktiv, übernimmt dieser Benutzer als Ausführungsbenutzer – unabhängig vom Systemkontext für Datenzugriffe.",
     "source": "Salesforce Help (platform.flow_concepts_trigger_scheduled_path.htm) zu Flow Scheduled Paths und Default Workflow User, geprüft am 2026-12-23",
@@ -1335,7 +1347,7 @@
     "definition": "A Flow running on a fixed date, time, and frequency without record edits.",
     "distractorDefinitions": [
       "A background Flow launching whenever records are created, saved, or deleted.",
-      "A headless Flow invoked directly by Apex, schedules, or another Flow call.",
+      "A headless Flow invoked directly from Apex code or another running Flow.",
       "An interactive Flow rendering screens to collect guided input from users."
     ],
     "germanExplanation": "Ein Flow, der automatisch zu einem festgelegten Datum, Zeitpunkt und in einer definierten Häufigkeit läuft, unabhängig von einer Datensatzänderung.",
@@ -1474,7 +1486,7 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "CRM",
-    "definition": "Customer Relationship Management software for organizing customer dealings.",
+    "definition": "Business software built to organize customer relationships and dealings.",
     "distractorDefinitions": [
       "Salesforce's unified product vision connecting data across departments.",
       "A cloud delivery model providing online software via recurring subscription.",
@@ -1525,7 +1537,7 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "SaaS",
-    "definition": "Software as a Service delivered via internet subscription without local setup.",
+    "definition": "A cloud delivery model providing subscription apps online without local setup.",
     "distractorDefinitions": [
       "The broader internet delivery of raw servers, storage, and platform infrastructure.",
       "An architecture where multiple orgs share infrastructure with isolated data.",
@@ -1712,13 +1724,13 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "List View",
-    "definition": "A filterable record table for one object showing matching rows inline.",
+    "definition": "A filtered object view showing matching records as a table or Kanban board.",
     "distractorDefinitions": [
-      "A column board showing cards users drag across workflow stages.",
-      "A detail-page block displaying records linked to a parent record.",
-      "A cross-object summary querying records into grouped charts or rows."
+      "A header search bar finding accessible records across multiple objects.",
+      "A detail-page section displaying child records linked to a parent record.",
+      "A cross-object query grouping matching records into grouped summary totals."
     ],
-    "germanExplanation": "Eine gefilterte, oft gespeicherte Liste von Datensätzen eines einzelnen Objekts, z. B. 'My Open Opportunities', dargestellt als Tabellenzeilen.",
+    "germanExplanation": "Eine gefilterte, oft gespeicherte Ansicht der Datensätze eines einzelnen Objekts (z. B. 'My Open Opportunities'), darstellbar als Tabelle oder Kanban-Board.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
@@ -1865,13 +1877,13 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report",
-    "definition": "A filtered query displaying matching records as a table for dashboards.",
+    "definition": "A filtered query displaying matching records as structured rows and groups.",
     "distractorDefinitions": [
-      "A visual overview combining charts, gauges, and tables from source reports.",
-      "A single-object table showing filtered records directly on tabs.",
-      "The structural style deciding how rows and columns get grouped."
+      "A visual overview combining charts, gauges, and tables from source data.",
+      "A single-object view showing filtered records directly on object tabs.",
+      "The layout option deciding whether rows appear flat, grouped, or matrixed."
     ],
-    "germanExplanation": "Eine Darstellung von Datensätzen, die bestimmte Kriterien erfüllen, angeordnet in Zeilen und Spalten, als Datenquelle für Dashboards genutzt.",
+    "germanExplanation": "Eine gefilterte Abfrage von Datensätzen, dargestellt in strukturierten Zeilen, Spalten und Gruppierungen – eigenständig nutzbar oder als Datenquelle für Dashboards.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {

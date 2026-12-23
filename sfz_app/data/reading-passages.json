@@ -464,7 +464,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers runs a webinar campaign that generates leads each month. After conversion, the marketing team wants Salesforce to surface which Opportunities are associated with or influenced by that campaign via Opportunity Contact Roles or Primary Campaign Source in standard reporting.",
+    "scenario": "Universal Containers runs a monthly webinar campaign that generates leads later converted into Opportunities. The marketing team wants the standard 'Campaigns with Influenced Opportunities' report to show which Opportunities were influenced by that campaign.",
     "questions": [
       {
         "id": "read-adm-009-q1",
@@ -501,12 +501,12 @@
       }
     ],
     "signalWordAnalysis": [
-      "'associated with or influenced by that campaign' verweist auf Campaign Influence über Contact Roles oder Primary Campaign Source."
+      "'standard Campaigns with Influenced Opportunities report' + 'influenced by that campaign' fragt nach den Konfigurationswegen für Campaign Influence im Standardbericht."
     ],
-    "germanExplanation": "Der Standardbericht „Campaigns with Influenced Opportunities“ ordnet Kampagnen über Opportunity Contact Roles (mit verknüpften Campaign Members) oder über das Feld Primary Campaign Source den Opportunities zu. Eine exakte Zählung, welche konvertierten Leads später zu Closed Won wurden, bildet Primary Campaign Source allein nicht ab.",
+    "germanExplanation": "Voraussetzung für den Standardbericht ‚Campaigns with Influenced Opportunities‘ ist aktiviertes Campaign Influence: Opportunities werden einer Kampagne zugeordnet, wenn verknüpfte Contacts über Opportunity Contact Roles (als passende Campaign Members) beteiligt sind oder das Feld Primary Campaign Source gepflegt ist. Beachte: Primary Campaign Source allein zählt nicht exakt alle zu Closed Won konvertierten Leads.",
     "source": "Eigene Formulierung; Salesforce Help: Overview of the 'Campaigns with Influenced Opportunities' Report (000382825)",
     "topicKey": "campaign-members-and-conversion",
-    "scenarioDe": "Universal Containers führt monatlich eine Webinar-Kampagne durch, die Leads generiert. Nach der Konvertierung möchte das Marketingteam in Salesforce auswerten können, welche Opportunities über Opportunity Contact Roles oder Primary Campaign Source mit der Kampagne verknüpft bzw. von ihr beeinflusst wurden.",
+    "scenarioDe": "Universal Containers führt eine monatliche Webinar-Kampagne durch, deren Leads später in Opportunities konvertiert werden. Das Marketingteam möchte im Standardbericht ‚Campaigns with Influenced Opportunities‘ sehen, welche Opportunities durch diese Kampagne beeinflusst wurden.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000382825&language=en_US&type=1",
       "edition": "Lightning Experience & Salesforce Classic, Agentforce Sales (formerly Sales Cloud) / Campaign Influence",
@@ -1814,7 +1814,7 @@
     "format": "scenario-reading",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Sharing settings at Universal Containers give the HR and Operations teams read/write access to all records of a custom object 'Employee_Review__c'. Legal now requires that confidential executive reviews on this custom object be hidden from everyone except the review owner and HR leadership.",
+    "scenario": "Sharing settings at Universal Containers give HR coordinators read/write access to all records of a custom object 'Employee_Review__c'. Compliance now requires that regional HR coordinators only see review records matching their own assigned Region, without lowering Org-Wide Defaults or rebuilding existing sharing rules.",
     "questions": [
       {
         "id": "read-adm-024-q1",
@@ -1831,7 +1831,7 @@
             "id": "a",
             "text": "A Restriction Rule on the custom object filtering visibility to authorized users.",
             "correct": true,
-            "explanation": "Restriction Rules unterstützen u. a. Custom Objects (jedoch keine Opportunities) und schränken die durch OWD und Sharing Rules gewährte Sichtbarkeit gezielt weiter ein."
+            "explanation": "Restriction Rules unterstützen u. a. Custom Objects und filtern bereits freigegebene Sichtbarkeit über ein einzelnes Record-Criteria-Kriterium (kein ODER nötig) gezielt herunter."
           },
           {
             "id": "c",
@@ -1851,12 +1851,12 @@
       }
     ],
     "signalWordAnalysis": [
-      "'custom object' + 'hidden from everyone except ...' passt zu Restriction Rules (die Opportunities nicht unterstützen, wohl aber Custom Objects, Contracts, Tasks, Events, Quotes)."
+      "'custom object' + 'only see review records matching their own assigned Region' bildet genau ein einzelnes Record-Criteria-Filterkriterium für eine Restriction Rule ab."
     ],
-    "germanExplanation": "Restriction Rules filtern bestehende Zugriffe aus OWD und Sharing Rules zusätzlich herunter. Sie stehen für Custom Objects, External Objects, Quotes, Contracts, Events, Tasks, Time Sheets und Time Sheet Entries zur Verfügung – jedoch nicht für Opportunities.",
+    "germanExplanation": "Restriction Rules filtern bestehende Zugriffe aus OWD und Sharing Rules zusätzlich über ein gezieltes Kriterium herunter (hier etwa Region auf dem Record gleich Region des Benutzers). Eine ODER-Verknüpfung verschiedener Bedingungen beherrscht eine Restriction Rule nicht; sie steht für Custom Objects, External Objects, Quotes, Contracts, Events, Tasks, Time Sheets und Time Sheet Entries zur Verfügung (nicht für Opportunities).",
     "source": "Eigene Formulierung; Salesforce Help: Restriction Rules (platform.security_restriction_rule.htm)",
     "topicKey": "restriction-rules",
-    "scenarioDe": "Die Freigabeeinstellungen bei Universal Containers geben HR und Operations Lese- und Schreibzugriff auf alle Datensätze des benutzerdefinierten Objekts ‚Employee_Review__c‘. Legal verlangt nun, dass vertrauliche Führungsbewertungen auf diesem Custom Object für alle außer dem Eigentümer und der HR-Leitung verborgen bleiben.",
+    "scenarioDe": "Die Freigabeeinstellungen bei Universal Containers geben HR-Koordinatoren Lese- und Schreibzugriff auf alle Datensätze des benutzerdefinierten Objekts ‚Employee_Review__c‘. Compliance verlangt nun, dass regionale HR-Koordinatoren nur noch Bewertungen sehen, deren Region mit ihrer eigenen zugewiesenen Region übereinstimmt – ohne die Org-Wide Defaults abzusenken oder bestehende Sharing Rules umzubauen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
@@ -3775,11 +3775,11 @@
       "'automatically receives seasonal releases' vs 'not immediately active' verweist auf Funktionen mit nötigem Admin-Setup laut Release Notes."
     ],
     "germanExplanation": "Auf der Multi-Tenant-Plattform erhält jede Org automatisch drei saisonale Releases pro Jahr (Spring, Summer, Winter). Ob eine Neuerung direkt greift oder zunächst Einrichtung durch den Administrator verlangt, dokumentieren die Release Notes unter „How and When Do Features Become Available?“.",
-    "source": "Eigene Formulierung; Salesforce Help Release Notes (release=252) & Trailhead (sf_releases_start)",
+    "source": "Eigene Formulierung; Salesforce Help: How and When Do Features Become Available? (release-notes.rn_feature_impact.htm) & Trailhead (sf_releases_start)",
     "topicKey": "releases-and-editions",
     "scenarioDe": "Universal Containers nutzt die Multi-Tenant-Cloud-Plattform von Salesforce und erhält dreimal im Jahr automatisch saisonale Releases (Spring, Summer und Winter). Direkt nach dem Livegang bemerken Endanwender jedoch, dass eine neu dokumentierte Funktion für sie nicht sofort aktiv ist.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_feature_impact.htm&language=en_US&release=252&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_feature_impact.htm&language=en_US&type=5",
       "furtherUrls": [
         "https://trailhead.salesforce.com/content/learn/modules/sf_releases/sf_releases_start"
       ],
@@ -4681,7 +4681,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants to ensure that support agents entering new Cases through the standard Case Page Layout in the Salesforce UI always select a 'Case Origin' (such as Phone or Email) before saving, without adding complex formula logic.",
+    "scenario": "Universal Containers wants to ensure that support agents entering new Cases through the standard Case Page Layout in the Salesforce UI always populate an optional custom picklist 'Support Category' (Support_Category__c) before saving, without building formula validation logic.",
     "questions": [
       {
         "id": "read-fnd-031-q1",
@@ -4690,40 +4690,40 @@
         "options": [
           {
             "id": "b",
-            "text": "Remove the Case Origin field from the Case Page Layout",
+            "text": "Remove Support Category from the Case Page Layout entirely",
             "correct": false,
             "explanation": "Würde das Feld für Agenten unsichtbar machen, statt eine Eingabe zu erzwingen."
           },
           {
             "id": "a",
-            "text": "Mark Case Origin as Required on the Case Page Layout",
+            "text": "Mark Support Category as Required on the Case Page Layout",
             "correct": true,
-            "explanation": "Als Standardfeld lässt sich Case Origin auf dem Page Layout als ‚Required‘ markieren, sodass Agenten in der Oberfläche einen Wert wählen müssen. (Soll eine Pflicht auch für API und Importe gelten, ist zusätzlich eine Validation Rule nötig.)"
+            "explanation": "Auf dem Page Layout lässt sich ein benutzerdefiniertes Feld über das Schraubenschlüssel-Symbol als ‚Required‘ markieren, sodass Agenten in der Oberfläche einen Wert wählen müssen. (Soll die Pflicht auch für API und Importe gelten, wäre Feldebene oder eine Validation Rule nötig.)"
           },
           {
             "id": "c",
-            "text": "Configure the Case Origin field as read-only for agents",
+            "text": "Configure Support Category as read-only on the Case Layout",
             "correct": false,
             "explanation": "Ein reines Nur-Lese-Feld verhindert jede Eingabe, auch die geforderte."
           },
           {
             "id": "d",
-            "text": "Switch the Case Origin field type to a long text area",
+            "text": "Switch Support Category from picklist to a long text area",
             "correct": false,
             "explanation": "Der Feldtyp allein erzwingt keine Pflichteingabe."
           }
         ],
         "difficulty": "easy",
-        "questionTextDe": "Was sollte der Administrator auf dem Case Page Layout einstellen, um dies für Agenten in der Oberfläche zu erzwingen?"
+        "questionTextDe": "Was sollte der Administrator auf dem Case Page Layout einstellen, um dieses benutzerdefinierte Feld für Agenten in der Oberfläche verpflichtend zu machen?"
       }
     ],
     "signalWordAnalysis": [
       "'through the standard Case Page Layout in the Salesforce UI' und 'without adding complex formula logic' verweisen auf die Layout-Pflicht; für alle Speicherwege (inkl. API/Import) wäre eine Validation Rule nötig."
     ],
-    "germanExplanation": "Auf dem Page Layout markierst du Standardfelder wie Case Origin einfach als ‚Required‘, um Agenten in der Oberfläche zur Eingabe zu verpflichten. Soll die Regel jedoch unabhängig von der Oberfläche bei jedem Speicherweg (inkl. API und Importen) greifen, brauchst du eine Validation Rule.",
+    "germanExplanation": "Auf dem Page Layout markierst du ein benutzerdefiniertes Feld wie ‚Support Category‘ als ‚Required‘, um Nutzer auf genau diesem Layout in der Oberfläche zur Eingabe zu verpflichten. Soll die Pflicht unabhängig vom Layout auf jedem Speicherweg (inkl. API und Importen) gelten, brauchst du die Feldebene (Field-Level Requirement) oder eine Validation Rule.",
     "source": "Eigene Formulierung; Salesforce Help: How to Make a Custom Field Required in Salesforce (000384974)",
     "topicKey": "required-fields-and-layouts",
-    "scenarioDe": "Universal Containers möchte sicherstellen, dass Support-Mitarbeiter beim Anlegen neuer Cases über das Standard-Case-Page-Layout in der Salesforce-Oberfläche immer eine ‚Case Origin‘ (z. B. Phone oder Email) auswählen, bevor sie speichern können – ohne komplexe Formellogik.",
+    "scenarioDe": "Universal Containers möchte sicherstellen, dass Support-Mitarbeiter beim Anlegen neuer Cases über das Standard-Case-Page-Layout in der Salesforce-Oberfläche immer die bisher optionale benutzerdefinierte Auswahlliste ‚Support Category‘ (Support_Category__c) ausfüllen, bevor sie speichern können – ohne Formellogik in einer Validation Rule.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000384974&language=en_US&type=1",
       "edition": "Lightning Experience & Salesforce Classic; Page Layouts & Validation Rules",

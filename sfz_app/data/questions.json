@@ -5234,8 +5234,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manager wants a single report that shows both Case data and Opportunity data side by side in separate blocks, using two different report types that share Account as a common related object. What report format allows this?",
-    "questionTextDe": "Ein Manager möchte einen einzelnen Bericht, der Case-Daten und Opportunity-Daten nebeneinander in separaten Blöcken zeigt – mit zwei verschiedenen Berichtstypen, die Account als gemeinsames Bezugsobjekt teilen. Welches Berichtsformat erlaubt dies?",
+    "questionText": "A sales operations analyst wants a single report showing Hot Accounts in one block and Open Cases in an adjacent block side by side, grouped across blocks by Account Name using the Accounts and Cases report types. What report format allows this?",
+    "questionTextDe": "Ein Sales-Operations-Analyst möchte einen einzelnen Bericht, der ‚Hot Accounts‘ in einem Block und ‚Open Cases‘ direkt daneben in einem zweiten Block anzeigt – blockübergreifend gruppiert nach Account Name aus den Berichtstypen Accounts und Cases. Welches Berichtsformat ermöglicht das?",
     "type": "single-choice",
     "options": [
       {
@@ -5264,13 +5264,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'two different report types that share Account as a common related object' ist die Voraussetzung für einen Joined Report."
+      "'in one block and Open Cases in an adjacent block side by side' + 'grouped across blocks by Account Name' beschreibt das klassische Joined-Report-Szenario ('Hot Accounts with Open Cases')."
     ],
-    "germanExplanation": "Joined Reports kombinieren mehrere Report-Typen als separate Blöcke in einem Bericht, vorausgesetzt die Report-Typen haben eine Beziehung zu demselben gemeinsamen Objekt (hier Account; völlig unverbundene Report-Typen funktionieren nicht).",
-    "source": "Eigene Formulierung; Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
+    "germanExplanation": "Joined Reports verbinden bis zu fünf Blöcke aus Standard- oder Custom-Berichtstypen (hier Accounts und Cases, gemeinsam verknüpft über Account) nebeneinander auf einer Seite und lassen sich über gemeinsame Felder wie Account Name gruppieren.",
+    "source": "Eigene Formulierung; Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm) & Trailhead: Joined Reports Quick Look (create-a-joined-report)",
     "topicKey": "joined-reports",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/joined-reports-quick-look/create-a-joined-report"
+      ],
       "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
       "checkedAt": "2026-12-23"
     }
