@@ -8,6 +8,7 @@ import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, forma
 
 import { DAILY_DRAFT, readDailyDraft, writeDraft } from "../sessionDrafts.js";
 import { restartTour } from "../tourSteps.js";
+import { readAutoBackupStatus, writeBackupNow } from "../autoBackup.js";
 import { backupReminderDue, readLastExport, requestPersistentStorage } from "../backupReminder.js";
 
 export async function render(container, ctx) {
@@ -53,7 +54,10 @@ export async function render(container, ctx) {
   }
 
   if (!coldStart) requestPersistentStorage();
-  if (backupReminderDue(state.activity, readLastExport())) {
+  const autoBackup = readAutoBackupStatus();
+  if (autoBackup && autoBackup.state !== "ok") {
+    container.appendChild(renderBackupPaused(autoBackup));
+  } else if (backupReminderDue(state.activity, readLastExport())) {
     container.appendChild(renderBackupReminder(ctx));
   }
 
@@ -75,6 +79,36 @@ function renderBackupReminder(ctx) {
       on: { click: () => ctx.navigate("#/settings") }
     })
   ]);
+}
+
+/** Der Browser kann die Ordner-Erlaubnis nach einem Neustart zurücknehmen. Ein Klick erneuert sie. */
+function renderBackupPaused({ state: reason }) {
+  const reasonText = {
+    permission: "Automatische Sicherung ist angehalten: Der Browser braucht wieder deine Erlaubnis für den Ordner.",
+    error: "Automatische Sicherung ist angehalten: Die letzte Sicherung konnte nicht geschrieben werden. Prüfe, ob der Ordner noch vorhanden ist."
+  };
+  const text = el("p", { text: reasonText[reason], attrs: { role: "status" } });
+  const card = el("section", { class: "card", attrs: { "aria-label": "Sicherung" } }, [
+    text,
+    el("button", {
+      class: "secondary-btn",
+      text: "Sicherung fortsetzen",
+      attrs: { type: "button" },
+      on: {
+        click: async (event) => {
+          const button = event.currentTarget;
+          const status = await writeBackupNow({ ask: true });
+          if (status?.state === "ok") {
+            text.textContent = "Dein Lernstand ist wieder gesichert.";
+            button.remove();
+          } else {
+            text.textContent = status ? reasonText[status.state] : "Der Ordner ist nicht mehr gemerkt. Wähle ihn in den Einstellungen neu aus.";
+          }
+        }
+      }
+    })
+  ]);
+  return card;
 }
 
 // ---------- Tagesfokus ----------

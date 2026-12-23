@@ -3,6 +3,7 @@
 import { state, allLearnableContent, pathCertifications, refreshLearningData } from "../state.js";
 import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
 import { buildQueue } from "../dailyQueue.js";
+import { writeBackupNow } from "../autoBackup.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE, setMarkLabel } from "../utils.js";
@@ -191,6 +192,7 @@ export async function render(container, ctx) {
         return;
       }
       checkpoint = null;
+      if (cumulative.total) writeBackupNow();
       renderSummary(container, cumulative, ctx);
     };
 
@@ -295,6 +297,7 @@ export async function render(container, ctx) {
     const canClear = !readDraft(DAILY_DRAFT) || readDraft(DAILY_DRAFT)?.ownerId === ownerId;
     checkpoint = null;
     if (canClear) writeDraft(DAILY_DRAFT, null);
+    writeBackupNow();
     previousDayBanner?.remove();
     draftStatus.textContent = "";
     const nextQueue = buildQueue();

@@ -16,23 +16,37 @@ const EXPORT_VERSION = 1;
 const TRAINER = "salesforce";
 const LEGACY_CERTIFICATIONS = ["hubspot-sales-software", "hubspot-inbound-sales", "hubspot-frictionless-sales"];
 
-export async function exportData() {
-  const [progress, activity] = await readLearningData();
-  const payload = {
+/** Inhalt einer Sicherung. Entwürfe laufender Prüfungen und Einheiten gehören nicht dazu. */
+export function buildBackup({ progress, activity, settings, practiceTaskIds }) {
+  return {
     exportVersion: EXPORT_VERSION,
     trainer: TRAINER,
     exportedAt: new Date().toISOString(),
-    settings: state.settings,
-    practiceTaskState: [...readDonePracticeTaskIds()],
+    settings,
+    practiceTaskState: [...practiceTaskIds],
     learningProgress: progress,
     activityLog: activity
   };
+}
 
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
+export async function createBackup() {
+  const [progress, activity] = await readLearningData();
+  return buildBackup({ progress, activity, settings: state.settings, practiceTaskIds: readDonePracticeTaskIds() });
+}
+
+export async function createBackupFile() {
+  return new File([JSON.stringify(await createBackup(), null, 2)], `${TRAINER}-lernstand-${todayISO()}.json`, { type: "application/json" });
+}
+
+export async function exportData() {
+  downloadBackup(await createBackupFile());
+}
+
+export function downloadBackup(file) {
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${TRAINER}-lernstand-${todayISO()}.json`;
+  link.download = file.name;
   document.body.appendChild(link);
   link.click();
   link.remove();

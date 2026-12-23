@@ -198,8 +198,7 @@ try {
   await page.waitForSelector("text=/[01] von 39/");
 
   // 5) Export erzeugt eine JSON-Sicherung
-  await page.locator("#nav a.nav-link", { hasText: "Einstellungen" }).first().click()
-    .catch(() => page.locator("a.header-utility-link").click());
+  await page.locator("a.header-utility-link", { hasText: "Einstellungen" }).click();
   await page.waitForSelector("button:has-text('Lernstand exportieren')", { timeout: 15000 });
   const [download] = await Promise.all([
     page.waitForEvent("download", { timeout: 15000 }),

@@ -17,6 +17,7 @@ const FILES = [
   "data/reading-passages.json",
   "data/vocabulary.json",
   "data/weekly-plan.json",
+  "js/autoBackup.js",
   "js/backupReminder.js",
   "js/confusables.js",
   "js/contentLoader.js",

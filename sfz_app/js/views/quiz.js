@@ -2,6 +2,7 @@
 
 import { state, refreshLearningData, domainMap, pathCertifications } from "../state.js";
 import { EXAM_DRAFT, FULL_EXAM_DRAFT, adoptLegacyFullExam, examDraftKey, newSessionId, readDraft, writeDraft } from "../sessionDrafts.js";
+import { writeBackupNow } from "../autoBackup.js";
 import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
 import { collapsibleCase, renderItem, scenarioTranslation } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
@@ -975,6 +976,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
       saveError = true;
     }
     if (!saveError && readDraft(draftKey)?.sessionId === sessionId) writeDraft(draftKey, null);
+    if (!saveError && aggregated.length) writeBackupNow();
     if (!host.isConnected) return;
 
     const pct = scored.length ? Math.round((correctCount / scored.length) * 100) : 0;

@@ -92,7 +92,11 @@ python3 serve.py 8000
 
 Antworten, Wiederholungen und Einstellungen liegen nur in deinem Browser und werden nicht hochgeladen. Das heißt auch:
 
-- Löschst du die Browserdaten, ist der Lernstand weg. Exportiere ihn deshalb regelmäßig unter **Einstellungen** als JSON-Datei.
+- Löschst du die Browserdaten, ist der Lernstand weg. Sichere ihn deshalb unter **Einstellungen**:
+  - **Chrome und Edge am Computer:** einmal einen Ordner wählen, zum Beispiel in iCloud Drive. Danach sichert die App nach jeder Einheit und Prüfung von selbst.
+  - **iPhone, iPad und Safari:** „Sicherung teilen“ antippen und einen Speicherort wählen.
+  - **Überall:** „Lernstand exportieren“ lädt die Sicherung als JSON-Datei herunter.
+- Laufende Prüfungen und angefangene Einheiten sind nicht in der Sicherung.
 - Mit dieser Datei überträgst du ihn auch auf ein anderes Gerät oder von der lokalen in die Online-Fassung.
 - Der Salesforce-Trainer im Lernportal liegt unter derselben Internetadresse und nutzt im selben Browser denselben Lernstand.
 
@@ -115,7 +119,7 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 npm test
 ```
 
-**Browser-Test** (Tutorial, Lerneinheit, Tempotraining, Vollprüfung, Export und Import), einmalig vorbereiten:
+**Browser-Test** (Tutorial, Lerneinheit, Tempotraining, Vollprüfung, Sicherung und Darstellung auf kleinen Geräten), einmalig vorbereiten:
 
 ```bash
 npm install
