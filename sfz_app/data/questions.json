@@ -13551,7 +13551,13 @@
       "Joined kombiniert verschiedene Report-Typen."
     ],
     "germanExplanation": "Ein Matrixbericht (Matrix Report) entsteht in Lightning, sobald mindestens eine Gruppierung nach Zeilen und mindestens eine Gruppierung nach Spalten vorgenommen wird, wodurch eine zweidimensionale Kreuztabelle entsteht.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Format Reports: Tabular, Summary, Matrix, and Joined."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Format Reports: Tabular, Summary, Matrix, and Joined.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-formats"
   },
   {
     "id": "fnd-new-057",
@@ -13639,7 +13645,13 @@
       "must not shift"
     ],
     "germanExplanation": "Feste Datumsgrenzen wandern nicht wie relative Filter.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.filter_dates_relative.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-filters"
   },
   {
     "id": "fnd-new-061",
@@ -13655,9 +13667,9 @@
     "options": [
       {
         "id": "a",
-        "text": "Supported Lightning dashboards allow up to five dashboard filters",
+        "text": "Filters apply to fields from the dashboard’s source reports",
         "correct": true,
-        "explanation": "Ein Lightning-Dashboard kann bis zu fünf Filter haben."
+        "explanation": "Filterregeln gelten für Felder aus den Quellberichten des Dashboards."
       },
       {
         "id": "b",
@@ -13682,8 +13694,15 @@
       "regions",
       "without editing reports"
     ],
-    "germanExplanation": "Unterstützte Lightning-Dashboards erlauben bis zu fünf Filter. Der Filter ändert die Sicht, nicht den Quellbericht.",
-    "source": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_dashboards_limits.htm&type=5"
+    "germanExplanation": "Dashboard-Filter ändern die Sicht auf die Daten passender Komponenten, nicht die Quellberichte selbst.",
+    "source": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_dashboards_limits.htm&type=5",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboard_filters_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dashboard-filters",
+    "keyChangedIn": "2026-12-23.1"
   },
   {
     "id": "fnd-new-062",
@@ -13728,7 +13747,13 @@
       "Line Charts visualisieren Trends."
     ],
     "germanExplanation": "Die Metric-Komponente (Metrik-Kachel) ist darauf spezialisiert, einen einzelnen aggregierten numerischen Wert (wie Gesamtsumme oder Datensatzanzahl) groß und übersichtlich als Headline-KPI darzustellen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Select the Right Dashboard Component."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Select the Right Dashboard Component.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dashboard-widgets"
   },
   {
     "id": "fnd-new-063",
@@ -13773,7 +13798,13 @@
       "Workflow Field Update ändert Felder."
     ],
     "germanExplanation": "Über die Schaltfläche 'Subscribe' (Abonnieren) in Berichten können Benutzer einen individuellen Zeitplan (täglich, wöchentlich, monatlich zu fester Uhrzeit) sowie Schwellenwert-Bedingungen für den E-Mail-Versand festlegen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Subscribe to Reports in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Subscribe to Reports in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Platform, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-subscriptions"
   },
   {
     "id": "fnd-new-065",
@@ -13817,7 +13848,13 @@
       "control sharing"
     ],
     "germanExplanation": "Viewer ist für Konsumenten vorgesehen. Manager umfasst die Verwaltung der Ordnerfreigabe.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_folder_access.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-and-dashboard-folders"
   },
   {
     "id": "fnd-new-066",
@@ -15379,7 +15416,13 @@
       "'determines which objects and fields' beschreibt den Report Type."
     ],
     "germanExplanation": "Der Berichtstyp wird zuerst gewählt. Für Accounts mit ihren Contacts braucht es einen Typ, der beide Objekte enthält.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_selecting_a_report_type.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-types"
   },
   {
     "id": "fnd-new-101",
