@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const SETTINGS = "salesforce-trainer-settings";
+const store = new Map([[SETTINGS, JSON.stringify({ theme: "light", certificationPath: "administrator-full" })]]);
+globalThis.localStorage = {
+  getItem: (key) => store.get(key) ?? null,
+  setItem: (key, value) => store.set(key, String(value)),
+  removeItem: (key) => store.delete(key)
+};
+
+const { offeredPaths, supportedPath } = await import("../sfz_app/js/learningScope.js");
+const { state } = await import("../sfz_app/js/state.js");
+const { validateBackup } = await import("../sfz_app/js/exportImport.js");
+const { tourSteps } = await import("../sfz_app/js/tourSteps.js");
+const sm2 = await import("../sfz_app/js/sm2.js");
+
+test("Nur Foundations wird angeboten", () => {
+  assert.deepEqual(offeredPaths, ["foundations"]);
+  assert.equal(supportedPath("foundations"), "foundations");
+  assert.equal(supportedPath("administrator"), null);
+  assert.equal(supportedPath("administrator-full"), null);
+});
+
+test("Wer einen abgeschalteten Pfad hatte, wählt neu und bekommt einen Hinweis", () => {
+  assert.equal(state.settings.certificationPath, null);
+  assert.equal(state.settings.theme, "light");
+  assert.equal(state.pathPaused, true);
+});
+
+test("Sicherung mit abgeschaltetem Pfad behält den Administrator-Lernstand", () => {
+  const content = { id: "def-adm-001", certification: "administrator", examDomainId: "adm-automation", cefr: "B1" };
+  const record = sm2.emptyProgress(content, "definition");
+  const backup = {
+    exportVersion: 1, trainer: "salesforce", learningProgress: [record], activityLog: [],
+    settings: { theme: "dark", certificationPath: "administrator" }
+  };
+  const restored = validateBackup(backup, [{ content, contentType: "definition" }]);
+  assert.equal(restored.progress.length, 1);
+  assert.deepEqual(restored.settings, { theme: "dark" });
+  assert.throws(() => validateBackup({ ...backup, settings: { certificationPath: "unbekannt" } },
+    [{ content, contentType: "definition" }]), /Einstellungen/);
+});
+
+test("Tour nennt keine abgeschalteten Pfade", () => {
+  assert.doesNotMatch(JSON.stringify(tourSteps), /Administrator|Lernpfad wechseln/);
+});

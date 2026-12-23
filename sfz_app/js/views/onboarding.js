@@ -1,7 +1,8 @@
 // views/onboarding.js — Pflicht-Auswahl des Lernpfads beim ersten Start (oder nach Reset).
 // Wird von app.js erzwungen angezeigt, solange state.settings.certificationPath nicht gesetzt ist.
 
-import { pathCertifications, saveSettings } from "../state.js";
+import { offeredPaths } from "../learningScope.js";
+import { pathCertifications, saveSettings, state } from "../state.js";
 import { getExams, getPracticeTasks, getWeeklyPlan } from "../contentLoader.js";
 import { estimatePathMinutes } from "../weeklyPlan.js";
 import { el, clear, startLogo } from "../utils.js";
@@ -38,27 +39,35 @@ const LATER_PATHS = [
 
 export async function render(container, ctx) {
   clear(container);
+  const laterPaths = LATER_PATHS.filter((path) => offeredPaths.includes(path.id));
   const [exams, weeklyPlan, practiceTasks] = await Promise.all([getExams(), getWeeklyPlan(), getPracticeTasks()]);
   const effort = (path) => effortText(estimatePathMinutes(weeklyPlan, practiceTasks, path.id, pathCertifications(path.id)));
   container.appendChild(el("div", { class: "start-intro" }, [
     startLogo(),
     el("div", {}, [
-      el("h1", { text: "Wähle deinen Lernpfad" }),
+      el("h1", { text: laterPaths.length ? "Wähle deinen Lernpfad" : "Dein Lernpfad" }),
       el("p", {
         class: "onboarding-lead",
-        text: "12 Wochen, zum Start mit 30 Minuten pro Tag. Du kannst Tagesziel und Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
-      })
+        text: laterPaths.length
+          ? "12 Wochen, zum Start mit 30 Minuten pro Tag. Du kannst Tagesziel und Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
+          : "12 Wochen, zum Start mit 30 Minuten pro Tag. Das Tagesziel kannst du später in den Einstellungen ändern."
+      }),
+      state.pathPaused ? el("p", {
+        class: "onboarding-lead",
+        text: "Die Administrator-Pfade sind vorübergehend abgeschaltet und werden überarbeitet. Dein bisheriger Lernfortschritt bleibt gespeichert."
+      }) : null
     ])
   ]));
 
   container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, effort(RECOMMENDED_PATH), { recommended: true }));
+  if (!laterPaths.length) return;
   container.appendChild(el("section", { class: "onboarding-later", attrs: { "aria-labelledby": "onboarding-later" } }, [
     el("h2", { text: "Für später: Administrator", attrs: { id: "onboarding-later" } }),
     el("p", {
       class: "onboarding-lead",
       text: "Empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest. Für die Prüfung am Ende der Weiterbildung brauchst du diese Pfade nicht."
     }),
-    el("div", { class: "onboarding-cards" }, LATER_PATHS.map((path) => pathCard(path, exams, ctx, effort(path))))
+    el("div", { class: "onboarding-cards" }, laterPaths.map((path) => pathCard(path, exams, ctx, effort(path))))
   ]));
 }
 

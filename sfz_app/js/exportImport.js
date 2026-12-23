@@ -1,7 +1,7 @@
 // JSON-Sicherung für Lernfortschritt, Aktivitätsprotokoll und Einstellungen.
 
 import { readLearningData, replaceLearningData } from "./db.js";
-import { belongsToTrainer, supportedPath } from "./learningScope.js";
+import { belongsToTrainer, isPausedPath, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
 import { clearSessionDrafts, newSessionId } from "./sessionDrafts.js";
@@ -200,7 +200,7 @@ function validateSettings(settings, legacy) {
   const path = supportedPath(settings.certificationPath);
   const { theme, startDate, dailySessionMinutesTarget: minutes } = settings;
   const legacyPath = legacy && [...LEGACY_CERTIFICATIONS, "hubspot-all"].includes(settings.certificationPath);
-  if ((settings.certificationPath != null && !path && !legacyPath) ||
+  if ((settings.certificationPath != null && !path && !legacyPath && !isPausedPath(settings.certificationPath)) ||
       (theme != null && !["dark", "light"].includes(theme)) ||
       (startDate != null && !isCalendarDate(startDate)) ||
       (minutes != null && (!Number.isInteger(minutes) || minutes < 5 || minutes > 120))) {

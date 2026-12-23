@@ -78,19 +78,19 @@ try {
   const { sessionId: adopted } = await draft(third);
   await third.close();
 
-  // Anderer Lernpfad: Die Prüfung ist dort nicht sichtbar, wird aber nicht stillschweigend ersetzt.
+  // Prüfung eines anderen, zurzeit abgeschalteten Lernpfads: nicht sichtbar, aber nicht stillschweigend ersetzt.
   await second.evaluate(() => {
-    const key = "salesforce-trainer-settings";
-    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), certificationPath: "administrator" }));
+    const key = "sfz_full_exam_v1";
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), path: "administrator" }));
   });
   await second.reload();
-  await startButton(second, "Administrator").click();
+  await startButton(second, "Foundations").click();
   await second.locator("dialog[open] button:has-text('Abbrechen')").click();
   assert.equal((await draft(second)).sessionId, adopted, "Prüfung des anderen Lernpfads ist weg");
-  await startButton(second, "Administrator").click();
+  await startButton(second, "Foundations").click();
   await second.locator("dialog[open] button:has-text('Verwerfen und neu starten')").click();
   await second.waitForSelector(".exam-question");
-  assert.equal((await draft(second)).path, "administrator");
+  assert.equal((await draft(second)).path, "foundations");
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

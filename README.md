@@ -5,7 +5,7 @@
 <h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
 <p align="center">
-  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Salesforce Certified Platform Administrator</strong>
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong>. Die Lernpfade für <strong>Platform Administrator</strong> sind vorübergehend abgeschaltet und werden überarbeitet.
 </p>
 
 <p align="center">
@@ -69,7 +69,7 @@ Salesforce kann Umfang und Gewichte ändern. Prüfe vor der Anmeldung den offizi
 
 ### Online
 
-Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und wähle deinen Lernpfad. Empfohlen ist Foundations. Eine Installation ist nicht nötig.
+Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und starte mit dem Lernpfad Foundations. Eine Installation ist nicht nötig.
 
 Nach dem ersten Öffnen läuft die App auch ohne Internet. Ein Update lädt im Hintergrund und gilt ab dem nächsten Öffnen. Bricht es ab, läuft die bisherige Fassung weiter.
 

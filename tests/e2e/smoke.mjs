@@ -63,7 +63,7 @@ try {
 
   // 1) Onboarding
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.waitForSelector("h1:has-text('Wähle deinen Lernpfad')");
+  await page.waitForSelector("h1:has-text('Dein Lernpfad')");
   assert.ok(await page.locator(".start-intro .start-logo").evaluate((img) => img.complete && img.naturalWidth > 0),
     "Das große Logo auf der Startseite lädt nicht");
   assert.deepEqual(await clickThroughTour(page), ["1/9 Weiter", "2/9 Pfad wählen"],
@@ -72,9 +72,15 @@ try {
   assert.equal(await recommended.count(), 1, "Genau ein Lernpfad muss empfohlen sein");
   assert.match(await recommended.textContent(), /Empfohlen.*Platform Foundations.*Prüfung am Ende der Weiterbildung/s,
     "Foundations ist nicht als empfohlener Pfad mit Prüfung am Ende der Weiterbildung gekennzeichnet");
-  const later = page.locator("section[aria-labelledby='onboarding-later']");
-  assert.match(await later.textContent(), /Für später.*Administrator/s, "Administrator ist nicht als späterer Schritt gekennzeichnet");
-  assert.equal(await later.locator(".onboarding-choose-btn").count(), 2, "Administrator-Pfade fehlen im Bereich für später");
+  assert.equal(await page.locator(".onboarding-choose-btn").count(), 1, "Abgeschaltete Administrator-Pfade sind noch wählbar");
+  assert.equal(await page.getByText("vorübergehend abgeschaltet").count(), 0, "Hinweis erscheint auch ohne früheren Administrator-Pfad");
+  // Wer bisher einen Administrator-Pfad hatte, landet im Einstieg und bekommt den Grund genannt.
+  await page.evaluate(() => {
+    const key = "salesforce-trainer-settings";
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), certificationPath: "administrator-full" }));
+  });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByText("vorübergehend abgeschaltet").waitFor();
   await recommended.locator(".onboarding-choose-btn").click();
   await page.waitForSelector(".active-path-banner", { timeout: 15000 });
 

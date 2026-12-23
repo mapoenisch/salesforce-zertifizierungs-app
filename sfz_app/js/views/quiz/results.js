@@ -1,5 +1,6 @@
 // views/quiz/results.js — Auswertung einer abgegebenen Prüfung.
 
+import { offeredPaths } from "../../learningScope.js";
 import { domainMap } from "../../state.js";
 import { scenarioTranslation } from "../../itemRenderer.js";
 import { el, focusContent } from "../../utils.js";
@@ -34,7 +35,7 @@ export function renderExamResults({ runHost, host, exam, graded, optionOrderByKe
       class: "item-hint",
       text: exam.passing != null
         ? `Lernindikator, keine Bestehensgarantie: Die Fragen sind selbst formuliert.${unscoredText(extra)}`
-        : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen) bzw. 68 % (Administrator, 60 Fragen). Hinweis: Dieses Ergebnis beruht auf einer kleinen Stichprobe (${graded.length} Fragen).`
+        : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen)${offeredPaths.length > 1 ? " bzw. 68 % (Administrator, 60 Fragen)" : ""}. Hinweis: Dieses Ergebnis beruht auf einer kleinen Stichprobe (${graded.length} Fragen).`
     })
   ]);
 

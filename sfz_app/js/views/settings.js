@@ -6,6 +6,7 @@ import {
 } from "../autoBackup.js";
 import { markExported } from "../backupReminder.js";
 import { createBackupFile, downloadBackup, exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
+import { offeredPaths } from "../learningScope.js";
 import { restartTour } from "../tourSteps.js";
 import { applyTheme, el, clear, confirmDialog, isCalendarDate } from "../utils.js";
 
@@ -26,45 +27,7 @@ export async function render(container, ctx) {
   themeCard.appendChild(themeToggle);
   container.appendChild(themeCard);
 
-  // Lernpfad
-  const pathCard = el("div", { class: "card" });
-  pathCard.appendChild(el("h2", { text: "Lernpfad" }));
-  pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln und Übungen du bekommst, was das Glossar zuerst zeigt und welchem Wochenplan du folgst." }));
-
-  const pathSelectLabel = el("label", { class: "filter-field", attrs: { "data-tour": "path" } });
-  pathSelectLabel.appendChild(el("span", { text: "Aktueller Lernpfad" }));
-  const pathSelect = el("select", { attrs: { name: "certificationPath" } });
-  [
-    ["foundations", "Platform Foundations (empfohlen, Prüfung am Ende der Weiterbildung)"],
-    ["administrator", "Für später: Platform Administrator (mit Foundations-Grundwissen)"],
-    ["administrator-full", "Für später: Platform Administrator (inkl. Foundations)"]
-  ].forEach(([value, text]) => {
-    pathSelect.appendChild(el("option", { text, attrs: { value } }));
-  });
-  pathSelect.value = state.settings.certificationPath;
-  const pathStatus = el("p", { class: "item-hint settings-goal-status", attrs: { role: "status" } });
-  const toDashBtn = el("button", {
-    class: "secondary-btn",
-    text: "Zu Heute",
-    attrs: { type: "button", hidden: "" },
-    on: { click: () => ctx.navigate("#/dashboard") }
-  });
-  pathSelect.addEventListener("change", () => {
-    saveSettings({ certificationPath: pathSelect.value });
-    pathStatus.textContent = "Lernpfad gespeichert.";
-    toDashBtn.hidden = false;
-  });
-  pathSelectLabel.appendChild(pathSelect);
-  pathCard.appendChild(pathSelectLabel);
-  pathCard.appendChild(pathStatus);
-  pathCard.appendChild(toDashBtn);
-  pathCard.appendChild(el("p", {
-    class: "item-hint",
-    text:
-      "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
-      "Die Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest."
-  }));
-  container.appendChild(pathCard);
+  container.appendChild(renderPathCard(ctx));
 
   // Tagesziel + Startdatum
   const goalCard = el("div", { class: "card settings-goal-card" });
@@ -224,7 +187,8 @@ export async function render(container, ctx) {
       const { settingsSaved, draftsCleared } = await restoreBackup(backup);
       applyTheme(state.settings.theme);
       themeToggle.textContent = state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln";
-      pathSelect.value = state.settings.certificationPath;
+      const pathSelect = container.querySelector('select[name="certificationPath"]');
+      if (pathSelect) pathSelect.value = state.settings.certificationPath;
       minutesInput.value = state.settings.dailySessionMinutesTarget;
       startInput.value = state.settings.startDate;
       if (backup.settingsOnly) {
@@ -342,4 +306,51 @@ function renderAutoBackup() {
   return el("section", { class: "auto-backup", attrs: { "aria-labelledby": "auto-backup-title" } }, [
     el("h3", { text: "Automatische Sicherung", attrs: { id: "auto-backup-title" } }), info, actions
   ]);
+}
+
+const PATH_OPTIONS = [
+  ["foundations", "Platform Foundations (empfohlen, Prüfung am Ende der Weiterbildung)"],
+  ["administrator", "Für später: Platform Administrator (mit Foundations-Grundwissen)"],
+  ["administrator-full", "Für später: Platform Administrator (inkl. Foundations)"]
+];
+
+function renderPathCard(ctx) {
+  const pathCard = el("div", { class: "card" }, [el("h2", { text: "Lernpfad" })]);
+  if (offeredPaths.length === 1) {
+    pathCard.appendChild(el("p", { text: "Platform Foundations, die Prüfung am Ende der Weiterbildung" }));
+    pathCard.appendChild(el("p", {
+      class: "item-hint",
+      text: "Die Administrator-Pfade sind vorübergehend abgeschaltet und werden überarbeitet. Gespeicherter Lernfortschritt bleibt erhalten."
+    }));
+    return pathCard;
+  }
+
+  pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln und Übungen du bekommst, was das Glossar zuerst zeigt und welchem Wochenplan du folgst." }));
+  const pathSelect = el("select", { attrs: { name: "certificationPath" } },
+    PATH_OPTIONS.filter(([value]) => offeredPaths.includes(value)).map(([value, text]) => el("option", { text, attrs: { value } })));
+  pathSelect.value = state.settings.certificationPath;
+  const pathStatus = el("p", { class: "item-hint settings-goal-status", attrs: { role: "status" } });
+  const toDashBtn = el("button", {
+    class: "secondary-btn",
+    text: "Zu Heute",
+    attrs: { type: "button", hidden: "" },
+    on: { click: () => ctx.navigate("#/dashboard") }
+  });
+  pathSelect.addEventListener("change", () => {
+    saveSettings({ certificationPath: pathSelect.value });
+    pathStatus.textContent = "Lernpfad gespeichert.";
+    toDashBtn.hidden = false;
+  });
+  pathCard.append(
+    el("label", { class: "filter-field", attrs: { "data-tour": "path" } }, [el("span", { text: "Aktueller Lernpfad" }), pathSelect]),
+    pathStatus,
+    toDashBtn,
+    el("p", {
+      class: "item-hint",
+      text:
+        "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
+        "Die Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest."
+    })
+  );
+  return pathCard;
 }
