@@ -5,7 +5,7 @@
 <h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
 <p align="center">
-  Lern-App für <strong>Salesforce Certified Platform Foundations</strong>. Die Lernpfade für <strong>Platform Administrator</strong> sind vorübergehend abgeschaltet und werden überarbeitet.
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong>. Aktuell: <strong>v1.1</strong>, eine Zwischenstufe auf dem Weg zu v2.0.
 </p>
 
 <p align="center">
@@ -22,18 +22,34 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 |---|---|
 | ![Startseite „Heute“ im Hellmodus mit Logo und Knopf „Erste Einheit starten“](docs/bilder/startseite-hell.webp) | ![Tutorial im Dunkelmodus: Sprechblase zu „Heute“ mit dem Knopf „3/10 Weiter“](docs/bilder/tutorial-dunkel.webp) |
 
+## Stand und Ausblick
+
+| Version | Inhalt | Status |
+|---|---|---|
+| v1.0 | Erste feste Fassung mit Foundations und Administrator | abgeschlossen |
+| **v1.1** | Fehlerbehebung und Umbau des Lernpfads **Foundations** | aktuell |
+| v2.0 | Die zwei weiteren Lernpfade **Platform Administrator** und **Platform Administrator (inkl. Foundations)**, nach demselben Verfahren überarbeitet | geplant |
+
+Bis v2.0 sind die beiden Administrator-Pfade in der App sichtbar, aber als „Under construction“ gesperrt. Ein vorhandener Lernstand bleibt erhalten.
+
+## Wie die Foundations-Inhalte geprüft sind
+
+- **Salesforce-Belege:** Alle 260 Fragen und 39 Lesetexte tragen die Adresse einer offiziellen Salesforce-Seite mit Prüfdatum.
+- **Stichprobe in Salesforce:** 15 Fragen und Lesetexte zur Bedienung sowie eine Praxisaufgabe wurden zusätzlich in einer echten Salesforce Developer Edition nachgesehen, ohne dort etwas zu speichern. Die übrigen Inhalte stützen sich auf die Belege.
+
 ## Was die App kann
 
 - **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
-- **Heute:** zeigt, was ansteht und ob du im Zwölf-Wochen-Plan liegst.
+- **Heute:** zeigt, was in der nächsten Einheit steckt und ob du im Zwölf-Wochen-Plan liegst.
 - **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
 - **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
 - **Glossar:** 84 Fachbegriffe für Foundations mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
 - **Fortschritt:** Trefferquote, Schwachpunkte und Abdeckung nach Prüfungsthema.
+- **Sicher unterbrechen:** Angefangene Prüfungen und Tageseinheiten werden je Lernpfad gespeichert, auch wenn mehrere Tabs offen sind.
 
-Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet und Handy und lässt sich mit der Tastatur bedienen.
+Ändert sich eine Lösung durch eine Korrektur, weist die App darauf hin. Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet und Handy und lässt sich mit der Tastatur bedienen.
 
 ## Inhalte
 
@@ -45,7 +61,7 @@ Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet
 | Lesetexte | 39 | 68 | 107 |
 | Praxisaufgaben | 8 | 22 | 30 |
 
-Zu den 107 Lesetexten gehören 127 Teilfragen.
+Zu den 107 Lesetexten gehören 127 Teilfragen. Die Administrator-Spalte ist der Bestand, der bis v2.0 überarbeitet wird und derzeit nicht wählbar ist.
 
 ### Vollprüfung
 
@@ -113,7 +129,7 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 | `sfz_app/js/views/` | die einzelnen Ansichten |
 | `tests/` | Logiktests und Browser-Test |
 | `docs/recherche_kontext/` | Recherche und Quellen |
-| `docs/` | Bilder und Recherche |
+| `docs/bilder/` | Logo-Vorlage und Screenshots |
 
 **Logiktests** (Node.js 22 oder neuer, keine Installation nötig):
 
