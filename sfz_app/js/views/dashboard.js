@@ -6,7 +6,7 @@ import { buildQueue, describeQueue } from "../dailyQueue.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
-import { dailyDraftKey, readDailyDraft, writeDraft } from "../sessionDrafts.js";
+import { dailyDraftKey, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
 import { restartTour } from "../tourSteps.js";
 import { readAutoBackupStatus, writeBackupNow } from "../autoBackup.js";
 import { backupReminderDue, readLastExport, requestPersistentStorage } from "../backupReminder.js";
@@ -138,7 +138,10 @@ function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
       attrs: { type: "button" },
       on: {
         click: () => {
-          writeDraft(dailyDraftKey(dailyDraft.path), null);
+          // Ein anderer Tab kann inzwischen neu gestartet haben: Dessen Einheit wird fortgesetzt, nicht ersetzt.
+          const key = dailyDraftKey(dailyDraft.path);
+          const latest = readDraft(key);
+          if (latest?.sessionId === dailyDraft.sessionId && latest?.revision === dailyDraft.revision) writeDraft(key, null);
           ctx.navigate("#/learn");
         }
       }

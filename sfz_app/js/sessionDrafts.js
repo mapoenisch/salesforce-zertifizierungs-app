@@ -26,7 +26,9 @@ export async function adoptLegacyDrafts() {
     if (!paths.includes(saved?.path)) continue;
     const key = legacyKey === DAILY_DRAFT ? dailyDraftKey(saved.path) : examDraftKey(saved.type, saved.path);
     await withDraftLock(key, () => {
-      if (!readDraft(key) && writeDraft(key, saved)) writeDraft(legacyKey, null);
+      // Während des Wartens kann der alte Entwurf gelöscht worden sein.
+      const unchanged = JSON.stringify(readDraft(legacyKey)) === JSON.stringify(saved);
+      if (unchanged && !readDraft(key) && writeDraft(key, saved)) writeDraft(legacyKey, null);
     });
   }
 }

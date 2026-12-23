@@ -66,6 +66,18 @@ test("ist der neue Platz belegt oder nicht beschreibbar, bleibt der alte Entwurf
   assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["alt"]);
 });
 
+test("ein während des Wartens gelöschter alter Entwurf kommt nicht zurück", async () => {
+  store.set(EXAM_DRAFT, JSON.stringify({ path: "foundations", examKeys: ["q1"] }));
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { locks: { request: async (key, run) => { store.clear(); return run(); } } } });
+  try {
+    await adoptLegacyDrafts();
+    assert.equal(store.size, 0);
+  } finally {
+    Object.defineProperty(globalThis, "navigator", previous);
+  }
+});
+
 test("ein importierter Lernstand räumt die Entwürfe aller Lernpfade und der alten Version weg", () => {
   const keys = PATHS.flatMap((path) => [dailyDraftKey(path), examDraftKey("mini", path), examDraftKey(path, path)]);
   for (const key of [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT, ...keys]) store.set(key, "{}");

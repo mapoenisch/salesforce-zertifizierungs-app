@@ -190,9 +190,19 @@ try {
     localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), date: "2026-01-02", sessionId: "gestern" }));
   });
   await helper.reload();
+  const stale = await context.newPage();
+  stale.setDefaultTimeout(5000);
+  await stale.goto(BASE + "/#/dashboard");
+  await stale.locator("button:has-text('Für heute neu starten')").waitFor();
+  const dailyId = () => helper.evaluate(() => JSON.parse(localStorage.getItem("sfz_daily_session_v1:foundations")).sessionId);
   await helper.locator("button:has-text('Für heute neu starten')").click();
-  await helper.locator("button:has-text('Pausieren')").waitFor();
-  assert.notEqual(await helper.evaluate(() => JSON.parse(localStorage.getItem("sfz_daily_session_v1:foundations")).sessionId), "gestern");
+  await helper.locator("button:has-text('Pausieren')").click();
+  const today = await dailyId();
+  assert.notEqual(today, "gestern");
+  // Die Startseite im anderen Tab zeigt noch die Einheit von gestern und darf die heutige nicht ersetzen.
+  await stale.locator("button:has-text('Für heute neu starten')").click();
+  await stale.locator("button:has-text('Pausieren')").waitFor();
+  assert.equal(await dailyId(), today, "Heutige Einheit wurde ersetzt");
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();
