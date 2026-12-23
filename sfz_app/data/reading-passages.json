@@ -4690,25 +4690,25 @@
         "options": [
           {
             "id": "b",
-            "text": "Remove the field from the page layout",
+            "text": "Remove the Case Origin field from the Case Page Layout",
             "correct": false,
             "explanation": "Würde das Feld für Agenten unsichtbar machen, statt eine Eingabe zu erzwingen."
           },
           {
             "id": "a",
-            "text": "Mark the Case Origin field as Required on the Page Layout",
+            "text": "Mark Case Origin as Required on the Case Page Layout",
             "correct": true,
             "explanation": "Als Standardfeld lässt sich Case Origin auf dem Page Layout als ‚Required‘ markieren, sodass Agenten in der Oberfläche einen Wert wählen müssen. (Soll eine Pflicht auch für API und Importe gelten, ist zusätzlich eine Validation Rule nötig.)"
           },
           {
             "id": "c",
-            "text": "Make the field read-only for everyone",
+            "text": "Configure the Case Origin field as read-only for agents",
             "correct": false,
             "explanation": "Ein reines Nur-Lese-Feld verhindert jede Eingabe, auch die geforderte."
           },
           {
             "id": "d",
-            "text": "Change the field to a long text area",
+            "text": "Switch the Case Origin field type to a long text area",
             "correct": false,
             "explanation": "Der Feldtyp allein erzwingt keine Pflichteingabe."
           }
@@ -4848,25 +4848,25 @@
         "options": [
           {
             "id": "a",
-            "text": "Create a Dashboard Subscription and deselect email delivery on refresh",
+            "text": "Subscribe to the dashboard without email notifications",
             "correct": true,
             "explanation": "In Lightning Experience steuert ein Dashboard-Abonnement (Subscribe) die geplante Aktualisierung; deaktivierst du den E-Mail-Versand, wird nur aktualisiert (mit Vorlauf planen, keine minutengenaue Garantie). Dynamische Dashboards lassen sich nicht abonnieren; Classic nutzt „Schedule Refresh“."
           },
           {
             "id": "b",
-            "text": "A new Chatter group for the whole team",
+            "text": "Create a public Chatter group for the regional sales team",
             "correct": false,
             "explanation": "Chatter Groups dienen der Zusammenarbeit, nicht der automatischen Dashboard-Aktualisierung."
           },
           {
             "id": "c",
-            "text": "A new level in the Role Hierarchy for managers",
+            "text": "Assign a new manager Role Hierarchy tier to every viewer",
             "correct": false,
             "explanation": "Role Hierarchy betrifft Datensichtbarkeit, keine automatische Aktualisierung von Dashboards."
           },
           {
             "id": "d",
-            "text": "A validation rule",
+            "text": "Build a Validation Rule on the underlying report object",
             "correct": false,
             "explanation": "Validation Rules prüfen Dateneingaben, sie planen keine Dashboard-Aktualisierungen."
           }

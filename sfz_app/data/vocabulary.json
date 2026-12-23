@@ -5469,8 +5469,8 @@
     "options": [
       "Record Detail Page",
       "Object Home",
-      "List View",
-      "Setup"
+      "Lightning App Builder",
+      "Related List Quick Links"
     ],
     "correctOption": "Record Detail Page",
     "germanExplanation": "Zeigt die freigegebenen und platzierten Felder, Related Lists sowie Aktivitäten eines einzelnen, konkreten Datensatzes an.",

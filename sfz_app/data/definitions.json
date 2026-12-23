@@ -183,11 +183,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Trailblazer Community",
-    "definition": "An online community where Salesforce users, admins, and developers connect, ask questions, and share knowledge.",
+    "definition": "An online community where Salesforce users connect, ask questions, and share ideas.",
     "distractorDefinitions": [
-      "Salesforce's free official learning platform with modules and hands-on challenges.",
-      "The marketplace where third-party apps for Salesforce are listed.",
-      "The product family focused on managing sales pipelines and opportunities."
+      "Salesforce's free official learning platform offering modules and hands-on challenges.",
+      "The official online marketplace where third-party Salesforce apps are listed.",
+      "The product family dedicated to managing sales pipelines and opportunities."
     ],
     "germanExplanation": "Online-Community, in der sich Salesforce-Nutzer, Admins und Entwickler vernetzen, Fragen stellen und Wissen teilen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -200,11 +200,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Agentforce Sales (formerly Sales Cloud)",
-    "definition": "The Salesforce product family focused on managing leads, opportunities, and the sales pipeline.",
+    "definition": "A product family focused on managing leads, opportunities, and pipelines.",
     "distractorDefinitions": [
-      "The Salesforce product family focused on customer support and case management.",
-      "Salesforce's vision of one unified view of the customer across departments.",
-      "The category of software used to manage customer relationships in general."
+      "A Salesforce product family dedicated to managing customer support and case routing.",
+      "A unified platform vision connecting customer data across every business team.",
+      "A general software category used to organize customer interactions and deals."
     ],
     "germanExplanation": "Salesforce-Produktfamilie mit Fokus auf Leads, Opportunities und die Vertriebspipeline.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -217,11 +217,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Personal Settings",
-    "definition": "An area where an individual user can update their own profile details, such as email, language, and notifications.",
+    "definition": "A user-level menu for updating personal account details and preferences.",
     "distractorDefinitions": [
-      "The central admin area where the whole organization is configured.",
-      "A grid that lets a user quickly switch between different Salesforce apps.",
-      "A search bar that finds records across all objects at once."
+      "A central admin workspace where the entire Salesforce org is configured.",
+      "A grid-based menu that lets users switch between installed Salesforce apps.",
+      "A top-bar lookup tool that finds matching records across multiple objects."
     ],
     "germanExplanation": "Bereich, in dem ein einzelner Nutzer seine eigenen Profildaten anpassen kann, z. B. E-Mail, Sprache und Benachrichtigungen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -234,11 +234,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Standard Object",
-    "definition": "An object that comes pre-built with Salesforce, such as Account, Contact, or Opportunity.",
+    "definition": "A pre-built data table included out of the box with every Salesforce org.",
     "distractorDefinitions": [
-      "An object created by an organization to store data not covered by pre-built objects.",
-      "A layout that controls which fields appear on a record page.",
-      "A rule that automatically assigns records to the correct owner."
+      "A user-created table built to store organization-specific business data.",
+      "A configuration screen controlling where fields appear on a record.",
+      "An automation rule routing new records to the appropriate owner."
     ],
     "germanExplanation": "Ein bereits von Salesforce mitgeliefertes Objekt, z. B. Account, Contact oder Opportunity.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -251,11 +251,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Report Format",
-    "definition": "The layout style of a report, such as tabular, summary, matrix, or joined, which determines how rows and groupings are displayed.",
+    "definition": "The layout structure deciding how report rows and groupings display.",
     "distractorDefinitions": [
-      "A small visual element inside a dashboard, such as a chart or gauge.",
-      "The object and field selection available when building a report.",
-      "A folder used to organize and set sharing access for reports."
+      "The visual widget showing data from one underlying report on a dashboard.",
+      "The object and field template determining which records a report can query.",
+      "The shared storage container controlling who can view or manage reports."
     ],
     "germanExplanation": "Bestimmt die Darstellungsform eines Reports (tabellarisch, zusammenfassend, Matrix, verbunden) und damit, wie Zeilen und Gruppierungen angezeigt werden.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -268,11 +268,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Agentforce Service (formerly Service Cloud)",
-    "definition": "A Salesforce product focused on customer support, including Cases, Knowledge articles, and omni-channel routing.",
+    "definition": "A product suite built for customer support teams handling service requests.",
     "distractorDefinitions": [
-      "A Salesforce product focused on managing the sales pipeline, from Lead to closed Opportunity.",
-      "A free online learning platform with guided modules and hands-on challenges.",
-      "A marketplace for installing third-party apps built on the Salesforce platform."
+      "A Salesforce product suite built for sales teams managing active pipelines.",
+      "A free online learning portal with guided modules and hands-on tasks.",
+      "A digital marketplace for installing third-party Salesforce add-ons."
     ],
     "germanExplanation": "Ein Salesforce-Produkt mit Fokus auf Kundenservice, u. a. mit Cases, Knowledge-Artikeln und Omni-Channel-Routing.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -285,11 +285,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Trailhead Playground",
-    "definition": "A free, full-featured Salesforce org used for hands-on learning and practice, separate from any production environment.",
+    "definition": "A free Salesforce org used for hands-on practice apart from production.",
     "distractorDefinitions": [
-      "A paid sandbox environment used to test changes before deploying them to production.",
-      "The official Salesforce online marketplace for third-party apps.",
-      "A section of Trailhead that tracks a learner's earned badges and points."
+      "A paid test environment copied from production to validate upcoming changes.",
+      "An online forum where Salesforce practitioners exchange ideas and answers.",
+      "A Trailhead profile dashboard tracking earned points and completed badges."
     ],
     "germanExplanation": "Eine kostenlose, voll funktionsfähige Salesforce-Org zum praktischen Üben, getrennt von jeder produktiven Umgebung.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -302,11 +302,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Utility Bar",
-    "definition": "A footer bar in Lightning Experience that gives quick access to tools like a phone dialer, notes, or recent records without leaving the current page.",
+    "definition": "A fixed footer strip giving instant access to tools across any app page.",
     "distractorDefinitions": [
-      "The top navigation bar that lists an app's main tabs, such as Accounts or Opportunities.",
-      "The search field at the very top of every Lightning Experience page.",
-      "The area in Setup where administrators manage users and their profiles."
+      "A top header bar displaying an app's main tabs across every screen.",
+      "A persistent search input at the top of pages for finding records.",
+      "A dedicated admin console for managing org users and permissions."
     ],
     "germanExplanation": "Eine Fußleiste in Lightning Experience mit Schnellzugriff auf Werkzeuge wie Telefonwähler, Notizen oder zuletzt genutzte Datensätze, ohne die aktuelle Seite zu verlassen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -319,11 +319,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Lookup Field",
-    "definition": "A relationship field that links two objects without inheriting sharing or roll-up summaries, and can be optional or required.",
+    "definition": "A field linking two objects, optional or required, without roll-ups or sharing inheritance.",
     "distractorDefinitions": [
-      "A field that stores free text without any connection to another object.",
-      "A relationship where deleting the parent record automatically deletes all related child records.",
-      "A field that automatically calculates a value based on other fields on the same record."
+      "A tightly coupled relationship where deleting the parent record deletes all child records.",
+      "A read-only field that automatically calculates its value from fields on the record.",
+      "A standalone input field storing typed values without referencing another object."
     ],
     "germanExplanation": "Ein Beziehungsfeld, das zwei Objekte miteinander verknüpft, ohne automatisch Freigaben zu vererben oder Roll-Up-Summary-Felder zu unterstützen, und das optional oder verpflichtend konfiguriert werden kann.",
     "source": "Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
@@ -342,11 +342,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Dashboard Component",
-    "definition": "A single chart, table, or metric placed on a dashboard, based on the data from one underlying report.",
+    "definition": "A single visual element on a dashboard powered by one underlying report.",
     "distractorDefinitions": [
-      "The saved folder location where a dashboard is stored and shared.",
-      "A field within a report that groups values into custom ranges.",
-      "The automatic email sent to a user whenever a dashboard refreshes."
+      "A shared storage container defining who can view or edit saved dashboards.",
+      "A custom field inside a report that groups values into defined categories.",
+      "A scheduled notification emailing refreshed dashboard results to recipients."
     ],
     "germanExplanation": "Ein einzelnes Diagramm, eine Tabelle oder eine Kennzahl auf einem Dashboard, basierend auf den Daten eines zugrundeliegenden Reports.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -555,11 +555,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Notification",
-    "definition": "A short alert, shown via the bell icon, that informs a user about relevant activity, such as being mentioned in Chatter or assigned a task.",
+    "definition": "A bell-icon alert informing a user about relevant record activity.",
     "distractorDefinitions": [
-      "A saved, filtered list of records from a single object.",
-      "A footer bar with quick access to tools like a phone dialer.",
-      "A search bar that finds records across multiple objects at once."
+      "A saved table filtering records from one object by criteria.",
+      "A bottom app bar providing quick access to productivity widgets.",
+      "A header search box locating matching records across many objects."
     ],
     "germanExplanation": "Ein kurzer Hinweis über das Glockensymbol, der Nutzer über relevante Aktivitäten informiert, z. B. eine Erwähnung in Chatter oder eine zugewiesene Aufgabe.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -572,11 +572,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Contact",
-    "definition": "A standard object representing an individual person, typically linked to the Account they work for.",
+    "definition": "A standard object storing an individual usually linked to a parent Account.",
     "distractorDefinitions": [
-      "A standard object representing a company or organization.",
-      "A standard object representing a potential sale a team is tracking.",
-      "A standard object representing an unqualified person or company that has shown interest."
+      "A standard object representing a business, household, or organization.",
+      "A standard object tracking an active sales deal through closing stages.",
+      "A standard object capturing an unqualified prospect showing interest."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine einzelne Person repräsentiert, typischerweise verknüpft mit dem Account, für den sie arbeitet.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -589,11 +589,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Matrix Report",
-    "definition": "A report format that groups records by both rows and columns at the same time, useful for comparing two dimensions, such as region and product.",
+    "definition": "A report format grouping records across both rows and columns together.",
     "distractorDefinitions": [
-      "A report format that lists records as a simple, ungrouped table.",
-      "A report format that groups records along one dimension only, with subtotals.",
-      "A report format that combines multiple report types with different views on one page."
+      "A report format listing records as a plain, ungrouped data table.",
+      "A report format grouping records along rows only to show subtotals.",
+      "A report format displaying blocks from multiple report types side by side."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze gleichzeitig nach Zeilen und Spalten gruppiert. Damit lassen sich zwei Dimensionen wie Region und Produkt vergleichen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1457,11 +1457,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Customer 360",
-    "definition": "Salesforce's vision and set of connected products that give companies one unified view of the customer across sales, service, marketing, and other departments.",
+    "definition": "A connected product vision delivering one shared customer view across teams.",
     "distractorDefinitions": [
-      "The category of software used to manage customer relationships in general.",
-      "Salesforce's free official learning platform with modules and hands-on challenges.",
-      "An architecture principle where many customer organizations share the same infrastructure while their data stays separated."
+      "A software category focused on tracking customer interactions and pipeline.",
+      "A free online learning portal with guided modules and hands-on exercises.",
+      "A shared cloud architecture keeping each customer organization's data isolated."
     ],
     "germanExplanation": "Salesforces Vision und verbundene Produktfamilie, die Unternehmen eine einheitliche Kundensicht über Sales, Service, Marketing und mehr ermöglicht.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1474,11 +1474,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "CRM",
-    "definition": "Customer Relationship Management, the category of software focused on managing a company's interactions and relationships with customers and prospects.",
+    "definition": "Customer Relationship Management software for organizing customer dealings.",
     "distractorDefinitions": [
-      "Salesforce's vision of one unified view of the customer across departments.",
-      "A delivery model where users access software over the internet instead of installing it locally.",
-      "An architecture principle where many organizations share the same infrastructure while data stays separated."
+      "Salesforce's unified product vision connecting data across departments.",
+      "A cloud delivery model providing online software via recurring subscription.",
+      "A multi-tenant architecture separating each organization's stored records."
     ],
     "germanExplanation": "Customer Relationship Management, die Softwarekategorie, die sich auf die Verwaltung von Kundenbeziehungen und Interessenten konzentriert.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1491,11 +1491,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Multi-Tenancy",
-    "definition": "An architecture in which many different customer organizations share the same underlying infrastructure, while each organization's data remains logically separated from the others.",
+    "definition": "An architecture sharing platform infrastructure while keeping each org isolated.",
     "distractorDefinitions": [
-      "A delivery model where software is accessed over the internet instead of being installed locally.",
-      "Salesforce's vision of a single unified view of the customer across departments.",
-      "The category of software used to manage customer relationships."
+      "A subscription model delivering applications directly over the internet.",
+      "A connected suite uniting sales and service data around each customer.",
+      "A business software category built for managing customer relationships."
     ],
     "germanExplanation": "Eine Architektur, bei der sich viele Kunden-Organisationen dieselbe Infrastruktur teilen, während ihre Daten logisch voneinander getrennt bleiben.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1508,11 +1508,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Cloud Computing",
-    "definition": "The delivery of computing resources, such as storage, servers, and software, over the internet instead of running them on local hardware.",
+    "definition": "On-demand delivery of computing resources over the internet rather than locally.",
     "distractorDefinitions": [
-      "A delivery model in which software specifically is provided as a subscription service over the internet.",
-      "An architecture where many organizations share infrastructure while their data stays logically separated.",
-      "The category of software focused on managing customer relationships."
+      "Subscription access to ready-made applications hosted online by a vendor.",
+      "Shared platform hosting where each customer organization's data stays isolated.",
+      "Software designed to organize company interactions with buyers and prospects."
     ],
     "germanExplanation": "Die Bereitstellung von Rechenressourcen wie Speicher, Servern und Software über das Internet, statt sie auf lokaler Hardware zu betreiben.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1525,11 +1525,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "SaaS",
-    "definition": "Software as a Service, a delivery model in which users access software over the internet on a subscription basis instead of installing and maintaining it locally.",
+    "definition": "Software as a Service delivered via internet subscription without local setup.",
     "distractorDefinitions": [
-      "The broader delivery of computing resources like storage and servers over the internet.",
-      "An architecture where many organizations share infrastructure while data stays logically separated.",
-      "The category of software used to manage customer relationships."
+      "The broader internet delivery of raw servers, storage, and platform infrastructure.",
+      "An architecture where multiple orgs share infrastructure with isolated data.",
+      "A software category focused on managing buyer interactions and customer support."
     ],
     "germanExplanation": "Software as a Service, ein Liefermodell, bei dem Nutzer Software abonnementbasiert über das Internet verwenden, statt sie lokal zu installieren.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1542,11 +1542,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Career Path",
-    "definition": "The range of job roles, such as administrator, developer, or consultant, that a person can pursue within the Salesforce ecosystem, often supported by specific Trailhead trails and certifications.",
+    "definition": "A structured progression of Salesforce ecosystem roles supported by Trailhead.",
     "distractorDefinitions": [
-      "An online community where Salesforce users, admins, and developers connect and share knowledge.",
-      "A credential that verifies a person's skills and knowledge on the Salesforce platform.",
-      "Salesforce's free official learning platform with modules and hands-on challenges."
+      "An online network where Salesforce professionals ask questions and share tips.",
+      "An official credential validating platform knowledge through a proctored exam.",
+      "A free online learning hub offering interactive modules and hands-on challenges."
     ],
     "germanExplanation": "Die Bandbreite an Rollen, z. B. Administrator, Entwickler oder Berater, die eine Person im Salesforce-Ökosystem verfolgen kann, oft unterstützt durch Trailhead-Trails.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1559,11 +1559,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Salesforce Certification",
-    "definition": "A credential earned by passing an official exam that verifies a person's knowledge and skills on a specific area of the Salesforce platform.",
+    "definition": "An official exam-verified credential proving skills in a Salesforce domain.",
     "distractorDefinitions": [
-      "The range of job roles a person can pursue within the Salesforce ecosystem.",
-      "An online community where Salesforce users, admins, and developers connect and share knowledge.",
-      "A free, full-featured Salesforce org used for hands-on learning and practice."
+      "A range of ecosystem job roles supported by guided learning paths.",
+      "An online community where practitioners connect and solve problems.",
+      "A free practice org used for completing hands-on platform exercises."
     ],
     "germanExplanation": "Ein durch das Bestehen einer offiziellen Prüfung erworbener Nachweis, der Kenntnisse und Fähigkeiten in einem bestimmten Salesforce-Bereich bestätigt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1576,11 +1576,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Trailhead",
-    "definition": "Salesforce's free, official online learning platform that offers modules, trails, and hands-on challenges for building platform skills.",
+    "definition": "Salesforce's free learning platform offering guided modules and practice tasks.",
     "distractorDefinitions": [
-      "An online community where Salesforce users, admins, and developers connect and share knowledge.",
-      "A free, full-featured Salesforce org used for hands-on learning, separate from a production environment.",
-      "Salesforce's online marketplace for third-party apps and components."
+      "An online forum where Salesforce users connect and answer product questions.",
+      "A free personal Salesforce org used for building and testing real configurations.",
+      "An online marketplace offering third-party apps built for the platform."
     ],
     "germanExplanation": "Salesforces kostenlose, offizielle Online-Lernplattform mit Modulen, Trails und praktischen Übungen zum Aufbau von Plattform-Kenntnissen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
@@ -1593,11 +1593,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Chatter",
-    "definition": "Salesforce's built-in collaboration tool that lets users post updates, follow records, and comment in a feed similar to a social network.",
+    "definition": "A built-in feed tool allowing users to post updates and discuss records.",
     "distractorDefinitions": [
-      "A named collaboration space where users discuss a specific topic and share files, similar to a group on a social network.",
-      "A setting on an object that determines which field changes automatically appear as feed updates.",
-      "A chronological view on a record showing past and upcoming tasks, events, and emails."
+      "A dedicated space where team members discuss a shared topic and exchange files.",
+      "An object setting that posts automatic updates whenever selected fields change.",
+      "A chronological record panel listing completed calls, emails, and open tasks."
     ],
     "germanExplanation": "Salesforces eingebautes Kollaborationswerkzeug, mit dem Nutzer Updates posten, Datensätzen folgen und kommentieren können, ähnlich einem sozialen Feed.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
