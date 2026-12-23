@@ -573,14 +573,22 @@
             "explanation": "Betrifft automatische Bestätigungs-E-Mails, nicht die Statusabfolge eines Cases."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit jede Anfrageart ihren eigenen Statusprozess auf demselben Objekt durchläuft?"
       }
     ],
     "signalWordAnalysis": [
       "'short two-step' vs. 'longer, multi-stage process' auf demselben Objekt verweist auf unterschiedliche Support Processes je Record Type."
     ],
     "germanExplanation": "Support Processes sind Salesforces Werkzeug, um je Case-Record-Type eine eigene Statusabfolge zu definieren.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "scenarioDe": "Universal Containers bearbeitet zwei sehr unterschiedliche Arten von Support-Anfragen: einfache Produktfragen, die einem kurzen zweistufigen Lösungsprozess folgen sollen, und komplexe technische Probleme, die einen längeren, mehrstufigen Prozess mit zusätzlichen Statuswerten erfordern. Beide Anfragearten werden weiterhin als dasselbe Objekt erfasst.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "support-process"
   },
   {
     "id": "read-adm-011",
@@ -2701,7 +2709,8 @@
             "explanation": "Rein informativer Text, keine technische Fristüberwachung."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zugesagten Fristen zu verfolgen und durchzusetzen?"
       }
     ],
     "signalWordAnalysis": [
@@ -2709,7 +2718,14 @@
       "'warn agents when a deadline is approaching' verweist auf die Warnfunktion von Milestones innerhalb eines Entitlement Process."
     ],
     "germanExplanation": "Entitlement Processes mit Milestones sind der Standardmechanismus, um zugesagte Service-Fristen zu verfolgen und zu warnen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten warnt, wenn eine Frist näher rückt.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "case-team-and-entitlement-milestone"
   },
   {
     "id": "read-adm-037",
@@ -2751,14 +2767,22 @@
             "explanation": "Eine reine Vorlage ohne Automatisierung wird nicht automatisch versendet."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Bestätigung automatisch zu versenden?"
       }
     ],
     "signalWordAnalysis": [
-      "'immediately receive a polite confirmation email... without any agent having to send it manually' verweist direkt auf eine Auto-Response Rule."
+      "'immediately receive a polite confirmation email' und 'without any agent having to send it manually' verweisen direkt auf eine Auto-Response Rule."
     ],
     "germanExplanation": "Auto-Response Rules sind speziell für automatische Eingangsbestätigungen bei neu erstellten Cases gedacht.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers möchte, dass jeder Kunde, der über das Kontaktformular der Website eine Support-Anfrage einreicht, sofort eine höfliche Bestätigungs-E-Mail erhält, die ihm mitteilt, dass seine Anfrage eingegangen ist – ohne dass ein Mitarbeiter sie manuell senden muss.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "auto-response-rules"
   },
   {
     "id": "read-adm-038",
@@ -2800,7 +2824,8 @@
             "explanation": "Ein Case Team fügt einem einzelnen Case gezielt mehrere Personen mit jeweils festgelegter Rolle hinzu, ohne den Case-Besitzer zu ändern."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Support-Mitarbeiter dem Case hinzufügen, um die richtigen Personen einzubinden?"
       }
     ],
     "signalWordAnalysis": [
@@ -2808,7 +2833,14 @@
       "'without changing who owns the case' schließt aus, den Case einer Queue zu übergeben."
     ],
     "germanExplanation": "Ein Case Team ist die passende, auf einen einzelnen Case begrenzte Lösung für Zusammenarbeit mehrerer Spezialisten.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein besonders komplexer Support-Case bei Universal Containers benötigt die Mitarbeit eines Produktspezialisten, eines Abrechnungsspezialisten und des regulären Support-Mitarbeiters des Kunden – alle arbeiten nur an diesem einen Case zusammen, ohne dass sich ändert, wer der Eigentümer des Case ist.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "case-team"
   },
   {
     "id": "read-adm-039",
@@ -2850,15 +2882,23 @@
             "explanation": "Queues betreffen Zuweisung, nicht die verfügbaren Status-Werte eines Case."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zwei unterschiedlichen Status-Sets für Cases anzubieten?"
       }
     ],
     "signalWordAnalysis": [
-      "'two very different support experiences... with only two statuses' und 'additional statuses' verweisen auf unterschiedliche Support Processes je Record Type.",
+      "'two very different support experiences', 'with only two statuses' und 'additional statuses' verweisen auf unterschiedliche Support Processes je Record Type.",
       "'Both are still logged as Case records' bestätigt, dass es sich um dasselbe Objekt mit unterschiedlichen Prozessen handelt."
     ],
     "germanExplanation": "Support Processes gekoppelt an Record Types ermöglichen unterschiedliche Status-Sets für verschiedene Case-Typen desselben Objekts.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers bietet zwei sehr unterschiedliche Support-Erfahrungen: einen leichten Self-Service-Ablauf für einfache Produktfragen mit nur zwei Statuswerten und einen detaillierten mehrstufigen Prozess für komplexe technische Probleme mit zusätzlichen Statuswerten wie 'Waiting on Engineering'. Beide werden weiterhin als Case-Datensätze erfasst.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "support-process"
   },
   {
     "id": "read-adm-040",
@@ -6078,7 +6118,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "Email-to-Case receives hardware requests. New cases must go to the Hardware queue. Open cases must be escalated after a time limit. Customers should get an initial acknowledgment.",
-    "scenarioDe": "Hardwareanfragen kommen per Email-to-Case. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden erhalten eine Bestätigung.",
+    "scenarioDe": "Hardwareanfragen kommen per Email-to-Case. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden sollen eine Eingangsbestätigung erhalten.",
     "questions": [
       {
         "id": "read-adm-exp-a6-q1",
@@ -6148,13 +6188,22 @@
       }
     ],
     "signalWordAnalysis": [
-      "routing",
-      "overdue",
-      "initial acknowledgment",
-      "template"
+      "'initial routing' und 'overdue escalation' in Teilfrage 1.",
+      "'initial acknowledgment' im Szenario.",
+      "'matching template' in Teilfrage 2."
     ],
     "germanExplanation": "Zuweisung bestimmt den Besitzer; Eskalation reagiert auf das Fallalter. Die Auto-Response Rule sendet die passende Eingangsbestätigung.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/prep-for-service-and-support-applications"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/prep-for-service-and-support-applications",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "assignment-and-escalation-rules"
   },
   {
     "id": "read-adm-exp-a7",

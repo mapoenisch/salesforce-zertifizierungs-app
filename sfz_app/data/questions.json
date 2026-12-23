@@ -745,7 +745,13 @@
       "'automatically land with the Tier 2 support team' verweist auf eine Assignment Rule mit Queue als Ziel."
     ],
     "germanExplanation": "Case Assignment Rules mit Queues als Ziel sind die Standardlösung für automatisches, teambasiertes Case-Routing.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "assignment-and-escalation-rules"
   },
   {
     "id": "q-adm-016",
@@ -769,7 +775,7 @@
         "id": "c",
         "text": "A case assignment rule.",
         "correct": false,
-        "explanation": "Assignment Rules weisen den Case einem Besitzer zu, senden aber keine Bestätigungs-E-Mail."
+        "explanation": "Assignment Rules weisen den Case einem Besitzer zu, bestätigen dem Kunden aber nichts."
       },
       {
         "id": "a",
@@ -788,7 +794,13 @@
       "'immediately receive an automated confirmation email' ist das Signal für eine Auto-Response Rule."
     ],
     "germanExplanation": "Auto-Response Rules senden automatisch Bestätigungs-E-Mails bei Case- oder Lead-Eingang über definierte Kanäle.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "auto-response-rules"
   },
   {
     "id": "q-adm-017",
@@ -2485,7 +2497,13 @@
       "'guarantees a first response within 2 hours and full resolution within 24 hours' beschreibt exakt Entitlement-Meilensteine."
     ],
     "germanExplanation": "Entitlement Processes mit Meilensteinen sind das Standardwerkzeug, um vertragliche Service-Level-Fristen nachzuverfolgen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "case-team-and-entitlement-milestone"
   },
   {
     "id": "q-adm-037",
@@ -4618,10 +4636,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically be reassigned... without an agent having to notice and escalate it manually' ist das Signal für eine Case Escalation Rule."
+      "'automatically be reassigned' und 'without an agent having to notice and escalate it manually' sind das Signal für eine Case Escalation Rule."
     ],
     "germanExplanation": "Case Escalation Rules überwachen automatisch die Bearbeitungszeit offener Cases und lösen bei Fristüberschreitung definierte Aktionen wie eine Neuzuweisung aus.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "case-escalation-rules"
   },
   {
     "id": "q-adm-073",
@@ -4661,10 +4685,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'different sequence of status values and... a different set of fields' verweist auf Support Process + Record Types + Page Layouts kombiniert."
+      "'different sequence of status values' und 'a different set of fields' verweisen auf Support Process + Record Types + Page Layouts kombiniert."
     ],
     "germanExplanation": "Ein Support Process legt den Status-Ablauf für einen bestimmten Case-Prozess fest und wird zusammen mit Record Types und eigenen Page Layouts genutzt, um unterschiedliche Fallarten auf demselben Objekt abzubilden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "support-process"
   },
   {
     "id": "q-adm-074",
@@ -4704,10 +4734,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'sit in a shared pool that any available agent... can claim' ist das direkte Signal für eine Queue."
+      "'sit in a shared pool' und 'can claim' sind das direkte Signal für eine Queue."
     ],
     "germanExplanation": "Queues sind gemeinsame Postfächer für Datensätze wie Cases; jedes Mitglied der Queue kann offene Fälle übernehmen und bearbeiten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.setting_up_queues.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "queue"
   },
   {
     "id": "q-adm-075",
@@ -4750,7 +4786,13 @@
       "'automatically suggest the most likely Case Reason and Case Type based on the wording' verweist direkt auf Einstein Case Classification."
     ],
     "germanExplanation": "Einstein Case Classification nutzt KI, um basierend auf dem Falltext automatisch passende Werte für Felder wie Case Reason oder Case Type vorzuschlagen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.cc_service_what_is.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentforce-case-classification"
   },
   {
     "id": "q-adm-076",
@@ -4793,7 +4835,13 @@
       "'automatically routed to the specific available agent who has the right skill set and current capacity' ist das Signal für Omni-Channel-Routing."
     ],
     "germanExplanation": "Omni-Channel verteilt eingehende Arbeit (Cases, Chats) automatisch an verfügbare Agenten basierend auf Skills und aktueller Kapazität, statt sie nur in einer statischen Queue bereitzustellen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.omnichannel_intro.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "omni-channel-routing"
   },
   {
     "id": "q-adm-077",
@@ -4884,10 +4932,16 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'automatically become a case that is immediately routed... based on the email subject line' verlangt sowohl die automatische Fallerstellung (Email-to-Case) als auch die automatische Zuweisung (Assignment Rule)."
+      "'automatically become a case' und 'based on the email subject line' verlangen sowohl die automatische Fallerstellung (Email-to-Case) als auch die automatische Zuweisung (Assignment Rule)."
     ],
     "germanExplanation": "Email-to-Case erstellt automatisch Cases aus eingehenden E-Mails; eine Case Assignment Rule routet diese anschließend automatisch anhand von Kriterien wie dem Betreff an die passende Queue.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.setting_up_email-to-case.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "email-to-case"
   },
   {
     "id": "q-adm-079",
@@ -4930,7 +4984,13 @@
       "'quickly find and attach a previously written internal article' verweist direkt auf Salesforce Knowledge."
     ],
     "germanExplanation": "Salesforce Knowledge stellt wiederverwendbare Artikel bereit, die Agenten direkt am Case suchen und anhängen können, um wiederkehrende Probleme schneller zu lösen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.knowledge_setup_users_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "knowledge"
   },
   {
     "id": "q-adm-080",
@@ -11810,7 +11870,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A technical support desk wants incoming live chats and high-priority Cases to be routed automatically to available agents based on their current workload capacity and language skills. Which two Omni-Channel configuration components are required to route work items by workload and skills? (Choose two.)",
-    "questionTextDe": "Welche zwei Omni-Channel-Konfigurationskomponenten sind erforderlich, um Arbeitsvorgänge nach Auslastung und Fähigkeiten zu verteilen? (Wähle zwei.)",
+    "questionTextDe": "Ein technischer Support-Desk möchte, dass eingehende Live-Chats und Cases mit hoher Priorität automatisch an verfügbare Agenten verteilt werden – abhängig von deren aktueller Arbeitsauslastung und Sprachkenntnissen. Welche zwei Omni-Channel-Konfigurationskomponenten sind erforderlich, um Arbeitsvorgänge nach Auslastung und Fähigkeiten zu verteilen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11842,7 +11902,17 @@
       "Signalbegriffe: \"incoming live chats and high-priority Cases\", \"routed automatically to available agents based on their current workload capacity and language skills\"."
     ],
     "germanExplanation": "Omni-Channel steuert die Kapazität von Agenten über Presence Configurations und ordnet Vorgänge über Skills-Based Routing (oder Omni-Channel Flows) anhand hinterlegter Skills zu.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Omni-Channel for Administrators."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Omni-Channel for Administrators.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.service_presence_create_presence_configurations.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.omnichannel_skills_based_routing_assign_skills.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=service.omnichannel_skills_based_routing_how_it_works.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "omni-channel-routing"
   },
   {
     "id": "adm-new-066",
@@ -11853,7 +11923,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A customer support organization guarantees Platinum customers a 1-hour first response time and a 4-hour resolution time on all submitted Cases. Which Agentforce Service (formerly Service Cloud) features should the administrator configure to enforce and track these contractual SLAs?",
-    "questionTextDe": "Welche Service-Cloud-Funktionen sollte der Administrator konfigurieren, um diese vertraglichen SLAs durchzusetzen und nachzuverfolgen?",
+    "questionTextDe": "Eine Kunden-Support-Organisation garantiert Platinum-Kunden eine Erstantwortzeit von 1 Stunde und eine Lösungszeit von 4 Stunden für alle eingereichten Cases. Welche Agentforce Service (früher Service Cloud)-Funktionen sollte der Administrator konfigurieren, um diese vertraglichen SLAs durchzusetzen und nachzuverfolgen?",
     "type": "single-choice",
     "options": [
       {
@@ -11885,7 +11955,13 @@
       "Signalbegriffe: \"guarantees Platinum customers a 1-hour first response time and a 4-hour resolution time\", \"contractual SLAs\"."
     ],
     "germanExplanation": "Entitlements definieren den Support-Anspruch eines Kunden, während Entitlement Processes und Milestones die zeitkritischen SLA-Schritte (inkl. Warn- und Überschreitungsaktionen) abbilden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Entitlement Management & Milestones."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Entitlement Management & Milestones.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "case-team-and-entitlement-milestone"
   },
   {
     "id": "adm-new-067",
@@ -11896,7 +11972,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Support agents repeatedly perform the same five clicks on routine password-reset Cases: insert a standard email reply, set Case Status to 'Closed', update Reason to 'Password Reset', and send the email. Which Service Console productivity tool allows agents to execute all these steps with a single click?",
-    "questionTextDe": "Welches Produktivitätstool in der Service Console ermöglicht es Agenten, alle diese Schritte mit einem einzigen Klick auszuführen?",
+    "questionTextDe": "Support-Agenten führen bei Routine-Cases zum Passwort-Reset immer wieder dieselben fünf Klicks aus: eine Standard-E-Mail-Antwort einfügen, den Case-Status auf 'Closed' setzen, den Grund auf 'Password Reset' aktualisieren und die E-Mail senden. Welches Produktivitätstool in der Service Console ermöglicht es Agenten, alle diese Schritte mit einem einzigen Klick auszuführen?",
     "type": "single-choice",
     "options": [
       {
@@ -11928,7 +12004,13 @@
       "Signalbegriffe: \"repeatedly perform the same five clicks\", \"execute all these steps with a single click\"."
     ],
     "germanExplanation": "Macros automatisieren wiederkehrende Klick- und Eingabefolgen in der Service Console (inklusive Senden von E-Mails bei irreversiblen Makros) mit einem einzigen Klick.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Automate Repetitive Tasks with Macros."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Automate Repetitive Tasks with Macros.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.macros_irreversible_macros.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "macros"
   },
   {
     "id": "adm-new-068",
@@ -11939,7 +12021,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A company implements Salesforce Knowledge so support agents can attach solution articles to Cases and customers can browse self-service articles in an Experience Cloud portal. Which two statements accurately describe Salesforce Knowledge configuration? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben die Konfiguration von Salesforce Knowledge korrekt? (Wähle zwei.)",
+    "questionTextDe": "Ein Unternehmen implementiert Salesforce Knowledge, damit Support-Agenten Lösungsartikel an Cases anhängen und Kunden Self-Service-Artikel in einem Experience Cloud-Portal durchsuchen können. Welche zwei Aussagen beschreiben die Konfiguration von Salesforce Knowledge korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11968,11 +12050,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Salesforce Knowledge\", \"attach solution articles\", \"Experience Cloud portal\". Distraktoren: Draft-Artikel sind nicht öffentlich sichtbar",
-      "Autoren benötigen die 'Knowledge User'-Lizenz."
+      "Signalbegriffe: \"Salesforce Knowledge\", \"attach solution articles\", \"Experience Cloud portal\". Draft-Artikel sind nicht öffentlich sichtbar"
     ],
     "germanExplanation": "In Salesforce Knowledge steuern Data Categories die hierarchische Einordnung und Sichtbarkeit von Artikeln, während Autoren und Publisher die Feature-Lizenz 'Knowledge User' benötigen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Lightning Knowledge Setup & Data Categories."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Lightning Knowledge Setup & Data Categories.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.category_whatis.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.knowledge_setup_users_lex.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Knowledge User Access in Lightning Experience",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "knowledge"
   },
   {
     "id": "adm-new-069",
@@ -11983,7 +12073,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "When a customer submits a support request via the company's Web-to-Case form, management wants an immediate personalized confirmation email sent to the customer with their new Case Number. Which native Salesforce rule type should the administrator configure?",
-    "questionTextDe": "Welchen nativen Salesforce-Regeltyp sollte der Administrator konfigurieren?",
+    "questionTextDe": "Wenn ein Kunde eine Support-Anfrage über das Web-to-Case-Formular des Unternehmens einreicht, möchte das Management, dass dem Kunden sofort eine personalisierte Bestätigungs-E-Mail mit der neuen Case-Nummer geschickt wird. Welchen nativen Salesforce-Regeltyp sollte der Administrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
@@ -12012,10 +12102,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"submits a support request via Web-to-Case\", \"immediate personalized confirmation email sent to the customer\"."
+      "Signalbegriffe: \"submits a support request\", \"Web-to-Case form\", \"immediate personalized confirmation email sent to the customer\"."
     ],
     "germanExplanation": "Case Auto-Response Rules versenden sofort nach Erstellung eines Cases (über Web-to-Case, Email-to-Case oder Portal) eine passende E-Mail-Vorlage an den Kunden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Auto-Response Rules."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Auto-Response Rules.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "auto-response-rules"
   },
   {
     "id": "adm-new-070",
@@ -12026,7 +12122,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A support team needs a shared holding bucket for incoming Tier-1 Cases so any available Tier-1 agent can claim and take ownership of the next unassigned ticket. Which Salesforce feature should the administrator configure?",
-    "questionTextDe": "Welche Salesforce-Funktion sollte der Administrator konfigurieren?",
+    "questionTextDe": "Ein Support-Team braucht einen gemeinsamen Sammelbereich für eingehende Tier-1-Cases, damit jeder verfügbare Tier-1-Agent den nächsten nicht zugewiesenen Ticket übernehmen und Eigentümer werden kann. Welche Salesforce-Funktion sollte der Administrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
@@ -12051,14 +12147,20 @@
         "id": "d",
         "text": "A Territory Hierarchy for Support",
         "correct": false,
-        "explanation": "Territories ordnen Accounts dem Vertrieb zu."
+        "explanation": "Territories ordnen Datensätze wie Accounts, Leads und Opportunities zu, sind aber kein gemeinsames Case-Postfach."
       }
     ],
     "signalWordAnalysis": [
       "Signalbegriffe: \"shared holding bucket\", \"any available Tier-1 agent can claim and take ownership\"."
     ],
     "germanExplanation": "Queues dienen als gemeinsame Warteschlangen für nicht zugewiesene Datensätze (z. B. Cases oder Leads), aus denen berechtigte Gruppenmitglieder Datensätze übernehmen können.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Queues."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Queues.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.setting_up_queues.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "queue"
   },
   {
     "id": "adm-new-071",
@@ -12069,7 +12171,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A customer emails the support team regarding an existing open Case, and instead of attaching the reply to the existing thread, Salesforce creates a brand-new Case. Which Email-to-Case feature must be enabled to match incoming email replies to existing Case records reliably?",
-    "questionTextDe": "Welche Email-to-Case-Funktion muss aktiviert sein, um eingehende E-Mail-Antworten zuverlässig bestehenden Case-Datensätzen zuzuordnen?",
+    "questionTextDe": "Ein Kunde schreibt eine E-Mail zum Support-Team zu einem bestehenden offenen Case, und statt die Antwort an den bestehenden Verlauf anzuhängen, erstellt Salesforce einen brandneuen Case. Welche Email-to-Case-Funktion muss aktiviert sein, um eingehende E-Mail-Antworten zuverlässig bestehenden Case-Datensätzen zuzuordnen?",
     "type": "single-choice",
     "options": [
       {
@@ -12101,7 +12203,16 @@
       "Signalbegriffe: \"emails the support team regarding an existing open Case\", \"match incoming email replies to existing Case records\"."
     ],
     "germanExplanation": "Lightning Threading verknüpft ausgehende und eingehende E-Mails über E-Mail-Header sowie sichere Threading-Tokens eindeutig mit dem bestehenden Case-Datensatz.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Lightning Threading in Email-to-Case."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Lightning Threading in Email-to-Case.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.support_email_to_case_threading.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.customizesupport_email_thread_update.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "email-to-case-threading"
   },
   {
     "id": "adm-new-073",
