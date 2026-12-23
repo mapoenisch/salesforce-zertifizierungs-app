@@ -288,7 +288,7 @@
     "definition": "A free Salesforce org used for hands-on practice apart from production.",
     "distractorDefinitions": [
       "A paid test environment copied from production to validate upcoming changes.",
-      "An online forum where Salesforce practitioners exchange ideas and answers.",
+      "A Slack-based community where Salesforce practitioners exchange ideas and answers.",
       "A Trailhead profile dashboard tracking earned points and completed badges."
     ],
     "germanExplanation": "Eine kostenlose, voll funktionsfähige Salesforce-Org zum praktischen Üben, getrennt von jeder produktiven Umgebung.",
@@ -1599,7 +1599,7 @@
     "term": "Trailhead",
     "definition": "Salesforce's free learning platform offering guided modules and practice tasks.",
     "distractorDefinitions": [
-      "An online forum where Salesforce users connect and answer product questions.",
+      "A Slack-based community where Salesforce users connect and answer product questions.",
       "A free personal Salesforce org used for building and testing real configurations.",
       "An online marketplace offering third-party apps built for the platform."
     ],

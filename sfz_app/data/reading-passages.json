@@ -961,7 +961,7 @@
             "id": "a",
             "text": "Use Global Search at the top of the page and type the Contact's name.",
             "correct": true,
-            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat. Das hilft, wenn unklar ist, in welcher App oder Liste der Datensatz liegt."
+            "explanation": "Global Search durchsucht durchsuchbare Objekte und Felder, auf die der Nutzer Zugriff hat. Das hilft, wenn unklar ist, in welcher App oder Objektliste der Contact-Datensatz liegt."
           },
           {
             "id": "b",
@@ -987,9 +987,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'does not know which app or object' schließt objektspezifische Lösungen wie List Views aus und verweist auf eine objektübergreifende Suche."
+      "'does not know which app or object list' schließt eine einzelne App oder Objektliste aus und verweist auf die globale Suche."
     ],
-    "germanExplanation": "Global Search ist das richtige Werkzeug, wenn der Objekttyp eines gesuchten Datensatzes unklar ist.",
+    "germanExplanation": "Global Search ist das richtige Werkzeug, wenn unklar ist, in welcher App oder Objektliste der gesuchte Contact liegt; es durchsucht durchsuchbare Objekte und Felder, auf die der Nutzer Zugriff hat.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
@@ -4486,7 +4486,7 @@
             "id": "a",
             "text": "The Trailblazer Community, including local user groups",
             "correct": true,
-            "explanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über Foren, Events und lokale User Groups zum gegenseitigen Lernen und Netzwerken."
+            "explanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über den Austausch in Slack, Events und lokale Community Groups (frühere Webforen sind seit 30.10.2026 nur noch ein lesbares Archiv)."
           }
         ],
         "difficulty": "easy",
@@ -4496,13 +4496,16 @@
     "signalWordAnalysis": [
       "'ask questions whenever they get stuck' und 'meet other Trailblazers in their own city' verweisen auf die Trailblazer Community mit lokalen User Groups."
     ],
-    "germanExplanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über Foren, Events und lokale User Groups zum gegenseitigen Lernen und Netzwerken.",
+    "germanExplanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über Slack-Kanäle, Events und lokale Community Groups zum gegenseitigen Lernen und Netzwerken (die früheren Webforen sind seit 30.10.2026 nur noch als Archiv lesbar).",
     "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
     "topicKey": "trailblazer-community",
     "evidence": {
       "url": "https://trailhead.salesforce.com/trailblazercommunity",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
+      ]
     },
     "scenarioDe": "Eine frisch zertifizierte Administratorin möchte weiter von erfahrenen Salesforce-Fachleuten lernen, bei kniffligen Fragen aus echten Projekten um Rat fragen und andere Trailblazer in ihrer eigenen Stadt bei persönlichen Treffen kennenlernen."
   },
@@ -4688,12 +4691,12 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A support agent wants to know immediately, right inside Salesforce, whenever someone mentions them in a Chatter post, without constantly refreshing pages to check manually.",
+    "scenario": "In an org where Chatter and email notifications are enabled, a support agent wants to see an alert inside Salesforce when someone mentions them in a Chatter post, without constantly refreshing pages to check manually.",
     "questions": [
       {
         "id": "read-fnd-021-q1",
         "type": "single-choice",
-        "text": "Where can the agent see these real-time alerts?",
+        "text": "Where can the agent see these in-app alerts?",
         "options": [
           {
             "id": "b",
@@ -4711,34 +4714,36 @@
             "id": "d",
             "text": "Global Search",
             "correct": false,
-            "explanation": "Global Search dient der Datensatzsuche, nicht der Anzeige von Echtzeit-Benachrichtigungen."
+            "explanation": "Global Search dient der Datensatzsuche, nicht der Anzeige von In-App-Benachrichtigungen."
           },
           {
             "id": "a",
             "text": "The notification bell icon in the top navigation bar",
             "correct": true,
-            "explanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen und andere Ereignisse in Echtzeit an."
+            "explanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt In-App-Benachrichtigungen zu Erwähnungen an – vorausgesetzt, Chatter ist aktiviert und in den persönlichen Chatter-E-Mail-Einstellungen bleibt „Receive emails“ eingeschaltet (Deaktivieren unterdrückt auch Glockenmeldungen)."
           }
         ],
         "difficulty": "easy",
-        "questionTextDe": "Wo kann der Mitarbeiter diese Echtzeit-Benachrichtigungen sehen?"
+        "questionTextDe": "Wo kann der Mitarbeiter diese In-App-Benachrichtigungen sehen?"
       }
     ],
     "signalWordAnalysis": [
-      "'immediately, right inside Salesforce, whenever someone mentions them' und 'without constantly refreshing pages' beschreiben Benachrichtigungen über das Glockensymbol."
+      "'when someone mentions them' und 'without constantly refreshing pages' verweisen auf die Benachrichtigungsglocke in der oberen Navigationsleiste (Voraussetzung: Chatter und „Receive emails“ aktiv)."
     ],
-    "germanExplanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen und andere Ereignisse in Echtzeit an.",
+    "germanExplanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt In-App-Benachrichtigungen für Chatter-Erwähnungen an, sofern Chatter aktiviert ist (seit Summer '26 in neuen Orgs standardmäßig aus) und „Receive emails“ in den persönlichen Chatter-E-Mail-Einstellungen eingeschaltet ist (Desktop und Mobile App zeigen Benachrichtigungen der letzten 30 Tage).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.collab_add_mentioning_people.htm&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.notif_builder_considerations.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.notif_builder_considerations.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.collab_email_settings.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "notifications",
-    "scenarioDe": "Ein Support-Mitarbeiter möchte direkt in Salesforce sofort erfahren, sobald ihn jemand in einem Chatter-Beitrag erwähnt, ohne ständig Seiten manuell neu laden zu müssen."
+    "scenarioDe": "In einer Org, in der Chatter und E-Mail-Benachrichtigungen aktiviert sind, möchte ein Support-Mitarbeiter direkt in Salesforce einen Hinweis sehen, wenn ihn jemand in einem Chatter-Beitrag erwähnt, ohne ständig Seiten manuell neu laden zu müssen."
   },
   {
     "id": "read-fnd-022",
@@ -5509,7 +5514,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "An administrator built a simple tabular report listing every Opportunity with no grouping at all, and then tried to add a chart to this report in the Report Builder, but found that the option to add certain chart types was not available.",
+    "scenario": "An administrator built a simple tabular report listing every Opportunity with no grouping at all, and then tried to add a chart to this report in the Report Builder, but found that the Add Chart button was not available.",
     "questions": [
       {
         "id": "read-fnd-035-q1",
@@ -5518,15 +5523,15 @@
         "options": [
           {
             "id": "b",
-            "text": "Charts in reports only work when the report is first placed on a dashboard.",
+            "text": "Report charts are only available after the report has been saved to a shared folder.",
             "correct": false,
-            "explanation": "Diagramme lassen sich direkt im Report Builder hinzufügen; ein Dashboard ist dafür nicht nötig."
+            "explanation": "Ein Bericht braucht zum Hinzufügen eines Diagramms im Report Builder mindestens eine Gruppierung, nicht zuerst einen geteilten Ordner."
           },
           {
             "id": "a",
-            "text": "Tabular reports have no grouping, and some chart types need grouped, summarized data to work properly.",
+            "text": "Tabular reports have no grouping, and Add Chart requires at least one group in the report.",
             "correct": true,
-            "explanation": "Manche Diagrammtypen benötigen gruppierte und summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen."
+            "explanation": "Um im Lightning Report Builder auf „Add Chart“ zu klicken, muss der Bericht mindestens eine Gruppierung enthalten; ein ungruppierter Tabular Report hat keine Gruppierung."
           },
           {
             "id": "c",
@@ -5546,17 +5551,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'no grouping at all' und 'certain chart types was not available' verweisen darauf, dass gruppierte Daten (Summary/Matrix Report) für viele Dashboard-Diagramme nötig sind."
+      "'no grouping at all' und 'Add Chart button was not available' verweisen darauf, dass im Lightning Report Builder zum Hinzufügen eines Diagramms mindestens eine Gruppierung erforderlich ist."
     ],
-    "germanExplanation": "Manche Diagrammtypen benötigen gruppierte und summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "germanExplanation": "Um im Lightning Report Builder ein Diagramm hinzuzufügen (Add Chart), muss der Bericht mindestens eine Gruppierung enthalten. Ein ungruppierter Tabular Report besitzt keine Gruppierung, weshalb Add Chart nicht verfügbar ist.",
+    "source": "Eigene Formulierung; Salesforce Help: Build a Report in Lightning Experience (sf.reports_build_lex.htm)",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.reports_build_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer Editions, Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "report-charts",
-    "scenarioDe": "Ein Administrator hat einen einfachen Tabular Report erstellt, der jede Opportunity völlig ohne Gruppierung auflistet, und anschließend im Report Builder versucht, diesem Bericht ein Diagramm hinzuzufügen. Dabei stellte er fest, dass die Option für bestimmte Diagrammtypen nicht verfügbar war."
+    "scenarioDe": "Ein Administrator hat einen einfachen Tabular Report erstellt, der jede Opportunity völlig ohne Gruppierung auflistet, und anschließend im Report Builder versucht, diesem Bericht ein Diagramm hinzuzufügen. Dabei stellte er fest, dass die Schaltfläche Add Chart nicht verfügbar war."
   },
   {
     "id": "read-adm-exp-a1",

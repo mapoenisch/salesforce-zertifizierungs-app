@@ -2868,15 +2868,15 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A user wants to jump back to a record they were working on ten minutes ago, without searching for it by name again. What is the fastest option?",
-    "questionTextDe": "Ein Nutzer möchte zu einem Datensatz zurückkehren, an dem er vor zehn Minuten gearbeitet hat, ohne ihn erneut nach Namen zu suchen. Was ist die schnellste Option?",
+    "questionText": "A user is on a Lightning app navigation bar and wants to jump back to a record they were working on ten minutes ago directly from that object's item, without typing its exact name in Global Search. What should they use?",
+    "questionTextDe": "Ein Nutzer nutzt die Navigationsleiste einer Lightning-App und möchte direkt über den Objekt-Eintrag zu einem Datensatz zurückkehren, an dem er vor zehn Minuten gearbeitet hat, ohne dessen genauen Namen in Global Search einzutippen. Was sollte er verwenden?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Global Search with the exact record name.",
+        "text": "Typing the exact record name in Global Search.",
         "correct": false,
-        "explanation": "Global Search findet den Datensatz auch ohne exakten Namen, erfordert aber eine aktive Suche statt eines direkten Sprungs."
+        "explanation": "Global Search zeigt zwar schon beim Klick ins Suchfeld Verknüpfungen zu zuletzt geöffneten Einträgen, das Eintippen des genauen Namens ist dafür nicht nötig – zudem fragt der Fall nach dem direkten Zugriff am Objekt-Eintrag in der Navigationsleiste."
       },
       {
         "id": "c",
@@ -2898,14 +2898,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'without searching for it by name again' schließt die Suchoption aus und verweist auf die zuletzt aufgerufenen Einträge in der Navigation Bar."
+      "'directly from that object's item' und 'without typing its exact name in Global Search' verweisen auf die zuletzt aufgerufenen Datensätze im Dropdown des Navigationsleisten-Eintrags."
     ],
     "germanExplanation": "Das Dropdown in der Navigation Bar zeigt die zuletzt aufgerufenen Datensätze und führt direkt zurück, ohne erneute Suche.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
       "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com and Starter",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5"
+      ]
     },
     "topicKey": "recently-viewed",
     "keyChangedIn": "2026-12-23.1"
@@ -7494,19 +7497,19 @@
         "id": "b",
         "text": "Setup",
         "correct": false,
-        "explanation": "Setup ist der Konfigurationsbereich einer Org, kein Austauschforum."
+        "explanation": "Setup ist der Konfigurationsbereich einer Org, keine Community-Plattform."
       },
       {
         "id": "c",
         "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
-        "explanation": "Ein App-Marktplatz, kein Diskussionsforum."
+        "explanation": "Ein App-Marktplatz, keine Austauschplattform für Fachfragen."
       },
       {
         "id": "a",
         "text": "The Trailblazer Community",
         "correct": true,
-        "explanation": "Die Trailblazer Community ist das offizielle Forum/Netzwerk, um sich mit anderen Salesforce-Nutzern auszutauschen."
+        "explanation": "Die Trailblazer Community ist das offizielle Community-Netzwerk für den Austausch mit anderen Salesforce-Nutzern (in Slack und Community Groups; die früheren Webforen sind seit 30.10.2026 nur noch lesbar)."
       },
       {
         "id": "d",
@@ -7518,13 +7521,16 @@
     "signalWordAnalysis": [
       "'ask other Salesforce users worldwide for advice' beschreibt die Trailblazer Community als Austauschplattform."
     ],
-    "germanExplanation": "Die Trailblazer Community ist das offizielle Forum/Netzwerk, um sich mit anderen Salesforce-Nutzern weltweit auszutauschen.",
+    "germanExplanation": "Die Trailblazer Community ist das offizielle Netzwerk für den weltweiten Austausch mit anderen Salesforce-Nutzern über Slack-Kanäle und Community Groups (die früheren Webforen dienen seit 30.10.2026 nur noch als lesbares Archiv).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "trailblazer-community",
     "evidence": {
       "url": "https://trailhead.salesforce.com/trailblazercommunity",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
+      ]
     }
   },
   {
@@ -8285,8 +8291,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A user wants to be alerted inside Salesforce whenever someone mentions them in a Chatter post or assigns them a new Task. Where do these alerts appear?",
-    "questionTextDe": "Ein Nutzer möchte in Salesforce benachrichtigt werden, wann immer jemand ihn in einem Chatter-Post erwähnt oder ihm eine neue Task zuweist. Wo erscheinen diese Benachrichtigungen?",
+    "questionText": "In an org where Chatter and email notifications are enabled, a user wants to be alerted inside Salesforce if someone mentions them in a Chatter post or assigns them a new Task. Where do these alerts appear?",
+    "questionTextDe": "In einer Org, in der Chatter und E-Mail-Benachrichtigungen aktiviert sind, möchte ein Nutzer in Salesforce benachrichtigt werden, wenn ihn jemand in einem Chatter-Beitrag erwähnt oder ihm eine neue Task zuweist. Wo erscheinen diese Benachrichtigungen?",
     "type": "single-choice",
     "options": [
       {
@@ -8315,15 +8321,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'be alerted inside Salesforce whenever someone mentions them' verweist direkt auf die Benachrichtigungsglocke."
+      "'be alerted inside Salesforce' und 'mentions them in a Chatter post' verweisen auf die Benachrichtigungsglocke (sofern Chatter und „Receive emails“ aktiviert sind)."
     ],
-    "germanExplanation": "Die Benachrichtigungsglocke im Header zeigt Erwähnungen, Zuweisungen und andere relevante Updates in Echtzeit an.",
+    "germanExplanation": "Die Benachrichtigungsglocke im Header zeigt In-App-Benachrichtigungen zu Erwähnungen und Task-Zuweisungen an. Für Chatter-Glockenmeldungen müssen Chatter (seit Summer '26 in neuen Orgs standardmäßig aus) und in den persönlichen Chatter-E-Mail-Einstellungen „Receive emails“ aktiviert sein.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sales.task_considerations.htm",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=sf.collab_add_mentioning_people.htm&type=5",
-        "https://help.salesforce.com/s/articleView?id=platform.notif_builder_considerations.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.notif_builder_considerations.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.collab_email_settings.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
       "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Personal",
       "checkedAt": "2026-12-23"
@@ -8553,7 +8561,7 @@
       },
       {
         "id": "b",
-        "text": "Object Manager, where fields and page layouts are configured.",
+        "text": "Access to Object Manager.",
         "correct": true,
         "explanation": "Object Manager ist der konkrete Bereich innerhalb von Setup zum Anlegen von Feldern und Anpassen von Page Layouts."
       },
@@ -12906,13 +12914,13 @@
         "id": "a",
         "text": "Salesforce Trust Status Portal",
         "correct": false,
-        "explanation": "Das Trust-Portal zeigt Verfügbarkeit und Störungen, keine Lerninhalte."
+        "explanation": "Das Trust-Portal zeigt Verfügbarkeit und Störungen, keine Lern- oder Community-Funktionen."
       },
       {
         "id": "b",
-        "text": "Trailblazer Community groups and forums",
+        "text": "Trailblazer Community Slack & groups",
         "correct": true,
-        "explanation": "Hier tauschen sich Anwender in Foren und lokalen Gruppen aus."
+        "explanation": "Neue Fragen laufen über die Trailblazer Community in Slack und lokale Community Groups; die Webforen sind seit 30.10.2026 nur noch ein lesbares Archiv."
       },
       {
         "id": "c",
@@ -12922,21 +12930,22 @@
       },
       {
         "id": "d",
-        "text": "Trailhead gamified modules, projects, and superbadges",
+        "text": "Trailhead modules and superbadges",
         "correct": true,
-        "explanation": "Trailhead bietet praktische Lernmodule mit Punkten und Abzeichen."
+        "explanation": "Trailhead bietet praxisnahe Lernmodule, Projekte und Superbadges zum Üben."
       }
     ],
     "signalWordAnalysis": [
-      "'gamified hands-on learning modules' verweist auf Trailhead und 'peer-to-peer community collaboration' auf die Trailblazer Community. Distraktoren: Das Trust Portal überwacht die Systemverfügbarkeit und Checkout dient dem Lizenzkauf."
+      "'gamified hands-on learning modules' verweist auf Trailhead und 'peer-to-peer community collaboration' auf die Trailblazer Community (Slack und Community Groups). Distraktoren: Das Trust Portal überwacht die Systemverfügbarkeit und Checkout dient dem Lizenzkauf."
     ],
-    "germanExplanation": "Trailhead bietet interaktive Module und praxisnahe Superbadges zum Kompetenzaufbau. Die Trailblazer Community vernetzt Administratoren und Entwickler weltweit in virtuellen und lokalen Fachgruppen zum Wissensaustausch.",
+    "germanExplanation": "Trailhead bietet interaktive Module, Projekte und Superbadges zum Üben. Die Trailblazer Community ermöglicht weltweiten Austausch über den Workspace in Slack (für neue Fragen und Echtzeit-Hilfe) sowie lokale Community Groups; die früheren Webforen sind seit 30.10.2026 nur noch als Archiv lesbar.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Get Started with Trailhead & Trailblazer Community.",
     "topicKey": "trailblazer-community",
     "evidence": {
       "url": "https://trailhead.salesforce.com/",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/trailblazercommunity"
+        "https://trailhead.salesforce.com/trailblazercommunity",
+        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
@@ -13668,8 +13677,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An internal communications specialist needs to join company-wide Chatter groups, post status updates, and collaborate on files, but has zero need to view CRM Leads, Contacts, or Accounts. Which user license should be assigned to an internal employee who strictly requires social collaboration, Chatter feed access, and file sharing without consuming a standard CRM license?",
-    "questionTextDe": "Ein Spezialist für interne Kommunikation möchte unternehmensweiten Chatter-Gruppen beitreten, Statusmeldungen posten und an Dateien zusammenarbeiten, braucht aber keinerlei Einsicht in CRM-Leads, Contacts oder Accounts. Welche Benutzerlizenz sollte einem internen Mitarbeiter zugewiesen werden, der ausschließlich Zugriff auf Chatter-Feeds, Gruppen und Dateifreigaben benötigt, ohne eine CRM-Lizenz zu belegen?",
+    "questionText": "In an org where Chatter is enabled, an internal communications specialist needs to join company-wide Chatter groups, post status updates, and collaborate on files, without needing CRM Leads, Contacts, or Accounts. Which user license fits an internal employee who only needs Chatter feed access and file sharing without consuming a standard CRM license?",
+    "questionTextDe": "In einer Org mit aktiviertem Chatter möchte ein Spezialist für interne Kommunikation unternehmensweiten Chatter-Gruppen beitreten, Statusmeldungen posten und an Dateien zusammenarbeiten, ohne CRM-Leads, Contacts oder Accounts zu benötigen. Welche Benutzerlizenz passt für einen internen Mitarbeiter, der nur Zugriff auf Chatter-Feeds und Dateifreigaben braucht, ohne eine Standard-CRM-Lizenz zu belegen?",
     "type": "single-choice",
     "options": [
       {
@@ -13698,15 +13707,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'strictly requires social collaboration, Chatter feed access, and file sharing' und 'without consuming a standard CRM license'. Distraktoren: Platform-Lizenzen kosten mehr und sind für Custom Objects gedacht."
+      "Signalbegriffe: 'only needs Chatter feed access and file sharing' und 'without consuming a standard CRM license'. Voraussetzung: Chatter ist aktiviert. Distraktoren: Platform-Lizenzen kosten mehr und sind für Custom Objects gedacht."
     ],
-    "germanExplanation": "Die Chatter Free-Lizenz ist kostenlos für interne Mitarbeiter verfügbar. Sie erlaubt die Teilnahme an Chatter-Diskussionen, Gruppen und Dateifreigaben, blockiert aber jeglichen Zugriff auf CRM- und Custom Objects.",
+    "germanExplanation": "Die Chatter Free-Lizenz ist kostenlos für interne Mitarbeiter verfügbar (vorausgesetzt, Chatter ist in der Org aktiviert; seit Summer '26 ist Chatter in neuen Orgs standardmäßig ausgeschaltet). Sie erlaubt die Teilnahme an Chatter-Diskussionen, Gruppen und Dateifreigaben, blockiert aber jeglichen Zugriff auf CRM- und Custom Objects.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter User Licenses Overview.",
     "topicKey": "chatter-collaboration",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000384799&language=en_US&type=1",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -14050,7 +14062,7 @@
       },
       {
         "id": "d",
-        "text": "It displays a collapsible list on the left side while showing the active record details on the right",
+        "text": "It shows a collapsible list beside the active record details",
         "correct": true,
         "explanation": "Links steht die Liste, rechts der geöffnete Datensatz."
       }
@@ -14700,9 +14712,9 @@
     "options": [
       {
         "id": "a",
-        "text": "An Error Message and designated display location (Top of Page or specific Field)",
+        "text": "An Error Message and error location (Top of Page or Field)",
         "correct": true,
-        "explanation": "Die Meldung erklärt, was fehlt, und erscheint oben auf der Seite oder direkt am Feld."
+        "explanation": "Die Meldung erklärt, was fehlt; bei „Top of Page“ zeigt Lightning Experience sie am Seitenende statt am Feld."
       },
       {
         "id": "b",
@@ -14718,14 +14730,14 @@
       },
       {
         "id": "d",
-        "text": "An Error Condition Formula that evaluates to TRUE when the data is invalid",
+        "text": "An Error Condition Formula returning TRUE for invalid data",
         "correct": true,
         "explanation": "Ergibt die Formel TRUE, sind die Daten ungültig und das Speichern wird verhindert."
       }
     ],
     "signalWordAnalysis": [
       "Signalbegriffe: \"required when defining a custom Validation Rule\" fragt nach den Pflichtbestandteilen.",
-      "Distraktoren: Apex-Testabdeckung gilt für Code und Data Cleanup bereinigt nachträglich."
+      "Distraktoren: Workflow-Regeln und Field-Level Security sind keine Pflichtbestandteile einer Validierungsregel."
     ],
     "germanExplanation": "Eine Validierungsregel besteht immer aus einer Fehlerformel (Error Condition Formula), die bei einem ungültigen Zustand TRUE zurückgibt, und einer Fehlermeldung mit Anzeigeort (Top of Page oder bestimmtes Feld; in Lightning Experience erscheint Top of Page am Seitenende).",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Define Validation Rules and Formulas.",
@@ -14972,7 +14984,7 @@
       },
       {
         "id": "d",
-        "text": "SUM of values in a specific numeric or currency field on detail records",
+        "text": "SUM of values in a numeric or currency detail field",
         "correct": true,
         "explanation": "SUM addiert die Werte eines Zahlen- oder Währungsfelds."
       }
@@ -15119,13 +15131,13 @@
       },
       {
         "id": "c",
-        "text": "Picklist",
+        "text": "Standard Picklist",
         "correct": false,
-        "explanation": "Eine Auswahlliste darf steuerndes Feld sein und ist deshalb nicht gesucht."
+        "explanation": "Eine Standard-Picklist (mit unter 300 Werten) darf steuerndes Feld sein und ist deshalb nicht gesucht."
       },
       {
         "id": "d",
-        "text": "Checkbox",
+        "text": "Checkbox field",
         "correct": false,
         "explanation": "Auch eine Checkbox darf steuerndes Feld sein und ist deshalb nicht gesucht."
       }
@@ -15324,7 +15336,7 @@
       },
       {
         "id": "c",
-        "text": "A filter can apply to compatible components without rewriting source reports",
+        "text": "Filters adjust matching components without editing reports",
         "correct": true,
         "explanation": "Der Filter ändert nur die Ansicht der passenden Komponenten."
       },
@@ -19342,9 +19354,9 @@
       },
       {
         "id": "c",
-        "text": "The Trailblazer Community discussion forums",
+        "text": "Trailblazer Community discussions in Slack",
         "correct": false,
-        "explanation": "Foren bieten Austausch mit anderen Nutzern, aber keine offizielle API-Referenz."
+        "explanation": "Die Trailblazer Community in Slack bietet Austausch mit anderen Nutzern, aber keine offizielle API-Referenz."
       },
       {
         "id": "d",
@@ -19361,7 +19373,10 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
+      ]
     },
     "topicKey": "salesforce-documentation"
   },

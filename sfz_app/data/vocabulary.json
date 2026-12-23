@@ -4676,7 +4676,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Trailblazer Community",
-    "clozeSentence": "The ____ is Salesforce's online forum where users ask questions, share knowledge, and connect with other Trailblazers.",
+    "clozeSentence": "The ____ connects Salesforce users in Slack and local groups to ask questions, share knowledge, and connect with other Trailblazers.",
     "options": [
       "Trailblazer Community",
       "Trailhead",
@@ -4684,13 +4684,22 @@
       "Chatter"
     ],
     "correctOption": "Trailblazer Community",
-    "germanExplanation": "Salesforces Online-Forum, in dem Nutzer Fragen stellen, Wissen teilen und sich mit anderen Trailblazern vernetzen.",
+    "germanExplanation": "Salesforces weltweite Community (Austausch in Slack und lokalen Community Groups), in der Nutzer Fragen stellen, Wissen teilen und sich mit anderen Trailblazern vernetzen; das frühere Webforum ist seit 30.10.2026 nur noch als Archiv lesbar.",
     "salesforceContext": "Ergänzt Trailhead um den sozialen, community-getriebenen Austausch.",
-    "memoryHook": "Trailblazer Community = das Forum, Trailhead = die Lernplattform.",
+    "memoryHook": "Trailblazer Community = Austausch in Slack & Gruppen, Trailhead = die Lernplattform.",
     "confusableTerms": [
       "Trailhead"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2",
+    "topicKey": "trailblazer-community",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/trailblazercommunity",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005461278&language=en_US&type=1"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-fnd-029",

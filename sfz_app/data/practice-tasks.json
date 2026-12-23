@@ -78,7 +78,7 @@
     "format": "practice-task",
     "difficulty": "easy",
     "title": "Navigation im Trailhead Playground erkunden",
-    "instructions": "Melde dich in deinem Trailhead Playground an. Wechsle über den App Launcher zwischen der Sales- und der Service-App. Prüfe in Setup unter App Manager bei der gewählten App im Bereich Utility Items, ob bereits eine Utility Bar mit „Notes“ eingerichtet ist; falls nicht, füge „Notes“ als Utility Item hinzu, speichere und teste das Notizen-Panel in der Fußleiste. Nutze anschließend die Global Search für einen Beispiel-Account und speichere auf einem Objekt eine eigene List View mit mindestens einem Filter.",
+    "instructions": "Melde dich in deinem Trailhead Playground oder deiner Developer Edition an. Wechsle über den App Launcher zwischen der Sales-App (Typ „Lightning“) und der Service-Console-App (in Developer-Orgs ist „Service“ oft eine Classic-App ohne Utility Items, die Lightning-App heißt „Service Console“). Öffne in Setup den App Manager, wähle die Sales-App vom Typ „Lightning“ aus und prüfe im Bereich Utility Items, ob bereits eine Utility Bar mit „Notes“ eingerichtet ist; falls nicht, füge „Notes“ als Utility Item hinzu, speichere und teste das Notizen-Panel in der Fußleiste. Nutze anschließend die Global Search für einen Beispiel-Account und speichere auf einem Objekt eine eigene List View mit mindestens einem Filter.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 20,
     "source": "Eigene Aufgabenstellung; Salesforce Help: Add a Utility Bar to Lightning Apps (platform.apps_lightning_utilities.htm)",
