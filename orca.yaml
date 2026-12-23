@@ -1,0 +1,5 @@
+# Orca-Arbeitsbereiche: private Unterlagen aus dem Hauptordner einbinden, Testwerkzeuge installieren.
+scripts:
+  setup: |
+    if [ -d "$ORCA_ROOT_PATH/docs/lokal" ] && [ ! -e docs/lokal ]; then mkdir -p docs && ln -s "$ORCA_ROOT_PATH/docs/lokal" docs/lokal; fi
+    npm ci
