@@ -647,7 +647,13 @@
       "'ready to become a real customer relationship' beschreibt genau den Zweck von Lead Convert."
     ],
     "germanExplanation": "Lead Convert ist der Standardprozess, um aus einem qualifizierten Lead Account, Contact und optional eine Opportunity zu erzeugen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_convert.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "leads"
   },
   {
     "id": "q-adm-014",
@@ -690,7 +696,13 @@
       "'rolled-up projection of expected revenue' ist das direkte Signalwort für Forecasting."
     ],
     "germanExplanation": "Forecasting aggregiert offene Opportunities zu einer Umsatzprognose, oft nach Team oder Zeitraum gegliedert.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.forecasts3_forecast_types_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Professional, Performance, and Developer Editions and in Enterprise and Unlimited Editions with Sales; Custom measure forecasts available in Performance and Unlimited Editions with Sales, and for an additional cost in Enterprise Edition",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "forecasting"
   },
   {
     "id": "q-adm-015",
@@ -2372,10 +2384,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'prove which... most influenced' ist das Signal für ein Attributionsfeature wie Campaign Influence."
+      "'prove which' und 'most influenced' sind das Signal für ein Attributionsfeature wie Campaign Influence."
     ],
     "germanExplanation": "Campaign Influence macht den Beitrag mehrerer Kampagnen zu einer einzelnen Opportunity messbar.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "campaign-influence"
   },
   {
     "id": "q-adm-035",
@@ -2415,10 +2433,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'unsure which fields to fill in next while working... through its stages' verweist direkt auf Sales Path."
+      "'unsure which fields to fill in next' und 'through its stages' verweisen direkt auf Sales Path."
     ],
     "germanExplanation": "Sales Path führt Nutzer stufenweise mit klaren Hinweisen durch den Verkaufsprozess.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "path-guidance"
   },
   {
     "id": "q-adm-036",
@@ -4198,10 +4222,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically routed... without any manual sorting' verweist direkt auf eine Assignment Rule."
+      "'automatically routed' und 'without any manual sorting' verweisen direkt auf eine Assignment Rule."
     ],
     "germanExplanation": "Lead Assignment Rules routen eingehende Leads automatisch anhand von Kriterien wie Region an die passenden Nutzer oder Queues.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lead-assignment-rules"
   },
   {
     "id": "q-adm-065",
@@ -4244,7 +4274,13 @@
       "'statistically most likely to convert, based on patterns from historical data' ist das direkte Signal für Einstein Lead Scoring."
     ],
     "germanExplanation": "Einstein Lead Scoring nutzt historische Daten, um Leads automatisch nach Konversionswahrscheinlichkeit zu bewerten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.einstein_sales_lead_insights.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Agentforce Sales (formerly Sales Cloud) Einstein, available in Performance and Unlimited Editions, and for an extra cost in Enterprise Edition",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "einstein-lead-scoring"
   },
   {
     "id": "q-adm-066",
@@ -4287,7 +4323,13 @@
       "'open Opportunities are statistically most likely to close as won' unterscheidet Opportunity Scoring klar von Lead Scoring."
     ],
     "germanExplanation": "Einstein Opportunity Scoring bewertet offene Opportunities nach Abschlusswahrscheinlichkeit, im Unterschied zu Einstein Lead Scoring, das sich auf Leads bezieht.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.einstein_sales_opportunity_scoring.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Agentforce Sales (formerly Sales Cloud) Einstein, available in Performance and Unlimited Editions, and for an extra cost in Enterprise Edition; available to eligible customers for no extra cost in Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "einstein-opportunity-scoring"
   },
   {
     "id": "q-adm-067",
@@ -4329,8 +4371,14 @@
     "signalWordAnalysis": [
       "'organizes its sales force by geographic region rather than by named account ownership' ist das Territory-Management-Signal."
     ],
-    "germanExplanation": "Territory Management ordnet Datensatzzugriff auf Accounts/Opportunities gebietsbasiert statt ausschließlich über den Owner zu und passt sich an, wenn sich Zuständigkeiten ändern.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Sales Territories (früher Enterprise Territory Management) ordnen den Datensatzzugriff auf Accounts, Leads und Opportunities gebietsbasiert statt ausschließlich über den Owner zu und passen sich an, wenn sich Zuständigkeiten ändern.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.tm2_territory_mgmt_concepts_managing.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "territory-management"
   },
   {
     "id": "q-adm-068",
@@ -4360,7 +4408,7 @@
         "id": "d",
         "text": "A Roll-Up Summary Field on Contact.",
         "correct": false,
-        "explanation": "Aggregiert Zahlenwerte, erfasst aber keinen einzelnen Engagement-Status."
+        "explanation": "Ein Roll-Up Summary fasst Kinddatensätze auf einem Master-Detail-Elterndatensatz zusammen und erfasst keinen einzelnen Engagement-Status je Kampagnenmitglied."
       },
       {
         "id": "a",
@@ -4370,10 +4418,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'whether that person actually attended... or merely registered' verweist auf unterschiedliche Campaign Member Status-Werte."
+      "'whether that person actually attended' und 'merely registered' verweisen auf unterschiedliche Campaign Member Status-Werte."
     ],
     "germanExplanation": "Campaign Member Status-Werte bilden den individuellen Engagement-Grad jedes Kampagnenmitglieds ab, z. B. Registered vs. Attended.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_customize_member_status_parent.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "campaign-member"
   },
   {
     "id": "q-adm-069",
@@ -4413,10 +4467,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically create a Lead record... without anyone manually retyping' ist das direkte Signal für Web-to-Lead."
+      "'automatically create a Lead record' und 'without anyone manually retyping' sind das direkte Signal für Web-to-Lead."
     ],
     "germanExplanation": "Web-to-Lead erzeugt automatisch einen Lead-Datensatz aus den Daten eines öffentlichen Webformulars.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.setting_up_web-to-lead.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "web-to-lead"
   },
   {
     "id": "q-adm-070",
@@ -4459,7 +4519,13 @@
       "'record each person's specific role in the buying decision' beschreibt exakt den Zweck von Opportunity Contact Roles."
     ],
     "germanExplanation": "Opportunity Contact Roles erfassen strukturiert, welche Rolle verschiedene Kontakte im Kaufentscheidungsprozess einer Opportunity spielen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "contact-roles"
   },
   {
     "id": "q-adm-071",
@@ -4503,7 +4569,16 @@
       "'based on Einstein's predictive analysis rather than gut feeling' verweist auf die beiden Einstein-Scoring-Features für Leads und Opportunities."
     ],
     "germanExplanation": "Einstein Lead Scoring und Einstein Opportunity Scoring liefern gemeinsam eine datenbasierte Priorisierung sowohl neuer Leads als auch offener Opportunities.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.einstein_sales_lead_insights.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.einstein_sales_opportunity_scoring.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic; Agentforce Sales (formerly Sales Cloud) Einstein, available in Performance and Unlimited Editions, and for an extra cost in Enterprise Edition",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "einstein-scoring"
   },
   {
     "id": "q-adm-072",
@@ -11477,7 +11552,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A marketing manager wants to capture inquiries from a 'Request a Demo' form on the company's public website directly into Salesforce as Leads and route them to regional sales reps. Which combination of native Salesforce features should the administrator set up?",
-    "questionTextDe": "Welche Kombination nativer Salesforce-Funktionen sollte der Administrator einrichten?",
+    "questionTextDe": "Ein Marketingmanager möchte Anfragen aus einem Formular ‚Demo anfragen‘ auf der öffentlichen Website des Unternehmens direkt als Leads in Salesforce erfassen und an regionale Vertriebsmitarbeiter weiterleiten. Welche Kombination nativer Salesforce-Funktionen sollte der Administrator einrichten?",
     "type": "single-choice",
     "options": [
       {
@@ -11506,10 +11581,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Request a Demo form on the company's public website\", \"directly into Salesforce as Leads\", \"route them\"."
+      "Signalbegriffe: \"Request a Demo\", \"public website\", \"directly into Salesforce as Leads\", \"route them\"."
     ],
     "germanExplanation": "Web-to-Lead generiert das HTML-Formular zur direkten Lead-Erfassung von Webseiten (bis zu 500 Leads/Tag), während die aktive Lead Assignment Rule die automatische Zuweisung übernimmt.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Web-to-Lead."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Web-to-Lead.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.setting_up_web-to-lead.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "web-to-lead"
   },
   {
     "id": "adm-new-060",
@@ -11520,7 +11604,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales director wants to track which external contacts at a customer account are the 'Economic Buyer', 'Technical Evaluator', and 'Champion' on a specific high-value Opportunity. Which standard Salesforce feature should sales reps use?",
-    "questionTextDe": "Welche Standardfunktion von Salesforce sollten die Vertriebsmitarbeiter verwenden?",
+    "questionTextDe": "Ein Vertriebsleiter möchte festhalten, welche externen Kontakte beim Kundenkonto auf einer bestimmten hochwertigen Opportunity die Rollen ‚Economic Buyer‘, ‚Technical Evaluator‘ und ‚Champion‘ haben. Welche Standardfunktion von Salesforce sollten die Vertriebsmitarbeiter verwenden?",
     "type": "single-choice",
     "options": [
       {
@@ -11549,10 +11633,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"external contacts\", \"Economic Buyer, Technical Evaluator, and Champion on a specific high-value Opportunity\". Distraktoren: Opportunity Teams sind für interne Salesforce-Benutzer."
+      "Signalbegriffe: \"external contacts\", \"Economic Buyer\", \"Technical Evaluator\", \"Champion\", \"on a specific high-value Opportunity\". Opportunity Teams betreffen interne Salesforce-Benutzer, nicht Kundenkontakte."
     ],
     "germanExplanation": "Opportunity Contact Roles verknüpfen externe Kontakte mit einer Opportunity und definieren deren spezifische Rolle im Kaufprozess (z. B. Decision Maker, Evaluator).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Opportunity Contact Roles."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Opportunity Contact Roles.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "contact-roles"
   },
   {
     "id": "adm-new-061",
@@ -11563,7 +11653,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A VP of Sales configures Collaborative Forecasts in Lightning Experience so regional managers can roll up expected revenue by Opportunity Owner and Forecast Category. Which two statements accurately describe Collaborative Forecasting behavior? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben das Verhalten von Collaborative Forecasting korrekt? (Wähle zwei.)",
+    "questionTextDe": "Ein VP of Sales richtet in Lightning Experience Collaborative Forecasts ein, damit Regionalmanager den erwarteten Umsatz nach Opportunity-Owner und Forecast Category hochrollen können. Welche zwei Aussagen beschreiben das Verhalten von Collaborative Forecasting korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -11595,7 +11685,17 @@
       "Signalbegriffe: \"Collaborative Forecasts\", \"roll up expected revenue\"."
     ],
     "germanExplanation": "Collaborative Forecasts summieren Opportunity-Beträge entlang der Prognosehierarchie nach Forecast Categories und erlauben Managern eigene Prognoseanpassungen (Adjustments), ohne die Opportunity-Datensätze selbst zu verändern.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Collaborative Forecasts Overview."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Collaborative Forecasts Overview.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.forecasts3_adjusting_forecasts.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.forecasts3_forecast_types_overview.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.forecasts3_customizing_forecasts_categories.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Performance, and Developer Editions and in Enterprise and Unlimited Editions with Sales",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "forecasting"
   },
   {
     "id": "adm-new-062",
@@ -11606,7 +11706,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A marketing coordinator creates a new Campaign in Salesforce, but a sales user reports they cannot create or edit Campaign records despite having 'Read/Write' access to the Campaign object on their Profile. Which setting on the user's User Detail record must be enabled to allow creating and editing Campaigns?",
-    "questionTextDe": "Welche Einstellung im Benutzerdatensatz muss aktiviert sein, um das Erstellen und Bearbeiten von Kampagnen zu ermöglichen?",
+    "questionTextDe": "Ein Marketingkoordinator legt in Salesforce eine neue Kampagne an, aber ein Vertriebsbenutzer meldet, dass er Kampagnen trotz Lese-/Schreibzugriff auf das Campaign-Objekt im Profil nicht erstellen oder bearbeiten kann. Welche Einstellung im Benutzerdatensatz muss aktiviert sein, um das Erstellen und Bearbeiten von Kampagnen zu ermöglichen?",
     "type": "single-choice",
     "options": [
       {
@@ -11623,7 +11723,7 @@
       },
       {
         "id": "c",
-        "text": "The 'Marketing User' feature license checkbox on the User record",
+        "text": "The 'Marketing User' checkbox on the User record",
         "correct": true,
         "explanation": "Ohne dieses Häkchen reichen die Objektrechte für Kampagnen nicht aus."
       },
@@ -11635,10 +11735,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"cannot create or edit Campaign records despite having Read/Write access to the Campaign object\"."
+      "Signalbegriffe: \"cannot create or edit Campaign records\" und \"Read/Write\"."
     ],
     "germanExplanation": "Für das Erstellen, Bearbeiten und Löschen von Kampagnen benötigt ein Benutzer neben den Objektberechtigungen im Profil zwingend die Feature-Lizenz 'Marketing User' auf seinem Benutzerdatensatz.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Marketing Users."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Marketing Users.",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_user.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.campaigns_customize_member_status_parent.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "campaign-management"
   },
   {
     "id": "adm-new-063",
@@ -11649,7 +11758,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A sales rep generates multiple Quotes for a single Opportunity during price negotiations. Once the customer signs the final Quote, the rep wants its line items and total price to overwrite the Opportunity's products automatically. Which action should the sales rep perform on the approved Quote?",
-    "questionTextDe": "Welche Aktion sollte der Vertriebsmitarbeiter für das genehmigte Angebot (Quote) ausführen?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter erstellt während der Preisverhandlung mehrere Quotes für eine einzige Opportunity. Sobald der Kunde das endgültige Quote unterzeichnet, möchte er, dass dessen Positionen und Gesamtsumme die Produkte der Opportunity automatisch überschreiben. Welche Aktion sollte der Vertriebsmitarbeiter für das genehmigte Quote ausführen?",
     "type": "single-choice",
     "options": [
       {
@@ -11681,7 +11790,16 @@
       "Signalbegriffe: \"multiple Quotes for a single Opportunity\", \"overwrite the Opportunity's products automatically\"."
     ],
     "germanExplanation": "Mit 'Start Sync' wird genau ein Angebot mit der zugehörigen Opportunity synchronisiert, sodass Änderungen an Angebotspositionen und Beträgen bidirektional abgeglichen werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sync Quotes and Opportunities."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sync Quotes and Opportunities.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.quotes_synch.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.quotes_synch_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Performance and Developer Editions; in Sales, also available in Professional, Enterprise, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "quotes"
   },
   {
     "id": "adm-new-065",

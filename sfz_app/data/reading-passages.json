@@ -1129,15 +1129,26 @@
             "explanation": "Zeigt Kampagnendaten an, berechnet aber keinen Attributions-Anteil zur Opportunity."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator aktivieren, um diese Frage mit Daten zu beantworten?"
       }
     ],
     "signalWordAnalysis": [
-      "'which... actually contributed the most... without guessing' verweist auf ein Attributionsfeature, also Campaign Influence.",
+      "'actually contributed the most' und 'without guessing' verweisen auf ein Attributionsfeature, also Campaign Influence.",
       "'both campaigns' signalisiert Multi-Campaign-Zuordnung."
     ],
     "germanExplanation": "Campaign Influence macht sichtbar, wie mehrere Kampagnen gemeinsam zu einer Opportunity beigetragen haben, statt nur eine einzelne Quelle zu erfassen.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "scenarioDe": "Universal Containers führt im selben Quartal sowohl eine E-Mail-Newsletter-Kampagne als auch eine Messe-Kampagne durch. Der VP of Marketing möchte wissen, welche dieser beiden Kampagnen tatsächlich am meisten zu einer bestimmten Opportunity über 50.000 $ beigetragen hat, an der Kontakte aus beiden Kampagnen beteiligt waren – ohne auf Bauchgefühl zu raten.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaign_influence_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable.htm&language=en_US&type=5"
+      ],
+      "edition": "Campaign Influence 1.0: Salesforce Classic; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions. Customizable Campaign Influence (v2): Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "campaign-influence"
   },
   {
     "id": "read-adm-015",
@@ -1179,14 +1190,22 @@
             "explanation": "Betrifft Leads, nicht laufende Opportunities."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welche Funktion deckt diesen Bedarf ab?"
       }
     ],
     "signalWordAnalysis": [
-      "'clear, stage-specific guidance ... directly on the Opportunity record' ist das Signal für Sales Path."
+      "'clear, stage-specific guidance' und 'directly on the Opportunity record' sind das Signal für Sales Path."
     ],
     "germanExplanation": "Sales Path zeigt stufenspezifische Anleitung und wichtige Felder direkt am Datensatz, ideal für neue oder unsichere Vertriebsmitarbeitende.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "scenarioDe": "Ein neuer Vertriebsmitarbeiter ist unsicher, was als Nächstes bei einer Opportunity zu tun ist, die gerade in die Phase ‚Negotiation‘ gewechselt ist. Universal Containers möchte, dass jeder Mitarbeiter klare, phasenspezifische Hinweise und wichtige Felder direkt am Opportunity-Datensatz sieht, ohne ein separates Handbuch öffnen zu müssen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "path-guidance"
   },
   {
     "id": "read-adm-016",
@@ -2442,7 +2461,8 @@
             "explanation": "Campaign Member Status betrifft Marketingkampagnen, nicht Rollen innerhalb eines Verkaufsprozesses."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Vertriebsmitarbeiter an der Opportunity konfigurieren, um diese Informationen zu erfassen?"
       }
     ],
     "signalWordAnalysis": [
@@ -2450,7 +2470,14 @@
       "'four contacts from the customer's side' zeigt, dass mehrere Rollen an einer einzigen Opportunity erfasst werden müssen."
     ],
     "germanExplanation": "Opportunity Contact Roles bilden ab, welche Rolle jeder beteiligte Contact bei einem konkreten Deal spielt.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers möchte, dass Vertriebsmitarbeiter bei einem großen Enterprise-Deal mit vier Kontakten auf Kundenseite immer genau wissen, wer der Entscheider, wer der technische Prüfer und wer der wirtschaftliche Käufer ist, da jeder Kontakt eine andere Rolle in der Kaufentscheidung spielt.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "contact-roles"
   },
   {
     "id": "read-adm-033",
@@ -2555,14 +2582,22 @@
             "explanation": "Erfasst genau, aus welchem Kanal ein Lead ursprünglich stammt, und ist Grundlage für diese Art von Analyse."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Feld sollte das Marketingteam in einem Bericht auswerten, um diese Frage zu beantworten?"
       }
     ],
     "signalWordAnalysis": [
-      "'which channel... brings in the leads' verweist direkt auf das Feld Lead Source."
+      "'which channel' und 'brings in the leads' verweisen direkt auf das Feld Lead Source."
     ],
     "germanExplanation": "Lead Source ist das Standardfeld, um Herkunftskanäle von Leads zu analysieren und zu vergleichen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Das Marketingteam von Universal Containers möchte verstehen, welcher Kanal – etwa Webformulare, Empfehlungen oder Messen – die Leads bringt, aus denen am häufigsten echte Kunden werden, um mehr Budget in den effektivsten Kanal zu investieren.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_fields.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lead-source"
   },
   {
     "id": "read-adm-035",
@@ -5948,7 +5983,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "A team holds recurring partner webinars. People can register or attend multiple events. On a resulting deal the rep must identify the evaluator and decision maker.",
-    "scenarioDe": "Ein Team hält wiederkehrende Webinare ab. Personen können sich für mehrere Veranstaltungen anmelden und teilnehmen. Beim Deal werden Prüfer und Entscheider festgehalten.",
+    "scenarioDe": "Ein Team hält wiederkehrende Partner-Webinare ab. Personen können sich für mehrere Veranstaltungen anmelden und an ihnen teilnehmen. Bei einem daraus entstehenden Deal muss der Vertriebsmitarbeiter den Prüfer und den Entscheider identifizieren.",
     "questions": [
       {
         "id": "read-adm-exp-a5-q1",
@@ -6023,7 +6058,16 @@
       "deal"
     ],
     "germanExplanation": "Kampagne und Mitgliedsstatus bilden die Teilnahme pro Veranstaltung ab. Contact Roles beschreiben die Kontakte je konkretem Deal.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_customize_member_status_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "campaign-member"
   },
   {
     "id": "read-adm-exp-a6",
