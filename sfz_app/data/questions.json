@@ -2685,7 +2685,7 @@
         "id": "a",
         "text": "The source report opens filtered by that Stage as a linked filter.",
         "correct": true,
-        "explanation": "In Lightning Experience öffnet ein Klick auf ein Diagrammsegment automatisch den Quellbericht, gefiltert nach dem angeklickten Segment (plus aktive Dashboard-Filter) als temporärer 'linked filter'."
+        "explanation": "In Lightning Experience öffnet ein Klick auf ein Diagrammsegment automatisch den Quellbericht. Das angeklickte Segment (plus aktive Dashboard-Filter) wird dort als temporärer 'linked filter' übernommen."
       },
       {
         "id": "d",
@@ -2695,7 +2695,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'In Lightning Experience, a manager clicks a single Stage segment' beschreibt den direkten Drill-down auf den gefilterten Quellbericht mit 'linked filter'."
+      "'In Lightning Experience, a manager clicks a single Stage segment' beschreibt den Klick auf ein Diagrammsegment als Auslöser der gefilterten Berichtsansicht."
     ],
     "germanExplanation": "In Lightning Experience öffnet ein Klick auf ein Diagrammsegment, einen Achsenwert oder einen Legendeneintrag direkt den gefilterten Quellbericht. Das gewählte Segment (plus aktive Dashboard-Filter) erscheint dort als temporärer 'linked filter'.",
     "source": "Eigene Formulierung; Salesforce Help: View Filtered Source Reports in Lightning Experience (sf.dashboards_view_filtered_report.htm)",
@@ -2892,7 +2892,7 @@
       },
       {
         "id": "a",
-        "text": "The dropdown next to the item in the navigation bar.",
+        "text": "The dropdown beside the item in the navigation bar",
         "correct": true,
         "explanation": "In der Navigation Bar listet das Dropdown neben dem Eintrag die zuletzt aufgerufenen Datensätze auf."
       }
@@ -8168,7 +8168,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'immediately see... summarized at the very top' beschreibt genau die Funktion des Highlights Panel."
+      "'immediately see' und 'summarized at the very top' beschreiben genau die Funktion des Highlights Panel."
     ],
     "germanExplanation": "Das Compact Layout steuert die wichtigsten Felder im regulären Highlights Panel kompakt am oberen Rand der Detailseite; beim Dynamic Highlights Panel werden sie direkt im Lightning App Builder gepflegt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
@@ -9513,7 +9513,7 @@
         "id": "c",
         "text": "Joined report",
         "correct": false,
-        "explanation": "Joined Reports verbinden mehrere Berichtstypen in bis zu fünf Blöcken; sie können zwar über gemeinsame Felder ebenfalls gruppieren, sind für einen einzelnen Berichtstyp aber unnötig komplex."
+        "explanation": "Joined Reports bestehen aus bis zu fünf Blöcken, auch mehreren Blöcken desselben Berichtstyps; für einen einzelnen Berichtstyp mit einer Gruppierung sind diese zusätzlichen Blöcke unnötiger Aufwand."
       },
       {
         "id": "d",
@@ -9529,7 +9529,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'simplest standard report format for a single report type' und 'grouped by Sales Rep, with a subtotal... under each rep's name' verweisen auf den Summary Report."
+      "'grouped by Sales Rep' und 'a subtotal of total Amount' verweisen auf den Summary Report; 'simplest standard report format for a single report type' schließt die aufwändigeren Formate aus."
     ],
     "germanExplanation": "Summary Reports gruppieren Datensätze nach Zeilen, auch mehrstufig, und zeigen Zwischensummen je Gruppe.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
@@ -12910,7 +12910,7 @@
       },
       {
         "id": "b",
-        "text": "Trailblazer Community groups and discussion forums",
+        "text": "Trailblazer Community groups and forums",
         "correct": true,
         "explanation": "Hier tauschen sich Anwender in Foren und lokalen Gruppen aus."
       },
@@ -13829,7 +13829,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Recent items shown when you click into the search box",
+        "text": "Recent items shown when clicking the search box",
         "correct": true,
         "explanation": "Beim Klick in das Suchfeld erscheinen zuletzt verwendete Einträge, noch bevor du tippst."
       },
@@ -14044,7 +14044,7 @@
       },
       {
         "id": "c",
-        "text": "Users can click through records consecutively without leaving the active workspace",
+        "text": "Users can open records one after another without leaving the list",
         "correct": true,
         "explanation": "Du springst von Case zu Case, ohne zur Liste zurückzugehen."
       },
@@ -14248,9 +14248,9 @@
       },
       {
         "id": "c",
-        "text": "Users can create new records and edit recently cached records offline, with pending changes syncing automatically when connectivity returns",
+        "text": "Users can create records and edit cached ones offline, and pending changes sync automatically",
         "correct": true,
-        "explanation": "Neue Datensätze lassen sich offline anlegen und zwischengespeicherte Datensätze bearbeiten; ausstehende Änderungen synchronisieren sich bei Wiederverbindung automatisch."
+        "explanation": "Offline angelegte oder bearbeitete Datensätze landen unter 'Pending Changes' und werden bei Wiederverbindung automatisch übertragen; Konflikte müssen dort erst von Hand gelöst werden."
       },
       {
         "id": "d",
@@ -14263,7 +14263,7 @@
       "Signalbegriffe: \"offline access capabilities in the Salesforce Mobile App\".",
       "Distraktoren: Ohne Netz gibt es keine Echtzeitdaten, und nichts muss doppelt eingegeben werden."
     ],
-    "germanExplanation": "Wenn auf der Setup-Seite 'Salesforce Offline' Caching und Offline Edit aktiviert sind, können Nutzer offline sowohl neue Datensätze anlegen als auch kürzlich zwischengespeicherte Datensätze bearbeiten. Ausstehende Änderungen und eventuelle Konflikte erscheinen unter 'Pending Changes' und werden bei Wiederverbindung automatisch synchronisiert.",
+    "germanExplanation": "Wenn auf der Setup-Seite 'Salesforce Offline' Caching und Offline Edit aktiviert sind, können Nutzer offline neue Datensätze anlegen und kürzlich zwischengespeicherte Datensätze bearbeiten. Ausstehende Änderungen werden bei Wiederverbindung automatisch übertragen; Konflikte erscheinen unter 'Pending Changes' und müssen erst von Hand gelöst werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Enable Offline Access for the Salesforce Mobile App.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.salesforce_app_offline.htm",
@@ -14347,19 +14347,19 @@
       },
       {
         "id": "b",
-        "text": "Only I can see this list view (Private)",
+        "text": "Visible only to me, so the list view stays private",
         "correct": false,
         "explanation": "Damit bleibt die Listenansicht privat und ist für die ausgewählten Teammitglieder nicht sichtbar."
       },
       {
         "id": "c",
-        "text": "Share list view with all users",
+        "text": "Share list view with all users in the org",
         "correct": false,
         "explanation": "Damit wäre die Listenansicht für alle Nutzer sichtbar statt nur für das Team."
       },
       {
         "id": "d",
-        "text": "Share list view with groups of users (Public Groups, Roles, Roles & Subordinates)",
+        "text": "Share with groups of users (Public Groups, Roles & Subordinates)",
         "correct": true,
         "explanation": "Über Gruppen und Rollen gibst du die Listenansicht gezielt für das gewünschte Team frei, ohne sie allen zugänglich zu machen."
       }
@@ -14435,8 +14435,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A project manager wants to quickly review their 10 most recently viewed records across Projects, Milestones, and Accounts without entering a query in search. Which two places in the Lightning user interface offer direct access to recently viewed records and items? (Choose two.)",
-    "questionTextDe": "Ein Projektmanager möchte die 10 zuletzt angesehenen Datensätze aus Projects, Milestones und Accounts schnell überblicken, ohne eine Suchanfrage einzugeben. Welche zwei Stellen in der Lightning-Benutzeroberfläche bieten direkten Zugriff auf zuletzt angesehene Datensätze und Elemente? (Wähle zwei.)",
+    "questionText": "A project manager wants to quickly review recently viewed records without entering a query in search. Which two places in the Lightning user interface offer direct access to recently viewed records and items? (Choose two.)",
+    "questionTextDe": "Ein Projektmanager möchte kürzlich angesehene Datensätze schnell überblicken, ohne eine Suchanfrage einzugeben. Welche zwei Stellen in der Lightning-Benutzeroberfläche bieten direkten Zugriff auf zuletzt angesehene Datensätze und Elemente? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14706,15 +14706,15 @@
       },
       {
         "id": "b",
-        "text": "Scheduled background data cleanup batch script",
+        "text": "An active workflow rule that fires before the record is saved",
         "correct": false,
-        "explanation": "Ein nächtlicher Lauf greift zu spät. Die Regel prüft direkt beim Speichern."
+        "explanation": "Eine Workflow-Regel automatisiert Aktionen, ist aber kein Pflichtbestandteil einer Validierungsregel."
       },
       {
         "id": "c",
-        "text": "Apex test class code coverage >= 75%",
+        "text": "Field-level security that makes the Loss Reason field required",
         "correct": false,
-        "explanation": "Testabdeckung betrifft Apex-Code. Eine Validierungsregel braucht keinen Code."
+        "explanation": "Field-Level Security steuert die Sichtbarkeit des Feldes, nicht die Pflichtprüfung beim Speichern."
       },
       {
         "id": "d",
@@ -15010,7 +15010,7 @@
       },
       {
         "id": "b",
-        "text": "Restrict picklist to the values defined in the value set",
+        "text": "Restrict picklist to values defined in the value set",
         "correct": true,
         "explanation": "Danach lehnt Salesforce jeden Wert ab, der nicht in der Liste steht, auch über die API."
       },
@@ -15101,13 +15101,13 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator needs to create custom fields on the Account object to track company registration details. Which two custom field types cannot be utilized as controlling fields when configuring dependent picklists? (Choose two.)",
-    "questionTextDe": "Ein Administrator muss benutzerdefinierte Felder am Account-Objekt anlegen, um Firmendaten zur Registrierung zu erfassen. Welche zwei benutzerdefinierten Feldtypen können beim Konfigurieren abhängiger Auswahllisten nicht als steuernde Felder (Controlling Fields) verwendet werden? (Wähle zwei.)",
+    "questionText": "An administrator needs to create fields on the Account object to track company registration details. Which two field types cannot be utilized as controlling fields when configuring dependent picklists? (Choose two.)",
+    "questionTextDe": "Ein Administrator muss Felder am Account-Objekt anlegen, um Firmendaten zur Registrierung zu erfassen. Welche zwei Feldtypen können beim Konfigurieren abhängiger Auswahllisten nicht als steuernde Felder (Controlling Fields) verwendet werden? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Custom Long Text Area",
+        "text": "Long Text Area",
         "correct": true,
         "explanation": "Freitext hat keine festen Werte, nach denen gefiltert werden könnte."
       },
@@ -15119,15 +15119,15 @@
       },
       {
         "id": "c",
-        "text": "Standard Picklist",
+        "text": "Picklist",
         "correct": false,
-        "explanation": "Eine Standard-Auswahlliste darf steuerndes Feld sein und ist deshalb hier falsch."
+        "explanation": "Eine Auswahlliste darf steuerndes Feld sein und ist deshalb nicht gesucht."
       },
       {
         "id": "d",
-        "text": "Standard Checkbox",
+        "text": "Checkbox",
         "correct": false,
-        "explanation": "Auch eine Checkbox darf steuerndes Feld sein und ist deshalb hier falsch."
+        "explanation": "Auch eine Checkbox darf steuerndes Feld sein und ist deshalb nicht gesucht."
       }
     ],
     "signalWordAnalysis": [
@@ -15203,8 +15203,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales report should show each rep only the opportunities they own, even when sharing lets them open other reps’ records. Users also want a subtotal by Stage. Which two report changes meet the request? (Choose two.)",
-    "questionTextDe": "Ein Bericht soll je angemeldetem Nutzer nur dessen eigene Opportunities zeigen, auch wenn weitere sichtbar wären. Dazu kommen Zwischensummen je Phase. Welche zwei Änderungen passen? (Wähle zwei.)",
+    "questionText": "A sales report should show each rep only the opportunities they own, even when sharing lets them open other reps’ records. Users also want to see how many opportunities there are per Stage. Which two report changes meet the request? (Choose two.)",
+    "questionTextDe": "Ein Bericht soll je angemeldetem Nutzer nur dessen eigene Opportunities zeigen, auch wenn weitere sichtbar wären. Dazu soll die Anzahl der Opportunities je Phase sichtbar sein. Welche zwei Änderungen passen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -15229,14 +15229,14 @@
         "id": "d",
         "text": "Group report rows by Stage",
         "correct": true,
-        "explanation": "Die Gruppierung nach Stage erzeugt die gewünschten Zwischensummen."
+        "explanation": "Die Gruppierung nach Stage zeigt die Anzahl der Opportunities je Gruppe."
       }
     ],
     "signalWordAnalysis": [
       "'only the opportunities they own' verweist auf den Report-Umfang.",
-      "'subtotal by Stage' verlangt eine Gruppierung nach Stage."
+      "'how many opportunities there are per Stage' verlangt eine Gruppierung nach Stage."
     ],
-    "germanExplanation": "Der Umfang beschränkt den Bericht auf eigene Opportunities. Die Gruppierung erzeugt Zwischensummen.",
+    "germanExplanation": "Der Umfang beschränkt den Bericht auf eigene Opportunities. Die Gruppierung nach Stage zeigt die Anzahl der Opportunities je Phase.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
     "topicKey": "report-filters",
     "evidence": {
@@ -17724,8 +17724,8 @@
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
     "topicKey": "crm-basics",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     }
   },
@@ -18695,7 +18695,7 @@
         "id": "b",
         "text": "One profile and multiple permission sets",
         "correct": true,
-        "explanation": "Das Profil ist Pflicht (genau eines pro Benutzer). Permission Sets ergänzen zusätzliche Rechte – allerdings je nach Edition mit Obergrenzen (z. B. 10 in Professional, 1.000 ab Enterprise)."
+        "explanation": "Das Profil ist Pflicht (genau eines pro Benutzer). Permission Sets ergänzen zusätzliche Rechte – allerdings je Org und Edition mit Obergrenzen (z. B. 10 je Org in Professional, 1.000 je Org ab Enterprise)."
       },
       {
         "id": "c",
@@ -18713,7 +18713,7 @@
     "signalWordAnalysis": [
       "'How many' verlangt, beide Zahlen in der Antwort zu prüfen."
     ],
-    "germanExplanation": "Jeder Benutzer hat genau ein Profil. Zusätzliche Rechte kommen über mehrere Permission Sets, wobei je nach Salesforce-Edition eine Obergrenze gilt (z. B. 10 in Professional Edition, 1.000 ab Enterprise Edition).",
+    "germanExplanation": "Jeder Benutzer hat genau ein Profil. Zusätzliche Rechte kommen über mehrere Permission Sets, wobei je Org und Salesforce-Edition eine Obergrenze gilt (z. B. 10 je Org in Professional Edition, 1.000 je Org ab Enterprise Edition).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",

@@ -880,7 +880,7 @@
       "checkedAt": "2026-12-23"
     },
     "topicKey": "dashboards-basics",
-    "scenarioDe": "Ein Regionalmanager möchte jeden Montagmorgen anhand eines einfachen visuellen Diagramms prüfen, wie viele Opportunities sich aktuell in welcher Verkaufsphase befinden, statt lange Listen einzelner Datensätze durchzuscrollen."
+    "scenarioDe": "Ein Regionalmanager möchte jeden Montagmorgen anhand eines einfachen visuellen Diagramms prüfen, wie viele Opportunities aktuell in jeder Verkaufsphase offen sind, statt lange Listen einzelner Datensätze durchzuscrollen."
   },
   {
     "id": "read-fnd-005",
@@ -961,7 +961,7 @@
             "id": "a",
             "text": "Use Global Search at the top of the page and type the Contact's name.",
             "correct": true,
-            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat. Das hilft, wenn unklar ist, wo der Datensatz liegt."
+            "explanation": "Global Search durchsucht objektübergreifend alle Datensätze, für die der Nutzer Leserechte hat. Das hilft, wenn unklar ist, in welcher App oder Liste der Datensatz liegt."
           },
           {
             "id": "b",
@@ -4282,9 +4282,9 @@
         "options": [
           {
             "id": "a",
-            "text": "Review the release notes and test the new features in a sandbox before they reach production.",
+            "text": "Review the release notes and test the new features in a preview sandbox before they reach production.",
             "correct": true,
-            "explanation": "Release Notes beschreiben die Änderungen im Voraus, und eine Sandbox ist eine isolierte Testumgebung, in der sich Auswirkungen gefahrlos prüfen lassen."
+            "explanation": "Release Notes beschreiben die Änderungen im Voraus, und eine Preview-Sandbox ist eine isolierte Testumgebung auf einer Preview-Instanz, in der sich Auswirkungen gefahrlos prüfen lassen."
           },
           {
             "id": "b",
@@ -4311,15 +4311,16 @@
     ],
     "signalWordAnalysis": [
       "'automatically introduces new features and updates several times per year, on a fixed schedule' beschreibt den regelmäßigen Salesforce-Release-Zyklus.",
-      "'before these updates reach the live environment' verweist auf das Testen in einer Sandbox vor der Produktivumgebung."
+      "'Before these updates reach the live environment' verweist auf das Testen in einer Preview-Sandbox vor der Produktivumgebung."
     ],
-    "germanExplanation": "Salesforce liefert mehrmals jährlich planmäßige Releases aus; Administratoren lesen die Release Notes und testen Neuerungen vorab in einer Sandbox, bevor sie produktiv wirken.",
+    "germanExplanation": "Salesforce liefert mehrmals jährlich planmäßige Releases aus; Administratoren lesen die Release Notes und testen Neuerungen vorab in einer Preview-Sandbox, bevor sie produktiv wirken.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "topicKey": "releases-and-editions",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000391927&language=en_US&type=1",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/nonprofit-success-pack-maintenance/set-up-a-sandbox-in-your-salesforce-org"
+        "https://trailhead.salesforce.com/content/learn/modules/nonprofit-success-pack-maintenance/set-up-a-sandbox-in-your-salesforce-org",
+        "https://help.salesforce.com/s/articleView?id=platform.data_sandbox_create.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
@@ -4585,7 +4586,7 @@
           },
           {
             "id": "a",
-            "text": "A Salesforce Certification, such as the Salesforce Certified Administrator credential",
+            "text": "A Salesforce Certification, such as the Salesforce Certified Platform Administrator credential",
             "correct": true,
             "explanation": "Salesforce-Zertifizierungen sind das offiziell anerkannte Nachweisformat für geprüfte Fähigkeiten und werden von Arbeitgebern als verlässliches Qualifikationsmerkmal genutzt."
           },
@@ -4613,9 +4614,9 @@
     "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
     "topicKey": "salesforce-certifications",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/",
+      "url": "https://trailhead.salesforce.com/en/credentials/platformadministrator",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1"
+        "https://trailhead.salesforce.com/credentials/administratoroverview"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
@@ -4687,7 +4688,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A support agent wants to know immediately, right inside Salesforce, whenever someone mentions them in a Chatter post or when an approval request needs their attention, without constantly refreshing pages to check manually.",
+    "scenario": "A support agent wants to know immediately, right inside Salesforce, whenever someone mentions them in a Chatter post, without constantly refreshing pages to check manually.",
     "questions": [
       {
         "id": "read-fnd-021-q1",
@@ -4716,7 +4717,7 @@
             "id": "a",
             "text": "The notification bell icon in the top navigation bar",
             "correct": true,
-            "explanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen, Genehmigungsanfragen und andere Ereignisse in Echtzeit an."
+            "explanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen und andere Ereignisse in Echtzeit an."
           }
         ],
         "difficulty": "easy",
@@ -4726,7 +4727,7 @@
     "signalWordAnalysis": [
       "'immediately, right inside Salesforce, whenever someone mentions them' und 'without constantly refreshing pages' beschreiben Benachrichtigungen über das Glockensymbol."
     ],
-    "germanExplanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen, Genehmigungsanfragen und andere Ereignisse in Echtzeit an.",
+    "germanExplanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen und andere Ereignisse in Echtzeit an.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.collab_add_mentioning_people.htm&type=5",
@@ -4737,7 +4738,7 @@
       "checkedAt": "2026-12-23"
     },
     "topicKey": "notifications",
-    "scenarioDe": "Ein Support-Mitarbeiter möchte direkt in Salesforce sofort erfahren, sobald ihn jemand in einem Chatter-Beitrag erwähnt oder eine Genehmigungsanfrage seine Aufmerksamkeit erfordert, ohne ständig Seiten manuell neu laden zu müssen."
+    "scenarioDe": "Ein Support-Mitarbeiter möchte direkt in Salesforce sofort erfahren, sobald ihn jemand in einem Chatter-Beitrag erwähnt, ohne ständig Seiten manuell neu laden zu müssen."
   },
   {
     "id": "read-fnd-022",
@@ -4961,7 +4962,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'quickly create a new Lead record while still on the Lead object's list view' verweist auf den 'New'-Button."
+      "'create a new Lead record' direkt in der Listenansicht verweist auf den Button zum Anlegen eines Datensatzes."
     ],
     "germanExplanation": "Der 'New'-Button auf einer Objekt-Listenansicht öffnet direkt eine leere Eingabemaske zum Anlegen eines neuen Datensatzes des jeweiligen Objekts.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
@@ -5508,7 +5509,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "An administrator built a simple tabular report listing every Opportunity with no grouping at all, and then tried to add a chart based on this report to a dashboard, but found that the option to add certain chart types was not available.",
+    "scenario": "An administrator built a simple tabular report listing every Opportunity with no grouping at all, and then tried to add a chart to this report in the Report Builder, but found that the option to add certain chart types was not available.",
     "questions": [
       {
         "id": "read-fnd-035-q1",
@@ -5517,19 +5518,19 @@
         "options": [
           {
             "id": "b",
-            "text": "Dashboards can never use a report as a data source, so the manager has to type the chart values into the component by hand.",
+            "text": "Charts in reports only work when the report is first placed on a dashboard.",
             "correct": false,
-            "explanation": "Dashboards basieren grundsätzlich auf Reports als Datenquelle; das widerspricht dieser Option."
+            "explanation": "Diagramme lassen sich direkt im Report Builder hinzufügen; ein Dashboard ist dafür nicht nötig."
           },
           {
             "id": "a",
-            "text": "Tabular reports have no grouping, and some dashboard chart types need grouped, summarized data to work properly.",
+            "text": "Tabular reports have no grouping, and some chart types need grouped, summarized data to work properly.",
             "correct": true,
-            "explanation": "Manche Dashboard-Komponenten benötigen gruppierte/summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen."
+            "explanation": "Manche Diagrammtypen benötigen gruppierte und summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen."
           },
           {
             "id": "c",
-            "text": "The report contains too many columns, and dashboard charts only work when a report shows no more than two columns in total.",
+            "text": "The report contains too many columns, and report charts only work when a report shows no more than two columns in total.",
             "correct": false,
             "explanation": "Die Spaltenanzahl ist hier nicht der beschriebene Grund für die fehlenden Diagrammoptionen."
           },
@@ -5547,15 +5548,15 @@
     "signalWordAnalysis": [
       "'no grouping at all' und 'certain chart types was not available' verweisen darauf, dass gruppierte Daten (Summary/Matrix Report) für viele Dashboard-Diagramme nötig sind."
     ],
-    "germanExplanation": "Manche Dashboard-Komponenten benötigen gruppierte/summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen.",
+    "germanExplanation": "Manche Diagrammtypen benötigen gruppierte und summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_charts.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "report-charts",
-    "scenarioDe": "Ein Administrator hat einen einfachen Tabular Report erstellt, der jede Opportunity völlig ohne Gruppierung auflistet, und anschließend versucht, ein Diagramm auf Basis dieses Berichts zu einem Dashboard hinzuzufügen. Dabei stellte er fest, dass die Option für bestimmte Diagrammtypen nicht verfügbar war."
+    "scenarioDe": "Ein Administrator hat einen einfachen Tabular Report erstellt, der jede Opportunity völlig ohne Gruppierung auflistet, und anschließend im Report Builder versucht, diesem Bericht ein Diagramm hinzuzufügen. Dabei stellte er fest, dass die Option für bestimmte Diagrammtypen nicht verfügbar war."
   },
   {
     "id": "read-adm-exp-a1",
