@@ -136,6 +136,29 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "def-adm-009",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Support Process",
+    "definition": "A configuration that controls which Case Status picklist values are available for specific Case Record Types, without enforcing a required order or separate stages.",
+    "distractorDefinitions": [
+      "A rule that automatically routes a case to the correct queue based on criteria.",
+      "A rule that reassigns or escalates a case after a defined time limit.",
+      "An automated email sent to a customer immediately after a case is created."
+    ],
+    "germanExplanation": "Ein Support Process steuert, welche Statuswerte im Feld Case Status für bestimmte Case Record Types verfügbar sind. Er erzwingt dabei keine feste Reihenfolge und definiert keine zusätzlichen Phasen.",
+    "source": "Salesforce Help (000380709) zu Support Processes, geprüft am 2026-12-23",
+    "topicKey": "support-process",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000380709&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "def-adm-010",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -414,6 +437,29 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "def-adm-016",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Case Team",
+    "definition": "A group of users or contacts with assigned roles and Case access levels collaborating on an individual Case—either assembled directly on that single Case or applied quickly using a Predefined Case Team.",
+    "distractorDefinitions": [
+      "A queue where unassigned cases wait for the next available agent.",
+      "A group of users used only as a target for sharing rules.",
+      "A report that lists all open cases for a team."
+    ],
+    "germanExplanation": "Eine Gruppe aus Benutzenden oder Kontakten mit definierten Rollen und Zugriffsrechten für die Zusammenarbeit an einem einzelnen Case. Ein Case Team lässt sich direkt am Einzelfall zusammenstellen oder als Predefined Case Team anwenden.",
+    "source": "Salesforce Help (service.caseteam_predefine_team.htm) zu Case Teams und Predefined Case Teams, geprüft am 2026-12-23",
+    "topicKey": "case-team",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_predefine_team.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "def-adm-017",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -548,6 +594,52 @@
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze gleichzeitig nach Zeilen und Spalten gruppiert. Damit lassen sich zwei Dimensionen wie Region und Produkt vergleichen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+  },
+  {
+    "id": "def-adm-022",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Company Settings",
+    "definition": "Organization-wide configuration in Setup (Company Information) that stores company details and sets org defaults such as Default Language, Default Locale, Default Time Zone, and Corporate Currency.",
+    "distractorDefinitions": [
+      "A record of the days and times when support agents are considered available for case handling.",
+      "A setting that lets an organization operate with more than one currency at the same time.",
+      "A license type that determines which standard features and objects a user can access."
+    ],
+    "germanExplanation": "Unternehmensweite Grundeinstellungen im Setup (Company Information), in denen neben Firmendaten unter anderem Standardsprache (Default Language), Standard-Gebietsschema (Default Locale), Standardzeitzone und Unternehmenswährung festgelegt werden.",
+    "source": "Salesforce Help (xcloud.admin_language_locale_currency.htm) zu Language, Locale und Currency Settings, geprüft am 2026-12-23",
+    "topicKey": "company-settings",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.admin_language_locale_currency.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "def-adm-023",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Fiscal Year",
+    "definition": "An organization's financial accounting period used for reporting and forecasting, configured either as a standard 12-month Gregorian calendar year or as a custom fiscal year (such as 4-4-5 quarters or 13 periods).",
+    "distractorDefinitions": [
+      "A record of the days and times when support agents are considered available for case handling.",
+      "The setting that lets an organization operate with more than one currency at the same time.",
+      "The area in Setup that stores an organization's default locale, address, and time zone."
+    ],
+    "germanExplanation": "Der Abrechnungszeitraum eines Unternehmens für Berichte und Forecasts. Er lässt sich entweder als Standard-Geschäftsjahr nach dem gregorianischen Kalender (12 Monate) oder als benutzerdefiniertes Geschäftsjahr (z. B. mit 13 Perioden oder 4-4-5-Struktur) einrichten.",
+    "source": "Salesforce Help (xcloud.admin_about_cfy.htm) zu Custom Fiscal Years, geprüft am 2026-12-23",
+    "topicKey": "fiscal-year",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_about_cfy.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-024",
@@ -788,6 +880,29 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "def-adm-038",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Campaign Member",
+    "definition": "A junction record linking a Lead or Contact—or, when Accounts as Campaign Members is enabled, an Account—to a Campaign and tracking its participation status such as 'Sent' or 'Responded'.",
+    "distractorDefinitions": [
+      "A record that tracks a specific marketing initiative, such as an email newsletter or trade show.",
+      "A feature that shows how much credit one or more campaigns get for contributing to a won opportunity.",
+      "A person or company that has shown interest but has not yet been qualified as a customer opportunity."
+    ],
+    "germanExplanation": "Ein Verknüpfungsdatensatz, der standardmäßig einen Lead oder Contact mit einer Kampagne verbindet und dessen Teilnahmestatus (z. B. Sent oder Responded) speichert. Bei aktivierter Funktion Accounts as Campaign Members können auch Accounts Kampagnenmitglieder sein.",
+    "source": "Salesforce Help (sales.campaigns_account_campaign_member_considerations.htm) zu Accounts as Campaign Members, geprüft am 2026-12-23",
+    "topicKey": "campaign-member",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_account_campaign_member_considerations.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "def-adm-039",
     "certification": "administrator",
     "examDomainId": "adm-sales-marketing",
@@ -890,6 +1005,29 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "def-adm-045",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Queue",
+    "definition": "A shared holding area whose name serves as the temporary Owner of unassigned records—such as Cases, Leads, or supported custom objects—until a queue member or manager higher in the role hierarchy takes personal ownership.",
+    "distractorDefinitions": [
+      "A named collection of users, roles, or groups used as a target for sharing rules.",
+      "A predefined set of users with specific roles who collaborate on a single case.",
+      "A rule that automatically assigns new cases to the correct owner based on criteria."
+    ],
+    "germanExplanation": "Eine gemeinsame Warteschlange, die selbst als aktueller Datensatzinhaber (Owner) von Cases, Leads oder weiteren unterstützten Objekten eingetragen ist, bis ein Mitglied der Queue oder eine übergeordnete Rolle die persönliche Zuweisung übernimmt.",
+    "source": "Salesforce Help (service.queues_overview.htm) zu Set Up Queues, geprüft am 2026-12-23",
+    "topicKey": "queue",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.queues_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "def-adm-046",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -956,6 +1094,29 @@
     ],
     "germanExplanation": "Salesforces Online-Marktplatz, auf dem Organisationen Drittanbieter-Apps und -Komponenten durchsuchen, bewerten und installieren können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-050",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "definition-matching",
+    "difficulty": "easy",
+    "term": "Data Export",
+    "definition": "A native Setup tool that generates downloadable ZIP archives of CSV backup files inside Salesforce manually or on a weekly/monthly schedule, leaving the actual file download to an external machine as a manual administrator step.",
+    "distractorDefinitions": [
+      "A tool for large-volume, repeatable data operations such as bulk import, update, and deletion beyond the standard UI.",
+      "A feature that automatically identifies and stores older, rarely accessed records outside the main org to save space.",
+      "A wizard-guided tool for importing a limited number of standard object records."
+    ],
+    "germanExplanation": "Eine Setup-Funktion, die manuell oder nach wöchentlichem bzw. monatlichem Zeitplan herunterladbare ZIP-Archive mit CSV-Sicherungsdateien in Salesforce erzeugt. Der Download auf einen externen Speicher erfolgt manuell und wird nicht automatisch angestoßen.",
+    "source": "Salesforce Help (000383962) zu Data Export Service, geprüft am 2026-12-23",
+    "topicKey": "data-export",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000383962&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-051",
@@ -1043,6 +1204,29 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "def-adm-056",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Scheduled Refresh",
+    "definition": "A Salesforce Classic scheduling option that refreshes a dashboard automatically at set intervals, whereas Lightning Experience replaces this setup with Dashboard Subscriptions (Subscribe) to schedule refreshes and email delivery.",
+    "distractorDefinitions": [
+      "A feature that automatically emails a report to a user on a defined schedule, such as every Monday morning.",
+      "A dashboard setting that shows each viewer their own data by running under the logged-in user.",
+      "A field created directly in a report that groups values into custom categories."
+    ],
+    "germanExplanation": "Die zeitgesteuerte Dashboard-Aktualisierung in Salesforce Classic. In Lightning Experience übernimmt diese Aufgabe stattdessen ein Dashboard-Abonnement (Subscribe), mit dem du Aktualisierungszeitpunkt und E-Mail-Versand gemeinsam planst.",
+    "source": "Salesforce Help (analytics.dashboards_subscribe_overview.htm) zu Dashboard Subscriptions vs. Scheduled Refresh, geprüft am 2026-12-23",
+    "topicKey": "dashboard-scheduled-refresh",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "def-adm-057",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -1058,6 +1242,29 @@
     ],
     "germanExplanation": "Der Nutzer, dessen Zugriffs- und Sicherheitseinstellungen bestimmen, welche Daten ein statisches Dashboard allen Betrachtern anzeigt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-058",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "hard",
+    "term": "Default Automation User",
+    "definition": "The fallback user configured in Process Automation Settings (Default Workflow User) whom Salesforce assigns as the running user for actions—such as Flow scheduled paths or time-dependent actions—if the original triggering user is inactive, distinct from running in system context.",
+    "distractorDefinitions": [
+      "The user whose access settings determine what data a static dashboard displays to its viewers.",
+      "A named collection of object, field, and system permissions assigned as a user's baseline access.",
+      "A rule that automatically routes a record to one or more approvers before it can proceed."
+    ],
+    "germanExplanation": "Der in den Process Automation Settings hinterlegte Ausweichbenutzer (Default Workflow User). Wird die ursprünglich auslösende Person vor dem Start eines Scheduled Path oder einer zeitgesteuerten Aktion inaktiv, übernimmt dieser Benutzer als Ausführungsbenutzer – unabhängig vom Systemkontext für Datenzugriffe.",
+    "source": "Salesforce Help (platform.flow_concepts_trigger_scheduled_path.htm) zu Flow Scheduled Paths und Default Workflow User, geprüft am 2026-12-23",
+    "topicKey": "default-workflow-user",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-adm-059",
@@ -1211,6 +1418,29 @@
     ],
     "germanExplanation": "Die auf dem zugrundeliegenden Nutzer basierenden Zugriffsrechte, die festlegen, welche Objekte, Felder und Actions ein Agentforce-Agent nutzen darf.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "def-adm-068",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "definition-matching",
+    "difficulty": "medium",
+    "term": "Instructions",
+    "definition": "Natural-language guidelines (and optional Agent Script logic) within an Agentforce Subagent (formerly Topic) that tell the subagent how to handle conversations and run actions once selected—separate from the Name and Description used by the Agent Router for classification.",
+    "distractorDefinitions": [
+      "In Agentforce, a specific task the agent can perform, such as creating a case, usually connected to a Flow or Apex.",
+      "The set of access rights that determines which objects and actions an agent is allowed to use.",
+      "A testing feature that lets an administrator simulate a conversation with an agent."
+    ],
+    "germanExplanation": "In natürlicher Sprache verfasste Verhaltensanweisungen (ggf. ergänzt durch Agent-Script-Logik) innerhalb eines Agentforce-Subagenten (früher Topic). Sie geben vor, wie er nach der Auswahl arbeitet und Actions nutzt – klar getrennt von Name und Beschreibung für die Zuständigkeitsprüfung durch den Agent Router.",
+    "source": "Salesforce Help (ai.agent_topics.htm) zu Subagents, Classification Description und Instructions, geprüft am 2026-12-23",
+    "topicKey": "agentforce-subagent-instructions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (with Agentforce add-ons)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "def-fnd-014",
