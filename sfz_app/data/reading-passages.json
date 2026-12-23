@@ -5475,13 +5475,24 @@
       }
     ],
     "signalWordAnalysis": [
-      "certified suppliers",
+      "certified-supplier",
       "not Risk Notes",
       "existing set grants it",
       "configuration changes"
     ],
     "germanExplanation": "Sharing gibt Datensätze frei; Feldsicherheit schützt Risk Notes. Zusätzliche Berechtigungszuweisungen entziehen bestehende Rechte nicht. Der Setup Audit Trail erfasst Änderungen der Konfiguration.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_configure_user_access-hoc"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_configure_user_access-hoc",
+    "topicKey": "organization-wide-defaults",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_fields",
+        "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-exp-a3",

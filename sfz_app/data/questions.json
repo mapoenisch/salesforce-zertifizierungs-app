@@ -335,7 +335,16 @@
       "'automatically rolls up' und 'should never exist without its invoice' sind beides klare Master-Detail-Signale."
     ],
     "germanExplanation": "Roll-Up Summary Fields und erzwungene Abhängigkeit des Kindsatzes sind ausschließlich bei Master-Detail-Beziehungen möglich.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "master-detail-rollup-summary",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-008",
@@ -378,7 +387,13 @@
       "'different picklist values and page layouts' auf demselben Objekt ist das Record-Type-Signal."
     ],
     "germanExplanation": "Record Types sind das Standardwerkzeug, um unterschiedliche Geschäftsprozesse auf einem Objekt abzubilden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "record-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-009",
@@ -418,10 +433,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'many...many' ist das direkte Signal für eine Many-to-Many-Beziehung über ein Junction Object."
+      "'many students can attend many courses' ist das direkte Signal für eine Many-to-Many-Beziehung über ein Junction Object."
     ],
     "germanExplanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen ist die Standardlösung für Many-to-Many-Beziehungen mit eigenen Zusatzfeldern.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "junction-object",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-010",
@@ -1959,10 +1980,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'condensed set... at the top of the mobile record card' ist das Signal für Compact Layout."
+      "'condensed set of the five most important Opportunity fields at the top of the mobile record card' ist das Signal für Compact Layout."
     ],
     "germanExplanation": "Compact Layouts sind speziell für eine verkürzte, prominente Feldanzeige gedacht, z. B. auf mobilen Geräten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "highlights-panel",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-028",
@@ -2005,7 +2032,13 @@
       "'recalculated automatically without ever being manually edited' ist das Signal für ein Formula Field."
     ],
     "germanExplanation": "Formula Fields sind für automatisch berechnete, schreibgeschützte Werte gedacht.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "formula-fields",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-029",
@@ -3499,7 +3532,13 @@
       "'visually map out how they will relate' verweist direkt auf Schema Builder."
     ],
     "germanExplanation": "Schema Builder ist das Werkzeug, um das Datenmodell und Beziehungen zwischen Objekten visuell zu planen und zu bearbeiten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "schema-and-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-053",
@@ -3592,7 +3631,13 @@
       "'only show values relevant to the value already selected' beschreibt exakt eine Dependent-Picklist-Beziehung."
     ],
     "germanExplanation": "Controlling/Dependent Picklists filtern die verfügbaren Werte im abhängigen Feld basierend auf der Auswahl im kontrollierenden Feld.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "dependent-picklists",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-055",
@@ -3635,7 +3680,13 @@
       "'without navigating to the Account record and without duplicating the data' verweist auf ein automatisch verknüpftes, schreibgeschütztes Feld statt manueller Pflege."
     ],
     "germanExplanation": "Ein Cross-Object-Formelfeld zeigt automatisch und schreibgeschützt einen Wert aus einem verwandten Datensatz an, ohne die Daten zu duplizieren.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "formula-fields",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/point_click_business_logic/formula_fields",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-056",
@@ -3675,10 +3726,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'see a simplified... page with fewer components, while office staff continue to see the full desktop version' verweist auf formfaktor-spezifische Aktivierung einer Lightning Page."
+      "'simplified Work Order record page with fewer components' und 'full desktop version' verweisen auf die formfaktor-spezifische Aktivierung einer Lightning Record Page."
     ],
     "germanExplanation": "Lightning Record Pages lassen sich pro Formfaktor (z. B. Phone vs. Desktop) getrennt gestalten und aktivieren.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "lightning-app-builder",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_customize_lex_pages.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and the Salesforce mobile app, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-057",
@@ -3718,10 +3778,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'different qualification path, with different required fields and picklist stage values... all on the standard Lead object' ist das Record-Type-Signal."
+      "'different qualification path, with different required fields and picklist stage values' und 'all on the standard Lead object' sind das Record-Type-Signal."
     ],
     "germanExplanation": "Record Types ermöglichen unterschiedliche Geschäftsprozesse, Picklist-Werte und Layouts auf ein und demselben Standardobjekt wie Lead.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "record-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-058",
@@ -3764,7 +3830,13 @@
       "'directly from an open Case record with a single click, pre-populated' verweist auf eine objektgebundene Quick Action."
     ],
     "germanExplanation": "Quick Actions auf dem Page Layout ermöglichen das schnelle, kontextbezogene Erstellen verwandter Datensätze mit vorausgefüllten Werten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "object-specific-quick-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.actions_overview_object_specific.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Quick actions available in: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-059",
@@ -3807,7 +3879,13 @@
       "'should only let users select Contacts that belong to the same Account' ist das direkte Signal für einen Lookup Filter."
     ],
     "germanExplanation": "Ein Lookup Filter schränkt ein, welche Datensätze in einem Lookup-Feld überhaupt zur Auswahl stehen, z. B. basierend auf einer Beziehung zum aktuellen Datensatz.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "lookup-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_lookup_filters.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, All Editions except for Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-060",
@@ -3851,7 +3929,13 @@
       "'direct consequences of this relationship type' verlangt technisches Wissen über kaskadierendes Löschen und vererbte Sicherheit bei Master-Detail."
     ],
     "germanExplanation": "Master-Detail-Beziehungen erzwingen ein Pflichtfeld zum Elternteil, kaskadieren das Löschen und lassen das Kind die Sharing-Einstellungen des Elternteils erben.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "master-detail-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-061",
@@ -3947,7 +4031,13 @@
       "'many Speakers can present at many Conference Sessions' ist das direkte Signal für eine Many-to-Many-Beziehung über ein Junction Object."
     ],
     "germanExplanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen ist die Standardlösung für Many-to-Many-Beziehungen, die zusätzliche eigene Attribute benötigen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "junction-object",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-063",
@@ -3987,10 +4077,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'automatically shows the total count... without any manual update or Flow' schließt Flow-basierte Lösungen aus und verweist auf das native Roll-Up Summary Field."
+      "'automatically shows the total count' und 'without any manual update or Flow' schließen Flow-Lösungen aus und verweisen auf das native Roll-Up Summary Field."
     ],
     "germanExplanation": "Roll-Up Summary Fields mit der COUNT-Funktion sind die native, deklarative Lösung, um automatisch die Anzahl verwandter Kindobjekte bei Master-Detail-Beziehungen anzuzeigen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "roll-up-summary",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-064",
@@ -10019,7 +10115,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A compliance team wants a permanent serial identifier for each new custom Inspection record. Staff must not type the identifier. Which field type assigns sequential identifiers automatically?",
-    "questionTextDe": "Ein Prüfteam braucht pro neuer Inspektion automatisch eine fortlaufende Kennung. Welcher Feldtyp passt?",
+    "questionTextDe": "Ein Compliance-Team möchte eine dauerhafte fortlaufende Kennung für jeden neuen benutzerdefinierten Inspection-Datensatz. Mitarbeitende dürfen diese Kennung nicht selbst eintippen. Welcher Feldtyp vergibt fortlaufende Kennungen automatisch?",
     "type": "single-choice",
     "options": [
       {
@@ -10049,10 +10145,16 @@
     ],
     "signalWordAnalysis": [
       "sequential",
-      "no manual entry"
+      "Staff must not type the identifier"
     ],
     "germanExplanation": "Auto Number erzeugt beim Anlegen die Kennung im konfigurierten Format.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+    "topicKey": "custom-field-types",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-031",
@@ -10063,7 +10165,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "On the Opportunity Lightning Record Page, sales reps complain that the page layout is cluttered with 45 fields, many of which are only relevant when the Stage is 'Negotiation/Review' or when the Opportunity Amount exceeds $50,000. Which Lightning App Builder feature allows the administrator to show or hide individual fields and field sections dynamically based on field values without creating multiple Record Types?",
-    "questionTextDe": "Welche Funktion im Lightning App Builder ermöglicht es dem Administrator, einzelne Felder und Abschnitte basierend auf Feldwerten dynamisch ein- oder auszublenden, ohne mehrere Record Types zu erstellen?",
+    "questionTextDe": "Auf der Opportunity-Lightning-Datensatzseite beklagen Vertriebsmitarbeitende, dass das Seitenlayout mit 45 Feldern überladen ist, von denen viele nur relevant sind, wenn Stage gleich 'Negotiation/Review' ist oder der Opportunity-Betrag über 50.000 USD liegt. Welche Funktion im Lightning App Builder ermöglicht es dem Administrator, einzelne Felder und Feldabschnitte basierend auf Feldwerten dynamisch ein- oder auszublenden, ohne mehrere Record Types zu erstellen?",
     "type": "single-choice",
     "options": [
       {
@@ -10095,7 +10197,16 @@
       "Signalbegriffe: \"show or hide individual fields and field sections dynamically based on field values\", \"without creating multiple Record Types\"."
     ],
     "germanExplanation": "Mit Dynamic Forms im Lightning App Builder lassen sich Felder und Feldabschnitte direkt auf der Lightning-Seite platzieren und über Sichtbarkeitsregeln (Component Visibility) dynamisch steuern.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Break Up Your Record Details with Dynamic Forms."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Break Up Your Record Details with Dynamic Forms.",
+    "topicKey": "lightning-app-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/add-visibility-rules-for-dynamic-pages-lab"
+      ],
+      "edition": "Lightning Experience and the Salesforce mobile app, Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-032",
@@ -10136,10 +10247,19 @@
     ],
     "signalWordAnalysis": [
       "standard Highlights Panel",
-      "detail page unchanged"
+      "The full detail page should keep its current fields"
     ],
     "germanExplanation": "Das Compact Layout steuert die Feldauswahl für das reguläre Highlights Panel unabhängig vom Detailseitenlayout (beim Dynamic Highlights Panel erfolgt die Feldkonfiguration dagegen direkt im Lightning App Builder).",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts",
+    "topicKey": "highlights-panel",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-033",
@@ -10150,7 +10270,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A customer service team wants the 5 most critical Case fields (Case Number, Status, Priority, Account Name, SLA Deadline) displayed prominently at the very top of the Case record page and in the Salesforce Mobile App. Which metadata element should the administrator customize?",
-    "questionTextDe": "Welches Metadatenelement sollte der Administrator anpassen?",
+    "questionTextDe": "Ein Kundenservice-Team möchte die 5 wichtigsten Case-Felder (Case Number, Status, Priority, Account Name, SLA Deadline) prominent ganz oben auf der Case-Datensatzseite und in der Salesforce Mobile App anzeigen lassen. Welches Metadatenelement sollte der Administrator anpassen?",
     "type": "single-choice",
     "options": [
       {
@@ -10182,7 +10302,13 @@
       "Signalbegriffe: \"most critical Case fields\", \"very top of the Case record page and in the Salesforce Mobile App\"."
     ],
     "germanExplanation": "Das Compact Layout bestimmt, welche Schlüsselfelder im Highlights-Panel am oberen Rand einer Lightning-Datensatzseite sowie in der mobilen App angezeigt werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Compact Layouts Overview."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Compact Layouts Overview.",
+    "topicKey": "highlights-panel",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-034",
@@ -10193,7 +10319,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator creates a Global Quick Action 'Log Quick Call' to create a Task record, adds it to the Global Publisher Layout, and activates it. However, users report they cannot see the action in the Global Actions menu. What is the most likely cause of this issue?",
-    "questionTextDe": "Was ist die wahrscheinlichste Ursache für dieses Problem?",
+    "questionTextDe": "Ein Administrator erstellt eine Global Quick Action 'Log Quick Call' zum Anlegen eines Task-Datensatzes, fügt sie zum Global Publisher Layout hinzu und aktiviert sie. Dennoch berichten Benutzer, dass sie die Aktion im Global-Actions-Menü nicht sehen können. Was ist die wahrscheinlichste Ursache für dieses Problem?",
     "type": "single-choice",
     "options": [
       {
@@ -10225,7 +10351,17 @@
       "Signalbegriffe: \"Global Quick Action\", \"cannot see the action\", \"Target Object has multiple Record Types\"."
     ],
     "germanExplanation": "Wenn ein Zielobjekt Record Types verwendet, wird eine Quick Action, die auf '--Master--' eingestellt ist, Benutzern mit zugewiesenen Record Types nicht angezeigt. Sie muss einem konkreten Record Type zugeordnet werden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Notes on Predefined Field Values & Quick Action Record Types."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Notes on Predefined Field Values & Quick Action Record Types.",
+    "topicKey": "global-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000388023&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=000387906&language=en_US&type=1"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-035",
@@ -10265,11 +10401,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "specific combination",
-      "others unchanged"
+      "Operations app, the Enterprise record type and a specific profile",
+      "Other users keep the existing page"
     ],
     "germanExplanation": "Die granulare Zuweisung gilt für die Kombination aus App, Datensatztyp und Profil.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+    "topicKey": "lightning-app-builder",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-036",
@@ -10280,7 +10422,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to create a custom field on the Contact object that displays the parent Account's `Industry` value in real time without duplicating data manually. Which field type should the administrator create on Contact?",
-    "questionTextDe": "Welchen Feldtyp sollte der Administrator auf dem Contact-Objekt erstellen?",
+    "questionTextDe": "Ein Administrator muss auf dem Contact-Objekt ein benutzerdefiniertes Feld erstellen, das den `Industry`-Wert des übergeordneten Accounts in Echtzeit anzeigt, ohne Daten manuell zu duplizieren. Welchen Feldtyp sollte der Administrator auf Contact erstellen?",
     "type": "single-choice",
     "options": [
       {
@@ -10309,10 +10451,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"on the Contact object\", \"displays the parent Account's Industry value in real time\"."
+      "Signalbegriffe: \"on the Contact object\", \"displays the parent Account's `Industry` value in real time\"."
     ],
     "germanExplanation": "Cross-Object Formula Fields greifen über Lookup- oder Master-Detail-Beziehungen auf Felder des übergeordneten Objekts (hier `TEXT(Account.Industry)`) zu und zeigen sie schreibgeschützt an.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Cross-Object Formula."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Cross-Object Formula.",
+    "topicKey": "formula-fields",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/point_click_business_logic/formula_fields",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-038",
@@ -10323,7 +10471,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator is designing a Roll-Up Summary field on the Account object to count the number of closed-won Opportunities with an amount greater than $10,000. Which two statements accurately describe Roll-Up Summary field behavior and limitations? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben das Verhalten und die Einschränkungen von Roll-Up-Summary-Feldern korrekt? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator entwirft ein Roll-Up-Summary-Feld auf dem Account-Objekt, um die Anzahl geschlossener, gewonnener Opportunities mit einem Betrag über 10.000 USD zu zählen. Welche zwei Aussagen beschreiben das Verhalten und die Einschränkungen von Roll-Up-Summary-Feldern korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -10356,7 +10504,16 @@
       "Cross-Object-Formeln sind ausgeschlossen."
     ],
     "germanExplanation": "Roll-Up Summary Fields unterstützen COUNT, SUM, MIN und MAX sowie Filterkriterien auf Detail-Datensätzen, können jedoch keine Cross-Object-Formelfelder oder dynamische Datumsfunktionen aggregieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field Considerations."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field Considerations.",
+    "topicKey": "roll-up-summary",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=004634380&language=en_US&type=1"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-039",
@@ -10367,7 +10524,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A project manager wants to build three new custom objects and immediately define their Lookup and Master-Detail relationships in a single visual drag-and-drop interface. Which Setup tool should the administrator use, and what post-step is required for end-user visibility?",
-    "questionTextDe": "Welches Setup-Tool sollte der Administrator verwenden und welcher Nachschritt ist für die Sichtbarkeit für Endbenutzer erforderlich?",
+    "questionTextDe": "Ein Projektmanager möchte drei neue benutzerdefinierte Objekte erstellen und sofort deren Lookup- und Master-Detail-Beziehungen in einer einzigen visuellen Drag-and-Drop-Oberfläche definieren. Welches Setup-Tool sollte der Administrator verwenden, und welcher Nachschritt ist für die Sichtbarkeit bei Endbenutzern erforderlich?",
     "type": "single-choice",
     "options": [
       {
@@ -10378,9 +10535,9 @@
       },
       {
         "id": "b",
-        "text": "Schema Builder; afterwards, manually configure Field-Level Security and add the new fields to Page Layouts",
+        "text": "Schema Builder; afterwards, add the new fields to Page Layouts and adjust Field-Level Security as needed",
         "correct": true,
-        "explanation": "Der Schema Builder ist grafisch. Neue Felder musst du danach selbst freigeben und ins Layout setzen."
+        "explanation": "Der Schema Builder arbeitet grafisch. Neue Felder fügst du danach manuell zu Page Layouts hinzu und passt bei Bedarf die Feldsicherheit (z. B. für eingeschränkte oder Portal-Profile) an."
       },
       {
         "id": "c",
@@ -10398,8 +10555,18 @@
     "signalWordAnalysis": [
       "Signalbegriffe: \"visual drag-and-drop interface\", \"post-step is required\"."
     ],
-    "germanExplanation": "Im Schema Builder erstellte Objekte und Felder werden im Gegensatz zum klassischen Assistenten im Object Manager nicht automatisch zu Page Layouts oder Profilberechtigungen hinzugefügt.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design Your Data Model with Schema Builder."
+    "germanExplanation": "Im Schema Builder erstellte Felder werden nicht automatisch zu Page Layouts hinzugefügt, sodass sie manuell platziert werden müssen. Die Field-Level Security wird für interne Profile standardmäßig auf sichtbar/bearbeitbar gesetzt und wird bei Bedarf (z. B. für eingeschränkte oder Portal-Profile) angepasst.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design Your Data Model with Schema Builder.",
+    "topicKey": "schema-and-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.schema_builder_considerations.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.customize_layout.htm&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-040",
