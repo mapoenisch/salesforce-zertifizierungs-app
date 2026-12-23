@@ -90,6 +90,13 @@ export function validateContent(content) {
       throw new Error(`Content-Datei „definitions“: ${id} hat keine falschen Definitionen.`);
     }
   }
+  for (const task of content.practiceTasks) {
+    for (const field of ["steps", "verificationCriteria"]) {
+      if (task[field] !== undefined && !isTextList(task[field])) {
+        throw new Error(`Content-Datei „practiceTasks“: „${field}“ muss bei ${task.id} eine Liste aus Texten sein.`);
+      }
+    }
+  }
   for (const { id, options, correctOption } of content.vocabulary) {
     if (!isTextList(options)) throw new Error(`Content-Datei „vocabulary“: ${id} hat keine Antwortoptionen.`);
     if (!options.includes(correctOption)) {

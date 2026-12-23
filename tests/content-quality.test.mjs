@@ -79,6 +79,8 @@ const broken = [
   ["falsche Definition ohne Text", (c) => { c.definitions[0].distractorDefinitions = [null]; }, /definitions.*falschen Definitionen/],
   ["Vokabelauswahl ohne Text", (c) => { c.vocabulary[0].options.push(null); }, /vocabulary.*Antwortoptionen/],
   ["Lösungsangabe als Text", (c) => { c.questions[0].options[0].correct = "false"; }, /questions.*correct/],
+  ["Praxisschritte sind keine Liste", (c) => { c.practiceTasks[0].steps = "Öffne Setup"; }, /practiceTasks.*steps/],
+  ["Selbstkontrolle ohne Text", (c) => { c.practiceTasks[0].verificationCriteria = [null]; }, /practiceTasks.*verificationCriteria/],
   ["leere falsche Definitionen", (c) => { c.definitions[0].distractorDefinitions = []; }, /definitions.*falschen Definitionen/],
   ["doppelte Options-ID", (c) => { c.questions[0].options[1].id = c.questions[0].options[0].id; }, /questions.*Options-ID/],
   ["doppelte Teilfragen-ID", (c) => {
