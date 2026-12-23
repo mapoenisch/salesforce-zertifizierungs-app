@@ -1570,7 +1570,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'only shows ... that are still open and have an Amount greater than' verlangt Standard-Berichtsfilter (Opportunity Status = Open und Amount > 10.000) statt eines nicht universellen Stage-Werts 'Closed'."
+      "'only shows Opportunities that are still open' und 'Amount greater than $10,000' verlangen Standard-Berichtsfilter (Opportunity Status = Open und Amount > 10.000) statt eines nicht universellen Stage-Werts wie Closed Won."
     ],
     "germanExplanation": "Berichtsfilter grenzen Datensätze nach Bedingungen ein. Für offene Verkaufschancen nutzt man in Salesforce den Standardfilter Opportunity Status = Open (bzw. Closed = False) statt Stage != Closed, da ‚Closed‘ kein universeller Stage-Wert ist.",
     "source": "Eigene Formulierung; Salesforce Help (000385922, Opportunity Stage Types in Reporting)",
@@ -5315,7 +5315,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'through the standard Case Page Layout in the Salesforce UI' und 'without adding complex formula logic' verweisen auf die Layout-Pflicht; für alle Speicherwege (inkl. API/Import) wäre eine Validation Rule nötig."
+      "'through the standard Case Page Layout in the Salesforce UI' und 'without building formula validation logic' verweisen auf die Layout-Pflicht; für alle Speicherwege (inkl. API/Import) wäre eine Validation Rule nötig."
     ],
     "germanExplanation": "Auf dem Page Layout markierst du ein benutzerdefiniertes Feld wie ‚Support Category‘ als ‚Required‘, um Nutzer auf genau diesem Layout in der Oberfläche zur Eingabe zu verpflichten. Soll die Pflicht unabhängig vom Layout auf jedem Speicherweg (inkl. API und Importen) gelten, brauchst du die Feldebene (Field-Level Requirement) oder eine Validation Rule.",
     "source": "Eigene Formulierung; Salesforce Help: How to Make a Custom Field Required in Salesforce (000384974)",
