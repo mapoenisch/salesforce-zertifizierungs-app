@@ -2555,10 +2555,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'cards grouped by status... drag a case from one column to the next' ist das Signal für Kanban View."
+      "'cards grouped by status' und 'drag a case from one column to the next' sind die Signale für Kanban View."
     ],
     "germanExplanation": "Kanban View eignet sich für die visuelle, kartenbasierte Nachverfolgung von Prozessschritten wie dem Case-Status.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.kanban_use.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "kanban-view"
   },
   {
     "id": "q-fnd-020",
@@ -7490,7 +7499,17 @@
       "'be alerted inside Salesforce whenever someone mentions them' verweist direkt auf die Benachrichtigungsglocke."
     ],
     "germanExplanation": "Die Benachrichtigungsglocke im Header zeigt Erwähnungen, Zuweisungen und andere relevante Updates in Echtzeit an.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sales.task_considerations.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.collab_add_mentioning_people.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.notif_builder_considerations.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Personal",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "notifications"
   },
   {
     "id": "q-fnd-047",
@@ -7631,7 +7650,16 @@
       "'at the same time, without switching between separate pages' verweist auf Split View statt einer reinen Listen- oder Kanban-Ansicht."
     ],
     "germanExplanation": "Split View zeigt Liste und Datensatzdetails nebeneinander an, ohne dass zwischen separaten Seiten gewechselt werden muss.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.console_lex_intro.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "split-view"
   },
   {
     "id": "q-fnd-050",
@@ -8097,7 +8125,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A junior sales rep is not able to see Opportunities that belong to a colleague on a different team, even though both work at the same company. Which concept explains why they don't automatically see each other's records?",
-    "questionTextDe": "Ein junges Teammitglied im Vertrieb kann die Opportunities eines Kollegen aus einem anderen Team nicht sehen, obwohl beide in derselben Firma arbeiten. Welches Konzept erklärt, warum sie Datensätze nicht automatisch sehen?",
+    "questionTextDe": "Ein Mitglied des Vertriebsteams mit wenig Berufserfahrung kann die Opportunities eines Kollegen aus einem anderen Team nicht sehen, obwohl beide in derselben Firma arbeiten. Welches Konzept erklärt, warum sie Datensätze nicht automatisch sehen?",
     "type": "single-choice",
     "options": [
       {
@@ -12604,7 +12632,7 @@
     "id": "fnd-new-027",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -12638,11 +12666,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Split View\", \"high-volume record processing\".",
-      "Distraktoren: Spalten zum Ziehen gehören zu Kanban, Diagramme zu anderen Ansichten."
+      "Signalbegriffe: \"Split View\" und \"high-volume record processing\" verweisen auf die geteilte Listen- und Detailansicht.",
+      "Distraktoren: Spalten zum Ziehen gehören zu Kanban, Diagramme zu Listenansichten, Berichten oder Dashboards."
     ],
     "germanExplanation": "Split View dockt die Listenansicht links als einklappbares Panel an, während rechts der ausgewählte Datensatz geöffnet bleibt. Dadurch können Service-Mitarbeiter Datensätze nacheinander abarbeiten, ohne jedes Mal zur Liste zurückkehren zu müssen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: View Lists in Split View in Lightning Experience."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: View Lists in Split View in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.console_lex_intro.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "split-view"
   },
   {
     "id": "fnd-new-028",
@@ -12799,7 +12836,7 @@
     "id": "fnd-new-032",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -12827,7 +12864,7 @@
       },
       {
         "id": "d",
-        "text": "Offline editability must be enabled in Setup under Salesforce Mobile App Offline Settings",
+        "text": "Offline editability must be enabled in Setup under Salesforce Offline",
         "correct": true,
         "explanation": "Das Bearbeiten ohne Netz muss im Setup erst eingeschaltet werden."
       }
@@ -12836,8 +12873,18 @@
       "Signalbegriffe: \"offline access capabilities in the Salesforce Mobile App\".",
       "Distraktoren: Ohne Netz gibt es keine Echtzeitdaten, und nichts muss doppelt eingegeben werden."
     ],
-    "germanExplanation": "Wenn Salesforce Mobile Offline im Setup aktiviert ist, werden kürzlich besuchte Datensätze im Cache gehalten. Benutzer können diese offline einsehen, bearbeiten und neue Datensätze anlegen; die Synchronisation erfolgt automatisch bei Wiederverbindung.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Enable Offline Access for the Salesforce Mobile App."
+    "germanExplanation": "Wenn auf der Setup-Seite „Salesforce Offline“ Caching und Offline Edit aktiviert sind, werden kürzlich besuchte Datensätze im Cache gehalten. Benutzer können diese offline einsehen, bearbeiten und neue Datensätze anlegen; ausstehende Änderungen synchronisieren sich automatisch bei Wiederverbindung.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Enable Offline Access for the Salesforce Mobile App.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.salesforce_app_offline.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.salesforce_app_enable_offline_access.htm",
+        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_work_offline.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-mobile-app"
   },
   {
     "id": "fnd-new-033",
@@ -13051,7 +13098,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A service team wants to distinguish follow-up work from appointments on the calendar. Which record type represents a scheduled meeting with a start and end time?",
-    "questionTextDe": "Ein Serviceteam unterscheidet Folgeaufgaben von Kalendereinträgen. Welcher Datensatz steht für einen Termin mit Anfang und Ende?",
+    "questionTextDe": "Ein Serviceteam möchte Folgeaufgaben von Terminen im Kalender unterscheiden. Welcher Datensatztyp steht für ein geplantes Treffen mit Start- und Endzeit?",
     "type": "single-choice",
     "options": [
       {
@@ -13445,8 +13492,11 @@
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Field-Level Security in Profiles and Permission Sets.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.users_profiles_field_perms.htm&language=en_US&type=5"
+      ]
     },
     "topicKey": "field-level-security"
   },
@@ -14801,7 +14851,13 @@
       "'component', 'record page' und 'dragging' beschreiben den Lightning App Builder."
     ],
     "germanExplanation": "Der Lightning App Builder ist das Werkzeug, um Datensatz-, Start- und App-Seiten ohne Code anzupassen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_customize_lex_pages.htm&language=en_US&type=5",
+      "edition": "Lightning app and record pages available in: both the Salesforce mobile app and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lightning-app-builder"
   },
   {
     "id": "fnd-new-083",
@@ -14954,7 +15010,7 @@
     "id": "fnd-new-086",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -14988,10 +15044,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'several … at the same time' und 'tabs within one … window' beschreiben eine Konsole."
+      "'several Cases and related Contacts at the same time' und 'open as tabs within one Salesforce window' beschreiben eine Konsole."
     ],
     "germanExplanation": "Apps mit Konsolennavigation sind für Teams gedacht, die viele Datensätze parallel bearbeiten, etwa die Service Console.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.console_lex_intro.htm",
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "console-navigation"
   },
   {
     "id": "fnd-new-087",
@@ -16476,7 +16538,7 @@
       },
       {
         "id": "c",
-        "text": "On the Home tab, in the Users section",
+        "text": "On the Home tab, via Quick Find or Users",
         "correct": true,
         "explanation": "Benutzer, Sicherheit und Unternehmenseinstellungen stehen im Menü der Registerkarte „Home“."
       },
@@ -16491,7 +16553,13 @@
       "'create a new user' betrifft die Org, nicht ein einzelnes Objekt."
     ],
     "germanExplanation": "Der Object Manager verwaltet Objekte, Felder und Layouts. Benutzer findest du auf der Setup-Startseite, am schnellsten über Quick Find.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_adding_users-hoc",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
   },
   {
     "id": "fnd-new-119",
@@ -16583,7 +16651,13 @@
       "'meetings' und 'this week' führen zum Kalender."
     ],
     "germanExplanation": "Termine sind in Salesforce Events. Der Kalender stellt sie übersichtlich dar.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activities_using_calendar_icons_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, All Editions except Group or Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "calendar"
   },
   {
     "id": "fnd-new-121",
@@ -16675,7 +16749,13 @@
       "'only a few' und 'complete list' zeigen: Es ist nur eine Vorschau."
     ],
     "germanExplanation": "Verwandte Listen zeigen auf der Datensatzseite oft nur die ersten Einträge. „View All“ öffnet alle.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.lex_find_related_lists.htm",
+      "edition": "Lightning Experience, All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "related-lists"
   },
   {
     "id": "fnd-new-123",
@@ -16718,7 +16798,13 @@
       "'first' fragt nach dem einfachsten sicheren Schritt."
     ],
     "germanExplanation": "Hilft der Link nicht, kann die Administration das Passwort zurücksetzen. Zugangsdaten werden nie geteilt.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.retrieving_forgotten_passwords.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "login-and-passwords"
   },
   {
     "id": "fnd-new-124",
@@ -16761,7 +16847,16 @@
       "'global header' meint Elemente, die auf jeder Seite gleich bleiben."
     ],
     "germanExplanation": "In der Kopfzeile findest du unter anderem Suche, Favoriten, globale Aktionen, Hilfe, Setup, Benachrichtigungen und Profil.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sales.task_considerations.htm"
+      ],
+      "edition": "Lightning Experience, All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lightning-navigation-and-utility-bar"
   },
   {
     "id": "fnd-new-125",
@@ -16816,7 +16911,7 @@
     "id": "fnd-new-126",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -16853,13 +16948,19 @@
       "'user licenses' und 'still available' führen zu den Angaben über die Org."
     ],
     "germanExplanation": "Company Information enthält Angaben zur Org, darunter Lizenzen, Speicherplatz und Standardeinstellungen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_licenses_view_setup.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "company-settings"
   },
   {
     "id": "fnd-new-127",
     "certification": "foundations",
     "examDomainId": "fnd-navigation",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -16896,7 +16997,13 @@
       "'who changed it' verlangt ein Änderungsprotokoll für Setup."
     ],
     "germanExplanation": "Der Setup Audit Trail protokolliert Änderungen an der Konfiguration. Für Änderungen an Feldwerten dient die Feldverlaufsverfolgung.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-audit-trail"
   },
   {
     "id": "fnd-new-128",
@@ -17132,7 +17239,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'registered' und 'attended' sind Statuswerte von Campaign Members."
+      "'registered' und 'attended' beschreiben einen Teilnahmestatus, den Campaign Members festhalten."
     ],
     "germanExplanation": "Die Kampagne steht für das Webinar, die Campaign Members für die einzelnen Personen mit ihrem Status.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",

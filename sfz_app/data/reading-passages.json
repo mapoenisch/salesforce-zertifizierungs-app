@@ -704,10 +704,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Zwei getrennte Bedürfnisse im Satz erfordern das korrekte Zuordnen zu List View bzw. Personal Settings."
+      "'list of their open opportunities for this week' und 'change the language of their own user interface' verweisen auf List View bzw. Personal Settings."
     ],
     "germanExplanation": "List Views organisieren Datensatzlisten wie offene Opportunities, Personal Settings enthält individuelle Nutzereinstellungen wie Sprache.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_list_views_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.usersetup_lang_time_zone.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "personal-settings-and-list-views"
   },
   {
     "id": "read-fnd-003",
@@ -917,7 +926,13 @@
       "'does not know which app or object' schließt objektspezifische Lösungen wie List Views aus und verweist auf eine objektübergreifende Suche."
     ],
     "germanExplanation": "Global Search ist das richtige Werkzeug, wenn der Objekttyp eines gesuchten Datensatzes unklar ist.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "global-search"
   },
   {
     "id": "read-adm-012",
@@ -1540,7 +1555,16 @@
       "'records they opened yesterday without searching' verweist auf Recently Viewed."
     ],
     "germanExplanation": "App Launcher und Recently Viewed lösen gemeinsam beide Anforderungen: App-Wechsel und automatischer Zugriffsverlauf.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_app_launcher_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_list_views_lex.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "app-launcher"
   },
   {
     "id": "read-fnd-011",
@@ -4190,10 +4214,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'almost every single day' und 'reach it in one click' verweisen auf die Favorites-Funktion."
+      "'almost every single day' und 'reach this exact page in one click' verweisen auf die Favorites-Funktion."
     ],
     "germanExplanation": "Mit dem Stern-Symbol lassen sich häufig genutzte Seiten als Favoriten speichern und danach mit einem Klick erneut aufrufen, ohne erneut zu navigieren.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_favorites.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "favorites"
   },
   {
     "id": "read-fnd-021",
@@ -4239,10 +4269,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'immediately... whenever someone mentions them' und 'without constantly refreshing pages' beschreiben Push-Benachrichtigungen über das Glockensymbol."
+      "'immediately, right inside Salesforce, whenever someone mentions them' und 'without constantly refreshing pages' beschreiben Benachrichtigungen über das Glockensymbol."
     ],
     "germanExplanation": "Das Benachrichtigungsglocken-Symbol in der oberen Navigationsleiste zeigt Erwähnungen, Genehmigungsanfragen und andere Ereignisse in Echtzeit an.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_add_mentioning_people.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.notif_builder_considerations.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "notifications"
   },
   {
     "id": "read-fnd-022",
@@ -4291,7 +4330,13 @@
       "'organized visually by sales stage' und 'drag a deal from one stage to the next' sind die typischen Merkmale der Kanban-Ansicht."
     ],
     "germanExplanation": "Die Kanban-Ansicht zeigt Datensätze als Karten gruppiert nach einem Statusfeld (z. B. Stage) und erlaubt es, sie per Drag-and-Drop zwischen Spalten zu verschieben.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.kanban_use.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "kanban-view"
   },
   {
     "id": "read-fnd-023",
@@ -4337,10 +4382,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'sections further down the page listing... connected to that Account' beschreibt Related Lists auf der Detailseite eines Datensatzes."
+      "'several sections further down the page' und 'connected to that Account' beschreiben Related Lists auf der Detailseite eines Datensatzes."
     ],
     "germanExplanation": "Related Lists zeigen auf der Detailseite eines Datensatzes automatisch die damit verknüpften Datensätze anderer Objekte, z. B. Contacts oder Opportunities eines Accounts.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.lex_find_related_lists.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5"
+      ],
+      "edition": "Lightning Experience, All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "related-lists"
   },
   {
     "id": "read-fnd-024",
@@ -4389,7 +4443,16 @@
       "'separate area an administrator uses to change system configuration' verweist auf das Zahnrad-Symbol (Setup)."
     ],
     "germanExplanation": "Das Zahnrad-Symbol führt zu Setup, dem Konfigurationsbereich für Administratoren, getrennt vom täglichen Arbeitsbereich der Endnutzer.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.basics_nav_setup.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "setup-navigation"
   },
   {
     "id": "read-fnd-025",
@@ -4438,7 +4501,13 @@
       "'quickly create a new Lead record while still on the Lead object's list view' verweist auf den 'New'-Button."
     ],
     "germanExplanation": "Der 'New'-Button auf einer Objekt-Listenansicht öffnet direkt eine leere Eingabemaske zum Anlegen eines neuen Datensatzes des jeweiligen Objekts.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_creating_records_sfx.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
   },
   {
     "id": "read-fnd-026",
@@ -4487,7 +4556,16 @@
       "'rarely sits down at a desktop computer' und 'in between customer visits' verweisen auf mobile Nutzung über die Salesforce-App."
     ],
     "germanExplanation": "Die Salesforce Mobile App ermöglicht es, Datensätze wie Opportunities auch unterwegs auf Smartphone oder Tablet zu aktualisieren, Notizen zu erfassen und Termine einzusehen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_help_users.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_work_offline.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-mobile-app"
   },
   {
     "id": "read-fnd-027",
@@ -6063,13 +6141,24 @@
       }
     ],
     "signalWordAnalysis": [
-      "both apps available",
-      "account name",
+      "both are available to her",
+      "an account",
       "linked contacts",
       "only her own"
     ],
     "germanExplanation": "Der App Launcher öffnet eine verfügbare App. Global Search findet den Account; die Kontaktliste zeigt die Verknüpfungen. Persönliche Einstellungen ändern keine Vorgaben der Organisation.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_app_launcher_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.lex_find_related_lists.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=xcloud.usersetup_lang_time_zone.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lightning-navigation-and-utility-bar"
   },
   {
     "id": "read-fnd-exp-f3",
