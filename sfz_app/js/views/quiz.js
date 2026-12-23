@@ -12,10 +12,10 @@ import {
   aggregateExamAnswers,
   examConfig,
   examPassed,
-  expandExamItems,
   fullExamPool,
   gradeExamEntries,
   isExamEligible,
+  restoreExamEntries,
   reviewPracticeItems,
   selectExamEntries,
   summarizeExamDomains
@@ -556,20 +556,10 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   const exam = examConfig(savedExam ? savedExam.type : type, state.content.exams);
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
-  let examQuestions;
-  if (savedExam) {
-    const allExpanded = expandExamItems(allQuizItems().filter(isExamEligible));
-    const byKey = new Map();
-    for (const entry of allExpanded) {
-      byKey.set(entry.key, entry);
-      // Alte Entwürfe speicherten Passagenteilfragen über den Array-Index (`passage#0`).
-      if (entry.legacyKey && entry.legacyKey !== entry.key) byKey.set(entry.legacyKey, entry);
-    }
-    examQuestions = savedExam.examKeys.map((k) => byKey.get(k));
-  } else {
-    examQuestions = entries;
-  }
-  if (!examQuestions.length || examQuestions.some((entry) => !entry)) {
+  const contentVersion = state.content.manifest.contentVersion;
+  const restored = savedExam && restoreExamEntries(savedExam, allQuizItems(), contentVersion);
+  const examQuestions = restored ? restored.entries : entries;
+  if (!examQuestions.length) {
     writeDraft(EXAM_DRAFT, null);
     showSetup(`Die gespeicherte ${exam.label} konnte nicht wiederhergestellt werden.`);
     return;
@@ -603,9 +593,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   let initialized = false;
   let superseded = false;
   const deadline = savedExam ? savedExam.deadline : Date.now() + exam.seconds * 1000;
-  let current = savedExam && Number.isInteger(savedExam.current)
-    ? Math.max(0, Math.min(examQuestions.length - 1, savedExam.current))
-    : 0;
+  let current = restored?.current ?? 0;
   let activeSince = performance.now();
   let hidden = document.hidden;
   let currentKey = examQuestions[current]?.key ?? null;
@@ -656,6 +644,7 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
     const stored = writeDraft(EXAM_DRAFT, {
       type: exam.type,
       path: state.settings.certificationPath,
+      contentVersion,
       sessionId,
       ownerId,
       revision: nextRevision,
@@ -718,6 +707,12 @@ function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, 
   });
   const navigation = el("div", { class: "quiz-nav exam-nav-bar" }, [prev, next]);
   host.append(title, stats, qHost, navigation, jump, disclaimerNote(), actions, pauseHint, draftStatus);
+  if (restored?.removed) {
+    stats.after(el("p", {
+      class: "item-hint",
+      text: `Überarbeitete Fragen seit dem Start: ${restored.removed}. Sie entfallen, gewertet werden die übrigen ${examQuestions.length}.`
+    }));
+  }
 
   function onExamKeydown(ev) {
     if (activeExam !== attempt || !host.isConnected || pendingConfirmation || document.querySelector("dialog[open]")) return;

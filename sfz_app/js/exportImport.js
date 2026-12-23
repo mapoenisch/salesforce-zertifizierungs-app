@@ -75,8 +75,8 @@ export function validateBackup(payload, items) {
     if (payload.trainer === TRAINER) {
       const settings = validateSettings(payload.settings, false);
       if (skipped.progress || skipped.activity) {
-        // Entfernte Kataloginhalte werden gemeldet, blockieren den Import aber nicht.
-        return { progress, activity, settings, skipped, practiceTaskState };
+        // Ohne einen einzigen passenden Eintrag darf die Sicherung den vorhandenen Lernstand nicht leeren.
+        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
       }
       if (Object.keys(settings).length) {
         return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
@@ -123,12 +123,13 @@ function validateRecords(records, catalog, activity, legacy) {
       return;
     }
     if (!belongsToTrainer(record) || ids.has(id) ||
-        !validMeasurements(record) || (activity ? !validActivity(record) : !validProgress(record, item))) {
+        !validMeasurements(record) || (activity ? !validActivity(record) : !validProgress(record))) {
       const section = activity ? "Aktivitätsprotokoll" : "Fortschritt";
       throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
     }
     ids.add(id);
-    kept.push(record);
+    // Das Sprachniveau gehört zum Inhalt und kann sich mit einer Überarbeitung ändern.
+    kept.push(record.cefr == null ? record : { ...record, cefr: item.content.cefr });
   });
   return { progress: kept, activity: kept, skipped };
 }
@@ -147,8 +148,8 @@ function validActivity(record) {
     (record.isIntro == null || typeof record.isIntro === "boolean");
 }
 
-function validProgress(record, item) {
-  return (record.cefr == null || record.cefr === item.content.cefr) &&
+function validProgress(record) {
+  return (record.cefr == null || ["B1", "B2"].includes(record.cefr)) &&
     Number.isSafeInteger(record.repetitions) && record.repetitions >= 0 &&
     Number.isSafeInteger(record.intervalDays) && record.intervalDays >= 0 &&
     Number.isFinite(record.easeFactor) && record.easeFactor >= 1.3 &&

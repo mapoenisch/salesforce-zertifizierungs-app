@@ -20,7 +20,7 @@ export async function render(container, ctx) {
   if (ctx.signal.aborted) return;
   const today = todayISO();
   const activePath = state.settings.certificationPath;
-  const resumed = readDailyDraft(today, activePath, allLearnableContent());
+  const resumed = readDailyDraft(today, activePath, allLearnableContent(), state.content?.manifest?.contentVersion);
   const firstQueue = resumed ? resumed.queue : buildQueue();
   if (firstQueue.length === 0) {
     writeDraft(DAILY_DRAFT, null);

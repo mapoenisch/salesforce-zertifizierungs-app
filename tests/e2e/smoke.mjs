@@ -164,6 +164,27 @@ try {
   assert.match(fullText, /Bestehensgrenze nicht erreicht: 25 von 40/, "Vollprüfung nennt die Bestehensgrenze nicht");
   assert.match(fullText, /Reports & Dashboards \(15 %\): \d+ von 6 richtig/, "Vollprüfung zeigt kein Ergebnis je Thema");
 
+  // 4c) Inhalte wurden seit dem Start entfernt: Die Prüfung läuft mit den übrigen Fragen weiter
+  await page.locator("button:has-text('Zur Übungsauswahl')").click();
+  await page.locator("button:has-text('Foundations starten')").click();
+  await page.locator(".exam-question .fall-option").first().click();
+  await page.locator("button:has-text('Unterbrechen')").click();
+  await page.locator("dialog[open] button", { hasText: "Unterbrechen" }).click();
+  await page.waitForSelector("button:has-text('Prüfung fortsetzen')");
+  await page.evaluate(() => {
+    const draft = JSON.parse(localStorage.getItem("sfz_mini_exam_v1"));
+    draft.examKeys[39] = "entfernte-frage";
+    localStorage.setItem("sfz_mini_exam_v1", JSON.stringify(draft));
+  });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("button:has-text('Prüfung fortsetzen')").click();
+  await page.waitForSelector("text=/Überarbeitete Fragen seit dem Start: 1\\. .* übrigen 39/");
+  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 39 beantwortet/,
+    "Eine entfernte Frage verwirft die übrigen Antworten");
+  await page.locator("button:has-text('Abgeben')").click();
+  await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
+  await page.waitForSelector("text=/[01] von 39/");
+
   // 5) Export erzeugt eine JSON-Sicherung
   await page.locator("#nav a.nav-link", { hasText: "Einstellungen" }).first().click()
     .catch(() => page.locator("a.header-utility-link").click());

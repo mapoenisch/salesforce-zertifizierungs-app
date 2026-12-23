@@ -32,7 +32,12 @@ export function newSessionId() {
   return Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
 }
 
-export function readDailyDraft(date, path, items) {
+/**
+ * Liest die unterbrochene Tageseinheit. Seit dem Pausieren entfernte Aufgaben entfallen, die
+ * Position rückt entsprechend nach. Die angefangene Antwort gilt nur für dieselbe Aufgabe mit
+ * unveränderter Lösung.
+ */
+export function readDailyDraft(date, path, items, contentVersion) {
   const draft = readDraft(DAILY_DRAFT);
   if (!draft || draft.path !== path || !Array.isArray(draft.queueIds) || !isCalendarDate(draft.date)) {
     return null;
@@ -41,11 +46,17 @@ export function readDailyDraft(date, path, items) {
   const byId = new Map(items.map((item) => [item.content.id, item]));
   const index = draft.index ?? 0;
   if (!Number.isInteger(index) || index < 0 || index >= draft.queueIds.length) return null;
-  const queue = draft.queueIds.map((entry) => {
+  const restored = draft.queueIds.map((entry) => {
     const item = byId.get(entry?.id);
     return item && { ...item, introMode: Boolean(entry.introMode) };
   });
-  // Die Aufgabenposition ist Teil des Entwurfs. Fehlende Inhalte dürfen sie nicht verschieben.
-  if (queue.some((item) => !item)) return null;
-  return { ...draft, queue, index, isPreviousDay: draft.date !== date };
+  const queue = restored.filter(Boolean);
+  const position = restored.slice(0, index).filter(Boolean).length;
+  if (position >= queue.length) return null;
+  const open = restored[index];
+  const answerValid = open && !(open.content.keyChangedIn && draft.contentVersion !== contentVersion);
+  return {
+    ...draft, queue, index: position, isPreviousDay: draft.date !== date,
+    itemDraft: answerValid ? draft.itemDraft : {}
+  };
 }
