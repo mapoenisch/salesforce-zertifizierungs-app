@@ -139,7 +139,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report"
+      ]
     }
   },
   {
@@ -1745,7 +1748,11 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.users_enable_access_policy.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Enterprise and Unlimited Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.perm_manual_user_access_policies.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=xcloud.perm_sets_overview.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -2780,9 +2787,9 @@
       },
       {
         "id": "a",
-        "text": "The Assigned Apps visibility on the relevant profiles (or Permission Sets).",
+        "text": "The Assigned Apps visibility on the relevant Profiles and Permission Sets.",
         "correct": true,
-        "explanation": "Über Assigned Apps am Profil (oder über Permission Sets) steuerst du die App-Sichtbarkeit gezielt je Nutzergruppe, während App Menu organisationsweit wirkt."
+        "explanation": "Über Assigned Apps am Profil und gegebenenfalls in Permission Sets steuerst du die Sichtbarkeit einer App je Nutzergruppe; das App Menu wirkt hingegen organisationsweit."
       },
       {
         "id": "c",
@@ -2800,14 +2807,17 @@
     "signalWordAnalysis": [
       "'hide it from their view without affecting users who do need it' verlangt eine profilspezifische statt globale Änderung."
     ],
-    "germanExplanation": "Die App-Sichtbarkeit steuerst du profilbezogen über Assigned Apps im Profil (oder per Permission Set). Die Einstellung im App Menu selbst wirkt hingegen organisationsweit.",
+    "germanExplanation": "App-Zugriff im App Launcher kommt über „Assigned Apps“ sowohl aus dem Profil als auch aus zugewiesenen Permission Sets. Stelle daher die Marketing-App auf den Profilen der betroffenen Nutzer aus und prüfe, dass sie auch über kein Permission Set aktiviert ist (das App Menu steuert dagegen nur die org-weite Reihenfolge).",
     "source": "Eigene Formulierung; Salesforce Help: View and Edit Assigned Apps in Profiles (platform.users_profiles_assigning_apps.htm)",
     "topicKey": "profile-assigned-apps",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.users_profiles_assigning_apps.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.perm_sets_assigning_apps.htm&type=5"
+      ]
     }
   },
   {
@@ -2885,22 +2895,25 @@
       },
       {
         "id": "a",
-        "text": "Global Actions (Log a Call and New Task, or a Screen Flow action) on the Global Publisher Layout.",
+        "text": "Global Actions (Log a Call and New Task) added to the Global Publisher Layout.",
         "correct": true,
-        "explanation": "Log a Call protokolliert nur das Gespräch; für die zusätzliche Folgeaufgabe brauchst du zusätzlich eine Global Action ‚New Task‘ oder eine kombinierte Flow-Action im Global Publisher Layout."
+        "explanation": "Über das Global Publisher Layout stehen Global Actions wie „Log a Call“ (Gesprächsprotokoll) und „New Task“ (Folgeaufgabe) von überall zur Verfügung. Flow-Quick-Actions gehören dagegen laut Doku zu den objektbezogenen Actions."
       }
     ],
     "signalWordAnalysis": [
       "'from any record or from the Home page' ist das klare Signal für eine Global Action statt einer objektgebundenen Quick Action."
     ],
-    "germanExplanation": "Global Actions sind objektunabhängig über das globale Aktionsmenü erreichbar. Da ‚Log a Call‘ nur das Gespräch protokolliert, nutzt du für die Folgeaufgabe zusätzlich ‚New Task‘ oder kombinierst beides in einer Flow-Global-Action.",
+    "germanExplanation": "Global Actions sind objektunabhängig über das globale Aktionsmenü erreichbar. Da „Log a Call“ nur das Gespräch protokolliert, nutzt du für die zusätzliche Folgeaufgabe außerdem eine Global Action „New Task“ im Global Publisher Layout (Flow-Quick-Actions werden dagegen direkt an einem Objekt angelegt).",
     "source": "Eigene Formulierung; Salesforce Help: Create Global Quick Actions (platform.creating_global_actions.htm)",
     "topicKey": "global-actions",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Global Actions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.creating_object_specific_actions.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -2949,7 +2962,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000385970&language=en_US&type=1",
       "edition": "Salesforce Platform (Production & Sandbox Environments)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.users_adding_guidelines.htm&type=5"
+      ]
     }
   },
   {
@@ -3670,7 +3686,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.actions_in_lex.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.creating_object_specific_actions.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -5414,7 +5433,7 @@
         "id": "b",
         "text": "Subscribe to the dashboard in Lightning Experience to receive scheduled emails.",
         "correct": true,
-        "explanation": "In Lightning Experience nutzt man ein Dashboard-Abonnement (Subscribe), um aktualisierte Ergebnisse planmäßig per E-Mail zu erhalten."
+        "explanation": "In Lightning Experience nutzt man ein Dashboard-Abonnement (Subscribe), um aktualisierte Ergebnisse planmäßig per E-Mail zu erhalten. Dynamische Dashboards lassen sich allerdings nicht abonnieren."
       },
       {
         "id": "d",
@@ -5426,14 +5445,17 @@
     "signalWordAnalysis": [
       "'Lightning Experience or Salesforce Classic' + 'deliver dashboard results by email on a schedule' verweist auf Subscribe (Lightning) und Schedule Refresh mit E-Mail-Versand (Classic)."
     ],
-    "germanExplanation": "In Lightning Experience erfolgt der geplante E-Mail-Versand über ‚Subscribe‘, in Salesforce Classic über ‚Schedule Refresh‘ mit ausgewählten E-Mail-Empfängern. Eine bloße Datenaktualisierung ohne E-Mail-Zustellung liefert keine Nachricht.",
+    "germanExplanation": "In Lightning Experience erfolgt der geplante E-Mail-Versand über „Subscribe“, in Salesforce Classic über „Schedule Refresh“ mit ausgewählten E-Mail-Empfängern. Dynamische Dashboards („View Dashboard As: The dashboard viewer“) lassen sich nicht abonnieren. Eine bloße Datenaktualisierung ohne E-Mail-Zustellung liefert keine Nachricht.",
     "source": "Eigene Formulierung; Salesforce Help: Subscribe to or Schedule Dashboards (analytics.dashboards_subscribe_overview.htm)",
     "topicKey": "dashboard-subscriptions",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=002575860&language=en_US&type=1"
+      ]
     }
   },
   {
@@ -5480,52 +5502,54 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
-    "id": "q-adm-103",
+    "id": "q-adm-121",
     "certification": "administrator",
     "examDomainId": "adm-automation",
-    "topicKey": "record-triggered-flow-async",
+    "topicKey": "before-save-flow",
     "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "When an Order is marked Activated, Universal Containers wants a record-triggered Flow to notify an external warehouse system. Crucially, if the external service fails or times out, the Order activation itself must not be rolled back, and the notification must only run after the Order save is committed. Which Flow configuration should the administrator choose?",
-    "questionTextDe": "Wenn ein Auftrag (Order) als aktiviert markiert wird, soll ein datensatzgesteuerter Flow ein externes Lagersystem benachrichtigen. Entscheidend ist: Schlägt der externe Dienst fehl oder läuft in einen Timeout, darf die Auftragsaktivierung selbst nicht zurückgerollt werden, und die Benachrichtigung darf erst nach dem Commit des Auftrags laufen. Welche Flow-Konfiguration sollte der Administrator wählen?",
+    "questionText": "When an Opportunity is created or updated, Universal Containers wants a record-triggered Flow to automatically populate a custom Quarter text field on that same Opportunity before it saves to the database, without sending emails or updating related records. Which Flow configuration offers the best performance?",
+    "questionTextDe": "Wenn eine Opportunity erstellt oder aktualisiert wird, soll ein datensatzgesteuerter Flow vor dem Speichern in der Datenbank automatisch ein eigenes Textfeld „Quarter“ auf derselben Opportunity befüllen – ohne E-Mails zu senden oder verknüpfte Datensätze zu aktualisieren. Welche Flow-Konfiguration bietet dafür die beste Performance?",
     "type": "single-choice",
-    "keyChangedIn": "2026-12-23.1",
     "options": [
       {
         "id": "b",
-        "text": "A Before-Save record-triggered Flow (Fast Field Updates) on the Order.",
+        "text": "An After-Save Flow configured under Actions and Related Records with an Update Element.",
         "correct": false,
-        "explanation": "Before-Save-Flows laufen vor dem Speichern desselben Datensatzes in derselben Transaktion und können weder nach Commit laufen noch den Rollback bei Fehlern entkoppeln."
+        "explanation": "Ein After-Save-Flow läuft erst nach dem ersten Speichervorgang und löst beim Aktualisieren desselben Datensatzes ein unnötiges zweites Speichern aus."
       },
       {
         "id": "a",
-        "text": "A synchronous After-Save record-triggered Flow on the Order.",
-        "correct": false,
-        "explanation": "Ein synchroner After-Save-Pfad läuft noch vor dem endgültigen Commit in derselben Transaktion: Ein Fehler rollt das Speichern des Auftrags komplett zurück."
+        "text": "A Before-Save Flow configured for Fast Field Updates on the Opportunity record.",
+        "correct": true,
+        "explanation": "Fast Field Updates (Before-Save) ändert Felder desselben Datensatzes noch vor dem Speichern in die Datenbank ohne zusätzliche DML-Save-Operation und ist damit die schnellste Wahl."
       },
       {
         "id": "c",
-        "text": "An After-Save record-triggered Flow with a Run Asynchronously path.",
-        "correct": true,
-        "explanation": "Der Run-Asynchronously-Pfad läuft in einer separaten Transaktion erst nach erfolgreichem Commit des Auftrags – ein Fehler dort rollt die Auftragsaktivierung nicht zurück."
+        "text": "A Schedule-Triggered Flow scheduled to recalculate every Opportunity each night at midnight.",
+        "correct": false,
+        "explanation": "Ein zeitgesteuerter Flow läuft erst nachträglich nach Zeitplan statt unmittelbar vor dem Speichervorgang."
       },
       {
         "id": "d",
-        "text": "A Screen Flow launched manually by the warehouse clerk.",
+        "text": "A Screen Flow launched manually via a button on the Opportunity record detail page.",
         "correct": false,
-        "explanation": "Ein Screen Flow startet nicht automatisch bei der Auftragsaktivierung, sondern erfordert eine manuelle Bildschirmeingabe."
+        "explanation": "Ein Screen Flow erfordert manuelle Nutzerinteraktion statt automatischer Ausführung bei Create und Update."
       }
     ],
     "signalWordAnalysis": [
-      "'must not be rolled back' und 'only run after the Order save is committed' verlangen den Run-Asynchronously-Pfad in einer getrennten Post-Commit-Transaktion."
+      "'on that same Opportunity before it saves to the database' und 'without sending emails or updating related records' verweisen direkt auf Fast Field Updates (Before-Save)."
     ],
-    "germanExplanation": "Ein synchroner After-Save-Flow läuft noch innerhalb derselben Datenbanktransaktion vor dem Commit; schlägt dort ein externer Aufruf fehl, wird die gesamte Auftragsaktivierung zurückgerollt. Der Run-Asynchronously-Pfad trennt den Versand in eine eigene Transaktion nach dem Commit.",
-    "source": "Eigene Formulierung; Salesforce Architect Decision Guide (Record-Triggered Automation)",
+    "germanExplanation": "Wenn lediglich Felder auf dem auslösenden Datensatz selbst gesetzt oder validiert werden sollen – ohne E-Mails, externe Aufrufe oder Änderungen an verknüpften Datensätzen –, ist ein Before-Save-Flow (Fast Field Updates) die empfohlene und deutlich schnellere Lösung.",
+    "source": "Eigene Formulierung; Salesforce Help (platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm & platform.flow_concepts_trigger_record.htm)",
     "evidence": {
-      "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered.html",
-      "edition": "Salesforce Platform (Record-Triggered Flow / Architect Decision Guide)",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Platform (Flow Builder / Record-Triggered Flows)",
       "checkedAt": "2026-12-23"
     }
   },
@@ -5668,7 +5692,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=service.rules_limits.htm&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Assignment Rules",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_context.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -8451,7 +8478,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A report must list Manufacturing Accounts with no open Opportunities; closed Opportunities are allowed. Which filter setup meets the requirement?",
-    "questionTextDe": "Ein Bericht zeigt Fertigungs-Accounts ohne offene Opportunities. Geschlossene sind erlaubt. Welche Filterung passt?",
+    "questionTextDe": "Ein Bericht muss Accounts der Branche Manufacturing ohne offene Opportunities auflisten; geschlossene Opportunities sind erlaubt. Welche Filterkonfiguration erfüllt diese Anforderung?",
     "type": "single-choice",
     "options": [
       {
@@ -8462,9 +8489,9 @@
       },
       {
         "id": "b",
-        "text": "Filter Industry = Manufacturing and Accounts WITH Opportunities (Is Closed = False)",
+        "text": "Filter Industry = Manufacturing and Is Closed = False directly on an Opportunities with Accounts report",
         "correct": false,
-        "explanation": "WITH liefert genau die Accounts mit offenen Opportunities – also das Gegenteil."
+        "explanation": "Ein direkter Opportunity-Filter zeigt nur Datensätze zu offenen Opportunities – Accounts ganz ohne offene Opportunities erscheinen darin gar nicht."
       },
       {
         "id": "c",
