@@ -1,5 +1,55 @@
 [
   {
+    "id": "q-adm-001",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants to warn users when they try to save a contact that closely matches an existing one, but it should not be blocked automatically since some near-matches are legitimate separate people. What should the administrator configure?",
+    "questionTextDe": "Universal Containers möchte Nutzer warnen, wenn sie einen Kontakt speichern, der einem bestehenden sehr ähnlich ist – das Speichern soll aber nicht automatisch blockiert werden, da manche nahezu identischen Datensätze berechtigte, unterschiedliche Personen sind. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Matching Rule with a Duplicate Rule set to Action = Allow and Alert enabled.",
+        "correct": true,
+        "explanation": "Die Matching Rule erkennt Dubletten; bei der Duplicate Rule wählst du für Warnung ohne Sperre die Aktion ‚Allow‘ und aktivierst die Option ‚Alert‘."
+      },
+      {
+        "id": "b",
+        "text": "A validation rule that blocks saving whenever the email field is not empty.",
+        "correct": false,
+        "explanation": "Betrifft nicht die Duplikaterkennung, sondern eine unabhängige Feldbedingung."
+      },
+      {
+        "id": "c",
+        "text": "A Matching Rule with a Duplicate Rule set to Action = Block.",
+        "correct": false,
+        "explanation": "Die Aktion ‚Block‘ verhindert das Speichern vollständig statt nur zu warnen."
+      },
+      {
+        "id": "d",
+        "text": "A sharing rule that restricts visibility of similar contacts.",
+        "correct": false,
+        "explanation": "Sharing Rules steuern Sichtbarkeit, nicht Duplikaterkennung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'should not be blocked automatically' schließt eine Duplicate Rule mit der Aktion 'Block' aus.",
+      "'warn' ist das Signalwort für die Aktion 'Alert' statt 'Block'."
+    ],
+    "germanExplanation": "Eine Duplicate Rule unterscheidet bei den Aktionen beim Erstellen/Bearbeiten zwischen ‚Allow‘ (mit optionalem ‚Alert‘-Hinweis) und ‚Block‘ (Speichern verhindern).",
+    "source": "Eigene Formulierung; Salesforce Help: Customize Duplicate Rules (sales.duplicate_rules_create.htm)",
+    "topicKey": "duplicate-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-002",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -41,6 +91,56 @@
     ],
     "germanExplanation": "Die Sichtbarkeit von Reports folgt immer dem Sharing-Modell (OWD, Role Hierarchy, Sharing Rules) des ausführenden Nutzers.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-003",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants to share one dashboard with all sales reps so each rep sees only the Opportunities they own, not all Opportunities they have read access to via sharing. What should the administrator configure?",
+    "questionTextDe": "Universal Containers möchte ein Dashboard mit allen Vertriebsmitarbeitern teilen, sodass jeder nur die eigenen Opportunities sieht – nicht alle Opportunities, auf die er per Sharing Leserechte hat. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A dashboard with a fixed running user set to the sales manager.",
+        "correct": false,
+        "explanation": "Alle Betrachter würden dann die Daten des Managers sehen, nicht ihre eigenen."
+      },
+      {
+        "id": "c",
+        "text": "A joined report as the dashboard source.",
+        "correct": false,
+        "explanation": "Ein Joined Report kombiniert mehrere Report-Typen, löst aber nicht das Sichtbarkeitsproblem."
+      },
+      {
+        "id": "a",
+        "text": "A dynamic dashboard plus a 'My opportunities' filter on the source report.",
+        "correct": true,
+        "explanation": "Ein Dynamic Dashboard läuft unter dem jeweils angemeldeten Nutzer (zeigt aber alles, worauf dieser Leserechte hat). Erst der Scope-Filter ‚My opportunities‘ im Quellbericht begrenzt zusätzlich auf eigene Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "A bucket field grouping opportunities by owner.",
+        "correct": false,
+        "explanation": "Gruppiert nur Werte innerhalb eines Reports, steuert aber nicht die Sichtbarkeit je Betrachter."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'sees only the Opportunities they own, not all Opportunities they have read access to' verlangt ein Dynamic Dashboard zusammen mit dem Eigentümerfilter im Quellbericht."
+    ],
+    "germanExplanation": "Ein Dynamic Dashboard zeigt für jeden Betrachter die Daten gemäß dessen eigenen Zugriffsrechten an. Sollen ausschließlich eigene Opportunities erscheinen, muss im Quellbericht zusätzlich der Filter ‚My opportunities‘ gesetzt werden.",
+    "source": "Eigene Formulierung; Salesforce Help: Dynamic Dashboards (analytics.dashboards_dynamic_overview.htm)",
+    "topicKey": "dynamic-dashboards",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-004",
@@ -387,6 +487,55 @@
     ],
     "germanExplanation": "Screen Flows sind die deklarative Lösung für geführte, bildschirmbasierte Dateneingaben durch Endnutzer.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-012",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator notices that a Before-Save record-triggered Flow updated a field on an Account, and immediately afterward a custom Validation Rule evaluated that updated value and blocked the save, preventing After-Save Flows from running. Which concept explains this sequence?",
+    "questionTextDe": "Ein Administrator stellt fest, dass ein Before-Save record-triggered Flow ein Feld auf einem Account aktualisiert hat und unmittelbar danach eine benutzerdefinierte Validation Rule diesen neuen Wert geprüft, das Speichern blockiert und dadurch After-Save-Flows verhindert hat. Welches Konzept erklärt diese Reihenfolge?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Approval Process",
+        "correct": false,
+        "explanation": "Betrifft Freigabe-Workflows, nicht die technische Reihenfolge beim Speichern."
+      },
+      {
+        "id": "c",
+        "text": "Sharing Rule",
+        "correct": false,
+        "explanation": "Betrifft Sichtbarkeit, nicht die Speicherreihenfolge."
+      },
+      {
+        "id": "a",
+        "text": "Order of Execution",
+        "correct": true,
+        "explanation": "Die Order of Execution legt fest, dass Validation Rules vor bestimmten automatisierten Aktionen wie Record-Triggered Flows laufen."
+      },
+      {
+        "id": "d",
+        "text": "Escalation Rule",
+        "correct": false,
+        "explanation": "Betrifft zeitbasierte Eskalation, nicht die Speicherreihenfolge."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Before-Save ... updated a field, and immediately afterward a custom Validation Rule ... preventing After-Save Flows' beschreibt direkt die Salesforce Order of Execution."
+    ],
+    "germanExplanation": "Laut Order of Execution laufen Before-Save-Flows (Schritt 3) vor benutzerdefinierten Validation Rules (Schritt 5); schlägt die Validierung fehl, bricht der Speichervorgang ab, sodass synchrone After-Save-Flows (Schritt 14) gar nicht erst ausgeführt werden.",
+    "source": "Eigene Formulierung; Salesforce Apex Developer Guide: Triggers and Order of Execution (apex-triggers-order-of-execution.html)",
+    "topicKey": "order-of-execution",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+      "edition": "Salesforce Platform (Apex & Flow Order of Execution)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-013",
@@ -1550,6 +1699,56 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-025",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants new employees to automatically receive baseline permissions based on their department attribute, while still letting admins assign extra access to a handful of individual users without altering baseline groups. Which approach fits best?",
+    "questionTextDe": "Universal Containers möchte, dass neue Mitarbeiter automatisch Basisberechtigungen anhand ihres Abteilungsattributs erhalten, während Admins einzelnen Nutzern zusätzlich Rechte zuweisen können, ohne Basisgruppen zu verändern. Welcher Ansatz passt am besten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Create one single profile for the whole company and adjust its settings whenever any individual employee needs more access than before.",
+        "correct": false,
+        "explanation": "Würde die Grundrechte für alle verändern, nicht nur für einzelne Nutzer."
+      },
+      {
+        "id": "c",
+        "text": "Use only public groups for both baseline and extra access.",
+        "correct": false,
+        "explanation": "Public Groups sind ein Sharing-Ziel, kein Werkzeug für Objekt-/Feldberechtigungen."
+      },
+      {
+        "id": "d",
+        "text": "Use only role hierarchy for both baseline and extra access.",
+        "correct": false,
+        "explanation": "Role Hierarchy steuert Datensatzsichtbarkeit, nicht Objekt-/Feldrechte."
+      },
+      {
+        "id": "a",
+        "text": "Use User Access Policies to auto-assign Permission Set Groups by department, plus individual Permission Sets.",
+        "correct": true,
+        "explanation": "User Access Policies automatisieren die Zuweisung von Permission Set Groups, Permission Sets und Paketlizenzen anhand von Nutzerattributen wie Department; punktuelle Sonderrechte ergänzt du über einzelne Permission Sets."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'automatically receive ... based on their department attribute' verweist auf User Access Policies mit Permission Set Groups statt manueller Profil-Zuweisung."
+    ],
+    "germanExplanation": "User Access Policies weisen Permission Set Groups und Permission Sets automatisch anhand von Benutzerkriterien (z. B. Abteilung) zu; einzelne Ausnahmen erhalten ergänzend gezielte Permission Sets.",
+    "source": "Eigene Formulierung; Salesforce Help: Enable User Access Policies (platform.users_enable_access_policy.htm)",
+    "topicKey": "user-access-policies",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_enable_access_policy.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-026",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -1677,6 +1876,56 @@
     ],
     "germanExplanation": "Formula Fields sind für automatisch berechnete, schreibgeschützte Werte gedacht.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-029",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants a report to include Opportunities that are in the 'Negotiation' stage, have an Amount over $100,000, or meet both conditions at the same time. Which two things must the administrator combine?",
+    "questionTextDe": "Ein Administrator möchte, dass ein Bericht Opportunities enthält, die in der Phase ‚Negotiation‘ sind, einen Betrag über 100.000 $ haben oder beide Bedingungen gleichzeitig erfüllen. Welche zwei Dinge muss der Administrator kombinieren?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two report filters, one for Stage and one for Amount.",
+        "correct": true,
+        "explanation": "Beide Bedingungen müssen zunächst als eigene Report-Filter definiert werden."
+      },
+      {
+        "id": "c",
+        "text": "A single Bucket Field covering both conditions.",
+        "correct": false,
+        "explanation": "Bucket Fields gruppieren Werte, ersetzen aber keine ODER-Verknüpfung mehrerer Filter."
+      },
+      {
+        "id": "b",
+        "text": "Filter Logic set to '1 OR 2'.",
+        "correct": true,
+        "explanation": "Filter Logic verknüpft mehrere Filter gezielt mit ODER statt der Standard-UND-Verknüpfung."
+      },
+      {
+        "id": "d",
+        "text": "Two separate reports merged manually afterward.",
+        "correct": false,
+        "explanation": "Unnötig aufwendig, wenn Filter Logic dasselbe Ergebnis in einem Report liefert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'or meet both conditions at the same time' beschreibt ein inklusives ODER (Filter Logic '1 OR 2') statt der standardmäßigen UND-Verknüpfung."
+    ],
+    "germanExplanation": "Zwei einzelne Filter plus inklusive ODER-Filter-Logic (1 OR 2) liefern alle Datensätze, die mindestens eine oder beide Bedingungen erfüllen.",
+    "source": "Eigene Formulierung; Trailhead: Filter Your Report (lex_implementation_reports_dashboards_filter_your_report)",
+    "topicKey": "report-filter-logic",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
+      "edition": "Lightning Experience; Reports & Dashboards",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-030",
@@ -2512,6 +2761,56 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-042",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Most users at Universal Containers never use the Marketing app and find it clutters their App Launcher. The administrator wants to hide it from their view without affecting users who do need it. What should be adjusted?",
+    "questionTextDe": "Die meisten Nutzer bei Universal Containers verwenden die Marketing-App nie und finden sie in ihrem App Launcher störend. Der Administrator möchte sie vor deren Blicken ausblenden, ohne Nutzer zu beeinträchtigen, die sie brauchen. Was sollte angepasst werden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "The page layout of the Marketing app's main object.",
+        "correct": false,
+        "explanation": "Page Layouts steuern Felder auf Datensätzen, nicht die Sichtbarkeit einer App im Launcher."
+      },
+      {
+        "id": "a",
+        "text": "The Assigned Apps visibility on the relevant profiles (or Permission Sets).",
+        "correct": true,
+        "explanation": "Über Assigned Apps am Profil (oder über Permission Sets) steuerst du die App-Sichtbarkeit gezielt je Nutzergruppe, während App Menu organisationsweit wirkt."
+      },
+      {
+        "id": "c",
+        "text": "The org-wide default for the Campaign object.",
+        "correct": false,
+        "explanation": "OWD steuert Datensatzsichtbarkeit, nicht die App-Sichtbarkeit selbst."
+      },
+      {
+        "id": "d",
+        "text": "The org-wide App Menu ordering for all company users.",
+        "correct": false,
+        "explanation": "Das App Menu legt nur die organisationsweite Standardreihenfolge fest und blendet keine Apps pro Profil gezielt aus."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'hide it from their view without affecting users who do need it' verlangt eine profilspezifische statt globale Änderung."
+    ],
+    "germanExplanation": "Die App-Sichtbarkeit steuerst du profilbezogen über Assigned Apps im Profil (oder per Permission Set). Die Einstellung im App Menu selbst wirkt hingegen organisationsweit.",
+    "source": "Eigene Formulierung; Salesforce Help: View and Edit Assigned Apps in Profiles (platform.users_profiles_assigning_apps.htm)",
+    "topicKey": "profile-assigned-apps",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_profiles_assigning_apps.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-043",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -2553,6 +2852,105 @@
     ],
     "germanExplanation": "List Views lassen sich beim Erstellen gezielt mit bestimmten Rollen, Gruppen oder Nutzern teilen, statt automatisch für die gesamte Organisation sichtbar zu sein.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-044",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Sales reps want to log a quick call and create a follow-up task from any record or from the Home page, without navigating to a specific object tab first. What should the administrator add?",
+    "questionTextDe": "Vertriebsmitarbeiter möchten von jedem Datensatz oder der Startseite aus schnell einen Anruf protokollieren und eine Folgeaufgabe erstellen, ohne vorher zu einem bestimmten Objekt-Tab zu navigieren. Was sollte der Administrator hinzufügen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A new Report Type for calls.",
+        "correct": false,
+        "explanation": "Report Types betreffen Auswertungen, nicht schnelle Dateneingabe."
+      },
+      {
+        "id": "c",
+        "text": "A Permission Set granting Task edit access, assigned one by one to every user who logs calls.",
+        "correct": false,
+        "explanation": "Regelt nur Rechte, erzeugt aber keine schnelle Eingabemöglichkeit von überall."
+      },
+      {
+        "id": "d",
+        "text": "A Record Type for the Task object.",
+        "correct": false,
+        "explanation": "Trennt Prozesse auf einem Objekt, bietet aber keinen globalen Zugriffspunkt."
+      },
+      {
+        "id": "a",
+        "text": "Global Actions (Log a Call and New Task, or a Screen Flow action) on the Global Publisher Layout.",
+        "correct": true,
+        "explanation": "Log a Call protokolliert nur das Gespräch; für die zusätzliche Folgeaufgabe brauchst du zusätzlich eine Global Action ‚New Task‘ oder eine kombinierte Flow-Action im Global Publisher Layout."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'from any record or from the Home page' ist das klare Signal für eine Global Action statt einer objektgebundenen Quick Action."
+    ],
+    "germanExplanation": "Global Actions sind objektunabhängig über das globale Aktionsmenü erreichbar. Da ‚Log a Call‘ nur das Gespräch protokolliert, nutzt du für die Folgeaufgabe zusätzlich ‚New Task‘ oder kombinierst beides in einer Flow-Global-Action.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Global Quick Actions (platform.creating_global_actions.htm)",
+    "topicKey": "global-actions",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Global Actions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "q-adm-045",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator is creating a new user for a sales rep. Which requirement must be met for the username field?",
+    "questionTextDe": "Ein Administrator legt einen neuen Nutzer für einen Vertriebsmitarbeiter an. Welche Anforderung muss beim Benutzernamen-Feld erfüllt sein?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It must use an email format and be unique across orgs in the same environment type.",
+        "correct": true,
+        "explanation": "Der Benutzername muss wie eine E-Mail formatiert sein und innerhalb desselben Umgebungstyps (Produktion getrennt von Sandboxes) org-übergreifend eindeutig sein."
+      },
+      {
+        "id": "b",
+        "text": "It must match the user's email address exactly.",
+        "correct": false,
+        "explanation": "Username und E-Mail-Adresse können unterschiedlich sein, solange der Username eindeutig ist."
+      },
+      {
+        "id": "c",
+        "text": "It only needs to be unique within the single org, allowing reuse in any other org.",
+        "correct": false,
+        "explanation": "Die Eindeutigkeit gilt über alle Orgs desselben Umgebungstyps hinweg (z. B. über alle Produktions-Orgs bzw. alle Sandboxes), nicht nur innerhalb einer Org."
+      },
+      {
+        "id": "d",
+        "text": "It can be reused after a user is deactivated.",
+        "correct": false,
+        "explanation": "Der Username eines deaktivierten Nutzers bleibt reserviert und kann nicht direkt erneut vergeben werden, ohne ihn zu ändern."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'must be met' verlangt die technisch zwingende Regel, nicht nur eine Empfehlung."
+    ],
+    "germanExplanation": "Salesforce-Benutzernamen müssen dem E-Mail-Format folgen und innerhalb desselben Umgebungstyps eindeutig sein – getrennt für Produktions-Orgs und Sandboxes.",
+    "source": "Eigene Formulierung; Salesforce Help: DUPLICATE_USERNAME Error / Username Uniqueness (000385970)",
+    "topicKey": "username-uniqueness",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385970&language=en_US&type=1",
+      "edition": "Salesforce Platform (Production & Sandbox Environments)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-046",
@@ -2777,6 +3175,56 @@
     }
   },
   {
+    "id": "q-adm-051",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers assigns several permission sets to its finance team via one Permission Set Group, but one specific user must not keep the 'Delete' permission on Invoices without removing it for everyone else in the group. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Universal Containers weist seinem Finansteam mehrere Permission Sets über eine Permission Set Group zu, aber ein einzelner Nutzer darf die ‚Delete‘-Berechtigung auf Invoices nicht behalten, ohne sie den übrigen Gruppenmitgliedern zu entziehen. Welche zwei Schritte sollte der Administrator unternehmen? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create a separate Permission Set Group (with Invoice Delete muted) for that user.",
+        "correct": true,
+        "explanation": "Da Muting auf die gesamte Gruppe wirkt, benötigt dieser eine Nutzer eine eigene Permission Set Group (z. B. mit dort stummgeschaltetem Delete-Recht)."
+      },
+      {
+        "id": "c",
+        "text": "Apply a Muting Permission Set inside the shared group only for that one user.",
+        "correct": false,
+        "explanation": "Falsch: Ein Muting Permission Set schaltet das Recht für alle Mitglieder derselben Permission Set Group stumm, nicht nur für eine Einzelperson."
+      },
+      {
+        "id": "d",
+        "text": "Lower the organization-wide default for Invoices to Private.",
+        "correct": false,
+        "explanation": "OWD steuert die Datensatzsichtbarkeit org-weit, nicht die Objektberechtigung ‚Delete‘."
+      },
+      {
+        "id": "b",
+        "text": "Verify the user's Profile and other Permission Sets for extra Delete rights.",
+        "correct": true,
+        "explanation": "Zusätzliche Rechtequellen wie das Profil oder andere zugewiesene Permission Sets müssen ebenfalls geprüft werden, da Berechtigungen sich addieren."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'without removing it for everyone else in the group' + 'Which two' prüft, dass Muting immer auf die ganze Gruppe wirkt und weitere Rechtequellen geprüft werden müssen."
+    ],
+    "germanExplanation": "Ein Muting Permission Set schaltet Rechte für alle Mitglieder der Permission Set Group stumm. Soll nur eine Einzelperson ein Recht nicht erhalten, braucht sie eine getrennte Gruppe (oder Zuweisung ohne dieses Permission Set), und alle weiteren Rechtequellen (Profil, weitere Permission Sets) müssen geprüft werden.",
+    "source": "Eigene Formulierung; Trailhead: Mute Permissions in Permission Set Groups",
+    "topicKey": "permission-set-groups-muting",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/permission-set-groups/mute-permissions-in-permission-set-groups",
+      "edition": "Lightning Experience & Salesforce Classic; Permission Set Groups",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-052",
     "certification": "administrator",
     "examDomainId": "adm-object-manager",
@@ -2818,6 +3266,56 @@
     ],
     "germanExplanation": "Schema Builder ist das Werkzeug, um das Datenmodell und Beziehungen zwischen Objekten visuell zu planen und zu bearbeiten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-053",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator wants to delete a custom field on the Contact object that is still referenced by a formula field and a roll-up summary field. What happens if the administrator tries to delete it right away?",
+    "questionTextDe": "Ein Administrator möchte ein benutzerdefiniertes Feld auf dem Contact-Objekt löschen, auf das noch ein Formelfeld und ein Roll-Up-Summary-Feld verweisen. Was passiert, wenn der Administrator versucht, es sofort zu löschen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Deleting a lookup field has no effect on formulas or roll-up summaries elsewhere.",
+        "correct": false,
+        "explanation": "Falsch herum: Abhängige Elemente werden beeinträchtigt."
+      },
+      {
+        "id": "c",
+        "text": "The field will be automatically recreated if it is referenced elsewhere.",
+        "correct": false,
+        "explanation": "Salesforce erstellt gelöschte Felder nicht automatisch neu."
+      },
+      {
+        "id": "a",
+        "text": "Salesforce blocks the deletion until all references are checked and removed first.",
+        "correct": true,
+        "explanation": "Laut Salesforce Help lässt sich ein Custom Field nicht löschen, solange es von anderen Feldern, Feldaktualisierungen oder Apex referenziert wird – Referenzen müssen vorher entfernt werden."
+      },
+      {
+        "id": "d",
+        "text": "Only page layouts are updated while referenced formulas keep running.",
+        "correct": false,
+        "explanation": "Die Löschung wird wegen der bestehenden Referenzen bereits verhindert, bevor das Feld entfernt wird."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'still referenced by a formula field and a roll-up summary field' verweist auf die Löschsperre bei bestehenden Abhängigkeiten."
+    ],
+    "germanExplanation": "Salesforce verhindert das Löschen eines benutzerdefinierten Feldes, solange andere Konfigurationselemente (z. B. Formeln, Roll-Up Summary Fields, Field Updates oder Apex) darauf verweisen. Prüfe und entferne daher zuerst alle Abhängigkeiten.",
+    "source": "Eigene Formulierung; Salesforce Help: Delete a Custom Field (platform.deleting_fields.htm)",
+    "topicKey": "deleting-custom-fields",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.deleting_fields.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-054",
@@ -3120,6 +3618,56 @@
     ],
     "germanExplanation": "Master-Detail-Beziehungen erzwingen ein Pflichtfeld zum Elternteil, kaskadieren das Löschen und lassen das Kind die Sharing-Einstellungen des Elternteils erben.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-061",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator is deciding between adding a Global Action and an object-specific Quick Action to a page layout. Which two statements correctly describe a Global Action?",
+    "questionTextDe": "Ein Administrator entscheidet zwischen einer Global Action und einer objektbezogenen Quick Action auf einem Seitenlayout. Welche zwei Aussagen beschreiben eine Global Action korrekt?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "It only ever appears on the Opportunity object's page layout.",
+        "correct": false,
+        "explanation": "Das Gegenteil einer Global Action, denn es beschreibt eine objektgebundene Quick Action."
+      },
+      {
+        "id": "d",
+        "text": "It requires Apex code to function.",
+        "correct": false,
+        "explanation": "Global Actions sind ein deklaratives Feature und benötigen keinen Code."
+      },
+      {
+        "id": "a",
+        "text": "It appears in the Global Actions menu in the header or on the Home page, not tied to one record.",
+        "correct": true,
+        "explanation": "Global Actions sind datensatzunabhängig und erscheinen im Global Actions Menu in der Kopfzeile oder auf der Home Page (nicht in der globalen Suche)."
+      },
+      {
+        "id": "b",
+        "text": "It typically does not automatically pre-fill a relationship field to a specific parent record, unlike an object-specific action.",
+        "correct": true,
+        "explanation": "Da eine Global Action nicht von einem konkreten Datensatz ausgeht, kann sie den Bezug zu einem Elterndatensatz meist nicht automatisch vorausfüllen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'not tied to one record' grenzt Global Actions klar von objektgebundenen Quick Actions ab."
+    ],
+    "germanExplanation": "Global Actions sind datensatzunabhängig über das Global Actions Menu im Kopfbereich oder die Startseite nutzbar, füllen aber im Gegensatz zu objektbezogenen Quick Actions keinen Bezug zu einem Elterndatensatz vor.",
+    "source": "Eigene Formulierung; Salesforce Help: Actions in Lightning Experience (platform.actions_in_lex.htm)",
+    "topicKey": "global-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.actions_in_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-062",
@@ -3768,6 +4316,56 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-077",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "For complex cases involving multiple departments, Universal Containers wants a defined set of roles (e.g., technical specialist, account manager) to be automatically added as collaborators to the case record itself. What should the administrator configure?",
+    "questionTextDe": "Für komplexe Cases mit mehreren Abteilungen möchte Universal Containers, dass ein definierter Satz von Rollen (z. B. technischer Spezialist, Account Manager) automatisch als Mitarbeiter am Case-Datensatz selbst hinzugefügt werden. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A Chatter Group for the department.",
+        "correct": false,
+        "explanation": "Ist ein allgemeiner Kollaborationsraum, keine strukturierte Rollenzuordnung auf Case-Ebene."
+      },
+      {
+        "id": "c",
+        "text": "A Public Group shared with all departments.",
+        "correct": false,
+        "explanation": "Ist ein Sharing-Ziel, keine strukturierte Rollenzuweisung auf einem einzelnen Case."
+      },
+      {
+        "id": "d",
+        "text": "A Case Escalation Rule.",
+        "correct": false,
+        "explanation": "Betrifft zeitbasierte Eskalation, nicht die Zusammenstellung eines Bearbeitungsteams."
+      },
+      {
+        "id": "a",
+        "text": "A predefined Case Team assigned automatically via a Case Assignment Rule.",
+        "correct": true,
+        "explanation": "Ein vordefiniertes Case Team ist zunächst nur eine Vorlage für Rollen und Mitglieder; für die automatische Zuordnung neuer Cases muss eine Case Assignment Rule dieses Team zuweisen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'a defined set of roles... automatically added as collaborators to the case record itself' verweist direkt auf ein Case Team."
+    ],
+    "germanExplanation": "Ein Predefined Case Team definiert feste Rollen und Mitglieder als Vorlage. Damit es automatisch zu passenden Cases hinzugefügt wird, verknüpfst du es in einer Case Assignment Rule.",
+    "source": "Eigene Formulierung; Salesforce Help: Predefine Case Teams (service.caseteam_predefine_team.htm)",
+    "topicKey": "case-teams",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_predefine_team.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Service Cloud (Agentforce Service)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-078",
     "certification": "administrator",
     "examDomainId": "adm-service-support",
@@ -3939,6 +4537,55 @@
     ],
     "germanExplanation": "Events bilden konkrete Termine mit Datum, Uhrzeit und Teilnehmern ab und erscheinen entsprechend im Kalender, im Unterschied zu Tasks als reinen To-dos.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-082",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants to invite an external partner to collaborate in specific customer-enabled Chatter groups – posting updates and viewing group files – without giving them a full internal license or access to any CRM records. Which license fits?",
+    "questionTextDe": "Universal Containers möchte einen externen Partner einladen, in bestimmten für Kunden freigegebenen Chatter-Gruppen mitzuarbeiten – Beiträge zu posten und Gruppendateien zu sehen –, ohne ihm eine volle interne Lizenz oder Zugriff auf CRM-Datensätze zu geben. Welche Lizenz passt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A full internal Salesforce license for the customer.",
+        "correct": false,
+        "explanation": "Wäre unnötig weitreichend und teuer für reine Chatter-Kollaboration an einem einzelnen Datensatz."
+      },
+      {
+        "id": "c",
+        "text": "Adding the customer to the company's public group.",
+        "correct": false,
+        "explanation": "Public Groups sind für interne Sharing-Zwecke gedacht, nicht für externe Gäste ohne interne Lizenz."
+      },
+      {
+        "id": "d",
+        "text": "Sharing the organization-wide default for Opportunity with everyone.",
+        "correct": false,
+        "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für einen externen Gast auf einem Datensatz."
+      },
+      {
+        "id": "a",
+        "text": "A Chatter External license, granting access only to invited customer Chatter groups.",
+        "correct": true,
+        "explanation": "Chatter External erlaubt externen Personen die Zusammenarbeit ausschließlich in den Chatter-Gruppen, zu denen sie eingeladen wurden – ohne Zugriff auf CRM-Objekte oder -Datensätze."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'specific customer-enabled Chatter groups' und 'without giving them ... access to any CRM records' verweisen auf Chatter External."
+    ],
+    "germanExplanation": "Die Lizenz Chatter External ist für Personen außerhalb der Unternehmensdomäne gedacht und beschränkt den Zugriff auf eingeladene Chatter-Gruppen – ohne Zugriff auf einzelne Datensatz-Feeds oder CRM-Objekte.",
+    "source": "Eigene Formulierung; Salesforce Help: Chatter User Licenses (platform.users_license_types_chatter.htm)",
+    "topicKey": "chatter-external-license",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_license_types_chatter.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-083",
@@ -4200,6 +4847,105 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-089",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "After a data cleanup project, Universal Containers has identified 40,000 obsolete Lead records that must be permanently removed from the org, not just sent to the Recycle Bin temporarily. What is the most efficient approach?",
+    "questionTextDe": "Nach einem Datenbereinigungsprojekt hat Universal Containers 40.000 veraltete Lead-Datensätze identifiziert, die dauerhaft aus der Organisation entfernt werden müssen – nicht nur vorübergehend in den Papierkorb verschoben. Was ist der effizienteste Ansatz?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "Delete each Lead individually through the record's Delete button.",
+        "correct": false,
+        "explanation": "Bei 40.000 Datensätzen völlig ineffizient im Vergleich zu einem Massenwerkzeug."
+      },
+      {
+        "id": "a",
+        "text": "Use Data Loader with Bulk API and Hard Delete (with permission).",
+        "correct": true,
+        "explanation": "Für 40.000 gezielte dauerhafte Löschungen nutzt du Data Loader mit Bulk API und ‚Hard Delete‘ (erfordert entsprechende Berechtigung), statt pauschal den gesamten Papierkorb zu leeren."
+      },
+      {
+        "id": "c",
+        "text": "Change the org-wide default for Lead to Private.",
+        "correct": false,
+        "explanation": "Betrifft Sichtbarkeit, nicht das Löschen von Datensätzen."
+      },
+      {
+        "id": "d",
+        "text": "Create a validation rule blocking new Leads.",
+        "correct": false,
+        "explanation": "Verhindert nur künftige Neuanlagen, löscht aber keine bestehenden Datensätze."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'40,000 obsolete Lead records' + 'permanently removed ... not just sent to the Recycle Bin' verweist auf Data Loader mit Bulk API und Hard Delete."
+    ],
+    "germanExplanation": "Data Loader mit aktivierter Bulk API und ‚Hard Delete‘ (bei entsprechender Berechtigung) löscht die 40.000 gezielten Leads sofort endgültig ohne Umweg über den Papierkorb – anders als ein pauschales Leeren des gesamten Recycle Bin.",
+    "source": "Eigene Formulierung; Salesforce Data Loader Guide: Enable Bulk API (loader-configuring-bulk-api.html)",
+    "topicKey": "data-loader-bulk-hard-delete",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/loader-configuring-bulk-api.html",
+      "edition": "Salesforce Platform (Data Loader / Bulk API)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "q-adm-090",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "For compliance reasons, Universal Containers must generate recurring scheduled backups of all Salesforce data as downloadable ZIP/CSV files, which a separate process then retrieves for external archival. Which native feature schedules the backup file generation?",
+    "questionTextDe": "Aus Compliance-Gründen muss Universal Containers regelmäßig geplante Backups aller Salesforce-Daten als herunterladbare ZIP-/CSV-Dateien erzeugen lassen, die ein separater Prozess anschließend zur externen Archivierung abruft. Welche native Funktion plant die Erstellung dieser Backup-Dateien?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A one-time manual export with Data Loader that the administrator repeats whenever they remember.",
+        "correct": false,
+        "explanation": "Ein einmaliger manueller Export erfüllt nicht die Anforderung eines wiederkehrenden, automatischen Backups."
+      },
+      {
+        "id": "c",
+        "text": "A Report subscription.",
+        "correct": false,
+        "explanation": "Versendet nur den Inhalt eines einzelnen Reports, kein vollständiges Datenexport-Backup."
+      },
+      {
+        "id": "a",
+        "text": "The Data Export Service configured on a weekly schedule.",
+        "correct": true,
+        "explanation": "Der Data Export Service erzeugt regelmäßig geplante ZIP-/CSV-Exportdateien innerhalb von Salesforce; der automatische Download und die externe Ablage erfolgen getrennt davon."
+      },
+      {
+        "id": "d",
+        "text": "A Dashboard scheduled refresh.",
+        "correct": false,
+        "explanation": "Aktualisiert nur die Anzeige eines Dashboards, kein Datenexport-Backup."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'generate recurring scheduled backups ... as downloadable ZIP/CSV files' verweist auf den Data Export Service; Abruf und externe Ablage geschehen separat."
+    ],
+    "germanExplanation": "Der Data Export Service erzeugt wiederkehrende vollständige Backups als ZIP-/CSV-Dateien in Salesforce. Der automatische Abruf und die dauerhafte externe Ablage sind nicht eingebaut und müssen separat erfolgen.",
+    "source": "Eigene Formulierung; Salesforce Help: Salesforce Data Export FAQ (000383962)",
+    "topicKey": "data-export-service",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000383962&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Data Export Service",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-091",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -4458,6 +5204,55 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-097",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager wants a single report that shows both Case data and Opportunity data side by side in separate blocks, using two different report types that share Account as a common related object. What report format allows this?",
+    "questionTextDe": "Ein Manager möchte einen einzelnen Bericht, der Case-Daten und Opportunity-Daten nebeneinander in separaten Blöcken zeigt – mit zwei verschiedenen Berichtstypen, die Account als gemeinsames Bezugsobjekt teilen. Welches Berichtsformat erlaubt dies?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "A Tabular Report",
+        "correct": false,
+        "explanation": "Zeigt nur eine flache Liste eines einzelnen Report-Typs, keine Kombination unterschiedlicher Objekte."
+      },
+      {
+        "id": "a",
+        "text": "A Joined Report",
+        "correct": true,
+        "explanation": "Joined Reports verbinden bis zu fünf Blöcke verschiedener Report-Typen, sofern diese über mindestens ein gemeinsames Objekt (hier Account) verknüpft sind."
+      },
+      {
+        "id": "c",
+        "text": "A Summary Report",
+        "correct": false,
+        "explanation": "Gruppiert Daten eines einzelnen Report-Typs, kombiniert aber keine unverbundenen Objekte."
+      },
+      {
+        "id": "d",
+        "text": "A Matrix Report",
+        "correct": false,
+        "explanation": "Gruppiert nach zwei Dimensionen innerhalb eines Report-Typs, kombiniert aber keine unverbundenen Objekte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'two different report types that share Account as a common related object' ist die Voraussetzung für einen Joined Report."
+    ],
+    "germanExplanation": "Joined Reports kombinieren mehrere Report-Typen als separate Blöcke in einem Bericht, vorausgesetzt die Report-Typen haben eine Beziehung zu demselben gemeinsamen Objekt (hier Account; völlig unverbundene Report-Typen funktionieren nicht).",
+    "source": "Eigene Formulierung; Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
+    "topicKey": "joined-reports",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-098",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -4586,6 +5381,56 @@
     ],
     "germanExplanation": "Reports folgen immer dem Sharing-Modell des ausführenden Nutzers: Organisationsweite Standardeinstellungen, Sharing Rules und die Position in der Role Hierarchy bestimmen gemeinsam, welche Datensätze sichtbar sind.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-101",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales director does not want to log into Salesforce every day to check the pipeline dashboard. Depending on whether the org uses Lightning Experience or Salesforce Classic, which two native options deliver dashboard results by email on a schedule?",
+    "questionTextDe": "Ein Vertriebsleiter möchte sich nicht jeden Tag in Salesforce einloggen, um das Pipeline-Dashboard zu prüfen. Je nachdem, ob die Org Lightning Experience oder Salesforce Classic nutzt: Welche zwei nativen Optionen liefern Dashboard-Ergebnisse automatisch per E-Mail nach Zeitplan?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "A dashboard filter that limits the data to the current quarter.",
+        "correct": false,
+        "explanation": "Ein Filter ändert nur die Ansicht, verschickt aber keine Daten."
+      },
+      {
+        "id": "a",
+        "text": "Schedule a Dashboard Refresh with email notifications in Salesforce Classic.",
+        "correct": true,
+        "explanation": "In Salesforce Classic konfiguriert man ‚Schedule Refresh‘ inklusive E-Mail-Versand (‚To me‘ / ‚To others‘); eine reine Datenaktualisierung ohne E-Mail-Option verschickt nichts."
+      },
+      {
+        "id": "b",
+        "text": "Subscribe to the dashboard in Lightning Experience to receive scheduled emails.",
+        "correct": true,
+        "explanation": "In Lightning Experience nutzt man ein Dashboard-Abonnement (Subscribe), um aktualisierte Ergebnisse planmäßig per E-Mail zu erhalten."
+      },
+      {
+        "id": "d",
+        "text": "Adding a bucket field to the underlying report.",
+        "correct": false,
+        "explanation": "Gruppiert nur Werte im Report, sorgt aber für keine automatische Zustellung ohne Login."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Lightning Experience or Salesforce Classic' + 'deliver dashboard results by email on a schedule' verweist auf Subscribe (Lightning) und Schedule Refresh mit E-Mail-Versand (Classic)."
+    ],
+    "germanExplanation": "In Lightning Experience erfolgt der geplante E-Mail-Versand über ‚Subscribe‘, in Salesforce Classic über ‚Schedule Refresh‘ mit ausgewählten E-Mail-Empfängern. Eine bloße Datenaktualisierung ohne E-Mail-Zustellung liefert keine Nachricht.",
+    "source": "Eigene Formulierung; Salesforce Help: Subscribe to or Schedule Dashboards (analytics.dashboards_subscribe_overview.htm)",
+    "topicKey": "dashboard-subscriptions",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-102",
@@ -4724,6 +5569,105 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-105",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An integration user account with a restrictive profile triggers a record-triggered Flow that needs to update fields the integration user itself does not have edit access to, but the automation must still succeed reliably. Which concept explains how Salesforce can still complete this update?",
+    "questionTextDe": "Ein Integrations-Benutzerkonto mit einem restriktiven Profil löst einen datensatzgesteuerten Flow aus, der Felder aktualisieren muss, auf die der Integrations-Nutzer selbst keinen Bearbeitungszugriff hat – die Automation muss dennoch zuverlässig gelingen. Welches Konzept erklärt, wie Salesforce diese Aktualisierung trotzdem abschließen kann?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "The Flow always fails because every record-triggered Flow enforces the triggering user's profile permissions.",
+        "correct": false,
+        "explanation": "Falsch: Record-Triggered Flows laufen standardmäßig im Systemkontext ohne Sharing und nicht im Benutzerkontext."
+      },
+      {
+        "id": "c",
+        "text": "The user's profile is automatically upgraded permanently.",
+        "correct": false,
+        "explanation": "Es findet keine dauerhafte Rechteänderung am Profil statt."
+      },
+      {
+        "id": "d",
+        "text": "Sharing Rules automatically grant the missing field permissions.",
+        "correct": false,
+        "explanation": "Sharing Rules betreffen Datensatzsichtbarkeit, nicht Feldrechte (Field-Level Security)."
+      },
+      {
+        "id": "a",
+        "text": "Record-triggered Flows run in System Context without sharing by default, independent of user field permissions.",
+        "correct": true,
+        "explanation": "Laut Salesforce Help laufen Record-Triggered Flows standardmäßig im ‚System context without sharing‘, also unabhängig von den individuellen Objekt- und Feldrechten des auslösenden Nutzers."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'restrictive profile triggers a record-triggered Flow' vs 'update fields the integration user ... does not have edit access to' verweist auf den Standard-Ausführungskontext ‚System context without sharing‘."
+    ],
+    "germanExplanation": "Record-Triggered Flows laufen laut Salesforce Help standardmäßig im ‚System context without sharing‘ und sind daher nicht an die Objekt- oder Feldrechte des auslösenden Benutzers gebunden. (Der Default Workflow User gilt nur für bestimmte Legacy-Workflows/Prozesse, nicht als allgemeine Umgehung von Feldrechten in Flows.)",
+    "source": "Eigene Formulierung; Salesforce Help: Flow Run Context (platform.flow_distribute_context.htm)",
+    "topicKey": "flow-run-context",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_context.htm&language=en_US&type=5",
+      "edition": "Salesforce Platform (Flow Builder / Record-Triggered Flows)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "q-adm-106",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers uses a Lead Assignment Rule, but now needs lead routing to evaluate more than 25 filter criteria on an entry and also query related Account records before assigning the owner – exceeding Assignment Rule limits. What is the most appropriate solution?",
+    "questionTextDe": "Universal Containers nutzt eine Lead Assignment Rule, muss aber nun beim Lead-Routing mehr als 25 Filterkriterien in einem Eintrag auswerten sowie verknüpfte Account-Datensätze abfragen, bevor der Owner zugewiesen wird – was die Grenzen von Assignment Rules überschreitet. Was ist die passendste Lösung?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace or supplement the assignment logic with a record-triggered Flow that evaluates the combined criteria.",
+        "correct": true,
+        "explanation": "Wenn die Routing-Logik komplexer ist als das, was Zuweisungsregeln über einfache Kriterienzeilen abbilden können, ist ein Flow die flexible, deklarative Alternative."
+      },
+      {
+        "id": "b",
+        "text": "Keep using only the Lead Assignment Rule, since it can technically handle any level of complexity.",
+        "correct": false,
+        "explanation": "Assignment Rules sind in ihrer Kriterienlogik begrenzt und nicht für beliebig komplexe, kombinierte Bedingungen ausgelegt."
+      },
+      {
+        "id": "c",
+        "text": "Switch to a Case Assignment Rule instead.",
+        "correct": false,
+        "explanation": "Case Assignment Rules gelten für Cases, nicht für Leads."
+      },
+      {
+        "id": "d",
+        "text": "Use only a Validation Rule to enforce the routing.",
+        "correct": false,
+        "explanation": "Validation Rules verhindern fehlerhafte Eingaben, sie weisen keine Owner zu."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'more than 25 filter criteria' und 'query related Account records' nennen konkrete dokumentierte Grenzen von Assignment Rules und verweisen auf Flow."
+    ],
+    "germanExplanation": "Lead Assignment Rules sind auf maximal 25 Filterkriterien pro Regeleintrag (3.000 Einträge, 300 Formeln) begrenzt und können keine verwandten Datensätze abfragen. Wenn diese Grenzen erreicht sind, eignet sich ein Record-Triggered Flow.",
+    "source": "Eigene Formulierung; Salesforce Help: Limits for Assignment, Auto-Response, and Escalation Rules (service.rules_limits.htm)",
+    "topicKey": "assignment-rules-vs-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=service.rules_limits.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Assignment Rules",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-107",
     "certification": "administrator",
     "examDomainId": "adm-automation",
@@ -4810,6 +5754,106 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
   },
   {
+    "id": "q-adm-109",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A submitted approval request is rejected by the approver. By default, what happens to the record's approval status?",
+    "questionTextDe": "Ein eingereichter Genehmigungsantrag wird vom Genehmiger abgelehnt. Was passiert standardmäßig mit dem Genehmigungsstatus des Datensatzes?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "b",
+        "text": "The record is automatically and permanently deleted.",
+        "correct": false,
+        "explanation": "Eine Ablehnung löscht den Datensatz nicht, sie setzt nur den Genehmigungsstatus zurück."
+      },
+      {
+        "id": "c",
+        "text": "The record is automatically approved after 24 hours if the approver does not repeat the rejection within that period.",
+        "correct": false,
+        "explanation": "Eine Ablehnung führt nicht automatisch zu einer späteren Genehmigung."
+      },
+      {
+        "id": "d",
+        "text": "The submitter loses all access to the record.",
+        "correct": false,
+        "explanation": "Der Zugriff des Einreichers wird durch eine Ablehnung nicht entzogen."
+      },
+      {
+        "id": "a",
+        "text": "The request enters Final Rejection, unlocks by default, and runs configured Final Rejection Actions.",
+        "correct": true,
+        "explanation": "Bei endgültiger Ablehnung geht der Antrag in den Status Final Rejection, wird standardmäßig entsperrt (Record Lock unlocks) und führt konfigurierte Final Rejection Actions aus – alte Feldwerte werden nicht automatisch zurückgesetzt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'what happens to the record's approval status' fragt nach dem Standardverhalten des Approval Process bei Ablehnung."
+    ],
+    "germanExplanation": "Bei endgültiger Ablehnung in einem Classic Approval Process wechselt der Antrag in die Final-Rejection-Phase, der Datensatz wird standardmäßig entsperrt und die definierten Final Rejection Actions laufen ab; eine automatische Wiederherstellung früherer Feldwerte gibt es ohne eigene Aktionen nicht.",
+    "source": "Eigene Formulierung; Salesforce Help: Groups of Automated Actions in a Classic Approval Process (platform.approvals_automated_actions_groups.htm)",
+    "topicKey": "approval-process-rejection",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_automated_actions_groups.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "q-adm-110",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "When setting up a new Classic Approval Process so that only expense reports over $500 enter approval and get reviewed, which two components must the administrator define?",
+    "questionTextDe": "Beim Einrichten eines neuen Classic Approval Process, bei dem nur Spesenberichte über 500 $ in die Genehmigung gelangen und geprüft werden sollen: Welche zwei Komponenten muss der Administrator definieren?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "c",
+        "text": "A Screen element for data entry.",
+        "correct": false,
+        "explanation": "Screen-Elemente gehören zu Screen Flows, nicht zur Grundkonfiguration eines Approval Process."
+      },
+      {
+        "id": "d",
+        "text": "A Record-Triggered Flow running in before-save context.",
+        "correct": false,
+        "explanation": "Ist ein eigenständiges Automatisierungswerkzeug, keine notwendige Komponente eines Approval Process."
+      },
+      {
+        "id": "a",
+        "text": "Entry Criteria that determine which records enter the approval process.",
+        "correct": true,
+        "explanation": "Entry Criteria legen fest, welche Datensätze überhaupt in den Approval Process eintreten, z. B. Betrag über einem Schwellenwert."
+      },
+      {
+        "id": "b",
+        "text": "At least one approval step with a defined approver.",
+        "correct": true,
+        "explanation": "Ohne mindestens einen Schritt mit definiertem Genehmiger kann der Approval Process keine Freigabeentscheidung durchführen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'must the administrator define for it to function' verlangt die zwingend notwendigen Grundbausteine eines Approval Process."
+    ],
+    "germanExplanation": "Für eine gefilterte Genehmigung (hier Betrag > 500 $) braucht der Classic Approval Process sowohl Entry Criteria als auch mindestens einen Genehmigungsschritt mit Genehmiger. (Sollen alle Datensätze zugelassen sein, sind Entry Criteria nicht nötig; zudem bietet Salesforce Flow Approval Processes als moderne Alternative.)",
+    "source": "Eigene Formulierung; Salesforce Help: Prepare to Create a Classic Approval Process (platform.approvals_checklist.htm)",
+    "topicKey": "approval-process-setup",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_checklist.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "q-adm-111",
     "certification": "administrator",
     "examDomainId": "adm-automation",
@@ -4852,6 +5896,56 @@
     ],
     "germanExplanation": "Record-Triggered Flow und Autolaunched Flow laufen beide ohne Bildschirm im Hintergrund, im Gegensatz zum Screen Flow, der für geführte Nutzereingaben gedacht ist.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+  },
+  {
+    "id": "q-adm-112",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Considering the Order of Execution when a record is saved, which two of the following happen before the record is actually committed to the database?",
+    "questionTextDe": "Betrachtet man die Reihenfolge der Ausführung beim Speichern eines Datensatzes: Welche zwei der folgenden Vorgänge finden statt, bevor der Datensatz tatsächlich in der Datenbank gespeichert wird?",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validation Rules are evaluated.",
+        "correct": true,
+        "explanation": "Validation Rules laufen vor dem eigentlichen Speichern und können den Speichervorgang bei Verletzung blockieren."
+      },
+      {
+        "id": "c",
+        "text": "Asynchronous paths (Run Asynchronously) of record-triggered Flows execute.",
+        "correct": false,
+        "explanation": "Der Run-Asynchronously-Pfad gehört zur Post-Commit-Logik und läuft erst nach dem Commit in einer separaten Transaktion – während der synchrone After-Save-Flow noch vor dem Commit in Schritt 14 läuft."
+      },
+      {
+        "id": "b",
+        "text": "Before-Save record-triggered Flows run.",
+        "correct": true,
+        "explanation": "Before-Save-Flows laufen ebenfalls vor dem Commit und können Feldwerte des auslösenden Datensatzes anpassen."
+      },
+      {
+        "id": "d",
+        "text": "An Approval Process is submitted for the record.",
+        "correct": false,
+        "explanation": "Eine Approval-Einreichung ist ein separater, meist nachgelagerter Schritt, kein Teil des Speichervorgangs selbst vor dem Commit."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'which two' markiert eine Multiple-Select-Frage.",
+      "'happen before the record is actually committed to the database' verlangt die genaue Kenntnis der Order of Execution."
+    ],
+    "germanExplanation": "In der Order of Execution laufen Before-Save-Flows (Schritt 3), Validation Rules (Schritt 5) und auch synchrone After-Save-Flows (Schritt 14) bereits vor dem endgültigen Datenbank-Commit (Schritt 20). Erst Post-Commit-Logik wie der asynchrone Pfad (Run Asynchronously) und die Einreichung in einen Approval Process laufen außerhalb davor.",
+    "source": "Eigene Formulierung; Salesforce Apex Developer Guide: Triggers and Order of Execution (apex-triggers-order-of-execution.html)",
+    "topicKey": "order-of-execution",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+      "edition": "Salesforce Platform (Apex & Flow Order of Execution)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-113",
@@ -7336,6 +8430,56 @@
     ],
     "germanExplanation": "Der External-ID-Schlüssel wird für den Abgleich ausgewählt und aus der CSV gemappt.",
     "source": "https://help.salesforce.com/s/articleView?id=data_loader_upsert.htm&type=5"
+  },
+  {
+    "id": "adm-new-004",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A report must list Manufacturing Accounts with no open Opportunities; closed Opportunities are allowed. Which filter setup meets the requirement?",
+    "questionTextDe": "Ein Bericht zeigt Fertigungs-Accounts ohne offene Opportunities. Geschlossene sind erlaubt. Welche Filterung passt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Filter Account Industry = Manufacturing without any cross filter on Opportunities",
+        "correct": false,
+        "explanation": "Der reine Branchenfilter prüft nicht, ob offene Opportunities fehlen."
+      },
+      {
+        "id": "b",
+        "text": "Filter Industry = Manufacturing and Accounts WITH Opportunities (Is Closed = False)",
+        "correct": false,
+        "explanation": "WITH liefert genau die Accounts mit offenen Opportunities – also das Gegenteil."
+      },
+      {
+        "id": "c",
+        "text": "Filter Industry = Manufacturing and Accounts WITHOUT Opportunities (Is Closed = False)",
+        "correct": true,
+        "explanation": "Der Standardfilter Industry = Manufacturing wählt Fertigungs-Accounts, und der Cross Filter WITHOUT Opportunities mit Subfilter Is Closed = False schließt nur Accounts mit offenen Opportunities aus (geschlossene bleiben erlaubt)."
+      },
+      {
+        "id": "d",
+        "text": "Filter Industry = Manufacturing and Accounts WITHOUT Opportunities (no subfilter)",
+        "correct": false,
+        "explanation": "Ohne Subfilter fallen auch Accounts mit ausschließlich geschlossenen Opportunities heraus."
+      }
+    ],
+    "signalWordAnalysis": [
+      "no open",
+      "closed allowed"
+    ],
+    "germanExplanation": "Die Gesamtlösung kombiniert den Feldfilter Industry = Manufacturing mit dem Cross Filter ‚Accounts WITHOUT Opportunities‘ und dessen Sekundärobjekt-Filter ‚Is Closed = False‘, sodass Accounts mit rein geschlossenen Opportunities sichtbar bleiben.",
+    "source": "Eigene Formulierung; Salesforce Help: Create a Cross Filter (analytics.reports_cross_filters_create.htm)",
+    "topicKey": "report-cross-filters",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.reports_cross_filters_create.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-006",
