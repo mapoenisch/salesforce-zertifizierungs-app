@@ -2694,13 +2694,13 @@
         "id": "c",
         "text": "Deactivating a user automatically deletes all records they previously owned.",
         "correct": false,
-        "explanation": "Die Datensätze bleiben erhalten und behalten zunächst den bisherigen Eigentümer, bis ein Admin sie neu zuweist."
+        "explanation": "Die Datensätze bleiben erhalten und behalten zunächst den bisherigen Eigentümer, bis ein Admin sie überträgt."
       },
       {
         "id": "a",
-        "text": "Freezing a user account frees up the assigned user license for immediate reuse.",
+        "text": "Deactivating a user removes them from all public groups and sales teams automatically.",
         "correct": false,
-        "explanation": "Falsch: Freeze sperrt ausschließlich die Anmeldung. Erst das Deaktivieren gibt die Benutzerlizenz wieder frei."
+        "explanation": "Laut Salesforce Help bleibt ein deaktivierter Nutzer weiterhin als Mitglied in Public Groups und Standard-Account-/Sales-Teams eingetragen."
       },
       {
         "id": "d",
@@ -4589,40 +4589,40 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Whenever a new Case is created, Universal Containers wants a record-triggered Flow to send a callout to an external system only after the original Case-saving transaction has been successfully committed to the database. Which Flow configuration is required?",
-    "questionTextDe": "Immer wenn ein neuer Case erstellt wird, soll ein datensatzgesteuerter Flow erst dann eine Anfrage an ein externes System senden, wenn die ursprüngliche Speichertransaktion des Case erfolgreich in die Datenbank geschrieben (committed) wurde. Welche Flow-Konfiguration ist erforderlich?",
+    "questionText": "When an Order is marked Activated, Universal Containers wants a record-triggered Flow to notify an external warehouse system. Crucially, if the external service fails or times out, the Order activation itself must not be rolled back, and the notification must only run after the Order save is committed. Which Flow configuration should the administrator choose?",
+    "questionTextDe": "Wenn ein Auftrag (Order) als aktiviert markiert wird, soll ein datensatzgesteuerter Flow ein externes Lagersystem benachrichtigen. Entscheidend ist: Schlägt der externe Dienst fehl oder läuft in einen Timeout, darf die Auftragsaktivierung selbst nicht zurückgerollt werden, und die Benachrichtigung darf erst nach dem Commit des Auftrags laufen. Welche Flow-Konfiguration sollte der Administrator wählen?",
     "type": "single-choice",
     "keyChangedIn": "2026-12-23.1",
     "options": [
       {
         "id": "b",
-        "text": "A Before-Save record-triggered Flow (Fast Field Updates).",
+        "text": "A Before-Save record-triggered Flow (Fast Field Updates) on the Order.",
         "correct": false,
-        "explanation": "Before-Save-Flows laufen vor dem Speichern desselben Datensatzes und unterstützen keine externen Callouts oder Post-Commit-Ausführung."
+        "explanation": "Before-Save-Flows laufen vor dem Speichern desselben Datensatzes in derselben Transaktion und können weder nach Commit laufen noch den Rollback bei Fehlern entkoppeln."
       },
       {
         "id": "a",
-        "text": "A synchronous After-Save record-triggered Flow without async paths.",
+        "text": "A synchronous After-Save record-triggered Flow on the Order.",
         "correct": false,
-        "explanation": "Der synchrone After-Save-Pfad läuft noch innerhalb derselben Datenbanktransaktion vor dem endgültigen Commit und nicht erst danach."
+        "explanation": "Ein synchroner After-Save-Pfad läuft noch vor dem endgültigen Commit in derselben Transaktion: Ein Fehler rollt das Speichern des Auftrags komplett zurück."
       },
       {
         "id": "c",
         "text": "An After-Save record-triggered Flow with a Run Asynchronously path.",
         "correct": true,
-        "explanation": "Der Run-Asynchronously-Pfad in einem After-Save-Flow läuft in einer separaten Transaktion, nachdem die ursprüngliche Speichertransaktion erfolgreich committed wurde."
+        "explanation": "Der Run-Asynchronously-Pfad läuft in einer separaten Transaktion erst nach erfolgreichem Commit des Auftrags – ein Fehler dort rollt die Auftragsaktivierung nicht zurück."
       },
       {
         "id": "d",
-        "text": "A Screen Flow started manually from the Case record page.",
+        "text": "A Screen Flow launched manually by the warehouse clerk.",
         "correct": false,
-        "explanation": "Ein Screen Flow startet nicht automatisch beim Anlegen eines Case, sondern erfordert Benutzerinteraktion."
+        "explanation": "Ein Screen Flow startet nicht automatisch bei der Auftragsaktivierung, sondern erfordert eine manuelle Bildschirmeingabe."
       }
     ],
     "signalWordAnalysis": [
-      "'only after the original Case-saving transaction has been successfully committed' unterscheidet den Run-Asynchronously-Pfad vom synchronen After-Save-Pfad."
+      "'must not be rolled back' und 'only run after the Order save is committed' verlangen den Run-Asynchronously-Pfad in einer getrennten Post-Commit-Transaktion."
     ],
-    "germanExplanation": "Ein normaler (synchroner) After-Save-Flow läuft zwar nach dem ersten Speicherschritt, aber noch vor dem endgültigen Datenbank-Commit derselben Transaktion. Erst der Run-Asynchronously-Pfad startet in einer eigenen Transaktion nach erfolgreichem Commit.",
+    "germanExplanation": "Ein synchroner After-Save-Flow läuft noch innerhalb derselben Datenbanktransaktion vor dem Commit; schlägt dort ein externer Aufruf fehl, wird die gesamte Auftragsaktivierung zurückgerollt. Der Run-Asynchronously-Pfad trennt den Versand in eine eigene Transaktion nach dem Commit.",
     "source": "Eigene Formulierung; Salesforce Architect Decision Guide (Record-Triggered Automation)",
     "evidence": {
       "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered.html",
@@ -6616,11 +6616,11 @@
     "signalWordAnalysis": [
       "'required only when the Stage is Closed Lost' ist das Signal für eine bedingte Eingabepflicht per Validation Rule statt einer allgemeinen Feldpflicht."
     ],
-    "germanExplanation": "Das Standardfeld Close Date ist bei Opportunities immer verpflichtend und kann im Standard nicht optional geschaltet werden. Für ein bedingt erforderliches Zusatzfeld wie Loss Reason eignet sich eine Validation Rule, die nur bei Stage = Closed Lost und leerem Feld einen Fehler auslöst.",
-    "source": "Eigene Formulierung; Salesforce Help (000392275, Close Date Is Required; Define Validation Rules)",
+    "germanExplanation": "Für ein bedingt erforderliches Feld wie Loss Reason bzw. Close Reason nutzt man eine Validation Rule. Die Fehlerformel prüft die Kombination aus StageName = \"Closed Lost\" und leerem Begründungsfeld und blockiert das Speichern nur in diesem Fall, statt das Feld generell verpflichtend zu machen.",
+    "source": "Eigene Formulierung; Trailhead: Customize a Salesforce Object – Create Validation Rules (create-validation-rules-1)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=000392275&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic; Sales Cloud (Agentforce Sales)",
+      "url": "https://trailhead.salesforce.com/content/learn/projects/customize-a-salesforce-object/create-validation-rules-1",
+      "edition": "Salesforce Platform (Lightning Experience & Trailhead Playground)",
       "checkedAt": "2026-12-23"
     }
   },
@@ -10106,7 +10106,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A business analyst creates a report calculating the commission margin for each individual Opportunity row, and also wants a summary metric calculating average deal size per sales team. Which two statements accurately contrast Row-Level Formulas and Summary Formulas in Salesforce Lightning reports? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen stellen den Unterschied zwischen Zeilenebenenformeln (Row-Level Formulas) und Zusammenfassungsformeln (Summary Formulas) in Salesforce-Berichten zutreffend dar? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Business Analyst erstellt einen Bericht, der die Provisionsmarge für jede einzelne Opportunity-Zeile berechnet, und möchte zusätzlich eine Zusammenfassungskennzahl zur durchschnittlichen Deal-Größe je Vertriebsteam. Welche zwei Aussagen stellen den Unterschied zwischen Zeilenebenenformeln (Row-Level Formulas) und Zusammenfassungsformeln (Summary Formulas) in Salesforce-Lightning-Berichten zutreffend dar? (Wähle zwei.)",
     "type": "multiple-select",
     "keyChangedIn": "2026-12-23.1",
     "options": [
@@ -10118,9 +10118,9 @@
       },
       {
         "id": "b",
-        "text": "A report is strictly limited to one Row-Level Formula across all Lightning editions.",
+        "text": "A Lightning report is strictly limited to one Row-Level Formula across all editions.",
         "correct": false,
-        "explanation": "Falsch seit Summer ’26 (Release 262): In Lightning Experience (Professional, Enterprise, Unlimited) sind bis zu zwei Row-Level Formulas pro Bericht erlaubt."
+        "explanation": "Falsch: Laut Salesforce Help unterstützt jeder Bericht in Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) bis zu zwei Row-Level Formulas."
       },
       {
         "id": "c",
@@ -10130,19 +10130,19 @@
       },
       {
         "id": "d",
-        "text": "Lightning Professional, Enterprise, and Unlimited allow up to two Row-Level Formulas.",
+        "text": "In Lightning Experience, each report supports up to two Row-Level Formulas.",
         "correct": true,
-        "explanation": "Seit Release 262 (Summer ’26) unterstützen Berichte in Lightning Experience (Professional, Enterprise, Unlimited) bis zu zwei Row-Level Formulas, die je Datensatzzeile rechnen."
+        "explanation": "Laut Salesforce Help unterstützt jeder Bericht in Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) bis zu zwei Row-Level Formulas, die für jede Datensatzzeile rechnen."
       }
     ],
     "signalWordAnalysis": [
-      "'contrast Row-Level Formulas and Summary Formulas' und '(Choose two.)' verlangen je eine zutreffende Aussage zu Zeilenformeln (bis zu zwei in Lightning Professional, Enterprise, Unlimited) und Summenformeln (setzen Gruppierung voraus)."
+      "'contrast Row-Level Formulas and Summary Formulas' und '(Choose two.)' verlangen je eine zutreffende Aussage zu Zeilenformeln (bis zu zwei in Lightning Experience in unterstützten Editionen) und Summenformeln (setzen Gruppierung voraus)."
     ],
-    "germanExplanation": "Seit Summer ’26 (Release 262) unterstützen Berichte in Lightning Experience (Professional, Enterprise, Unlimited) bis zu zwei Row-Level Formulas, die je einzelner Datensatzzeile rechnen. Summary Formulas benötigen hingegen mindestens eine Gruppierung und berechnen Werte auf Gruppen- und Gesamtsummenebene.",
-    "source": "Eigene Formulierung; Salesforce Help Release Notes (Summer '26 / Release 262: Expand Reporting Capabilities with More Row-Level Formulas)",
+    "germanExplanation": "In Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) unterstützt jeder Bericht bis zu zwei Row-Level Formulas, die für jede einzelne Datensatzzeile rechnen. Summary Formulas benötigen hingegen mindestens eine Gruppierung und berechnen Werte auf Gruppen- und Gesamtsummenebene.",
+    "source": "Eigene Formulierung; Salesforce Help: Get the Most Out of Row-Level Formulas (analytics.reports_formulas_row_level_limits.htm) & Evaluate Groups and Totals with Summary Formulas (analytics.reports_builder_fields_formulas.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_rd_increase_row_level_formulas.htm&release=262&language=en_US&type=5",
-      "edition": "Lightning Experience (Professional, Enterprise, Unlimited; Summer '26 / Release 262)",
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_formulas_row_level_limits.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     }
   },

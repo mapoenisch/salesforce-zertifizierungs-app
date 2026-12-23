@@ -747,23 +747,25 @@
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "A sales manager wants a report that only shows Opportunities that are still open and have an Amount greater than $10,000.",
+    "scenarioDe": "Ein Vertriebsleiter möchte einen Bericht, der nur Opportunities anzeigt, die noch offen sind und deren Betrag (Amount) größer als 10.000 $ ist.",
     "questions": [
       {
         "id": "read-fnd-008-q1",
         "type": "single-choice",
         "text": "What should the manager add to the report to achieve this?",
+        "questionTextDe": "Was sollte der Manager dem Bericht hinzufügen, um dies zu erreichen?",
         "options": [
           {
             "id": "b",
             "text": "A custom object where sales reps manually copy every large open Opportunity.",
             "correct": false,
-            "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Report lösen."
+            "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Opportunity-Bericht lösen."
           },
           {
             "id": "c",
             "text": "A standalone Dashboard widget created without any underlying source report.",
             "correct": false,
-            "explanation": "Ein Dashboard braucht immer mindestens einen zugrundeliegenden Report als Datenquelle."
+            "explanation": "Ein Dashboard-Widget ohne Quellbericht liefert nicht die gesuchte gefilterte Opportunity-Berichtsliste."
           },
           {
             "id": "a",
@@ -775,7 +777,7 @@
             "id": "d",
             "text": "A Role Hierarchy rule that limits record visibility to Opportunities over $10,000.",
             "correct": false,
-            "explanation": "Role Hierarchy betrifft Datensichtbarkeit, nicht die inhaltliche Filterung eines Reports."
+            "explanation": "Role Hierarchy betrifft die Datensatzsichtbarkeit zwischen Rollen, nicht die gezielte Filterung offener Opportunities ab 10.000 $ in diesem Bericht."
           }
         ],
         "difficulty": "easy"

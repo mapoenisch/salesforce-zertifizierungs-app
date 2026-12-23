@@ -303,7 +303,7 @@
     ],
     "correctOption": "Validation Rule",
     "germanExplanation": "Prüft Datensätze über eine Fehlerformel (Error Condition Formula): Ergibt die Formel TRUE, liegt ein ungültiger Wert vor – Salesforce zeigt die Fehlermeldung an und verhindert das Speichern.",
-    "salesforceContext": "Wichtiger Unterschied: Die Formel beschreibt nicht die gewünschte Geschäftsregel, sondern den Fehlerfall (z. B. AND(ISPICKVAL(StageName, 'Closed Lost'), ISBLANK(Loss_Reason__c)) ergibt TRUE und blockiert).",
+    "salesforceContext": "Wichtiger Unterschied: Die Formel beschreibt nicht die gewünschte Geschäftsregel, sondern den Fehlerfall (z. B. ISPICKVAL(StageName, \"Closed Lost\") && ISBLANK(Close_Reason__c) ergibt TRUE und blockiert das Speichern).",
     "memoryHook": "Validation Rule = Fehlerformel: TRUE bedeutet Fehler erkannt, Speichern wird gestoppt.",
     "confusableTerms": [
       "Duplicate Rule"
