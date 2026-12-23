@@ -59,13 +59,21 @@ async function handleStore(mode, run) {
 /** Öffnet die Ordnerauswahl und sichert sofort. Ein Abbruch wirft `AbortError`. */
 export async function chooseBackupFolder() {
   const folder = await globalThis.showDirectoryPicker({ id: "sfz-sicherung", ...ACCESS });
-  await handleStore("readwrite", (store) => store.put(folder, FOLDER));
+  await withBackupLock(() => handleStore("readwrite", (store) => store.put(folder, FOLDER)));
   return writeBackupNow({ ask: true });
 }
 
-export async function stopAutoBackup() {
-  await handleStore("readwrite", (store) => store.delete(FOLDER));
-  writeStatus(null);
+/** Wartet eine laufende Sicherung ab, sonst schaltet deren Status die Automatik wieder ein. */
+export function stopAutoBackup() {
+  return withBackupLock(async () => {
+    await handleStore("readwrite", (store) => store.delete(FOLDER));
+    writeStatus(null);
+  });
+}
+
+/** Zwei Tabs sichern, wählen und beenden nacheinander, sonst könnte der ältere Stand gewinnen. */
+function withBackupLock(run) {
+  return navigator.locks?.request ? navigator.locks.request(STATUS_KEY, run) : run();
 }
 
 /**
@@ -75,7 +83,7 @@ export async function stopAutoBackup() {
  */
 export async function writeBackupNow({ ask = false } = {}) {
   if (!isAutoBackupSupported() || (!ask && !readAutoBackupStatus())) return null;
-  const run = async () => {
+  return withBackupLock(async () => {
     const previous = readAutoBackupStatus();
     let status;
     try {
@@ -95,20 +103,18 @@ export async function writeBackupNow({ ask = false } = {}) {
     }
     writeStatus(status);
     return status;
-  };
-  // Zwei Tabs schreiben nacheinander, sonst könnte der ältere Stand gewinnen.
-  return navigator.locks?.request ? navigator.locks.request(STATUS_KEY, run) : run();
+  });
 }
 
 /**
- * Ersetzt die Sicherung im Ordner. Enthält die vorhandene Datei Antworten, die hier fehlen (anderes
+ * Ersetzt die Sicherung im Ordner. Enthält die vorhandene Datei etwas, das hier fehlt (anderes
  * Gerät, gelöschter Lernstand), oder ist sie unlesbar, bleibt sie als Kopie liegen.
  */
 export async function writeToFolder(folder, backup) {
   const existing = await readText(folder, FILE_NAME);
   let keptAs = null;
   if (existing.trim() && !isOlderCopy(existing, backup)) {
-    keptAs = `salesforce-lernstand-alt-${stamp(existing)}.json`;
+    keptAs = await freeName(folder, `salesforce-lernstand-alt-${stamp(existing)}`, existing);
     await writeText(folder, keptAs, existing);
   }
   await writeText(folder, FILE_NAME, JSON.stringify(backup, null, 2));
@@ -136,6 +142,14 @@ async function writeText(folder, name, text) {
   await writable.close();
 }
 
+/** Nimmt einen Namen, unter dem noch nichts oder genau derselbe Inhalt liegt. */
+async function freeName(folder, base, text) {
+  for (let number = 1; ; number += 1) {
+    const name = `${base}${number > 1 ? `-${number}` : ""}.json`;
+    if (["", text].includes(await readText(folder, name))) return name;
+  }
+}
+
 function parse(text) {
   try {
     return JSON.parse(text);
@@ -144,11 +158,32 @@ function parse(text) {
   }
 }
 
+/**
+ * Steckt alles aus der vorhandenen Datei auch in der neuen Sicherung? Bei der eigenen Sicherung zählen
+ * nur die Antworten: Vormerkungen und Häkchen kann man selbst wieder entfernen.
+ */
 function isOlderCopy(text, backup) {
-  const entries = parse(text)?.activityLog;
-  if (!Array.isArray(entries)) return false;
-  const known = new Set(backup.activityLog.map((entry) => entry.ts));
-  return entries.every((entry) => known.has(entry?.ts));
+  const old = parse(text);
+  if (!Array.isArray(old?.activityLog)) return false;
+  if (!containsAll(backup.activityLog.map(withoutId), old.activityLog.map(withoutId))) return false;
+  return (Boolean(old.backupSource) && old.backupSource === backup.backupSource) ||
+    (containsAll(backup.learningProgress, old.learningProgress) && containsAll(backup.practiceTaskState, old.practiceTaskState));
+}
+
+/** Die laufende Nummer vergibt jede Datenbank selbst. */
+function withoutId(entry) {
+  const { id, ...rest } = entry ?? {};
+  return rest;
+}
+
+function containsAll(entries, wanted) {
+  const counts = new Map();
+  for (const entry of entries) counts.set(JSON.stringify(entry), (counts.get(JSON.stringify(entry)) || 0) + 1);
+  return (Array.isArray(wanted) ? wanted : []).every((entry) => {
+    const left = counts.get(JSON.stringify(entry)) || 0;
+    counts.set(JSON.stringify(entry), left - 1);
+    return left > 0;
+  });
 }
 
 function stamp(text) {

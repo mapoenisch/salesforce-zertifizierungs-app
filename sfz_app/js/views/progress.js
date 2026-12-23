@@ -319,7 +319,7 @@ function renderPerformance(performance, domains) {
     ...[...performance].sort((a, b) => weight(b) - weight(a)).map((domain) => el("section", { class: "domain-performance" }, [
       el("h3", { text: domain.name, attrs: { lang: "en" } }),
       el("dl", { class: "session-plan-list" }, [
-        ["Erster Versuch richtig", `${domain.firstCorrect} von ${domain.tasks} Aufgaben (${Math.round(domain.firstCorrect / domain.tasks * 100)} %)`],
+        ["Erster Versuch richtig", !domain.tasks ? "noch keine ganze Aufgabe beantwortet" : `${domain.firstCorrect} von ${domain.tasks} Aufgaben (${Math.round(domain.firstCorrect / domain.tasks * 100)} %)`],
         ["Unsicher, aber richtig", `${domain.unsureHits} ${domain.unsureHits === 1 ? "Antwort" : "Antworten"}`],
         ["Fehler", errorText(domain.errors)],
         ["Zuletzt wiederholt", domain.lastReview ? formatDateDE(todayISO(new Date(domain.lastReview))) : "noch nicht"]

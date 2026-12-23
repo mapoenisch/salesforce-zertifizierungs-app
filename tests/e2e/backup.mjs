@@ -77,6 +77,26 @@ async function withFolder() {
   await page.locator("button:has-text('Einheit beenden')").click();
   await savedEntries(page, 2);
 
+  // Ausschalten während einer laufenden Sicherung bleibt ausgeschaltet.
+  assert.equal(await page.evaluate(async () => {
+    const backup = await import("./js/autoBackup.js");
+    const proto = FileSystemFileHandle.prototype;
+    const { createWritable } = proto;
+    let stopped;
+    // Mitten im Schreiben ausschalten.
+    proto.createWritable = async function delayed(...args) {
+      stopped ??= backup.stopAutoBackup();
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      return createWritable.apply(this, args);
+    };
+    await backup.writeBackupNow();
+    await stopped;
+    proto.createWritable = createWritable;
+    const status = backup.readAutoBackupStatus();
+    await backup.chooseBackupFolder();
+    return status;
+  }), null);
+
   // Rückweg: löschen, einspielen, gleiche Zahl an Einträgen.
   const text = await readFile(page);
   const before = JSON.parse(text);

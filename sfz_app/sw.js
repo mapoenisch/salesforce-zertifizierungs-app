@@ -2,8 +2,11 @@
 // aktiv, wenn alle Dateien geladen sind. Bricht das Laden ab, läuft die bisherige Fassung weiter.
 const CONTENT_VERSION = "2026-12-23.1"; // wie contentVersion in data/manifest.json
 const BUILD = "lokal"; // Die Veröffentlichung setzt hier ihre Kennung ein (.github/workflows/pages.yml).
-const PREFIX = "sfz-trainer";
-const CACHE = `${PREFIX}-${CONTENT_VERSION}-${BUILD}`;
+// Speicher gelten für die ganze Internetadresse. Der Pfad im Namen trennt mehrere Ausgaben der App.
+const LEGACY_CACHE = "sfz-trainer";
+const SCOPE = new URL("./", self.location.href);
+const PREFIX = `${LEGACY_CACHE} ${SCOPE.pathname} `;
+const CACHE = `${PREFIX}${CONTENT_VERSION}-${BUILD}`;
 // Beim lokalen Start gilt das Netz zuerst, damit geänderte Dateien sofort sichtbar sind.
 const NETWORK_FIRST = BUILD === "lokal";
 const FILES = [
@@ -65,10 +68,22 @@ self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
+/** Aus dem früheren gemeinsamen Speicher verschwinden nur die eigenen Dateien. */
+async function clearLegacyCache() {
+  if (!(await caches.has(LEGACY_CACHE))) return;
+  const cache = await caches.open(LEGACY_CACHE);
+  await Promise.all((await cache.keys()).filter(({ url }) => url.startsWith(SCOPE.href)).map((request) => cache.delete(request)));
+  if (!(await cache.keys()).length) await caches.delete(LEGACY_CACHE);
+}
+
+async function activate() {
+  const outdated = (await caches.keys()).filter((name) => name.startsWith(PREFIX) && name !== CACHE);
+  await Promise.all([...outdated.map((name) => caches.delete(name)), clearLegacyCache()]);
+  await self.clients.claim();
+}
+
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys()
-    .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE).map((name) => caches.delete(name))))
-    .then(() => self.clients.claim()));
+  event.waitUntil(activate());
 });
 
 async function respond(request) {

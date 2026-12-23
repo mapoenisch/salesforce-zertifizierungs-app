@@ -15,22 +15,33 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const { contentVersion } = JSON.parse(fs.readFileSync(path.join(APP_DIR, "data/manifest.json"), "utf8"));
 
 /** `build`: Stempel der Veröffentlichung, `fails(datei)`: "abbruch", ein HTTP-Status oder nichts. */
-const site = { version: "A", build: "a1", fails: () => null };
+const site = { version: "A", build: "a1", fails: () => null, oldWorker: false };
+
+/** Der Service Worker bis Dezember 2026: Netz zuerst, ein gemeinsamer Speicher, Ablage je Datei. */
+const oldWorker = `const CACHE = "sfz-trainer";
+const FILES = ${fs.readFileSync(path.join(APP_DIR, "sw.js"), "utf8").match(/const FILES = (\[[\s\S]+?\]);/)[1]};
+self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (e) => e.respondWith(fetch(e.request).then((response) => {
+  if (response.ok) { const copy = response.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copy))); }
+  return response;
+}).catch(async () => (await (await caches.open(CACHE)).match(e.request, { ignoreSearch: true })) || Response.error())));`;
 
 const server = http.createServer((req, res) => {
-  const file = new URL(req.url, BASE).pathname.slice(1) || "index.html";
+  // Unter /zweit/ liegt dieselbe App noch einmal, wie im Lernportal unter derselben Internetadresse.
+  const file = new URL(req.url, BASE).pathname.replace(/^\/(zweit\/)?/, "") || "index.html";
   const failure = site.fails(file);
   if (failure === "abbruch") return void req.socket.destroy();
   if (failure) return void res.writeHead(failure).end("Fehler");
   const full = path.join(APP_DIR, file);
   if (!full.startsWith(APP_DIR + path.sep) || !fs.existsSync(full)) return void res.writeHead(404).end();
-  let body = fs.readFileSync(full);
+  let body = file === "sw.js" && site.oldWorker ? Buffer.from(oldWorker) : fs.readFileSync(full);
   if (["index.html", "sw.js", "data/manifest.json"].includes(file)) {
     body = body.toString().replace("<html", `<html data-fassung="${site.version}"`)
       .replaceAll(contentVersion, `${contentVersion}${site.version}`)
       .replace('BUILD = "lokal"', `BUILD = "${site.build}"`);
   }
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "max-age=600" }).end(body);
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": site.oldWorker ? "no-store" : "max-age=600" }).end(body);
 });
 await new Promise((resolve) => server.listen(PORT, "127.0.0.1", resolve));
 
@@ -40,11 +51,11 @@ let browser;
 const cacheNames = (page) => page.evaluate(() => caches.keys());
 const release = (page) => page.evaluate(() => document.documentElement.dataset.fassung);
 
-/** Wartet, bis genau eine Fassung gespeichert ist und deren Name auf `build` endet. */
-async function waitForRelease(page, build) {
+/** Wartet, bis für den Pfad genau eine Fassung gespeichert ist und deren Name auf `build` endet. */
+async function waitForRelease(page, build, scope = "/") {
   let names;
   for (let attempt = 0; attempt < 100; attempt += 1) {
-    names = await cacheNames(page);
+    names = (await cacheNames(page)).filter((name) => name.split(" ")[1] === scope);
     if (names.length === 1 && names[0].endsWith(build)) return;
     await page.waitForTimeout(100);
   }
@@ -75,17 +86,55 @@ async function resumesExam(page, label) {
   assert.equal(await page.locator(".exam-question input:checked").count(), 1, `${label}: Antwort ist verloren`);
 }
 
-try {
-  browser = await chromium.launch(process.env.E2E_CHANNEL ? { channel: process.env.E2E_CHANNEL } : {});
-  const page = await (await browser.newContext()).newPage();
+async function open(context, address = BASE + "/") {
+  const page = await context.newPage();
   page.setDefaultTimeout(10000);
   page.on("pageerror", (err) => errors.push(err.message));
-  await page.goto(BASE + "/");
+  await page.goto(address);
   await page.waitForSelector(".tour-bubble");
   await page.keyboard.press("Escape");
   await page.locator(".onboarding-card-recommended .onboarding-choose-btn").click();
   await page.waitForSelector(".active-path-banner");
+  return page;
+}
+
+/** Umstieg vom alten Service Worker, bei dem die erste neue Fassung nur teilweise ankommt. */
+async function migrates() {
+  Object.assign(site, { version: "A", oldWorker: true });
+  const page = await open(await browser.newContext());
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  Object.assign(site, { version: "B", build: "b2", oldWorker: false, fails: (file) => file === "js/views/quiz/setup.js" ? 503 : null });
+  await page.reload();
+  await page.locator("text=lade die Seite neu").waitFor();
+  site.fails = () => null;
+  await page.reload();
+  await page.waitForSelector(".active-path-banner");
+  await waitForRelease(page, "b2");
+  for (let attempt = 0; (await cacheNames(page)).includes("sfz-trainer"); attempt += 1) {
+    assert.ok(attempt < 50, "Alter Speicher bleibt liegen");
+    await page.waitForTimeout(100);
+  }
+  site.fails = () => "abbruch";
+  await page.reload();
+  await page.waitForSelector(".active-path-banner");
+  assert.equal(await release(page), "B");
+  await page.context().close();
+}
+
+try {
+  browser = await chromium.launch(process.env.E2E_CHANNEL ? { channel: process.env.E2E_CHANNEL } : {});
+  await migrates();
+  Object.assign(site, { version: "A", build: "a1", fails: () => null });
+  const context = await browser.newContext();
+  const page = await open(context);
   await waitForRelease(page, "a1");
+
+  // Eine zweite Ausgabe der App unter derselben Internetadresse behält ihren eigenen Speicher.
+  const second = await context.newPage();
+  await second.goto(BASE + "/zweit/");
+  await waitForRelease(second, "a1", "/zweit/");
+  await waitForRelease(second, "a1");
+  await second.close();
 
   await page.goto(BASE + "/#/quiz");
   await page.locator("button:has-text('Foundations starten')").click();

@@ -3,7 +3,7 @@
 import { state, refreshLearningData, domainMap, pathCertifications } from "../../state.js";
 import { EXAM_DRAFT, FULL_EXAM_DRAFT, adoptLegacyFullExam, examDraftKey, readDraft, writeDraft } from "../../sessionDrafts.js";
 import { openExamEnglishModal } from "../examEnglish.js";
-import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
+import { el, clear, shuffle, certLabel, pathLabel, focusContent, confirmDialog, icon } from "../../utils.js";
 import { MINI_EXAM_COUNT, MINI_EXAM_SECONDS, examConfig, fullExamPool, isExamEligible, selectExamEntries } from "../../examSession.js";
 import { allQuizItems, filterPool } from "../../quizPools.js";
 import { startExam } from "./examRun.js";
@@ -223,6 +223,13 @@ export async function render(container, ctx) {
       startExam(runHost, [], showSetup, pauseToSetup, latest, ctx.navigate);
     };
     const discard = async () => {
+      // Läuft der Versuch in einem anderen Tab weiter, zeigt die Auswahl erst den aktuellen Stand.
+      const isCurrent = () => currentDraft()?.revision === saved.revision;
+      if (!isCurrent()) {
+        close();
+        pauseToSetup();
+        return;
+      }
       const answeredCount = saved.answers?.length || 0;
       const confirmed = await confirmDialog(answeredCount > 0
         ? `Diesen unterbrochenen Versuch verwerfen? ${answeredCount} von ${saved.examKeys.length} gespeicherten Antworten gehen dabei verloren.`
@@ -233,7 +240,12 @@ export async function render(container, ctx) {
         signal: ctx.signal
       });
       if (!confirmed || ctx.signal.aborted || !banner.isConnected) return;
-      if (currentDraft() && !writeDraft(draftKey, null)) {
+      if (!isCurrent()) {
+        close();
+        pauseToSetup();
+        return;
+      }
+      if (!writeDraft(draftKey, null)) {
         status.textContent = "Der Prüfungsentwurf konnte nicht gelöscht werden.";
         return;
       }
@@ -286,13 +298,41 @@ export async function render(container, ctx) {
     startFreePractice(runHost, shuffle(filterPool(allQuizItems(), filters)), showSetup);
   });
 
-  examBtn.addEventListener("click", () => {
+  /**
+   * Ein anderer Tab oder Lernpfad kann seit dem Öffnen dieser Seite eine Prüfung gestartet haben.
+   * Sie wird nie stillschweigend ersetzt.
+   */
+  async function mayStart(type) {
+    const draftKey = examDraftKey(type);
+    if (loadExamDraft(draftKey, activePath)) {
+      pauseToSetup();
+      return false;
+    }
+    const other = readDraft(draftKey);
+    if (!other || other.path === activePath || !loadExamDraft(draftKey, other.path)) return true;
+    const { label } = examConfig(other.type, state.content.exams);
+    const confirmed = await confirmDialog(`Im Lernpfad „${pathLabel(other.path)}“ ist noch ein Versuch gespeichert (${label}, ${other.answers?.length || 0} von ${other.examKeys.length} Fragen beantwortet). Startest du hier neu, geht er verloren. Zum Behalten wechselst du in den Einstellungen den Lernpfad.`, {
+      cancelText: "Abbrechen",
+      confirmText: "Verwerfen und neu starten",
+      danger: true,
+      signal: ctx.signal
+    });
+    if (!confirmed || ctx.signal.aborted) return false;
+    const latest = readDraft(draftKey);
+    if (latest?.sessionId === other.sessionId && latest?.revision === other.revision) return true;
+    pauseToSetup();
+    return false;
+  }
+
+  examBtn.addEventListener("click", async () => {
+    if (!(await mayStart("mini"))) return;
     const pool = filterPool(allQuizItems().filter(isExamEligible), defaultFilters);
     setup.hidden = true;
     startExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate);
   });
 
-  function startFullExam(certification) {
+  async function startFullExam(certification) {
+    if (!(await mayStart(certification))) return;
     const { count, unscored } = examConfig(certification, state.content.exams);
     const entries = selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored);
     setup.hidden = true;

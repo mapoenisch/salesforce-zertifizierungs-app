@@ -56,6 +56,7 @@ export async function saveAnswers(answers, submissionId) {
               partial: true,
               answeredSubquestions: result.answeredSubquestions ?? null,
               totalSubquestions: result.totalSubquestions ?? null,
+              languageSlip: Boolean(!result.correct && result.languageSlip),
               contentVersion
             }
           };
@@ -199,10 +200,12 @@ export function summarizeActivity(activity, progressById) {
 
 const byTime = (a, b) => Date.parse(a.ts) - Date.parse(b.ts);
 
-/** Bereits beantwortete Inhalte, deren Lösung danach korrigiert wurde. Eine neue Antwort hebt den Hinweis auf. */
+/** Bereits beantwortete Inhalte, deren Lösung danach korrigiert wurde. Erst eine neue, vollständige Antwort hebt den Hinweis auf. */
 export function changedSinceAnswer(items, activity) {
   const latest = new Map();
-  for (const event of activity.filter(({ correct }) => typeof correct === "boolean").sort(byTime)) latest.set(event.contentId, event);
+  for (const event of activity.filter(({ correct }) => typeof correct === "boolean").sort(byTime)) {
+    if (!event.partial || !latest.has(event.contentId)) latest.set(event.contentId, event);
+  }
   return items.filter(({ content }) => content.keyChangedIn && latest.has(content.id) &&
     isOlderVersion(latest.get(content.id).contentVersion, content.keyChangedIn));
 }
@@ -210,7 +213,8 @@ export function changedSinceAnswer(items, activity) {
 /**
  * Leistung je Prüfungsthema: Es zählt der erste Versuch jeder Aufgabe, denn Wiederholungen derselben
  * Aufgabe messen auch das Gedächtnis. Antworten auf eine später korrigierte Lösung (`keyChanges`:
- * Inhalts-ID → Version) bleiben außen vor.
+ * Inhalts-ID → Version) bleiben außen vor. Einzelne Teilfragen einer Lesepassage zählen nur bei den
+ * Fehlern und unsicheren Treffern, nicht als Versuch der ganzen Aufgabe.
  */
 export function computePerformance(activity, domains, keyChanges = new Map()) {
   const byDomain = new Map();
@@ -226,7 +230,9 @@ export function computePerformance(activity, domains, keyChanges = new Map()) {
       });
     }
     const domain = byDomain.get(id);
-    if (seen.has(contentId)) {
+    if (event.partial) {
+      // Die Aufgabe als Ganzes ist damit noch nicht beantwortet.
+    } else if (seen.has(contentId)) {
       domain.lastReview = event.ts;
     } else {
       seen.add(contentId);

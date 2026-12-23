@@ -77,6 +77,22 @@ test("Hinweis auf geänderte Lösungen, bis die Aufgabe neu beantwortet ist", ()
   assert.deepEqual(ids([...old, event("a", "2026-12-24T10:00:00Z", true, { contentVersion: "2026-12-23.1" })]), []);
 });
 
+test("eine einzelne Teilfrage zählt nicht als erster Versuch der ganzen Lesepassage", () => {
+  const part = (ts, correct, extra) => event("r", ts, correct, { partial: true, ...extra });
+  const [domain] = computePerformance([
+    part("2026-12-01T10:00:00Z", true), event("r", "2026-12-02T10:00:00Z", false, { confidence: 3 }),
+    part("2026-12-03T10:00:00Z", false, { languageSlip: true })
+  ], new Map());
+  assert.deepEqual([domain.tasks, domain.firstCorrect, domain.lastReview], [1, 0, null]);
+  assert.deepEqual(domain.errors, { confident: 0, language: 1, other: 1 });
+});
+
+test("eine Teilantwort hebt den Hinweis auf eine geänderte Lösung nicht auf", () => {
+  const items = [{ contentType: "readingPassage", content: { id: "r", keyChangedIn: "2026-12-23.1" } }];
+  const activity = [event("r", "2026-12-01T10:00:00Z", true), event("r", "2026-12-24T10:00:00Z", true, { partial: true, contentVersion: "2026-12-23.1" })];
+  assert.equal(changedSinceAnswer(items, activity).length, 1);
+});
+
 test("Zeitbedarf rechnet Lernplan und Praxisaufgaben je Lernpfad", () => {
   const plan = [
     { certification: "foundations", newVocabTarget: 10, reviewsTarget: 5, readingExercisesTarget: 2 },

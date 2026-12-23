@@ -75,6 +75,40 @@ test("eine leere vorhandene Datei braucht keine Kopie", async () => {
   assert.equal((await writeToFolder(target, backup(activity(1)))).keptAs, null);
 });
 
+test("Vormerkungen und Praxis-Häkchen ohne Antworten gehen nicht verloren", async () => {
+  const other = { ...backup([]), backupSource: "anderes-geraet" };
+  const empty = { ...backup([]), learningProgress: [], practiceTaskState: [], backupSource: "dieses-geraet" };
+  for (const part of ["learningProgress", "practiceTaskState"]) {
+    const target = folder({ "salesforce-lernstand.json": JSON.stringify({ ...empty, [part]: other[part], backupSource: "anderes-geraet" }) });
+    const { keptAs } = await writeToFolder(target, empty);
+    assert.equal(read(target, keptAs)[part].length, 1, part);
+  }
+});
+
+test("zwei Antworten mit gleichem Zeitpunkt zählen einzeln", async () => {
+  const [first] = activity(1);
+  const both = backup([first, { ...first, id: 2, contentId: "q2" }]);
+  const target = folder({ "salesforce-lernstand.json": JSON.stringify(both) });
+  assert.ok((await writeToFolder(target, backup([first]))).keptAs);
+});
+
+test("in der eigenen Sicherung entfernte Vormerkungen brauchen keine Kopie", async () => {
+  const own = { ...backup(activity(2)), backupSource: "dieses-geraet" };
+  const target = folder({ "salesforce-lernstand.json": JSON.stringify(own) });
+  const next = { ...own, learningProgress: [], practiceTaskState: [] };
+  assert.equal((await writeToFolder(target, next)).keptAs, null);
+});
+
+test("zwei aufgehobene Stände mit gleichem Zeitpunkt überschreiben sich nicht", async () => {
+  const other = (count) => JSON.stringify({ ...backup(activity(count, "2026-11-01")), exportedAt: "2026-11-01T12:30:00.000Z" });
+  const target = folder({ "salesforce-lernstand.json": other(4) });
+  const first = await writeToFolder(target, backup(activity(1)));
+  target.store.set("salesforce-lernstand.json", other(3));
+  const second = await writeToFolder(target, backup(activity(1)));
+  assert.equal(read(target, first.keptAs).activityLog.length, 4);
+  assert.equal(read(target, second.keptAs).activityLog.length, 3);
+});
+
 test("scheitert das Schreiben, bleibt die letzte Sicherung stehen", async () => {
   const target = folder();
   await writeToFolder(target, backup(activity(2)));

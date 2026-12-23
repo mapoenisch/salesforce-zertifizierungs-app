@@ -4,7 +4,7 @@ import { readLearningData, replaceLearningData } from "./db.js";
 import { belongsToTrainer, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
-import { clearSessionDrafts } from "./sessionDrafts.js";
+import { clearSessionDrafts, newSessionId } from "./sessionDrafts.js";
 import { markExported } from "./backupReminder.js";
 import {
   clearPracticeTaskState,
@@ -14,14 +14,16 @@ import {
 
 const EXPORT_VERSION = 1;
 const TRAINER = "salesforce";
+const SOURCE_KEY = "sfz-backup-source";
 const LEGACY_CERTIFICATIONS = ["hubspot-sales-software", "hubspot-inbound-sales", "hubspot-frictionless-sales"];
 
 /** Inhalt einer Sicherung. Entwürfe laufender Prüfungen und Einheiten gehören nicht dazu. */
-export function buildBackup({ progress, activity, settings, practiceTaskIds }) {
+export function buildBackup({ progress, activity, settings, practiceTaskIds, backupSource }) {
   return {
     exportVersion: EXPORT_VERSION,
     trainer: TRAINER,
     exportedAt: new Date().toISOString(),
+    backupSource,
     settings,
     practiceTaskState: [...practiceTaskIds],
     learningProgress: progress,
@@ -29,9 +31,28 @@ export function buildBackup({ progress, activity, settings, practiceTaskIds }) {
   };
 }
 
+/** Zufällige Kennung dieses Lernstands. Sie wechselt, wenn der Lernstand gelöscht oder ersetzt wird. */
+function backupSource() {
+  try {
+    const source = localStorage.getItem(SOURCE_KEY) || newSessionId();
+    localStorage.setItem(SOURCE_KEY, source);
+    return source;
+  } catch {
+    return undefined;
+  }
+}
+
+function forgetBackupSource() {
+  try {
+    localStorage.removeItem(SOURCE_KEY);
+  } catch {
+    // Ohne localStorage gibt es keine Kennung.
+  }
+}
+
 export async function createBackup() {
   const [progress, activity] = await readLearningData();
-  return buildBackup({ progress, activity, settings: state.settings, practiceTaskIds: readDonePracticeTaskIds() });
+  return buildBackup({ progress, activity, settings: state.settings, practiceTaskIds: readDonePracticeTaskIds(), backupSource: backupSource() });
 }
 
 export async function createBackupFile() {
@@ -200,6 +221,7 @@ export async function restoreBackup({ progress, activity, settings, settingsOnly
     const afterCommit = await replaceLearningData(progress, activity, () => {
       const cleared = clearSessionDrafts();
       importPracticeTaskState(practiceTaskState);
+      forgetBackupSource();
       return { draftsCleared: cleared };
     });
     draftsCleared = afterCommit.draftsCleared;
@@ -215,6 +237,7 @@ export async function resetAllProgress() {
   const afterCommit = await replaceLearningData([], [], () => {
     const cleared = clearSessionDrafts();
     clearPracticeTaskState();
+    forgetBackupSource();
     return { draftsCleared: cleared };
   });
   await refreshLearningData();
