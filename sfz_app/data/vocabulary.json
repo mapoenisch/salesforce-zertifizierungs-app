@@ -25,6 +25,37 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-002",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Organization-Wide Default",
+    "clozeSentence": "The ____ setting defines the baseline, most restrictive level of record access before any sharing rules are applied.",
+    "options": [
+      "Organization-Wide Default",
+      "Role Hierarchy",
+      "Permission Set",
+      "Public Group"
+    ],
+    "correctOption": "Organization-Wide Default",
+    "germanExplanation": "Legt die restriktivste Grundeinstellung für Datensatzsichtbarkeit fest, bevor Sharing Rules oder Role Hierarchy sie erweitern.",
+    "salesforceContext": "Typischerweise 'Private' oder 'Public Read Only' für sensible Objekte. Sharing Rules und Role Hierarchy können den Grundzugriff nur erweitern; auf unterstützten Objekten (z. B. Custom Objects, Contracts, Tasks, Events, Quotes) können Restriction Rules das Ergebnis nachträglich wieder einschränken.",
+    "memoryHook": "OWD = die engste Ausgangstür beim Sharing (Restriction Rules können unterstützte Objekte danach noch filtern).",
+    "confusableTerms": [
+      "Sharing Rule",
+      "Role Hierarchy"
+    ],
+    "source": "Salesforce Help: Restriction Rules (platform.security_restriction_rule.htm) & Control Who Sees What (platform.security_data_access.htm)",
+    "topicKey": "organization-wide-defaults",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-003",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -73,6 +104,37 @@
       "Assignment Rule"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-005",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Lookup Relationship",
+    "clozeSentence": "A ____ loosely connects two objects; deletion behavior is configurable, and an optional lookup can clear the field if the parent is deleted.",
+    "options": [
+      "Lookup Relationship",
+      "Master-Detail Relationship",
+      "Junction Object",
+      "Record Type"
+    ],
+    "correctOption": "Lookup Relationship",
+    "germanExplanation": "Verknüpft zwei Objekte locker: Das Löschverhalten ist konfigurierbar – bei einem optionalen Lookup bleibt der Kind-Datensatz erhalten (z. B. mit geleertem Feld), wenn der Eltern-Datensatz gelöscht wird.",
+    "salesforceContext": "Im Gegensatz zu Master-Detail werden Freigaben nicht automatisch vererbt, und das Löschverhalten lässt sich konfigurieren (Feld leeren, Löschen verhindern oder nur bei Custom Objects kaskadierend löschen).",
+    "memoryHook": "Lookup = lose Verbindung, jeder überlebt für sich.",
+    "confusableTerms": [
+      "Master-Detail Relationship",
+      "Junction Object"
+    ],
+    "source": "Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
+    "topicKey": "lookup-relationship",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-006",
@@ -259,6 +321,36 @@
       "Approval Process"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-013",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Data Loader",
+    "clozeSentence": "For loading more than 50,000 records at once, or standard objects like Opportunities, an administrator should use ____ rather than the Data Import Wizard.",
+    "options": [
+      "Data Loader",
+      "Import Wizard",
+      "Report Export",
+      "Duplicate Rule"
+    ],
+    "correctOption": "Data Loader",
+    "germanExplanation": "Werkzeug für große, wiederkehrende Datenoperationen (Import, Update, Export, Löschung) über die Benutzeroberfläche hinaus.",
+    "salesforceContext": "Der Data Import Wizard importiert bis einschließlich 50.000 Datensätze (Accounts, Contacts, Leads, Solutions, Campaign Members, Person Accounts, Custom Objects); für mehr Datensätze oder weitere Standardobjekte nutzt du Data Loader.",
+    "memoryHook": "Data Loader = das schwere Geschütz für große Datenmengen.",
+    "confusableTerms": [
+      "Import Wizard"
+    ],
+    "source": "Salesforce Help: Data Import Wizard (xcloud.data_import_wizard.htm)",
+    "topicKey": "data-loader-vs-import-wizard",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-014",
@@ -1120,6 +1212,40 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
   },
   {
+    "id": "vocab-adm-028",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Agentforce Builder (formerly Agent Builder)",
+    "clozeSentence": "____ is the authoring tool used to build, customize, and test an AI agent's subagents (formerly topics), actions, channels, and conversation behavior with preview.",
+    "options": [
+      "Agentforce Builder (formerly Agent Builder)",
+      "Agentforce",
+      "Flow Builder",
+      "Lightning App Builder"
+    ],
+    "correctOption": "Agentforce Builder (formerly Agent Builder)",
+    "germanExplanation": "Werkzeug zum Erstellen, Anpassen und Testen eines KI-Agenten samt Subagents (früher Topics), Actions, Kanälen und Konversationsvorschau.",
+    "salesforceContext": "Im Agentforce Builder (früher Agent Builder) baust und testest du die Bausteine des Agenten; wiederverwendbare Prompt-Vorlagen selbst erstellst du hingegen im Prompt Builder.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = die Werkstatt, in der ein Agentforce-Agent zusammengebaut wird.",
+    "confusableTerms": [
+      "Agentforce",
+      "Flow Builder"
+    ],
+    "confusableNotes": {
+      "Flow Builder": "Werkzeug zum Erstellen automatisierter Abläufe (Flows), nicht von KI-Agenten."
+    },
+    "source": "Salesforce Help: Explore Agentforce Builder (ai.agent_builder_tour.htm)",
+    "topicKey": "agentforce-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_builder_tour.htm&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, Developer Editions (with Agentforce licenses)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-029",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -1219,6 +1345,66 @@
       "Process Builder"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-033",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Outlook Integration",
+    "clozeSentence": "____ lets users view Salesforce records like Contacts and Opportunities inside Outlook and log emails and calendar events directly to them.",
+    "options": [
+      "Outlook Integration",
+      "Chatter Group",
+      "Managed Package",
+      "AgentExchange (formerly AppExchange)"
+    ],
+    "correctOption": "Outlook Integration",
+    "germanExplanation": "Ermöglicht es Nutzern, Salesforce-Datensätze wie Contacts und Opportunities direkt in Outlook anzuzeigen sowie E-Mails und Kalendertermine zu ihnen zu protokollieren.",
+    "salesforceContext": "Zeigt Kontakte, Leads, Opportunities und Cases im Postfach an und protokolliert E-Mails und Termine mit einem Klick am passenden Salesforce-Datensatz.",
+    "memoryHook": "Outlook Integration = Salesforce-Daten direkt im E-Mail-Postfach sichtbar machen.",
+    "confusableTerms": [
+      "Chatter Group"
+    ],
+    "source": "Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
+    "topicKey": "outlook-integration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
+      "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-034",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Prompt Builder",
+    "clozeSentence": "____ is the tool administrators use to build, ground with CRM merge fields, and test reusable prompt templates.",
+    "options": [
+      "Prompt Builder",
+      "Agentforce Builder (formerly Agent Builder)",
+      "Flow Builder",
+      "Lightning App Builder"
+    ],
+    "correctOption": "Prompt Builder",
+    "germanExplanation": "Werkzeug, mit dem Administratoren wiederverwendbare Prompt-Vorlagen (Prompt Templates) erstellen, mit echten CRM-Daten (Grounding) verbinden und testen.",
+    "salesforceContext": "Ergänzt den Agentforce Builder (früher Agent Builder): Agentforce Builder konfiguriert den Agenten (Subagents, früher Topics, sowie Actions); Prompt Builder gestaltet und verwaltet wiederverwendbare Prompt Templates.",
+    "memoryHook": "Agentforce Builder (früher Agent Builder) = Agenten & Actions; Prompt Builder = wiederverwendbare Prompt-Vorlagen.",
+    "confusableTerms": [
+      "Agentforce Builder (formerly Agent Builder)"
+    ],
+    "source": "Salesforce Help: Prompt Builder Key Concepts (ai.prompt_builder_key_concepts.htm)",
+    "topicKey": "prompt-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.prompt_builder_key_concepts.htm&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited Editions (with Einstein/Agentforce add-ons)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-035",
@@ -1398,6 +1584,37 @@
       "Flow"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-042",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Autolaunched Flow",
+    "clozeSentence": "An ____ (No Trigger) runs without screens and is launched by Apex, another flow (as a subflow), or the REST API rather than automatically on a record change.",
+    "options": [
+      "Autolaunched Flow",
+      "Screen Flow",
+      "Record-Triggered Flow",
+      "Scheduled Flow"
+    ],
+    "correctOption": "Autolaunched Flow",
+    "germanExplanation": "Ein Autolaunched Flow (No Trigger) läuft ohne Bildschirme und wird gezielt per Apex, als Subflow aus einem anderen Flow oder über die REST-API gestartet – nicht automatisch durch eine Datensatzänderung.",
+    "salesforceContext": "Präzise Bezeichnung: ‚Autolaunched Flow (No Trigger)‘. Eine normale Flow-Quick-Action startet dagegen typischerweise einen Screen Flow mit Benutzerinteraktion.",
+    "memoryHook": "Autolaunched = kein Bildschirm, aber auch kein automatischer Auslöser bei Datensatzänderung.",
+    "confusableTerms": [
+      "Screen Flow",
+      "Record-Triggered Flow"
+    ],
+    "source": "Salesforce Admin Blog: What Is an Autolaunched Flow? (admin.salesforce.com)",
+    "topicKey": "autolaunched-flow",
+    "evidence": {
+      "url": "https://admin.salesforce.com/blog/2023/what-is-an-autolaunched-flow",
+      "edition": "Salesforce Platform (Flow Builder)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-043",
@@ -1773,6 +1990,37 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-052",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Field-Level Security",
+    "clozeSentence": "____ is its own access layer controlling visibility and editability of a specific field, though effective access still requires permission on the object.",
+    "options": [
+      "Field-Level Security",
+      "Object Permissions",
+      "Page Layout",
+      "Validation Rule"
+    ],
+    "correctOption": "Field-Level Security",
+    "germanExplanation": "Eigene Sicherheitsebene für Sichtbarkeit und Bearbeitbarkeit einzelner Felder; ein effektiver Feldzugriff setzt jedoch immer auch passende Objektberechtigungen voraus.",
+    "salesforceContext": "Wird über Profile oder Permission Sets vergeben. Selbst bei sichtbarem Feld im Page Layout sperrt FLS den Zugriff – und ohne Objekt-Lese-/Schreibrecht greift das Feldrecht ebenfalls nicht.",
+    "memoryHook": "Field-Level Security = die feinste Sicherheitsebene, pro einzelnem Feld.",
+    "confusableTerms": [
+      "Object Permissions",
+      "Page Layout"
+    ],
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
+    "topicKey": "field-level-security",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Security & Sharing",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-053",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -1821,6 +2069,40 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-055",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Login IP Ranges",
+    "clozeSentence": "____ restrict a profile so users can only log in from listed IP addresses and are denied from any other address.",
+    "options": [
+      "Login IP Ranges",
+      "Login Hours",
+      "Trusted IP Range",
+      "Session Settings"
+    ],
+    "correctOption": "Login IP Ranges",
+    "germanExplanation": "Beschränken ein Profil auf bestimmte IP-Adressbereiche: Logins von außerhalb dieser Adressen werden vollständig verweigert.",
+    "salesforceContext": "Anders als org-weite Trusted IP Ranges unter Network Access (die dort nur die Identitätsprüfung/Security-Token-Abfrage überspringen, ohne fremde IPs zu sperren) blockieren Profil-Login-IP-Ranges jede Anmeldung von außerhalb.",
+    "memoryHook": "Login IP Ranges = von wo aus darf ich rein.",
+    "confusableTerms": [
+      "Login Hours",
+      "Trusted IP Range"
+    ],
+    "confusableNotes": {
+      "Trusted IP Range": "Org-weit unter Network Access: Aus diesen IP-Bereichen entfällt der Verifizierungscode bzw. Security Token; andere IPs bleiben nach Verifizierung erlaubt."
+    },
+    "source": "Salesforce Help: Salesforce Network Access and Profile-Based IP Restrictions (000386441)",
+    "topicKey": "ip-ranges-and-mfa",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000386441&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-056",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -1843,6 +2125,36 @@
       "Multi-Factor Authentication"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-057",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Delegated Administration",
+    "clozeSentence": "____ lets non-admin users manage assigned users (such as resetting passwords or unlocking user accounts) and administer specified custom objects without full System Administrator access.",
+    "options": [
+      "Delegated Administration",
+      "Permission Set Group",
+      "Role Hierarchy",
+      "Public Group"
+    ],
+    "correctOption": "Delegated Administration",
+    "germanExplanation": "Ermöglicht es delegierten Nicht-Admins, zugewiesene Benutzer zu verwalten (z. B. Passwörter zurücksetzen, gesperrte Benutzerkonten entsperren) und ausgewählte Custom Objects zu administrieren – ohne volle Systemadministrator-Rechte.",
+    "salesforceContext": "Entsperrt werden Benutzerkonten (mit der Berechtigung ‚Reset User Passwords and Unlock Users‘, nicht jedoch bei Salesforce-Platform-Lizenzen), während für delegierte Custom Objects Aufgaben wie Felder/Layouts verwaltet werden.",
+    "memoryHook": "Delegated Administration = Admin-Rechte gezielt abgeben, ohne alles freizugeben.",
+    "confusableTerms": [
+      "Permission Set Group"
+    ],
+    "source": "Salesforce Help: Set up a Delegated Administrator (000385384)",
+    "topicKey": "delegated-administration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385384&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Delegated Administration",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-058",
@@ -1891,6 +2203,36 @@
       "Setup Audit Trail"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-060",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "hard",
+    "term": "Named Credential",
+    "clozeSentence": "A ____ defines the callout endpoint URL and links to an External Credential for authentication so Salesforce can call external systems securely.",
+    "options": [
+      "Named Credential",
+      "Connected App",
+      "Single Sign-On",
+      "Trusted IP Range"
+    ],
+    "correctOption": "Named Credential",
+    "germanExplanation": "Definiert die Endpunkt-URL für Callouts und verknüpft im modernen Modell ein External Credential für die Authentifizierung, sodass Zugangsdaten nicht hartcodiert werden müssen.",
+    "salesforceContext": "Im aktuellen Architekturmodell kapselt das verknüpfte External Credential Protokoll (z. B. OAuth) und Principals, während das Named Credential den sicheren Endpunkt bereitstellt.",
+    "memoryHook": "Named Credential = der sichere Schlüsselbund für externe Systeme.",
+    "confusableTerms": [
+      "Connected App"
+    ],
+    "source": "Salesforce Developers: Named Credentials Glossary (nc-glossary.html)",
+    "topicKey": "named-credentials",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/named-credentials/references/named-credentials-reference/nc-glossary.html",
+      "edition": "Salesforce Platform (Named Credentials & External Credentials)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-061",
@@ -2258,6 +2600,66 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-076",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Path",
+    "clozeSentence": "A ____ visually guides users through picklist steps of a record, such as Case Status stages, with key fields and guidance at each step.",
+    "options": [
+      "Path",
+      "Kanban View",
+      "Compact Layout",
+      "Record Type"
+    ],
+    "correctOption": "Path",
+    "germanExplanation": "Führt Nutzer visuell durch die Auswahllisten-Schritte eines Datensatzes, z. B. Case Status, inklusive Schlüsselfeldern und Hinweisen je Schritt.",
+    "salesforceContext": "Path funktioniert nicht nur bei Opportunities (Sales Path), sondern u. a. auch bei Cases, Leads, Accounts und Custom Objects – konfigurierbar je Objekt, Picklist und Record Type.",
+    "memoryHook": "Path = der Fortschrittsbalken mit Tipps oben auf der Detailseite.",
+    "confusableTerms": [
+      "Kanban View"
+    ],
+    "source": "Salesforce Help: Guide Users with Path (sales.path_overview.htm)",
+    "topicKey": "path-guidance",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-077",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Quick Action",
+    "clozeSentence": "An object-specific ____ lets a user create a related child record or log an activity directly on an open record page, automatically linking it to that parent record.",
+    "options": [
+      "Quick Action",
+      "Global Action",
+      "Custom Tab",
+      "Path"
+    ],
+    "correctOption": "Quick Action",
+    "germanExplanation": "Eine objektbezogene Quick Action erlaubt es direkt auf einer geöffneten Datensatzseite, einen verknüpften Unterdatensatz anzulegen oder eine Aktivität zu protokollieren, wobei die Beziehung zum Elterndatensatz automatisch gesetzt wird.",
+    "salesforceContext": "Im Gegensatz zu einer Global Action ist eine objektbezogene Quick Action an ein bestimmtes Objekt gebunden und verknüpft neu angelegte Datensätze automatisch mit dem aktuellen Elterndatensatz.",
+    "memoryHook": "Quick Action = die schnelle Ein-Klick-Aktion direkt auf der Seite.",
+    "confusableTerms": [
+      "Global Action"
+    ],
+    "source": "Salesforce Help: Object-Specific Actions (platform.actions_overview_object_specific.htm)",
+    "topicKey": "object-specific-quick-actions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.actions_overview_object_specific.htm&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-078",
     "certification": "administrator",
     "examDomainId": "adm-object-manager",
@@ -2304,6 +2706,36 @@
       "Page Layout"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-080",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "App Manager",
+    "clozeSentence": "The ____ in Setup lists Lightning apps and External Client Apps (or existing Connected Apps) so an administrator can create or configure them.",
+    "options": [
+      "App Manager",
+      "Object Manager",
+      "App Launcher",
+      "Lightning App Builder"
+    ],
+    "correctOption": "App Manager",
+    "germanExplanation": "Listet in Setup Lightning Apps sowie External Client Apps (und bestehende Connected Apps) auf und erlaubt Administratoren deren Einrichtung und Bearbeitung.",
+    "salesforceContext": "Unterscheide vom App Launcher für Endnutzer. Seit Spring ’26 ist das Neuanlegen von Connected Apps standardmäßig deaktiviert bzw. abgelöst – für neue Integrationen nutzt man External Client Apps (ECAs).",
+    "memoryHook": "App Manager = die Verwaltung der Apps, App Launcher = das Wechseln zwischen ihnen.",
+    "confusableTerms": [
+      "App Launcher"
+    ],
+    "source": "Salesforce Help: New Connected Apps Can No Longer Be Created in Spring '26 (005228017)",
+    "topicKey": "app-manager-and-ecas",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+      "edition": "Lightning Experience; Spring '26 (External Client Apps & App Manager)",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-081",
@@ -2403,6 +2835,36 @@
       "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
     },
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-085",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Sales Path",
+    "clozeSentence": "A ____ guides sales reps through opportunity stages with tips and key fields shown at each step.",
+    "options": [
+      "Sales Path",
+      "Lead Process",
+      "Kanban View",
+      "Sales Process"
+    ],
+    "correctOption": "Sales Path",
+    "germanExplanation": "Führt Vertriebsmitarbeiter mit Tipps und wichtigen Feldern durch die Opportunity-Stages.",
+    "salesforceContext": "Konkrete, für Opportunities konfigurierte Ausprägung des allgemeinen Path-Features.",
+    "memoryHook": "Sales Path = Path speziell für Opportunities.",
+    "confusableTerms": [
+      "Path"
+    ],
+    "source": "Salesforce Help: Guide Users with Path (sales.path_overview.htm)",
+    "topicKey": "path-guidance",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-086",
@@ -2553,6 +3015,36 @@
       "Lead Source"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-092",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Big Deal Alert",
+    "clozeSentence": "A ____ automatically sends a plain-text email alert to specified recipients when an opportunity reaches configured amount and probability thresholds.",
+    "options": [
+      "Big Deal Alert",
+      "Approval Process",
+      "Escalation Rule",
+      "Forecasting"
+    ],
+    "correctOption": "Big Deal Alert",
+    "germanExplanation": "Sendet automatisch eine reine Text-E-Mail an hinterlegte Empfänger, sobald eine Opportunity festgelegte Schwellenwerte bei Betrag und Wahrscheinlichkeit erreicht.",
+    "salesforceContext": "Big Deal Alerts versenden E-Mails (keine Chatter-Posts) und greifen beim Erreichen von Betrag + Wahrscheinlichkeit – auch bevor die Opportunity zwingend Closed Won ist.",
+    "memoryHook": "Big Deal Alert = automatische E-Mail bei Betrags- und Wahrscheinlichkeitsschwelle.",
+    "confusableTerms": [
+      "Approval Process"
+    ],
+    "source": "Salesforce Help: Set Up Big Deal Alerts for Opportunities (sales.activating_big_deal_alerts.htm)",
+    "topicKey": "big-deal-alerts",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-093",
@@ -2844,6 +3336,66 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-105",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Lightning Sync",
+    "clozeSentence": "____ is a legacy sync service (unavailable to new Salesforce customers since Winter '21) that synchronizes contacts and events between Salesforce and Microsoft or Google accounts.",
+    "options": [
+      "Lightning Sync",
+      "Salesforce Inbox",
+      "Outlook Integration",
+      "Shared Activities"
+    ],
+    "correctOption": "Lightning Sync",
+    "germanExplanation": "Historischer Synchronisationsdienst (für Neukunden seit Winter ’21 nicht mehr verfügbar), der Contacts und Events zwischen Salesforce und Microsoft- oder Google-Konten abgleicht.",
+    "salesforceContext": "Für Bestandskunden vor Winter ’21 weiter aktiv, aber ohne neue Funktionen; Neukunden nutzen stattdessen Einstein Activity Capture.",
+    "memoryHook": "Lightning Sync = Vorgänger-Sync (seit Winter ’21 für Neukunden durch Einstein Activity Capture ersetzt).",
+    "confusableTerms": [
+      "Outlook Integration"
+    ],
+    "source": "Salesforce Help: Lightning Sync Retirement (000380330)",
+    "topicKey": "einstein-activity-capture",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000380330&language=en_US&type=1",
+      "edition": "Salesforce Classic & Lightning Experience (Legacy for pre-Winter '21 orgs; Einstein Activity Capture for new orgs)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-106",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Salesforce Inbox",
+    "clozeSentence": "____ extends the Outlook or Gmail integration with productivity add-on features such as email open tracking, Send Later scheduling, and calendar sync.",
+    "options": [
+      "Salesforce Inbox",
+      "Lightning Sync",
+      "Outlook Integration",
+      "Email Template"
+    ],
+    "correctOption": "Salesforce Inbox",
+    "germanExplanation": "Erweitert die Outlook- oder Gmail-Integration um Zusatzfunktionen wie E-Mail-Öffnungstracking, zeitversetztes Senden (Send Later) und Kalendersynchronisation.",
+    "salesforceContext": "Während schon die Basis-Outlook-Integration CRM-Daten anzeigt und E-Mails protokolliert, erfordert ____ eine Inbox-Lizenz und die Berechtigung ‚Use Inbox‘ für Send Later, Tracking und Kalender-Sync.",
+    "memoryHook": "Salesforce Inbox = Salesforce direkt im E-Mail-Postfach.",
+    "confusableTerms": [
+      "Lightning Sync"
+    ],
+    "source": "Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
+    "topicKey": "salesforce-inbox",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited (with Inbox license)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-107",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -3063,6 +3615,36 @@
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
   {
+    "id": "vocab-adm-116",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Joined Report",
+    "clozeSentence": "A ____ combines data from multiple report types that share a common object (such as Account) into separate blocks on a single report.",
+    "options": [
+      "Joined Report",
+      "Matrix Report",
+      "Custom Report Type",
+      "Dashboard Component"
+    ],
+    "correctOption": "Joined Report",
+    "germanExplanation": "Kombiniert Daten aus mehreren Berichtstypen, die ein gemeinsames Objekt (wie Account) teilen, als separate Blöcke in einem einzigen Bericht.",
+    "salesforceContext": "Typisches Beispiel: Opportunities und Cases über das gemeinsame Objekt Account nebeneinander darstellen (völlig unverbundene Berichtstypen gehen nicht).",
+    "memoryHook": "Joined Report = mehrere Report-Blöcke nebeneinander in einem Report.",
+    "confusableTerms": [
+      "Matrix Report"
+    ],
+    "source": "Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
+    "topicKey": "joined-reports",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "vocab-adm-117",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -3109,6 +3691,66 @@
       "Filter Logic"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-119",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Report Subscription",
+    "clozeSentence": "In Lightning Experience, a ____ (Subscribe) emails refreshed report results—optionally with .xlsx/.csv attachments or threshold conditions—on a schedule.",
+    "options": [
+      "Report Subscription",
+      "Scheduled Report",
+      "Dashboard Refresh",
+      "Report Export"
+    ],
+    "correctOption": "Report Subscription",
+    "germanExplanation": "In Lightning Experience sendet ein Berichtsabonnement (Subscribe) aktualisierte Berichtsergebnisse nach Zeitplan per E-Mail – optional mit .xlsx-/.csv-Anhang oder Schwellenwertbedingungen.",
+    "salesforceContext": "Während Salesforce Classic geplante Berichte über ‚Schedule Future Runs‘ versendet, bietet Lightning Experience dafür ‚Subscribe‘ mit optionalen Dateianhängen und Versandbedingungen.",
+    "memoryHook": "Report Subscription = der Report kommt automatisch per E-Mail zu mir.",
+    "confusableTerms": [
+      "Scheduled Report"
+    ],
+    "source": "Salesforce Help: Subscribe to Reports in Lightning Experience (analytics.reports_subscribe_lex.htm)",
+    "topicKey": "report-subscriptions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Platform, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "vocab-adm-120",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Scheduled Report",
+    "clozeSentence": "In Salesforce Classic, a ____ runs a report on a daily, weekly, or monthly schedule and can email the HTML results to specified users.",
+    "options": [
+      "Scheduled Report",
+      "Report Subscription",
+      "Dashboard Refresh",
+      "Dynamic Dashboard"
+    ],
+    "correctOption": "Scheduled Report",
+    "germanExplanation": "Führt in Salesforce Classic einen Bericht täglich, wöchentlich oder monatlich zum gewählten Termin aus und kann die HTML-Ergebnisse per E-Mail an Nutzer senden.",
+    "salesforceContext": "Ein Scheduled Report läuft zum geplanten Zeitpunkt (garantiert also keine laufende Echtzeit-Aktualität dazwischen) und unterstützt ebenfalls E-Mail-Versand; in Lightning Experience nutzt man ‚Subscribe‘ (Report Subscription).",
+    "memoryHook": "Scheduled Report = Classic-Berichtsplan (kann zum Termin laufen und per E-Mail senden).",
+    "confusableTerms": [
+      "Report Subscription"
+    ],
+    "source": "Salesforce Help: Schedule a Report for Refresh (analytics.reports_schedule.htm)",
+    "topicKey": "scheduled-reports",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_schedule.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-121",
@@ -3411,7 +4053,7 @@
       "Screen Flow",
       "Autolaunched Flow",
       "Record-Triggered Flow",
-      "Scheduled-Triggered Flow"
+      "Schedule-Triggered Flow"
     ],
     "correctOption": "Screen Flow",
     "germanExplanation": "Sammelt über eine oder mehrere Bildschirmseiten Eingaben von einem Nutzer, bevor ein automatisierter Prozess abgeschlossen wird.",
@@ -3434,7 +4076,7 @@
     "options": [
       "Record-Triggered Flow",
       "Screen Flow",
-      "Scheduled-Triggered Flow",
+      "Schedule-Triggered Flow",
       "Subflow"
     ],
     "correctOption": "Record-Triggered Flow",
@@ -3442,9 +4084,40 @@
     "salesforceContext": "Kann 'before save' (schneller, gleicher Datensatz) oder 'after save' (kann auch andere Datensätze ändern) konfiguriert werden.",
     "memoryHook": "Record-Triggered Flow = reagiert automatisch auf Datensatzänderungen.",
     "confusableTerms": [
-      "Scheduled-Triggered Flow"
+      "Schedule-Triggered Flow"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-135",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "vocabulary-in-context",
+    "difficulty": "medium",
+    "term": "Schedule-Triggered Flow",
+    "clozeSentence": "A ____ runs automatically at a specific date and time, or on a recurring schedule, independent of any record change.",
+    "options": [
+      "Schedule-Triggered Flow",
+      "Record-Triggered Flow",
+      "Screen Flow",
+      "Autolaunched Flow"
+    ],
+    "correctOption": "Schedule-Triggered Flow",
+    "germanExplanation": "Läuft automatisch zu einem festen Zeitpunkt oder wiederkehrend, unabhängig von einer Datensatzänderung.",
+    "salesforceContext": "Typischer Anwendungsfall: täglich prüfen, ob Verträge in den nächsten 30 Tagen auslaufen.",
+    "memoryHook": "Schedule-Triggered Flow = startet nach der Uhr, nicht durch Datensatzänderung.",
+    "confusableTerms": [
+      "Record-Triggered Flow"
+    ],
+    "source": "Salesforce Help: Schedule-Triggered Flows (platform.flow_concepts_trigger_schedule.htm)",
+    "topicKey": "schedule-triggered-flow",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Flow Builder",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-136",
@@ -3746,7 +4419,7 @@
     "options": [
       "Paused Flow Interview",
       "Fault Path",
-      "Scheduled-Triggered Flow",
+      "Schedule-Triggered Flow",
       "Subflow"
     ],
     "correctOption": "Paused Flow Interview",
@@ -3754,7 +4427,7 @@
     "salesforceContext": "Nutzer mit passenden Rechten können pausierte Flow-Läufe in Setup einsehen und bei Bedarf abbrechen.",
     "memoryHook": "Paused Flow Interview = der Flow wartet gerade, läuft aber später weiter.",
     "confusableTerms": [
-      "Scheduled-Triggered Flow"
+      "Schedule-Triggered Flow"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
   },
@@ -3877,6 +4550,36 @@
       "Agentforce Builder (formerly Agent Builder)"
     ],
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+  },
+  {
+    "id": "vocab-adm-154",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B1",
+    "format": "vocabulary-in-context",
+    "difficulty": "easy",
+    "term": "Utterance",
+    "clozeSentence": "An ____ is an example phrase a customer might type or say, used in tests and evaluations to check whether an agent selects the intended subagent (formerly topic).",
+    "options": [
+      "Utterance",
+      "Instructions",
+      "Guardrail",
+      "Prompt"
+    ],
+    "correctOption": "Utterance",
+    "germanExplanation": "Eine Beispieläußerung eines Kunden, die vor allem in Tests und Auswertungen genutzt wird, um zu prüfen, ob der Agent den passenden Subagent (früher Topic) und die richtige Action wählt.",
+    "salesforceContext": "Utterances dienen als Test- und Prüfbeispiele; die eigentliche Auswahl im Betrieb steuerst du über Beschreibung und Anweisungen des Subagenten (kein eigenes Modelltraining durch Beispielsätze).",
+    "memoryHook": "Utterance = Test-Beispielsatz eines Kunden (kein ML-Training, sondern Prüfung der Subagent-Auswahl).",
+    "confusableTerms": [
+      "Instructions"
+    ],
+    "source": "Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
+    "topicKey": "agentforce-utterances",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
+      "edition": "Lightning Experience; Agentforce",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "vocab-adm-155",

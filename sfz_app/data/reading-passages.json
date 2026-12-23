@@ -3206,7 +3206,7 @@
         "options": [
           {
             "id": "a",
-            "text": "A Scheduled-Triggered Flow.",
+            "text": "A Schedule-Triggered Flow.",
             "correct": true,
             "explanation": "Läuft zu einem festen, wiederkehrenden Zeitpunkt unabhängig von einer Datensatzänderung, wie hier verlangt."
           },
@@ -3233,9 +3233,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'run every night at 1 a.m.... independent of whether any individual record was just edited' verweist direkt auf einen Scheduled-Triggered Flow."
+      "'run every night at 1 a.m.... independent of whether any individual record was just edited' verweist direkt auf einen Schedule-Triggered Flow."
     ],
-    "germanExplanation": "Scheduled-Triggered Flows sind für zeitgesteuerte, wiederkehrende Prüfungen unabhängig von Datensatzänderungen gedacht.",
+    "germanExplanation": "Schedule-Triggered Flows sind für zeitgesteuerte, wiederkehrende Prüfungen unabhängig von Datensatzänderungen gedacht.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
@@ -3469,7 +3469,7 @@
           },
           {
             "id": "d",
-            "text": "A separate Scheduled-Triggered Flow checking approval status daily.",
+            "text": "A separate Schedule-Triggered Flow checking approval status daily.",
             "correct": false,
             "explanation": "Würde unnötig verzögert und indirekt reagieren, statt sofort bei Abschluss der Genehmigung zu handeln."
           }
