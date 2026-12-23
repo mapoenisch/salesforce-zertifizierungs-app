@@ -146,6 +146,53 @@ try {
   await helper.waitForSelector(".mode-list");
   assert.equal(await helper.locator(".filter-chip").count(), 0);
   assert.ok(await helper.locator("button:has-text('Gezielt üben starten')").isEnabled());
+
+  // Der Umzug alter Entwürfe wartet auf den Platz: Eine dort inzwischen gestartete Prüfung bleibt.
+  const locker = await openQuiz(context);
+  await helper.goto("about:blank");
+  await locker.evaluate(([key, saved]) => {
+    localStorage.removeItem(key);
+    localStorage.setItem("sfz_mini_exam_v1", JSON.stringify({ ...saved, sessionId: "alt" }));
+  }, [KEY, running]);
+  await holdLock(locker);
+  const migrated = context.newPage().then(async (page) => {
+    await page.goto(BASE + "/#/quiz");
+    await page.waitForSelector(".mode-list");
+    return page;
+  });
+  await locker.waitForTimeout(800);
+  assert.equal(await draft(locker), null, "Umzug wartet nicht auf die Sperre");
+  await locker.evaluate(([key, saved]) => {
+    localStorage.setItem(key, JSON.stringify({ ...saved, sessionId: "neu" }));
+    window.releaseLock();
+  }, [KEY, running]);
+  await (await migrated).close();
+  assert.equal((await draft(locker)).sessionId, "neu", "Umzug hat eine laufende Prüfung ersetzt");
+
+  // Eine wartende Auswertung gilt nur für den Versuch, der noch gespeichert ist.
+  await locker.evaluate(([key, saved]) => {
+    localStorage.removeItem("sfz_mini_exam_v1");
+    localStorage.setItem("sfz_mini_exam_v1:foundations", JSON.stringify({ ...saved, type: "mini", sessionId: "kurz", deadline: 1 }));
+    localStorage.setItem(key, JSON.stringify({ ...saved, sessionId: "weg", examKeys: ["entfernt"], answers: [], deadline: 1 }));
+  }, [KEY, running]);
+  await helper.goto(BASE + "/#/quiz");
+  await helper.locator("button:has-text('Zur Übungsauswahl')").waitFor();
+  await locker.evaluate(([key, saved]) => localStorage.setItem(key, JSON.stringify({ ...saved, sessionId: "neu" })), [KEY, running]);
+  await helper.locator("button:has-text('Zur Übungsauswahl')").click();
+  await helper.locator("h2:has-text('Unterbrochen: Vollprüfung')").waitFor();
+  assert.equal((await draft(locker)).sessionId, "neu", "Auswertung hat eine neuere Prüfung gelöscht");
+
+  // Startseite: pausierte Einheit vom Vortag durch eine neue ersetzen.
+  await helper.goto(BASE + "/#/learn");
+  await helper.locator("button:has-text('Pausieren')").click();
+  await helper.evaluate(() => {
+    const key = "sfz_daily_session_v1:foundations";
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), date: "2026-01-02", sessionId: "gestern" }));
+  });
+  await helper.reload();
+  await helper.locator("button:has-text('Für heute neu starten')").click();
+  await helper.locator("button:has-text('Pausieren')").waitFor();
+  assert.notEqual(await helper.evaluate(() => JSON.parse(localStorage.getItem("sfz_daily_session_v1:foundations")).sessionId), "gestern");
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

@@ -58,6 +58,16 @@ test("Sicherung mit unmöglicher Zertifizierung gilt als beschädigt", () => {
   assert.equal(validateBackup(backup({ ...bad, contentId: "entfernt" }), items).skipped.progress, 1);
 });
 
+test("Umsortierte Aufgaben behalten beim Import ihren Lernstand", () => {
+  const content = { id: "def-fnd-001", certification: "foundations", examDomainId: "fnd-ecosystem", cefr: "B1" };
+  const record = sm2.emptyProgress({ ...content, certification: "administrator", examDomainId: "adm-automation" }, "definition");
+  const restored = validateBackup({ exportVersion: 1, trainer: "salesforce", learningProgress: [record], activityLog: [] },
+    [{ content, contentType: "definition" }]);
+  assert.equal(restored.skipped.progress, 0);
+  assert.equal(restored.progress[0].certification, "foundations");
+  assert.equal(restored.progress[0].examDomainId, "fnd-ecosystem");
+});
+
 test("Tour nennt keine abgeschalteten Pfade", () => {
   assert.doesNotMatch(JSON.stringify(tourSteps), /Administrator|Lernpfad wechseln/);
 });

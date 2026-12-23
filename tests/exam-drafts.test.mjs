@@ -31,38 +31,38 @@ test("jede Prüfungsart und jeder Lernpfad hat einen eigenen Speicherplatz", () 
   for (const legacy of [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT]) assert.ok(!keys.includes(legacy));
 });
 
-test("Entwürfe aus der alten Version ziehen an den Platz ihres Lernpfads um", () => {
+test("Entwürfe aus der alten Version ziehen an den Platz ihres Lernpfads um", async () => {
   const daily = { path: "administrator-full", queueIds: [{ id: "q1" }] };
   const mini = { path: "foundations", examKeys: ["q1"] };
   const full = { type: "administrator", path: "administrator", examKeys: ["q2"], answers: [["q2", ["a"]]] };
   store.set(DAILY_DRAFT, JSON.stringify(daily));
   store.set(EXAM_DRAFT, JSON.stringify(mini));
   store.set(FULL_EXAM_DRAFT, JSON.stringify(full));
-  adoptLegacyDrafts();
+  await adoptLegacyDrafts();
   assert.deepEqual(readDraft(dailyDraftKey("administrator-full")), daily);
   assert.deepEqual(readDraft(examDraftKey("mini", "foundations")), mini);
   assert.deepEqual(readDraft(examDraftKey("administrator", "administrator")), full);
   assert.equal(store.size, 3);
 });
 
-test("eine Vollprüfung im früher gemeinsamen Platz wird als Vollprüfung übernommen", () => {
+test("eine Vollprüfung im früher gemeinsamen Platz wird als Vollprüfung übernommen", async () => {
   store.set(EXAM_DRAFT, JSON.stringify({ type: "foundations", path: "foundations", examKeys: ["q1"] }));
-  adoptLegacyDrafts();
+  await adoptLegacyDrafts();
   assert.deepEqual(readDraft(examDraftKey("foundations", "foundations")).examKeys, ["q1"]);
   assert.equal(readDraft(EXAM_DRAFT), null);
 });
 
-test("ist der neue Platz belegt oder nicht beschreibbar, bleibt der alte Entwurf liegen", () => {
+test("ist der neue Platz belegt oder nicht beschreibbar, bleibt der alte Entwurf liegen", async () => {
   const key = examDraftKey("foundations", "foundations");
   store.set(key, JSON.stringify({ type: "foundations", path: "foundations", examKeys: ["neu"] }));
   store.set(EXAM_DRAFT, JSON.stringify({ type: "foundations", path: "foundations", examKeys: ["alt"] }));
-  adoptLegacyDrafts();
+  await adoptLegacyDrafts();
   assert.deepEqual(readDraft(key).examKeys, ["neu"]);
   assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["alt"]);
 
   store.delete(key);
   globalThis.localStorage.setItem = () => { throw new Error("voll"); };
-  adoptLegacyDrafts();
+  await adoptLegacyDrafts();
   assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["alt"]);
 });
 

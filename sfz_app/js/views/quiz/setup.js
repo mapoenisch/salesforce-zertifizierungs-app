@@ -199,6 +199,12 @@ export async function render(container, ctx) {
 
   for (const saved of runningExams) setup.insertBefore(resumeBanner(saved), modeList);
 
+  /** Aktueller Stand des Versuchs oder null, wenn der Platz inzwischen leer ist oder einem anderen gehört. */
+  function latestOf(saved) {
+    const latest = loadExamDraft(examDraftKey(saved.type, activePath), activePath);
+    return latest?.deadline === saved.deadline && latest.sessionId === saved.sessionId ? latest : null;
+  }
+
   /** Karte für einen unterbrochenen Versuch: fortsetzen, verwerfen oder nach Zeitablauf auswerten. */
   function resumeBanner(saved) {
     const draftKey = examDraftKey(saved.type, activePath);
@@ -209,14 +215,10 @@ export async function render(container, ctx) {
       banner.remove();
       runningKeys.delete(draftKey);
     };
-    const currentDraft = () => {
-      const latest = loadExamDraft(draftKey, activePath);
-      return latest?.deadline === saved.deadline && latest.sessionId === saved.sessionId ? latest : null;
-    };
     const resume = () => {
       close();
       return runLocked(draftKey, () => {
-        const latest = currentDraft();
+        const latest = latestOf(saved);
         if (!latest) {
           showSetup("Dieser Prüfungsentwurf ist nicht mehr verfügbar.");
           return;
@@ -228,7 +230,7 @@ export async function render(container, ctx) {
     const discard = async () => {
       // Läuft der Versuch in einem anderen Tab weiter, zeigt die Auswahl erst den aktuellen Stand.
       const isCurrent = () => {
-        const latest = currentDraft();
+        const latest = latestOf(saved);
         return Boolean(latest) && latest.revision === saved.revision;
       };
       if (!isCurrent()) {
@@ -297,7 +299,10 @@ export async function render(container, ctx) {
     if (!due) return false;
     setup.hidden = true;
     withDraftLock(examDraftKey(due.type, activePath), () => {
-      if (!ctx.signal.aborted) startExam(runHost, [], showSetup, pauseToSetup, due, ctx.navigate);
+      if (ctx.signal.aborted) return;
+      // Ein anderer Tab kann den Versuch schon ausgewertet und einen neuen gestartet haben.
+      if (latestOf(due)) startExam(runHost, [], showSetup, pauseToSetup, due, ctx.navigate);
+      else pauseToSetup();
     });
     return true;
   }

@@ -20,12 +20,14 @@ export function examDraftKey(type, path) {
  * Entwürfe aus der alten Version ziehen an den Platz ihres Lernpfads um. Ist er belegt, bleibt der alte
  * Entwurf liegen: An seinen Platz schreibt niemand mehr.
  */
-export function adoptLegacyDrafts() {
+export async function adoptLegacyDrafts() {
   for (const legacyKey of [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT]) {
     const saved = readDraft(legacyKey);
     if (!paths.includes(saved?.path)) continue;
     const key = legacyKey === DAILY_DRAFT ? dailyDraftKey(saved.path) : examDraftKey(saved.type, saved.path);
-    if (!readDraft(key) && writeDraft(key, saved)) writeDraft(legacyKey, null);
+    await withDraftLock(key, () => {
+      if (!readDraft(key) && writeDraft(key, saved)) writeDraft(legacyKey, null);
+    });
   }
 }
 

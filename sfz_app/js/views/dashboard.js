@@ -138,7 +138,7 @@ function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
       attrs: { type: "button" },
       on: {
         click: () => {
-          writeDraft(dailyDraftKey(certification), null);
+          writeDraft(dailyDraftKey(dailyDraft.path), null);
           ctx.navigate("#/learn");
         }
       }

@@ -3,7 +3,7 @@
 import * as contentLoader from "./contentLoader.js";
 import * as db from "./db.js";
 import { isPausedPath, supportedPath } from "./learningScope.js";
-import { adoptLegacyDrafts, withDraftLock } from "./sessionDrafts.js";
+import { adoptLegacyDrafts } from "./sessionDrafts.js";
 import { isCalendarDate, todayISO } from "./utils.js";
 
 const SETTINGS_KEY = "salesforce-trainer-settings";
@@ -76,7 +76,7 @@ export async function init() {
     initPromise = Promise.all([
       contentLoader.loadAll(),
       db.readLearningData(),
-      withDraftLock("sfz-legacy-drafts", adoptLegacyDrafts)
+      adoptLegacyDrafts()
     ]).then(([content, [progressList, activity]]) => {
       state.content = content;
       state.progressByContentId = new Map(progressList.map((p) => [p.contentId, p]));

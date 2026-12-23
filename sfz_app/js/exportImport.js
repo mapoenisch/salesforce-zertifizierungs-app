@@ -154,21 +154,18 @@ function validateRecords(records, catalog, activity, legacy) {
     if (item && !belongsToTrainer(record)) {
       throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
     }
-    const contentMismatch = !item ||
-      item.contentType !== record.contentType ||
-      item.content.certification !== record.certification ||
-      item.content.examDomainId !== record.examDomainId;
-    if (contentMismatch) {
+    if (!item || item.contentType !== record.contentType) {
       skipped += 1;
       return;
     }
-    if (ids.has(id) ||
-        !validMeasurements(record) || (activity ? !validActivity(record) : !validProgress(record))) {
+    if (ids.has(id) || !validMeasurements(record) ||
+        (activity ? !validActivity(record) : !validProgress(record))) {
       throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
     }
     ids.add(id);
-    // Das Sprachniveau gehört zum Inhalt und kann sich mit einer Überarbeitung ändern.
-    kept.push(record.cefr == null ? record : { ...record, cefr: item.content.cefr });
+    // Thema und Sprachniveau gehören zum Inhalt und können sich mit einer Überarbeitung ändern.
+    const { certification, examDomainId, cefr } = item.content;
+    kept.push({ ...record, certification, examDomainId, ...(record.cefr != null && { cefr }) });
   });
   return { progress: kept, activity: kept, skipped };
 }
