@@ -6,9 +6,9 @@ import { applyReviewMark, applyReviewUnmark, dueItems, summarizeActivity, comput
 import { selectExamEntries, expandExamItems, aggregateExamAnswers } from "../sfz_app/js/examSession.js";
 import { filterPool } from "../sfz_app/js/quizPools.js";
 import { validateContent } from "../sfz_app/js/contentLoader.js";
-import { selectSessionItems } from "../sfz_app/js/views/learn.js";
+import { selectSessionItems } from "../sfz_app/js/dailyQueue.js";
 import { validateBackup } from "../sfz_app/js/exportImport.js";
-import { DAILY_DRAFT, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
+import { dailyDraftKey, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
 import { formatDateDE } from "../sfz_app/js/utils.js";
 
 process.env.TZ = "Europe/Berlin";
@@ -128,7 +128,7 @@ test("Prüfungsauswahl verwendet Exam-Gewichte und füllt den Filterpool auf", (
   assert.equal(new Set(smallPool.map(({ key }) => key)).size, 5);
 });
 
-test("Mini-Prüfung wählt Teilfragen nach Gewicht und liefert genau zehn Fragen", () => {
+test("Tempotraining wählt Teilfragen nach Gewicht und liefert genau zehn Fragen", () => {
   const passages = Array.from({ length: 8 }, (_, i) => ({
     contentType: "readingPassage",
     content: {
@@ -284,7 +284,7 @@ test("Tageseinheit reserviert Budget für neue Inhalte trotz vieler fälliger Pa
   assert.equal(onlyDue.length, 5);
 });
 
-test("Mini-Prüfung fächert mehrteilige Reading-Passagen vollständig auf", () => {
+test("Tempotraining fächert mehrteilige Reading-Passagen vollständig auf", () => {
   const pool = [
     {
       contentType: "readingPassage",
@@ -358,7 +358,7 @@ test("Tagesentwurf bleibt auch nach Tageswechsel fortsetzbar und wird entspreche
   };
   try {
     const items = [{ content: { id: "voc-1" }, contentType: "vocabulary" }];
-    store.set(DAILY_DRAFT, JSON.stringify({
+    store.set(dailyDraftKey("foundations"), JSON.stringify({
       date: "2026-11-27",
       path: "foundations",
       queueIds: [{ id: "voc-1", introMode: true }],

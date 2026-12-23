@@ -2,7 +2,8 @@
 
 import * as contentLoader from "./contentLoader.js";
 import * as db from "./db.js";
-import { supportedPath } from "./learningScope.js";
+import { isPausedPath, supportedPath } from "./learningScope.js";
+import { adoptLegacyDrafts } from "./sessionDrafts.js";
 import { isCalendarDate, todayISO } from "./utils.js";
 
 const SETTINGS_KEY = "salesforce-trainer-settings";
@@ -23,17 +24,20 @@ const defaultSettings = {
 const listeners = new Set();
 
 export const state = {
+  pathPaused: false, // true: Der gespeicherte Lernpfad ist zurzeit abgeschaltet, der Einstieg erklärt das.
   content: null, // { vocabulary, definitions, readingPassages, questions, practiceTasks, examDomains, weeklyPlan, exams, manifest }
   progressByContentId: new Map(),
   activity: [],
-  settings: loadSettings(),
+  settings: null,
   ready: false
 };
+state.settings = loadSettings();
 
 function loadSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY) ?? localStorage.getItem("sfz-app-settings");
     const settings = { ...defaultSettings, ...JSON.parse(raw) };
+    state.pathPaused = isPausedPath(settings.certificationPath);
     return {
       theme: ["dark", "light"].includes(settings.theme) ? settings.theme : defaultSettings.theme,
       dailySessionMinutesTarget: Number.isInteger(settings.dailySessionMinutesTarget)
@@ -71,7 +75,8 @@ export async function init() {
   if (!initPromise) {
     initPromise = Promise.all([
       contentLoader.loadAll(),
-      db.readLearningData()
+      db.readLearningData(),
+      adoptLegacyDrafts()
     ]).then(([content, [progressList, activity]]) => {
       state.content = content;
       state.progressByContentId = new Map(progressList.map((p) => [p.contentId, p]));

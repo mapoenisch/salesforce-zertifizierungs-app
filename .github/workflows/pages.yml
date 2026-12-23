@@ -26,6 +26,9 @@ jobs:
         run: |
           mkdir _site
           cp -R sfz_app/index.html sfz_app/sw.js sfz_app/app.js sfz_app/styles.css sfz_app/assets sfz_app/data sfz_app/js _site/
+          # Eigene Kennung je Veröffentlichung, damit auch reine Code-Änderungen als neue Fassung geladen werden.
+          sed -i "s/const BUILD = \"lokal\"/const BUILD = \"${GITHUB_SHA::12}\"/" _site/sw.js
+          grep -q "const BUILD = \"${GITHUB_SHA::12}\"" _site/sw.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

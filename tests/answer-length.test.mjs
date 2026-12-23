@@ -6,7 +6,15 @@ import test from "node:test";
 const load = (f) => JSON.parse(fs.readFileSync(`sfz_app/data/${f}`, "utf8"));
 const pools = {
   Fragen: load("questions.json"),
-  Lesefragen: load("reading-passages.json").flatMap((p) => p.questions.map((q) => ({ ...q, certification: p.certification })))
+  Lesefragen: load("reading-passages.json").flatMap((p) => p.questions.map((q) => ({ ...q, certification: p.certification }))),
+  Definitionen: load("definitions.json").map(({ certification, definition, distractorDefinitions }) => ({
+    certification,
+    options: [definition, ...distractorDefinitions].map((text, i) => ({ text, correct: i === 0 }))
+  })),
+  Vokabeln: load("vocabulary.json").map(({ certification, options, correctOption }) => ({
+    certification,
+    options: options.map((text) => ({ text, correct: text === correctOption }))
+  }))
 };
 
 // Erwartete Trefferquote, wenn man immer die längste bzw. kürzeste Option wählt.
@@ -27,6 +35,8 @@ for (const [name, pool] of Object.entries(pools)) {
         const rate = hitRate(items, pick);
         assert.ok(rate <= 0.35, `„${label} Option wählen“ trifft ${Math.round(rate * 100)} %`);
       }
+      // Fachbegriffe sind von Natur aus verschieden lang, dort zählt nur die Trefferquote.
+      if (name === "Vokabeln") return;
       const obvious = items.filter((q) => {
         const right = q.options.find((o) => o.correct).text.length;
         return q.options.every((o) => o.correct || right > o.text.length * 1.25);

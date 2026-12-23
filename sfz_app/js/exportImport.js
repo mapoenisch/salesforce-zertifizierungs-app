@@ -1,10 +1,10 @@
 // JSON-Sicherung für Lernfortschritt, Aktivitätsprotokoll und Einstellungen.
 
 import { readLearningData, replaceLearningData } from "./db.js";
-import { belongsToTrainer, supportedPath } from "./learningScope.js";
+import { belongsToTrainer, isPausedPath, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
-import { clearSessionDrafts } from "./sessionDrafts.js";
+import { clearSessionDrafts, newSessionId } from "./sessionDrafts.js";
 import { markExported } from "./backupReminder.js";
 import {
   clearPracticeTaskState,
@@ -14,25 +14,60 @@ import {
 
 const EXPORT_VERSION = 1;
 const TRAINER = "salesforce";
+const SOURCE_KEY = "sfz-backup-source";
 const LEGACY_CERTIFICATIONS = ["hubspot-sales-software", "hubspot-inbound-sales", "hubspot-frictionless-sales"];
 
-export async function exportData() {
-  const [progress, activity] = await readLearningData();
-  const payload = {
+/** Inhalt einer Sicherung. Entwürfe laufender Prüfungen und Einheiten gehören nicht dazu. */
+export function buildBackup({ progress, activity, settings, practiceTaskIds, backupSource }) {
+  return {
     exportVersion: EXPORT_VERSION,
     trainer: TRAINER,
     exportedAt: new Date().toISOString(),
-    settings: state.settings,
-    practiceTaskState: [...readDonePracticeTaskIds()],
+    backupSource,
+    settings,
+    practiceTaskState: [...practiceTaskIds],
     learningProgress: progress,
     activityLog: activity
   };
+}
 
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
+/** Zufällige Kennung dieses Lernstands. Sie wechselt, wenn der Lernstand gelöscht oder ersetzt wird. */
+function backupSource() {
+  try {
+    const source = localStorage.getItem(SOURCE_KEY) || newSessionId();
+    localStorage.setItem(SOURCE_KEY, source);
+    return source;
+  } catch {
+    return undefined;
+  }
+}
+
+function forgetBackupSource() {
+  try {
+    localStorage.removeItem(SOURCE_KEY);
+  } catch {
+    // Ohne localStorage gibt es keine Kennung.
+  }
+}
+
+export async function createBackup() {
+  const [progress, activity] = await readLearningData();
+  return buildBackup({ progress, activity, settings: state.settings, practiceTaskIds: readDonePracticeTaskIds(), backupSource: backupSource() });
+}
+
+export async function createBackupFile() {
+  return new File([JSON.stringify(await createBackup(), null, 2)], `${TRAINER}-lernstand-${todayISO()}.json`, { type: "application/json" });
+}
+
+export async function exportData() {
+  downloadBackup(await createBackupFile());
+}
+
+export function downloadBackup(file) {
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${TRAINER}-lernstand-${todayISO()}.json`;
+  link.download = file.name;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -75,8 +110,8 @@ export function validateBackup(payload, items) {
     if (payload.trainer === TRAINER) {
       const settings = validateSettings(payload.settings, false);
       if (skipped.progress || skipped.activity) {
-        // Entfernte Kataloginhalte werden gemeldet, blockieren den Import aber nicht.
-        return { progress, activity, settings, skipped, practiceTaskState };
+        // Ohne einen einzigen passenden Eintrag darf die Sicherung den vorhandenen Lernstand nicht leeren.
+        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
       }
       if (Object.keys(settings).length) {
         return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
@@ -114,21 +149,23 @@ function validateRecords(records, catalog, activity, legacy) {
 
     const item = catalog.get(record?.contentId);
     const id = activity ? record?.id : record?.contentId;
-    const contentMismatch = !item ||
-      item.contentType !== record.contentType ||
-      item.content.certification !== record.certification ||
-      item.content.examDomainId !== record.examDomainId;
-    if (contentMismatch) {
+    const section = activity ? "Aktivitätsprotokoll" : "Fortschritt";
+    // Bekannter Inhalt mit unmöglicher Zertifizierung: Die Datei ist beschädigt, nicht nur älter.
+    if (item && !belongsToTrainer(record)) {
+      throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
+    }
+    if (!item || item.contentType !== record.contentType) {
       skipped += 1;
       return;
     }
-    if (!belongsToTrainer(record) || ids.has(id) ||
-        !validMeasurements(record) || (activity ? !validActivity(record) : !validProgress(record, item))) {
-      const section = activity ? "Aktivitätsprotokoll" : "Fortschritt";
+    if (ids.has(id) || !validMeasurements(record) ||
+        (activity ? !validActivity(record) : !validProgress(record))) {
       throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
     }
     ids.add(id);
-    kept.push(record);
+    // Thema und Sprachniveau gehören zum Inhalt und können sich mit einer Überarbeitung ändern.
+    const { certification, examDomainId, cefr } = item.content;
+    kept.push({ ...record, certification, examDomainId, ...(record.cefr != null && { cefr }) });
   });
   return { progress: kept, activity: kept, skipped };
 }
@@ -147,8 +184,8 @@ function validActivity(record) {
     (record.isIntro == null || typeof record.isIntro === "boolean");
 }
 
-function validProgress(record, item) {
-  return (record.cefr == null || record.cefr === item.content.cefr) &&
+function validProgress(record) {
+  return (record.cefr == null || ["B1", "B2"].includes(record.cefr)) &&
     Number.isSafeInteger(record.repetitions) && record.repetitions >= 0 &&
     Number.isSafeInteger(record.intervalDays) && record.intervalDays >= 0 &&
     Number.isFinite(record.easeFactor) && record.easeFactor >= 1.3 &&
@@ -164,7 +201,7 @@ function validateSettings(settings, legacy) {
   const path = supportedPath(settings.certificationPath);
   const { theme, startDate, dailySessionMinutesTarget: minutes } = settings;
   const legacyPath = legacy && [...LEGACY_CERTIFICATIONS, "hubspot-all"].includes(settings.certificationPath);
-  if ((settings.certificationPath != null && !path && !legacyPath) ||
+  if ((settings.certificationPath != null && !path && !legacyPath && !isPausedPath(settings.certificationPath)) ||
       (theme != null && !["dark", "light"].includes(theme)) ||
       (startDate != null && !isCalendarDate(startDate)) ||
       (minutes != null && (!Number.isInteger(minutes) || minutes < 5 || minutes > 120))) {
@@ -185,10 +222,14 @@ export async function restoreBackup({ progress, activity, settings, settingsOnly
     const afterCommit = await replaceLearningData(progress, activity, () => {
       const cleared = clearSessionDrafts();
       importPracticeTaskState(practiceTaskState);
+      forgetBackupSource();
       return { draftsCleared: cleared };
     });
     draftsCleared = afterCommit.draftsCleared;
     await refreshLearningData();
+  } else if (practiceTaskState.length) {
+    // Der vorhandene Lernstand bleibt, deshalb kommen die Häkchen nur hinzu.
+    importPracticeTaskState([...readDonePracticeTaskIds(), ...practiceTaskState]);
   }
   return { settingsSaved: restoreSettings(settings), draftsCleared };
 }
@@ -197,6 +238,7 @@ export async function resetAllProgress() {
   const afterCommit = await replaceLearningData([], [], () => {
     const cleared = clearSessionDrafts();
     clearPracticeTaskState();
+    forgetBackupSource();
     return { draftsCleared: cleared };
   });
   await refreshLearningData();

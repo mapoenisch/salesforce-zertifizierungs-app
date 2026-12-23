@@ -1,16 +1,14 @@
 // views/learn.js — Tägliche Lerneinheit: fällige Wiederholungen, neue Vokabeln, Matching, Reading, Abschluss.
 
-import { state, allLearnableContent, domainWeightMap, pathCertifications, refreshLearningData } from "../state.js";
-import { dueForPath, markForReview, unmarkForReview, saveAnswers } from "../learning.js";
-import * as weeklyPlan from "../weeklyPlan.js";
+import { state, allLearnableContent, pathCertifications, refreshLearningData } from "../state.js";
+import { markForReview, unmarkForReview, saveAnswers } from "../learning.js";
+import { buildQueue } from "../dailyQueue.js";
+import { writeBackupNow } from "../autoBackup.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE, setMarkLabel } from "../utils.js";
-import { DAILY_DRAFT, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
+import { dailyDraftKey, dailySubmissionId, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
 import { readDonePracticeTaskIds, setPracticeTaskDone } from "../practiceTasks.js";
-
-const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2 };
-const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
 
 export async function render(container, ctx) {
   clear(container);
@@ -20,10 +18,11 @@ export async function render(container, ctx) {
   if (ctx.signal.aborted) return;
   const today = todayISO();
   const activePath = state.settings.certificationPath;
+  const draftKey = dailyDraftKey(activePath);
   const resumed = readDailyDraft(today, activePath, allLearnableContent());
   const firstQueue = resumed ? resumed.queue : buildQueue();
   if (firstQueue.length === 0) {
-    writeDraft(DAILY_DRAFT, null);
+    writeDraft(draftKey, null);
     const budgetBlocked = !resumed && buildQueue(999).length > 0;
     if (budgetBlocked) {
       const budgetCard = el("div", { class: "card" }, [
@@ -64,7 +63,7 @@ export async function render(container, ctx) {
     });
     freshBtn.addEventListener("click", () => {
       checkpoint = null;
-      writeDraft(DAILY_DRAFT, null);
+      writeDraft(draftKey, null);
       render(container, ctx);
     });
     previousDayBanner = el("div", { class: "card resume-previous-banner" }, [
@@ -124,7 +123,7 @@ export async function render(container, ctx) {
     let superseded = false;
 
     function isOutdated() {
-      const latest = readDraft(DAILY_DRAFT);
+      const latest = readDraft(draftKey);
       if (!initialized) {
         if (saved) {
           // Erst die gespeicherte Version vergleichen. Die neue ID gilt ab dem ersten Schreiben.
@@ -146,7 +145,7 @@ export async function render(container, ctx) {
     }
 
     window.addEventListener("storage", (event) => {
-      if (event.key === DAILY_DRAFT && !superseded && isOutdated()) {
+      if (event.key === draftKey && !superseded && isOutdated()) {
         markSuperseded();
       }
     }, { signal: ctx.signal });
@@ -162,7 +161,7 @@ export async function render(container, ctx) {
         itemDraft = { ...itemDraft, elapsedMs: itemElapsed() };
       }
       const nextRevision = lastStoredRevision + 1;
-      const stored = writeDraft(DAILY_DRAFT, {
+      const stored = writeDraft(draftKey, {
         date: today,
         startedDate: saved?.startedDate || saved?.date || today,
         path: activePath,
@@ -189,11 +188,12 @@ export async function render(container, ctx) {
       if (persistProgress() || superseded) ctx.navigate("#/dashboard");
     };
     stopBtn.onclick = () => {
-      if (!isOutdated() && !writeDraft(DAILY_DRAFT, null)) {
+      if (!isOutdated() && !writeDraft(draftKey, null)) {
         draftStatus.textContent = "Der Entwurf konnte nicht gelöscht werden.";
         return;
       }
       checkpoint = null;
+      if (cumulative.total) writeBackupNow();
       renderSummary(container, cumulative, ctx);
     };
 
@@ -255,7 +255,7 @@ export async function render(container, ctx) {
           const isIntroOnly = Boolean(current.introMode && !result.fastTracked);
           const effectiveItem = isIntroOnly ? current : { ...current, introMode: false };
           try {
-            await saveAnswers([{ item: effectiveItem, result, mode: "daily" }], `daily:${sessionId}:${index}`);
+            await saveAnswers([{ item: effectiveItem, result, mode: "daily" }], dailySubmissionId(sessionId, current));
           } catch {
             if (!ctx.signal.aborted) {
               showSaveError(itemHost, () => ctx.navigate("#/learn"), () => ctx.navigate("#/dashboard"));
@@ -281,7 +281,7 @@ export async function render(container, ctx) {
           }
           if (ctx.signal.aborted) {
             if (index < queue.length) persistProgress();
-            else writeDraft(DAILY_DRAFT, null);
+            else writeDraft(draftKey, null);
             return;
           }
           await step();
@@ -295,9 +295,10 @@ export async function render(container, ctx) {
   }
 
   async function finishRound() {
-    const canClear = !readDraft(DAILY_DRAFT) || readDraft(DAILY_DRAFT)?.ownerId === ownerId;
+    const canClear = !readDraft(draftKey) || readDraft(draftKey)?.ownerId === ownerId;
     checkpoint = null;
-    if (canClear) writeDraft(DAILY_DRAFT, null);
+    if (canClear) writeDraft(draftKey, null);
+    writeBackupNow();
     previousDayBanner?.remove();
     draftStatus.textContent = "";
     const nextQueue = buildQueue();
@@ -310,81 +311,6 @@ export async function render(container, ctx) {
   }
 
   await runRound(firstQueue, resumed);
-}
-
-function buildQueue(minutesOverride) {
-  const path = state.settings.certificationPath;
-  const certifications = pathCertifications(path);
-  const weights = domainWeightMap();
-  const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);
-  const target = weeklyPlan.getWeekTarget(state.content.weeklyPlan, weekNumber, path);
-  const phaseCertifications = target ? [target.phase] : certifications;
-  const focusDomains = target?.focusDomains || [];
-  let fresh = allLearnableContent().filter(({ content }) =>
-    phaseCertifications.includes(content.certification) && !state.progressByContentId.has(content.id));
-  if (fresh.length === 0 && phaseCertifications.length < certifications.length) {
-    fresh = allLearnableContent().filter(({ content }) =>
-      certifications.includes(content.certification) && !state.progressByContentId.has(content.id));
-  }
-  fresh.sort((a, b) => {
-    const aFocused = focusDomains.includes(a.content.examDomainId);
-    const bFocused = focusDomains.includes(b.content.examDomainId);
-    return Number(bFocused) - Number(aFocused) ||
-      (weights.get(b.content.examDomainId) || 0) - (weights.get(a.content.examDomainId) || 0);
-  });
-
-  const due = dueForPath(certifications).slice(0, SESSION_LIMITS.due);
-  const freshItems = [];
-  for (const type of ["vocabulary", "definition", "readingPassage"]) {
-    freshItems.push(...fresh.filter((item) => item.contentType === type)
-      .slice(0, SESSION_LIMITS[type])
-      .map((item) => ({ ...item, introMode: type === "vocabulary" })));
-  }
-
-  return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
-}
-
-/**
- * Balanciert fällige Wiederholungen und neue Inhalte innerhalb des Tagesbudgets (Minuten),
- * damit lange Wiederholungs-Warteschlangen neue Inhalte in Runde 1 nicht vollständig verdrängen.
- */
-export function selectSessionItems(dueCandidates, freshCandidates, minutesTarget) {
-  const cost = (item) => ESTIMATED_MINUTES[item.contentType] || 1;
-  const dueBudget = freshCandidates.length > 0 ? Math.floor(minutesTarget * 0.65) : minutesTarget;
-
-  const selectedDue = [];
-  const remainingDue = [];
-  let minutes = 0;
-
-  for (const item of dueCandidates) {
-    const c = cost(item);
-    const fitsDueBudget = minutes + c <= dueBudget || (selectedDue.length === 0 && minutes + c <= minutesTarget);
-    if (fitsDueBudget && minutes + c <= minutesTarget) {
-      selectedDue.push(item);
-      minutes += c;
-    } else {
-      remainingDue.push(item);
-    }
-  }
-
-  const selectedFresh = [];
-  for (const item of freshCandidates) {
-    const c = cost(item);
-    if (minutes + c <= minutesTarget) {
-      selectedFresh.push(item);
-      minutes += c;
-    }
-  }
-
-  for (const item of remainingDue) {
-    const c = cost(item);
-    if (minutes + c <= minutesTarget) {
-      selectedDue.push(item);
-      minutes += c;
-    }
-  }
-
-  return [...selectedDue, ...selectedFresh];
 }
 
 function showSaveError(host, restart, goHome, message = "Die Antwort konnte nicht gespeichert werden.") {

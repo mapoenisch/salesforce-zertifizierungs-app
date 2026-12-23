@@ -3,6 +3,9 @@
 // Ablauf: Beim allerersten Start läuft der Rundgang über Startseite und „Heute“ mit durchgehender
 // Zählung (1/9 bis 9/9). Jede weitere Ansicht erklärt ihre eigenen Schaltflächen beim ersten Öffnen.
 
+import { offeredPaths } from "./learningScope.js";
+
+const severalPaths = offeredPaths.length > 1;
 const TOUR_KEY = "salesforce-trainer-tutorial";
 
 const START = "#/onboarding";
@@ -17,8 +20,8 @@ export const tourSteps = {
     },
     {
       target: ".onboarding-card-recommended .onboarding-choose-btn",
-      title: "Lernpfad wählen",
-      text: "Hier startest du mit Foundations, der Prüfung am Ende der Weiterbildung. Weiter unten stehen die Administrator-Pfade für später. Wechseln kannst du jederzeit.",
+      title: severalPaths ? "Lernpfad wählen" : "Lernpfad starten",
+      text: !severalPaths ? "Hier startest du mit Foundations, der Prüfung am Ende der Weiterbildung." : "Hier startest du mit Foundations, der Prüfung am Ende der Weiterbildung. Weiter unten stehen die Administrator-Pfade für später. Wechseln kannst du jederzeit.",
       next: "Pfad wählen"
     }
   ],
@@ -36,7 +39,7 @@ export const tourSteps = {
     {
       target: '#nav a[href="#/quiz"]',
       title: "Üben & Testen",
-      text: "Hier übst du einzelne Themen, machst eine Mini-Prüfung oder eine Vollprüfung mit echter Fragenzahl und Zeit."
+      text: "Hier übst du einzelne Themen, trainierst dein Tempo oder machst eine Vollprüfung mit echter Fragenzahl und Zeit."
     },
     {
       target: '#nav a[href="#/glossary"]',
@@ -94,8 +97,8 @@ export const tourSteps = {
     },
     {
       target: '[aria-labelledby="mode-exam-title"] .secondary-btn',
-      title: "Mini-Prüfung",
-      text: "Zehn Fragen in zehn Minuten, auf Englisch. Die Auflösung siehst du erst am Ende."
+      title: "Tempotraining",
+      text: "Zehn englische Fragen in zehn Minuten, also schneller als in der echten Prüfung. Die Auflösung siehst du erst am Ende."
     },
     {
       target: '[aria-labelledby="mode-full-title"] .secondary-btn',
@@ -170,11 +173,11 @@ export const tourSteps = {
       title: "Helles oder dunkles Design",
       text: "Wechselt die Farben der App sofort."
     },
-    {
+    ...(severalPaths ? [{
       target: '[data-tour="path"]',
       title: "Lernpfad wechseln",
       text: "Wähle hier Foundations oder einen Administrator-Pfad. Dein Fortschritt bleibt erhalten."
-    },
+    }] : []),
     {
       target: ".settings-goal-card",
       title: "Lernziel",

@@ -5,7 +5,7 @@
 <h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
 <p align="center">
-  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Salesforce Certified Platform Administrator</strong>
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong>. Die Lernpfade für <strong>Platform Administrator</strong> sind vorübergehend abgeschaltet und werden überarbeitet.
 </p>
 
 <p align="center">
@@ -27,8 +27,8 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 - **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
 - **Heute:** zeigt, was ansteht und ob du im Zwölf-Wochen-Plan liegst.
 - **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
-- **Üben & Testen:** freies Üben mit Filtern, Mini-Prüfung (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
-- **Glossar:** 240 Fachbegriffe mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
+- **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
+- **Glossar:** 84 Fachbegriffe für Foundations mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
 - **Fortschritt:** Trefferquote, Schwachpunkte und Abdeckung nach Prüfungsthema.
@@ -39,7 +39,7 @@ Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet
 
 | | Foundations | Administrator | Gesamt |
 |---|---:|---:|---:|
-| Fragen | 200 | 184 | 384 |
+| Fragen | 260 | 184 | 444 |
 | Fachbegriffe | 84 | 156 | 240 |
 | Definitions-Aufgaben | 42 | 68 | 110 |
 | Lesetexte | 39 | 68 | 107 |
@@ -51,11 +51,14 @@ Zu den 107 Lesetexten gehören 127 Teilfragen.
 
 | | Foundations | Administrator |
 |---|---:|---:|
-| Fragen | 40 | 60 |
+| Gewertete Fragen | 40 | 60 |
+| Fragen ohne Wertung | 5 | 5 |
 | Zeit | 70 Minuten | 105 Minuten |
 | Bestehensgrenze | 62 % | 68 % |
 
-Die Fragen verteilen sich nach den offiziellen Themengewichten:
+In der offiziellen Prüfung sind bis zu fünf Fragen ohne Wertung, die App nimmt immer fünf dazu. Welche das sind, zeigt die App wie in der echten Prüfung nicht an. Erst das Ergebnis kennzeichnet sie. Ein Tempotraining zwischendurch lässt eine unterbrochene Vollprüfung unberührt.
+
+Die gewerteten Fragen verteilen sich nach den offiziellen Themengewichten:
 
 - **Foundations:** Salesforce Ecosystem 32 %, Navigation 28 %, Data Model 25 %, Reports & Dashboards 15 %
 - **Administrator:** Data and Analytics Management 17 %, Configuration and Setup 15 %, Object Manager and Lightning App Builder 15 %, Automation 15 %, Sales and Marketing Applications 10 %, Service and Support Applications 10 %, Productivity and Collaboration 10 %, Agentforce 8 %
@@ -66,7 +69,9 @@ Salesforce kann Umfang und Gewichte ändern. Prüfe vor der Anmeldung den offizi
 
 ### Online
 
-Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und wähle deinen Lernpfad. Empfohlen ist Foundations. Eine Installation ist nicht nötig.
+Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und starte mit dem Lernpfad Foundations. Eine Installation ist nicht nötig.
+
+Nach dem ersten Öffnen läuft die App auch ohne Internet. Ein Update lädt im Hintergrund und gilt ab dem nächsten Öffnen. Bricht es ab, läuft die bisherige Fassung weiter. Lädt die App bei der Umstellung auf diese Fassung einmal nicht, öffne sie mit Internetverbindung erneut.
 
 ### Auf dem eigenen Computer
 
@@ -89,7 +94,11 @@ python3 serve.py 8000
 
 Antworten, Wiederholungen und Einstellungen liegen nur in deinem Browser und werden nicht hochgeladen. Das heißt auch:
 
-- Löschst du die Browserdaten, ist der Lernstand weg. Exportiere ihn deshalb regelmäßig unter **Einstellungen** als JSON-Datei.
+- Löschst du die Browserdaten, ist der Lernstand weg. Sichere ihn deshalb unter **Einstellungen**:
+  - **Chrome und Edge am Computer:** einmal einen Ordner wählen, zum Beispiel in iCloud Drive. Danach sichert die App nach jeder Einheit und Prüfung von selbst.
+  - **iPhone, iPad und Safari:** „Sicherung teilen“ antippen und einen Speicherort wählen.
+  - **Überall:** „Lernstand exportieren“ lädt die Sicherung als JSON-Datei herunter.
+- Laufende Prüfungen und angefangene Einheiten sind nicht in der Sicherung.
 - Mit dieser Datei überträgst du ihn auch auf ein anderes Gerät oder von der lokalen in die Online-Fassung.
 - Der Salesforce-Trainer im Lernportal liegt unter derselben Internetadresse und nutzt im selben Browser denselben Lernstand.
 
@@ -106,13 +115,13 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 | `docs/recherche_kontext/` | Recherche und Quellen |
 | `docs/` | Bilder und Recherche |
 
-**Logiktests** (49 Tests, Node.js 22 oder neuer, keine Installation nötig):
+**Logiktests** (Node.js 22 oder neuer, keine Installation nötig):
 
 ```bash
 npm test
 ```
 
-**Browser-Test** (Tutorial, Lerneinheit, Mini-Prüfung, Vollprüfung, Export und Import), einmalig vorbereiten:
+**Browser-Test** (Tutorial, Lerneinheit, Tempotraining, Vollprüfung, Sicherung, Update ohne Netz und Darstellung auf kleinen Geräten), einmalig vorbereiten:
 
 ```bash
 npm install

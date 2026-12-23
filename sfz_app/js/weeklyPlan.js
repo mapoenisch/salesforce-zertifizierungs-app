@@ -14,6 +14,18 @@ function calendarDay(date) {
   return Date.parse(todayISO(date) + "T00:00:00Z") / MS_PER_DAY;
 }
 
+/** Geschätzte Minuten je Einheit des Wochenplans. */
+const MINUTES_PER_GOAL = { newVocabTarget: 1, reviewsTarget: 2, readingExercisesTarget: 4 };
+
+/** Zeitbedarf eines Lernpfads in Minuten, getrennt nach Lernplan und Praxisaufgaben. */
+export function estimatePathMinutes(weeklyPlan, practiceTasks, path, certifications) {
+  const plan = weeklyPlan.filter((week) => week.certification === path).reduce((total, week) => total +
+    Object.entries(MINUTES_PER_GOAL).reduce((sum, [goal, minutes]) => sum + week[goal] * minutes, 0), 0);
+  const practice = practiceTasks.filter((task) => certifications.includes(task.certification))
+    .reduce((total, task) => total + task.estimatedMinutes, 0);
+  return { plan, practice };
+}
+
 /** Aktuelle Lernwoche, auch nach dem Ende des zwölfwöchigen Soll-Plans. */
 export function getCurrentWeekNumber(startDateISO, today = new Date()) {
   const start = new Date(startDateISO + "T00:00:00");

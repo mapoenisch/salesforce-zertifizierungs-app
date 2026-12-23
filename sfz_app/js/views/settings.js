@@ -1,7 +1,12 @@
 // views/settings.js — Theme, Tagesziel, Startdatum, JSON-Export/-Import.
 
 import { state, saveSettings } from "../state.js";
-import { exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
+import {
+  chooseBackupFolder, isAutoBackupSupported, isShareSupported, readAutoBackupStatus, shareBackup, stopAutoBackup, writeBackupNow
+} from "../autoBackup.js";
+import { markExported } from "../backupReminder.js";
+import { createBackupFile, downloadBackup, exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
+import { offeredPaths } from "../learningScope.js";
 import { restartTour } from "../tourSteps.js";
 import { applyTheme, el, clear, confirmDialog, isCalendarDate } from "../utils.js";
 
@@ -22,45 +27,7 @@ export async function render(container, ctx) {
   themeCard.appendChild(themeToggle);
   container.appendChild(themeCard);
 
-  // Lernpfad
-  const pathCard = el("div", { class: "card" });
-  pathCard.appendChild(el("h2", { text: "Lernpfad" }));
-  pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln und Übungen du bekommst, was das Glossar zuerst zeigt und welchem Wochenplan du folgst." }));
-
-  const pathSelectLabel = el("label", { class: "filter-field", attrs: { "data-tour": "path" } });
-  pathSelectLabel.appendChild(el("span", { text: "Aktueller Lernpfad" }));
-  const pathSelect = el("select", { attrs: { name: "certificationPath" } });
-  [
-    ["foundations", "Platform Foundations (empfohlen, Prüfung am Ende der Weiterbildung)"],
-    ["administrator", "Für später: Platform Administrator (mit Foundations-Grundwissen)"],
-    ["administrator-full", "Für später: Platform Administrator (inkl. Foundations)"]
-  ].forEach(([value, text]) => {
-    pathSelect.appendChild(el("option", { text, attrs: { value } }));
-  });
-  pathSelect.value = state.settings.certificationPath;
-  const pathStatus = el("p", { class: "item-hint settings-goal-status", attrs: { role: "status" } });
-  const toDashBtn = el("button", {
-    class: "secondary-btn",
-    text: "Zu Heute",
-    attrs: { type: "button", hidden: "" },
-    on: { click: () => ctx.navigate("#/dashboard") }
-  });
-  pathSelect.addEventListener("change", () => {
-    saveSettings({ certificationPath: pathSelect.value });
-    pathStatus.textContent = "Lernpfad gespeichert.";
-    toDashBtn.hidden = false;
-  });
-  pathSelectLabel.appendChild(pathSelect);
-  pathCard.appendChild(pathSelectLabel);
-  pathCard.appendChild(pathStatus);
-  pathCard.appendChild(toDashBtn);
-  pathCard.appendChild(el("p", {
-    class: "item-hint",
-    text:
-      "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
-      "Die Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest."
-  }));
-  container.appendChild(pathCard);
+  container.appendChild(renderPathCard(ctx));
 
   // Tagesziel + Startdatum
   const goalCard = el("div", { class: "card settings-goal-card" });
@@ -134,6 +101,10 @@ export async function render(container, ctx) {
     class: "item-hint",
     text: "Sichert Lernstand, Praxisaufgaben-Status und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
   }));
+  dataCard.appendChild(el("p", {
+    class: "item-hint",
+    text: "Nicht enthalten sind laufende Prüfungen und angefangene Einheiten. Nutzen mehrere Personen dasselbe Browserprofil, teilen sie sich einen Lernstand."
+  }));
 
   const manifest = state.content?.manifest;
   if (manifest?.contentVersion) {
@@ -152,6 +123,28 @@ export async function render(container, ctx) {
       status.textContent = "Die Sicherung konnte nicht exportiert werden.";
     }
   });
+  if (isAutoBackupSupported()) dataCard.appendChild(renderAutoBackup());
+  if (!isAutoBackupSupported() && isShareSupported()) {
+    dataCard.appendChild(el("button", {
+      class: "secondary-btn",
+      text: "Sicherung teilen",
+      attrs: { type: "button" },
+      on: {
+        click: async () => {
+          status.textContent = "";
+          try {
+            const file = await createBackupFile();
+            const result = await shareBackup(file);
+            if (result === "unsupported") downloadBackup(file);
+            if (result === "shared") markExported();
+            status.textContent = { shared: "Sicherung geteilt.", unsupported: "Teilen war nicht möglich. Die Sicherung wurde heruntergeladen." }[result] ?? "";
+          } catch {
+            status.textContent = "Die Sicherung konnte nicht erstellt werden.";
+          }
+        }
+      }
+    }));
+  }
   dataCard.appendChild(exportBtn);
 
   const importBtn = el("button", { class: "secondary-btn", text: "Lernstand importieren…", attrs: { type: "button", "data-tour": "import" } });
@@ -174,7 +167,9 @@ export async function render(container, ctx) {
       importBtn.focus();
       const confirmed = await confirmDialog(
         backup.settingsOnly
-          ? "Diese Sicherung enthält nur Einstellungen. Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
+          ? (backup.skipped.progress || backup.skipped.activity
+            ? "Der Lernstand in dieser Sicherung gehört nur zu nicht mehr vorhandenen Inhalten. Übernommen werden nur Einstellungen und erledigte Praxisaufgaben."
+            : "Diese Sicherung enthält nur Einstellungen.") + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
           : `Die Sicherung enthält ${backup.progress.length} Fortschrittsdatensätze und ` +
             `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand, deine Praxisaufgaben und verwirft deine Sitzungsentwürfe.` +
             (backup.skipped && (backup.skipped.progress || backup.skipped.activity)
@@ -192,7 +187,8 @@ export async function render(container, ctx) {
       const { settingsSaved, draftsCleared } = await restoreBackup(backup);
       applyTheme(state.settings.theme);
       themeToggle.textContent = state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln";
-      pathSelect.value = state.settings.certificationPath;
+      const pathSelect = container.querySelector('select[name="certificationPath"]');
+      if (pathSelect) pathSelect.value = state.settings.certificationPath;
       minutesInput.value = state.settings.dailySessionMinutesTarget;
       startInput.value = state.settings.startDate;
       if (backup.settingsOnly) {
@@ -261,4 +257,94 @@ export async function render(container, ctx) {
   dangerCard.append(resetBtn, resetStatus);
 
   container.appendChild(dangerCard);
+}
+
+/** Einmal einen Ordner wählen, danach sichert die App nach jeder Einheit und Prüfung selbst. */
+function renderAutoBackup() {
+  const info = el("p", { attrs: { role: "status" } });
+  const actions = el("div", { class: "quiz-actions" });
+  const button = (text, run) => el("button", {
+    class: "secondary-btn",
+    text,
+    attrs: { type: "button" },
+    on: {
+      click: async () => {
+        try {
+          await run();
+          refresh();
+        } catch (error) {
+          refresh();
+          if (error.name !== "AbortError") info.textContent = "Dieser Ordner lässt sich nicht verwenden. Wähle bitte einen anderen.";
+        }
+        if (!actions.contains(document.activeElement)) actions.querySelector("button").focus();
+      }
+    }
+  });
+
+  function refresh() {
+    const current = readAutoBackupStatus();
+    const last = current?.at
+      ? `Zuletzt gesichert: ${new Date(current.at).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })} Uhr.`
+      : "Noch nicht gesichert.";
+    info.textContent = !current
+      ? "Wähle einmal einen Ordner, zum Beispiel in iCloud Drive. Danach sichert die App nach jeder Einheit und Prüfung von selbst."
+      : [
+        { ok: "", permission: "Der Browser braucht wieder deine Erlaubnis für den Ordner. Klicke auf „Jetzt sichern“.", error: "Die letzte Sicherung ist fehlgeschlagen. Prüfe, ob der Ordner noch vorhanden ist." }[current.state],
+        last,
+        current.keptAs ? `Im Ordner lag ein anderer Lernstand. Er ist als „${current.keptAs}“ erhalten.` : ""
+      ].filter(Boolean).join(" ");
+    actions.replaceChildren(...(current
+      ? [
+        button("Jetzt sichern", () => writeBackupNow({ ask: true })),
+        button("Anderen Ordner auswählen", chooseBackupFolder),
+        button("Automatik ausschalten", stopAutoBackup)
+      ]
+      : [button("Ordner auswählen", chooseBackupFolder)]));
+  }
+
+  refresh();
+  return el("section", { class: "auto-backup", attrs: { "aria-labelledby": "auto-backup-title" } }, [
+    el("h3", { text: "Automatische Sicherung", attrs: { id: "auto-backup-title" } }), info, actions
+  ]);
+}
+
+const PATH_OPTIONS = [
+  ["foundations", "Platform Foundations (empfohlen, Prüfung am Ende der Weiterbildung)"],
+  ["administrator", "Für später: Platform Administrator (mit Foundations-Grundwissen)"],
+  ["administrator-full", "Für später: Platform Administrator (inkl. Foundations)"]
+];
+
+function renderPathCard(ctx) {
+  const pathCard = el("div", { class: "card" }, [el("h2", { text: "Lernpfad" })]);
+  pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln und Übungen du bekommst, was das Glossar zuerst zeigt und welchem Wochenplan du folgst." }));
+  const pathSelect = el("select", { attrs: { name: "certificationPath" } },
+    PATH_OPTIONS.map(([value, text]) => offeredPaths.includes(value)
+      ? el("option", { text, attrs: { value } })
+      : el("option", { text: `${text} – Under construction`, attrs: { value, disabled: "" } })));
+  pathSelect.value = state.settings.certificationPath;
+  const pathStatus = el("p", { class: "item-hint settings-goal-status", attrs: { role: "status" } });
+  const toDashBtn = el("button", {
+    class: "secondary-btn",
+    text: "Zu Heute",
+    attrs: { type: "button", hidden: "" },
+    on: { click: () => ctx.navigate("#/dashboard") }
+  });
+  pathSelect.addEventListener("change", () => {
+    saveSettings({ certificationPath: pathSelect.value });
+    pathStatus.textContent = "Lernpfad gespeichert.";
+    toDashBtn.hidden = false;
+  });
+  pathCard.append(
+    el("label", { class: "filter-field", attrs: { "data-tour": "path" } }, [el("span", { text: "Aktueller Lernpfad" }), pathSelect]),
+    pathStatus,
+    toDashBtn,
+    el("p", {
+      class: "item-hint",
+      text: offeredPaths.length === 1
+        ? "Die Administrator-Pfade sind vorübergehend abgeschaltet und werden überarbeitet. Gespeicherter Lernfortschritt bleibt erhalten."
+        : "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
+        "Die Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest."
+    })
+  );
+  return pathCard;
 }

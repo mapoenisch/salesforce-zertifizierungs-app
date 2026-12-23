@@ -2,11 +2,13 @@
 
 import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { dueForPath, summarizeActivity, computeWeakDomains } from "../learning.js";
+import { buildQueue, describeQueue } from "../dailyQueue.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
-import { DAILY_DRAFT, readDailyDraft, writeDraft } from "../sessionDrafts.js";
+import { dailyDraftKey, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
 import { restartTour } from "../tourSteps.js";
+import { readAutoBackupStatus, writeBackupNow } from "../autoBackup.js";
 import { backupReminderDue, readLastExport, requestPersistentStorage } from "../backupReminder.js";
 
 export async function render(container, ctx) {
@@ -42,15 +44,20 @@ export async function render(container, ctx) {
 
   if (coldStart) {
     container.appendChild(withLogo(renderColdStartHero(ctx, { weekTarget, dailyDraft })));
+    container.append(...renderSessionPlan(dailyDraft, dueCount));
   } else {
     container.appendChild(withLogo(renderHero(ctx, {
       weekTarget, dueCount, pathActivity, scoredCount, dailyDraft
     })));
+    container.append(...renderSessionPlan(dailyDraft, dueCount));
     container.appendChild(renderCockpit({ certifications, all, answered, dueCount }));
   }
 
   if (!coldStart) requestPersistentStorage();
-  if (backupReminderDue(state.activity, readLastExport())) {
+  const autoBackup = readAutoBackupStatus();
+  if (autoBackup && autoBackup.state !== "ok") {
+    container.appendChild(renderBackupPaused(autoBackup));
+  } else if (backupReminderDue(state.activity, readLastExport())) {
     container.appendChild(renderBackupReminder(ctx));
   }
 
@@ -72,6 +79,36 @@ function renderBackupReminder(ctx) {
       on: { click: () => ctx.navigate("#/settings") }
     })
   ]);
+}
+
+/** Der Browser kann die Ordner-Erlaubnis nach einem Neustart zurücknehmen. Ein Klick erneuert sie. */
+function renderBackupPaused({ state: reason }) {
+  const reasonText = {
+    permission: "Automatische Sicherung ist angehalten: Der Browser braucht wieder deine Erlaubnis für den Ordner.",
+    error: "Automatische Sicherung ist angehalten: Die letzte Sicherung konnte nicht geschrieben werden. Prüfe, ob der Ordner noch vorhanden ist."
+  };
+  const text = el("p", { text: reasonText[reason], attrs: { role: "status" } });
+  const card = el("section", { class: "card", attrs: { "aria-label": "Sicherung" } }, [
+    text,
+    el("button", {
+      class: "secondary-btn",
+      text: "Sicherung fortsetzen",
+      attrs: { type: "button" },
+      on: {
+        click: async (event) => {
+          const button = event.currentTarget;
+          const status = await writeBackupNow({ ask: true });
+          if (status?.state === "ok") {
+            text.textContent = "Dein Lernstand ist wieder gesichert.";
+            button.remove();
+          } else {
+            text.textContent = status ? reasonText[status.state] : "Der Ordner ist nicht mehr gemerkt. Wähle ihn in den Einstellungen neu aus.";
+          }
+        }
+      }
+    })
+  ]);
+  return card;
 }
 
 // ---------- Tagesfokus ----------
@@ -101,7 +138,10 @@ function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
       attrs: { type: "button" },
       on: {
         click: () => {
-          writeDraft(DAILY_DRAFT, null);
+          // Ein anderer Tab kann inzwischen neu gestartet haben: Dessen Einheit wird fortgesetzt, nicht ersetzt.
+          const key = dailyDraftKey(dailyDraft.path);
+          const latest = readDraft(key);
+          if (latest?.sessionId === dailyDraft.sessionId && latest?.revision === dailyDraft.revision) writeDraft(key, null);
           ctx.navigate("#/learn");
         }
       }
@@ -183,6 +223,35 @@ function renderColdStartHero(ctx, { weekTarget, dailyDraft }) {
   if (weekTarget) card.appendChild(el("p", { class: "dashboard-focus-text", text: weekTarget.focus }));
   appendDraftResumeControls(card, ctx, dailyDraft, "Erste Einheit starten");
   return card;
+}
+
+// ---------- Vorschau der nächsten Einheit ----------
+
+/** Umfang, Zeit und Inhalte der Einheit, die der Startknopf öffnet. Ohne Aufgaben entfällt die Karte. */
+function renderSessionPlan(dailyDraft, dueCount) {
+  const queue = dailyDraft ? dailyDraft.queue.slice(dailyDraft.index) : buildQueue();
+  const plan = describeQueue(queue, state.progressByContentId);
+  if (!plan.total) return [];
+  const repeats = plan.repeats
+    ? `${plan.repeats} ${plan.repeats === 1 ? "Aufgabe" : "Aufgaben"}${dueCount > plan.repeats ? ` von ${dueCount} fälligen` : ""}`
+    : "Keine fällig";
+  const rows = [
+    ["Wiederholungen", repeats],
+    ["Neue Vokabeln", plan.vocabulary.join(", "), "en"],
+    ["Neue Definitionen", plan.definitions.join(", "), "en"],
+    ["Neue Fragen", plan.questions ? `${plan.questions} zu Themen, bei denen du sicher warst und trotzdem falsch lagst` : ""],
+    ["Neue Lesetexte", plan.readings ? `${plan.readings} mit Fragen` : ""]
+  ].filter(([, text]) => text);
+  return [el("section", { class: "card session-plan", attrs: { "aria-labelledby": "session-plan-title" } }, [
+    el("div", { class: "card-head-row" }, [
+      el("h2", { text: dailyDraft ? "Das kommt noch" : "Das steckt in der Einheit", attrs: { id: "session-plan-title" } }),
+      el("p", { class: "session-plan-size", text: `${plan.total} ${plan.total === 1 ? "Aufgabe" : "Aufgaben"}, rund ${plan.minutes} Minuten` })
+    ]),
+    el("dl", { class: "session-plan-list" }, rows.map(([label, text, lang]) => el("div", {}, [
+      el("dt", { text: label }),
+      el("dd", { text, attrs: lang ? { lang } : {} })
+    ])))
+  ])];
 }
 
 // ---------- Status-Reihe ----------

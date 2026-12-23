@@ -1,0 +1,175 @@
+// tests/e2e/backup.mjs — Automatische Sicherung mit echtem Ordnerzugriff (Port 8125).
+// Statt des Auswahldialogs dient das private Dateisystem des Browsers als Ordner.
+
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "sfz_app");
+const PORT = 8125;
+const BASE = process.env.E2E_URL?.replace(/\/$/, "") || `http://127.0.0.1:${PORT}`;
+const server = process.env.E2E_URL ? null : spawn("python3", ["serve.py", String(PORT)], { cwd: APP_DIR, stdio: "ignore" });
+const errors = [];
+let browser;
+
+async function open(setup) {
+  const context = await browser.newContext();
+  await context.addInitScript(setup);
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto(BASE + "/");
+  await page.waitForSelector(".tour-bubble");
+  await page.keyboard.press("Escape");
+  await page.locator(".onboarding-card-recommended .onboarding-choose-btn").click();
+  await page.waitForSelector(".active-path-banner");
+  return page;
+}
+
+const readFile = (page) => page.evaluate(async () => {
+  const root = await navigator.storage.getDirectory();
+  return (await (await root.getFileHandle("salesforce-lernstand.json")).getFile()).text();
+});
+
+/** Wartet, bis eine Sicherung mit der erwarteten Zahl an Antworten vorliegt, bei `after` eine neuere als diese. */
+async function savedEntries(page, count, after = null) {
+  let found;
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    // Beim Austausch der Datei ist sie im privaten Dateisystem kurz nicht da.
+    const text = await readFile(page).catch(() => "");
+    const saved = text ? JSON.parse(text) : null;
+    found = saved?.activityLog.length;
+    if (found === count && saved.exportedAt !== after) return saved;
+    await page.waitForTimeout(100);
+  }
+  assert.equal(found, count, "Zahl der gesicherten Antworten");
+}
+
+async function tempotraining(page) {
+  await page.goto(BASE + "/#/quiz");
+  await page.locator("button:has-text('Tempotraining starten')").click();
+  await page.locator(".exam-question .fall-option").first().click();
+  await page.locator(".exam-actions button:has-text('Abgeben')").click();
+  await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
+  await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')");
+}
+
+async function withFolder() {
+  const page = await open(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory(); });
+  await page.goto(BASE + "/#/settings");
+  await page.locator("button:has-text('Ordner auswählen')").click();
+  await page.waitForSelector("text=/Zuletzt gesichert/");
+  assert.equal(JSON.parse(await readFile(page)).activityLog.length, 0);
+
+  // Der Ordner bleibt nach dem Neuladen gemerkt, jeder abgeschlossene Test wird gesichert.
+  await page.reload();
+  await tempotraining(page);
+  await savedEntries(page, 1);
+
+  // Eine beendete Lerneinheit ebenso.
+  await page.goto(BASE + "/#/learn");
+  await page.locator("button", { hasText: "direkt abfragen" }).click();
+  await page.locator(".item-options .option-btn").first().click();
+  await page.locator(".item-card button", { hasText: "Prüfen" }).click();
+  await page.locator(".confidence-wrap .primary-btn").click();
+  await page.waitForSelector("text=/2 von \\d+/");
+  await page.locator("button:has-text('Einheit beenden')").click();
+  await savedEntries(page, 2);
+
+  // Ausschalten während einer laufenden Sicherung bleibt ausgeschaltet.
+  assert.equal(await page.evaluate(async () => {
+    const backup = await import("./js/autoBackup.js");
+    const proto = FileSystemFileHandle.prototype;
+    const { createWritable } = proto;
+    let stopped;
+    // Mitten im Schreiben ausschalten.
+    proto.createWritable = async function delayed(...args) {
+      stopped ??= backup.stopAutoBackup();
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      return createWritable.apply(this, args);
+    };
+    await backup.writeBackupNow();
+    await stopped;
+    proto.createWritable = createWritable;
+    const status = backup.readAutoBackupStatus();
+    await backup.chooseBackupFolder();
+    return status;
+  }), null);
+
+  // Rückweg: löschen, einspielen, gleiche Zahl an Einträgen.
+  const text = await readFile(page);
+  const before = JSON.parse(text);
+  await page.goto(BASE + "/#/settings");
+  await page.locator("button:has-text('Lernfortschritt löschen')").click();
+  await page.locator("dialog[open] button", { hasText: "Fortschritt löschen" }).click();
+  await page.waitForSelector(".active-path-banner");
+  await page.goto(BASE + "/#/settings");
+  await page.locator("input[type='file']").setInputFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(text) });
+  await page.locator("dialog[open] button", { hasText: "Lernstand ersetzen" }).click();
+  await page.waitForSelector("text=Lernstand importiert");
+  await page.locator("button:has-text('Jetzt sichern')").click();
+  const after = await savedEntries(page, before.activityLog.length, before.exportedAt);
+  assert.equal(after.activityLog.length, before.activityLog.length, "Aktivitäten nach dem Rückweg");
+  assert.equal(after.learningProgress.length, before.learningProgress.length, "Fortschrittseinträge nach dem Rückweg");
+
+  // Entzieht der Browser die Erlaubnis, sagt es die Startseite und bietet den Weg zurück an.
+  await page.evaluate(() => { FileSystemHandle.prototype.queryPermission = async () => "prompt"; });
+  await page.evaluate(() => { location.hash = "#/quiz"; });
+  await page.locator("button:has-text('Tempotraining starten')").click();
+  await page.locator(".exam-question .fall-option").first().click();
+  await page.locator(".exam-actions button:has-text('Abgeben')").click();
+  await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
+  await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("sfz-auto-backup")).state === "permission");
+  await page.evaluate(() => { location.hash = "#/dashboard"; });
+  await page.waitForSelector("text=/Automatische Sicherung .* angehalten/");
+  await page.evaluate(() => { FileSystemHandle.prototype.requestPermission = async () => "granted"; });
+  await page.locator("button:has-text('Sicherung fortsetzen')").click();
+  await page.waitForSelector("text=/Sicherung .* angehalten/", { state: "detached" });
+}
+
+async function withoutFolder() {
+  const page = await open(() => {
+    delete window.showDirectoryPicker;
+    window.shared = [];
+    navigator.canShare = ({ files }) => files.length === 1;
+    navigator.share = async ({ files }) => { window.shared.push(files[0].name); };
+  });
+  await page.goto(BASE + "/#/settings");
+  await page.waitForSelector("button:has-text('Lernstand exportieren')");
+  assert.equal(await page.locator("button:has-text('Ordner auswählen')").count(), 0, "Toter Knopf ohne Ordnerzugriff");
+  await page.locator("button:has-text('Sicherung teilen')").click();
+  await page.waitForSelector("text=Sicherung geteilt");
+  assert.match((await page.evaluate(() => window.shared))[0], /^salesforce-lernstand-.*\.json$/);
+  // Lehnt das System das Teilen ab, kommt die Datei als Download.
+  await page.evaluate(() => { navigator.share = async () => { throw new DOMException("nein", "NotAllowedError"); }; });
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("button:has-text('Sicherung teilen')").click()]);
+  assert.match(download.suggestedFilename(), /^salesforce-lernstand-/);
+}
+
+async function plain() {
+  const page = await open(() => {
+    delete window.showDirectoryPicker;
+    Object.defineProperty(navigator, "canShare", { value: undefined });
+  });
+  await page.goto(BASE + "/#/settings");
+  await page.waitForSelector("button:has-text('Lernstand exportieren')");
+  assert.equal(await page.locator("button:has-text('Sicherung teilen')").count(), 0, "Toter Knopf ohne Teilen-Funktion");
+}
+
+try {
+  for (let attempt = 0; ; attempt += 1) {
+    if ((await fetch(BASE + "/").catch(() => null))?.ok) break;
+    assert.ok(attempt < 60, `Server auf ${BASE} wurde nicht rechtzeitig bereit.`);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
+  await Promise.all([withFolder(), withoutFolder(), plain()]);
+  assert.deepEqual(errors, [], `Browser-Fehler: ${errors.join(" | ")}`);
+  console.log("Sicherung geprüft: Ordner, Teilen und Download.");
+} finally {
+  await browser?.close();
+  server?.kill();
+}

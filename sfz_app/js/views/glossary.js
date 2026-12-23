@@ -4,6 +4,7 @@ import { state, domainMap, pathCertifications, refreshLearningData } from "../st
 import { markForReview, markManyForReview, unmarkForReview } from "../learning.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, certLabel, formatDateDE, setMarkLabel } from "../utils.js";
+import { isOfferedContent } from "../learningScope.js";
 import { renderConfusables } from "../itemRenderer.js";
 
 const PAGE_SIZE = 40;
@@ -31,7 +32,7 @@ export async function render(container, ctx) {
   const filters = { search: "", certification: activePath === "administrator-full" ? "both" : activePath, examDomainId: "all", cefr: "both", status: "all" };
   const domainsById = domainMap();
   const domains = [...domainsById.values()].filter((d) => certifications.includes(d.certification));
-  const indexedVocab = state.content.vocabulary.map((v) => ({
+  const indexedVocab = state.content.vocabulary.filter(isOfferedContent).map((v) => ({
     v,
     termLower: v.term.toLowerCase(),
     explanationLower: v.germanExplanation.toLowerCase()

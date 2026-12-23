@@ -69,7 +69,7 @@ export function validateContent(content) {
     throw new Error("Content-Datei „manifest“: contentVersion fehlt.");
   }
   requireFields(content.vocabulary, "vocabulary", ["id", "certification", "examDomainId", "term", "clozeSentence", "options", "correctOption"]);
-  requireFields(content.definitions, "definitions", ["id", "certification", "examDomainId", "term", "definition"]);
+  requireFields(content.definitions, "definitions", ["id", "certification", "examDomainId", "term", "definition", "distractorDefinitions"]);
   requireFields(content.questions, "questions", ["id", "certification", "examDomainId", "questionText", "options"]);
   requireFields(content.practiceTasks, "practiceTasks", ["id", "certification", "examDomainId", "title", "instructions"]);
   requireFields(content.examDomains, "examDomains", ["id", "certification", "weightPercent"]);
@@ -79,7 +79,31 @@ export function validateContent(content) {
       throw new Error(`Content-Datei „readingPassages“: ${passage.id} hat keine Teilfragen.`);
     }
     requireFields(passage.questions, `readingPassages/${passage.id}/questions`, ["id", "text", "options"]);
+    if (!uniqueIds(passage.questions)) {
+      throw new Error(`Content-Datei „readingPassages“: Doppelte Teilfragen-ID bei ${passage.id}.`);
+    }
+    for (const question of passage.questions) requireAnswers(question, "readingPassages");
   }
+  for (const question of content.questions) requireAnswers(question, "questions");
+  for (const { id, distractorDefinitions } of content.definitions) {
+    if (!isTextList(distractorDefinitions)) {
+      throw new Error(`Content-Datei „definitions“: ${id} hat keine falschen Definitionen.`);
+    }
+  }
+  for (const task of content.practiceTasks) {
+    for (const field of ["steps", "verificationCriteria"]) {
+      if (task[field] !== undefined && !isTextList(task[field])) {
+        throw new Error(`Content-Datei „practiceTasks“: „${field}“ muss bei ${task.id} eine Liste aus Texten sein.`);
+      }
+    }
+  }
+  for (const { id, options, correctOption } of content.vocabulary) {
+    if (!isTextList(options)) throw new Error(`Content-Datei „vocabulary“: ${id} hat keine Antwortoptionen.`);
+    if (!options.includes(correctOption)) {
+      throw new Error(`Content-Datei „vocabulary“: „correctOption“ steht bei ${id} nicht in der Auswahl.`);
+    }
+  }
+  requireUniqueIdsAndDomains(content);
   for (const cert of ["foundations", "administrator"]) {
     if (!content.exams[cert]) throw new Error(`Content-Datei „exams“: Prüfungsfakten für ${cert} fehlen.`);
   }
@@ -91,6 +115,44 @@ function requireFields(records, name, fields) {
     for (const field of fields) {
       if (record?.[field] == null) {
         throw new Error(`Content-Datei „${name}“: Feld „${field}“ fehlt bei ${record?.id || "einem Eintrag"}.`);
+      }
+    }
+  }
+}
+
+function requireAnswers(question, name) {
+  if (!Array.isArray(question.options) || !question.options.length) {
+    throw new Error(`Content-Datei „${name}“: ${question.id} hat keine Antwortoptionen.`);
+  }
+  requireFields(question.options, `${name}/${question.id}/options`, ["id", "text"]);
+  if (question.options.some(({ correct }) => typeof correct !== "boolean")) {
+    throw new Error(`Content-Datei „${name}“: „correct“ muss bei ${question.id} true oder false sein.`);
+  }
+  if (!uniqueIds(question.options)) {
+    throw new Error(`Content-Datei „${name}“: Doppelte Options-ID bei ${question.id}.`);
+  }
+  const correct = question.options.filter((option) => option.correct).length;
+  if (!correct) throw new Error(`Content-Datei „${name}“: ${question.id} hat keine richtige Antwort.`);
+  if (question.type === "single-choice" && correct > 1) {
+    throw new Error(`Content-Datei „${name}“: ${question.id} braucht genau eine richtige Antwort.`);
+  }
+}
+
+const isTextList = (list) => Array.isArray(list) && list.length > 0 && list.every((text) => typeof text === "string" && text.trim());
+const uniqueIds = (records) => new Set(records.map(({ id }) => id)).size === records.length;
+
+/** Der Lernstand hängt an der ID, die Auswahl am Thema: Beides muss über alle Dateien stimmen. */
+function requireUniqueIdsAndDomains(content) {
+  const domains = domainMap(content.examDomains);
+  const seen = new Set();
+  for (const name of ["vocabulary", "definitions", "readingPassages", "questions", "practiceTasks"]) {
+    for (const { id, examDomainId, certification } of content[name]) {
+      if (seen.has(id)) throw new Error(`Content-Datei „${name}“: ID ${id} ist doppelt vergeben.`);
+      seen.add(id);
+      const domain = domains.get(examDomainId);
+      if (!domain) throw new Error(`Content-Datei „${name}“: Unbekanntes Prüfungsthema „${examDomainId}“ bei ${id}.`);
+      if (domain.certification !== certification) {
+        throw new Error(`Content-Datei „${name}“: Thema „${examDomainId}“ passt bei ${id} nicht zur Zertifizierung.`);
       }
     }
   }

@@ -7,6 +7,8 @@ import {
   examPassed,
   fullExamPool,
   gradeExamEntries,
+  restoreExamEntries,
+  scoredResults,
   selectExamEntries,
   summarizeExamDomains
 } from "../sfz_app/js/examSession.js";
@@ -33,7 +35,7 @@ test("Vollprüfung übernimmt Umfang, Zeit und Bestehensgrenze aus den offiziell
   assert.equal(administrator.passing, 68);
 });
 
-test("fehlender oder unbekannter Prüfungstyp bleibt eine Mini-Prüfung", () => {
+test("fehlender oder unbekannter Prüfungstyp ist ein Tempotraining", () => {
   for (const type of [undefined, "mini", "unbekannt", "toString"]) {
     const config = examConfig(type, exams);
     assert.equal(config.type, "mini");
@@ -89,4 +91,56 @@ test("Themenauswertung zählt offene Fragen mit und stellt das schwächste Thema
     { id: "schwach", correct: 0, total: 2 },
     { id: "stark", correct: 2, total: 2 }
   ]);
+});
+
+for (const [certification, total] of [["foundations", 45], ["administrator", 65]]) {
+  test(`Vollprüfung ${certification} stellt fünf ungewertete Fragen zusätzlich, ohne Zeit oder Gewichte zu ändern`, () => {
+    const { count, unscored, seconds } = examConfig(certification, exams);
+    assert.equal(unscored, 5);
+    assert.equal(seconds, exams[certification].minutes * 60);
+    const selection = selectExamEntries(fullExamPool(items, certification), domains, count, unscored);
+    assert.equal(selection.length, total);
+    assert.equal(new Set(selection.map(({ key }) => key)).size, total);
+    const scored = selection.filter((entry) => entry.scored !== false);
+    assert.equal(scored.length, count);
+    for (const [id, domain] of domains) {
+      if (domain.certification !== certification) continue;
+      const actual = scored.filter(({ item }) => item.content.examDomainId === id).length;
+      assert.ok(Math.abs(actual - count * domain.weightPercent / 100) < 1, `${id}: ${actual} gewertete Fragen`);
+    }
+  });
+}
+
+test("Tempotraining hat keine ungewerteten Fragen", () => {
+  assert.equal(examConfig("mini", exams).unscored, 0);
+});
+
+const question = (id, domain = "thema") => ({
+  contentType: "question",
+  content: { id, examDomainId: domain, options: [{ id: "x", correct: true }, { id: "y", correct: false }] }
+});
+
+test("reicht der Vorrat nicht, haben gewertete Fragen Vorrang", () => {
+  const selection = selectExamEntries([question("1"), question("2"), question("3")], domains, 2, 5);
+  assert.equal(selection.length, 3);
+  assert.equal(selection.filter(({ scored }) => scored === false).length, 1);
+});
+
+test("ungewertete Fragen zählen weder für das Ergebnis noch für die Themen", () => {
+  const entries = [question("1"), question("2"), question("3", "nur-ungewertet")]
+    .flatMap((item) => selectExamEntries([item], domains, 1));
+  entries[1].scored = false;
+  entries[2].scored = false;
+  const graded = gradeExamEntries(entries, new Map([["1", new Set(["x"])], ["2", new Set(["y"])]]));
+  assert.equal(graded.length, 3);
+  assert.deepEqual(scoredResults(graded).map(({ key }) => key), ["1"]);
+  assert.deepEqual(summarizeExamDomains(graded), [{ id: "thema", correct: 1, total: 1 }]);
+});
+
+test("ein Entwurf merkt sich ungewertete Fragen, ältere Entwürfe bleiben vollständig gewertet", () => {
+  const pool = [question("1"), question("2")];
+  const flags = (saved) => restoreExamEntries({ examKeys: ["1", "2"], ...saved }, pool).entries.map(({ scored }) => scored !== false);
+  assert.deepEqual(flags({ unscoredKeys: ["2"] }), [true, false]);
+  assert.deepEqual(flags({}), [true, true]);
+  assert.deepEqual(flags({ unscoredKeys: "defekt" }), [true, true]);
 });

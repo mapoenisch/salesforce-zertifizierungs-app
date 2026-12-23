@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "test:e2e": "node tests/e2e/smoke.mjs"
+    "test:e2e": "node --test tests/e2e/smoke.mjs tests/e2e/layout.mjs tests/e2e/backup.mjs tests/e2e/offline.mjs tests/e2e/tabs.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"
