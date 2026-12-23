@@ -9,7 +9,7 @@ globalThis.localStorage = {
   removeItem: (key) => store.delete(key)
 };
 
-const { offeredPaths, supportedPath } = await import("../sfz_app/js/learningScope.js");
+const { isOfferedContent, offeredPaths, supportedPath } = await import("../sfz_app/js/learningScope.js");
 const { state } = await import("../sfz_app/js/state.js");
 const { validateBackup } = await import("../sfz_app/js/exportImport.js");
 const { tourSteps } = await import("../sfz_app/js/tourSteps.js");
@@ -20,6 +20,11 @@ test("Nur Foundations wird angeboten", () => {
   assert.equal(supportedPath("foundations"), "foundations");
   assert.equal(supportedPath("administrator"), null);
   assert.equal(supportedPath("administrator-full"), null);
+});
+
+test("Inhalte abgeschalteter Pfade gelten als nicht angeboten", () => {
+  assert.equal(isOfferedContent({ certification: "foundations" }), true);
+  assert.equal(isOfferedContent({ certification: "administrator" }), false);
 });
 
 test("Wer einen abgeschalteten Pfad hatte, wählt neu und bekommt einen Hinweis", () => {
@@ -40,6 +45,17 @@ test("Sicherung mit abgeschaltetem Pfad behält den Administrator-Lernstand", ()
   assert.deepEqual(restored.settings, { theme: "dark" });
   assert.throws(() => validateBackup({ ...backup, settings: { certificationPath: "unbekannt" } },
     [{ content, contentType: "definition" }]), /Einstellungen/);
+});
+
+test("Sicherung mit unmöglicher Zertifizierung gilt als beschädigt", () => {
+  const content = { id: "def-fnd-001", certification: "foundations", examDomainId: "fnd-ecosystem", cefr: "B1" };
+  const other = { ...content, id: "def-fnd-002" };
+  const items = [content, other].map((entry) => ({ content: entry, contentType: "definition" }));
+  const [good, bad] = [content, other].map((entry) => sm2.emptyProgress(entry, "definition"));
+  const backup = (record) => ({ exportVersion: 1, trainer: "salesforce", learningProgress: [good, record], activityLog: [] });
+  assert.throws(() => validateBackup(backup({ ...bad, certification: "kaputt" }), items), /Eintrag 2/);
+  // Entfernte Inhalte sind keine Beschädigung und werden nur übersprungen.
+  assert.equal(validateBackup(backup({ ...bad, contentId: "entfernt" }), items).skipped.progress, 1);
 });
 
 test("Tour nennt keine abgeschalteten Pfade", () => {

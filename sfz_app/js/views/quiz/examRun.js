@@ -31,7 +31,8 @@ function optionLetter(idx) {
 
 export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam = null, navigate = (hash) => { location.hash = hash; }, { type = "mini" } = {}) {
   const exam = examConfig(savedExam ? savedExam.type : type, state.content.exams);
-  const draftKey = examDraftKey(exam.type);
+  const path = state.settings.certificationPath;
+  const draftKey = examDraftKey(exam.type, path);
   const host = el("section", { class: "exam-run" });
   runHost.replaceChildren(host);
   const contentVersion = state.content.manifest.contentVersion;
@@ -121,7 +122,7 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
     const nextRevision = lastStoredRevision + 1;
     const stored = writeDraft(draftKey, {
       type: exam.type,
-      path: state.settings.certificationPath,
+      path,
       contentVersion,
       sessionId,
       ownerId,

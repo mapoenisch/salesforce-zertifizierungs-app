@@ -4,8 +4,8 @@ import { afterEach, beforeEach, test } from "node:test";
 import { examConfig } from "../sfz_app/js/examSession.js";
 import * as drafts from "../sfz_app/js/sessionDrafts.js";
 
-const { DAILY_DRAFT, EXAM_DRAFT, clearSessionDrafts, readDraft } = drafts;
-const FULL = "sfz_full_exam_v1";
+const { DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT, adoptLegacyDrafts, clearSessionDrafts, dailyDraftKey, examDraftKey, readDraft } = drafts;
+const PATHS = ["foundations", "administrator", "administrator-full"];
 const previousStorage = globalThis.localStorage;
 let store;
 
@@ -23,46 +23,52 @@ test("Kurztest heißt Tempotraining", () => {
   assert.equal(examConfig("mini", {}).label, "Tempotraining");
 });
 
-test("Vollprüfung und Tempotraining haben getrennte Speicherplätze", () => {
-  assert.equal(drafts.examDraftKey("mini"), EXAM_DRAFT);
-  assert.equal(drafts.examDraftKey(undefined), EXAM_DRAFT);
-  assert.equal(drafts.examDraftKey("foundations"), FULL);
-  assert.equal(drafts.examDraftKey("administrator"), FULL);
+test("jede Prüfungsart und jeder Lernpfad hat einen eigenen Speicherplatz", () => {
+  assert.equal(examDraftKey(undefined, "foundations"), examDraftKey("mini", "foundations"));
+  assert.equal(examDraftKey("foundations", "administrator-full"), examDraftKey("administrator", "administrator-full"));
+  const keys = PATHS.flatMap((path) => [dailyDraftKey(path), examDraftKey("mini", path), examDraftKey(path, path)]);
+  assert.equal(new Set(keys).size, 9);
+  for (const legacy of [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT]) assert.ok(!keys.includes(legacy));
 });
 
-test("eine laufende Vollprüfung aus der alten Version wird übernommen", () => {
-  const saved = { type: "foundations", examKeys: ["q1"], deadline: 1, answers: [["q1", ["a"]]] };
-  store.set(EXAM_DRAFT, JSON.stringify(saved));
-  drafts.adoptLegacyFullExam();
-  assert.deepEqual(readDraft(FULL), saved);
+test("Entwürfe aus der alten Version ziehen an den Platz ihres Lernpfads um", () => {
+  const daily = { path: "administrator-full", queueIds: [{ id: "q1" }] };
+  const mini = { path: "foundations", examKeys: ["q1"] };
+  const full = { type: "administrator", path: "administrator", examKeys: ["q2"], answers: [["q2", ["a"]]] };
+  store.set(DAILY_DRAFT, JSON.stringify(daily));
+  store.set(EXAM_DRAFT, JSON.stringify(mini));
+  store.set(FULL_EXAM_DRAFT, JSON.stringify(full));
+  adoptLegacyDrafts();
+  assert.deepEqual(readDraft(dailyDraftKey("administrator-full")), daily);
+  assert.deepEqual(readDraft(examDraftKey("mini", "foundations")), mini);
+  assert.deepEqual(readDraft(examDraftKey("administrator", "administrator")), full);
+  assert.equal(store.size, 3);
+});
+
+test("eine Vollprüfung im früher gemeinsamen Platz wird als Vollprüfung übernommen", () => {
+  store.set(EXAM_DRAFT, JSON.stringify({ type: "foundations", path: "foundations", examKeys: ["q1"] }));
+  adoptLegacyDrafts();
+  assert.deepEqual(readDraft(examDraftKey("foundations", "foundations")).examKeys, ["q1"]);
   assert.equal(readDraft(EXAM_DRAFT), null);
 });
 
-test("ein alter Kurztest-Entwurf bleibt an seinem Platz", () => {
-  for (const type of [undefined, "mini"]) {
-    store.set(EXAM_DRAFT, JSON.stringify({ type, examKeys: ["q1"] }));
-    drafts.adoptLegacyFullExam();
-    assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["q1"]);
-    assert.equal(readDraft(FULL), null);
-  }
-});
+test("ist der neue Platz belegt oder nicht beschreibbar, bleibt der alte Entwurf liegen", () => {
+  const key = examDraftKey("foundations", "foundations");
+  store.set(key, JSON.stringify({ type: "foundations", path: "foundations", examKeys: ["neu"] }));
+  store.set(EXAM_DRAFT, JSON.stringify({ type: "foundations", path: "foundations", examKeys: ["alt"] }));
+  adoptLegacyDrafts();
+  assert.deepEqual(readDraft(key).examKeys, ["neu"]);
+  assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["alt"]);
 
-test("eine schon laufende Vollprüfung wird nicht durch einen alten Entwurf ersetzt", () => {
-  store.set(FULL, JSON.stringify({ type: "foundations", examKeys: ["neu"] }));
-  store.set(EXAM_DRAFT, JSON.stringify({ type: "foundations", examKeys: ["alt"] }));
-  drafts.adoptLegacyFullExam();
-  assert.deepEqual(readDraft(FULL).examKeys, ["neu"]);
-});
-
-test("lässt sich der neue Platz nicht beschreiben, bleibt der alte Entwurf erhalten", () => {
-  store.set(EXAM_DRAFT, JSON.stringify({ type: "administrator", examKeys: ["q1"] }));
+  store.delete(key);
   globalThis.localStorage.setItem = () => { throw new Error("voll"); };
-  drafts.adoptLegacyFullExam();
-  assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["q1"]);
+  adoptLegacyDrafts();
+  assert.deepEqual(readDraft(EXAM_DRAFT).examKeys, ["alt"]);
 });
 
-test("ein importierter Lernstand räumt alle drei Entwürfe weg", () => {
-  for (const key of [DAILY_DRAFT, EXAM_DRAFT, FULL]) store.set(key, "{}");
+test("ein importierter Lernstand räumt die Entwürfe aller Lernpfade und der alten Version weg", () => {
+  const keys = PATHS.flatMap((path) => [dailyDraftKey(path), examDraftKey("mini", path), examDraftKey(path, path)]);
+  for (const key of [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT, ...keys]) store.set(key, "{}");
   assert.equal(clearSessionDrafts(), true);
   assert.equal(store.size, 0);
 });

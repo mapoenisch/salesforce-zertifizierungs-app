@@ -6,7 +6,7 @@ import { buildQueue, describeQueue } from "../dailyQueue.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
-import { DAILY_DRAFT, readDailyDraft, writeDraft } from "../sessionDrafts.js";
+import { dailyDraftKey, readDailyDraft, writeDraft } from "../sessionDrafts.js";
 import { restartTour } from "../tourSteps.js";
 import { readAutoBackupStatus, writeBackupNow } from "../autoBackup.js";
 import { backupReminderDue, readLastExport, requestPersistentStorage } from "../backupReminder.js";
@@ -138,7 +138,7 @@ function appendDraftResumeControls(card, ctx, dailyDraft, defaultLabel) {
       attrs: { type: "button" },
       on: {
         click: () => {
-          writeDraft(DAILY_DRAFT, null);
+          writeDraft(dailyDraftKey(certification), null);
           ctx.navigate("#/learn");
         }
       }

@@ -4,7 +4,7 @@ import test from "node:test";
 import { restoreExamEntries } from "../sfz_app/js/examSession.js";
 import { restoreBackup, validateBackup } from "../sfz_app/js/exportImport.js";
 import { readDonePracticeTaskIds } from "../sfz_app/js/practiceTasks.js";
-import { DAILY_DRAFT, dailySubmissionId, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
+import { dailyDraftKey, dailySubmissionId, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
 import { isOlderVersion } from "../sfz_app/js/utils.js";
 import * as sm2 from "../sfz_app/js/sm2.js";
 
@@ -17,7 +17,7 @@ const question = (id, extra = {}) => ({
 
 function withDraft(draft, run) {
   const previous = globalThis.localStorage;
-  globalThis.localStorage = { getItem: (key) => (key === DAILY_DRAFT ? JSON.stringify(draft) : null) };
+  globalThis.localStorage = { getItem: (key) => (key === dailyDraftKey("foundations") ? JSON.stringify(draft) : null) };
   try {
     return run();
   } finally {

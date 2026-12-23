@@ -170,7 +170,7 @@ function parse(text) {
  */
 function isOlderCopy(text, backup) {
   const old = parse(text);
-  if (!Array.isArray(old?.activityLog)) return false;
+  if (!Array.isArray(old?.activityLog) || !Array.isArray(old.learningProgress)) return false;
   if (!containsAll(backup.activityLog.map(withoutId), old.activityLog.map(withoutId))) return false;
   return (Boolean(old.backupSource) && old.backupSource === backup.backupSource) ||
     (containsAll(backup.learningProgress ?? [], old.learningProgress) && containsAll(backup.practiceTaskState ?? [], old.practiceTaskState));

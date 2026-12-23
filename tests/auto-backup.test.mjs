@@ -99,6 +99,13 @@ test("in der eigenen Sicherung entfernte Vormerkungen brauchen keine Kopie", asy
   assert.equal((await writeToFolder(target, next)).keptAs, null);
 });
 
+test("eine Sicherung mit beschädigtem Fortschritt bleibt als Kopie liegen", async () => {
+  const own = { ...backup(activity(2)), backupSource: "dieses-geraet" };
+  const target = folder({ "salesforce-lernstand.json": JSON.stringify({ ...own, learningProgress: "kaputt" }) });
+  const { keptAs } = await writeToFolder(target, own);
+  assert.equal(read(target, keptAs).learningProgress, "kaputt");
+});
+
 test("zwei aufgehobene Stände mit gleichem Zeitpunkt überschreiben sich nicht", async () => {
   const other = (count) => JSON.stringify({ ...backup(activity(count, "2026-11-01")), exportedAt: "2026-11-01T12:30:00.000Z" });
   const target = folder({ "salesforce-lernstand.json": other(4) });

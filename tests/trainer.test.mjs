@@ -8,7 +8,7 @@ import { filterPool } from "../sfz_app/js/quizPools.js";
 import { validateContent } from "../sfz_app/js/contentLoader.js";
 import { selectSessionItems } from "../sfz_app/js/dailyQueue.js";
 import { validateBackup } from "../sfz_app/js/exportImport.js";
-import { DAILY_DRAFT, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
+import { dailyDraftKey, readDailyDraft } from "../sfz_app/js/sessionDrafts.js";
 import { formatDateDE } from "../sfz_app/js/utils.js";
 
 process.env.TZ = "Europe/Berlin";
@@ -358,7 +358,7 @@ test("Tagesentwurf bleibt auch nach Tageswechsel fortsetzbar und wird entspreche
   };
   try {
     const items = [{ content: { id: "voc-1" }, contentType: "vocabulary" }];
-    store.set(DAILY_DRAFT, JSON.stringify({
+    store.set(dailyDraftKey("foundations"), JSON.stringify({
       date: "2026-11-27",
       path: "foundations",
       queueIds: [{ id: "voc-1", introMode: true }],

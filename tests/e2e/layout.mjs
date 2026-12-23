@@ -47,13 +47,13 @@ async function openLongCase(page) {
   await page.goto(BASE + "/#/quiz");
   await page.locator("button:has-text('Foundations starten')").click();
   await page.waitForSelector(".exam-question");
-  const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("sfz_full_exam_v1")));
+  const draft = await page.evaluate(() => JSON.parse(localStorage.getItem("sfz_full_exam_v1:foundations")));
   const others = draft.examKeys.filter((key) => key !== longestKey);
   Object.assign(draft, { examKeys: [others[0], longestKey, ...others.slice(1, 44)], unscoredKeys: [], current: 1 });
   // Erst die Prüfung verlassen: Beim Schließen speichert sie ihren eigenen Stand.
   await page.goto("about:blank");
   await page.goto(BASE + "/#/progress");
-  await page.evaluate((value) => localStorage.setItem("sfz_full_exam_v1", value), JSON.stringify(draft));
+  await page.evaluate((value) => localStorage.setItem("sfz_full_exam_v1:foundations", value), JSON.stringify(draft));
   await page.goto("about:blank");
   await page.goto(BASE + "/#/quiz");
   await page.locator("button:has-text('Vollprüfung Foundations fortsetzen')").click();

@@ -149,6 +149,11 @@ function validateRecords(records, catalog, activity, legacy) {
 
     const item = catalog.get(record?.contentId);
     const id = activity ? record?.id : record?.contentId;
+    const section = activity ? "Aktivitätsprotokoll" : "Fortschritt";
+    // Bekannter Inhalt mit unmöglicher Zertifizierung: Die Datei ist beschädigt, nicht nur älter.
+    if (item && !belongsToTrainer(record)) {
+      throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
+    }
     const contentMismatch = !item ||
       item.contentType !== record.contentType ||
       item.content.certification !== record.certification ||
@@ -157,9 +162,8 @@ function validateRecords(records, catalog, activity, legacy) {
       skipped += 1;
       return;
     }
-    if (!belongsToTrainer(record) || ids.has(id) ||
+    if (ids.has(id) ||
         !validMeasurements(record) || (activity ? !validActivity(record) : !validProgress(record))) {
-      const section = activity ? "Aktivitätsprotokoll" : "Fortschritt";
       throw new Error(`${section}, Eintrag ${index + 1}: Aufgaben-ID oder Datensatz ist ungültig.`);
     }
     ids.add(id);

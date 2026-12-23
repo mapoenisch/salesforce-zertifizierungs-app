@@ -1,5 +1,5 @@
 const certifications = ["foundations", "administrator"];
-const paths = ["foundations", "administrator", "administrator-full"];
+export const paths = ["foundations", "administrator", "administrator-full"];
 
 /**
  * Zurzeit wählbare Lernpfade. "administrator" und "administrator-full" sind vorübergehend
@@ -9,6 +9,11 @@ export const offeredPaths = ["foundations"];
 
 export function belongsToTrainer(record) {
   return certifications.includes(record?.certification);
+}
+
+/** Gehört der Inhalt zu einem zurzeit wählbaren Lernpfad? */
+export function isOfferedContent(record) {
+  return offeredPaths.some((path) => path === record?.certification || path === "administrator-full");
 }
 
 export function supportedPath(path) {

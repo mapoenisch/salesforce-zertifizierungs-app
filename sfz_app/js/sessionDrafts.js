@@ -1,20 +1,37 @@
+import { paths } from "./learningScope.js";
 import { isCalendarDate, isOlderVersion } from "./utils.js";
 
 // Entwürfe bleiben lokal und werden getrennt vom abgeschlossenen Lernstand gespeichert.
+// Die Namen ohne Lernpfad stammen aus der alten Version. Neue Entwürfe tragen den Lernpfad im Namen.
 export const DAILY_DRAFT = "sfz_daily_session_v1";
 export const EXAM_DRAFT = "sfz_mini_exam_v1";
 export const FULL_EXAM_DRAFT = "sfz_full_exam_v1";
 
-/** Tempotraining und Vollprüfung überschreiben sich nicht gegenseitig. */
-export function examDraftKey(type) {
-  return type && type !== "mini" ? FULL_EXAM_DRAFT : EXAM_DRAFT;
+export function dailyDraftKey(path) {
+  return `${DAILY_DRAFT}:${path}`;
 }
 
-/** Früher teilten sich beide Prüfungsarten einen Speicherplatz. Eine laufende Vollprüfung zieht um. */
-export function adoptLegacyFullExam() {
-  const saved = readDraft(EXAM_DRAFT);
-  if (!saved || examDraftKey(saved.type) !== FULL_EXAM_DRAFT || readDraft(FULL_EXAM_DRAFT)) return;
-  if (writeDraft(FULL_EXAM_DRAFT, saved)) writeDraft(EXAM_DRAFT, null);
+/** Tempotraining und Vollprüfung überschreiben sich nicht gegenseitig, verschiedene Lernpfade auch nicht. */
+export function examDraftKey(type, path) {
+  return `${type && type !== "mini" ? FULL_EXAM_DRAFT : EXAM_DRAFT}:${path}`;
+}
+
+/**
+ * Entwürfe aus der alten Version ziehen an den Platz ihres Lernpfads um. Ist er belegt, bleibt der alte
+ * Entwurf liegen: An seinen Platz schreibt niemand mehr.
+ */
+export function adoptLegacyDrafts() {
+  for (const legacyKey of [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT]) {
+    const saved = readDraft(legacyKey);
+    if (!paths.includes(saved?.path)) continue;
+    const key = legacyKey === DAILY_DRAFT ? dailyDraftKey(saved.path) : examDraftKey(saved.type, saved.path);
+    if (!readDraft(key) && writeDraft(key, saved)) writeDraft(legacyKey, null);
+  }
+}
+
+/** Prüfen und Schreiben gehören zusammen, sonst kommt ein anderer Tab dazwischen. */
+export async function withDraftLock(key, run) {
+  return globalThis.navigator?.locks?.request ? navigator.locks.request(key, run) : run();
 }
 
 export function readDraft(key) {
@@ -36,7 +53,8 @@ export function writeDraft(key, draft) {
 }
 
 export function clearSessionDrafts() {
-  return [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT].map((key) => writeDraft(key, null)).every(Boolean);
+  const keys = paths.flatMap((path) => [dailyDraftKey(path), examDraftKey("mini", path), examDraftKey("full", path)]);
+  return [DAILY_DRAFT, EXAM_DRAFT, FULL_EXAM_DRAFT, ...keys].map((key) => writeDraft(key, null)).every(Boolean);
 }
 
 export function newSessionId() {
@@ -49,7 +67,7 @@ export function newSessionId() {
  * unveränderter Lösung.
  */
 export function readDailyDraft(date, path, items) {
-  const draft = readDraft(DAILY_DRAFT);
+  const draft = readDraft(dailyDraftKey(path));
   if (!draft || draft.path !== path || !Array.isArray(draft.queueIds) || !isCalendarDate(draft.date)) {
     return null;
   }

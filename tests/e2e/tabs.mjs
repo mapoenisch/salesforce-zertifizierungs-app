@@ -13,7 +13,7 @@ const server = process.env.E2E_URL ? null : spawn("python3", ["serve.py", String
 const errors = [];
 let browser;
 
-const draft = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("sfz_full_exam_v1")));
+const draft = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("sfz_full_exam_v1:foundations")));
 const startButton = (page, name = "Foundations") => page.locator(`button:has-text('${name} starten')`);
 
 async function openQuiz(context) {
@@ -63,8 +63,8 @@ try {
   await second.goto("about:blank");
   const third = await openQuiz(context);
   await third.evaluate(() => {
-    const { sessionId: _id, revision: _revision, ownerId: _owner, ...old } = JSON.parse(localStorage.getItem("sfz_full_exam_v1"));
-    localStorage.setItem("sfz_full_exam_v1", JSON.stringify(old));
+    const { sessionId: _id, revision: _revision, ownerId: _owner, ...old } = JSON.parse(localStorage.getItem("sfz_full_exam_v1:foundations"));
+    localStorage.setItem("sfz_full_exam_v1:foundations", JSON.stringify(old));
   });
   await second.goto(BASE + "/#/quiz");
   await second.locator("button:has-text('Verwerfen')").waitFor();
@@ -75,22 +75,77 @@ try {
   await second.waitForTimeout(300);
   assert.equal(await second.locator("dialog[open]").count(), 0, "Veraltete Karte eines alten Entwurfs fragt nach dem Verwerfen");
   assert.equal((await draft(third)).answers.length, 2);
-  const { sessionId: adopted } = await draft(third);
   await third.close();
 
-  // Prüfung eines anderen, zurzeit abgeschalteten Lernpfads: nicht sichtbar, aber nicht stillschweigend ersetzt.
-  await second.evaluate(() => {
-    const key = "sfz_full_exam_v1";
-    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), path: "administrator" }));
-  });
+  // Verwerfen prüft erst unter der Sperre: Was ein anderer Tab bis dahin speichert, bleibt.
+  const KEY = "sfz_full_exam_v1:foundations";
+  const holdLock = (page) => page.evaluate((key) => new Promise((ready) => {
+    navigator.locks.request(key, () => new Promise((release) => { window.releaseLock = release; ready(); }));
+  }), KEY);
+  const helper = await openQuiz(context);
   await second.reload();
-  await startButton(second, "Foundations").click();
-  await second.locator("dialog[open] button:has-text('Abbrechen')").click();
-  assert.equal((await draft(second)).sessionId, adopted, "Prüfung des anderen Lernpfads ist weg");
-  await startButton(second, "Foundations").click();
-  await second.locator("dialog[open] button:has-text('Verwerfen und neu starten')").click();
+  await second.locator("button:has-text('Verwerfen')").waitFor();
+  await holdLock(helper);
+  await second.locator("button:has-text('Verwerfen')").click();
+  await second.locator("dialog[open] button:has-text('Versuch verwerfen')").click();
+  await second.waitForTimeout(300);
+  await helper.evaluate((key) => {
+    const saved = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({ ...saved, revision: saved.revision + 1 }));
+    window.releaseLock();
+  }, KEY);
+  await second.waitForTimeout(300);
+  assert.equal((await draft(helper))?.answers.length, 2, "Verwerfen hat einen neueren Stand gelöscht");
+
+  // Zwei Tabs starten gleichzeitig: Nur einer bekommt den Platz.
+  await helper.evaluate((key) => localStorage.removeItem(key), KEY);
+  await second.reload();
+  const rival = await openQuiz(context);
+  await holdLock(helper);
+  await startButton(second).click();
+  await startButton(rival).click();
+  await second.waitForTimeout(300);
+  assert.equal(await draft(helper), null, "Start wartet nicht auf die Sperre");
+  await helper.evaluate(() => window.releaseLock());
   await second.waitForSelector(".exam-question");
-  assert.equal((await draft(second)).path, "foundations");
+  await rival.locator("h2:has-text('Unterbrochen: Vollprüfung')").waitFor();
+  assert.equal(await rival.locator(".exam-question").count(), 0);
+  const running = await draft(helper);
+  await rival.close();
+  await second.close();
+
+  // Entwürfe abgeschalteter Lernpfade aus der alten Version bleiben erhalten, ohne Foundations zu stören.
+  await helper.evaluate((saved) => {
+    localStorage.clear();
+    localStorage.setItem("salesforce-trainer-settings", JSON.stringify({ certificationPath: "foundations" }));
+    localStorage.setItem("salesforce-trainer-tour-seen", "true");
+    localStorage.setItem("sfz_mini_exam_v1", JSON.stringify({ ...saved, type: "administrator", path: "administrator" }));
+    localStorage.setItem("sfz_daily_session_v1", JSON.stringify({
+      date: "2026-12-22", path: "administrator-full", queueIds: [{ id: "q-fnd-001" }], index: 0, sessionId: "kombi"
+    }));
+  }, running);
+  await helper.reload();
+  await helper.waitForSelector(".mode-list");
+  if (await helper.locator(".tour-bubble").count()) await helper.keyboard.press("Escape");
+  await helper.locator("button:has-text('Tempotraining starten')").click();
+  await helper.waitForSelector(".exam-question");
+  await helper.goto(BASE + "/#/dashboard");
+  if (await helper.locator("dialog[open]").count()) await helper.locator("dialog[open] button:has-text('Versuch verwerfen')").click();
+  await helper.goto(BASE + "/#/learn");
+  await helper.locator("button:has-text('Pausieren')").click();
+  const kept = await helper.evaluate(() => Object.values({ ...localStorage })
+    .filter((text) => text.startsWith("{")).map((text) => JSON.parse(text)).filter((entry) => entry.path?.startsWith("administrator")));
+  assert.deepEqual(kept.map((entry) => entry.sessionId).sort(), [running.sessionId, "kombi"].sort(), "Entwurf eines anderen Lernpfads ist weg");
+
+  // Administrator-Inhalte erscheinen weder im Glossar noch über die Adresse.
+  await helper.goto(BASE + "/#/glossary");
+  await helper.locator("input[type=search]").fill("Case Escalation Rule");
+  await helper.waitForTimeout(400);
+  assert.equal(await helper.locator(".glossary-other-paths").count(), 0);
+  await helper.goto(BASE + "/#/quiz?domain=adm-automation");
+  await helper.waitForSelector(".mode-list");
+  assert.equal(await helper.locator(".filter-chip").count(), 0);
+  assert.ok(await helper.locator("button:has-text('Gezielt üben starten')").isEnabled());
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

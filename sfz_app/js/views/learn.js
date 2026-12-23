@@ -7,7 +7,7 @@ import { writeBackupNow } from "../autoBackup.js";
 import { renderItem } from "../itemRenderer.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, shuffle, focusContent, createSessionChrome, todayISO, formatDateDE, setMarkLabel } from "../utils.js";
-import { DAILY_DRAFT, dailySubmissionId, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
+import { dailyDraftKey, dailySubmissionId, newSessionId, readDailyDraft, readDraft, writeDraft } from "../sessionDrafts.js";
 import { readDonePracticeTaskIds, setPracticeTaskDone } from "../practiceTasks.js";
 
 export async function render(container, ctx) {
@@ -18,10 +18,11 @@ export async function render(container, ctx) {
   if (ctx.signal.aborted) return;
   const today = todayISO();
   const activePath = state.settings.certificationPath;
+  const draftKey = dailyDraftKey(activePath);
   const resumed = readDailyDraft(today, activePath, allLearnableContent());
   const firstQueue = resumed ? resumed.queue : buildQueue();
   if (firstQueue.length === 0) {
-    writeDraft(DAILY_DRAFT, null);
+    writeDraft(draftKey, null);
     const budgetBlocked = !resumed && buildQueue(999).length > 0;
     if (budgetBlocked) {
       const budgetCard = el("div", { class: "card" }, [
@@ -62,7 +63,7 @@ export async function render(container, ctx) {
     });
     freshBtn.addEventListener("click", () => {
       checkpoint = null;
-      writeDraft(DAILY_DRAFT, null);
+      writeDraft(draftKey, null);
       render(container, ctx);
     });
     previousDayBanner = el("div", { class: "card resume-previous-banner" }, [
@@ -122,7 +123,7 @@ export async function render(container, ctx) {
     let superseded = false;
 
     function isOutdated() {
-      const latest = readDraft(DAILY_DRAFT);
+      const latest = readDraft(draftKey);
       if (!initialized) {
         if (saved) {
           // Erst die gespeicherte Version vergleichen. Die neue ID gilt ab dem ersten Schreiben.
@@ -144,7 +145,7 @@ export async function render(container, ctx) {
     }
 
     window.addEventListener("storage", (event) => {
-      if (event.key === DAILY_DRAFT && !superseded && isOutdated()) {
+      if (event.key === draftKey && !superseded && isOutdated()) {
         markSuperseded();
       }
     }, { signal: ctx.signal });
@@ -160,7 +161,7 @@ export async function render(container, ctx) {
         itemDraft = { ...itemDraft, elapsedMs: itemElapsed() };
       }
       const nextRevision = lastStoredRevision + 1;
-      const stored = writeDraft(DAILY_DRAFT, {
+      const stored = writeDraft(draftKey, {
         date: today,
         startedDate: saved?.startedDate || saved?.date || today,
         path: activePath,
@@ -187,7 +188,7 @@ export async function render(container, ctx) {
       if (persistProgress() || superseded) ctx.navigate("#/dashboard");
     };
     stopBtn.onclick = () => {
-      if (!isOutdated() && !writeDraft(DAILY_DRAFT, null)) {
+      if (!isOutdated() && !writeDraft(draftKey, null)) {
         draftStatus.textContent = "Der Entwurf konnte nicht gelöscht werden.";
         return;
       }
@@ -280,7 +281,7 @@ export async function render(container, ctx) {
           }
           if (ctx.signal.aborted) {
             if (index < queue.length) persistProgress();
-            else writeDraft(DAILY_DRAFT, null);
+            else writeDraft(draftKey, null);
             return;
           }
           await step();
@@ -294,9 +295,9 @@ export async function render(container, ctx) {
   }
 
   async function finishRound() {
-    const canClear = !readDraft(DAILY_DRAFT) || readDraft(DAILY_DRAFT)?.ownerId === ownerId;
+    const canClear = !readDraft(draftKey) || readDraft(draftKey)?.ownerId === ownerId;
     checkpoint = null;
-    if (canClear) writeDraft(DAILY_DRAFT, null);
+    if (canClear) writeDraft(draftKey, null);
     writeBackupNow();
     previousDayBanner?.remove();
     draftStatus.textContent = "";

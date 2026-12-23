@@ -1,9 +1,9 @@
 // views/quiz/setup.js — Auswahlseite: Übungsarten, Filter und unterbrochene Prüfungen.
 
 import { state, refreshLearningData, domainMap, pathCertifications } from "../../state.js";
-import { EXAM_DRAFT, FULL_EXAM_DRAFT, adoptLegacyFullExam, examDraftKey, readDraft, writeDraft } from "../../sessionDrafts.js";
+import { examDraftKey, readDraft, withDraftLock, writeDraft } from "../../sessionDrafts.js";
 import { openExamEnglishModal } from "../examEnglish.js";
-import { el, clear, shuffle, certLabel, pathLabel, focusContent, confirmDialog, icon } from "../../utils.js";
+import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
 import { MINI_EXAM_COUNT, MINI_EXAM_SECONDS, examConfig, fullExamPool, isExamEligible, selectExamEntries } from "../../examSession.js";
 import { allQuizItems, filterPool } from "../../quizPools.js";
 import { startExam } from "./examRun.js";
@@ -37,7 +37,7 @@ function filterValueLabel(key, value) {
 
 function loadExamDraft(draftKey, path) {
   const saved = readDraft(draftKey);
-  if (saved?.path !== path || examDraftKey(saved.type) !== draftKey || !Number.isFinite(saved.deadline) ||
+  if (saved?.path !== path || examDraftKey(saved.type, path) !== draftKey || !Number.isFinite(saved.deadline) ||
       !Array.isArray(saved.examKeys) || !saved.examKeys.length) return null;
   return saved;
 }
@@ -62,7 +62,7 @@ export async function render(container, ctx) {
   const certifications = pathCertifications(activePath);
   const queryParams = new URLSearchParams(location.hash.split("?")[1] || "");
   const requestedDomain = queryParams.get("domain");
-  const validDomain = requestedDomain && domainMap().has(requestedDomain) ? requestedDomain : "all";
+  const validDomain = certifications.includes(domainMap().get(requestedDomain)?.certification) ? requestedDomain : "all";
   const defaultFilters = {
     certification: activePath === "administrator-full" ? "both" : activePath,
     examDomainId: "all", cefr: "both", format: "all", difficulty: "all", errorStatus: "all"
@@ -170,12 +170,13 @@ export async function render(container, ctx) {
   }
 
   const pauseToSetup = () => ctx.navigate("#/quiz");
-  adoptLegacyFullExam();
-  const savedExams = [EXAM_DRAFT, FULL_EXAM_DRAFT].map((draftKey) => loadExamDraft(draftKey, activePath)).filter(Boolean);
+  const miniKey = examDraftKey("mini", activePath);
+  const fullKey = examDraftKey("full", activePath);
+  const savedExams = [miniKey, fullKey].map((draftKey) => loadExamDraft(draftKey, activePath)).filter(Boolean);
   // Abgegebene oder abgelaufene Versuche werden nacheinander ausgewertet, sobald nichts anderes läuft.
   const dueExams = savedExams.filter((saved) => saved.submitted || saved.deadline <= Date.now());
   const runningExams = savedExams.filter((saved) => !dueExams.includes(saved));
-  const runningKeys = new Set(runningExams.map((saved) => examDraftKey(saved.type)));
+  const runningKeys = new Set(runningExams.map((saved) => examDraftKey(saved.type, activePath)));
 
   function updateSetup(message = "") {
     status.textContent = message;
@@ -186,8 +187,8 @@ export async function render(container, ctx) {
       : "Keine Aufgabe passt zu diesen Filtern.";
     freeBtn.disabled = count === 0;
     // Je Prüfungsart läuft nur ein Versuch; der Hinweis dazu steht in der Karte darüber.
-    examBtn.disabled = runningKeys.has(EXAM_DRAFT);
-    for (const button of fullExamBtns) button.disabled = runningKeys.has(FULL_EXAM_DRAFT);
+    examBtn.disabled = runningKeys.has(miniKey);
+    for (const button of fullExamBtns) button.disabled = runningKeys.has(fullKey);
   }
 
   const syncFiltersUI = renderFilterForm(fields, filters, defaultFilters, activePath, certifications, () => updateSetup());
@@ -200,7 +201,7 @@ export async function render(container, ctx) {
 
   /** Karte für einen unterbrochenen Versuch: fortsetzen, verwerfen oder nach Zeitablauf auswerten. */
   function resumeBanner(saved) {
-    const draftKey = examDraftKey(saved.type);
+    const draftKey = examDraftKey(saved.type, activePath);
     const { label } = examConfig(saved.type, state.content.exams);
     const info = el("p");
     const close = () => {
@@ -214,13 +215,15 @@ export async function render(container, ctx) {
     };
     const resume = () => {
       close();
-      const latest = currentDraft();
-      if (!latest) {
-        showSetup("Dieser Prüfungsentwurf ist nicht mehr verfügbar.");
-        return;
-      }
-      setup.hidden = true;
-      startExam(runHost, [], showSetup, pauseToSetup, latest, ctx.navigate);
+      return runLocked(draftKey, () => {
+        const latest = currentDraft();
+        if (!latest) {
+          showSetup("Dieser Prüfungsentwurf ist nicht mehr verfügbar.");
+          return;
+        }
+        setup.hidden = true;
+        startExam(runHost, [], showSetup, pauseToSetup, latest, ctx.navigate);
+      });
     };
     const discard = async () => {
       // Läuft der Versuch in einem anderen Tab weiter, zeigt die Auswahl erst den aktuellen Stand.
@@ -243,17 +246,19 @@ export async function render(container, ctx) {
         signal: ctx.signal
       });
       if (!confirmed || ctx.signal.aborted || !banner.isConnected) return;
-      if (!isCurrent()) {
+      await runLocked(draftKey, () => {
+        if (!isCurrent()) {
+          close();
+          pauseToSetup();
+          return;
+        }
+        if (!writeDraft(draftKey, null)) {
+          status.textContent = "Der Prüfungsentwurf konnte nicht gelöscht werden.";
+          return;
+        }
         close();
-        pauseToSetup();
-        return;
-      }
-      if (!writeDraft(draftKey, null)) {
-        status.textContent = "Der Prüfungsentwurf konnte nicht gelöscht werden.";
-        return;
-      }
-      close();
-      showSetup("Prüfungsentwurf verworfen.");
+        showSetup("Prüfungsentwurf verworfen.");
+      });
     };
     const banner = el("div", { class: "card studio-celebration-card" }, [
       el("h2", { text: `Unterbrochen: ${label}` }),
@@ -272,7 +277,7 @@ export async function render(container, ctx) {
         if (!setup.hidden) showSetup();
         return;
       }
-      info.textContent = `Die Prüfungszeit läuft weiter: aktuell noch ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")} Min. Restzeit · ${saved.answers?.length || 0} von ${saved.examKeys.length} Fragen beantwortet. Bis dahin kannst du ${draftKey === EXAM_DRAFT ? "kein neues Tempotraining" : "keine neue Vollprüfung"} starten.`;
+      info.textContent = `Die Prüfungszeit läuft weiter: aktuell noch ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")} Min. Restzeit · ${saved.answers?.length || 0} von ${saved.examKeys.length} Fragen beantwortet. Bis dahin kannst du ${draftKey === miniKey ? "kein neues Tempotraining" : "keine neue Vollprüfung"} starten.`;
     };
     const timer = setInterval(updateTime, 1000);
     ctx.signal.addEventListener("abort", () => clearInterval(timer), { once: true });
@@ -280,11 +285,20 @@ export async function render(container, ctx) {
     return banner;
   }
 
+  /** Der erste Schreibvorgang der Prüfung liegt noch innerhalb der Sperre. */
+  function runLocked(draftKey, run) {
+    return withDraftLock(draftKey, () => {
+      if (!ctx.signal.aborted && !setup.hidden) run();
+    });
+  }
+
   function evaluateDueExam() {
     const due = dueExams.shift();
     if (!due) return false;
     setup.hidden = true;
-    startExam(runHost, [], showSetup, pauseToSetup, due, ctx.navigate);
+    withDraftLock(examDraftKey(due.type, activePath), () => {
+      if (!ctx.signal.aborted) startExam(runHost, [], showSetup, pauseToSetup, due, ctx.navigate);
+    });
     return true;
   }
 
@@ -301,45 +315,29 @@ export async function render(container, ctx) {
     startFreePractice(runHost, shuffle(filterPool(allQuizItems(), filters)), showSetup);
   });
 
-  /**
-   * Ein anderer Tab oder Lernpfad kann seit dem Öffnen dieser Seite eine Prüfung gestartet haben.
-   * Sie wird nie stillschweigend ersetzt.
-   */
-  async function mayStart(type) {
-    const draftKey = examDraftKey(type);
-    if (loadExamDraft(draftKey, activePath)) {
-      pauseToSetup();
-      return false;
-    }
-    const other = readDraft(draftKey);
-    if (!other || other.path === activePath || !loadExamDraft(draftKey, other.path)) return true;
-    const { label } = examConfig(other.type, state.content.exams);
-    const confirmed = await confirmDialog(`Im Lernpfad „${pathLabel(other.path)}“ ist noch ein Versuch gespeichert (${label}, ${other.answers?.length || 0} von ${other.examKeys.length} Fragen beantwortet). Startest du hier neu, geht er verloren. Zum Behalten wechselst du in den Einstellungen den Lernpfad.`, {
-      cancelText: "Abbrechen",
-      confirmText: "Verwerfen und neu starten",
-      danger: true,
-      signal: ctx.signal
+  /** Ein anderer Tab kann seit dem Öffnen dieser Seite eine Prüfung gestartet haben. Sie wird nie ersetzt. */
+  function startNew(type, selectEntries) {
+    const draftKey = examDraftKey(type, activePath);
+    return runLocked(draftKey, () => {
+      if (loadExamDraft(draftKey, activePath)) {
+        pauseToSetup();
+        return;
+      }
+      setup.hidden = true;
+      startExam(runHost, selectEntries(), showSetup, pauseToSetup, null, ctx.navigate, { type });
     });
-    if (!confirmed || ctx.signal.aborted) return false;
-    const latest = readDraft(draftKey);
-    if (latest?.sessionId === other.sessionId && latest?.revision === other.revision) return true;
-    pauseToSetup();
-    return false;
   }
 
-  examBtn.addEventListener("click", async () => {
-    if (!(await mayStart("mini"))) return;
+  examBtn.addEventListener("click", () => startNew("mini", () => {
     const pool = filterPool(allQuizItems().filter(isExamEligible), defaultFilters);
-    setup.hidden = true;
-    startExam(runHost, selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT), showSetup, pauseToSetup, null, ctx.navigate);
-  });
+    return selectExamEntries(pool, domainMap(), MINI_EXAM_COUNT);
+  }));
 
-  async function startFullExam(certification) {
-    if (!(await mayStart(certification))) return;
-    const { count, unscored } = examConfig(certification, state.content.exams);
-    const entries = selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored);
-    setup.hidden = true;
-    startExam(runHost, entries, showSetup, pauseToSetup, null, ctx.navigate, { type: certification });
+  function startFullExam(certification) {
+    return startNew(certification, () => {
+      const { count, unscored } = examConfig(certification, state.content.exams);
+      return selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored);
+    });
   }
 
   evaluateDueExam();

@@ -190,11 +190,11 @@ try {
   await page.locator("dialog[open] button", { hasText: "Unterbrechen" }).click();
   await page.waitForSelector("button:has-text('Vollprüfung Foundations fortsetzen')");
   await page.evaluate(() => {
-    const draft = JSON.parse(localStorage.getItem("sfz_full_exam_v1"));
+    const draft = JSON.parse(localStorage.getItem("sfz_full_exam_v1:foundations"));
     // Die letzte gewertete Frage, damit sich das Ergebnis auf 39 verkürzt.
     const index = draft.examKeys.findLastIndex((key) => !draft.unscoredKeys.includes(key));
     draft.examKeys[index] = "entfernte-frage";
-    localStorage.setItem("sfz_full_exam_v1", JSON.stringify(draft));
+    localStorage.setItem("sfz_full_exam_v1:foundations", JSON.stringify(draft));
   });
   await page.reload({ waitUntil: "networkidle" });
   await page.locator("button:has-text('Vollprüfung Foundations fortsetzen')").click();
