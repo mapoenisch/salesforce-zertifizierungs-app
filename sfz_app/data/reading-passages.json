@@ -1088,14 +1088,25 @@
             "explanation": "Permission Sets steuern Zugriffsrechte, lösen aber kein Effizienzproblem beim E-Mail-Logging."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Welches Werkzeug deckt diesen Bedarf am besten ab?"
       }
     ],
     "signalWordAnalysis": [
       "'switching between their email inbox and Salesforce' und 'less manual copy-pasting' zeigen direkt auf eine E-Mail-Integrationslösung."
     ],
     "germanExplanation": "Outlook/Gmail Integration verbindet E-Mail-Programm und Salesforce, sodass Aktivitäten ohne Systemwechsel geloggt werden können.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers verbringen viel Zeit damit, zwischen ihrem E-Mail-Postfach und Salesforce zu wechseln, um Anrufe und E-Mails am richtigen Opportunity zu protokollieren. Das Management möchte, dass sie diese Aktivitäten mit weniger manuellem Kopieren und Einfügen erfassen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.app_for_outlook_setup_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.einstein_sales_aac.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud), and Lightning Platform in Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "outlook-integration"
   },
   {
     "id": "read-adm-014",
@@ -1312,14 +1323,25 @@
             "explanation": "Betrifft Dateneingabe, keinen Kollaborationsraum."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator empfehlen?"
       }
     ],
     "signalWordAnalysis": [
       "'visible only to the eight team members' schließt öffentliche Optionen aus."
     ],
     "germanExplanation": "Eine private Chatter Group grenzt Sichtbarkeit klar auf die gewünschten Mitglieder ein.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "scenarioDe": "Ein funktionsübergreifendes Projektteam bei Universal Containers möchte einen eigenen Raum, um Updates zu posten, Dateien zu teilen und sich gegenseitig Fragen zum Produktlaunch zu stellen – sichtbar nur für die acht beteiligten Teammitglieder.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "read-adm-018",
@@ -3059,7 +3081,8 @@
             "explanation": "Chatter Groups ermöglichen genau diese Art gemeinsamer, abgeschotteter Zusammenarbeit außerhalb eines einzelnen Datensatzes."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator für dieses Team erstellen?"
       }
     ],
     "signalWordAnalysis": [
@@ -3067,7 +3090,14 @@
       "'separate from any single record' schließt reine Case- oder Datensatz-gebundene Lösungen aus."
     ],
     "germanExplanation": "Chatter Groups bieten einen abgeschotteten, themenbezogenen Raum für Zusammenarbeit unabhängig von einem einzelnen Datensatz.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Ein funktionsübergreifendes Projektteam bei Universal Containers möchte einen eigenen Raum, sichtbar nur für seine acht Mitglieder, um Updates zu posten, Dateien zu teilen und sich gegenseitig Fragen zu einem bevorstehenden Produktlaunch zu stellen – unabhängig von einem einzelnen Datensatz.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "read-adm-043",
@@ -3109,7 +3139,8 @@
             "explanation": "Sendet periodisch Reports per E-Mail, keine Echtzeit-Feed-Einträge."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit diese Änderung im Chatter-Feed erscheint?"
       }
     ],
     "signalWordAnalysis": [
@@ -3117,7 +3148,14 @@
       "'without checking field history manually' schließt die reine Field History Tracking-Option aus, da diese keinen sichtbaren Feed-Beitrag erzeugt."
     ],
     "germanExplanation": "Feed Tracking sorgt dafür, dass definierte Feldänderungen sichtbar im Chatter-Feed des Datensatzes erscheinen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Universal Containers möchte, dass eine bestimmte Feldänderung an der Opportunity, etwa ein Phasenwechsel, automatisch als sichtbarer Beitrag im Chatter-Feed dieser Opportunity erscheint, damit Teammitglieder, die dem Datensatz folgen, benachrichtigt werden, ohne die Feldhistorie manuell prüfen zu müssen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "read-adm-044",
@@ -6284,13 +6322,21 @@
       }
     ],
     "signalWordAnalysis": [
-      "discoverable",
-      "only members read",
-      "record feed",
-      "Priority"
+      "'discoverable by nonmembers' und 'only members may read its posts' im Szenario.",
+      "'record feed' und 'Case Priority changes' im Szenario.",
+      "'Which two' in Teilfrage 2."
     ],
     "germanExplanation": "Private Gruppen sind auffindbar; Unlisted-Gruppen regulär nicht. Feed Tracking am Objekt aktivieren und Priority als Feld auswählen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "read-adm-exp-a8",

@@ -843,7 +843,13 @@
       "'automatic updates from the vendor' ist das Signal für ein Managed Package statt Unmanaged."
     ],
     "germanExplanation": "AgentExchange (früher AppExchange) ist die Quelle für Drittanbieter-Apps; Managed Packages ermöglichen Updates durch den Anbieter, im Gegensatz zu Unmanaged Packages.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000394757&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "managed-packages"
   },
   {
     "id": "q-adm-018",
@@ -886,7 +892,16 @@
       "'discuss updates and share files' sowie 'without it being visible to the entire company' verweisen auf eine private Chatter Group."
     ],
     "germanExplanation": "Chatter Groups sind das Werkzeug für themenbezogene, ggf. private Zusammenarbeit innerhalb Salesforce.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "q-adm-019",
@@ -1860,7 +1875,16 @@
       "'working at customer sites with unreliable internet access' verweist auf eine mobile Lösung mit Offline-Fähigkeit."
     ],
     "germanExplanation": "Die Salesforce Mobile App ist die passende Lösung für mobile Mitarbeitende mit eingeschränkter Konnektivität.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_offline.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_whats_available_offline.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-mobile-app"
   },
   {
     "id": "q-adm-024",
@@ -2543,10 +2567,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'their own set of tabs... grouped together... via the App Launcher' ist das Signal für einen Custom App."
+      "'their own set of tabs', 'grouped together' und 'via the App Launcher' sind das Signal für eine Custom App."
     ],
     "germanExplanation": "Ein Custom App bündelt eine eigene Tab-Auswahl für ein Team und ist über den App Launcher erreichbar.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.apps_lightning_create.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.identity_app_launcher.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "app-launcher"
   },
   {
     "id": "q-adm-038",
@@ -5030,10 +5063,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'needs a reminder to send a follow-up... in three days' ist das Signal für eine Task mit Fälligkeitsdatum."
+      "'needs a reminder to send a follow-up' und 'in three days' sind das Signal für eine Task mit Fälligkeitsdatum."
     ],
     "germanExplanation": "Tasks sind das Standardwerkzeug für persönliche To-dos mit einem Fälligkeitsdatum, im Unterschied zu Events, die einen konkreten Termin abbilden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activities.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "activities-tasks-and-events"
   },
   {
     "id": "q-adm-081",
@@ -5073,10 +5112,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'schedule a one-hour... meeting... at 2 PM... invite two internal colleagues' verweist eindeutig auf ein Event statt eine Task."
+      "'schedule a one-hour', 'at 2 PM' und 'invite two internal colleagues' verweisen eindeutig auf ein Event statt eine Task."
     ],
     "germanExplanation": "Events bilden konkrete Termine mit Datum, Uhrzeit und Teilnehmern ab und erscheinen entsprechend im Kalender, im Unterschied zu Tasks als reinen To-dos.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activities.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "activities-tasks-and-events"
   },
   {
     "id": "q-adm-082",
@@ -5168,7 +5213,13 @@
       "'display the company's own logo and brand colors instead of the default Salesforce look' verweist direkt auf die Branding-Einstellungen."
     ],
     "germanExplanation": "Die Branding-Einstellungen der Salesforce Mobile App erlauben es, Logo und Farben an das Corporate Design des Unternehmens anzupassen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_customize_branding.htm&language=en_US&type=5",
+      "edition": "Setup for the Salesforce mobile app: both Salesforce Classic and Lightning Experience; Setup available in Salesforce Classic in all editions except Database.com; Setup available in Lightning Experience in Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-mobile-app"
   },
   {
     "id": "q-adm-084",
@@ -5211,7 +5262,13 @@
       "'beyond just building one Lightning page' zeigt, dass eine reine Seite nicht reicht; nötig ist die separate Formfaktor-Aktivierung."
     ],
     "germanExplanation": "Lightning Pages können getrennt für Phone- und Desktop-Formfaktoren aktiviert werden, sodass Nutzer je nach Gerät unterschiedliche, optimierte Layouts sehen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_customize_lex_pages_activate.htm&language=en_US&type=5",
+      "edition": "Lightning App Builder: both Salesforce Classic and Lightning Experience; Lightning Home and utility bar pages: Lightning Experience; Lightning app and record pages: both the Salesforce mobile app and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lightning-app-builder"
   },
   {
     "id": "q-adm-085",
@@ -5254,7 +5311,16 @@
       "'freely view and modify every component after installing it, without depending on the original creator' schließt Managed Packages aus."
     ],
     "germanExplanation": "Unmanaged Packages sind nach der Installation vollständig editierbar, im Gegensatz zu Managed Packages, die typischerweise für versionierte Anbieter-Updates gedacht sind.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.os_managed_and_unmanaged_components_in_managed_packages.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.distribution_managing_packages.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "managed-packages"
   },
   {
     "id": "q-adm-086",
@@ -5297,7 +5363,13 @@
       "'before it becomes publicly listed' verweist auf einen vorgeschalteten Prüfprozess für Drittanbieter-Apps."
     ],
     "germanExplanation": "Vor der öffentlichen Veröffentlichung auf dem AgentExchange (früher AppExchange) durchlaufen Pakete typischerweise eine Sicherheitsprüfung durch Salesforce.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000394757&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentexchange-solutions"
   },
   {
     "id": "q-adm-087",
@@ -5338,10 +5410,19 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'realistic advantages' verlangt eine nüchterne Abwägung statt übertriebener Versprechen wie 'always free' oder 'guarantees'."
+      "'realistic advantages' verlangt eine nüchterne Abwägung statt übertriebener Versprechen wie garantierter Passung oder Kostenlosigkeit."
     ],
     "germanExplanation": "AgentExchange-Pakete (früher AppExchange) bieten vor allem Geschwindigkeit und ein geprüftes Grundvertrauen, ersetzen aber nicht zwingend jede individuelle Konfiguration und sind nicht generell kostenlos.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000394757&language=en_US&type=1",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.distribution_managing_packages.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "agentexchange-solutions"
   },
   {
     "id": "q-adm-088",
@@ -12223,7 +12304,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An executive committee needs a private Chatter space to discuss confidential M&A deals. Non-members must not be able to find the group in search results or see that it exists, and only group owners/managers should add members. Which Chatter Group access type should be created?",
-    "questionTextDe": "Welcher Chatter-Gruppenzugriffstyp sollte erstellt werden?",
+    "questionTextDe": "Ein Führungsgremium braucht einen privaten Chatter-Raum für vertrauliche M&A-Deals. Nichtmitglieder dürfen die Gruppe weder in Suchergebnissen finden noch sehen, dass sie existiert, und nur Gruppeninhaber/-manager sollen Mitglieder hinzufügen. Welcher Chatter-Gruppenzugriffstyp sollte erstellt werden?",
     "type": "single-choice",
     "options": [
       {
@@ -12240,7 +12321,7 @@
       },
       {
         "id": "c",
-        "text": "Unlisted Chatter Group (with 'Allow Customers' unchecked)",
+        "text": "Unlisted Chatter Group",
         "correct": true,
         "explanation": "Nur eine Unlisted-Gruppe ist für Außenstehende unsichtbar."
       },
@@ -12252,10 +12333,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Non-members must not be able to find the group in search results or see that it exists\". Distraktoren: Private Gruppen sind in der Suche sichtbar (nur Inhalte sind verborgen)."
+      "Signalbegriffe: \"Non-members must not be able to find the group in search results or see that it exists\". Bei privaten Gruppen sind die Inhalte verborgen, die Gruppe selbst bleibt aber auffindbar."
     ],
     "germanExplanation": "Eine Unlisted Chatter Group ist im Gegensatz zu einer Private Group für Nicht-Mitglieder komplett unsichtbar (weder in der Suche noch in Gruppenlisten auffindbar).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter Group Access Types (Public, Private, Unlisted)."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter Group Access Types (Public, Private, Unlisted).",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "adm-new-074",
@@ -12266,12 +12356,12 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A field sales team relies heavily on the Salesforce Mobile App while visiting customer sites. Which two statements accurately describe Salesforce Mobile App customization and capabilities? (Choose two.)",
-    "questionTextDe": "Welche zwei Aussagen beschreiben die Anpassung und Funktionen der Salesforce Mobile App korrekt? (Wähle zwei.)",
+    "questionTextDe": "Ein Außendienst-Vertriebsteam nutzt die Salesforce Mobile App intensiv bei Kundenbesuchen. Welche zwei Aussagen beschreiben die Anpassung und Funktionen der Salesforce Mobile App korrekt? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Administrators can customize the mobile navigation menu order via Setup > Mobile Navigation",
+        "text": "Administrators can customize the mobile navigation menu in Setup",
         "correct": true,
         "explanation": "Die Reihenfolge im mobilen Menü legst du im Setup fest."
       },
@@ -12283,9 +12373,9 @@
       },
       {
         "id": "c",
-        "text": "Validation Rules and Field-Level Security are bypassed when saving records offline on mobile devices",
+        "text": "Every record and record type is cached automatically, so all records are editable offline",
         "correct": false,
-        "explanation": "Regeln und Feldsicherheit gelten auch mobil."
+        "explanation": "Offline sind nur zwischengespeicherte Datensätze bearbeitbar; standardmäßig werden bis zu 30 zuletzt genutzte Datensätze je Objekt und höchstens 30 Record Types je Objekt zwischengespeichert."
       },
       {
         "id": "d",
@@ -12295,11 +12385,21 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Salesforce Mobile App customization and capabilities\". Distraktoren: Keine separate Lizenz nötig",
-      "Sicherheit und Validierung greifen beim Sync."
+      "Signalbegriffe: \"Salesforce Mobile App\", \"customization and capabilities\".",
+      "Keine separate Lizenz nötig; die App ist in den üblichen Salesforce-Lizenzen enthalten."
     ],
     "germanExplanation": "Administratoren können das Navigationsmenü der Salesforce Mobile App im Setup anpassen und Lightning Record Pages gezielt für den Formfaktor 'Phone' aktivieren.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Customize the Salesforce Mobile App."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Customize the Salesforce Mobile App.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_customize_nav_menu.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_requirements.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_customize_lex_pages_activate.htm&language=en_US&type=5"
+      ],
+      "edition": "Setup for the Salesforce mobile app: both Salesforce Classic and Lightning Experience; Setup available in Salesforce Classic in all editions except Database.com; Setup available in Lightning Experience in Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "salesforce-mobile-app"
   },
   {
     "id": "adm-new-075",
@@ -12310,7 +12410,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A VP of Sales wants to automatically highlight key changes to Opportunity `Amount`, `Stage`, and `CloseDate` directly in the Chatter feed on Opportunity records so team members can comment on deal updates. Which feature should the administrator configure?",
-    "questionTextDe": "Welche Funktion sollte der Administrator konfigurieren?",
+    "questionTextDe": "Ein VP of Sales möchte wichtige Änderungen an Opportunity-`Amount`, `Stage` und `CloseDate` automatisch direkt im Chatter-Feed der Opportunity-Datensätze hervorheben, damit Teammitglieder Deals-Updates kommentieren können. Welche Funktion sollte der Administrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
@@ -12339,10 +12439,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"highlight key changes ... directly in the Chatter feed on Opportunity records so team members can comment\"."
+      "Signalbegriffe: \"highlight key changes\", \"directly in the Chatter feed on Opportunity records\", \"team members can comment\"."
     ],
     "germanExplanation": "Chatter Feed Tracking (bis zu 20 Felder pro Objekt) postet Feldänderungen automatisch in den Chatter-Feed des Datensatzes und ermöglicht direkte Kommentare.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Customize Chatter Feed Tracking."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Customize Chatter Feed Tracking.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "adm-new-076",
@@ -12353,7 +12459,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A company uses Microsoft Outlook and wants sales reps to view Salesforce records inside Outlook, log emails and calendar events to Salesforce automatically, and sync contacts without installing or maintaining legacy desktop plug-ins. Which cloud-based integration solution should the administrator implement?",
-    "questionTextDe": "Welche cloudbasierte Integrationslösung sollte der Administrator implementieren?",
+    "questionTextDe": "Ein Unternehmen nutzt Microsoft Outlook und möchte, dass Vertriebsmitarbeiter Salesforce-Datensätze direkt in Outlook ansehen, E-Mails und Kalendereinträge automatisch in Salesforce protokollieren und Kontakte synchronisieren können, ohne veraltete Desktop-Plug-ins zu installieren oder zu pflegen. Welche cloudbasierte Integrationslösung sollte der Administrator implementieren?",
     "type": "single-choice",
     "options": [
       {
@@ -12385,7 +12491,16 @@
       "Signalbegriffe: \"Microsoft Outlook\", \"log emails and calendar events to Salesforce automatically\", \"without installing or maintaining legacy desktop plug-ins\"."
     ],
     "germanExplanation": "Die Outlook Integration in Verbindung mit Einstein Activity Capture synchronisiert E-Mails, Termine und Kontakte cloudbasiert ohne veraltete Desktop-Add-ins.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Outlook Integration & Einstein Activity Capture."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Outlook Integration & Einstein Activity Capture.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.app_for_outlook_setup_parent.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.einstein_sales_aac.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud), and Lightning Platform in Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "outlook-integration"
   },
   {
     "id": "adm-new-077",
@@ -12396,7 +12511,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Project teammates collaborate in Chatter. They must keep using one published internal Salesforce File after a policy update, without creating a duplicate file. What should the authorized publisher do?",
-    "questionTextDe": "Ein Team nutzt eine veröffentlichte Salesforce-Datei. Nach einer Änderung soll derselbe Eintrag weiterverwendet werden. Was tut der berechtigte Herausgeber?",
+    "questionTextDe": "Projektteammitglieder arbeiten in Chatter zusammen. Nach einer Richtlinienänderung müssen sie weiterhin eine veröffentlichte interne Salesforce-Datei verwenden, ohne eine doppelte Datei anzulegen. Was sollte der berechtigte Herausgeber tun?",
     "type": "single-choice",
     "options": [
       {
@@ -12425,11 +12540,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "same file",
-      "after update"
+      "'keep using one published internal Salesforce File' und 'without creating a duplicate file'."
     ],
     "germanExplanation": "Eine neue Version aktualisiert den Inhalt desselben Dateieintrags.",
-    "source": "https://help.salesforce.com/s/articleView?id=collab_files_upload_new_version.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=collab_files_upload_new_version.htm&type=5",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_files_versioning.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "files-and-content"
   },
   {
     "id": "adm-new-080",
