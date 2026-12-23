@@ -1,5 +1,63 @@
 [
   {
+    "id": "read-adm-001",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants incoming support cases to be automatically routed to the correct queue based on case priority without Apex code. Additionally, cases that remain in status 'New' without a first agent response after 24 business hours (based on configured Business Hours) must be escalated automatically.",
+    "questions": [
+      {
+        "id": "read-adm-001-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure to meet this requirement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A case assignment rule combined with an escalation rule.",
+            "correct": true,
+            "explanation": "Assignment Rules routen Cases deklarativ nach Kriterien wie Priorität; Escalation Rules erledigen die 24-Stunden-SLA. Beides geht ohne Apex."
+          },
+          {
+            "id": "b",
+            "text": "A custom Apex trigger on the Case object that routes each case and checks its age.",
+            "correct": false,
+            "explanation": "Verstößt gegen 'without writing any Apex code'."
+          },
+          {
+            "id": "c",
+            "text": "A single validation rule on the Case object that requires a queue for every priority.",
+            "correct": false,
+            "explanation": "Validation Rules verhindern falsche Dateneingabe, lösen aber keine Zuweisung oder Eskalation aus."
+          },
+          {
+            "id": "d",
+            "text": "Manually reassigning cases each morning.",
+            "correct": false,
+            "explanation": "Kein automatisierter, skalierbarer Prozess."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'without writing any Apex code' schließt code-basierte Optionen aus.",
+      "'ensure that' markiert eine Pflichtbedingung (24-Std.-Eskalation)."
+    ],
+    "germanExplanation": "Case Assignment Rules übernehmen die kriterienbasierte Zuweisung. Escalation Rules reagieren auf definierte Bedingungen (z. B. Status noch ‚New‘ / fehlende Erstreaktion, nicht bloßes Fallalter) in Verbindung mit hinterlegten Business Hours – komplett deklarativ ohne Apex.",
+    "source": "Eigene Formulierung; Salesforce Help: Set Up Escalation Rules (service.rules_escalation_create.htm)",
+    "topicKey": "assignment-and-escalation-rules",
+    "scenarioDe": "Universal Containers möchte eingehende Support-Cases ohne Apex-Code anhand der Priorität automatisch an die passende Queue routen. Zusätzlich sollen Cases, die nach 24 Geschäftsstunden (gemäß konfigurierten Business Hours) noch im Status ‚New‘ ohne Erstreaktion sind, automatisch eskaliert werden.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Service Cloud (Agentforce Service)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-002",
     "certification": "administrator",
     "examDomainId": "adm-automation",
@@ -50,6 +108,180 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
+    "id": "read-adm-003",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "With Organization-Wide Defaults for Account and Opportunity set to Private and no broader Role Hierarchy grants, a new external consultant will work for six weeks. They need to view and edit Opportunities and Accounts only for one specific business unit, and access must be cleanly revocable by deactivating their user at contract end.",
+    "questions": [
+      {
+        "id": "read-adm-003-q1",
+        "type": "single-choice",
+        "text": "What is the best combination of features for the administrator to use?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A System Administrator profile for the consultant, since it guarantees access to everything that could possibly be needed during the project, and it can simply be removed again afterwards.",
+            "correct": false,
+            "explanation": "Verstößt klar gegen 'must not be able to see any other data' und reicht viel zu weit."
+          },
+          {
+            "id": "c",
+            "text": "Changing the organization-wide default for Opportunity and Account to Public Read/Write, so that the consultant can work with the business unit's records without any further setup or assignment.",
+            "correct": false,
+            "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für den Consultant."
+          },
+          {
+            "id": "a",
+            "text": "A minimal profile, a scoped permission set, and a criteria-based sharing rule to a public group (plus deactivating the user at contract end).",
+            "correct": true,
+            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte, die Sharing Rule über eine Public Group teilt exakt den Geschäftsbereich, und am Vertragsende sperrt die Deaktivierung den Zugang zuverlässig."
+          },
+          {
+            "id": "d",
+            "text": "Adding the consultant directly to the CEO's role.",
+            "correct": false,
+            "explanation": "Würde über die Role Hierarchy Zugriff auf weit mehr Daten geben als nötig und wäre schwer sauber wieder zu entfernen."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welche Funktionskombination sollte der Administrator verwenden?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only for one specific business unit' und 'must not be able to see any other data' verlangen eine restriktive, eng begrenzte Lösung.",
+      "'easy to fully remove' spricht für Permission Set statt tief verschachtelter Rollenänderung."
+    ],
+    "germanExplanation": "Nur bei restriktivem OWD (Private) und ohne weitere Zugriffswege (z. B. höhere Rolle) greift die Trennung exakt: minimales Profil plus Permission Set für Objektrechte, eine kriterienbasierte Sharing Rule über eine Public Group für den Geschäftsbereich und die Deaktivierung des Benutzerkontos am Vertragsende.",
+    "source": "Eigene Formulierung; Salesforce Help: Sharing Rule Types (platform.security_sharing_rule_types.htm)",
+    "topicKey": "sharing-and-offboarding",
+    "scenarioDe": "Bei auf ‚Private‘ gesetzten Organization-Wide Defaults für Account und Opportunity (ohne weitere Freigaben über die Role Hierarchy) soll ein externer Berater sechs Wochen lang mitarbeiten. Er darf nur Opportunities und Accounts eines bestimmten Geschäftsbereichs sehen und bearbeiten; zum Vertragsende soll der Zugriff sauber per Benutzer-Deaktivierung enden.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rule_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "read-adm-004",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers just acquired a smaller company and needs to grant the new employees a few additional object and field permissions on top of the existing sales profile, while keeping all baseline permissions identical and avoiding duplicating the entire profile.",
+    "questions": [
+      {
+        "id": "read-adm-004-q1",
+        "type": "single-choice",
+        "text": "Which approach best fits the requirement of keeping most access identical while avoiding profile duplication?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Clone the entire sales profile for the new employees and then manually review and adjust every single permission and setting in the copy.",
+            "correct": false,
+            "explanation": "Widerspricht 'avoid duplicating the entire profile'."
+          },
+          {
+            "id": "c",
+            "text": "Create a new role in the role hierarchy for the new employees and place it above the existing sales role so they receive the extra access.",
+            "correct": false,
+            "explanation": "Rollen steuern Datensatzsichtbarkeit über Hierarchie, nicht objektbezogene CRUD-Unterschiede."
+          },
+          {
+            "id": "d",
+            "text": "Set a new organization-wide default just for the new employees.",
+            "correct": false,
+            "explanation": "OWD gilt organisationsweit pro Objekt, nicht personenbezogen."
+          },
+          {
+            "id": "a",
+            "text": "Keep the existing profile and add a small permission set for the additional access the new employees need.",
+            "correct": true,
+            "explanation": "Vermeidet Profil-Duplizierung, indem die gemeinsame Basis im Profil bleibt und nur die Unterschiede über ein Permission Set ergänzt werden."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welcher Ansatz erfüllt die Anforderung am besten, ohne das Profil zu duplizieren?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'most of the underlying object and field access should stay identical' schließt eine komplette Profilduplizierung aus.",
+      "'avoid duplicating' ist das zentrale Einschränkungssignal."
+    ],
+    "germanExplanation": "Ein Permission Set kann bestehende Profilrechte ausschließlich erweitern (niemals einschränken). Wenn alle Basisrechte gleich bleiben und nur zusätzliche Rechte nötig sind, ergänzt du das bestehende Profil schlank um ein Permission Set.",
+    "source": "Eigene Formulierung; Salesforce Help: Permission Sets (platform.perm_sets_overview.htm)",
+    "topicKey": "permission-sets",
+    "scenarioDe": "Universal Containers hat ein kleineres Unternehmen übernommen und muss den neuen Mitarbeitern zusätzlich zum bestehenden Vertriebsprofil einige weitere Objekt- und Feldberechtigungen gewähren, während die Basisrechte identisch bleiben und das gesamte Profil nicht geklont werden soll.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "read-adm-005",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers tracks warranty claims linked to a custom object 'Covered Equipment'. Each warranty claim must always belong to exactly one Covered Equipment record, cannot exist without it, and the company wants the total value of open claims per equipment record to update automatically via a filtered roll-up summary field.",
+    "questions": [
+      {
+        "id": "read-adm-005-q1",
+        "type": "single-choice",
+        "text": "Which relationship type should connect the Warranty Claim object to the custom Covered Equipment object?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Master-Detail Relationship",
+            "correct": true,
+            "explanation": "Nur Master-Detail erzwingt, dass das Kind nicht ohne Elternteil existieren kann, und erlaubt automatische Roll-Up Summary Fields."
+          },
+          {
+            "id": "b",
+            "text": "Lookup Relationship",
+            "correct": false,
+            "explanation": "Erlaubt weder erzwungene Abhängigkeit noch Roll-Up Summary Fields."
+          },
+          {
+            "id": "c",
+            "text": "Hierarchical Relationship",
+            "correct": false,
+            "explanation": "Wird nur beim User-Objekt verwendet, nicht für Custom-Objekt-Beziehungen wie diese."
+          },
+          {
+            "id": "d",
+            "text": "External Lookup Relationship",
+            "correct": false,
+            "explanation": "Verbindet mit externen Objekten, nicht mit einem Standard-Custom-Objekt-Paar wie hier beschrieben."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welcher Beziehungstyp sollte das Objekt Warranty Claim mit dem benutzerdefinierten Objekt Covered Equipment verbinden?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'cannot exist without it' ist das Signal für erzwungene Abhängigkeit (Master-Detail).",
+      "'update automatically ... whenever a claim is added or changed' verweist auf ein Roll-Up Summary Field, das nur bei Master-Detail funktioniert."
+    ],
+    "germanExplanation": "Auf einem geeigneten Master-Objekt (z. B. einem benutzerdefinierten Objekt wie Covered Equipment) ermöglicht eine Master-Detail-Beziehung die verpflichtende Elternbindung und gefilterte Roll-Up-Summary-Felder für die Summe offener Ansprüche.",
+    "source": "Eigene Formulierung; Salesforce Help: Roll-Up Summary Field (platform.fields_about_roll_up_summary_fields.htm)",
+    "topicKey": "master-detail-rollup-summary",
+    "scenarioDe": "Universal Containers erfasst Garantieansprüche (Warranty Claims) zu einem Custom Object ‚Covered Equipment‘. Jeder Garantieanspruch muss immer genau zu einem Covered-Equipment-Datensatz gehören, kann ohne ihn nicht existieren, und der Gesamtwert offener Ansprüche soll sich automatisch über ein gefiltertes Roll-Up-Summary-Feld auf dem Gerät aktualisieren.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-006",
     "certification": "administrator",
     "examDomainId": "adm-object-manager",
@@ -98,6 +330,179 @@
     ],
     "germanExplanation": "Record Types bilden unterschiedliche Geschäftsprozesse auf einem Objekt ab, ohne das gemeinsame Reporting zu zerschneiden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+  },
+  {
+    "id": "read-adm-007",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "The finance team at Universal Containers needs to migrate 200,000 historical invoice records from a legacy system into Salesforce over a single weekend across several custom objects. Before loading, they must export existing values, and during the load they must record newly created IDs and restore order so changes can be undone if needed.",
+    "questions": [
+      {
+        "id": "read-adm-007-q1",
+        "type": "single-choice",
+        "text": "Which tool is most appropriate for this migration?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Import Wizard, since it supports every object type and creates a backup automatically before each load.",
+            "correct": false,
+            "explanation": "Import Wizard unterstützt nur eine begrenzte Anzahl an Standardobjekten und ist für so große Mengen nicht die empfohlene Wahl."
+          },
+          {
+            "id": "c",
+            "text": "Manually copying the affected records from list views into a spreadsheet before the load is started.",
+            "correct": false,
+            "explanation": "Bei 200.000 Datensätzen technisch nicht praktikabel."
+          },
+          {
+            "id": "a",
+            "text": "Data Loader, exporting prior values beforehand and tracking inserted IDs and object order.",
+            "correct": true,
+            "explanation": "Data Loader bewältigt 200.000 Datensätze auf Custom Objects und exportiert vorher die Altwerte; zusammen mit den protokollierten neuen IDs und der richtigen Objektreihenfolge ist eine gezielte Wiederherstellung möglich."
+          },
+          {
+            "id": "d",
+            "text": "A dashboard export.",
+            "correct": false,
+            "explanation": "Dashboards exportieren keine importierbaren Rohdaten für einen Massenimport."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welches Werkzeug eignet sich am besten für diese Migration?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'200,000 historical invoice records' und 'several different custom objects' signalisieren Data Loader statt Import Wizard.",
+      "'reliable way to roll back' verweist auf die Export-/Backup-Funktion."
+    ],
+    "germanExplanation": "Data Loader verarbeitet große Mengen auf beliebigen Custom Objects. Ein reiner Export garantiert für sich genommen noch keinen automatischen Rollback – du musst zusätzlich alte Werte, die neu erzeugten IDs aus den Erfolgsprotokollen sowie die korrekte Abhängigkeitsreihenfolge sichern.",
+    "source": "Eigene Formulierung; Salesforce Data Loader Guide: Export Data from Salesforce (exporting-data.html)",
+    "topicKey": "data-loader-migration-backup",
+    "scenarioDe": "Das Finanzteam bei Universal Containers muss am Wochenende 200.000 historische Rechnungsdatensätze über mehrere Custom Objects nach Salesforce migrieren. Vor dem Laden müssen vorhandene Werte exportiert sowie beim Laden die neuen IDs und die Wiederherstellungsreihenfolge gesichert werden, damit Änderungen bei Bedarf rückgängig gemacht werden können.",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/exporting-data.html",
+      "edition": "Salesforce Platform (Data Loader)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "read-adm-008",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A regional sales director builds a Joined Report starting with the Opportunities report type and wants to add a Cases block side by side so both blocks can be grouped by Account Name for a quarterly business review.",
+    "questions": [
+      {
+        "id": "read-adm-008-q1",
+        "type": "single-choice",
+        "text": "Why can the Opportunities and Cases report types be combined in this Joined Report?",
+        "questionTextDe": "Warum lassen sich die Berichtstypen Opportunities und Cases in diesem Joined Report kombinieren?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A Bucket Field connects any two unrelated objects automatically.",
+            "correct": false,
+            "explanation": "Bucket Fields kategorisieren Werte innerhalb eines Standardberichts und verknüpfen keine Berichtstypen im Joined Report (sie sind dort zudem nicht verfügbar)."
+          },
+          {
+            "id": "c",
+            "text": "Joined Reports can combine any objects even with no shared relationship.",
+            "correct": false,
+            "explanation": "Völlig unverbundene Berichtstypen funktionieren nicht; die Berichtstypen müssen mindestens ein gemeinsames Bezugsobjekt teilen."
+          },
+          {
+            "id": "d",
+            "text": "A Report Folder merges two separate reports into one block.",
+            "correct": false,
+            "explanation": "Berichtsordner steuern nur Ablage und Freigabe, kombinieren aber keine Berichtstypen."
+          },
+          {
+            "id": "a",
+            "text": "Both report types share a relationship with the same Account object.",
+            "correct": true,
+            "explanation": "Laut Salesforce Help lassen sich Berichtstypen in einem Joined Report nur kombinieren, wenn sie eine Beziehung zu demselben Objekt (hier Account) teilen."
+          }
+        ],
+        "difficulty": "hard"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'grouped by Account Name' zeigt die zwingende Voraussetzung für Joined Reports: ein gemeinsames Bezugsobjekt zwischen den Blöcken."
+    ],
+    "germanExplanation": "Ein Joined Report kombiniert bis zu fünf Blöcke verschiedener Berichtstypen, sofern diese über mindestens ein gemeinsames Objekt (hier Account für Opportunities und Cases) verbunden sind – völlig unverbundene Berichtstypen lassen sich nicht kombinieren.",
+    "source": "Eigene Formulierung; Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
+    "topicKey": "joined-reports",
+    "scenarioDe": "Eine regionale Vertriebsleitung erstellt einen Joined Report mit dem Berichtstyp Opportunities und möchte daneben einen Cases-Block hinzufügen, sodass beide Blöcke gemeinsam nach Account Name gruppiert werden können.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "read-adm-009",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers runs a webinar campaign that generates hundreds of leads per month. The marketing team wants to know exactly how many of these leads eventually turned into closed-won opportunities, so they can measure whether the webinar campaign is worth repeating.",
+    "questions": [
+      {
+        "id": "read-adm-009-q1",
+        "type": "single-choice",
+        "text": "What should the administrator make sure is in place to answer this question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leads are Campaign Members and linked via Contact Roles or Primary Campaign Source on Opportunities.",
+            "correct": true,
+            "explanation": "Die Kampagnenmitgliedschaft bleibt bei der Konvertierung über den Contact erhalten; zusammen mit Primary Campaign Source oder Opportunity Contact Roles lässt sich genau zählen, welche gewonnenen Deals aus dem Webinar stammen."
+          },
+          {
+            "id": "b",
+            "text": "A validation rule that blocks every lead from being saved unless the source field has been filled in with the name of the webinar.",
+            "correct": false,
+            "explanation": "Erzwingt nur ein Pflichtfeld, stellt aber keine Verbindung zwischen Kampagne und späterem Opportunity-Erfolg her."
+          },
+          {
+            "id": "c",
+            "text": "An escalation rule on the Lead object that moves unanswered webinar leads to a manager after a set number of hours.",
+            "correct": false,
+            "explanation": "Betrifft zeitbasierte Eskalation, nicht Kampagnen-Erfolgsmessung."
+          },
+          {
+            "id": "d",
+            "text": "A public group containing all webinar attendees.",
+            "correct": false,
+            "explanation": "Ist ein Sharing-Mechanismus, kein Kampagnen-Tracking-Werkzeug."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was muss der Administrator sicherstellen, damit diese Auswertung funktioniert?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'know exactly how many ... eventually turned into closed-won opportunities' verweist auf Campaign-Member-Tracking über die Konvertierung hinweg."
+    ],
+    "germanExplanation": "Campaign Members bleiben nach der Lead-Konvertierung über den erzeugten Contact mit der Kampagne verknüpft. Für die Zählung gewonnener Geschäfte ordnet Salesforce die Kampagne über Primary Campaign Source oder Opportunity Contact Roles (im Bericht ‚Campaigns with Influenced Opportunities‘) der Opportunity zu.",
+    "source": "Eigene Formulierung; Salesforce Help: Overview of the 'Campaigns with Influenced Opportunities' Report (000382825)",
+    "topicKey": "campaign-members-and-conversion",
+    "scenarioDe": "Universal Containers führt eine Webinar-Kampagne durch, die monatlich hunderte Leads generiert. Das Marketingteam möchte exakt auswerten, wie viele dieser Leads schließlich zu gewonnenen Opportunities wurden, um den Kampagnenerfolg zu belegen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000382825&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Sales Cloud (Agentforce Sales) / Campaign Influence",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-010",
@@ -500,6 +905,64 @@
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
   },
   {
+    "id": "read-adm-012",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants support cases from VIP accounts to automatically go to a dedicated senior support queue, while all other cases continue to follow the existing distribution entries configured inside the active Case Assignment Rule. The solution must not require any code.",
+    "questions": [
+      {
+        "id": "read-adm-012-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure?",
+        "options": [
+          {
+            "id": "b",
+            "text": "An Apex trigger written by a developer that checks the account type on every case creation and then changes the case owner in code.",
+            "correct": false,
+            "explanation": "Verstößt gegen 'must not require any code'."
+          },
+          {
+            "id": "c",
+            "text": "A single validation rule on the Case object that restricts which users are allowed to create new cases for accounts marked as VIP.",
+            "correct": false,
+            "explanation": "Validation Rules verhindern fehlerhafte Eingaben, weisen aber keine Datensätze zu."
+          },
+          {
+            "id": "d",
+            "text": "A Public Group containing all VIP customers.",
+            "correct": false,
+            "explanation": "Public Groups bündeln Nutzer für Sharing, lösen aber keine Case-Zuweisung nach Kriterien aus."
+          },
+          {
+            "id": "a",
+            "text": "A case assignment rule with a rule entry that matches VIP account criteria before the default entries.",
+            "correct": true,
+            "explanation": "Assignment Rules werden der Reihe nach von oben nach unten geprüft; eine VIP-Regel vor den bestehenden Standardregeln fängt VIP-Fälle gezielt ab, ohne die restliche Logik zu verändern."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'must not require any code' schließt die Apex-Option aus.",
+      "'while all other cases continue... existing logic' verlangt, die Reihenfolge/Priorität der Regeln zu beachten."
+    ],
+    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Der VIP-Eintrag steht vor den nachgelagerten Einträgen (die eigentliche Round-Robin-Verteilung muss separat über Kriterien/Nummerierung oder einen Flow abgebildet sein).",
+    "source": "Eigene Formulierung; Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
+    "topicKey": "case-assignment-rule-order",
+    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen, während alle übrigen Fälle weiterhin den bestehenden Verteilungsregeln innerhalb der aktiven Case Assignment Rule folgen (eine separat eingerichtete Round-Robin-Verteilung greift für den Rest). Die Lösung muss ohne Code auskommen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Service Cloud (Agentforce Service)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-013",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -646,6 +1109,63 @@
     ],
     "germanExplanation": "Sales Path zeigt stufenspezifische Anleitung und wichtige Felder direkt am Datensatz, ideal für neue oder unsichere Vertriebsmitarbeitende.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+  },
+  {
+    "id": "read-adm-016",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Support agents at Universal Containers switch constantly between Outlook and Salesforce to check case history before replying. Leadership wants agents to see relevant Contacts and Cases directly inside Outlook without launching a separate browser session once authenticated via SSO or an active connection.",
+    "questions": [
+      {
+        "id": "read-adm-016-q1",
+        "type": "single-choice",
+        "text": "Which tool should the administrator set up?",
+        "options": [
+          {
+            "id": "b",
+            "text": "AgentExchange (formerly AppExchange), to install a reporting package",
+            "correct": false,
+            "explanation": "Ein Marktplatz, keine E-Mail-Integrationslösung selbst."
+          },
+          {
+            "id": "c",
+            "text": "A Chatter Group where reps forward a copy of every customer email",
+            "correct": false,
+            "explanation": "Internes Kollaborationstool, keine E-Mail-Integration."
+          },
+          {
+            "id": "d",
+            "text": "Global Action",
+            "correct": false,
+            "explanation": "Ermöglicht schnelles Anlegen von Datensätzen, löst aber nicht die E-Mail-Integration."
+          },
+          {
+            "id": "a",
+            "text": "Salesforce Outlook Integration connected to the user's org session.",
+            "correct": true,
+            "explanation": "Die Outlook Integration blendet Salesforce-Daten direkt im Postfach ein; ein erneutes manuelles Einloggen entfällt allerdings nur bei bestehender Salesforce-Sitzung bzw. passender Authentifizierung (SSO/OAuth)."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welches Werkzeug sollte der Administrator einrichten?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'see relevant Salesforce records ... directly inside their email client' ist das Signal für die E-Mail-Integration."
+    ],
+    "germanExplanation": "Die Salesforce Outlook Integration bringt Contacts, Cases und weitere CRM-Daten direkt ins E-Mail-Postfach. Ein separater Login entfällt dabei nur, wenn eine passende Authentifizierung (z. B. SSO) oder eine aktive Verbindungssitzung hinterlegt ist.",
+    "source": "Eigene Formulierung; Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
+    "topicKey": "outlook-integration",
+    "scenarioDe": "Support-Mitarbeiter bei Universal Containers wechseln ständig zwischen Outlook und Salesforce, um vor Antworten den Fallverlauf zu prüfen. Die Leitung möchte, dass Agenten relevante Contacts und Cases direkt in Outlook sehen – ohne separaten Browser-Login, sobald eine Anmeldung per SSO oder aktiver Sitzung besteht.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
+      "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-017",
@@ -1057,6 +1577,65 @@
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
   },
   {
+    "id": "read-adm-020",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers needs Salesforce to securely call an external shipping provider's API to check delivery status. The integration must store the endpoint URL and authentication details in one place, without hard-coding credentials anywhere, so they can be updated later without changing any automation logic.",
+    "questions": [
+      {
+        "id": "read-adm-020-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure to securely store the endpoint and authentication details?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A Custom Metadata Type storing the password as plain text.",
+            "correct": false,
+            "explanation": "Unsicher und nicht der vorgesehene Mechanismus für Authentifizierungsdaten."
+          },
+          {
+            "id": "c",
+            "text": "A Validation Rule on the integration object.",
+            "correct": false,
+            "explanation": "Validation Rules prüfen Dateneingaben, sie verwalten keine Zugangsdaten für externe Systeme."
+          },
+          {
+            "id": "a",
+            "text": "A Named Credential linked to an External Credential.",
+            "correct": true,
+            "explanation": "In der modernen Architektur definiert das Named Credential den Endpunkt (URL) und verweist auf ein External Credential, das Authentifizierungsprotokoll, Principals und Anmeldedaten kapselt."
+          },
+          {
+            "id": "d",
+            "text": "A Public Group containing the integration user.",
+            "correct": false,
+            "explanation": "Public Groups steuern Sharing, nicht die Speicherung von Verbindungsdaten."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um Endpunkt und Authentifizierung modern und sicher zu speichern?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'without hard-coding credentials anywhere' schließt Lösungen aus, die Zugangsdaten direkt im Code oder in einem einfachen Feld speichern.",
+      "'in one place' deutet auf eine zentrale, wiederverwendbare Konfiguration statt verteilter Einstellungen hin."
+    ],
+    "germanExplanation": "In der modernen Salesforce-Architektur speichert ein Named Credential die Endpunkt-URL und verknüpft ein External Credential für die eigentliche Authentifizierung (z. B. OAuth oder benutzerdefinierte Header), getrennt von Flow oder Apex.",
+    "source": "Eigene Formulierung; Salesforce Developers: Named Credentials Glossary (nc-glossary.html)",
+    "topicKey": "named-credentials",
+    "scenarioDe": "Universal Containers benötigt eine sichere Verbindung von Salesforce zu einer externen Versand-API zur Lieferstatus-Abfrage. Endpunkt-URL und Authentifizierungsdaten sollen zentral und ohne hartcodierte Zugangsdaten verwaltet werden, damit Änderungen ohne Eingriff in die Automatisierungslogik möglich sind.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/named-credentials/references/named-credentials-reference/nc-glossary.html",
+      "edition": "Salesforce Platform (Named Credentials & External Credentials)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-021",
     "certification": "administrator",
     "examDomainId": "adm-config-setup",
@@ -1155,6 +1734,121 @@
     ],
     "germanExplanation": "Delegated Administration ist dafür gedacht, begrenzte Admin-Aufgaben gezielt an Nicht-Admins zu übertragen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+  },
+  {
+    "id": "read-adm-023",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants sales reps to log in from the corporate office network without an extra device-activation prompt, while still allowing logins from home or travel locations when verified via Multi-Factor Authentication (MFA). Profile Login IP Ranges must NOT block external logins.",
+    "questions": [
+      {
+        "id": "read-adm-023-q1",
+        "type": "multiple-select",
+        "text": "Which two features should the administrator configure to meet this requirement? (Choose two.)",
+        "questionTextDe": "Welche zwei Funktionen sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen? (Wähle zwei.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trusted IP Ranges (Network Access) for the corporate office at the org level.",
+            "correct": true,
+            "explanation": "Org-weite Trusted IP Ranges (Network Access) erlauben Zugriffe aus dem Firmennetz ohne Geräteaktivierung, lassen Anmeldungen von außerhalb aber grundsätzlich zu."
+          },
+          {
+            "id": "b",
+            "text": "Multi-Factor Authentication (MFA) for user logins.",
+            "correct": true,
+            "explanation": "MFA schützt Anmeldungen außerhalb des vertrauenswürdigen Netzwerks durch einen zweiten Faktor (ohne Profil-IP-Sperre)."
+          },
+          {
+            "id": "c",
+            "text": "Profile Login IP Ranges limited strictly to the office IPs.",
+            "correct": false,
+            "explanation": "Profil-Login-IP-Bereiche blockieren jede Anmeldung außerhalb der eingetragenen IPs vollständig – Notfall- oder Homeoffice-Logins wären ausgeschlossen."
+          },
+          {
+            "id": "d",
+            "text": "A Validation Rule checking the user IP address.",
+            "correct": false,
+            "explanation": "Validation Rules prüfen Datensätze beim Speichern und steuern keinen Login-Zugriff."
+          }
+        ],
+        "difficulty": "medium"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'without an extra device-activation prompt' + 'still allowing logins from home' verlangt org-weite Trusted IP Ranges (Network Access) statt Profil-Login-IP-Bereiche, kombiniert mit MFA."
+    ],
+    "germanExplanation": "Profil-Login-IP-Bereiche verweigern jeden Login außerhalb der definierten Adressen vollständig. Für vertrauenswürdige Firmen-IPs bei gleichzeitig möglichem externem Login über MFA nutzt man org-weite Trusted IP Ranges (Network Access) und MFA.",
+    "source": "Eigene Formulierung; Salesforce Help: Restrict Login IP Addresses in Profiles (xcloud.login_ip_ranges.htm)",
+    "topicKey": "ip-ranges-and-mfa",
+    "scenarioDe": "Universal Containers möchte, dass Vertriebsmitarbeiter sich aus dem Firmennetzwerk ohne zusätzliche Geräteaktivierung anmelden können, während Anmeldungen von unterwegs oder im Homeoffice mit Multi-Faktor-Authentifizierung (MFA) weiterhin erlaubt bleiben. Profil-IP-Bereiche dürfen externe Anmeldungen nicht komplett blockieren.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "read-adm-024",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Sharing settings at Universal Containers give the HR and Operations teams read/write access to all records of a custom object 'Employee_Review__c'. Legal now requires that confidential executive reviews on this custom object be hidden from everyone except the review owner and HR leadership.",
+    "questions": [
+      {
+        "id": "read-adm-024-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure to meet this requirement?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A new Sharing Rule granting broader read access to the confidential records.",
+            "correct": false,
+            "explanation": "Eine Sharing Rule erweitert den Zugriff, statt ihn wie gefordert einzuschränken."
+          },
+          {
+            "id": "a",
+            "text": "A Restriction Rule on the custom object filtering visibility to authorized users.",
+            "correct": true,
+            "explanation": "Restriction Rules unterstützen u. a. Custom Objects (jedoch keine Opportunities) und schränken die durch OWD und Sharing Rules gewährte Sichtbarkeit gezielt weiter ein."
+          },
+          {
+            "id": "c",
+            "text": "Change the Organization-Wide Default to Public Read/Write.",
+            "correct": false,
+            "explanation": "Würde die Sichtbarkeit für alle noch weiter öffnen, das Gegenteil der Anforderung."
+          },
+          {
+            "id": "d",
+            "text": "A Validation Rule blocking unauthorized users from editing the records.",
+            "correct": false,
+            "explanation": "Validation Rules verhindern nur Änderungen beim Speichern, blenden Datensätze aber nicht aus."
+          }
+        ],
+        "difficulty": "hard",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'custom object' + 'hidden from everyone except ...' passt zu Restriction Rules (die Opportunities nicht unterstützen, wohl aber Custom Objects, Contracts, Tasks, Events, Quotes)."
+    ],
+    "germanExplanation": "Restriction Rules filtern bestehende Zugriffe aus OWD und Sharing Rules zusätzlich herunter. Sie stehen für Custom Objects, External Objects, Quotes, Contracts, Events, Tasks, Time Sheets und Time Sheet Entries zur Verfügung – jedoch nicht für Opportunities.",
+    "source": "Eigene Formulierung; Salesforce Help: Restriction Rules (platform.security_restriction_rule.htm)",
+    "topicKey": "restriction-rules",
+    "scenarioDe": "Die Freigabeeinstellungen bei Universal Containers geben HR und Operations Lese- und Schreibzugriff auf alle Datensätze des benutzerdefinierten Objekts ‚Employee_Review__c‘. Legal verlangt nun, dass vertrauliche Führungsbewertungen auf diesem Custom Object für alle außer dem Eigentümer und der HR-Leitung verborgen bleiben.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-025",
@@ -1455,6 +2149,65 @@
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
+    "id": "read-adm-031",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "The finance team at Universal Containers is migrating invoice records from a legacy accounting system into a custom object. Future updates from that system must be matched against existing Salesforce records using the legacy system's own unique invoice number, without creating duplicate records on repeated imports.",
+    "questions": [
+      {
+        "id": "read-adm-031-q1",
+        "type": "single-choice",
+        "text": "Which field configuration and import operation should the administrator choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "External ID + Unique field with Upsert imports.",
+            "correct": true,
+            "explanation": "External ID erlaubt den Abgleich per Upsert (Update + Insert ohne Duplikate), und Unique erzwingt zusätzlich die Eindeutigkeit der Werte in Salesforce."
+          },
+          {
+            "id": "b",
+            "text": "A Formula Field updated on every CSV import.",
+            "correct": false,
+            "explanation": "Formula Fields berechnen Werte, sie eignen sich nicht als Abgleichsschlüssel für externe Importe."
+          },
+          {
+            "id": "c",
+            "text": "A Roll-Up Summary Field aggregating invoice IDs.",
+            "correct": false,
+            "explanation": "Aggregiert Werte aus Kind-Datensätzen, dient nicht dem externen Datenabgleich."
+          },
+          {
+            "id": "d",
+            "text": "A Rich Text Area Field populated by Insert loads.",
+            "correct": false,
+            "explanation": "Für formatierten Text gedacht, nicht für einen eindeutigen Abgleichsschlüssel."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welche Feldkonfiguration und welche Importoperation sollte der Administrator wählen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'matched against existing Salesforce records using the legacy system's own unique invoice number' beschreibt exakt den Zweck eines External-ID-Feldes.",
+      "'without creating duplicate records on repeated imports' verweist auf Upsert-Logik, die auf External ID basiert."
+    ],
+    "germanExplanation": "External ID macht ein Feld zum Abgleichsschlüssel für Upsert-Importe, verhindert allein aber noch keine doppelten Werte. Erst in Kombination mit der Feld-Eigenschaft ‚Unique‘ werden doppelte Schlüsselwerte gesperrt, und ‚Upsert‘ aktualisiert bei Treffern statt per ‚Insert‘ neu anzulegen.",
+    "source": "Eigene Formulierung; Salesforce Help: Differences between the 'External ID' field and the 'Unique ID' field setting (000385174)",
+    "topicKey": "external-id-and-unique",
+    "scenarioDe": "Das Finanzteam bei Universal Containers migriert Rechnungsdatensätze aus einem Altsystem in ein Custom Object. Künftige Aktualisierungen sollen über die eindeutige Rechnungsnummer des Altsystems mit bestehenden Salesforce-Datensätzen abgeglichen werden, ohne bei wiederholten Importen Duplikate anzulegen.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385174&language=en_US&type=1",
+      "edition": "Lightning Experience & Salesforce Classic; Custom Fields & Data Loader",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-032",
     "certification": "administrator",
     "examDomainId": "adm-sales-marketing",
@@ -1505,6 +2258,65 @@
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
+    "id": "read-adm-033",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers sells three product lines at different prices depending on which regional market a customer belongs to. Sales reps in each region should only see the correct prices for their market when adding products to an Opportunity.",
+    "questions": [
+      {
+        "id": "read-adm-033-q1",
+        "type": "single-choice",
+        "text": "What should the administrator set up to ensure reps see the correct regional prices?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A Validation Rule blocking wrong regional prices on save.",
+            "correct": false,
+            "explanation": "Verhindert falsches Speichern nachträglich, zeigt den Reps aber nicht proaktiv die richtigen Preise an."
+          },
+          {
+            "id": "c",
+            "text": "A Formula Field calculating regional discount percentages.",
+            "correct": false,
+            "explanation": "Berechnet keinen eigenständigen, marktspezifischen Produktpreis-Katalog."
+          },
+          {
+            "id": "a",
+            "text": "Regional Custom Price Books with restricted OWD and sharing.",
+            "correct": true,
+            "explanation": "Eigene Custom Price Books trennen die Marktpreise; um Sichtbarkeit und Nutzungsrechte je Region einzugrenzen, musst du zusätzlich das Price-Book-OWD auf ‚View Only‘ oder ‚No Access‘ setzen und passende Sharing-Zugriffe (‘Use’) vergeben."
+          },
+          {
+            "id": "d",
+            "text": "A separate Opportunity Record Type for each sales market.",
+            "correct": false,
+            "explanation": "Steuert Prozesse und Layouts, nicht direkt die verfügbaren Produktpreise."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator einrichten, damit Mitarbeiter nur die passenden regionalen Preisbücher sehen und nutzen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'three product lines at different prices depending on... regional market' verweist auf mehrere Price Books.",
+      "'should only see the correct prices for their market' bestätigt die marktspezifische Preisbuch-Zuweisung."
+    ],
+    "germanExplanation": "Regionale Custom Price Books trennen die Preise pro Markt. Damit Vertriebsmitarbeiter ausschließlich ihr regionales Preisbuch nutzen können, setzt du das OWD für Price Book auf ‚View Only‘ bzw. ‚No Access‘ und gibst das jeweilige Preisbuch gezielt für die regionale Gruppe/Rolle frei.",
+    "source": "Eigene Formulierung; Trailhead: Control Access to Price Books and Products & Salesforce Help: Manage Price Books",
+    "topicKey": "price-books-and-sharing",
+    "scenarioDe": "Universal Containers verkauft drei Produktlinien zu unterschiedlichen Preisen je nach regionalem Markt. Vertriebsmitarbeiter sollen beim Hinzufügen von Produkten zu einer Opportunity jeweils nur das Preisbuch und die Preise ihres eigenen Marktes sehen und nutzen können.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/projects/manage-products-prices-quotes-orders/control-access-price-books-products",
+      "edition": "Lightning Experience & Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-034",
     "certification": "administrator",
     "examDomainId": "adm-sales-marketing",
@@ -1552,6 +2364,64 @@
     ],
     "germanExplanation": "Lead Source ist das Standardfeld, um Herkunftskanäle von Leads zu analysieren und zu vergleichen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+  },
+  {
+    "id": "read-adm-035",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Sales leadership at Universal Containers wants the whole team to be automatically and instantly notified in Chatter whenever any Opportunity above $250,000 is marked Closed Won, without anyone having to manually post an update.",
+    "questions": [
+      {
+        "id": "read-adm-035-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure to meet this requirement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A Big Deal Alert configured with a $250,000 amount threshold.",
+            "correct": false,
+            "explanation": "Big Deal Alerts versenden reine Text-E-Mails anhand von Betrag und Wahrscheinlichkeit, erstellen aber keine automatischen Chatter-Posts."
+          },
+          {
+            "id": "b",
+            "text": "A scheduled Chatter reminder sent manually by sales reps.",
+            "correct": false,
+            "explanation": "Erfordert manuelles Handeln, widerspricht 'without anyone having to manually post'."
+          },
+          {
+            "id": "c",
+            "text": "An After-Save Flow on Closed Won deals > $250,000 posting to Chatter.",
+            "correct": true,
+            "explanation": "Ein After-Save Record-Triggered Flow beim Wechsel auf ‚Closed Won‘ mit Prüfung auf Betrag > 250.000 $ kann automatisch eine Chatter-Nachricht absetzen."
+          },
+          {
+            "id": "d",
+            "text": "A Dashboard Filter highlighting won deals above $250,000.",
+            "correct": false,
+            "explanation": "Ändert nur die Anzeige eines Dashboards, löst keine automatische Benachrichtigung aus."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'notified in Chatter whenever ... marked Closed Won' erfordert einen After-Save Flow (Big Deal Alerts senden nur E-Mails nach Betrag und Wahrscheinlichkeit)."
+    ],
+    "germanExplanation": "Big Deal Alerts versenden E-Mails anhand von Betrags- und Wahrscheinlichkeitsschwellen, posten aber nicht in Chatter. Für einen automatischen Chatter-Post beim Wechsel auf ‚Closed Won‘ mit Betragsprüfung nutzt man einen After-Save Record-Triggered Flow.",
+    "source": "Eigene Formulierung; Salesforce Help: Set Up Big Deal Alerts for Opportunities (sales.activating_big_deal_alerts.htm)",
+    "topicKey": "big-deal-alerts-vs-flow",
+    "scenarioDe": "Die Vertriebsleitung bei Universal Containers möchte, dass das gesamte Team automatisch und sofort in Chatter benachrichtigt wird, sobald eine Opportunity über 250.000 $ auf ‚Closed Won‘ gesetzt wird – ohne manuelle Beiträge.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-036",
@@ -1753,6 +2623,121 @@
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
+    "id": "read-adm-040",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants to install a third-party mapping app from AgentExchange (formerly AppExchange) that the vendor can upgrade automatically to newer versions via Push Upgrades without the customer manually reinstalling it each time.",
+    "questions": [
+      {
+        "id": "read-adm-040-q1",
+        "type": "single-choice",
+        "text": "What type of package should the administrator look for?",
+        "options": [
+          {
+            "id": "b",
+            "text": "An Unmanaged Package downloaded and manually updated.",
+            "correct": false,
+            "explanation": "Kann nicht automatisch aktualisiert werden; Komponenten sind nach Installation frei, aber statisch."
+          },
+          {
+            "id": "a",
+            "text": "A Managed Package with vendor Push Upgrades enabled.",
+            "correct": true,
+            "explanation": "Managed Packages unterstützen Versions-Upgrades; eine vollautomatische Verteilung neuer Versionen ohne Kundeninteraktion setzt allerdings voraus, dass der Anbieter Push Upgrades (nach Security Review) eingerichtet hat."
+          },
+          {
+            "id": "c",
+            "text": "A Custom Metadata Type storing third-party code.",
+            "correct": false,
+            "explanation": "Kein Paketformat für Drittanbieter-Tools vom Marktplatz."
+          },
+          {
+            "id": "d",
+            "text": "A Connected App providing OAuth API endpoints only.",
+            "correct": false,
+            "explanation": "Regelt externe Authentifizierung, ist aber kein vollständiges installierbares App-Paket."
+          }
+        ],
+        "difficulty": "easy",
+        "questionTextDe": "Nach welchem Pakettyp sollte der Administrator suchen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'update automatically... without having to reinstall it each time' verweist direkt auf ein Managed Package."
+    ],
+    "germanExplanation": "Managed Packages ermöglichen geordnete Upgrades und IP-Schutz. Automatische Aktualisierungen ohne Zutun der Kunden-Org setzen jedoch voraus, dass der App-Anbieter Push Upgrades (nach erfolgreichem AgentExchange-/AppExchange-Security-Review) nutzt.",
+    "source": "Eigene Formulierung; Salesforce Developers: Push Package Upgrades to Subscribers (push-upgrade-intro.html)",
+    "topicKey": "managed-packages-push-upgrades",
+    "scenarioDe": "Universal Containers möchte eine Kartierungs-App eines Drittanbieters von AgentExchange (früher AppExchange) installieren, die der Anbieter bei neuen Versionen automatisch per Push Upgrade aktualisieren kann, ohne dass das Unternehmen jedes Mal neu installieren muss.",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/push-upgrade-intro.html",
+      "edition": "Salesforce Platform (1st & 2nd Gen Managed Packages)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
+    "id": "read-adm-041",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "A new Salesforce customer onboarding this year wants sales reps' contacts and calendar events to sync automatically between Microsoft Outlook and Salesforce in the background, configured with the desired sync direction and without manual re-entry.",
+    "questions": [
+      {
+        "id": "read-adm-041-q1",
+        "type": "single-choice",
+        "text": "What should the administrator set up to meet this requirement?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Salesforce Inbox with email tracking enabled only.",
+            "correct": false,
+            "explanation": "Zeigt Salesforce-Daten im E-Mail-Client an, ist aber primär für Tracking, nicht für automatischen zweiseitigen Kalenderabgleich."
+          },
+          {
+            "id": "c",
+            "text": "Shared Activities linked to Outlook calendar files.",
+            "correct": false,
+            "explanation": "Erlaubt mehrere Contacts an einer Aktivität, synchronisiert aber nicht mit Outlook."
+          },
+          {
+            "id": "a",
+            "text": "Einstein Activity Capture with configured sync direction.",
+            "correct": true,
+            "explanation": "Für Neukunden seit Winter ’21 ist Einstein Activity Capture der vorgesehene Hintergrunddienst zum Synchronisieren von Kontakten und Terminen inklusive wählbarer Synchronisierungsrichtung."
+          },
+          {
+            "id": "d",
+            "text": "Lightning Sync configured for this brand-new org.",
+            "correct": false,
+            "explanation": "Lightning Sync steht neuen Salesforce-Kunden seit Winter ’21 nicht mehr zur Verfügung."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator für diesen Neukunden einrichten?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'new Salesforce customer' + 'sync automatically ... with the desired sync direction' verweist auf Einstein Activity Capture statt des für Neukunden nicht mehr verfügbaren Lightning Sync."
+    ],
+    "germanExplanation": "Seit Winter ’21 steht Lightning Sync Neukunden nicht mehr zur Verfügung. Neue Orgs nutzen Einstein Activity Capture und konfigurieren dort gezielt die Synchronisierungsrichtung für Kontakte und Events.",
+    "source": "Eigene Formulierung; Salesforce Help: Lightning Sync Retirement (000380330)",
+    "topicKey": "einstein-activity-capture",
+    "scenarioDe": "Ein neuer Salesforce-Kunde, der dieses Jahr startet, möchte Kontakte und Kalendertermine der Vertriebsmitarbeiter automatisch im Hintergrund zwischen Microsoft Outlook und Salesforce synchronisieren – mit passend konfigurierter Synchronisierungsrichtung und ohne doppelte manuelle Eingabe.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000380330&language=en_US&type=1",
+      "edition": "Lightning Experience; New Salesforce Orgs since Winter '21 (Einstein Activity Capture)",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-042",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -1851,6 +2836,64 @@
     ],
     "germanExplanation": "Feed Tracking sorgt dafür, dass definierte Feldänderungen sichtbar im Chatter-Feed des Datensatzes erscheinen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+  },
+  {
+    "id": "read-adm-044",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants to warn sales reps when they try to save a new Contact that closely resembles an existing one, but sales leadership insists reps must still be able to save the record if they are confident it is genuinely a different person.",
+    "questions": [
+      {
+        "id": "read-adm-044-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure to meet this requirement?",
+        "options": [
+          {
+            "id": "b",
+            "text": "A Duplicate Rule set to 'Block' without any Matching Rule assigned to it.",
+            "correct": false,
+            "explanation": "Würde das Speichern verhindern, widerspricht 'must still be able to save the record'."
+          },
+          {
+            "id": "a",
+            "text": "A Matching Rule with a Duplicate Rule set to Action = Allow and Alert enabled.",
+            "correct": true,
+            "explanation": "Die Matching Rule erkennt Dubletten; in der Duplicate Rule legst du die Speicherentscheidung ‚Allow‘ fest und aktivierst die Option ‚Alert‘ für die Warnung."
+          },
+          {
+            "id": "c",
+            "text": "A Validation Rule that checks whether the email field of a contact is filled in.",
+            "correct": false,
+            "explanation": "Prüft eine feste Bedingung, keine Ähnlichkeitserkennung zwischen Datensätzen."
+          },
+          {
+            "id": "d",
+            "text": "A Sharing Rule limiting Contact visibility.",
+            "correct": false,
+            "explanation": "Betrifft Sichtbarkeit, nicht Duplikaterkennung."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'warn... but... must still be able to save' schließt die Aktion 'Block' aus und verweist auf 'Alert'.",
+      "'closely resembles' ist das Signal für eine Matching Rule als Grundlage der Duplicate Rule."
+    ],
+    "germanExplanation": "Die Kombination aus Matching Rule und Duplicate Rule steuert die Duplikaterkennung: ‚Allow‘ bestimmt, dass gespeichert werden darf, während das aktivierte Kontrollkästchen ‚Alert‘ den Warnhinweis ausgibt.",
+    "source": "Eigene Formulierung; Salesforce Help: Customize Duplicate Rules (sales.duplicate_rules_create.htm)",
+    "topicKey": "duplicate-rules",
+    "scenarioDe": "Universal Containers möchte Vertriebsmitarbeiter warnen, wenn sie versuchen, einen neuen Contact anzulegen, der einem bestehenden stark ähnelt. Die Leitung besteht jedoch darauf, dass Mitarbeiter den Datensatz speichern können müssen, wenn es sich um eine andere Person handelt.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-045",
@@ -2441,6 +3484,64 @@
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
   },
   {
+    "id": "read-adm-057",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "An administrator is designing a custom subagent (formerly topic) for order tracking in Agentforce. While sample customer phrases like 'where is my order' are useful as test cases, the administrator needs to make sure the Agent Router reliably selects this subagent at runtime.",
+    "questions": [
+      {
+        "id": "read-adm-057-q1",
+        "type": "single-choice",
+        "text": "What should the administrator refine on the subagent so the agent selects it accurately?",
+        "questionTextDe": "Was sollte der Administrator am Subagent präzisieren, damit der Agent ihn treffsicher auswählt?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Add more guardrails prohibiting competitor mentions.",
+            "correct": false,
+            "explanation": "Guardrails setzen Sicherheits- und Verhaltensgrenzen, steuern aber nicht die fachliche Zuordnung zum Subagent."
+          },
+          {
+            "id": "c",
+            "text": "Attach a static PDF file as the only grounding source.",
+            "correct": false,
+            "explanation": "Grounding liefert Fakten für Antworten, definiert aber nicht die Auswahlkriterien des Subagenten."
+          },
+          {
+            "id": "a",
+            "text": "Write a clear Classification Description and Scope instructions for the subagent.",
+            "correct": true,
+            "explanation": "Agentforce wählt Subagents anhand ihrer Classification Description und Scope-/Verhaltensanweisungen aus; Beispieläußerungen dienen als Testfälle, nicht als separates Modelltraining."
+          },
+          {
+            "id": "d",
+            "text": "Retrain the underlying Large Language Model with customer chat logs.",
+            "correct": false,
+            "explanation": "Die Auswahl erfolgt deklarativ über Beschreibung und Anweisungen des Subagenten, nicht durch eigenes Neutrainieren des LLM."
+          }
+        ],
+        "difficulty": "easy"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'reliably selects this subagent at runtime' verweist auf Classification Description und Scope; Beispieläußerungen sind Testfälle, kein separates Training."
+    ],
+    "germanExplanation": "Die Subagent-Auswahl steuerst du über eine präzise Classification Description (Zuständigkeitsbeschreibung) und klare Scope-Anweisungen. Beispieläußerungen helfen beim Testen des Agenten, trainieren aber kein eigenes Klassifikationsmodell.",
+    "source": "Eigene Formulierung; Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
+    "topicKey": "agentforce-subagent-routing",
+    "scenarioDe": "Ein Administrator entwirft einen benutzerdefinierten Subagent (früher Topic) für Sendungsverfolgung in Agentforce. Während Beispielsätze wie ‚Wo ist meine Bestellung?‘ als Testfälle nützlich sind, muss der Administrator sicherstellen, dass der Agent Router zur Laufzeit zuverlässig diesen Subagent auswählt.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
+      "edition": "Lightning Experience; Agentforce",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  {
     "id": "read-adm-058",
     "certification": "administrator",
     "examDomainId": "adm-agentforce",
@@ -2488,6 +3589,64 @@
     ],
     "germanExplanation": "Grounding sorgt dafür, dass ein Agent seine Antworten auf verlässliche, echte Salesforce-Daten stützt.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+  },
+  {
+    "id": "read-adm-059",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Universal Containers wants to reduce the risk of its customer-facing Agentforce agent discussing competitor pricing or issuing unauthorized refunds, combining clear topic boundaries with strict technical enforcement and verification.",
+    "questions": [
+      {
+        "id": "read-adm-059-q1",
+        "type": "single-choice",
+        "text": "Which combination best enforces these boundaries reliably?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Agentforce Guardrails, technical action limits, and edge-case tests.",
+            "correct": true,
+            "explanation": "Guardrails und Anweisungen steuern das Gesprächsverhalten; weil Textanweisungen allein kein ausnahmsloses Verbot garantieren, musst du Aktionen technisch per Berechtigungen/Flow-Logik begrenzen und Grenzfälle testen."
+          },
+          {
+            "id": "b",
+            "text": "Extra sample Utterances added to the subagent test suite.",
+            "correct": false,
+            "explanation": "Utterances helfen bei der Themenerkennung, sie verhindern kein unerwünschtes Verhalten."
+          },
+          {
+            "id": "c",
+            "text": "A Grounding data library storing approved competitor tables.",
+            "correct": false,
+            "explanation": "Verbindet Antworten mit echten Daten, verhindert aber nicht gezielt bestimmte Themen oder Aktionen."
+          },
+          {
+            "id": "d",
+            "text": "A new Agent Action invoking an unrestricted Flow.",
+            "correct": false,
+            "explanation": "Fügt eine neue Fähigkeit hinzu, verhindert aber nicht gezielt ein bestimmtes Verhalten."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welche Kombination setzt diese Grenzen am zuverlässigsten durch?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze, also ein Guardrail."
+    ],
+    "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Topic-Anweisungen definieren zulässiges Verhalten. Da eine bloße Textanweisung kein ausnahmsloses Verbot garantiert, müssen sensible Aktionen zusätzlich technisch über Berechtigungen/Logik eingeschränkt und durch Tests auf Grenzfälle abgesichert werden.",
+    "source": "Eigene Formulierung; Trailhead: Explore Agentforce Guardrails and Trust Patterns",
+    "topicKey": "agentforce-guardrails",
+    "scenarioDe": "Universal Containers möchte das Risiko minimieren, dass ein kundenorientierter Agentforce-Agent über Wettbewerberpreise spricht oder unbefugte Erstattungen auslöst, und dazu klare thematische Grenzen mit technischer Durchsetzung und Tests kombinieren.",
+    "keyChangedIn": "2026-12-23.1",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/trusted-agentic-ai/explore-agentforce-guardrails-and-trust-patterns",
+      "edition": "Lightning Experience; Agentforce & Einstein Trust Layer",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-060",
