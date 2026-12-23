@@ -1475,8 +1475,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "While working on an Opportunity, a user wants quick access to a phone dialer and their recent records without navigating away from the current page. Where should they look?",
-    "questionTextDe": "Beim Arbeiten an einer Opportunity möchte ein Nutzer schnellen Zugriff auf eine Telefonwahl und seine zuletzt bearbeiteten Datensätze, ohne die aktuelle Seite zu verlassen. Wo sollte er suchen?",
+    "questionText": "While working on an Opportunity, a user wants quick access to Notes and their recent records without navigating away from the current page. Where should they look?",
+    "questionTextDe": "Beim Arbeiten an einer Opportunity möchte ein Nutzer schnellen Zugriff auf Notizen und seine zuletzt bearbeiteten Datensätze, ohne die aktuelle Seite zu verlassen. Wo sollte er suchen?",
     "type": "single-choice",
     "options": [
       {
@@ -1501,13 +1501,13 @@
         "id": "d",
         "text": "The Related List section",
         "correct": false,
-        "explanation": "Related Lists zeigen verknüpfte Datensätze, keine Werkzeuge wie einen Telefonwähler."
+        "explanation": "Related Lists zeigen verknüpfte Datensätze, keine Werkzeuge wie Notizen oder zuletzt geöffnete Datensätze."
       }
     ],
     "signalWordAnalysis": [
       "'without navigating away from the current page' verweist auf ein persistentes UI-Element wie die Utility Bar."
     ],
-    "germanExplanation": "Die Utility Bar bleibt auf jeder Seite sichtbar und bietet Schnellzugriff auf häufig genutzte Werkzeuge.",
+    "germanExplanation": "Die Utility Bar ist ein fester Footer in Apps, für die sie eingerichtet wurde, und bietet Schnellzugriff auf häufig genutzte Werkzeuge wie Notizen und zuletzt geöffnete Datensätze.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
@@ -2546,7 +2546,7 @@
         "id": "b",
         "text": "Global Search with the exact record name.",
         "correct": false,
-        "explanation": "Funktioniert nur, wenn der Nutzer sich noch an den genauen Namen erinnert. Unnötig, wenn Recently Viewed reicht."
+        "explanation": "Global Search findet den Datensatz auch ohne exakten Namen, erfordert aber eine aktive Suche statt eines direkten Sprungs."
       },
       {
         "id": "c",
@@ -2562,22 +2562,23 @@
       },
       {
         "id": "a",
-        "text": "The Recently Viewed list view.",
+        "text": "The dropdown next to the item in the navigation bar.",
         "correct": true,
-        "explanation": "Recently Viewed zeigt automatisch zuletzt geöffnete Datensätze, ohne erneute Suche."
+        "explanation": "In der Navigation Bar listet das Dropdown neben dem Eintrag die zuletzt aufgerufenen Datensätze auf."
       }
     ],
     "signalWordAnalysis": [
-      "'without searching for it by name again' schließt die Suchoption aus und verweist auf Recently Viewed."
+      "'without searching for it by name again' schließt die Suchoption aus und verweist auf die zuletzt aufgerufenen Einträge in der Navigation Bar."
     ],
-    "germanExplanation": "Recently Viewed ist die schnellste Methode, um zu kürzlich geöffneten Datensätzen zurückzukehren.",
+    "germanExplanation": "Das Dropdown in der Navigation Bar zeigt die zuletzt aufgerufenen Datensätze und führt direkt zurück, ohne erneute Suche.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.recent_items.htm&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com and Starter",
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com and Starter",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "recently-viewed"
+    "topicKey": "recently-viewed",
+    "keyChangedIn": "2026-12-23.1"
   },
   {
     "id": "q-fnd-021",
@@ -7028,9 +7029,9 @@
     "options": [
       {
         "id": "a",
-        "text": "Customize the Navigation Bar to reorder or pin the Opportunities tab closer to the front.",
+        "text": "Customize the Navigation Bar to reorder the Opportunities tab closer to the front.",
         "correct": true,
-        "explanation": "Nutzer können ihre eigene Navigation Bar personalisieren, etwa durch Umsortieren oder Anpinnen von Tabs."
+        "explanation": "Nutzer können ihre eigene Navigation Bar personalisieren, indem sie Tabs umsortieren."
       },
       {
         "id": "b",
@@ -7054,7 +7055,7 @@
     "signalWordAnalysis": [
       "'scroll through several other tabs' und 'fix this' verweisen auf individuelles Anpassen der Navigation Bar."
     ],
-    "germanExplanation": "Nutzer können ihre eigene Navigation Bar personalisieren (Reihenfolge, Pinnen), ohne die Org-weite Konfiguration zu ändern.",
+    "germanExplanation": "Nutzer können ihre eigene Navigation Bar personalisieren (Reihenfolge der Tabs), ohne die Org-weite Konfiguration zu ändern.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_tabs_lex.htm&language=en_US&type=5",
@@ -12249,9 +12250,9 @@
     "options": [
       {
         "id": "a",
-        "text": "Recently viewed items shown when opening Global Search",
+        "text": "Recent items shown when you click into the search box",
         "correct": true,
-        "explanation": "Beim Klick in das Suchfeld erscheinen zuletzt angesehene Einträge, noch bevor du tippst."
+        "explanation": "Beim Klick in das Suchfeld erscheinen zuletzt verwendete Einträge, noch bevor du tippst."
       },
       {
         "id": "b",
@@ -12276,10 +12277,10 @@
       "just viewed",
       "before typing"
     ],
-    "germanExplanation": "Die globale Suche kann zuletzt verwendete Einträge beim Öffnen anzeigen.",
+    "germanExplanation": "Beim Klick in die globale Suche erscheinen zuletzt verwendete Einträge, bevor ein Suchbegriff eingegeben wird.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
       "edition": "Lightning Experience and all versions of the Salesforce Mobile App; Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
       "checkedAt": "2026-12-23"
     },
