@@ -2171,6 +2171,17 @@ button[aria-disabled="true"] {
   letter-spacing: 0.02em;
 }
 
+.onboarding-card-paused {
+  grid-row: span 7; /* eine Zeile mehr für den Hinweis */
+  border-style: dashed;
+}
+
+.onboarding-card-paused .onboarding-badge {
+  background: transparent;
+  color: var(--text);
+  outline: 1px solid currentColor;
+}
+
 .onboarding-focus {
   color: var(--text-muted);
   font-size: 0.92rem;

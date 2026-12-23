@@ -316,18 +316,11 @@ const PATH_OPTIONS = [
 
 function renderPathCard(ctx) {
   const pathCard = el("div", { class: "card" }, [el("h2", { text: "Lernpfad" })]);
-  if (offeredPaths.length === 1) {
-    pathCard.appendChild(el("p", { text: "Platform Foundations, die Prüfung am Ende der Weiterbildung" }));
-    pathCard.appendChild(el("p", {
-      class: "item-hint",
-      text: "Die Administrator-Pfade sind vorübergehend abgeschaltet und werden überarbeitet. Gespeicherter Lernfortschritt bleibt erhalten."
-    }));
-    return pathCard;
-  }
-
   pathCard.appendChild(el("p", { class: "item-hint", text: "Bestimmt, welche Vokabeln und Übungen du bekommst, was das Glossar zuerst zeigt und welchem Wochenplan du folgst." }));
   const pathSelect = el("select", { attrs: { name: "certificationPath" } },
-    PATH_OPTIONS.filter(([value]) => offeredPaths.includes(value)).map(([value, text]) => el("option", { text, attrs: { value } })));
+    PATH_OPTIONS.map(([value, text]) => offeredPaths.includes(value)
+      ? el("option", { text, attrs: { value } })
+      : el("option", { text: `${text} – Under construction`, attrs: { value, disabled: "" } })));
   pathSelect.value = state.settings.certificationPath;
   const pathStatus = el("p", { class: "item-hint settings-goal-status", attrs: { role: "status" } });
   const toDashBtn = el("button", {
@@ -347,8 +340,9 @@ function renderPathCard(ctx) {
     toDashBtn,
     el("p", {
       class: "item-hint",
-      text:
-        "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
+      text: offeredPaths.length === 1
+        ? "Die Administrator-Pfade sind vorübergehend abgeschaltet und werden überarbeitet. Gespeicherter Lernfortschritt bleibt erhalten."
+        : "Dein Fortschritt bleibt beim Wechsel erhalten. Am Ende der Weiterbildung legst du die Foundations-Prüfung ab. " +
         "Die Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest."
     })
   );

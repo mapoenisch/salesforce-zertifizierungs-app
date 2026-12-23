@@ -39,16 +39,16 @@ const LATER_PATHS = [
 
 export async function render(container, ctx) {
   clear(container);
-  const laterPaths = LATER_PATHS.filter((path) => offeredPaths.includes(path.id));
+  const laterOffered = LATER_PATHS.some((path) => offeredPaths.includes(path.id));
   const [exams, weeklyPlan, practiceTasks] = await Promise.all([getExams(), getWeeklyPlan(), getPracticeTasks()]);
   const effort = (path) => effortText(estimatePathMinutes(weeklyPlan, practiceTasks, path.id, pathCertifications(path.id)));
   container.appendChild(el("div", { class: "start-intro" }, [
     startLogo(),
     el("div", {}, [
-      el("h1", { text: laterPaths.length ? "Wähle deinen Lernpfad" : "Dein Lernpfad" }),
+      el("h1", { text: laterOffered ? "Wähle deinen Lernpfad" : "Dein Lernpfad" }),
       el("p", {
         class: "onboarding-lead",
-        text: laterPaths.length
+        text: laterOffered
           ? "12 Wochen, zum Start mit 30 Minuten pro Tag. Du kannst Tagesziel und Pfad später wechseln; dein Lernfortschritt bleibt erhalten."
           : "12 Wochen, zum Start mit 30 Minuten pro Tag. Das Tagesziel kannst du später in den Einstellungen ändern."
       }),
@@ -60,14 +60,13 @@ export async function render(container, ctx) {
   ]));
 
   container.appendChild(pathCard(RECOMMENDED_PATH, exams, ctx, effort(RECOMMENDED_PATH), { recommended: true }));
-  if (!laterPaths.length) return;
   container.appendChild(el("section", { class: "onboarding-later", attrs: { "aria-labelledby": "onboarding-later" } }, [
     el("h2", { text: "Für später: Administrator", attrs: { id: "onboarding-later" } }),
     el("p", {
       class: "onboarding-lead",
       text: "Empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest. Für die Prüfung am Ende der Weiterbildung brauchst du diese Pfade nicht."
     }),
-    el("div", { class: "onboarding-cards" }, laterPaths.map((path) => pathCard(path, exams, ctx, effort(path))))
+    el("div", { class: "onboarding-cards" }, LATER_PATHS.map((path) => pathCard(path, exams, ctx, effort(path))))
   ]));
 }
 
@@ -76,10 +75,12 @@ function effortText({ plan, practice }) {
 }
 
 function pathCard(path, exams, ctx, effort, { recommended = false } = {}) {
+  const paused = !offeredPaths.includes(path.id);
   return el("section", {
-    class: `onboarding-card${recommended ? " onboarding-card-recommended" : ""}`,
+    class: `onboarding-card${recommended ? " onboarding-card-recommended" : ""}${paused ? " onboarding-card-paused" : ""}`,
     attrs: { "aria-labelledby": `onboarding-${path.id}` }
   }, [
+    paused ? el("p", { class: "onboarding-badge", text: "Under construction", attrs: { lang: "en" } }) : null,
     path.badge ? el("p", { class: "onboarding-badge", text: path.badge }) : null,
     el(recommended ? "h2" : "h3", { text: path.title, attrs: { id: `onboarding-${path.id}` } }),
     el("p", { class: "onboarding-fit", text: path.subtitle }),
@@ -87,8 +88,8 @@ function pathCard(path, exams, ctx, effort, { recommended = false } = {}) {
     el("p", { class: "onboarding-focus", text: effort }),
     el("button", {
       class: `${recommended ? "primary-btn" : "secondary-btn"} onboarding-choose-btn`,
-      text: path.buttonLabel,
-      attrs: { type: "button" },
+      text: paused ? "Zurzeit nicht wählbar" : path.buttonLabel,
+      attrs: { type: "button", ...(paused && { disabled: "" }) },
       on: {
         click: () => {
           saveSettings({ certificationPath: path.id });

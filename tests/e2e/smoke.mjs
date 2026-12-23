@@ -72,7 +72,9 @@ try {
   assert.equal(await recommended.count(), 1, "Genau ein Lernpfad muss empfohlen sein");
   assert.match(await recommended.textContent(), /Empfohlen.*Platform Foundations.*Prüfung am Ende der Weiterbildung/s,
     "Foundations ist nicht als empfohlener Pfad mit Prüfung am Ende der Weiterbildung gekennzeichnet");
-  assert.equal(await page.locator(".onboarding-choose-btn").count(), 1, "Abgeschaltete Administrator-Pfade sind noch wählbar");
+  const later = page.locator("section[aria-labelledby='onboarding-later']");
+  assert.equal(await later.getByText("Under construction", { exact: true }).count(), 2, "Administrator-Pfade fehlen oder tragen keinen Hinweis");
+  assert.equal(await later.locator(".onboarding-choose-btn:disabled").count(), 2, "Abgeschaltete Administrator-Pfade sind noch wählbar");
   assert.equal(await page.getByText("vorübergehend abgeschaltet").count(), 0, "Hinweis erscheint auch ohne früheren Administrator-Pfad");
   // Wer bisher einen Administrator-Pfad hatte, landet im Einstieg und bekommt den Grund genannt.
   await page.evaluate(() => {
