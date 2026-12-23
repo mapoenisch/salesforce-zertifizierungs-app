@@ -2,5 +2,5 @@
   "app": "salesforce-trainer",
   "contentVersion": "2026-12-23.1",
   "updatedAt": "2026-12-23",
-  "note": "Statische Lerninhalte dieser App. Bei Inhaltsänderungen Datum und Version anheben."
+  "note": "Statische Lerninhalte dieser App. Bei Inhaltsänderungen Datum und Version anheben, die Version auch in sw.js."
 }

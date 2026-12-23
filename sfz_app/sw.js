@@ -1,6 +1,11 @@
-// Offline-Lernen. Erst das Netz, bei fehlender Verbindung die zuletzt geladene Fassung:
-// So bleiben Inhalte nach Updates aktuell, ohne dass eine Versionsnummer gepflegt werden muss.
-const CACHE = "sfz-trainer";
+// Offline-Lernen. Jede Fassung der App liegt vollständig in einem eigenen Speicher und wird erst
+// aktiv, wenn alle Dateien geladen sind. Bricht das Laden ab, läuft die bisherige Fassung weiter.
+const CONTENT_VERSION = "2026-12-23.1"; // wie contentVersion in data/manifest.json
+const BUILD = "lokal"; // Die Veröffentlichung setzt hier ihre Kennung ein (.github/workflows/pages.yml).
+const PREFIX = "sfz-trainer";
+const CACHE = `${PREFIX}-${CONTENT_VERSION}-${BUILD}`;
+// Beim lokalen Start gilt das Netz zuerst, damit geänderte Dateien sofort sichtbar sind.
+const NETWORK_FIRST = BUILD === "lokal";
 const FILES = [
   "./",
   "index.html",
@@ -50,25 +55,30 @@ const FILES = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  // "reload" umgeht den Zwischenspeicher des Browsers, sonst gerieten alte Dateien in die neue Fassung.
+  const requests = FILES.map((file) => new Request(file, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(caches.keys()
+    .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE).map((name) => caches.delete(name))))
+    .then(() => self.clients.claim()));
 });
+
+async function respond(request) {
+  const stored = await (await caches.open(CACHE)).match(request, { ignoreSearch: true });
+  if (stored && !NETWORK_FIRST) return stored;
+  try {
+    const response = await fetch(request);
+    return response.status >= 500 && stored ? stored : response;
+  } catch {
+    return stored || Response.error();
+  }
+}
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
-        }
-        return response;
-      })
-      .catch(async () => (await (await caches.open(CACHE)).match(request, { ignoreSearch: true })) || Response.error())
-  );
+  event.respondWith(respond(request));
 });

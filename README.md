@@ -71,6 +71,8 @@ Salesforce kann Umfang und Gewichte ändern. Prüfe vor der Anmeldung den offizi
 
 Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und wähle deinen Lernpfad. Empfohlen ist Foundations. Eine Installation ist nicht nötig.
 
+Nach dem ersten Öffnen läuft die App auch ohne Internet. Ein Update lädt im Hintergrund und gilt ab dem nächsten Öffnen. Bricht es ab, läuft die bisherige Fassung weiter.
+
 ### Auf dem eigenen Computer
 
 Du brauchst Python 3.
@@ -119,7 +121,7 @@ Die App besteht aus HTML, CSS, JavaScript-Modulen und JSON-Dateien, ohne Framewo
 npm test
 ```
 
-**Browser-Test** (Tutorial, Lerneinheit, Tempotraining, Vollprüfung, Sicherung und Darstellung auf kleinen Geräten), einmalig vorbereiten:
+**Browser-Test** (Tutorial, Lerneinheit, Tempotraining, Vollprüfung, Sicherung, Update ohne Netz und Darstellung auf kleinen Geräten), einmalig vorbereiten:
 
 ```bash
 npm install
