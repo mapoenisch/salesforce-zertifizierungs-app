@@ -17197,7 +17197,13 @@
       "'each rep should see only' verlangt eine Anzeige nach den Rechten der betrachtenden Person."
     ],
     "germanExplanation": "Ein solches Dashboard heißt Dynamic Dashboard. Es spart eigene Dashboards für jede Person.",
-    "source": "https://resources.docs.salesforce.com/216/latest/en-us/sfdc/pdf/salesforce_dynamic_dashboards_cheatsheet.pdf"
+    "source": "https://resources.docs.salesforce.com/216/latest/en-us/sfdc/pdf/salesforce_dynamic_dashboards_cheatsheet.pdf",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_view_as_overview.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dynamic-dashboards"
   },
   {
     "id": "fnd-new-141",
@@ -17240,7 +17246,13 @@
       "'without any groups' nennt den Grund, warum das Diagramm noch nicht möglich ist."
     ],
     "germanExplanation": "Berichtsdiagramme fassen Gruppen zusammen. Deshalb braucht der Bericht mindestens eine Gruppierung.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_charts.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-charts"
   },
   {
     "id": "fnd-new-142",
@@ -17283,6 +17295,12 @@
       "'viewed as Maria' nennt den Running User."
     ],
     "germanExplanation": "Beim festen Running User sehen alle dieselben Zahlen. Deshalb ist wichtig, wer dort eingestellt ist.",
-    "source": "https://resources.docs.salesforce.com/216/latest/en-us/sfdc/pdf/salesforce_dynamic_dashboards_cheatsheet.pdf"
+    "source": "https://resources.docs.salesforce.com/216/latest/en-us/sfdc/pdf/salesforce_dynamic_dashboards_cheatsheet.pdf",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_view_as_overview.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dashboard-running-user"
   }
 ]

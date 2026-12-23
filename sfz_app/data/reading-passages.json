@@ -813,7 +813,13 @@
       "'simple visual chart rather than scrolling through long lists' ist das direkte Signal für ein Dashboard statt einer Liste."
     ],
     "germanExplanation": "Dashboards sind für genau diesen Anwendungsfall gedacht: eine schnelle, grafische Zusammenfassung statt einzelner Datensatzlisten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_dashboards_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dashboards-basics"
   },
   {
     "id": "read-fnd-005",
@@ -4829,7 +4835,13 @@
       "'with subtotals shown for each stage, rather than one long flat list' ist das Signal für einen Summary Report statt eines Tabular Reports."
     ],
     "germanExplanation": "Summary Reports gruppieren Datensätze nach einem oder mehreren Feldern und zeigen Zwischensummen je Gruppe, im Gegensatz zu ungruppierten Tabular Reports.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-formats"
   },
   {
     "id": "read-fnd-034",
@@ -4940,7 +4952,13 @@
       "'no grouping at all' und 'certain chart types was not available' verweisen darauf, dass gruppierte Daten (Summary/Matrix Report) für viele Dashboard-Diagramme nötig sind."
     ],
     "germanExplanation": "Manche Dashboard-Komponenten benötigen gruppierte/summierte Daten; ein ungruppierter Tabular Report bietet diese Struktur nicht, weshalb bestimmte Diagrammtypen nicht zur Verfügung stehen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_charts.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-charts"
   },
   {
     "id": "read-adm-exp-a1",
