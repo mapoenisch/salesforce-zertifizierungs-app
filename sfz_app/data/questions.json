@@ -476,7 +476,7 @@
       },
       {
         "id": "d",
-        "text": "A escalation rule.",
+        "text": "An escalation rule.",
         "correct": false,
         "explanation": "Escalation Rules sind zeitbasiert und primär für Cases/Leads gedacht, nicht für Genehmigungsworkflows."
       }
@@ -485,7 +485,16 @@
       "'reviewed and explicitly accepted or rejected' ist das Signal für einen Approval Process."
     ],
     "germanExplanation": "Approval Processes bilden mehrstufige Freigaben mit klaren Genehmigern und Annahme-/Ablehnungslogik ab.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "approval-process-setup",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_creating_approval_steps.htm&language=en_US&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.approvals_getting_started.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-011",
@@ -528,7 +537,16 @@
       "'guided form' und 'without writing any code' verweisen klar auf einen Screen Flow."
     ],
     "germanExplanation": "Screen Flows sind die deklarative Lösung für geführte, bildschirmbasierte Dateneingaben durch Endnutzer.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "screen-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow.htm&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-012",
@@ -1732,7 +1750,7 @@
         "id": "b",
         "text": "Leave the Workflow Rules as they are, since they still technically work.",
         "correct": false,
-        "explanation": "Widerspricht der Anforderung, das 'aktuell empfohlene Werkzeug' zu nutzen, denn Workflow Rules sind Legacy."
+        "explanation": "Widerspricht der Anforderung nach dem aktuell empfohlenen Werkzeug: Der Support für Workflow Rules und Process Builder endete am 31. Dezember 2025, bestehende Regeln werden nicht mehr gewartet."
       },
       {
         "id": "c",
@@ -1744,14 +1762,23 @@
         "id": "d",
         "text": "Rebuild the logic using Process Builder instead.",
         "correct": false,
-        "explanation": "Process Builder ist ebenfalls Legacy und wird wie Workflow Rules nicht mehr weiterentwickelt."
+        "explanation": "Auch Process Builder hat am 31. Dezember 2025 das Support-Ende erreicht und wurde durch Flow Builder abgelöst."
       }
     ],
     "signalWordAnalysis": [
       "'current recommended tool' schließt sowohl Workflow Rules als auch Process Builder aus, denn beide gelten als Legacy."
     ],
-    "germanExplanation": "Flow ist der aktuelle Nachfolger von Workflow Rules und Process Builder und wird von Salesforce aktiv weiterentwickelt.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Flow Builder ist das aktuelle Automatisierungswerkzeug von Salesforce und löst Workflow Rules sowie Process Builder ab (Support-Ende für beide am 31. Dezember 2025). Mit dem Tool ‚Migrate to Flow‘ lassen sich Regeln konvertieren und anschließend die alten Workflow Rules deaktivieren.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "flow-migration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows"
+      ]
+    }
   },
   {
     "id": "q-adm-023",
@@ -2214,10 +2241,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'branch into three different paths depending on... value' ist das Signal für ein Decision-Element mit mehreren Ausgängen."
+      "'branch into three different paths depending on an Opportunity's Amount value' ist das Signal für ein Decision-Element mit mehreren Ausgängen."
     ],
-    "germanExplanation": "Decision-Elemente können beliebig viele Pfade basierend auf Bedingungen definieren, nicht nur zwei.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Decision-Elemente werten Bedingungen aus und können mehr als zwei Pfade (Outcomes plus Default Outcome) definieren.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "decision-element",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_decision.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-033",
@@ -2235,13 +2268,13 @@
         "id": "b",
         "text": "Another Process Builder process",
         "correct": false,
-        "explanation": "Bleibt beim Legacy-Werkzeug, entspricht nicht 'current best-practice tool'."
+        "explanation": "Process Builder hat am 31. Dezember 2025 das Support-Ende erreicht und ist nicht mehr das aktuelle Best-Practice-Werkzeug."
       },
       {
         "id": "c",
         "text": "A Workflow Rule",
         "correct": false,
-        "explanation": "Ebenfalls Legacy, nicht aktuell empfohlen."
+        "explanation": "Auch Workflow Rules haben am 31. Dezember 2025 das Support-Ende erreicht und sind nicht mehr empfohlen."
       },
       {
         "id": "a",
@@ -2259,8 +2292,17 @@
     "signalWordAnalysis": [
       "'current best-practice tool' schließt sowohl Process Builder als auch Workflow Rule aus."
     ],
-    "germanExplanation": "Flow ist der offizielle Nachfolger von Process Builder und Workflow Rules.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Flow Builder ist das aktuelle deklarative Best-Practice-Werkzeug und vereint die Möglichkeiten von Process Builder und Workflow Rules (Support-Ende für beide am 31. Dezember 2025).",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "flow-migration",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-034",
@@ -5812,7 +5854,13 @@
       "'as efficiently as possible, without a second, separate save operation' verweist direkt auf einen Before-Save-Flow."
     ],
     "germanExplanation": "Before-Save-Flows aktualisieren Felder desselben Datensatzes, bevor er gespeichert wird, und vermeiden dadurch einen zusätzlichen, ressourcenintensiveren Speichervorgang.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "before-save-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-121",
@@ -5907,7 +5955,13 @@
       "'without any screen shown to a user and without the Flow being tied to a record being saved' schließt Screen Flow und Record-Triggered Flow aus."
     ],
     "germanExplanation": "Autolaunched Flows laufen ohne Bildschirm und ohne direkte Bindung an ein Speicherereignis und lassen sich gezielt von Apex, anderen Flows oder externen Integrationen aufrufen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "autolaunched-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-105",
@@ -6052,7 +6106,13 @@
       "'using a purpose-built native feature rather than reinventing the same time-based logic manually' verweist auf Best Practice: die native Escalation Rule statt eines selbstgebauten Flows."
     ],
     "germanExplanation": "Case Escalation Rules sind das native, speziell für zeitbasierte Fallverfolgung vorgesehene Feature und gelten als Best Practice gegenüber dem manuellen Nachbau derselben Logik in einem Flow.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "assignment-and-escalation-rules",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-108",
@@ -6095,7 +6155,13 @@
       "'first, and only if the manager approves, it should then go to the Finance Director' beschreibt eine sequenzielle Abfolge von Genehmigungsschritten."
     ],
     "germanExplanation": "Ein Approval Process mit mehreren aufeinanderfolgenden Schritten und jeweils eigenen Genehmigern bildet sequenzielle, abhängige Freigaben exakt ab.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "approval-process-setup",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_creating_approval_steps.htm&language=en_US&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-adm-109",
@@ -6239,7 +6305,16 @@
       "'run entirely in the background, without ever displaying a screen' schließt Screen Flow aus."
     ],
     "germanExplanation": "Record-Triggered Flow und Autolaunched Flow laufen beide ohne Bildschirm im Hintergrund, im Gegensatz zum Screen Flow, der für geführte Nutzereingaben gedacht ist.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "flow-concepts",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-112",
@@ -6313,7 +6388,7 @@
         "id": "b",
         "text": "Keep the existing Workflow Rule unchanged and wait until a future Salesforce release adds the missing capability to it.",
         "correct": false,
-        "explanation": "Workflow Rules werden nicht mehr weiterentwickelt (Legacy), neue Fähigkeiten werden dort nicht ergänzt."
+        "explanation": "Workflow Rules werden nicht mehr weiterentwickelt – der Support endete am 31. Dezember 2025, neue Fähigkeiten werden dort nicht ergänzt."
       },
       {
         "id": "c",
@@ -6331,8 +6406,17 @@
     "signalWordAnalysis": [
       "'this is not possible in Workflow Rules' bestätigt explizit die technische Grenze der Legacy-Technologie und verweist auf Flow als Nachfolger."
     ],
-    "germanExplanation": "Flow ist der aktuelle Nachfolger von Workflow Rules und unterstützt neuere Fähigkeiten, die im abgekündigten Legacy-Werkzeug nicht verfügbar sind.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Flow Builder ist das aktuelle Automatisierungswerkzeug von Salesforce und unterstützt Integrationen und neuere Plattformfunktionen, die in den nicht mehr unterstützten Workflow Rules (Support-Ende 31. Dezember 2025) fehlen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "flow-migration",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "q-adm-114",
@@ -10577,7 +10661,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "When creating a Custom Field on the Opportunity object, an administrator notices the 'Required' checkbox on the field definition screen versus setting 'Required' on the Page Layout. What is the key difference between making a field Required at the field-definition level versus at the Page Layout level?",
-    "questionTextDe": "Was ist der Hauptunterschied zwischen einem Pflichtfeld auf Felddefinitionsebene und einem Pflichtfeld auf Page-Layout-Ebene?",
+    "questionTextDe": "Beim Erstellen eines benutzerdefinierten Felds auf dem Objekt Opportunity bemerkt ein Administrator die Checkbox ‚Required‘ auf dem Felddefinitions-Bildschirm im Vergleich zur Einstellung ‚Required‘ im Page Layout. Was ist der Hauptunterschied zwischen einem Pflichtfeld auf Felddefinitionsebene und einem Pflichtfeld auf Page-Layout-Ebene?",
     "type": "single-choice",
     "options": [
       {
@@ -10602,14 +10686,20 @@
         "id": "d",
         "text": "Field-level Required only applies to the Lightning Experience user interface, while Page Layout Required applies exclusively to Salesforce Classic and is ignored by all APIs and Flows",
         "correct": false,
-        "explanation": "Die Pflicht auf Feldebene gilt auch für API, Importe und Flows."
+        "explanation": "Die Pflicht auf Feldebene gilt nicht nur in Lightning Experience, sondern auch für API, Importe und Flows – während Page Layout Required in Classic wie in Lightning nur über das jeweilige Layout im UI greift."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Required at the field-definition level versus at the Page Layout level\"."
+      "Signalbegriffe: \"Required at the field-definition level\", \"at the Page Layout level\"."
     ],
     "germanExplanation": "Universally Required Fields (auf Feldebene) gelten überall in Salesforce (UI, API, Importe), während ein Pflichtfeld im Page Layout nur dann greift, wenn ein Benutzer den Datensatz über genau dieses Layout bearbeitet.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Require Field Input to Ensure Data Quality."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Require Field Input to Ensure Data Quality.",
+    "topicKey": "universally-required-fields",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_universally_required_field_considerations.htm&language=en_US&type=5",
+      "edition": "Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-042",
@@ -10620,7 +10710,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator is customizing the Opportunity Path in Lightning Experience to coach sales reps through each stage of the sales cycle. Which two elements can an administrator configure for each step of a Sales Path? (Choose two.)",
-    "questionTextDe": "Welche zwei Elemente kann ein Administrator für jeden Schritt eines Sales Paths konfigurieren? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator passt den Opportunity Path in Lightning Experience an, um Vertriebsmitarbeiter durch jede Phase des Verkaufszyklus zu führen. Welche zwei Elemente kann ein Administrator für jeden Schritt eines Sales Paths konfigurieren? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -10652,7 +10742,13 @@
       "Signalbegriffe: \"Opportunity Path\", \"configure for each step\"."
     ],
     "germanExplanation": "Pro Stufe eines Paths lassen sich bis zu 5 Schlüsselfelder (Key Fields) sowie formatierte Handlungsempfehlungen ('Guidance for Success') und optional Konfetti-Animationen bei Abschluss hinterlegen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Guide Your Users with Path."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Guide Your Users with Path.",
+    "topicKey": "path-guidance",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_create.htm&language=en_US&type=5",
+      "edition": "Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-043",
@@ -10663,7 +10759,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A support supervisor wants to display a custom warning banner component on the Case Lightning Record Page ONLY when the Case Priority is 'High' and the Account's `SLA__c` field is 'Platinum'. How can the administrator achieve this without writing custom code?",
-    "questionTextDe": "Wie kann der Administrator dies ohne benutzerdefinierten Code erreichen?",
+    "questionTextDe": "Ein Support-Supervisor möchte eine benutzerdefinierte Warnbanner-Komponente auf der Case Lightning Record Page NUR dann anzeigen lassen, wenn die Case Priority ‚High‘ ist und das Account-Feld `SLA__c` den Wert ‚Platinum‘ hat. Wie kann der Administrator dies ohne benutzerdefinierten Code erreichen?",
     "type": "single-choice",
     "options": [
       {
@@ -10692,10 +10788,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"display a custom warning banner component\", \"ONLY when Case Priority is High and Account SLA is Platinum\"."
+      "Signalbegriffe: \"display a custom warning banner component\", \"ONLY when the Case Priority is 'High'\", \"without writing custom code\"."
     ],
     "germanExplanation": "Im Lightning App Builder unterstützen Komponenten (wie Rich Text) bedingte Sichtbarkeitsfilter (Set Component Visibility), die auch über Objektbeziehungen hinweg (z. B. `Record > Account > SLA__c`) ausgewertet werden können.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Dynamic Lightning Pages & Component Visibility."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Dynamic Lightning Pages & Component Visibility.",
+    "topicKey": "lightning-app-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.lightning_page_components_visibility.htm&language=en_US&type=5",
+      "edition": "Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-044",
@@ -10735,11 +10837,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "either value changes",
-      "True to False"
+      "when either of two checkbox values changes",
+      "from True to False"
     ],
     "germanExplanation": "OR kombiniert zwei Änderungstests; der aktuelle Wert allein reicht nicht aus.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow",
+    "topicKey": "flow-start-conditions",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_functions_ischanged.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.customize_functions_or.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-045",
@@ -10780,10 +10891,16 @@
     ],
     "signalWordAnalysis": [
       "every morning",
-      "even without edits"
+      "even if nobody has edited it recently"
     ],
     "germanExplanation": "Der geplante Flow startet ohne Änderung. Filter begrenzen die zu verarbeitenden Datensätze.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+    "topicKey": "schedule-triggered-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_concepts_trigger_schedule.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "adm-new-046",
@@ -10794,7 +10911,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator builds a Record-Triggered Flow on Case that calls an external REST API via an HTTP Callout action immediately when a Case is created. When activating or running the Flow, Salesforce throws an uncommitted work pending error. How should the administrator redesign the Flow to execute the external callout safely?",
-    "questionTextDe": "Wie sollte der Administrator den Flow umgestalten, um den externen Callout sicher auszuführen?",
+    "questionTextDe": "Ein Administrator erstellt einen datensatzgesteuerten Flow auf Case, der beim Erstellen eines Case sofort eine externe REST-API über eine HTTP-Callout-Aktion aufruft. Beim Aktivieren oder Ausführen des Flows meldet Salesforce einen ‚uncommitted work pending‘-Fehler. Wie sollte der Administrator den Flow umgestalten, um den externen Callout sicher auszuführen?",
     "type": "single-choice",
     "options": [
       {
@@ -10826,7 +10943,16 @@
       "Signalbegriffe: \"calls an external REST API via an HTTP Callout action\", \"uncommitted work pending error\"."
     ],
     "germanExplanation": "Externe Callouts in Record-Triggered Flows müssen über einen Asynchronous Path ('Run Asynchronously') ausgeführt werden, damit sie in einer eigenen Transaktion nach dem Commit der Datenbankänderungen laufen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Run Part of a Record-Triggered Flow Asynchronously."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Run Part of a Record-Triggered Flow Asynchronously.",
+    "topicKey": "async-flow-path",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_builder_asynchronous_path.htm&language=en_US&release=234&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-047",
@@ -10867,10 +10993,19 @@
     ],
     "signalWordAnalysis": [
       "input screen",
-      "branch"
+      "based on a selected outcome"
     ],
     "germanExplanation": "Screen Flow ermöglicht Eingaben. Decision verzweigt anhand des gespeicherten Werts.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/flow-build-logic/route-a-flow"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/flow-build-logic/route-a-flow",
+    "topicKey": "screen-flow",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_decision.htm&language=en_US&type=5"
+      ]
+    }
   },
   {
     "id": "adm-new-050",

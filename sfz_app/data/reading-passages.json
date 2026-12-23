@@ -328,15 +328,23 @@
             "explanation": "Sharing Rules betreffen Sichtbarkeit, nicht Prozess- oder Layout-Unterschiede."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen?"
       }
     ],
     "signalWordAnalysis": [
       "'different depending on which type of deal' auf demselben Objekt ist das Record-Type-Signal.",
-      "'still need to appear in the same ... reports' schließt getrennte Objekte aus."
+      "'appear in the same Opportunity reports' schließt getrennte Objekte aus."
     ],
     "germanExplanation": "Record Types bilden unterschiedliche Geschäftsprozesse auf einem Objekt ab, ohne das gemeinsame Reporting zu zerschneiden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "topicKey": "record-types",
+    "scenarioDe": "Universal Containers verkauft sowohl physische Produkte als auch Abonnementdienste über dasselbe Opportunity-Objekt. Verkaufsphasen, Pflichtfelder und Page Layout sollen sich je nach Deal-Typ unterscheiden, doch beide Typen müssen weiterhin in denselben Opportunity-Berichten und Pipeline-Dashboards erscheinen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-007",
@@ -2056,15 +2064,23 @@
             "explanation": "Dynamic Forms erlauben bedingtes Ein-/Ausblenden einzelner Felder, ohne ein separates Page Layout oder einen Record Type anzulegen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator verwenden, um diese Anforderung zu erfüllen?"
       }
     ],
     "signalWordAnalysis": [
       "'without creating a separate page layout or record type' schließt einen neuen Record Type aus.",
-      "'only when... exceeds 20%' beschreibt eine bedingte, datensatzabhängige Anzeige."
+      "'only when the discount exceeds 20%' beschreibt eine bedingte, datensatzabhängige Anzeige."
     ],
     "germanExplanation": "Dynamic Forms sind die moderne, bedingte Lösung für feldbezogene Sichtbarkeit ohne zusätzliche Layouts oder Record Types.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "dynamic-forms",
+    "scenarioDe": "Universal Containers möchte, dass die Opportunity-Datensatzseite das Feld ‚Discount Approved By‘ nur dann anzeigt, wenn der Rabatt 20 % übersteigt, und es sonst vollständig ausblendet – ohne dafür ein separates Page Layout oder einen eigenen Record Type anzulegen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&language=en_US&type=5",
+      "edition": "Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-027",
@@ -2106,15 +2122,23 @@
             "explanation": "Record Types steuern Prozesse und Layouts, keine Viele-zu-viele-Beziehungen zwischen Objekten."
           }
         ],
-        "difficulty": "hard"
+        "difficulty": "hard",
+        "questionTextDe": "Was sollte der Administrator erstellen, um diese Beziehung abzubilden?"
       }
     ],
     "signalWordAnalysis": [
-      "'each course can have many students, and each student can attend many different courses' beschreibt exakt eine Viele-zu-viele-Beziehung.",
-      "'record a completion date and score specific to each... combination' verlangt Zusatzfelder auf der Beziehung selbst, was nur ein Junction Object leistet."
+      "'Each course can have many students, and each student can attend many different courses' beschreibt exakt eine Viele-zu-viele-Beziehung.",
+      "'specific to each individual student-course combination' verlangt Zusatzfelder auf der Beziehung selbst, was nur ein Junction Object leistet."
     ],
     "germanExplanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen ist die Standardlösung für Viele-zu-viele-Beziehungen mit eigenen Zusatzfeldern.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "junction-object",
+    "scenarioDe": "Universal Containers führt interne Schulungen durch. Jeder Kurs kann viele Teilnehmende haben, und jede teilnehmende Person kann im Laufe der Zeit viele verschiedene Kurse besuchen. Das Unternehmen möchte diese Beziehung nachverfolgen und außerdem ein Abschlussdatum sowie eine Punktzahl spezifisch für jede einzelne Kurs-Teilnehmenden-Kombination festhalten.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
+      "edition": "Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-028",
@@ -2156,15 +2180,23 @@
             "explanation": "Nicht direkt als Picklist-Werte auf den fünf Feldern nutzbar, unnötig umständlich für diesen Zweck."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator einführen, um diesen Pflegeaufwand zu verringern?"
       }
     ],
     "signalWordAnalysis": [
-      "'the same... picklist values across five different custom objects' verweist direkt auf ein wiederverwendbares Global Picklist Value Set.",
+      "'across five different custom objects' verweist direkt auf ein wiederverwendbares Global Picklist Value Set.",
       "'time-consuming and error-prone' beschreibt das Problem, das eine zentrale Pflege lösen soll."
     ],
     "germanExplanation": "Ein Global Picklist Value Set zentralisiert die Pflege der Werte für alle Felder, die es nutzen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "global-picklist-value-sets",
+    "scenarioDe": "Universal Containers verwendet dieselben ‚Country‘- und ‚Region‘-Picklistwerte auf fünf verschiedenen benutzerdefinierten Objekten. Immer wenn ein neues Land hinzugefügt werden muss, muss der Administrator es derzeit auf jedem der fünf Objekte einzeln pflegen, was zeitaufwendig und fehleranfällig ist.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_creating_global_picklists.htm&language=en_US&type=5",
+      "edition": "all editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-029",
@@ -2206,7 +2238,8 @@
             "explanation": "Kein deploybares, strukturiertes Konfigurationsformat innerhalb der Plattform."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator verwenden, um diese Werte zu speichern?"
       }
     ],
     "signalWordAnalysis": [
@@ -2214,7 +2247,17 @@
       "'without being accidentally modified by end users' schließt Lösungen mit normalem Bearbeitungszugriff aus."
     ],
     "germanExplanation": "Custom Metadata Types sind für genau diesen Zweck gedacht: deploybare, vor versehentlicher Nutzerbearbeitung geschützte Konfigurationsdaten.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "custom-metadata-types",
+    "scenarioDe": "Universal Containers möchte eine Reihe von Konfigurationswerten wie Steuersätze pro Land speichern, die sicher gemeinsam mit anderen Änderungen aus einer Sandbox in die Produktion deployt werden können, ohne dass Endnutzer sie versehentlich über normale Datensatz-Bearbeitungsbildschirme ändern.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custommetadatatypes_changesets.htm&language=en_US&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/custom_metadata_types_dec/cmt_overview"
+      ]
+    }
   },
   {
     "id": "read-adm-030",
@@ -2256,14 +2299,22 @@
             "explanation": "Das Compact Layout steuert genau, welche Felder im regulären Highlights-Bereich oben angezeigt werden."
           }
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator bearbeiten, um festzulegen, welche Felder im Highlights-Bereich erscheinen?"
       }
     ],
     "signalWordAnalysis": [
-      "'highlights panel at the top of the... record page' verweist direkt auf die Compact Layout."
+      "'highlights panel at the top of the Opportunity record page' verweist direkt auf das Compact Layout."
     ],
     "germanExplanation": "Das Compact Layout ist für den Inhalt des regulären Highlights-Bereichs zuständig, unabhängig vom restlichen Page Layout. Hinweis: Beim Dynamic Highlights Panel kommen die Felder direkt aus dem Lightning App Builder.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)"
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "topicKey": "highlights-panel",
+    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers beklagen, dass der Highlights-Bereich oben auf der Opportunity-Datensatzseite veraltete, nicht mehr nützliche Felder zeigt, und möchten dort stattdessen Amount, Stage und Close Date sehen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
+      "edition": "all editions except Database.com",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "read-adm-031",
@@ -5608,12 +5659,23 @@
     "signalWordAnalysis": [
       "current",
       "without copying",
-      "only at Exception",
-      "only Operations",
+      "only at status Exception",
+      "Only the Operations app",
       "inaccessible in reports"
     ],
     "germanExplanation": "Die Formel liest den aktuellen Wert des verknüpften Datensatzes. Sichtbarkeitsfilter steuern die Komponente; die Aktivierung steuert die App-Zuweisung. Ausblenden auf einer Seite ersetzt keine Feldsicherheit.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+    "topicKey": "lightning-app-builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_cross_object.htm&language=en_US&type=5",
+      "edition": "all editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.lightning_page_components_visibility.htm&language=en_US&type=5",
+        "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+        "https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_fields"
+      ]
+    }
   },
   {
     "id": "read-adm-exp-a4",
