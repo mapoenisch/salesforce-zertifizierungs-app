@@ -36,8 +36,8 @@
     "options": [
       "Organization-Wide Default",
       "Role Hierarchy",
-      "Permission Set",
-      "Public Group"
+      "Permission Set Group",
+      "Field-Level Security"
     ],
     "correctOption": "Organization-Wide Default",
     "germanExplanation": "Legt die restriktivste Grundeinstellung für Datensatzsichtbarkeit fest, bevor Sharing Rules oder Role Hierarchy sie erweitern.",
@@ -619,7 +619,7 @@
       "AgentExchange (formerly AppExchange)",
       "Managed Package",
       "Lightning App Builder",
-      "App Menu"
+      "Lightning Experience App Manager"
     ],
     "correctOption": "AgentExchange (formerly AppExchange)",
     "germanExplanation": "Salesforce-Marktplatz für Drittanbieter-Apps und -Komponenten, die in eine Org installiert werden können.",
@@ -1230,7 +1230,7 @@
       "Agentforce Builder (formerly Agent Builder)",
       "Agentforce",
       "Flow Builder",
-      "Lightning App Builder"
+      "Data 360 (formerly Data Cloud)"
     ],
     "correctOption": "Agentforce Builder (formerly Agent Builder)",
     "germanExplanation": "Werkzeug zum Erstellen, Anpassen und Testen eines KI-Agenten samt Subagents (früher Topics), Actions, Kanälen und Konversationsvorschau.",
@@ -1287,8 +1287,8 @@
     "options": [
       "Multi-Factor Authentication",
       "Permission Set",
-      "Role Hierarchy",
-      "Sharing Rule"
+      "Organization-Wide Default",
+      "Field-Level Security"
     ],
     "correctOption": "Multi-Factor Authentication",
     "germanExplanation": "Verlangt von Nutzern, ihre Identität zusätzlich zu Benutzername und Passwort über einen zweiten Faktor zu bestätigen, z. B. eine Authenticator-App.",
@@ -2887,8 +2887,8 @@
     "options": [
       "Opportunity Contact Role",
       "Campaign Member",
-      "Lead Source",
-      "Case Team"
+      "Account Team Member",
+      "Campaign Member Status"
     ],
     "correctOption": "Opportunity Contact Role",
     "germanExplanation": "Gibt an, welche Rolle ein bestimmter Contact bei einem Geschäft spielt, z. B. 'Entscheider' oder 'Einflussnehmer'.",
@@ -4332,8 +4332,8 @@
     "options": [
       "Final Approval Action",
       "Approval Step",
-      "Reminder",
-      "Fault Path"
+      "Initial Submission Action",
+      "Record-Triggered Flow"
     ],
     "correctOption": "Final Approval Action",
     "germanExplanation": "Wird automatisch ausgelöst, sobald ein Datensatz vollständig genehmigt wurde, z. B. Feldaktualisierung oder Sperrung des Datensatzes.",
@@ -4500,7 +4500,7 @@
     "options": [
       "Data 360 (formerly Data Cloud)",
       "Data Loader",
-      "Customer 360",
+      "AgentExchange (formerly AppExchange)",
       "Schema Builder"
     ],
     "correctOption": "Data 360 (formerly Data Cloud)",

@@ -4352,25 +4352,25 @@
     "options": [
       {
         "id": "b",
-        "text": "A Chatter Group for the department.",
+        "text": "A shared Chatter Group created for cross-department messages.",
         "correct": false,
         "explanation": "Ist ein allgemeiner Kollaborationsraum, keine strukturierte Rollenzuordnung auf Case-Ebene."
       },
       {
         "id": "c",
-        "text": "A Public Group shared with all departments.",
+        "text": "A Public Group sharing every complex Case with the whole team.",
         "correct": false,
         "explanation": "Ist ein Sharing-Ziel, keine strukturierte Rollenzuweisung auf einem einzelnen Case."
       },
       {
         "id": "d",
-        "text": "A Case Escalation Rule.",
+        "text": "A Case Escalation Rule reassigning overdue cases to managers.",
         "correct": false,
         "explanation": "Betrifft zeitbasierte Eskalation, nicht die Zusammenstellung eines Bearbeitungsteams."
       },
       {
         "id": "a",
-        "text": "A predefined Case Team assigned automatically via a Case Assignment Rule.",
+        "text": "A predefined Case Team applied via a Case Assignment Rule.",
         "correct": true,
         "explanation": "Ein vordefiniertes Case Team ist zunächst nur eine Vorlage für Rollen und Mitglieder; für die automatische Zuordnung neuer Cases muss eine Case Assignment Rule dieses Team zuweisen."
       }

@@ -7,11 +7,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Matching Rule",
-    "definition": "A rule that defines the criteria used to identify potential duplicate records, such as matching on name and email.",
+    "definition": "A rule comparing specified record fields in order to identify potential duplicate matches.",
     "distractorDefinitions": [
-      "A rule that decides whether a duplicate is blocked or only produces a warning.",
-      "A rule that prevents a record from being saved if a formula condition is not met.",
-      "A rule that automatically assigns new leads to the correct owner."
+      "A rule acting on detected field matches to either block saving or display a duplicate alert.",
+      "A rule evaluating a boolean formula condition to block saving with an error message.",
+      "A rule checking entry filter criteria to route incoming records to a target owner or queue."
     ],
     "germanExplanation": "Definiert die Kriterien, nach denen mögliche Duplikate erkannt werden, z. B. Übereinstimmung bei Name und E-Mail.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -24,11 +24,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Bucket Field",
-    "definition": "A field created directly in a report that groups values into custom categories without changing the underlying data.",
+    "definition": "A report-only field categorizing values without editing source records.",
     "distractorDefinitions": [
-      "A field on the parent object that sums values from related child records.",
-      "A field that references a record on a different object.",
-      "A field type used to store large text values."
+      "A parent-object field aggregating numeric totals from related child rows.",
+      "A relationship field linking each record to a parent record on another object.",
+      "A read-only object field calculating dynamic values from existing fields."
     ],
     "germanExplanation": "Ein im Report selbst erstelltes Feld, das Werte in eigene Kategorien gruppiert, ohne die zugrundeliegenden Daten zu verändern.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -41,11 +41,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Public Group",
-    "definition": "A named collection of users, roles, or other groups that can be used as a target for sharing rules.",
+    "definition": "A named set of users, roles, or groups used as a sharing rule target.",
     "distractorDefinitions": [
-      "A hierarchical structure that defines which manager can see which subordinate's records.",
-      "The baseline access level applied to a record before any sharing is added.",
-      "A set of permissions that can be layered on top of a user's profile."
+      "A vertical reporting structure passing record visibility upward.",
+      "The baseline org access setting applied before sharing rules open.",
+      "An assignable collection granting users additional object or app rights."
     ],
     "germanExplanation": "Eine benannte Sammlung von Nutzern, Rollen oder anderen Gruppen, die als Ziel für Sharing Rules genutzt werden kann.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -58,11 +58,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Permission Set Group",
-    "definition": "A bundle of multiple permission sets that can be assigned to a user in a single step, with the option to mute specific permissions.",
+    "definition": "A bundle assigning multiple permission sets together with optional muting.",
     "distractorDefinitions": [
-      "A single permission set assigned to exactly one user.",
-      "A profile that defines the baseline object and field access for a user.",
-      "A hierarchy of roles that controls record-level visibility."
+      "A standalone set extending object and system rights for specific users.",
+      "A required baseline template defining core object and app permissions.",
+      "A management hierarchy opening record visibility up to senior roles."
     ],
     "germanExplanation": "Bündelt mehrere Permission Sets, die in einem Schritt zugewiesen werden können; einzelne Berechtigungen lassen sich dabei gezielt stummschalten (muten).",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -75,11 +75,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Junction Object",
-    "definition": "A custom object with two master-detail relationships that connects two other objects in a many-to-many relationship.",
+    "definition": "A custom object with two master-detail links forming a many-to-many link.",
     "distractorDefinitions": [
-      "An object that loosely references another object without affecting its security.",
-      "A field that automatically sums related child record values.",
-      "A layout that controls which fields are visible to which profile."
+      "An object loosely referencing a parent record without security inheritance.",
+      "A parent-level field summarizing numeric totals across child records.",
+      "An object variation controlling picklist options and assigned page layouts."
     ],
     "germanExplanation": "Ein Custom Object mit zwei Master-Detail-Beziehungen, das zwei andere Objekte in einer Many-to-Many-Beziehung verbindet.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -92,11 +92,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Schema Builder",
-    "definition": "A visual tool that lets administrators view and create objects, fields, and relationships on a drag-and-drop canvas.",
+    "definition": "A visual canvas for inspecting and building objects, fields, and links.",
     "distractorDefinitions": [
-      "A tool that visually assembles screens, flows, and business logic for automation.",
-      "A tool used to design page layouts for a specific record type.",
-      "A tool that imports large volumes of records from a CSV file."
+      "A visual automation canvas for assembling record logic, screens, and actions.",
+      "A drag-and-drop editor arranging detail fields and related lists on layouts.",
+      "A client utility for bulk importing and exporting records from CSV files."
     ],
     "germanExplanation": "Visuelles Werkzeug, mit dem Objekte, Felder und Beziehungen auf einer Drag-and-Drop-Oberfläche betrachtet und erstellt werden können.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -109,11 +109,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Screen Flow",
-    "definition": "A flow type that displays one or more screens to collect input from a user during the automation.",
+    "definition": "A flow presenting interactive screens to gather user input mid-process.",
     "distractorDefinitions": [
-      "A flow type that runs automatically in the background when a record is created or updated.",
-      "A flow type that can only be launched from Apex or another flow, never directly by a user.",
-      "A legacy automation tool that has been officially retired."
+      "A background flow launching automatically whenever records are saved or deleted.",
+      "A headless flow invoked only by another flow, schedule, or Apex code.",
+      "A legacy point-and-click automation builder replaced by Flow Builder."
     ],
     "germanExplanation": "Flow-Typ, der eine oder mehrere Bildschirmmasken anzeigt, um während der Automatisierung Eingaben von einem Nutzer zu erfassen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -126,11 +126,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Lead Scoring",
-    "definition": "A feature that automatically ranks leads by likelihood to convert, based on defined criteria or AI predictions.",
+    "definition": "A feature ranking leads by conversion likelihood using rules or AI models.",
     "distractorDefinitions": [
-      "A process that automatically turns a qualified lead into an account and contact.",
-      "A rule that automatically assigns new leads to the correct sales rep.",
-      "A guided, step-by-step visual path shown on the opportunity record."
+      "A process converting a qualified lead into Account and Contact records.",
+      "An automation rule routing incoming leads to owners when criteria match.",
+      "A visual stage bar guiding sales reps through key opportunity steps."
     ],
     "germanExplanation": "Bewertet Leads automatisch nach ihrer Konversionswahrscheinlichkeit, basierend auf definierten Kriterien oder KI-Prognosen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -143,11 +143,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Support Process",
-    "definition": "A configuration that controls which Case Status picklist values are available for specific Case Record Types, without enforcing a required order or separate stages.",
+    "definition": "A setup picking Case Status values per Record Type without enforcing sequence or stages.",
     "distractorDefinitions": [
-      "A rule that automatically routes a case to the correct queue based on criteria.",
-      "A rule that reassigns or escalates a case after a defined time limit.",
-      "An automated email sent to a customer immediately after a case is created."
+      "A routing automation rule checking incoming case fields to assign cases to reps or queues.",
+      "A time-based automation rule evaluating unresolved case age to trigger an escalation.",
+      "An automated email rule checking new case fields to send an initial customer confirmation."
     ],
     "germanExplanation": "Ein Support Process steuert, welche Statuswerte im Feld Case Status für bestimmte Case Record Types verfügbar sind. Er erzwingt dabei keine feste Reihenfolge und definiert keine zusätzlichen Phasen.",
     "source": "Salesforce Help (000380709) zu Support Processes, geprüft am 2026-12-23",
@@ -166,11 +166,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Salesforce Mobile App",
-    "definition": "The official Salesforce app that gives users access to records, Lightning pages, and notifications from a phone or tablet.",
+    "definition": "The mobile app giving users access to records, pages, and alerts.",
     "distractorDefinitions": [
-      "A marketplace for installing third-party apps built by other companies.",
-      "A collaboration feature for group discussions and file sharing.",
-      "A tool for building custom pages using drag-and-drop components."
+      "A digital marketplace for installing third-party Salesforce add-ons.",
+      "A built-in social feed for team updates and collaborative file sharing.",
+      "A drag-and-drop builder for designing custom Lightning record screens."
     ],
     "germanExplanation": "Offizielle Salesforce-App, mit der Nutzer von Smartphone oder Tablet aus auf Datensätze, Lightning-Seiten und Benachrichtigungen zugreifen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -359,11 +359,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Report Subscription",
-    "definition": "A feature that automatically emails a report to a user on a defined schedule, such as every Monday morning.",
+    "definition": "A schedule automatically emailing updated report results to recipients.",
     "distractorDefinitions": [
-      "A dashboard setting that refreshes its data automatically every time it is opened.",
-      "A rule that blocks a report from running if it would return too many records.",
-      "A folder setting that controls which users can edit a shared report."
+      "A scheduled job recalculating dashboard charts without emailing reports.",
+      "A condition limiting which rows appear when a user executes a report.",
+      "A folder permission setting deciding who can view or edit saved reports."
     ],
     "germanExplanation": "Eine Funktion, die einen Report automatisch nach einem festgelegten Zeitplan per E-Mail versendet, z. B. jeden Montagmorgen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -376,11 +376,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Record-Triggered Flow",
-    "definition": "A Flow that runs automatically in the background whenever a record is created, updated, or deleted, without any user interaction.",
+    "definition": "A background flow launching automatically when records are saved or deleted.",
     "distractorDefinitions": [
-      "A Flow that displays a series of screens for a user to fill in manually.",
-      "A Flow that only runs when a user clicks a button on a record page.",
-      "A Flow that can only be started by another Flow, never by a record change."
+      "An interactive flow displaying screens for users to enter data manually.",
+      "A user-triggered flow launched when someone clicks a record action button.",
+      "A subflow invoked only from another automation process rather than edits."
     ],
     "germanExplanation": "Ein Flow, der automatisch im Hintergrund läuft, sobald ein Datensatz erstellt, geändert oder gelöscht wird, ohne Nutzerinteraktion.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -393,11 +393,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Sales Path",
-    "definition": "A guided, visual set of stages shown at the top of a record, such as Opportunity, that highlights key fields and best practices for the current stage.",
+    "definition": "A visual stage bar highlighting key fields and guidance per deal stage.",
     "distractorDefinitions": [
-      "A rule that automatically ranks leads by their likelihood to convert.",
-      "A feature that shows how much credit a marketing campaign gets for a won deal.",
-      "A report that projects expected revenue based on open opportunities."
+      "A predictive tool scoring open leads automatically by conversion odds.",
+      "A multi-touch attribution feature crediting campaigns for closed deals.",
+      "A planning dashboard projecting expected revenue from open opportunity rows."
     ],
     "germanExplanation": "Eine geführte, visuelle Abfolge von Phasen oben auf einem Datensatz wie Opportunity, die wichtige Felder und Best Practices für die aktuelle Phase hervorhebt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -410,11 +410,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Web-to-Lead",
-    "definition": "A feature that automatically creates a new Lead record in Salesforce whenever a visitor submits a form on the company's public website.",
+    "definition": "A web-form integration generating Lead records when visitors submit.",
     "distractorDefinitions": [
-      "A rule that assigns existing leads to the correct sales rep based on criteria.",
-      "A feature that scores leads automatically using AI predictions.",
-      "A process that converts a qualified lead into an account and contact."
+      "An automation rule routing existing leads to reps when criteria match.",
+      "An analytics model ranking inbound leads by predicted conversion likelihood.",
+      "A sales step turning qualified leads into Account and Contact records."
     ],
     "germanExplanation": "Erzeugt automatisch einen neuen Lead-Datensatz in Salesforce, sobald ein Besucher ein Formular auf der öffentlichen Unternehmenswebsite ausfüllt.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -427,11 +427,11 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Entitlement Process",
-    "definition": "A timeline of milestones, such as first response or resolution deadlines, that tracks the customer service level a case is entitled to.",
+    "definition": "A milestone timeline tracking required customer support service levels.",
     "distractorDefinitions": [
-      "A rule that automatically reassigns a case after a fixed time limit.",
-      "A sequence of case status values that a case moves through.",
-      "An automated email confirming that a case was received."
+      "A time-based rule checking age criteria to reassign unresolved support cases.",
+      "A configuration filtering valid Case Status picklist options per type.",
+      "A trigger rule emailing instant receipt confirmations to new case senders."
     ],
     "germanExplanation": "Ein Zeitplan aus Meilensteinen wie Erstantwort- oder Lösungsfristen, der den Service-Level nachverfolgt, auf den ein Case Anspruch hat.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
@@ -444,11 +444,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Case Team",
-    "definition": "A group of users or contacts with assigned roles and Case access levels collaborating on an individual Case—either assembled directly on that single Case or applied quickly using a Predefined Case Team.",
+    "definition": "A role-and-access group of users or contacts on one Case, added directly or via template.",
     "distractorDefinitions": [
-      "A queue where unassigned cases wait for the next available agent.",
-      "A group of users used only as a target for sharing rules.",
-      "A report that lists all open cases for a team."
+      "A holding pool where unassigned support records wait until an available agent claims them.",
+      "A reusable sharing target grouping users or roles for criteria-based visibility rules.",
+      "A rule evaluating new case criteria to automatically route records to a rep or queue."
     ],
     "germanExplanation": "Eine Gruppe aus Benutzenden oder Kontakten mit definierten Rollen und Zugriffsrechten für die Zusammenarbeit an einem einzelnen Case. Ein Case Team lässt sich direkt am Einzelfall zusammenstellen oder als Predefined Case Team anwenden.",
     "source": "Salesforce Help (service.caseteam_predefine_team.htm) zu Case Teams und Predefined Case Teams, geprüft am 2026-12-23",
@@ -470,11 +470,11 @@
     "format": "definition-matching",
     "difficulty": "easy",
     "term": "Feed Tracking",
-    "definition": "A setting on an object that determines which field changes automatically appear as updates in that record's Chatter feed.",
+    "definition": "An object setting posting selected field updates to a record feed.",
     "distractorDefinitions": [
-      "A private discussion group limited to selected users.",
-      "A setting that controls who can see a record based on ownership.",
-      "A tool for building custom pages using drag-and-drop components."
+      "A private collaboration room limited to invited workspace members.",
+      "A baseline security rule controlling record visibility across the org.",
+      "A page layout canvas used to assemble custom Lightning record pages."
     ],
     "germanExplanation": "Eine Objekteinstellung, die festlegt, welche Feldänderungen automatisch als Updates im Chatter-Feed dieses Datensatzes erscheinen.",
     "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
