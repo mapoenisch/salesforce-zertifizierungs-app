@@ -13369,7 +13369,13 @@
       "Distraktoren: MEDIAN und AVERAGE klingen passend, möglich sind aber nur COUNT, SUM, MIN und MAX."
     ],
     "germanExplanation": "Rollup-Zusammenfassungsfelder (Roll-Up Summary Fields) unterstützen genau vier Aggregationsarten: COUNT (Anzahl Datensätze), SUM (Summe), MIN (Minimalwert) und MAX (Maximalwert).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field Functions and Limits."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field Functions and Limits.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "roll-up-summary"
   },
   {
     "id": "fnd-new-052",
@@ -15303,7 +15309,13 @@
       "'influence one deal' und 'each person's part' beschreiben Kontaktrollen."
     ],
     "germanExplanation": "Opportunity Contact Roles zeigen, welche Contacts am Deal beteiligt sind und welche Funktion sie haben.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "contact-roles"
   },
   {
     "id": "fnd-new-098",
@@ -15389,7 +15401,13 @@
       "'by mistake' und 'restore' führen zum Papierkorb."
     ],
     "germanExplanation": "Der Papierkorb ist die erste Anlaufstelle für versehentlich gelöschte Datensätze.",
-    "source": "https://help.salesforce.com/HTViewHelpDoc?id=home_delete.htm"
+    "source": "https://help.salesforce.com/HTViewHelpDoc?id=home_delete.htm",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "recycle-bin"
   },
   {
     "id": "fnd-new-100",
@@ -16560,7 +16578,13 @@
       "'within this list view' verlangt Aktionen in der Liste selbst."
     ],
     "germanExplanation": "Filtern verkleinert die Liste, Sortieren ändert die Reihenfolge. Beides verändert keine Datensätze.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/explore-navigation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_list_views_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "list-views"
   },
   {
     "id": "fnd-new-126",
@@ -16689,7 +16713,13 @@
       "'private individuals' und 'one record' weisen auf Person Accounts hin."
     ],
     "germanExplanation": "Im Geschäft mit Unternehmen trennt Salesforce Account und Contact. Für Privatkunden gibt es Person Accounts, die zuerst aktiviert werden müssen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "person-accounts"
   },
   {
     "id": "fnd-new-129",
@@ -16818,7 +16848,13 @@
       "'still see the field in reports' zeigt: Das Layout wirkt nur auf der Seite."
     ],
     "germanExplanation": "Soll ein Feld überall verborgen sein, muss die Field-Level Security angepasst werden.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "field-level-security"
   },
   {
     "id": "fnd-new-132",
@@ -16904,7 +16940,13 @@
       "'parent company' weist direkt auf das Feld Parent Account hin."
     ],
     "germanExplanation": "Über Parent Account entsteht eine Account-Hierarchie, die Konzernstrukturen sichtbar macht.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "account-hierarchy"
   },
   {
     "id": "fnd-new-134",
