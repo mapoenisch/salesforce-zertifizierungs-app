@@ -1330,7 +1330,13 @@
       "'quick visual overview with charts' = Dashboard; 'underlying data tables' = Report."
     ],
     "germanExplanation": "Report = tabellarische Datenbasis, Dashboard = grafische Visualisierung dieser Daten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_dashboards_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "reports-basics"
   },
   {
     "id": "q-fnd-011",
@@ -2664,7 +2670,13 @@
       "'broken down by both Sales Rep... and Month... in one view' ist das Matrix-Report-Signal."
     ],
     "germanExplanation": "Matrix Reports sind die richtige Wahl für die gleichzeitige Auswertung zweier Dimensionen in einem Report.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-formats"
   },
   {
     "id": "q-adm-039",
@@ -8259,7 +8271,13 @@
       "'flat table with no grouping or subtotals' ist das direkte Signal für einen Tabular Report."
     ],
     "germanExplanation": "Tabular Reports zeigen Datensätze als einfache, ungruppierte Liste ohne Zwischensummen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-formats"
   },
   {
     "id": "q-fnd-065",
@@ -8302,7 +8320,13 @@
       "'progress toward a single sales target as a needle' beschreibt exakt einen Gauge Chart."
     ],
     "germanExplanation": "Gauge Charts eignen sich besonders für die Darstellung des Fortschritts gegenüber einem einzelnen Zielwert.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_lex_chart_gauge.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dashboard-widgets"
   },
   {
     "id": "q-fnd-066",
@@ -8313,7 +8337,7 @@
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "A finance team wants their reports kept together in one place and shared only with people in finance, separate from reports used by other departments. What should be used to organize this?",
-    "questionTextDe": "Ein Finanzteam möchte seine Berichte an einem Ort zusammengefasst haben und nur mit Personen aus dem Finanzbereich geteilt – getrennt von Berichten anderer Abteilungen. Was sollte zur Organisation thereof verwendet werden?",
+    "questionTextDe": "Ein Finanzteam möchte seine Berichte an einem Ort zusammengefasst haben und nur mit Personen aus dem Finanzbereich geteilt – getrennt von Berichten anderer Abteilungen. Was sollte zur Organisation dafür verwendet werden?",
     "type": "single-choice",
     "options": [
       {
@@ -8345,7 +8369,13 @@
       "'kept together in one place and shared only with people in finance' verweist auf einen Report Folder mit gezielten Freigabeeinstellungen."
     ],
     "germanExplanation": "Report Folder organisieren Reports und steuern über ihre Freigabe, wer Zugriff auf die enthaltenen Reports hat.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-and-dashboard-folders"
   },
   {
     "id": "q-fnd-067",
@@ -8442,7 +8472,13 @@
       "'only wants to see... instead of every single Opportunity' verweist direkt auf einen Report-Filter."
     ],
     "germanExplanation": "Ein Filter grenzt die im Report angezeigten Datensätze auf die relevanten Kriterien ein.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_filtering_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-filters"
   },
   {
     "id": "q-fnd-069",
@@ -8486,7 +8522,16 @@
       "'automatically changes the raw data' ist eine falsche Kausalbehauptung, denn Dashboards sind rein visuelle Darstellungen."
     ],
     "germanExplanation": "Dashboards visualisieren Report-Daten über mehrere Komponenten, verändern aber nie die zugrundeliegenden Datensätze und ersetzen Reports nicht, sondern bauen auf ihnen auf.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_dashboards_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5"
+      ]
+    },
+    "topicKey": "dashboard-widgets"
   },
   {
     "id": "q-fnd-070",
@@ -8529,7 +8574,13 @@
       "'grouped by Sales Rep, with a subtotal... under each rep's name' ist das Summary-Report-Signal."
     ],
     "germanExplanation": "Summary Reports gruppieren Datensätze entlang einer Dimension und zeigen Zwischensummen je Gruppe.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-formats"
   },
   {
     "id": "adm-new-002",
