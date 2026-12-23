@@ -15103,7 +15103,13 @@
       "'should not allow two … the same' beschreibt Eindeutigkeit."
     ],
     "germanExplanation": "Die Einstellung 'Unique' am Feld sichert, dass jeder Wert nur einmal vorkommt.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385174&language=en_US&type=1",
+      "edition": "Lightning Experience and Salesforce Classic, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "external-id-and-unique"
   },
   {
     "id": "fnd-new-094",
@@ -15146,7 +15152,13 @@
       "'by default' und 'starting point' weisen auf die organisationsweite Grundeinstellung hin."
     ],
     "germanExplanation": "Organization-wide Defaults setzen die Grundstufe. Rollenhierarchie und Freigaberegeln erweitern den Zugriff danach.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_owd_about.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "organization-wide-defaults"
   },
   {
     "id": "fnd-new-095",
@@ -15190,7 +15202,16 @@
       "'can give users access' fragt nach einer Erweiterung des Zugriffs."
     ],
     "germanExplanation": "Bei privater Grundeinstellung öffnen Rollenhierarchie und Freigaberegeln den Zugriff gezielt.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_controlling_access_using_hierarchies.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.security_about_sharing_rules.htm&language=en_US&type=5"
+      ]
+    },
+    "topicKey": "organization-wide-defaults"
   },
   {
     "id": "fnd-new-096",
@@ -15233,7 +15254,13 @@
       "'master' und 'detail' bestimmen die Richtung der Abhängigkeit."
     ],
     "germanExplanation": "In einer Master-Detail-Beziehung hängt das Detail vollständig vom Master ab. Eine Lookup-Beziehung ist lockerer.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "master-detail-relationship"
   },
   {
     "id": "fnd-new-097",
