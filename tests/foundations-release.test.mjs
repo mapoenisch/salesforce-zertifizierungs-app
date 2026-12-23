@@ -8,7 +8,7 @@ const count = (list, certification) => list.filter((x) => x.certification === ce
 const foundations = (name) => load(name).filter((x) => x.certification === "foundations");
 
 const MINIMUM = {
-  questions: { foundations: 201, administrator: 184 },
+  questions: { foundations: 260, administrator: 184 },
   "reading-passages": { foundations: 39, administrator: 68 },
   vocabulary: { foundations: 84, administrator: 156 },
   definitions: { foundations: 42, administrator: 68 },

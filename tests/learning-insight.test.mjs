@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { changedSinceAnswer, computePerformance } from "../sfz_app/js/learning.js";
+import { changedSinceAnswer, computePerformance, keyChangesOf, summarizeActivity } from "../sfz_app/js/learning.js";
 import { findVariants } from "../sfz_app/js/dailyQueue.js";
 import { computeNextProgress } from "../sfz_app/js/sm2.js";
 import { estimatePathMinutes } from "../sfz_app/js/weeklyPlan.js";
@@ -85,6 +85,18 @@ test("eine einzelne Teilfrage zählt nicht als erster Versuch der ganzen Lesepas
   ], new Map());
   assert.deepEqual([domain.tasks, domain.firstCorrect, domain.lastReview], [1, 0, null]);
   assert.deepEqual(domain.errors, { confident: 0, language: 1, other: 1 });
+});
+
+test("gefestigt zählt nach einer Lösungsänderung nur neue Antworten, bearbeitet bleibt bearbeitet", () => {
+  const keyChanges = keyChangesOf([{ content: { id: "a", keyChangedIn: "2026-12-23.1" } }, { content: { id: "b" } }]);
+  const twice = (id, days, extra) => days.map((day) => event(id, `2026-12-${day}T10:00:00Z`, true, { confidence: 4, ...extra }));
+  const old = [...twice("a", ["01", "03"], { contentVersion: "2026-12-22.4" }), ...twice("b", ["01", "03"])];
+  const before = summarizeActivity(old, new Map(), keyChanges);
+  assert.deepEqual([...before.consolidated], ["b"]);
+  assert.deepEqual([...before.answered], ["a", "b"]);
+  const fresh = twice("a", ["24", "26"], { contentVersion: "2026-12-23.1" });
+  assert.ok(summarizeActivity([...old, ...fresh], new Map(), keyChanges).consolidated.has("a"));
+  assert.ok(!summarizeActivity([...old, fresh[0]], new Map(), keyChanges).consolidated.has("a"), "alte und neue Tage nicht mischen");
 });
 
 test("eine Teilantwort hebt den Hinweis auf eine geänderte Lösung nicht auf", () => {

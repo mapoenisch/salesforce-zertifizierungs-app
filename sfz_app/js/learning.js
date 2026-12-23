@@ -171,14 +171,22 @@ export function computeWeakDomains(activity, domains, { minAnswers = 3, threshol
   return { weak, practiced };
 }
 
-export function summarizeActivity(activity, progressById) {
+const isOutdated = (id, version, keyChanges) => keyChanges.has(id) && isOlderVersion(version, keyChanges.get(id));
+
+/** Inhalts-ID → Version, in der die Lösung geändert wurde. */
+export const keyChangesOf = (items) =>
+  new Map(items.filter(({ content }) => content.keyChangedIn).map(({ content }) => [content.id, content.keyChangedIn]));
+
+/** „Gefestigt“ gilt nur für die aktuelle Lösung (`keyChanges`), „bearbeitet“ zählt jede Antwort. */
+export function summarizeActivity(activity, progressById, keyChanges = new Map()) {
   const answered = new Set();
   const correctDays = new Map();
   const ordered = activity.filter((event) => typeof event.correct === "boolean")
     .sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
 
-  for (const { contentId, correct, ts, confidence, partial } of ordered) {
+  for (const { contentId, contentVersion, correct, ts, confidence, partial } of ordered) {
     answered.add(contentId);
+    if (isOutdated(contentId, contentVersion, keyChanges)) continue;
     // Partielle Passagen und „geratene“ Treffer sind kein Beleg für gefestigtes Wissen.
     if (partial || !correct || confidence === 1) {
       if (!correct) correctDays.delete(contentId);
@@ -220,7 +228,7 @@ export function computePerformance(activity, domains, keyChanges = new Map()) {
   const byDomain = new Map();
   const seen = new Set();
   const answers = activity.filter(({ contentId, contentVersion, correct, examDomainId }) => examDomainId &&
-    typeof correct === "boolean" && !(keyChanges.has(contentId) && isOlderVersion(contentVersion, keyChanges.get(contentId))));
+    typeof correct === "boolean" && !isOutdated(contentId, contentVersion, keyChanges));
   for (const event of answers.sort(byTime)) {
     const { contentId, examDomainId: id } = event;
     if (!byDomain.has(id)) {

@@ -1,7 +1,7 @@
 // views/progress.js — Detaillierte Fortschrittsübersicht.
 
 import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
-import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath, markManyForReview, summarizeActivity } from "../learning.js";
+import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath, keyChangesOf, markManyForReview, summarizeActivity } from "../learning.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
 
@@ -101,7 +101,7 @@ export async function render(container, ctx) {
   })();
 
   const pathItems = allLearnableContent().filter((item) => certifications.includes(item.content.certification));
-  const keyChanges = new Map(pathItems.filter(({ content }) => content.keyChangedIn).map(({ content }) => [content.id, content.keyChangedIn]));
+  const keyChanges = keyChangesOf(pathItems);
   const performance = computePerformance(activity, domains, keyChanges);
   const sum = (pick) => performance.reduce((value, domain) => value + pick(domain), 0);
   const firstTotal = sum((domain) => domain.tasks);
@@ -186,7 +186,7 @@ export async function render(container, ctx) {
   overviewPanel.appendChild(weekReviewCard);
 
   // Lernreife: tatsächlich berechneter Indikator über alle Inhalte des aktiven Pfads.
-  const readinessStats = summarizeActivity(activity, state.progressByContentId);
+  const readinessStats = summarizeActivity(activity, state.progressByContentId, keyChanges);
   const pathContent = allLearnableContent().filter((item) => certifications.includes(item.content.certification));
   const masteredCount = pathContent.filter((item) => readinessStats.consolidated.has(item.content.id)).length;
   const readinessPercent = pathContent.length ? Math.round((masteredCount / pathContent.length) * 100) : 0;
@@ -201,7 +201,7 @@ export async function render(container, ctx) {
 
   // Tab 2: Domain-Abdeckung + Schwachpunktanalyse
   const all = allLearnableContent().filter((i) => certifications.includes(i.content.certification));
-  const { answered, consolidated } = summarizeActivity(activity, state.progressByContentId);
+  const { answered, consolidated } = summarizeActivity(activity, state.progressByContentId, keyChanges);
   const domainCard = el("div", { class: "card" });
   domainCard.appendChild(el("div", { class: "card-head-row" }, [
     el("h2", { text: "Themen-Abdeckung (nach offizieller Gewichtung)" }),
