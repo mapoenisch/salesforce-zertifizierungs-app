@@ -28,7 +28,7 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 - **Heute:** zeigt, was ansteht und ob du im Zwölf-Wochen-Plan liegst.
 - **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
 - **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
-- **Glossar:** 240 Fachbegriffe mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
+- **Glossar:** 84 Fachbegriffe für Foundations mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
 - **Fortschritt:** Trefferquote, Schwachpunkte und Abdeckung nach Prüfungsthema.
@@ -56,7 +56,7 @@ Zu den 107 Lesetexten gehören 127 Teilfragen.
 | Zeit | 70 Minuten | 105 Minuten |
 | Bestehensgrenze | 62 % | 68 % |
 
-Welche Fragen ohne Wertung mitlaufen, zeigt die App wie in der echten Prüfung nicht an. Erst das Ergebnis kennzeichnet sie. Ein Tempotraining zwischendurch lässt eine unterbrochene Vollprüfung unberührt.
+In der offiziellen Prüfung sind bis zu fünf Fragen ohne Wertung, die App nimmt immer fünf dazu. Welche das sind, zeigt die App wie in der echten Prüfung nicht an. Erst das Ergebnis kennzeichnet sie. Ein Tempotraining zwischendurch lässt eine unterbrochene Vollprüfung unberührt.
 
 Die gewerteten Fragen verteilen sich nach den offiziellen Themengewichten:
 
@@ -71,7 +71,7 @@ Salesforce kann Umfang und Gewichte ändern. Prüfe vor der Anmeldung den offizi
 
 Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und starte mit dem Lernpfad Foundations. Eine Installation ist nicht nötig.
 
-Nach dem ersten Öffnen läuft die App auch ohne Internet. Ein Update lädt im Hintergrund und gilt ab dem nächsten Öffnen. Bricht es ab, läuft die bisherige Fassung weiter.
+Nach dem ersten Öffnen läuft die App auch ohne Internet. Ein Update lädt im Hintergrund und gilt ab dem nächsten Öffnen. Bricht es ab, läuft die bisherige Fassung weiter. Lädt die App bei der Umstellung auf diese Fassung einmal nicht, öffne sie mit Internetverbindung erneut.
 
 ### Auf dem eigenen Computer
 

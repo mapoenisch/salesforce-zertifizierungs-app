@@ -99,9 +99,9 @@ Der Trainingsumfang ist bewusst eng gefasst auf das, was für das Bestehen der P
 
 ## 3. Für wen ist die App gedacht?
 
-Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüfung vorbereiten — unabhängig vom Vorwissen. Beim ersten Start wählt man einen von drei Lernpfaden, die sich in Umfang, Vorkenntnissen und Wochenplanung unterscheiden.
+Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüfung vorbereiten — unabhängig vom Vorwissen. Die App kennt drei Lernpfade, die sich in Umfang, Vorkenntnissen und Wochenplanung unterscheiden.
 
-**Zurzeit ist nur der Lernpfad Foundations wählbar.** Die beiden Administrator-Pfade werden überarbeitet und sind in der App als „Under construction“ sichtbar.
+**Zurzeit ist nur der Lernpfad Foundations wählbar.** Die beiden Administrator-Pfade werden überarbeitet und sind in der App als „Under construction“ sichtbar. Lernstände der pausierten Pfade bleiben gespeichert.
 
 **Empfohlen ist Foundations:** Diese Prüfung legst du am Ende der Weiterbildung ab. Die beiden Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest.
 
@@ -111,7 +111,7 @@ Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüf
 | **Administrator (mit Foundations-Grundwissen)** | Für später: Foundations-Stoff sicher beherrscht | Nur Administrator-Stoff, keine Wiederholung der Foundations-Grundlagen |
 | **Administrator (inkl. Foundations)** | Für später oder mit direktem Ziel Administrator, aber Foundations-Stoff noch nicht sicher | Woche 1–5 Foundations-Grundlagen, Woche 6–12 Administrator-Schwerpunkte, in einem gemeinsamen Plan |
 
-Der Lernpfad lässt sich jederzeit in den Einstellungen wechseln, ohne dass bereits erzielter Fortschritt verloren geht.
+Sobald wieder mehrere Pfade wählbar sind, lässt sich der Lernpfad in den Einstellungen wechseln, ohne dass bereits erzielter Fortschritt verloren geht.
 
 ---
 
@@ -245,7 +245,7 @@ Neue Vokabeln werden beim ersten Kontakt nur als Karteikarte gezeigt (kein Wertu
 
 | Inhaltstyp | Anzahl |
 |---|---|
-| Fachbegriffe (Vokabular) | 240 |
+| Fachbegriffe (Vokabular) | 240 (84 Foundations, zurzeit im Glossar sichtbar) |
 | Definitions-Matching-Aufgaben | 110 |
 | Szenariofragen | 444 (260 Foundations, 184 Administrator) |
 | Reading-Passagen mit Verständnisfragen | 107 (127 Teilfragen) |
@@ -351,7 +351,7 @@ Der Trainer ist vermutlich schon im Browser offen, oder ein anderes Programm nut
 Lernstand auf dem ersten Gerät exportieren (Einstellungen → Sicherung → Lernstand exportieren), Datei auf das zweite Gerät übertragen und dort importieren.
 
 **Ich habe aus Versehen einen falschen Lernpfad gewählt.**
-Kein Problem — der Lernpfad lässt sich in den Einstellungen jederzeit wechseln, ohne dass Fortschritt verloren geht.
+Zurzeit ist nur Foundations wählbar. Sobald die anderen Pfade fertig sind, lässt sich der Lernpfad in den Einstellungen wechseln, ohne dass Fortschritt verloren geht.
 
 ---
 
