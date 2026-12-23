@@ -1325,7 +1325,7 @@
             "id": "c",
             "text": "Summary report",
             "correct": false,
-            "explanation": "Gruppiert nur entlang einer Dimension."
+            "explanation": "Gruppiert nur nach Zeilen, nicht zusätzlich nach Spalten."
           },
           {
             "id": "d",
@@ -3265,7 +3265,7 @@
     ],
     "germanExplanation": "Eine Report Subscription versendet den Report automatisch nach Zeitplan per E-Mail, ohne manuelles Ausführen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Ein Vertriebsleiter bei Universal Containers möchte einen Bericht, der ihm jeden Montag um 7 Uhr automatisch per E-Mail alle Opportunities schickt, die in dieser Woche schließen, ohne dass er sich einloggen und ihn manuell ausführen muss.",
+    "scenarioDe": "Eine Vertriebsleiterin bei Universal Containers möchte einen Bericht, der ihr jeden Montag um 7 Uhr automatisch per E-Mail alle Opportunities schickt, die in dieser Woche schließen, ohne dass sie sich einloggen und ihn manuell ausführen muss.",
     "topicKey": "report-subscriptions",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
@@ -3338,7 +3338,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "An administrator at Universal Containers accidentally imported 500 test Contact records with obviously fake names into production and needs to remove exactly these records based on a shared criteria, such as a specific 'Test Data' checkbox, without affecting any real customer records.",
+    "scenario": "An administrator at Universal Containers accidentally imported 500 test Contact records with obviously fake names into production and needs to remove exactly these records based on a shared criterion, such as a specific 'Test Data' field value, without affecting any real customer records.",
     "questions": [
       {
         "id": "read-adm-049-q1",
@@ -3361,7 +3361,7 @@
             "id": "a",
             "text": "Mass Delete based on the criteria.",
             "correct": true,
-            "explanation": "Mass Delete erlaubt das Löschen vieler gleichartiger Datensätze auf einmal anhand ausgewählter Kriterien."
+            "explanation": "Mass Delete löscht Datensätze anhand von Kriterien; laut Salesforce-Hilfe sind bis zu 250 Datensätze je Durchgang möglich, bei 500 Datensätzen also mehrere Durchgänge. Gelöschte Datensätze landen zunächst im Papierkorb."
           },
           {
             "id": "d",
@@ -3375,14 +3375,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'remove exactly these records based on a shared criteria' verweist auf eine kriterienbasierte Mass Delete."
+      "'remove exactly these records based on a shared criterion' verweist auf eine kriterienbasierte Mass Delete."
     ],
-    "germanExplanation": "Mass Delete ist das Werkzeug, um viele Datensätze gezielt anhand von Kriterien effizient zu entfernen.",
+    "germanExplanation": "Mass Delete ist das Werkzeug, um viele Datensätze gezielt anhand von Kriterien zu entfernen; pro Durchgang sind bis zu 250 Datensätze möglich, und gelöschte Datensätze landen zunächst im Papierkorb.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Ein Administrator bei Universal Containers hat versehentlich 500 Test-Contact-Datensätze mit offensichtlich falschen Namen in die Produktion importiert und muss genau diese Datensätze anhand eines gemeinsamen Kriteriums, etwa einer bestimmten Checkbox 'Test Data', wieder entfernen, ohne echte Kundendatensätze zu beeinflussen.",
+    "scenarioDe": "Ein Administrator bei Universal Containers hat versehentlich 500 Test-Contact-Datensätze mit offensichtlich falschen Namen in die Produktion importiert und muss genau diese Datensätze anhand eines gemeinsamen Kriteriums, etwa eines bestimmten Feldwerts 'Test Data', wieder entfernen, ohne echte Kundendatensätze zu beeinflussen.",
     "topicKey": "mass-delete",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_massdelete.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.admin_massdelete_notes.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     }
@@ -3720,7 +3723,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'require sign-off... additionally require sign-off... afterward' beschreibt zwei aufeinanderfolgende Approval Steps."
+      "'require sign-off', 'additionally require sign-off' und 'afterward' beschreiben zwei aufeinanderfolgende Approval Steps."
     ],
     "germanExplanation": "Ein Approval Process mit mehreren Approval Steps bildet gestufte Genehmigungsanforderungen mit unterschiedlichen Schwellenwerten ab.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
@@ -3777,7 +3780,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'Once an Opportunity discount is fully approved... automatically be locked... without any manual follow-up step' verweist direkt auf eine Final Approval Action."
+      "'Once an Opportunity discount is fully approved', 'automatically be locked' und 'without any manual follow-up step' verweisen direkt auf eine Final Approval Action."
     ],
     "germanExplanation": "Final Approval Actions führen automatisch definierte Schritte aus, sobald ein Datensatz vollständig genehmigt wurde.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
@@ -5816,7 +5819,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "When an inspection changes to Failed, Salesforce must set a field before save and create a follow-up task. Editing a comment on an already Failed inspection must not create another task.",
-    "scenarioDe": "Beim Wechsel zu Failed setzt Salesforce vor dem Speichern ein Feld und erstellt eine Folgeaufgabe. Eine Kommentaränderung im unveränderten Status darf keine neue Aufgabe erzeugen.",
+    "scenarioDe": "Wenn der Status einer Inspektion auf Failed wechselt, muss Salesforce vor dem Speichern ein Feld setzen und eine Folgeaufgabe erstellen. Wird der Kommentar einer bereits auf Failed stehenden Inspektion bearbeitet, darf keine weitere Aufgabe entstehen.",
     "questions": [
       {
         "id": "read-adm-exp-a4-q1",

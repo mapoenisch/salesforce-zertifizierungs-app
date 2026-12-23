@@ -2200,7 +2200,7 @@
         "id": "a",
         "text": "Summary report",
         "correct": true,
-        "explanation": "Summary Reports gruppieren entlang einer Dimension mit Zwischensummen, wie hier verlangt."
+        "explanation": "Summary Reports gruppieren nach Zeilen (auch mehrstufig) mit Zwischensummen, aber nicht zusätzlich nach Spalten – wie hier verlangt."
       },
       {
         "id": "b",
@@ -2224,7 +2224,7 @@
     "signalWordAnalysis": [
       "'grouped by Stage, with subtotals for each stage' und 'not grouped by any second dimension' schließen Matrix aus und verweisen auf Summary."
     ],
-    "germanExplanation": "Summary Reports sind die Standardwahl für Gruppierung entlang einer Dimension mit Zwischensummen.",
+    "germanExplanation": "Summary Reports sind die Standardwahl für Gruppierung nach Zeilen mit Zwischensummen, ohne zusätzliche Spalten-Gruppierung.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "report-formats",
     "evidence": {
@@ -5375,7 +5375,7 @@
         "id": "b",
         "text": "Mass Delete",
         "correct": false,
-        "explanation": "Löscht Datensätze endgültig, statt sie nur aus dem aktiven Speicher zu verschieben und weiterhin zugänglich zu halten."
+        "explanation": "Verschiebt Datensätze in den Papierkorb (endgültig erst mit „Permanently delete the selected records“), statt sie aus dem aktiven Speicher zu archivieren und weiterhin zugänglich zu halten."
       },
       {
         "id": "c",
@@ -5593,9 +5593,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'include Accounts that have no Opportunities at all, not just Accounts that have at least one' verweist auf die Option 'with or without' beim Custom Report Type."
+      "'include Accounts that have no Opportunities at all, not just Accounts that have at least one' verweist auf die Option „'A' records may or may not have related 'B' records“ beim Custom Report Type."
     ],
-    "germanExplanation": "Beim Definieren eines Custom Report Type bestimmt die Option 'with or without' verwandte Datensätze, ob auch Elterndatensätze ohne zugehörige Kinddatensätze im Report erscheinen.",
+    "germanExplanation": "Beim Definieren eines Custom Report Type bestimmt die Option „'A' records may or may not have related 'B' records“, ob auch Elterndatensätze ohne zugehörige Kinddatensätze im Report erscheinen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "report-types",
     "evidence": {
@@ -5721,7 +5721,7 @@
         "id": "b",
         "text": "A Summary report",
         "correct": false,
-        "explanation": "Gruppiert nur entlang einer Dimension, nicht gleichzeitig nach zwei wie hier gefordert."
+        "explanation": "Gruppiert nur nach Zeilen, nicht gleichzeitig nach Zeilen und Spalten wie hier gefordert."
       },
       {
         "id": "c",
@@ -9255,7 +9255,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Existing Contacts carry a unique ERP key. The incoming CSV has that key but no Salesforce record IDs. Which two Data Loader steps let an upsert match existing Contacts and insert new ones? (Choose two.)",
-    "questionTextDe": "Vorhandene Kontakte und die CSV enthalten einen eindeutigen ERP-Schlüssel, keine Salesforce-IDs. Welche zwei Schritte ermöglichen den Upsert-Abgleich? (Wähle zwei.)",
+    "questionTextDe": "Vorhandene Kontakte tragen einen eindeutigen ERP-Schlüssel. Die eingehende CSV enthält diesen Schlüssel, aber keine Salesforce-Record-IDs. Welche zwei Data-Loader-Schritte ermöglichen es einem Upsert, vorhandene Kontakte zuzuordnen und neue einzufügen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -10591,7 +10591,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: 'Global Quick Action', 'adds it to the Global Publisher Layout', 'cannot see the action'. Distraktor: Record-Type-Zuordnung der Aktion, nicht Berechtigungen oder Schema Builder."
+      "Signalbegriffe: 'Global Quick Action', 'adds it to the Global Publisher Layout', 'cannot see the action'. Der Fehler liegt in der Zuordnung der Aktion zu einem Record Type, nicht in Berechtigungen oder am Schema Builder."
     ],
     "germanExplanation": "Wenn ein Zielobjekt Record Types verwendet, wird eine Quick Action, die auf '--Master--' eingestellt ist, Benutzern mit zugewiesenen Record Types nicht angezeigt. Sie muss einem konkreten Record Type zugeordnet werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Notes on Predefined Field Values & Quick Action Record Types.",
@@ -11407,7 +11407,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"reuse a standardized ... logic block across three different Screen Flows and two Autolaunched Flows\"."
+      "Signalbegriffe: \"reuse a standardized\" und \"logic block across three different Screen Flows and two Autolaunched Flows\"."
     ],
     "germanExplanation": "Mit dem Subflow-Element kann ein Flow einen anderen (z. B. Autolaunched) Flow aufrufen, Eingabevariablen übergeben und Ausgabewerte zurückerhalten.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Flow Core Action & Subflow Element.",
@@ -11456,7 +11456,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "operation can fail",
+      "can fail when a required field is empty",
       "separate route"
     ],
     "germanExplanation": "Ein Fault-Pfad leitet die Ausführung bei Fehlern des Elements weiter.",
