@@ -925,7 +925,13 @@
       "'for free' und 'hands-on practice challenges' sind typische Trailhead-Signalwörter."
     ],
     "germanExplanation": "Trailhead ist die zentrale, kostenlose Ressource, um Salesforce-Kenntnisse strukturiert und praktisch zu lernen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "trailhead-learning",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-002",
@@ -968,7 +974,16 @@
       "'one unified view of every customer across' ist die direkte Definition von Customer 360."
     ],
     "germanExplanation": "Customer 360 ist Salesforces Vision einer einheitlichen Kundensicht über alle Abteilungen und Clouds hinweg.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "customer-360",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/mrkt_cloud_basics/mrkt_cloud_basics_products"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-003",
@@ -1011,7 +1026,13 @@
       "'declaratively' und 'without writing code' sind die Signalwörter für die Rolle Administrator."
     ],
     "germanExplanation": "Die Administrator-Rolle ist auf deklarative Konfiguration ausgerichtet, im Unterschied zur code-basierten Entwicklerrolle.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-004",
@@ -1397,13 +1418,19 @@
       "'independent, third-party apps' verweist direkt auf den offiziellen App-Marktplatz."
     ],
     "germanExplanation": "Der AgentExchange (früher AppExchange) ist der zentrale Ort für Drittanbieter-Apps im Salesforce-Ökosystem.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "agentexchange-solutions",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange-solutions/discover-appexchange-solutions",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-012",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -1440,7 +1467,16 @@
       "'access from any browser without installing' und 'handles all server maintenance' sind SaaS-Merkmale."
     ],
     "germanExplanation": "SaaS steht für Software as a Service: Du nutzt die Software im Browser, der Anbieter übernimmt die Wartung.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "cloud-and-saas",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch"
+      ],
+      "edition": "Salesforce Classic (not available in all orgs), All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-013",
@@ -2469,10 +2505,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'delivers its software entirely over the internet... handles all upgrades' sind SaaS-Merkmale."
+      "'over the internet', 'handles all upgrades and server maintenance' und 'log in through a browser' beschreiben SaaS (Software as a Service)."
     ],
     "germanExplanation": "SaaS ist das konkrete Liefermodell, bei dem der Anbieter Wartung und Hosting übernimmt.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "cloud-and-saas",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
+      "edition": "Salesforce Classic (not available in all orgs), All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-018",
@@ -2512,10 +2554,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'post a quick update... coworkers comment and follow along... inside Salesforce' verweist direkt auf Chatter."
+      "'post a quick update', 'coworkers comment and follow along' und 'directly inside Salesforce' verweisen direkt auf Chatter."
     ],
-    "germanExplanation": "Chatter ist das eingebaute Kollaborationswerkzeug für Updates, Kommentare und das Folgen von Datensätzen oder Themen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Chatter ist die integrierte Social-Collaboration-Funktion von Salesforce für Feeds, Gruppen, Dateifreigabe und direkte Kommentare an Datensätzen (seit Summer '26 in neu erstellten Orgs standardmäßig deaktiviert und bei Bedarf unter Chatter Settings aktivierbar).",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "chatter-collaboration",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&type=5",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_welcome"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-019",
@@ -6457,13 +6508,22 @@
       "'nothing gets lost when a rep goes on vacation' betont zentrale, geteilte Speicherung statt individueller Notizen."
     ],
     "germanExplanation": "CRM-Software wie Salesforce zentralisiert alle Kundeninteraktionen an einem Ort, sodass sie für das gesamte Team jederzeit zugänglich sind.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "crm-basics",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/sales-cloud-platform-quick-look/get-to-know-the-sales-cloud-platform"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-024",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -6501,7 +6561,13 @@
       "'powerful computing resources' verweist auf Rechenleistung/Speicher allgemein, nicht auf ein einzelnes Software-Produkt."
     ],
     "germanExplanation": "Cloud Computing beschreibt die Bereitstellung von IT-Ressourcen über das Internet, wodurch Unternehmen keine eigene Server-Infrastruktur betreiben müssen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "cloud-and-saas",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
+      "edition": "Salesforce Classic (not available in all orgs), All Editions",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-025",
@@ -6545,7 +6611,16 @@
       "'keeping each customer's data completely separate' schließt eine ungetrennte, gemeinsame Datenbank aus."
     ],
     "germanExplanation": "Multi-Tenancy beschreibt die Architektur, bei der viele Kunden dieselbe Infrastruktur nutzen, ihre Daten aber logisch voneinander getrennt bleiben.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "multitenant-architecture",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/security_basics/security_basics_features",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-026",
@@ -6588,7 +6663,16 @@
       "'managing leads, opportunities, and the sales pipeline' ist das direkte Signal für Agentforce Sales (früher Sales Cloud)."
     ],
     "germanExplanation": "Agentforce Sales (früher Sales Cloud) ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/sales-cloud-platform-quick-look/get-to-know-the-sales-cloud-platform"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-027",
@@ -6631,7 +6715,16 @@
       "'managing customer support cases' ist das direkte Signal für Agentforce Service (früher Service Cloud)."
     ],
     "germanExplanation": "Agentforce Service (früher Service Cloud) ist das Salesforce-Produkt speziell für Kundenservice und Case-Management.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-028",
@@ -6674,7 +6767,16 @@
       "'planning and automating email, social media, and other marketing campaigns' ist das direkte Signal für Agentforce Marketing (früher Marketing Cloud)."
     ],
     "germanExplanation": "Agentforce Marketing (früher Marketing Cloud) ist das Salesforce-Produkt für Marketingautomatisierung über mehrere Kanäle.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/mrkt_cloud_basics/mrkt_cloud_basics_get_started"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-029",
@@ -6717,7 +6819,16 @@
       "'run its online store, including product catalog and checkout' verweist direkt auf Agentforce Commerce (früher Commerce Cloud)."
     ],
     "germanExplanation": "Agentforce Commerce (früher Commerce Cloud) ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/agentforce-commerce-and-the-unified-commerce-platform/get-to-know-the-agentforce-commerce-products"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-030",
@@ -6760,7 +6871,13 @@
       "'ask other Salesforce users worldwide for advice' beschreibt die Trailblazer Community als Austauschplattform."
     ],
     "germanExplanation": "Die Trailblazer Community ist das offizielle Forum/Netzwerk, um sich mit anderen Salesforce-Nutzern weltweit auszutauschen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "trailblazer-community",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/trailblazercommunity",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-031",
@@ -6801,10 +6918,16 @@
     ],
     "signalWordAnalysis": [
       "'moving between different client companies' schließt einen fest angestellten Administrator (nur eine Firma) aus.",
-      "'plan and implement... tailored to each business' beschreibt beratende Implementierungsarbeit."
+      "'plan and implement Salesforce setups' und 'tailored to each business' beschreiben beratende Implementierungsarbeit."
     ],
     "germanExplanation": "Consultants arbeiten meist extern für verschiedene Kunden und planen/implementieren maßgeschneiderte Salesforce-Lösungen, im Unterschied zum intern angestellten Administrator.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-032",
@@ -6847,7 +6970,13 @@
       "'requires custom code' schließt die primär deklarative Administrator-Rolle aus."
     ],
     "germanExplanation": "Entwickler übernehmen komplexe, code-basierte Anforderungen, die über deklarative Konfiguration hinausgehen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-033",
@@ -6887,10 +7016,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'talk to... understand what they actually need... turn those needs into clear written requirements' beschreibt die Kernaufgabe eines Business Analyst, nicht die technische Umsetzung selbst."
+      "'talk to different departments', 'understand what they actually need' und 'turn those needs into clear written requirements' beschreiben die Kernaufgabe eines Business Analyst, nicht die technische Umsetzung selbst."
     ],
     "germanExplanation": "Business Analysts sammeln und übersetzen fachliche Anforderungen, bevor die technische Umsetzung beginnt.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/the-salesforce-ecosystem-quick-look/discover-the-salesforce-ecosystem"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-034",
@@ -6933,7 +7071,13 @@
       "'design how Salesforce will connect with several other systems and scale' verweist auf strategische, technische Gesamtplanung statt Tagesgeschäft."
     ],
     "germanExplanation": "Architects treffen übergeordnete technische Entscheidungen zu Systemintegration und Skalierbarkeit, im Unterschied zur operativen Admin-Tätigkeit.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-roles",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/career-path",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-035",
@@ -6976,7 +7120,13 @@
       "'check what other customers experienced' verweist direkt auf Bewertungen/Reviews."
     ],
     "germanExplanation": "AgentExchange-Listings (früher AppExchange) enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "agentexchange-solutions",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_listings",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-036",
@@ -7020,7 +7170,16 @@
       "'designed specifically for their type of organization, not general-purpose' schließt Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud) aus."
     ],
     "germanExplanation": "Agentforce Education (früher Education Cloud) und Agentforce Nonprofit (früher Nonprofit Cloud) sind branchenspezifische Salesforce-Produkte, im Gegensatz zu den branchenübergreifenden Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud).",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-products",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/education-cloud-basics/get-to-know-education-cloud",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/nonprofit-cloud-basics/learn-about-salesforceorg-nonprofit-cloud"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-037",
@@ -7060,11 +7219,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
-      "'before every exam' und 'automatically' sind absolute Aussagen. Solche Formulierungen sind oft falsch."
+      "'Which two' markiert eine Multiple-Select-Frage.",
+      "'what a Salesforce certification actually means once earned' fragt nach Nutzen und Erhalt bestehender Zertifizierungen."
     ],
-    "germanExplanation": "Zertifizierungen belegen geprüfte Fähigkeiten und können Maintenance erfordern, garantieren aber keine Jobzusage und setzen keinen Studienabschluss voraus.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8"
+    "germanExplanation": "Zertifizierungen belegen geprüfte Fähigkeiten und viele (z. B. Platform Administrator) erfordern jährliche Trailhead-Maintenance-Badges, während kostenpflichtige Kurse nicht verpflichtend sind und Trailhead-Punkte allein keine Zertifizierung verleihen.",
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "topicKey": "salesforce-certifications",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "q-fnd-038",
@@ -11546,7 +11714,16 @@
       "Signalbegriffe: 'unified single source of truth' und 'across sales, customer service, and marketing'. Distraktoren: Lightning Object Creator dient nur dem Tabellenimport, Salesforce Connect bindet externe OData-Quellen ein, AgentExchange (formerly AppExchange) vermittelt Apps von Partnern."
     ],
     "germanExplanation": "Salesforce Customer 360 ist das integrierte Plattformkonzept, das Kundendaten aus Vertrieb (Agentforce Sales, früher Sales Cloud), Service (Agentforce Service, früher Service Cloud), Marketing und weiteren Clouds verknüpft, um eine ganzheitliche 360-Grad-Kundensicht zu gewährleisten.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Learn Customer 360 Basics & Platform Fundamentals."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Learn Customer 360 Basics & Platform Fundamentals.",
+    "topicKey": "customer-360",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/nonprofit-cloud-basics/learn-about-salesforceorg-nonprofit-cloud"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-002",
@@ -11640,11 +11817,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"gamified hands-on learning\" und \"peer-to-peer community collaboration\". Distraktoren: Das Trust Portal überwacht die Systemverfügbarkeit",
-      "Checkout dient dem Lizenzkauf."
+      "'gamified hands-on learning modules' verweist auf Trailhead und 'peer-to-peer community collaboration' auf die Trailblazer Community. Distraktoren: Das Trust Portal überwacht die Systemverfügbarkeit und Checkout dient dem Lizenzkauf."
     ],
     "germanExplanation": "Trailhead bietet interaktive Module und praxisnahe Superbadges zum Kompetenzaufbau. Die Trailblazer Community vernetzt Administratoren und Entwickler weltweit in virtuellen und lokalen Fachgruppen zum Wissensaustausch.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Get Started with Trailhead & Trailblazer Community."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Trailhead: Get Started with Trailhead & Trailblazer Community.",
+    "topicKey": "trailblazer-community",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/trailblazercommunity"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-005",
@@ -13846,7 +14031,16 @@
       "'subtotal by Stage' verlangt eine Gruppierung nach Stage."
     ],
     "germanExplanation": "Der Umfang beschränkt den Bericht auf eigene Opportunities. Die Gruppierung erzeugt Zwischensummen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "topicKey": "report-filters",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    }
   },
   {
     "id": "fnd-new-058",
