@@ -15403,8 +15403,8 @@
     "germanExplanation": "Der Papierkorb ist die erste Anlaufstelle für versehentlich gelöschte Datensätze.",
     "source": "https://help.salesforce.com/HTViewHelpDoc?id=home_delete.htm",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
-      "edition": "keine Angabe auf der Seite",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.recycle_bin_manage.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "recycle-bin"
@@ -16850,8 +16850,8 @@
     "germanExplanation": "Soll ein Feld überall verborgen sein, muss die Field-Level Security angepasst werden.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5",
-      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_fields",
+      "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
     "topicKey": "field-level-security"
