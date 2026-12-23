@@ -54,7 +54,7 @@ export function expandExamItems(pool) {
           item,
           key: `${item.content.id}#${stablePart}`,
           legacyKey: `${item.content.id}#${subIndex}`,
-          q: { ...q, scenario: item.content.scenario, source: item.content },
+          q: { ...q, scenario: item.content.scenario, scenarioDe: item.content.scenarioDe, source: item.content },
           subIndex,
           subTotal: subQuestions.length
         });

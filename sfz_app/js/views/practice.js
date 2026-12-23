@@ -70,6 +70,10 @@ export async function render(container, ctx) {
         ]),
         el("h3", { text: task.title }),
         el("p", { text: task.instructions }),
+        task.hint ? el("p", { class: "practice-task-hint" }, [
+          el("strong", { text: "Hinweis: " }), document.createTextNode(task.hint)
+        ]) : null,
+        task.steps?.length ? taskSteps(task) : null,
         el("p", { class: "item-hint", text: `${task.environment} · ca. ${task.estimatedMinutes} Min. · ${DIFFICULTY_LABELS[task.difficulty] || task.difficulty}` }),
         el("p", { class: "item-hint", text: `Quelle: ${task.source}` })
       ]);
@@ -79,4 +83,14 @@ export async function render(container, ctx) {
     }
     container.appendChild(card);
   }
+}
+
+/** Schrittfolge und Selbstkontrolle, zunächst zugeklappt. */
+function taskSteps({ steps, verificationCriteria = [] }) {
+  return el("details", { class: "text-details" }, [
+    el("summary", { text: "Schritt für Schritt" }),
+    el("ol", {}, steps.map((text) => el("li", { text }))),
+    verificationCriteria.length ? el("p", {}, [el("strong", { text: "Geschafft, wenn:" })]) : null,
+    verificationCriteria.length ? el("ul", {}, verificationCriteria.map((text) => el("li", { text }))) : null
+  ]);
 }
