@@ -13404,7 +13404,7 @@
     "id": "fnd-new-048",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -13438,11 +13438,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"restrict visibility and editability of an individual field across all interfaces, reports, list views, and APIs\". Distraktoren: Das Entfernen aus dem Page Layout schützt nicht vor Reports/API",
-      "Required macht das Feld verpflichtend."
+      "Signalbegriffe: \"restrict visibility and editability of an individual field across all interfaces, reports, list views, and APIs\" verweist eindeutig auf Field-Level Security.",
+      "Distraktoren: Das Entfernen aus dem Page Layout schützt nicht vor Reports/API, Required macht das Feld nur verpflichtend."
     ],
     "germanExplanation": "Field-Level Security (FLS) steuert die Sichtbarkeit (Visible) und Schreibberechtigung (Read-Only) eines Feldes auf Profil- und Berechtigungssatz-Ebene. FLS wirkt universell in Layouts, Listen, Berichten und über die API.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Field-Level Security in Profiles and Permission Sets."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Field-Level Security in Profiles and Permission Sets.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "field-level-security"
   },
   {
     "id": "fnd-new-049",
@@ -13482,10 +13488,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "quantity and sales price for this deal"
+      "'quantity' und 'sales price' verweisen auf die Felder des Opportunity-Produktpostens."
     ],
     "germanExplanation": "Der Opportunity-Produktposten enthält die Werte für diese einzelne Verkaufschance.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/review-sales-and-marketing-applications",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.products_add.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "opportunity-products"
   },
   {
     "id": "fnd-new-050",
@@ -13541,7 +13553,7 @@
     "id": "fnd-new-052",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -13575,11 +13587,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"prevents users and API integrations from inserting values that are not explicitly defined\".",
+      "Signalbegriffe: \"prevents users and API integrations from inserting values that are not explicitly defined\" verweist auf eine eingeschränkte Picklist.",
       "Distraktoren: Pflichtfeld, Hilfetext und Standardwert lenken die Eingabe, sperren aber keine falschen Werte."
     ],
     "germanExplanation": "Wenn die Option 'Restrict picklist to the values defined in the value set' aktiviert ist, weist Salesforce jeden Versuch (über die UI oder API/Datenimporte) ab, Werte zu speichern, die nicht in der Werteliste enthalten sind.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Restrict Picklist Values in Custom Fields."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Restrict Picklist Values in Custom Fields.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_creating_picklists.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "picklists"
   },
   {
     "id": "fnd-new-145",
@@ -13620,21 +13638,30 @@
     ],
     "signalWordAnalysis": [
       "'must also exist without one' und 'optional' sprechen für eine lockere Verknüpfung.",
-      "'always' in den falschen Antworten beschreibt die enge Bindung bei Master-Detail."
+      "Die falschen Aussagen beschreiben mit erzwungener Löschweitergabe und geerbtem Zugriff typische Master-Detail-Verhalten."
     ],
     "germanExplanation": "Lookup verbindet zwei Objekte locker: Beide Datensätze können allein bestehen. Bei Master-Detail hängt der Detail-Datensatz fest am Master und wird mit ihm gelöscht.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Object Relationships Overview."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Object Relationships Overview.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "lookup-relationship"
   },
   {
     "id": "fnd-new-054",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "An administrator needs to create custom fields on the Account object to track company registration details. Which two custom field types cannot be utilized as controlling fields when configuring dependent picklists? (Choose two.)",
-    "questionTextDe": "Welche zwei benutzerdefinierten Feldtypen können beim Konfigurieren abhängiger Auswahllisten nicht als steuernde Felder (Controlling Fields) verwendet werden? (Wählen Sie zwei.)",
+    "questionTextDe": "Ein Administrator muss benutzerdefinierte Felder am Account-Objekt anlegen, um Firmendaten zur Registrierung zu erfassen. Welche zwei benutzerdefinierten Feldtypen können beim Konfigurieren abhängiger Auswahllisten nicht als steuernde Felder (Controlling Fields) verwendet werden? (Wählen Sie zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13663,11 +13690,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"cannot be utilized as controlling fields\". Distraktoren: Checkboxen und Standard-Picklists KÖNNEN als Controlling Fields dienen",
-      "Multi-Select Picklists und Long Text Areas können NICHT als Controlling Fields verwendet werden."
+      "Signalbegriffe: \"cannot be utilized as controlling fields\" fragt nach unzulässigen Steuerungsfeldern.",
+      "Distraktoren: Checkboxen und Standard-Picklists können als Controlling Fields dienen, Multi-Select Picklists und Long Text Areas dagegen nicht."
     ],
     "germanExplanation": "Als steuernde Felder (Controlling Fields) für abhängige Auswahllisten können Standard-/Custom-Picklists und Checkboxen dienen. Multi-Select Picklists und Freitext-/Textbereichsfelder (Long Text) können niemals Steuerungsfelder sein.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Dependent Picklist Considerations and Controlling Field Limitations."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Dependent Picklist Considerations and Controlling Field Limitations.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.fields_dependent_field_considerations.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dependent-picklists"
   },
   {
     "id": "fnd-new-056",
@@ -15096,13 +15132,19 @@
       "'the company and the person' ordnet jeder Angabe ein Objekt zu."
     ],
     "germanExplanation": "Beim Konvertieren gehen Lead-Daten in Account und Contact über. Eine Opportunity kann zusätzlich angelegt werden.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_def.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "leads"
   },
   {
     "id": "fnd-new-090",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -15139,7 +15181,13 @@
       "'different picklist values and a different page layout' ist die typische Beschreibung für Record Types."
     ],
     "germanExplanation": "Mit Record Types bildet ein Objekt mehrere Geschäftsprozesse ab.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "record-types"
   },
   {
     "id": "fnd-new-091",
@@ -15182,7 +15230,13 @@
       "'keep the fields and their data' schließt das Löschen aus."
     ],
     "germanExplanation": "Ein Seitenlayout ordnet Felder an oder blendet sie aus. Für echten Schutz sensibler Felder dient die Feldsicherheit.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_layout.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "required-fields-and-layouts"
   },
   {
     "id": "fnd-new-092",
@@ -15226,7 +15280,13 @@
       "'must be able to change it' schließt starre Lösungen aus."
     ],
     "germanExplanation": "Standardwerte sparen Eingaben und verbessern die Datenqualität, ohne andere Werte zu verhindern. Beim normalen Adressfeld kommt das Standardland dagegen aus den Einstellungen der State and Country/Territory Picklists.",
-    "source": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.custom_field_attributes.htm&type=5"
+    "source": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.custom_field_attributes.htm&type=5",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_default_field_values.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "default-field-values"
   },
   {
     "id": "fnd-new-093",
@@ -15518,7 +15578,13 @@
       "'guided tool' und 'without installing software' schließen Data Loader aus."
     ],
     "germanExplanation": "Der Data Import Wizard führt im Browser Schritt für Schritt durch den Import. Für größere Mengen dient Data Loader.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data Import Wizard."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data Import Wizard.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, All Editions except Database.com",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "data-loader-vs-import-wizard"
   },
   {
     "id": "fnd-new-099",
@@ -16922,13 +16988,19 @@
       "'highlights panel' ist das Signalwort für das Compact Layout."
     ],
     "germanExplanation": "Das Compact Layout steuert die Schlüsselfelder oben auf der Seite, das Page Layout den ausführlichen Bereich darunter.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_customization/lex_customization_compact_layouts",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "highlights-panel"
   },
   {
     "id": "fnd-new-130",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -16946,7 +17018,7 @@
         "id": "b",
         "text": "One profile and any number of permission sets needed",
         "correct": true,
-        "explanation": "Das Profil ist Pflicht. Permission Sets ergänzen bei Bedarf weitere Rechte."
+        "explanation": "Das Profil ist Pflicht (genau eines pro Benutzer). Permission Sets ergänzen je nach Edition beliebig viele weitere Rechte."
       },
       {
         "id": "c",
@@ -16965,7 +17037,13 @@
       "'How many' verlangt, beide Zahlen in der Antwort zu prüfen."
     ],
     "germanExplanation": "Jeder Benutzer hat genau ein Profil. Zusätzliche Rechte kommen über Permission Sets.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "permission-sets"
   },
   {
     "id": "fnd-new-131",
@@ -17057,7 +17135,13 @@
       "'registered' und 'attended' sind Statuswerte von Campaign Members."
     ],
     "germanExplanation": "Die Kampagne steht für das Webinar, die Campaign Members für die einzelnen Personen mit ihrem Status.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_managemembers.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "campaign-member"
   },
   {
     "id": "fnd-new-133",
@@ -17112,7 +17196,7 @@
     "id": "fnd-new-134",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
-    "cefr": "B2",
+    "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -17149,7 +17233,13 @@
       "'who', 'when' und 'old value' beschreiben einen Änderungsverlauf."
     ],
     "germanExplanation": "Field History Tracking protokolliert Änderungen an ausgewählten Feldern eines Datensatzes.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.tracking_field_history.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and the Salesforce app, Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "field-history-tracking"
   },
   {
     "id": "fnd-new-135",
@@ -17193,7 +17283,13 @@
       "'both contain useful information' spricht gegen das Löschen."
     ],
     "germanExplanation": "Duplikatregeln helfen, neue Duplikate zu vermeiden. Vorhandene werden zusammengeführt.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.contacts_merge_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "duplicate-rules"
   },
   {
     "id": "fnd-new-136",
@@ -17233,10 +17329,17 @@
       }
     ],
     "signalWordAnalysis": [
-      "'similar to' fragt nach der passenden Entsprechung."
+      "'compares Salesforce with a spreadsheet' verlangt die Entsprechung zwischen Salesforce-Begriffen und Tabellenstruktur.",
+      "'Which two statements are correct?' markiert eine Mehrfachauswahl."
     ],
     "germanExplanation": "Objekt = Tabelle, Feld = Spalte, Datensatz = Zeile.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "schema-and-data-model"
   },
   {
     "id": "fnd-new-137",

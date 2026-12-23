@@ -1589,7 +1589,13 @@
       "'has not yet been qualified as a serious buyer' ist das zentrale Signal für Lead statt Account/Opportunity."
     ],
     "germanExplanation": "Ein Lead ist der richtige Startpunkt für noch nicht qualifizierte Interessenten, bevor sie zu Account/Contact/Opportunity konvertiert werden.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)"
+    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_def.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "leads"
   },
   {
     "id": "read-adm-020",
@@ -4527,10 +4533,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'one Account... can have many different Opportunities' und 'each individual Opportunity belongs to only one specific Account' beschreiben exakt eine 1:n-Beziehung."
+      "'can have many different Opportunities over time' und 'each individual Opportunity belongs to only one specific Account' beschreiben exakt eine 1:n-Beziehung."
     ],
     "germanExplanation": "Ein Account kann mit mehreren Opportunities verknüpft sein, während jede Opportunity nur zu genau einem Account gehört. Das ist eine Eins-zu-viele-Beziehung.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.opportunities.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.opp_fields.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "opportunities"
   },
   {
     "id": "read-fnd-028",
@@ -4576,10 +4591,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'none of the standard Salesforce objects... are designed to store this kind of information' verweist auf ein Custom Object."
+      "'none of the standard Salesforce objects' und 'are designed to store this kind of information' verweisen auf ein Custom Object."
     ],
     "germanExplanation": "Wenn Standardobjekte nicht zum Geschäftsprozess passen, lassen sich Custom Objects anlegen, um genau zugeschnittene Daten wie Verleihvorgänge zu speichern.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "custom-objects"
   },
   {
     "id": "read-fnd-029",
@@ -4625,10 +4646,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'a fixed, predefined list of values... so users cannot type in anything else' beschreibt genau ein Picklist-Feld."
+      "'a fixed, predefined list of values' und 'so users cannot type in anything else' beschreiben genau ein Picklist-Feld."
     ],
     "germanExplanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "picklists"
   },
   {
     "id": "read-fnd-030",
@@ -4674,10 +4701,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'one Contact can attend many... and one... session can have many different Contacts' ist die Definition einer Viele-zu-viele-Beziehung, die ein Junction Object benötigt."
+      "'one Contact can attend many training sessions' und 'one training session can have many different Contacts attending it' sind die Definition einer Viele-zu-viele-Beziehung, die ein Junction Object benötigt."
     ],
     "germanExplanation": "Viele-zu-viele-Beziehungen werden in Salesforce über ein Junction Object abgebildet, das jeweils über eine eigene Beziehung mit beiden beteiligten Objekten verbunden ist.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "junction-object"
   },
   {
     "id": "read-fnd-031",
@@ -4783,10 +4816,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'complete list of all standard and custom objects... in a single, centralized place' verweist auf den Object Manager."
+      "'a complete list of all standard and custom objects' und 'in a single, centralized place' verweisen auf den Object Manager."
     ],
     "germanExplanation": "Der Object Manager in Setup bietet eine zentrale Übersicht über alle Standard- und Custom Objects samt ihrer Felder, Layouts und Beziehungen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8"
+    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.extend_click_find_objectmgmt_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, All editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "object-manager-and-setup"
   },
   {
     "id": "read-fnd-033",
@@ -6041,7 +6080,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "A training provider sells workshops to companies. It tracks companies, coordinators and potential deals or renewals separately. Confirmed deal amounts must not be negative.",
-    "scenarioDe": "Ein Schulungsanbieter erfasst Unternehmen, Ansprechpartner und potenzielle Geschäfte getrennt. Bestätigte Geschäfte dürfen keinen negativen Betrag haben.",
+    "scenarioDe": "Ein Schulungsanbieter verkauft Workshops an Unternehmen. Er erfasst Unternehmen, Ansprechpersonen sowie potenzielle Geschäfte oder Verlängerungen getrennt. Bestätigte Geschäftsbeträge dürfen nicht negativ sein.",
     "questions": [
       {
         "id": "read-fnd-exp-f3-q1",
@@ -6146,13 +6185,23 @@
     "signalWordAnalysis": [
       "company",
       "coordinator",
+      "separately",
       "separate",
-      "same company",
       "prevent saving",
       "negative"
     ],
     "germanExplanation": "Account steht für das Unternehmen, Contact für die Person. Ein Account kann mehrere Opportunities haben. Die Validierungsregel verhindert das Speichern unzulässiger Werte.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/study-up-on-the-data-model",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.opportunities.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "account-and-contact"
   },
   {
     "id": "read-fnd-exp-f4",
