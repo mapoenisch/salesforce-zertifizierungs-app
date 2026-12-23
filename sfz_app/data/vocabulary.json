@@ -962,7 +962,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Report",
-    "clozeSentence": "A ____ displays records matching specific filter criteria in rows and columns and can group data to calculate subtotals and totals.",
+    "clozeSentence": "A ____ displays records matching specific filter criteria in rows and columns and can group data across summary or matrix formats.",
     "options": [
       "Report",
       "Dashboard",
@@ -981,7 +981,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
       "edition": "Lightning Experience & Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_fields_formulas.htm&language=en_US&type=5"
+      ]
     }
   },
   {

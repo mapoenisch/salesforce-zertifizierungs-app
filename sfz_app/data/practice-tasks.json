@@ -86,7 +86,12 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
       "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_app_launcher_lex.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_search_parent.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.customviews_lex.htm&type=5"
+      ]
     }
   },
   {

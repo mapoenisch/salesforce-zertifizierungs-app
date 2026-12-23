@@ -4703,7 +4703,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000384974&language=en_US&type=1",
       "edition": "Lightning Experience & Salesforce Classic; Page Layouts & Validation Rules",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.customize_layout.htm&type=5"
+      ]
     }
   },
   {
@@ -4812,7 +4815,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A regional director using Lightning Experience wants a dashboard refreshed automatically every weekday morning before the 7 a.m. meeting, without sending an email to anyone, and wonders why Salesforce Classic has a separate 'Schedule Refresh' option.",
+    "scenario": "A regional director using Lightning Experience wants a dashboard scheduled to refresh automatically every weekday morning ahead of the 7 a.m. meeting (as a target with lead time), without sending an email to anyone, and wonders why Salesforce Classic has a separate 'Schedule Refresh' option.",
     "questions": [
       {
         "id": "read-fnd-034-q1",
@@ -4823,7 +4826,7 @@
             "id": "a",
             "text": "Create a Dashboard Subscription and deselect email delivery on refresh",
             "correct": true,
-            "explanation": "In Lightning Experience steuert ein Dashboard-Abonnement (Subscribe) die geplante Aktualisierung; deaktivierst du die Option für den E-Mail-Versand, wird das Dashboard nur im Zeitfenster aktualisiert (keine minutengenaue Garantie; in Classic heißt es ‚Schedule Refresh‘)."
+            "explanation": "In Lightning Experience steuert ein Dashboard-Abonnement (Subscribe) die geplante Aktualisierung; deaktivierst du den E-Mail-Versand, wird nur aktualisiert (mit Vorlauf planen, keine minutengenaue Garantie). Dynamische Dashboards lassen sich nicht abonnieren; Classic nutzt „Schedule Refresh“."
           },
           {
             "id": "b",
@@ -4851,15 +4854,19 @@
     "signalWordAnalysis": [
       "'Lightning Experience' + 'without sending an email' verweist auf Dashboard Subscribe mit abgewählter E-Mail-Zustellung statt Classic Schedule Refresh."
     ],
-    "germanExplanation": "In Lightning Experience übernimmt das Dashboard-Abonnement (Subscribe) auch die reine geplante Aktualisierung, wenn du das E-Mail-Häkchen abwählst; Salesforce Classic bietet dafür ‚Schedule Refresh‘. Eine minutengenaue Ausführung wird nicht garantiert, da der Lauf im verfügbaren Zeitfenster erfolgt.",
+    "germanExplanation": "In Lightning Experience übernimmt das Dashboard-Abonnement (Subscribe) auch die reine geplante Aktualisierung, wenn du das E-Mail-Häkchen abwählst; Salesforce Classic bietet dafür „Schedule Refresh“. Dynamische Dashboards („View Dashboard As: The dashboard viewer“) lassen sich nicht abonnieren. Plane die Zielzeit vor dem 7-Uhr-Termin mit Vorlauf, da Salesforce keinen minutengenauen Start garantiert.",
     "source": "Eigene Formulierung; Salesforce Help: Subscribe to Dashboards in Lightning Experience (analytics.dashboards_subscribe_lex.htm) & Schedule a Dashboard Refresh in Salesforce Classic (analytics.dashboards_schedule_refresh.htm)",
-    "topicKey": "dashboard-scheduled-refresh",
-    "scenarioDe": "Eine Regionalleitung nutzt Lightning Experience und möchte, dass ein Dashboard jeden Werktag vor dem Meeting um 7 Uhr automatisch aktualisiert wird – jedoch ohne E-Mail-Versand an Empfänger. Sie fragt zudem, warum Salesforce Classic dafür eine eigene Option ‚Schedule Refresh‘ hat.",
+    "topicKey": "dashboard-subscriptions",
+    "scenarioDe": "Eine Regionalleitung nutzt Lightning Experience und möchte, dass ein Dashboard jeden Werktag vor dem Meeting um 7 Uhr automatisch aktualisiert wird (als Zielzeit mit Vorlauf) – jedoch ohne E-Mail-Versand an Empfänger. Sie fragt zudem, warum Salesforce Classic dafür eine eigene Option ‚Schedule Refresh‘ hat.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_subscribe_lex.htm&type=5",
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=002575860&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -6228,7 +6235,11 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
       "edition": "Lightning Experience; Reports & Dashboards",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.faq_dashboards_how_control_where_users_go.htm&type=5"
+      ]
     }
   }
 ]

@@ -2322,8 +2322,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A manager clicks a single stage bar inside a stacked column chart on a Lightning dashboard and wants to jump straight to the source report automatically filtered to just that stage. What determines whether this works?",
-    "questionTextDe": "Ein Manager klickt auf einen einzelnen Phasenbalken in einem gestapelten Säulendiagramm auf einem Lightning-Dashboard und möchte direkt zum Quellbericht springen, automatisch gefiltert auf genau diese Phase. Was bestimmt, ob das funktioniert?",
+    "questionText": "A manager clicks a single stage bar inside a stacked vertical column chart on a dashboard and wants to jump straight to the source report filtered to just that clicked stage. What configuration achieves this?",
+    "questionTextDe": "Ein Manager klickt auf einen einzelnen Phasenbalken in einem gestapelten Säulendiagramm auf einem Dashboard und möchte direkt zum Quellbericht springen, gefiltert auf genau diese angeklickte Phase. Welche Konfiguration erreicht dies?",
     "type": "single-choice",
     "options": [
       {
@@ -2340,9 +2340,9 @@
       },
       {
         "id": "a",
-        "text": "The widget Drill Down setting (Filtered Source Report) and report access.",
+        "text": "Setting the component's Drill Down to option to Filtered Source Report.",
         "correct": true,
-        "explanation": "Auf Diagrammen legt die Einstellung ‚Drill Down to: Filtered Source Report‘ das Klickziel auf den gefilterten Quellbericht fest, sofern Zugriffsrechte auf Bericht und Daten bestehen."
+        "explanation": "Laut Salesforce Help leitet die Komponenteneinstellung „Drill Down to: Filtered Source Report“ beim Klick auf eine Gruppe, X-Achse oder Legende direkt zum entsprechend gefilterten Quellbericht weiter."
       },
       {
         "id": "d",
@@ -2352,9 +2352,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'clicks a single stage bar' und 'automatically filtered to just that stage' verweisen auf die Komponenteneinstellung 'Drill Down to: Filtered Source Report' und bestehende Berichtsrechte."
+      "'clicks a single stage bar' und 'filtered to just that clicked stage' verweisen direkt auf die Komponenteneinstellung 'Drill Down to: Filtered Source Report'."
     ],
-    "germanExplanation": "Datenbasierte Dashboard-Diagramme können je nach Drill-Down-Einstellung auf den Quellbericht, den gefilterten Quellbericht (Filtered Source Report), eine Datensatzseite oder eine URL verlinken – vorausgesetzt, die betroffene Person hat Zugriff auf Bericht und Daten. Nicht jedes Dashboard-Widget hat allerdings einen Bericht (z. B. Bild- oder Rich-Text-Widgets).",
+    "germanExplanation": "Über die Einstellung „Drill Down to: Filtered Source Report“ auf der Dashboard-Komponente führt ein Klick auf eine Gruppe, einen X-Achsen-Wert oder einen Legendeneintrag direkt zum entsprechend gefilterten Quellbericht (nicht verfügbar für Gauges, Metrics oder Tables; Bild- und Rich-Text-Widgets besitzen keinen Quellbericht).",
     "source": "Eigene Formulierung; Salesforce Help: Choose Where Users Go When Clicking a Dashboard Component (analytics.faq_dashboards_how_control_where_users_go.htm)",
     "topicKey": "dashboard-drill-down",
     "keyChangedIn": "2026-12-23.1",
@@ -7511,7 +7511,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000393179&language=en_US&type=1",
       "edition": "Lightning Experience & Salesforce Classic; Profiles & Permission Sets",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000385317&language=en_US&type=1"
+      ]
     }
   },
   {
@@ -8233,7 +8236,7 @@
         "id": "a",
         "text": "A Dashboard Subscription (Subscribe) in Lightning.",
         "correct": true,
-        "explanation": "In Lightning Experience richtest du geplante Aktualisierungen und E-Mail-Zustellungen über ‚Subscribe‘ (Dashboard-Abonnement) ein – in Salesforce Classic heißt die Funktion ‚Schedule Refresh‘."
+        "explanation": "In Lightning Experience richtest du geplante Aktualisierungen und E-Mail-Zustellungen über „Subscribe“ (Dashboard-Abonnement) ein; dynamische Dashboards lassen sich nicht abonnieren, und Salesforce Classic nutzt dafür „Schedule Refresh“."
       },
       {
         "id": "c",
@@ -8251,14 +8254,18 @@
     "signalWordAnalysis": [
       "'In Lightning Experience' + 'refresh automatically every morning and email the updated results' verweist direkt auf das Dashboard-Abonnement (Subscribe)."
     ],
-    "germanExplanation": "In Lightning Experience automatisierst du Aktualisierung und E-Mail-Zustellung über ein Dashboard-Abonnement (Subscribe), während Salesforce Classic dafür ‚Schedule Refresh‘ nutzt. Beachte, dass geplante Ausführungen zeitlich im gewählten Fenster laufen und keine minutengenaue Garantie besteht.",
+    "germanExplanation": "In Lightning Experience automatisierst du Aktualisierung und E-Mail-Zustellung über ein Dashboard-Abonnement (Subscribe), während Salesforce Classic dafür „Schedule Refresh“ nutzt. Dynamische Dashboards („View Dashboard As: The dashboard viewer“) lassen sich nicht abonnieren; zudem erfolgt die Zustellung im gewählten Zeitfenster ohne minutengenaue Garantie.",
     "source": "Eigene Formulierung; Salesforce Help: Subscribe to Dashboards in Lightning Experience (analytics.dashboards_subscribe_lex.htm)",
     "topicKey": "dashboard-subscriptions",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_subscribe_lex.htm&type=5",
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=002575860&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -11266,7 +11273,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions (with Agentforce add-on licenses)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5"
+      ]
     }
   },
   {
@@ -11459,15 +11469,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Flow Solutions and reusable Lightning Components",
+        "text": "Prebuilt third-party Apps built for business teams",
         "correct": true,
-        "explanation": "Der Marktplatz bietet fertige Flow Solutions und wiederverwendbare Komponenten zur direkten Installation (im Gegensatz zu Bolt-Lösungen, bei denen Partner die Bereitstellung unterstützen)."
+        "explanation": "Über AgentExchange (früher AppExchange) lassen sich fertige Apps für Fachbereiche direkt entdecken, testen und in wenigen Klicks installieren."
       },
       {
         "id": "b",
-        "text": "Prebuilt Lightning Apps and components",
+        "text": "Flow Solutions for click-based process automation",
         "correct": true,
-        "explanation": "Fertige Apps und Komponenten sind das Kernangebot des Marktplatzes."
+        "explanation": "Flow Solutions bilden eine eigene Lösungskategorie auf AgentExchange (früher AppExchange) für klickbasierte Automatisierungen."
       },
       {
         "id": "c",
@@ -11486,7 +11496,7 @@
       "Signalbegriffe: \"discovered, tested, and installed directly from Salesforce AgentExchange (formerly AppExchange)\". Gesucht sind installierbare Lösungen.",
       "Distraktoren: Lizenzen und Sandboxes gehören zur Org selbst und werden nicht als Paket installiert."
     ],
-    "germanExplanation": "Salesforce AgentExchange (früher AppExchange) bietet direkt installierbare Lightning Apps, Components und Flow Solutions an; branchenspezifische Bolt-Lösungen und Consultants unterstützen Projekte hingegen typischerweise mit Partner-Bereitstellung.",
+    "germanExplanation": "Salesforce AgentExchange (früher AppExchange) listet sechs zentrale Lösungstypen: Agents, Apps, Bolt Solutions, Components, Consultants und Flow Solutions. Apps und Flow Solutions lassen sich direkt installieren, während Partnerlösungen wie Consultants oder manche Bolt Solutions zusätzlich Begleitung bieten.",
     "source": "Eigene Formulierung; Trailhead: Discover AgentExchange Solutions (discover-appexchange-solutions)",
     "topicKey": "agentexchange-solutions",
     "keyChangedIn": "2026-12-23.1",
@@ -11504,8 +11514,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A candidate prepares for a Salesforce certification and wants to prove hands-on configuration proficiency through a scenario-based, performance-evaluated credential on Trailhead. Which Trailhead credential format requires learners to complete unguided, complex hands-on business projects in a Trailhead Playground or special Developer Edition org without multiple-choice questions?",
-    "questionTextDe": "Ein Kandidat bereitet sich auf eine Salesforce-Zertifizierung vor und möchte praktische Konfigurationskompetenz durch einen szenariobasierten, leistungsgeprüften Nachweis auf Trailhead belegen. Welches Trailhead-Format verlangt von Lernenden die eigenständige Bearbeitung komplexer Praxisprojekte in einem Trailhead Playground oder einer speziellen Developer Edition Org ohne Multiple-Choice-Fragen?",
+    "questionText": "A candidate prepares for a Salesforce certification and wants to prove hands-on configuration proficiency through a scenario-based credential on Trailhead. Which Trailhead credential format requires learners to complete unguided, complex hands-on business scenarios in a Trailhead Playground or special Developer Edition org without step-by-step instructions?",
+    "questionTextDe": "Ein Kandidat bereitet sich auf eine Salesforce-Zertifizierung vor und möchte praktische Konfigurationskompetenz durch einen szenariobasierten Nachweis auf Trailhead belegen. Welches Trailhead-Format verlangt von Lernenden die eigenständige Bearbeitung komplexer Praxisszenarien in einem Trailhead Playground oder einer speziellen Developer Edition Org ohne Schritt-für-Schritt-Anleitung?",
     "type": "single-choice",
     "options": [
       {
@@ -11534,8 +11544,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"unguided, complex hands-on business projects\", \"without multiple-choice questions\". Distraktoren: Module haben einfache Quizfragen oder kurze Schritt-für-Schritt-Prüfungen",
-      "Quick Looks enthalten nur Lesetext."
+      "Signalbegriffe: \"unguided, complex hands-on business scenarios\", \"without step-by-step instructions\"."
     ],
     "germanExplanation": "Trailhead Superbadges sind szenariobasierte Auszeichnungen, bei denen reale Anforderungen ohne Schritt-für-Schritt-Anleitung in einem Trailhead Playground oder einer speziellen Developer Edition Org (nicht in einer allgemeinen Developer Sandbox) gelöst und automatisiert geprüft werden.",
     "source": "Eigene Formulierung; Salesforce Help: Superbadge Challenge Help (005299035)",
@@ -11603,8 +11612,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales executive needs to personalize the navigation bar of the Sales App by pinning the 'Quotes' tab to appear before 'Accounts' for their personal view. Under what circumstance can an end-user reorder or add temporary navigation items in a Lightning App navigation bar?",
-    "questionTextDe": "Eine Vertriebsleitung möchte die Navigationsleiste der Sales-App personalisieren und den Tab ‚Quotes‘ vor ‚Accounts‘ platzieren. Unter welchen Voraussetzungen können Endanwender Navigationselemente in der Navigationsleiste einer Lightning-App neu anordnen oder temporär hinzufügen?",
+    "questionText": "A sales executive needs to personalize the navigation bar of the Sales App by placing the 'Quotes' tab before 'Accounts' and adding personal items. How can an end user add and reorder items in a Lightning App navigation bar?",
+    "questionTextDe": "Eine Vertriebsleitung möchte die Navigationsleiste der Sales-App personalisieren, den Tab ‚Quotes‘ vor ‚Accounts‘ platzieren und eigene Elemente ergänzen. Wie können Endanwender Elemente in der Navigationsleiste einer Lightning-App hinzufügen und neu anordnen?",
     "type": "single-choice",
     "options": [
       {
@@ -11615,9 +11624,9 @@
       },
       {
         "id": "b",
-        "text": "When app settings allow personalization and the user edits via the pencil icon",
+        "text": "Click the pencil icon to drag items and choose Add More Items",
         "correct": true,
-        "explanation": "Erlaubt die App die Personalisierung, kannst du über das Stiftsymbol Elemente neu anordnen sowie eigene hinzugefügte Elemente umbenennen oder entfernen (Standard-Admin-Reiter lassen sich nicht umbenennen)."
+        "explanation": "Über das Stiftsymbol öffnest du die Personalisierung, ordnest Einträge per Ziehen neu an und fügst über „Add More Items“ eigene Elemente hinzu. Temporäre Tabs entstehen davon getrennt über „Open in New Tab“."
       },
       {
         "id": "c",
@@ -11633,11 +11642,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"end-user reorder or add temporary navigation items\", \"Lightning App navigation bar\". Distraktoren: Modify All Data ist nicht nötig",
-      "IT-Tickets sind überflüssig",
-      "Personalisierung ist in Lightning ausdrücklich gestattet."
+      "Signalbegriffe: \"add and reorder items\", \"Lightning App navigation bar\" – das Stiftsymbol steuert Reihenfolge und eigene Einträge."
     ],
-    "germanExplanation": "Sofern der Admin die Personalisierung für die Lightning-App nicht deaktiviert hat, kannst du über das Stiftsymbol Elemente neu anordnen und selbst hinzugefügte Elemente umbenennen oder entfernen. Standardmäßig vorgegebene Admin-Tabs lassen sich nicht umbenennen oder löschen; temporäre Tabs entstehen separat über ‚Open in New Tab‘.",
+    "germanExplanation": "In Lightning Experience klicken Endanwender auf das Stiftsymbol in der Navigationsleiste, ziehen Einträge in die gewünschte Reihenfolge und fügen über „Add More Items“ eigene Elemente hinzu (vom Admin vorgegebene Elemente lassen sich nicht umbenennen oder entfernen). Temporäre Tabs entstehen stattdessen separat über „Open in New Tab“.",
     "source": "Eigene Formulierung; Salesforce Help: Personalize the Navigation Bar in Lightning Experience (xcloud.user_userdisplay_tabs_lex.htm)",
     "topicKey": "navigation-bar-personalization",
     "evidence": {
@@ -11668,9 +11675,9 @@
       },
       {
         "id": "b",
-        "text": "A Lightning report is strictly limited to one Row-Level Formula across all editions.",
+        "text": "Every Lightning report, including Joined Reports, allows at most one Row-Level Formula.",
         "correct": false,
-        "explanation": "Falsch: Laut Salesforce Help unterstützt jeder Bericht in Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) bis zu zwei Row-Level Formulas."
+        "explanation": "Falsch: Unterstützte Lightning-Berichte erlauben bis zu zwei Row-Level Formulas, während Joined Reports gar keine Row-Level Formulas unterstützen."
       },
       {
         "id": "c",
@@ -11680,20 +11687,23 @@
       },
       {
         "id": "d",
-        "text": "In Lightning Experience, each report supports up to two Row-Level Formulas.",
+        "text": "In supported Lightning reports, each report supports up to two Row-Level Formulas.",
         "correct": true,
-        "explanation": "Laut Salesforce Help unterstützt jeder Bericht in Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) bis zu zwei Row-Level Formulas, die für jede Datensatzzeile rechnen."
+        "explanation": "Laut Salesforce Help unterstützt jeder unterstützte Bericht in Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) bis zu zwei Row-Level Formulas; ausgeschlossen sind z. B. Joined Reports, Reporting Snapshots und Classic."
       }
     ],
     "signalWordAnalysis": [
       "'contrast Row-Level Formulas and Summary Formulas' und '(Choose two.)' verlangen je eine zutreffende Aussage zu Zeilenformeln (bis zu zwei in Lightning Experience in unterstützten Editionen) und Summenformeln (setzen Gruppierung voraus)."
     ],
-    "germanExplanation": "In Lightning Experience (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) unterstützt jeder Bericht bis zu zwei Row-Level Formulas, die für jede einzelne Datensatzzeile rechnen. Summary Formulas benötigen hingegen mindestens eine Gruppierung und berechnen Werte auf Gruppen- und Gesamtsummenebene.",
+    "germanExplanation": "In Lightning Experience unterstützt jeder unterstützte Bericht (Essentials, Group, Professional, Enterprise, Performance, Unlimited und Developer Edition mit Enhanced Folder Sharing) bis zu zwei Row-Level Formulas; Joined Reports, Reporting Snapshots und „With or Without“-Report-Types unterstützen dagegen keine. Summary Formulas setzen mindestens eine Gruppierung voraus.",
     "source": "Eigene Formulierung; Salesforce Help: Get the Most Out of Row-Level Formulas (analytics.reports_formulas_row_level_limits.htm) & Evaluate Groups and Totals with Summary Formulas (analytics.reports_builder_fields_formulas.htm)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_formulas_row_level_limits.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_fields_formulas.htm&language=en_US&type=5"
+      ]
     }
   },
   {
