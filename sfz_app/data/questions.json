@@ -21820,5 +21820,449 @@
       "checkedAt": "2026-12-23"
     },
     "topicKey": "activities-tasks-and-events"
+  },
+  {
+    "id": "fnd-new-252",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A new analyst wants to understand how reports are organized and built in Salesforce. Which two statements about reports are true? (Choose two.)",
+    "questionTextDe": "Eine neue Analystin möchte verstehen, wie Berichte in Salesforce organisiert und erstellt werden. Welche zwei Aussagen über Berichte sind korrekt? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reports are shared through folders",
+        "correct": true,
+        "explanation": "Berichte liegen in Ordnern; wer Zugriff auf den Ordner hat, sieht auch den Bericht."
+      },
+      {
+        "id": "b",
+        "text": "The report builder is where you choose the report type, format, and fields",
+        "correct": true,
+        "explanation": "Der Report Builder ist das visuelle Werkzeug zum Erstellen und Bearbeiten von Berichten."
+      },
+      {
+        "id": "c",
+        "text": "Every report is automatically visible to all users",
+        "correct": false,
+        "explanation": "Die Sichtbarkeit hängt an den Ordnerfreigaben, nicht an einer globalen Freigabe."
+      },
+      {
+        "id": "d",
+        "text": "Reports can only be created in Setup",
+        "correct": false,
+        "explanation": "Berichte werden im Report Builder im Bereich Reports erstellt, nicht in Setup."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'how reports are organized and built' verweist auf Ordnerfreigabe und Report Builder."
+    ],
+    "germanExplanation": "Berichte liegen in Ordnern, und der Zugriff folgt der Ordnerfreigabe. Erstellt und bearbeitet werden sie im Report Builder, wo du Berichtstyp, Format und Felder wählst.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "reports-basics"
+  },
+  {
+    "id": "fnd-new-253",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager wants to combine several views of customer service data into one joined report. Which two statements about joined reports are true? (Choose two.)",
+    "questionTextDe": "Ein Manager möchte mehrere Sichten auf Kundenservice-Daten in einem Joined Report zusammenfassen. Welche zwei Aussagen über Joined Reports sind korrekt? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "A joined report is made up of up to five blocks",
+        "correct": true,
+        "explanation": "Ein Joined Report besteht aus bis zu fünf Blöcken."
+      },
+      {
+        "id": "b",
+        "text": "Several blocks can use the same report type",
+        "correct": true,
+        "explanation": "Blöcke dürfen denselben Berichtstyp verwenden, etwa drei Case-Blöcke mit unterschiedlichen Filtern."
+      },
+      {
+        "id": "c",
+        "text": "Each joined report can contain only one block",
+        "correct": false,
+        "explanation": "Ein Block wäre kein Joined Report; das Format ist gerade für mehrere Blöcke gedacht."
+      },
+      {
+        "id": "d",
+        "text": "All blocks must use different report types",
+        "correct": false,
+        "explanation": "Mehrere Blöcke desselben Berichtstyps sind erlaubt, solange sie sinnvoll gefiltert werden."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'combine several views' und 'joined report' verweisen auf mehrere Blöcke und gemeinsame Berichtstypen."
+    ],
+    "germanExplanation": "Joined Reports bestehen aus bis zu fünf Blöcken. Jeder Block kann einen eigenen Berichtstyp nutzen, aber auch mehrere Blöcke desselben Typs sind zulässig, wenn sie unterschiedlich gefiltert sind.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: How Joined Reports Work.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "joined-reports"
+  },
+  {
+    "id": "fnd-new-254",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user builds a report and wants to narrow it down. Which two filter types can the user apply in a report? (Choose two.)",
+    "questionTextDe": "Ein Nutzer erstellt einen Bericht und möchte ihn eingrenzen. Welche zwei Filtertypen kann er in einem Bericht verwenden? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "A standard filter such as Show Me or date range",
+        "correct": true,
+        "explanation": "Standardfilter wie Show Me oder der Datumsbereich gehören zu den meisten Objekten."
+      },
+      {
+        "id": "b",
+        "text": "A field filter on a specific field value",
+        "correct": true,
+        "explanation": "Feld-Filter setzen Feld, Operator und Wert, etwa Amount größer als 50.000."
+      },
+      {
+        "id": "c",
+        "text": "A dashboard filter",
+        "correct": false,
+        "explanation": "Dashboard-Filter wirken auf Dashboards, nicht innerhalb eines Berichts."
+      },
+      {
+        "id": "d",
+        "text": "A validation rule filter",
+        "correct": false,
+        "explanation": "Validierungsregeln prüfen Daten beim Speichern; sie sind keine Berichtsfilter."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'narrow it down' und 'filter types' verweisen auf Standard- und Feld-Filter."
+    ],
+    "germanExplanation": "Berichte kennen Standardfilter (etwa Show Me oder Datum) und Feld-Filter auf konkrete Felder. Dashboard-Filter und Validierungsregeln gehören nicht zu den Berichtsfiltern.",
+    "source": "Synthetisches Prüfungsszenario; Trailhead: Filter Your Report.",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-filters"
+  },
+  {
+    "id": "fnd-new-255",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An analyst compares report formats. Which two statements are correct? (Choose two.)",
+    "questionTextDe": "Eine Analystin vergleicht Berichtsformate. Welche zwei Aussagen sind korrekt? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Summary reports can group rows, show subtotals, and create charts",
+        "correct": true,
+        "explanation": "Summary Reports gruppieren Zeilen, zeigen Zwischensummen und erlauben Diagramme."
+      },
+      {
+        "id": "b",
+        "text": "Tabular reports can't be used to create groups of data or charts",
+        "correct": true,
+        "explanation": "Tabular Reports sind flache Listen ohne Gruppierung oder Diagramme."
+      },
+      {
+        "id": "c",
+        "text": "Matrix reports cannot group data by columns",
+        "correct": false,
+        "explanation": "Matrix Reports gruppieren gerade nach Zeilen und Spalten."
+      },
+      {
+        "id": "d",
+        "text": "Joined reports are limited to a single block",
+        "correct": false,
+        "explanation": "Joined Reports bestehen aus mehreren Blöcken, bis zu fünf."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'compares report formats' verweist auf die Unterschiede zwischen tabular, summary und matrix."
+    ],
+    "germanExplanation": "Tabular Reports sind flache Listen und eignen sich nicht für Gruppierungen oder Diagramme. Summary Reports gruppieren Zeilen, zeigen Zwischensummen und erlauben Diagramme; Matrix Reports gruppieren zusätzlich nach Spalten.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Report Formats.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.reports_changing_format.htm&type=5",
+      "edition": "Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats"
+      ]
+    },
+    "topicKey": "report-formats"
+  },
+  {
+    "id": "fnd-new-256",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager clicks a chart segment on a Lightning dashboard and studies the source report that opens. Which two statements about the linked filter are true? (Choose two.)",
+    "questionTextDe": "Ein Manager klickt auf einem Lightning-Dashboard auf ein Diagrammsegment und untersucht den sich öffnenden Quellbericht. Welche zwei Aussagen über den verknüpften Filter sind korrekt? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "It appears when the source report opens from the dashboard",
+        "correct": true,
+        "explanation": "Das angeklickte Segment plus aktive Dashboard-Filter erscheinen als verknüpfte Filter im Bericht."
+      },
+      {
+        "id": "b",
+        "text": "It does not persist after leaving the report",
+        "correct": true,
+        "explanation": "Verknüpfte Filter gelten nur für die geöffnete Berichtsansicht und verschwinden danach."
+      },
+      {
+        "id": "c",
+        "text": "It can be edited directly in the report",
+        "correct": false,
+        "explanation": "Verknüpfte Filter lassen sich im Bericht nicht direkt bearbeiten."
+      },
+      {
+        "id": "d",
+        "text": "It changes the dashboard for all other users",
+        "correct": false,
+        "explanation": "Der Filter wirkt nur lokal auf die geöffnete Berichtsansicht, nicht auf das Dashboard anderer Nutzer."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'chart segment' und 'linked filter' verweisen auf den temporären Filter im Quellbericht."
+    ],
+    "germanExplanation": "Beim Klick auf ein Diagrammsegment öffnet sich der Quellbericht mit einem verknüpften Filter aus Segment und aktiven Dashboard-Filtern. Dieser Filter bleibt nicht erhalten, wenn du den Bericht verlässt, und lässt sich im Bericht nicht direkt bearbeiten.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: View Filtered Source Reports in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.dashboards_view_filtered_report.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "dashboard-drill-down"
+  },
+  {
+    "id": "fnd-new-257",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales team asks who can open one of their saved reports. What determines access to a report?",
+    "questionTextDe": "Ein Vertriebsteam fragt, wer einen gespeicherten Bericht öffnen kann. Was bestimmt den Zugriff auf einen Bericht?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The permission on the folder the report is saved in",
+        "correct": true,
+        "explanation": "Wer Zugriff auf den Ordner hat, hat auch Zugriff auf den darin gespeicherten Bericht."
+      },
+      {
+        "id": "b",
+        "text": "The number of fields shown in the report",
+        "correct": false,
+        "explanation": "Die Feldanzahl beeinflusst nicht, wer den Bericht sehen darf."
+      },
+      {
+        "id": "c",
+        "text": "The chart type selected for the report",
+        "correct": false,
+        "explanation": "Der Diagrammtyp hat keinen Einfluss auf Berechtigungen."
+      },
+      {
+        "id": "d",
+        "text": "The report format used (tabular, summary, matrix)",
+        "correct": false,
+        "explanation": "Das Format ändert die Darstellung, nicht die Zugriffsrechte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'who can open' und 'saved reports' verweisen auf die Ordnerfreigabe."
+    ],
+    "germanExplanation": "Berichte werden über Ordner geteilt: Wer Berechtigung auf den Ordner hat, in dem ein Bericht liegt, kann auf diesen Bericht zugreifen. Deshalb sollte ein Bericht im passenden Ordner gespeichert werden.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-and-dashboard-folders"
+  },
+  {
+    "id": "fnd-new-258",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A user opens the report builder to adjust a report. Which two tasks can the user do there? (Choose two.)",
+    "questionTextDe": "Ein Nutzer öffnet den Report Builder, um einen Bericht anzupassen. Welche zwei Aufgaben kann er dort erledigen? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Choose a report type",
+        "correct": true,
+        "explanation": "Im Report Builder wählst du den Berichtstyp, der die verfügbaren Objekte und Felder bestimmt."
+      },
+      {
+        "id": "b",
+        "text": "Choose the fields that make up the report",
+        "correct": true,
+        "explanation": "Der Report Builder ist genau das Werkzeug, um Felder auszuwählen und anzuordnen."
+      },
+      {
+        "id": "c",
+        "text": "Create a dashboard widget",
+        "correct": false,
+        "explanation": "Dashboard-Komponenten entstehen im Dashboard, nicht im Report Builder."
+      },
+      {
+        "id": "d",
+        "text": "Delete records from the object",
+        "correct": false,
+        "explanation": "Der Report Builder zeigt Daten an; Datensätze löschst du in der Objektansicht."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'report builder' und 'adjust a report' verweisen auf Berichtstyp und Felder."
+    ],
+    "germanExplanation": "Der Report Builder ist das visuelle Drag-and-drop-Werkzeug, in dem du Berichte erstellst und bearbeitest und Berichtstyp, Format und Felder wählst.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Reports.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "reports-basics"
+  },
+  {
+    "id": "fnd-new-259",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A manager groups data in a joined report that has three blocks. What restriction applies to the grouping?",
+    "questionTextDe": "Ein Manager gruppiert Daten in einem Joined Report mit drei Blöcken. Welche Einschränkung gilt für die Gruppierung?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the first block can be grouped in the report",
+        "correct": false,
+        "explanation": "Die Gruppierung betrifft die Daten über alle Blöcke hinweg, nicht nur den ersten."
+      },
+      {
+        "id": "b",
+        "text": "Data can only be grouped by fields common to the blocks",
+        "correct": true,
+        "explanation": "Die Gruppierung erfolgt über Blöcke hinweg und ist nur mit gemeinsamen Feldern möglich."
+      },
+      {
+        "id": "c",
+        "text": "Grouping requires a dashboard filter on the report",
+        "correct": false,
+        "explanation": "Ein Dashboard-Filter ist keine Voraussetzung für Gruppierung."
+      },
+      {
+        "id": "d",
+        "text": "Grouping deletes the other blocks from the report",
+        "correct": false,
+        "explanation": "Die Blöcke bleiben bestehen; nur die Gruppierung ist eingeschränkt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'groups data in a joined report' und 'restriction' verweisen auf gemeinsame Felder."
+    ],
+    "germanExplanation": "In einem Joined Report wird über Blöcke hinweg gruppiert. Deshalb kannst du nur Felder verwenden, die in allen beteiligten Blöcken gemeinsam vorkommen.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: How Joined Reports Work.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "joined-reports"
+  },
+  {
+    "id": "fnd-new-260",
+    "certification": "foundations",
+    "examDomainId": "fnd-reports-dashboards",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator needs a flat list of contacts with a single grand total at the bottom and no grouping. Which report format is best suited?",
+    "questionTextDe": "Ein Administrator braucht eine flache Liste von Kontakten mit einer einzigen Gesamtsumme am Ende und ohne Gruppierung. Welches Berichtsformat eignet sich am besten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A summary report",
+        "correct": false,
+        "explanation": "Summary Reports sind für Gruppierungen und Zwischensummen gedacht, die hier nicht gewünscht sind."
+      },
+      {
+        "id": "b",
+        "text": "A matrix report",
+        "correct": false,
+        "explanation": "Matrix Reports gruppieren nach Zeilen und Spalten und sind hier zu komplex."
+      },
+      {
+        "id": "c",
+        "text": "A joined report",
+        "correct": false,
+        "explanation": "Joined Reports kombinieren mehrere Blöcke und sind für eine einfache Liste unnötig aufwändig."
+      },
+      {
+        "id": "d",
+        "text": "A tabular report",
+        "correct": true,
+        "explanation": "Tabular Reports eignen sich für Listen von Datensätzen oder eine Liste mit einer einzigen Gesamtsumme."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'flat list' und 'single grand total' verweisen auf das tabellarische Format."
+    ],
+    "germanExplanation": "Tabular Reports eignen sich am besten für eine einfache Liste von Datensätzen oder eine Liste mit einer einzigen Gesamtsumme. Gruppierte Formate wie Summary, Matrix oder Joined wären hier unnötig komplex.",
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Report Formats.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.reports_changing_format.htm&type=5",
+      "edition": "Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-formats"
   }
 ]
