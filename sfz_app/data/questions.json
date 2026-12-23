@@ -15465,7 +15465,13 @@
       "'was just run' zeigt, dass der Bericht neuer ist als das Dashboard."
     ],
     "germanExplanation": "Dashboards speichern den Stand der letzten Aktualisierung. Weichen die Zahlen ab, hilft zuerst 'Refresh'.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_refresh.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "reports-and-dashboard-refresh"
   },
   {
     "id": "fnd-new-102",
@@ -15508,7 +15514,13 @@
       "'without the report's groupings and layout' schließt 'Formatted Report' aus."
     ],
     "germanExplanation": "'Details Only' eignet sich für die Weiterverarbeitung, 'Formatted Report' zum Lesen und Weitergeben.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Export a Report."
+    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Export a Report.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_export.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-export"
   },
   {
     "id": "fnd-new-103",
@@ -15552,7 +15564,13 @@
       "'open records' gilt immer und braucht deshalb AND."
     ],
     "germanExplanation": "Die Klammer fasst die beiden Regionen zusammen. Der Status gilt für beide.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-filter-logic"
   },
   {
     "id": "fnd-new-104",
@@ -15595,7 +15613,13 @@
       "'preview' ist der Gegensatz zu 'complete results'."
     ],
     "germanExplanation": "Die Vorschau im Report Builder hilft beim Aufbau. Für das vollständige Ergebnis wird der Bericht ausgeführt. Er zeigt bis zu 2.000 Zeilen, größere Ergebnisse exportierst du.",
-    "source": "https://help.salesforce.com/s/articleView?id=rd_reports_dashboards_limits.htm&language=en_US&type=5"
+    "source": "https://help.salesforce.com/s/articleView?id=rd_reports_dashboards_limits.htm&language=en_US&type=5",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=rd_reports_dashboards_limits.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "reports-basics"
   },
   {
     "id": "fnd-new-105",
@@ -15638,7 +15662,16 @@
       "'share of total' verlangt Anteile, 'trend over' einen zeitlichen Verlauf."
     ],
     "germanExplanation": "Wähle die Diagrammart nach der Aussage: Ring für Anteile, Linie für Entwicklungen über die Zeit.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.chart_donut.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-23",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.chart_line.htm&language=en_US&type=5"
+      ]
+    },
+    "topicKey": "dashboard-widgets"
   },
   {
     "id": "fnd-new-106",
@@ -17028,7 +17061,13 @@
       "'separate blocks' und 'two report types' sind die Merkmale eines Joined Report."
     ],
     "germanExplanation": "Nur der Joined Report kombiniert Daten aus mehreren Berichtstypen in einem Bericht.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "joined-reports"
   },
   {
     "id": "fnd-new-138",
@@ -17071,7 +17110,13 @@
       "'No new field should be created' schließt Formel- und Auswahlfelder aus."
     ],
     "germanExplanation": "Mit einer Bucket-Spalte bildest du Gruppen nur für diesen Bericht. Das Datenmodell bleibt unverändert.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-bucketing"
   },
   {
     "id": "fnd-new-139",
@@ -17114,7 +17159,13 @@
       "'do not have any related' beschreibt das Fehlen verknüpfter Datensätze."
     ],
     "germanExplanation": "Cross-Filter arbeiten mit 'with' und 'without', zum Beispiel 'Accounts without Cases'.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards"
+    "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_cross_filters.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-23"
+    },
+    "topicKey": "report-cross-filters"
   },
   {
     "id": "fnd-new-140",
