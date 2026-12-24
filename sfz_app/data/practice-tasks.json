@@ -26,22 +26,25 @@
     "source": "Salesforce Help (service.rules_escalation_rule_entry.htm) zu Escalation Rule Entries, geprüft am 2026-12-23",
     "topicKey": "case-escalation-rules",
     "steps": [
+      "Notiere vorab den Ausgangszustand: Ist unter Setup > Escalation Rules eine Case Escalation Rule aktiv, und wie heißt sie?",
       "Erstelle einen Record-Triggered Flow auf Case (Create), der bei Priority = High ein benutzerdefiniertes Kontrollfeld setzt, und aktiviere ihn.",
-      "Lege unter Setup > Escalation Rules eine aktive Escalation Rule mit einer Rule Entry für Priority = High und IsClosed = false an. Es kann nur eine Case Escalation Rule aktiv sein: Ist schon eine aktiv, notiere vorher ihren Namen.",
+      "Lege unter Setup > Escalation Rules eine aktive Escalation Rule mit einer Rule Entry für Priority = High und IsClosed = false an. Es kann nur eine Case Escalation Rule aktiv sein.",
       "Stelle unter Specify how escalation times are set die Option When case is created ein, wähle für 24 echte Stunden Ignore business hours statt Use business hours specified on the case, speichere den Eintrag und definiere erst danach die Escalation Action nach 24 Stunden (oder kleinstem Testintervall).",
       "Erstelle zwei Test-Cases mit Priority = High: Schließe den ersten sofort und lasse den zweiten offen.",
-      "Prüfe unter Setup > Case Escalations, dass nur für den offenen Case ein ausstehender Eskalationseintrag in der Warteschlange steht. Aktiviere danach die vorher aktive Escalation Rule wieder, falls es eine gab."
+      "Prüfe unter Setup > Case Escalations, dass nur für den offenen Case ein ausstehender Eskalationseintrag in der Warteschlange steht.",
+      "Stelle zum Schluss den Ausgangszustand wieder her: Deaktiviere deinen Test-Flow und deine Test-Escalation-Rule und aktiviere die vorher aktive Escalation Rule wieder, falls es eine gab."
     ],
     "verificationCriteria": [
       "Der Record-Triggered Flow setzt das Kontrollfeld bei neuen High-Priority-Cases zuverlässig.",
       "Die Escalation Rule Entry steht auf When case is created und Ignore business hours, und die Escalation Action ist nach dem Speichern des Eintrags angelegt.",
-      "Unter Setup > Case Escalations erscheint nur der noch offene Test-Case. Eine vorher aktive Escalation Rule ist wieder aktiv."
+      "Unter Setup > Case Escalations erscheint nur der noch offene Test-Case.",
+      "Test-Flow und Test-Escalation-Rule sind deaktiviert, und eine vorher aktive Escalation Rule ist wieder aktiv."
     ],
     "hint": "Die Einstellung Based on last modification time wird bei jeder beliebigen Feldänderung am Case zurückgesetzt, nicht nur bei Statuswechseln. Wenn du gezielt Zeit ohne Statusänderung messen willst, musst du den Statuswechsel-Zeitpunkt über ein separates Feld und einen Flow oder eine Workflow-Regel festhalten. Die Escalation Action legst du erst an, nachdem der Eintrag gespeichert ist.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_rule_entry.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=service.rules_escalation_create.htm"
       ]
@@ -152,8 +155,8 @@
     "steps": [
       "Vorprüfung: Öffne Setup > Duplicate Rules für Contact; notiere aktive Regeln, die den Test überlagern (z. B. mit Block), und deaktiviere sie vorübergehend.",
       "Aktiviere auf Contact zuerst eine Matching Rule und danach eine eigene Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
-      "Lege einen ersten Kontakt manuell an und teste die Duplikatwarnung bei der zweiten manuellen Anlage. Importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard: wähle Add new records und stelle beim Wizard keinen Abgleich (Match by) ein.",
-      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs bzw. in der Status-E-Mail. Laut Hilfe zeigen Datenimport-Werkzeuge keine Warnung und speichern einen erkannten Duplikat-Datensatz nicht; vergleiche das mit der interaktiven Warnung.",
+      "Lege einen ersten Kontakt manuell an und teste die Duplikatwarnung bei der zweiten manuellen Anlage. Importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard: wähle Accounts and Contacts > Add new records und stelle „Match Contact by“ auf „--None--“.",
+      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs bzw. in der Status-E-Mail. Bei diesem Test mit dem Data Import Wizard öffnet sich keine Warnbox. Allow mit Alert kann dort den Fehler DUPLICATES_DETECTED auslösen, dann wird der erkannte Duplikat-Datensatz nicht gespeichert. Vergleiche das mit der interaktiven Warnung.",
       "Deaktiviere zuerst deine eigene Testregel und schalte danach alle vorher deaktivierten Duplicate Rules wieder ein.",
       "Erstelle einen Bericht (z. B. Opportunities) und ein Dashboard mit einer Komponente aus diesem Quellbericht. Prüfe deine Berechtigungen und wähle in den Dashboard Properties unter View Dashboard As ‚The dashboard viewer‘.",
       "Aktiviere separat ‚Let dashboard viewers choose whom they view the dashboard as‘ (sofern deine Edition Dynamic Dashboards unterstützt), speichere in einem freigegebenen Ordner und wechsle über Change zwischen zwei Benutzern mit unterschiedlichem Datenzugriff. Ohne zweiten Benutzer: Prüfe, dass sich das Dashboard so speichern lässt und deine eigenen Daten zeigt."
@@ -163,7 +166,7 @@
       "Deine Testregel ist deaktiviert und alle vorher deaktivierten Duplicate Rules sind wieder aktiv.",
       "Das Dynamic Dashboard hat mindestens eine Komponente aus einem Quellbericht, liegt in einem freigegebenen Ordner und zeigt je nach Benutzer den passenden Datenumfang (ohne zweiten Benutzer: deinen eigenen)."
     ],
-    "hint": "Dynamic Dashboards stehen in Enterprise, Performance, Unlimited und Developer Edition zur Verfügung und brauchen 'Manage Dynamic Dashboards'; in einem privaten Ordner lässt sich keines speichern. Data-Import-Werkzeuge öffnen keine Alert-Box: Das Ergebnis steht in den Import-Logs. Aktiviere die Matching Rule vor der Duplicate Rule.",
+    "hint": "Dynamic Dashboards stehen in Enterprise, Performance, Unlimited und Developer Edition zur Verfügung und brauchen 'Manage Dynamic Dashboards'; in einem privaten Ordner lässt sich keines speichern. Der Data Import Wizard öffnet keine Alert-Box: Das Ergebnis steht in den Import-Logs. Aktiviere die Matching Rule vor der Duplicate Rule.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000391118&language=en_US&type=1",
       "furtherUrls": [
@@ -172,10 +175,11 @@
         "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.dashboards_components.htm",
-        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.duplicate_rules_overview.htm&type=5"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.duplicate_rules_overview.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=005101842&language=en_US&type=1"
       ],
       "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     }
   },
   {

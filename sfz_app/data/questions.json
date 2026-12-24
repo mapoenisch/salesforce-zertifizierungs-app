@@ -13926,14 +13926,15 @@
       "'without losing the old information' verlangt eine Sicherung vor der Änderung.",
       "'Which two' markiert eine Multiple-Select-Frage."
     ],
-    "germanExplanation": "Beim Ändern eines Feldtyps können Daten verloren gehen, unter anderem beim Wechsel von Text zu Picklist. Der Export sichert die Werte außerhalb von Salesforce; in die neue Picklist gelangen sie erst, wenn man sie den Picklist-Werten zuordnet und zurückimportiert, denn jeder Wert muss genau passen. Außerdem lässt sich der Datentyp nicht ändern, wenn das Feld an anderer Stelle referenziert wird, zum Beispiel in einem Flow. Beides muss erledigt werden: Eine Sicherung allein macht die Änderung nicht möglich, und das Entfernen der Referenz allein rettet keine Daten.",
+    "germanExplanation": "Beim Ändern eines Feldtyps können Daten verloren gehen, unter anderem beim Wechsel von Text zu Picklist. Der Export sichert die Werte außerhalb von Salesforce; in die neue Picklist gelangen sie erst durch einen Rückimport. Zur Datenbereinigung ordnet man die alten Werte vorher den Picklist-Werten zu, denn bei einer nicht eingeschränkten Picklist nimmt Data Loader auch Werte an, die dort nicht definiert sind. Außerdem lässt sich der Datentyp nicht ändern, wenn das Feld an anderer Stelle referenziert wird, zum Beispiel in einem Flow. Beides muss erledigt werden: Eine Sicherung allein macht die Änderung nicht möglich, und das Entfernen der Referenz allein rettet keine Daten.",
     "source": "Eigene Formulierung; Salesforce Help: Considerations for Converting the Field Type of a Custom Field",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.notes_on_changing_custom_field_types.htm",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000313396"
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000313396",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000381951"
       ]
     },
     "topicKey": "custom-field-types"
@@ -15166,45 +15167,46 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "In Lightning Experience, a manager opens a tabular report of opportunities and wants amounts below a target to stand out in red, but that colouring cannot be applied yet. Which two changes are needed? (Choose two.)",
-    "questionTextDe": "In Lightning Experience öffnet eine Führungskraft einen Tabular Report über Opportunities und möchte, dass Beträge unter einem Zielwert rot hervorgehoben werden, doch diese Einfärbung lässt sich noch nicht anwenden. Welche zwei Änderungen sind nötig? (Wähle zwei.)",
+    "questionText": "In Lightning Experience, a service manager has a tabular report of cases with the custom Number field Handling Minutes. The report is not grouped, and none of its columns is summed or averaged. The manager wants red colouring to show which case priorities take more than 30 minutes per case. Which two changes are needed? (Choose two.)",
+    "questionTextDe": "In Lightning Experience hat eine Service-Führungskraft einen Tabular Report über Cases mit dem Custom-Zahlenfeld Handling Minutes. Der Bericht ist nicht gruppiert, und keine seiner Spalten wird summiert oder gemittelt. Die Führungskraft möchte durch rote Einfärbung sehen, welche Case-Prioritäten mehr als 30 Minuten je Case brauchen. Welche zwei Änderungen sind nötig? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Group the report rows, for example by opportunity owner.",
+        "text": "Group the report rows by the Priority field of the case.",
         "correct": true,
-        "explanation": "Conditional Formatting setzt eine Summary- oder Matrix-Ansicht voraus, also mindestens eine Gruppierung."
+        "explanation": "Conditional Formatting setzt eine Summary- oder Matrix-Ansicht voraus. Die Gruppierung nach Priority bildet die Gruppen, deren Werte eingefärbt werden."
       },
       {
         "id": "b",
-        "text": "Add a bucket column that sorts the opportunity amounts into ranges.",
+        "text": "Add a bucket column that sorts the Handling Minutes into ranges.",
         "correct": false,
         "explanation": "Eine Bucket-Spalte bildet Kategorien, ist aber keine Voraussetzung für die Einfärbung."
       },
       {
         "id": "c",
-        "text": "Summarize a number column, for example as the sum of Amount.",
+        "text": "Summarize the Handling Minutes column, for example as an average.",
         "correct": true,
-        "explanation": "Die Regeln beziehen sich auf ein Summary Field oder eine Custom Summary Formula."
+        "explanation": "Die Regeln beziehen sich auf ein Summary Field oder eine Custom Summary Formula. Der Durchschnitt liefert je Gruppe den Wert zum Einfärben."
       },
       {
         "id": "d",
-        "text": "Add filter logic that compares the Amount field with the target value.",
+        "text": "Add filter logic that compares Handling Minutes with the limit of 30.",
         "correct": false,
-        "explanation": "Filter Logic grenzt Datensätze ein. Sie färbt nichts ein und ersetzt keine Summierung."
+        "explanation": "Filter Logic grenzt Datensätze ein. Sie färbt nichts ein und fasst keine Spalte zusammen."
       }
     ],
     "signalWordAnalysis": [
-      "'tabular report' zeigt: Es fehlt die Gruppierung, die Conditional Formatting verlangt.",
+      "'not grouped' und 'none of its columns is summed or averaged' zeigen: Beide Voraussetzungen für Conditional Formatting fehlen.",
+      "'which case priorities' verlangt einen Wert je Gruppe, nicht je einzelnem Case.",
       "'Which two' markiert eine Multiple-Select-Frage."
     ],
-    "germanExplanation": "Conditional Formatting setzt in Lightning Experience einen Summary oder Matrix Report voraus, der mindestens ein Summary Field oder eine Custom Summary Formula enthält. Man braucht also beides: Gruppieren und eine Zahlenspalte zusammenfassen.",
+    "germanExplanation": "Conditional Formatting setzt in Lightning Experience einen Summary oder Matrix Report voraus, der mindestens ein Summary Field oder eine Custom Summary Formula enthält. Man braucht also beides: nach Priority gruppieren und die Spalte Handling Minutes zusammenfassen.",
     "source": "Eigene Formulierung; Salesforce Help: Highlight Data Ranges with Conditional Formatting",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.reports_builder_highlighting.htm",
       "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions, Enhanced Folder Sharing",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "conditional-highlighting"
   },
@@ -15216,8 +15218,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A Lightning Experience dashboard has a Region filter, but one widget, which shows the chart of a joined report, does not react to it. A summary report on the same data could show the same figures. What should the administrator do?",
-    "questionTextDe": "Ein Dashboard in Lightning Experience hat einen Filter für Region, und ein Widget zeigt das Diagramm eines Joined Report, das nicht darauf reagiert. Ein Summary Report über dieselben Daten könnte dieselben Zahlen zeigen. Was sollte der Administrator tun?",
+    "questionText": "A Lightning Experience dashboard has a Region filter, but one widget, which shows the chart of a joined report, does not react to it. A summary report on the same data includes the Region field and could show the same figures. What should the administrator do?",
+    "questionTextDe": "Ein Dashboard in Lightning Experience hat einen Filter für Region, und ein Widget zeigt das Diagramm eines Joined Report, das nicht darauf reagiert. Ein Summary Report über dieselben Daten enthält das Feld Region und könnte dieselben Zahlen zeigen. Was sollte der Administrator tun?",
     "type": "single-choice",
     "options": [
       {
@@ -15230,7 +15232,7 @@
         "id": "b",
         "text": "Replace that widget with a widget built on the summary report.",
         "correct": true,
-        "explanation": "Filtern wird für Widgets mit Joined-Report-Diagrammen nicht unterstützt. Ein Widget auf einem Summary Report kann auf den Filter reagieren."
+        "explanation": "Filtern wird für Widgets mit Joined-Report-Diagrammen nicht unterstützt. Ein Widget auf einem Summary Report, der das Feld Region enthält, kann auf den Filter reagieren."
       },
       {
         "id": "c",
@@ -15247,14 +15249,18 @@
     ],
     "signalWordAnalysis": [
       "'chart of a joined report' ist der Grund, warum der Filter nicht wirkt.",
+      "'includes the Region field' stellt sicher, dass der Filter beim neuen Widget ein passendes Feld findet.",
       "'could show the same figures' erlaubt, das Widget auf einen anderen Bericht umzustellen."
     ],
-    "germanExplanation": "Man kann das Diagramm eines Joined Report als Dashboard-Widget nutzen, aber Dashboard-Filter werden für dieses Widget nicht unterstützt. Wenn ein Summary Report dieselben Zahlen liefert, baut man das Widget darauf auf.",
+    "germanExplanation": "Man kann das Diagramm eines Joined Report als Dashboard-Widget nutzen, aber Dashboard-Filter werden für dieses Widget nicht unterstützt. Wenn ein Summary Report dieselben Zahlen liefert, baut man das Widget darauf auf. Gleiche Zahlen allein reichen nicht: Der Bericht muss das Feld Region oder ein gleichwertiges Filterfeld enthalten.",
     "source": "Eigene Formulierung; Salesforce Help: Build a Lightning Experience Dashboard",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.dashboards_create_lex.htm",
       "edition": "Lightning Experience, Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.dashboard_filters_equivalent_fields.htm&language=en_US&type=5"
+      ]
     },
     "topicKey": "dashboard-filters"
   },
@@ -15420,15 +15426,15 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator has to insert 3,000 contacts with Data Loader and link each one to its existing account. The file only contains the account names, and the accounts have no external ID field. What should the administrator do before the insert?",
-    "questionTextDe": "Ein Administrator soll mit Data Loader 3.000 Contacts anlegen und jeden mit seinem vorhandenen Account verknüpfen. Die Datei enthält nur die Account-Namen, und die Accounts haben kein External-ID-Feld. Was sollte der Administrator vor dem Einfügen tun?",
+    "questionText": "An administrator has to insert 3,000 contacts with Data Loader and link each one to its existing account. For this link, the file contains only the account name; each account name occurs only once in the org, and the accounts have no external ID field. What should the administrator do before the insert?",
+    "questionTextDe": "Ein Administrator soll mit Data Loader 3.000 Contacts anlegen und jeden mit seinem vorhandenen Account verknüpfen. Für diese Verknüpfung enthält die Datei nur den Account-Namen. Jeder Account-Name kommt in der Org nur einmal vor, und die Accounts haben kein External-ID-Feld. Was sollte der Administrator vor dem Einfügen tun?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Export the accounts with their IDs and add the matching ID to every row of the file.",
         "correct": true,
-        "explanation": "Data Loader verknüpft über die Record ID oder eine External ID. Die IDs holt man per Export und fügt sie in die Datei ein."
+        "explanation": "Data Loader verknüpft über die Record ID oder eine External ID. Die IDs holt man per Export und ordnet sie über den eindeutigen Account-Namen den Zeilen der Datei zu."
       },
       {
         "id": "b",
@@ -15450,17 +15456,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'only contains the account names' heißt: Die für die Verknüpfung nötige ID fehlt.",
+      "'contains only the account name' heißt: Die für die Verknüpfung nötige ID fehlt.",
+      "'occurs only once' bedeutet: Über den Namen lässt sich jeder Zeile genau eine ID zuordnen.",
       "'no external ID field' schließt den Abgleich über eine External ID aus."
     ],
-    "germanExplanation": "Um Datensätze beim Laden mit vorhandenen zu verknüpfen, braucht man ihre Record ID oder ein External-ID-Feld. Da kein External ID vorhanden ist, exportiert man die Accounts mit ihren IDs und ergänzt die passende ID in der Datei.",
+    "germanExplanation": "Um Datensätze beim Laden mit vorhandenen zu verknüpfen, braucht man ihre Record ID oder ein External-ID-Feld. Da kein External-ID-Feld vorhanden ist, exportiert man die Accounts mit ihren IDs und ergänzt die passende ID in der Datei. Das geht hier über den Namen, weil jeder Account-Name nur einmal vorkommt; bei gleichnamigen Accounts gäbe es mehrere IDs zur Auswahl.",
     "source": "Eigene Formulierung; Salesforce Help: Import Related Records with an External ID in Salesforce Data Loader",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000383207",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000313396"
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000313396",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000387582"
       ]
     },
     "topicKey": "data-load-relationships"
@@ -15523,8 +15531,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Two sales teams have edit access to the folder of a shared report with a UK and a US revenue column, and field-level security hides each column from the other team. After a UK rep saved the report, the US column was gone for everyone. Both teams must keep using this one report. What should the administrator do?",
-    "questionTextDe": "Zwei Vertriebsteams dürfen den Ordner eines gemeinsamen Berichts mit einer UK- und einer US-Umsatzspalte bearbeiten, und Field-Level Security blendet jeweils die Spalte des anderen Teams aus. Nachdem ein UK-Mitarbeiter den Bericht gespeichert hatte, fehlte die US-Spalte bei allen. Beide Teams müssen weiter diesen einen Bericht nutzen. Was sollte der Administrator tun?",
+    "questionText": "Two sales teams have edit access to the folder of a shared report with a UK and a US revenue column, and field-level security hides each column from the other team. After a UK rep saved the report, the US column was gone for everyone; it has since been added back. Both teams must keep using this one report. What should the administrator do to prevent such a loss from happening again?",
+    "questionTextDe": "Zwei Vertriebsteams dürfen den Ordner eines gemeinsamen Berichts mit einer UK- und einer US-Umsatzspalte bearbeiten, und Field-Level Security blendet jeweils die Spalte des anderen Teams aus. Nachdem ein UK-Mitarbeiter den Bericht gespeichert hatte, fehlte die US-Spalte bei allen. Sie wurde inzwischen wieder hinzugefügt. Beide Teams müssen weiter diesen einen Bericht nutzen. Was sollte der Administrator tun, damit ein solcher Verlust nicht erneut passiert?",
     "type": "single-choice",
     "options": [
       {
@@ -15554,14 +15562,15 @@
     ],
     "signalWordAnalysis": [
       "'was gone for everyone' zeigt: Die Definition des Berichts wurde verändert, nicht nur die Anzeige.",
+      "'prevent such a loss from happening again' fragt nach Vorbeugung, nicht nach dem Wiederherstellen der Spalte.",
       "'must keep using this one report' schließt getrennte Berichte je Team aus."
     ],
-    "germanExplanation": "Der Report Builder lädt nur Felder, auf die der angemeldete Benutzer Zugriff hat. Speichert ein Editor ohne Zugriff, werden diese Felder aus dem Bericht entfernt. Deshalb sollten nur Benutzer mit Zugriff auf alle Felder den gemeinsamen Bericht bearbeiten dürfen.",
+    "germanExplanation": "Der Report Builder lädt nur Felder, auf die der angemeldete Benutzer Zugriff hat. Speichert ein Editor ohne Zugriff, werden diese Felder aus dem Bericht entfernt. Deshalb sollten nur Benutzer mit Zugriff auf alle Felder den gemeinsamen Bericht bearbeiten dürfen. Diese Einstellung beugt nur weiteren Verlusten vor und holt nichts zurück: Eine entfernte Spalte muss jemand mit Zugriff auf beide Felder wieder hinzufügen.",
     "source": "Eigene Formulierung; Salesforce Help: Fields Hidden by Field-Level Security Are Removed When an Editor Saves the Report",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000989537",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "report-and-dashboard-folders"
   },
