@@ -130,7 +130,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Organization-Wide Defaults for Account and Opportunity are Private, with no broader Role Hierarchy grants. A six-week external consultant needs Read/Write access only to Accounts and Opportunities where each record's own Business Unit field matches Team North, because an Account and its Opportunities can belong to different units. At contract end, access must be cleanly revocable without deleting records.",
+    "scenario": "Account and Opportunity Organization-Wide Defaults are Private, with no Role Hierarchy grants. A six-week consultant needs Read/Write access only to Accounts and Opportunities where each record's own Business Unit field is Team North. Read-only access to an Opportunity's parent Account is acceptable, even when that Account belongs to another unit. When the contract ends, access must be cleanly revocable without deleting records.",
     "questions": [
       {
         "id": "read-adm-003-q1",
@@ -141,7 +141,7 @@
             "id": "b",
             "text": "A System Administrator profile for the consultant, because it ensures full object access throughout the six-week project and can simply be unassigned again afterwards.",
             "correct": false,
-            "explanation": "Verstößt klar gegen 'only for one specific business unit' und gewährt weit über das Ziel hinaus vollen Zugriff."
+            "explanation": "Verstößt klar gegen die Begrenzung auf ‚Team North‘ und gewährt dem Berater weit über das Ziel hinaus volle Administratorrechte."
           },
           {
             "id": "c",
@@ -153,13 +153,13 @@
             "id": "a",
             "text": "A minimal profile, a scoped permission set, a public group with one Read/Write criteria-based sharing rule on Account and one on Opportunity, and user deactivation at contract end.",
             "correct": true,
-            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte. Weil der Geschäftsbereich auf Account und Opportunity unabhängig gepflegt wird, setzt die Account-Sharing-Rule den Zugriff auf zugehörige Opportunities auf ‚Private‘, und eine eigene kriterienbasierte Read/Write-Sharing-Rule auf Opportunity gibt nur passende Opportunities an die Public Group frei. Am Vertragsende beendet die Deaktivierung den Zugang."
+            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte. Weil ‚Business Unit‘ auf Account und Opportunity getrennt gilt, lässt die kriterienbasierte Account-Sharing-Rule den Zugriff auf zugehörige Opportunities auf ‚Private‘, und eine zweite Read/Write-Sharing-Rule auf Opportunity gibt passende Opportunities an die Public Group frei. Wer eine Opportunity sieht, erhält durch Parent Implicit Sharing automatisch Read-Only-Zugriff auf ihren Account – laut Vorgabe akzeptabel. Die Deaktivierung beendet den Zugang am Vertragsende ohne Datenverlust."
           },
           {
             "id": "d",
             "text": "Assigning the consultant directly to the CEO's role in the role hierarchy so they automatically inherit Read/Write access to all business unit records.",
             "correct": false,
-            "explanation": "Würde über die Role Hierarchy Zugriff auf weit mehr Daten geben als gefordert ('only for one specific business unit')."
+            "explanation": "Würde über die Role Hierarchy Zugriff auf weit mehr Daten geben als gefordert (nur Datensätze mit Business Unit ‚Team North‘)."
           }
         ],
         "difficulty": "medium",
@@ -167,13 +167,14 @@
       }
     ],
     "signalWordAnalysis": [
-      "'Organization-Wide Defaults for Account and Opportunity are Private', 'each record's own Business Unit field matches Team North' und 'an Account and its Opportunities can belong to different units' verlangen zwei getrennte kriterienbasierte Read/Write-Sharing-Rules (mit Opportunity-Zugriff in der Account-Regel auf Private).",
+      "'Account and Opportunity Organization-Wide Defaults are Private' und 'each record's own Business Unit field is Team North' verlangen zwei getrennte kriterienbasierte Read/Write-Sharing-Rules (mit Opportunity-Zugriff in der Account-Regel auf Private).",
+      "'Read-only access to an Opportunity's parent Account is acceptable' deckt den automatischen Read-Only-Zugriff auf den übergeordneten Account durch Parent Implicit Sharing ab.",
       "'cleanly revocable without deleting records' wird durch die Benutzerdeaktivierung am Vertragsende erfüllt."
     ],
-    "germanExplanation": "Eine Account-Sharing-Rule kann grundsätzlich auch Zugriff auf zugehörige Opportunities geben. Weil hier jedoch der Geschäftsbereich auf Account und Opportunity getrennt festgelegt wird, braucht es zwei getrennte Regeln: Die Account-Regel lässt den Zugriff auf zugehörige Opportunities auf ‚Private‘, und eine eigene Opportunity-Regel gibt nur die passenden Opportunities frei. Ergänzt durch minimales Profil, passendes Permission Set, Public Group und Benutzerdeaktivierung am Vertragsende erfüllt die Kombination alle Vorgaben.",
-    "source": "Eigene Formulierung; Salesforce Help: Create Criteria-Based Sharing Rules (sf.security_sharing_rules_criteria.htm)",
+    "germanExplanation": "Eine Account-Sharing-Rule kann grundsätzlich auch Zugriff auf zugehörige Opportunities geben; weil hier ‚Business Unit‘ pro Datensatz zählt, lässt die Account-Regel den Opportunity-Zugriff auf ‚Private‘, und eine eigene Opportunity-Regel gibt passende Opportunities frei. Durch Parent Implicit Sharing erhält man beim Zugriff auf eine Opportunity automatisch Read-Only-Zugriff auf den übergeordneten Account, was laut Fallbeschreibung zulässig ist. Ergänzt durch minimales Profil, Permission Set, Public Group und Benutzerdeaktivierung am Vertragsende erfüllt die Kombination alle Vorgaben.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Criteria-Based Sharing Rules (sf.security_sharing_rules_criteria.htm) & Implicit Sharing (sharing_across_objects.htm)",
     "topicKey": "sharing-and-offboarding",
-    "scenarioDe": "Die Organization-Wide Defaults für Account und Opportunity stehen auf ‚Private‘, ohne weitergehende Freigaben in der Role Hierarchy. Ein externer Berater soll sechs Wochen lang Lese- und Schreibzugriff nur auf Accounts und Opportunities erhalten, deren eigenes Feld ‚Business Unit‘ auf ‚Team North‘ steht, weil Account und zugehörige Opportunities verschiedenen Bereichen angehören können. Am Vertragsende muss sich der Zugriff sauber beenden lassen, ohne Datensätze zu löschen.",
+    "scenarioDe": "Die Organization-Wide Defaults für Account und Opportunity stehen auf ‚Private‘, ohne Freigaben in der Role Hierarchy. Ein Berater soll für sechs Wochen Lese- und Schreibzugriff nur auf Accounts und Opportunities erhalten, deren eigenes Feld ‚Business Unit‘ auf ‚Team North‘ steht. Ein reiner Lesezugriff auf den übergeordneten Account einer Opportunity ist in Ordnung, auch wenn dieser Account zu einem anderen Bereich gehört. Am Vertragsende muss sich der Zugriff sauber beenden lassen, ohne Datensätze zu löschen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.security_sharing_rules_criteria.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
@@ -181,7 +182,8 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rule_types.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=xcloud.perm_sets_overview.htm&language=en_US&type=5",
-        "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sharing_across_objects.htm&language=en_US&type=0"
       ]
     },
     "keyChangedIn": "2026-12-24.1"

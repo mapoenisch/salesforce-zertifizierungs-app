@@ -1046,14 +1046,15 @@
       "A rule evaluating unresolved case age to reassign overdue cases.",
       "A Case Status picklist configuration assigned to specific Case Record Types."
     ],
-    "germanExplanation": "Ein Pflichtschritt (z. B. Erstantwort oder Lösung) innerhalb eines Entitlement Process mit definierter Zielzeit, der durch die Zuordnung des Entitlements zum Case aktiv wird. Die Fristberechnung (z. B. in Business Hours) richtet sich nach den maßgeblichen Business Hours (Milestone vor Entitlement Process vor Case); optionale Warning- oder Violation Actions können vor oder bei Fristablauf Benachrichtigungen auslösen.",
+    "germanExplanation": "Ein Pflichtschritt (z. B. Erstantwort oder Lösung) innerhalb eines Entitlement Process mit definierter Zielzeit. Der Milestone startet nicht allein durch die Zuordnung des Entitlements zum Case, sondern erst, wenn der Datensatz seine Kriterien erfüllt und der eingestellte Startzeitpunkt erreicht ist (Milestone Criteria oder Start des Entitlement Process). Die Fristberechnung richtet sich nach den maßgeblichen Business Hours (Milestone vor Entitlement Process vor Case); optionale Warning- oder Violation Actions können vor oder bei Fristablauf Benachrichtigungen auslösen.",
     "source": "Trailhead: Set Up Milestones (entitlement-management-for-lightning-experience), geprüft am 2026-12-24",
     "topicKey": "case-team-and-entitlement-milestone",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
-        "https://help.salesforce.com/s/articleView?id=entitlements_business_hours.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=entitlements_business_hours.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_milestone_adding_sla.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
