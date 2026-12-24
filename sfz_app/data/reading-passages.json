@@ -1019,27 +1019,27 @@
         "options": [
           {
             "id": "b",
-            "text": "An Apex trigger checking the account type on case creation and changing owner in code.",
+            "text": "Place the VIP entry last in order, behind all existing distribution entries.",
             "correct": false,
-            "explanation": "Verstößt gegen 'must not require any code'."
+            "explanation": "Falsch, weil der erste Treffer gewinnt: Steht der VIP-Eintrag hinter den bestehenden Einträgen, werden VIP-Cases oft schon vorher abgefangen und falsch zugewiesen."
           },
           {
             "id": "c",
-            "text": "A validation rule on Case restricting which users may create cases for VIP accounts.",
+            "text": "Create a second active Case Assignment Rule with only the VIP entry first.",
             "correct": false,
-            "explanation": "Validation Rules verhindern fehlerhafte Eingaben, weisen aber keine Datensätze zu."
+            "explanation": "Pro Objekt kann immer nur eine einzige Case Assignment Rule gleichzeitig aktiv sein; eine zweite Regel lässt sich nicht parallel aktivieren."
           },
           {
             "id": "d",
-            "text": "A Public Group containing all VIP customers added to the Case Assignment Rule page.",
+            "text": "Add the VIP criteria only inside the final catch-all entry with lowest order.",
             "correct": false,
-            "explanation": "Public Groups bündeln Nutzer für Sharing, lösen aber keine Case-Zuweisung nach Kriterien aus."
+            "explanation": "Steht das VIP-Kriterium erst im letzten Eintrag mit niedrigster Priorität, greifen die darüberliegenden Standard-Einträge zuerst und übergehen die VIP-Zuordnung."
           },
           {
             "id": "a",
-            "text": "Place the VIP account rule entry ahead of the existing default entries in the active rule.",
+            "text": "Place the VIP entry first in order, ahead of the existing distribution entries.",
             "correct": true,
-            "explanation": "Assignment Rules werden der Reihe nach von oben nach unten geprüft; ein VIP-Eintrag vor den bestehenden Einträgen fängt VIP-Fälle gezielt ab, ohne die restliche Reihenfolge zu verändern."
+            "explanation": "Assignment Rules prüfen alle Einträge von oben nach unten und stoppen beim ersten Treffer; ein VIP-Eintrag an erster Stelle fängt VIP-Cases ab, bevor die übrigen Einträge greifen."
           }
         ],
         "difficulty": "medium",
@@ -1047,8 +1047,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'must not require any code' schließt die Apex-Option aus.",
-      "'while all other cases continue to follow the existing distribution entries' verlangt, die Reihenfolge der Einträge in der aktiven Regel zu beachten."
+      "'dedicated senior support queue' und 'while all other cases continue to follow the existing distribution entries' verlangen, VIP-Cases gezielt vor den übrigen Einträgen abzufangen.",
+      "'order the VIP entry inside the active Case Assignment Rule' weist auf die Reihenfolge der Auswertung von oben nach unten hin."
     ],
     "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Der VIP-Eintrag muss in der Reihenfolge vor den bestehenden Einträgen stehen, damit VIP-Fälle zuerst abgefangen werden und alle übrigen Fälle den nachgelagerten Einträgen folgen.",
     "source": "Eigene Formulierung; Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
@@ -1143,9 +1143,9 @@
           },
           {
             "id": "a",
-            "text": "Customizable Campaign Influence, displaying each campaign's attributed share.",
+            "text": "Customizable Campaign Influence with an active multi-touch attribution model.",
             "correct": true,
-            "explanation": "Customizable Campaign Influence weist nach, wie viel Anteil einzelne Kampagnen an einer Opportunity haben, sobald ein passendes Attributionsmodell befüllt ist."
+            "explanation": "Customizable Campaign Influence berechnet und zeigt mit einem passenden, befüllten Attributionsmodell die jeweilige Kampagnenbeteiligung an einer Opportunity."
           },
           {
             "id": "c",
@@ -2709,7 +2709,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers has a premium support contract with certain customers, promising a first response within two hours and full resolution within one business day. The company wants Salesforce to track whether each case meets these promised timeframes and automatically warn agents via a configured warning action when a deadline is approaching.",
+    "scenario": "Universal Containers has a premium support contract with certain customers, promising a first response within two hours and full resolution within one business day. The company wants Salesforce to track whether each case meets these promised timeframes and automatically warn agents when a deadline is approaching.",
     "questions": [
       {
         "id": "read-adm-036-q1",
@@ -2747,11 +2747,11 @@
     ],
     "signalWordAnalysis": [
       "'promising a first response within two hours and full resolution within one business day' beschreibt konkrete SLA-Fristen, die über Milestones abgebildet werden.",
-      "'automatically warn agents via a configured warning action' verweist auf Warning Actions an den Milestones innerhalb eines Entitlement Process."
+      "'automatically warn agents when a deadline is approaching' verweist auf konfigurierte Warning Actions an den Milestones innerhalb eines Entitlement Process."
     ],
     "germanExplanation": "Entitlement Processes mit Milestones überwachen zugesagte Service-Fristen; eine Warnung vor Ablauf wird bei Bedarf über eine konfigurierte Warning Action am Milestone ausgelöst.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten über eine konfigurierte Warning Action automatisch warnt, wenn eine Frist näher rückt.",
+    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten automatisch warnt, wenn eine Frist näher rückt.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
       "furtherUrls": [
