@@ -51,8 +51,8 @@
     "topicKey": "organization-wide-defaults",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, All Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2022,8 +2022,8 @@
     "topicKey": "field-level-security",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Security & Sharing",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-24"
     }
   },
   {

@@ -1416,8 +1416,8 @@
     "topicKey": "report-formats",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2233,8 +2233,8 @@
     "scenarioDe": "Universal Containers führt interne Schulungen durch. Jeder Kurs kann viele Teilnehmende haben, und jede teilnehmende Person kann im Laufe der Zeit viele verschiedene Kurse besuchen. Das Unternehmen möchte diese Beziehung nachverfolgen und außerdem ein Abschlussdatum sowie eine Punktzahl spezifisch für jede einzelne Kurs-Teilnehmenden-Kombination festhalten.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
-      "edition": "Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2409,8 +2409,8 @@
     "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers beklagen, dass der Highlights-Bereich oben auf der Opportunity-Datensatzseite veraltete, nicht mehr nützliche Felder zeigt, und möchten dort stattdessen Amount, Stage und Close Date sehen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
-      "edition": "all editions except Database.com",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3469,8 +3469,8 @@
     "topicKey": "report-cross-filters",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_cross_filters.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {

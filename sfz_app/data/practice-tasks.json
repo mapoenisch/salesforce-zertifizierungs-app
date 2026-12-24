@@ -40,8 +40,8 @@
     "hint": "Die Einstellung Based on last modification time wird bei jeder beliebigen Feldänderung am Case zurückgesetzt, nicht nur bei Statuswechseln. Wenn du gezielt Zeit ohne Statusänderung messen willst, musst du den Statuswechsel-Zeitpunkt über ein separates Feld und einen Flow oder eine Workflow-Regel festhalten.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_rule_entry.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -298,8 +298,8 @@
     "hint": "Berichte gehören in Report Folders, Dashboards in Dashboard Folders. Achte beim Stage-Filter auf den exakten Org-Picklistwert (standardmäßig Negotiation/Review statt nur Negotiation) und stelle am Datumsfeld Close Date explizit Calendar Month ein.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report"
       ]
