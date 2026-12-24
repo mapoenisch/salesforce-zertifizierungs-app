@@ -2161,7 +2161,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3104,7 +3104,7 @@
       },
       {
         "id": "a",
-        "text": "Business Hours applied on the escalation rule entry (case or chosen hours) and entitlement hierarchy.",
+        "text": "Business Hours, with the escalation rule entry set to use them instead of ignoring them.",
         "correct": true,
         "explanation": "Business Hours auf Case oder Entitlement allein greifen bei der Eskalation nicht: Der Escalation Rule Entry darf nicht auf ‚Ignore business hours‘ stehen, sondern muss ‚Use business hours specified on the case‘ oder ‚Set business hours‘ nutzen; bei Entitlements gilt die Hierarchie Milestone > Entitlement Process > Case."
       }
@@ -3147,7 +3147,7 @@
         "id": "b",
         "text": "A custom formula field converting every Opportunity amount with a hard-coded exchange rate.",
         "correct": false,
-        "explanation": "Manuelle Formeln sind fehleranfällig, veralten bei Kursänderungen und ersetzen keine natives Währungsmanagement."
+        "explanation": "Manuelle Formeln sind fehleranfällig, veralten bei Kursänderungen und ersetzen kein natives Währungsmanagement."
       },
       {
         "id": "c",
@@ -4734,7 +4734,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "case-escalation-rules"
   },
@@ -5616,9 +5616,9 @@
     "options": [
       {
         "id": "b",
-        "text": "A manual Data Loader extract triggered whenever remembered.",
+        "text": "A one-time Data Loader extract started manually by an admin.",
         "correct": false,
-        "explanation": "Ein manueller Data-Loader-Abzug erfüllt nicht die Anforderung eines regelmäßig geplanten, wiederkehrenden Exports."
+        "explanation": "Ein einmaliger, manuell gestarteter Data-Loader-Export erfüllt nicht die Anforderung eines regelmäßig geplanten, wiederkehrenden Exports."
       },
       {
         "id": "c",
@@ -6928,9 +6928,9 @@
     "options": [
       {
         "id": "b",
-        "text": "A single Action defined without any surrounding topic or subagent container",
+        "text": "An individual Agent Action selected from the Asset Library for a single task",
         "correct": false,
-        "explanation": "Eine einzelne Action ist eine konkrete Fähigkeit, kein übergeordnetes Gruppierungskonzept für mehrere zusammengehörige Fähigkeiten."
+        "explanation": "Eine einzelne Agent Action aus der Asset Library ist eine konkrete Einzelaufgabe, kein übergeordnetes Gruppierungskonzept für mehrere zusammengehörige Fähigkeiten."
       },
       {
         "id": "c",
@@ -10513,8 +10513,8 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.security_health_check.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions (Health Check), Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions (Setup Audit Trail)",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -10763,7 +10763,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {

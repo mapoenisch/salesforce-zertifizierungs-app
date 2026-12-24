@@ -458,8 +458,8 @@
     "topicKey": "case-team",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_predefine_team.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5"
       ]

@@ -56,8 +56,8 @@
       "furtherUrls": [
         "https://trailhead.salesforce.com/content/learn/modules/service_lex/service_lex_case_manage"
       ],
-      "edition": "Lightning Experience & Salesforce Classic, Agentforce Service (formerly Service Cloud)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -355,8 +355,8 @@
     "scenarioDe": "Universal Containers verkauft sowohl physische Produkte als auch Abonnementdienste über dasselbe Opportunity-Objekt. Verkaufsphasen, Pflichtfelder und Page Layout sollen sich je nach Deal-Typ unterscheiden, doch beide Typen müssen weiterhin in denselben Opportunity-Berichten und Pipeline-Dashboards erscheinen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
-      "edition": "Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1035,9 +1035,9 @@
           },
           {
             "id": "d",
-            "text": "Add the VIP criteria only inside the final catch-all entry with lowest order.",
+            "text": "Add the VIP criteria only inside the final catch-all entry at the end of the entry list.",
             "correct": false,
-            "explanation": "Steht das VIP-Kriterium erst im letzten Eintrag mit niedrigster Priorität, greifen die darüberliegenden Standard-Einträge zuerst und übergehen die VIP-Zuordnung."
+            "explanation": "Steht das VIP-Kriterium erst im letzten Eintrag am Ende der Eintragsliste, greifen die darüberliegenden Standard-Einträge zuerst und übergehen die VIP-Zuordnung."
           },
           {
             "id": "a",
@@ -1093,15 +1093,15 @@
           },
           {
             "id": "c",
-            "text": "A custom long text field added to the Opportunity page layout view",
+            "text": "Email to Salesforce using a BCC address on outgoing Outlook emails",
             "correct": false,
-            "explanation": "Ein zusätzliches Textfeld am Layout erfordert weiterhin manuelles Kopieren zwischen Outlook und Salesforce."
+            "explanation": "Email to Salesforce erfasst über die persönliche BCC-Adresse nur E-Mails aus externen E-Mail-Programmen wie Outlook, aber keine Kalendertermine und bietet kein Seitenpanel zur Datensatzansicht im Postfach."
           },
           {
             "id": "d",
-            "text": "Additional Permission Sets assigned to all sales team profiles",
+            "text": "Email Relay routing Salesforce emails through a company SMTP server",
             "correct": false,
-            "explanation": "Permission Sets steuern Zugriffsrechte, verbinden aber kein E-Mail-Postfach direkt mit Salesforce."
+            "explanation": "Email Relay leitet von Salesforce erzeugte E-Mails über den SMTP-Server des Unternehmens weiter, bietet aber weder ein Seitenpanel im Postfach noch das Protokollieren von E-Mails oder Terminen an Opportunities."
           }
         ],
         "difficulty": "easy",
@@ -1111,12 +1111,16 @@
     "signalWordAnalysis": [
       "'switching between Microsoft Outlook and Salesforce' sowie 'log emails and calendar events' und 'directly from their inbox' verweisen auf die Salesforce Outlook Integration."
     ],
-    "germanExplanation": "Die Salesforce Outlook Integration verbindet Microsoft Outlook direkt mit Salesforce, sodass Vertriebsmitarbeiter E-Mails und Termine ohne Systemwechsel aus dem Seitenpanel an passenden Datensätzen protokollieren können (das Protokollieren von Telefonanrufen ist kein Standardbestandteil der Seitenleiste und würde ggf. eine zusätzliche Log-a-Call-Aktion erfordern).",
-    "source": "Salesforce Help: Outlook and Gmail Integration Tour (sales.email_int_user_overview.htm) & Set Up the Integration with Outlook (sales.app_for_outlook_setup_parent.htm)",
+    "germanExplanation": "Die Salesforce Outlook Integration verbindet Microsoft Outlook direkt mit Salesforce, sodass Vertriebsmitarbeiter E-Mails und Termine ohne Systemwechsel aus dem Seitenpanel an passenden Datensätzen protokollieren können. Email to Salesforce erfasst per BCC-Adresse nur E-Mails ohne Seitenpanel und Termine, während Email Relay lediglich von Salesforce versendete E-Mails über den Unternehmens-SMTP-Server leitet.",
+    "source": "Salesforce Help: Outlook and Gmail Integration Tour (sales.email_int_user_overview.htm), Email to Salesforce (sales.email_my_email_2_sfdc_using.htm), Set Up Email Relay (sf.email_relay.htm)",
     "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers verbringen viel Zeit damit, zwischen Microsoft Outlook und Salesforce zu wechseln, um E-Mails und Kalendertermine an der richtigen Opportunity zu protokollieren. Das Management möchte, dass sie diese E-Mails und Termine direkt aus ihrem Postfach mit weniger manuellem Aufwand den passenden Datensätzen zuordnen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.email_int_user_overview.htm&language=en_US&type=5",
-      "furtherUrls": [],
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.email_my_email_2_sfdc_using.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.email_my_email_2_sfdc_considerations.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.email_relay.htm&language=en_US&type=5"
+      ],
       "edition": "Salesforce Classic and Lightning Experience; Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud), and Lightning Platform in Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
     },
@@ -1945,7 +1949,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "In an active Salesforce production org, sales reps sign in with their username and password from home or while traveling and must bypass unfamiliar-device verification prompts even on a new browser. At the same time, finance staff must be blocked completely from logging in outside the corporate office IPv4 subnet (fewer than 16,777,216 addresses).",
+    "scenario": "In an active Salesforce production org, sales reps sign in with their username and password from home or while traveling and must bypass unfamiliar-device verification prompts even on a new browser. At the same time, finance staff must be blocked completely from logging in outside the corporate office IPv4 subnet (a small office IP range).",
     "questions": [
       {
         "id": "read-adm-023-q1",
@@ -1988,7 +1992,7 @@
     "germanExplanation": "Bei UI-Logins in aktiven Produktions-Orgs überspringt eine starke Authentifizierungsmethode (MFA beim Login mit Benutzername und Passwort) die Geräteaktivierung immer, selbst auf einem neuen Browser. Da MFA aber keine IP-Sperre erzwingt und org-weite Trusted IP Ranges externe Anmeldungen nicht ablehnen, sind für die Finanzgruppe zusätzlich schmale Profile Login IP Ranges (höchstens 16.777.216 IPv4-Adressen) nötig.",
     "source": "Eigene Formulierung; Salesforce Help: Device Activation for Salesforce Orgs (xcloud.device_activation_orgs.htm)",
     "topicKey": "ip-ranges-and-mfa",
-    "scenarioDe": "In einer aktiven Salesforce-Produktions-Org melden sich Vertriebsmitarbeitende mit Benutzername und Passwort von zu Hause oder unterwegs an und sollen auch in einem neuen Browser keine zusätzliche Geräteaktivierung durchlaufen. Gleichzeitig müssen Finanzmitarbeitende außerhalb des Firmen-IPv4-Subnetzes (unter 16.777.216 Adressen) vollständig an der Anmeldung gehindert werden.",
+    "scenarioDe": "In einer aktiven Salesforce-Produktions-Org melden sich Vertriebsmitarbeitende mit Benutzername und Passwort von zu Hause oder unterwegs an und sollen auch in einem neuen Browser keine zusätzliche Geräteaktivierung durchlaufen. Gleichzeitig müssen Finanzmitarbeitende außerhalb des Firmen-IPv4-Subnetzes (ein kleiner Büro-IP-Bereich) vollständig an der Anmeldung gehindert werden.",
     "keyChangedIn": "2026-12-24.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.device_activation_orgs.htm&language=en_US&type=5",
@@ -3053,8 +3057,8 @@
         "https://help.salesforce.com/s/articleView?language=en_US&id=sales.aac_guidelines_sync.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=000380739&language=en_US&type=1"
       ],
-      "edition": "Lightning Experience, New Salesforce Orgs since Winter '21 (Einstein Activity Capture)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4084,7 +4088,7 @@
           },
           {
             "id": "d",
-            "text": "A new Agent Action invoking an unrestricted autolaunched Flow model.",
+            "text": "A new Agent Action invoking an unrestricted autolaunched Flow directly.",
             "correct": false,
             "explanation": "Fügt eine neue Fähigkeit ohne Zugriffsbeschränkung hinzu, statt Risiken technisch einzugrenzen."
           }
