@@ -4200,55 +4200,6 @@
     }
   },
   {
-    "id": "q-adm-062",
-    "certification": "administrator",
-    "examDomainId": "adm-object-manager",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "hard",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers runs a conference and needs to track that many Speakers can present at many Conference Sessions, with each Speaker-Session pairing recording a specific time slot and room. What is the most appropriate data model?",
-    "questionTextDe": "Universal Containers veranstaltet eine Konferenz und muss erfassen, dass viele Speaker bei vielen Konferenz-Sessions vortragen können, wobei jedes Speaker-Session-Paar einen bestimmten Zeitfenster-Slot und Raum erfasst. Was ist das passendste Datenmodell?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "b",
-        "text": "A single lookup field on the Speaker object pointing to Conference Session, which is overwritten with the newest session every time a speaker takes on a further talk.",
-        "correct": false,
-        "explanation": "Ein einzelnes Lookup-Feld erlaubt jedem Speaker nur eine Session, keine Many-to-Many-Beziehung."
-      },
-      {
-        "id": "a",
-        "text": "A junction object 'Session Assignment' with master-detail relationships to both Speaker and Conference Session.",
-        "correct": true,
-        "explanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen bildet Many-to-Many-Beziehungen ab und kann zusätzliche Felder wie Zeitslot und Raum tragen."
-      },
-      {
-        "id": "c",
-        "text": "A roll-up summary field on Conference Session.",
-        "correct": false,
-        "explanation": "Aggregiert nur Zahlen, bildet keine Beziehung mit Zusatzfeldern wie Zeitslot/Raum ab."
-      },
-      {
-        "id": "d",
-        "text": "A record type on Speaker distinguishing session types.",
-        "correct": false,
-        "explanation": "Record Types unterscheiden Prozesse, lösen aber keine Many-to-Many-Beziehung."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'many Speakers can present at many Conference Sessions' ist das direkte Signal für eine Many-to-Many-Beziehung über ein Junction Object."
-    ],
-    "germanExplanation": "Ein Junction Object mit zwei Master-Detail-Beziehungen ist die Standardlösung für Many-to-Many-Beziehungen, die zusätzliche eigene Attribute benötigen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "junction-object",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
-    }
-  },
-  {
     "id": "q-adm-063",
     "certification": "administrator",
     "examDomainId": "adm-object-manager",
@@ -11034,55 +10985,6 @@
     }
   },
   {
-    "id": "adm-new-036",
-    "certification": "administrator",
-    "examDomainId": "adm-object-manager",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator needs to create a custom field on the Contact object that displays the parent Account's `Industry` value in real time without duplicating data manually. Which field type should the administrator create on Contact?",
-    "questionTextDe": "Ein Administrator muss auf dem Contact-Objekt ein benutzerdefiniertes Feld erstellen, das den `Industry`-Wert des übergeordneten Accounts in Echtzeit anzeigt, ohne Daten manuell zu duplizieren. Welchen Feldtyp sollte der Administrator auf Contact erstellen?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "Cross-Object Formula field referencing `Account.Industry`",
-        "correct": true,
-        "explanation": "Die Formel liest den Wert am Account aus und bleibt immer aktuell."
-      },
-      {
-        "id": "b",
-        "text": "Dependent Picklist controlled by `Account.Industry`",
-        "correct": false,
-        "explanation": "Abhängige Auswahllisten funktionieren nur innerhalb eines Objekts."
-      },
-      {
-        "id": "c",
-        "text": "Roll-Up Summary field aggregating `Account.Industry`",
-        "correct": false,
-        "explanation": "Rollups fassen Werte von Detail-Datensätzen am Master zusammen, nicht umgekehrt."
-      },
-      {
-        "id": "d",
-        "text": "Master-Detail Lookup field on Contact",
-        "correct": false,
-        "explanation": "Eine Beziehung verknüpft Datensätze, zeigt aber allein keine Branche an."
-      }
-    ],
-    "signalWordAnalysis": [
-      "Signalbegriffe: \"on the Contact object\", \"displays the parent Account's `Industry` value in real time\"."
-    ],
-    "germanExplanation": "Cross-Object Formula Fields greifen über Lookup- oder Master-Detail-Beziehungen auf Felder des übergeordneten Objekts (hier `TEXT(Account.Industry)`) zu und zeigen sie schreibgeschützt an.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Build a Cross-Object Formula.",
-    "topicKey": "formula-fields",
-    "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/point_click_business_logic/formula_fields",
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
-    }
-  },
-  {
     "id": "adm-new-038",
     "certification": "administrator",
     "examDomainId": "adm-object-manager",
@@ -14052,6 +13954,531 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "email-templates"
+  },
+  {
+    "id": "q-adm-224",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers service agents use Lightning Experience on desktop, and the header of the Case record page shows the quick action Request Specialist on every Case. In future it should be offered only while Priority is High, and all other actions must stay available. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Die Service-Mitarbeitenden von Universal Containers nutzen Lightning Experience am Desktop, und der Kopfbereich der Case-Record-Page zeigt die Quick Action Request Specialist bei jedem Case. Künftig soll sie nur angeboten werden, solange Priority auf High steht, und alle anderen Actions müssen verfügbar bleiben. Welche zwei Schritte sollte der Administrator ausführen? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enable Dynamic Actions in the Highlights Panel of the Case page and migrate the current actions.",
+        "correct": true,
+        "explanation": "Dynamic Actions werden im Highlights Panel der Record Page eingeschaltet. Mit der Übernahme (Migration) der vorhandenen Actions bleiben die übrigen Buttons erhalten."
+      },
+      {
+        "id": "b",
+        "text": "Set a component visibility filter on the Highlights Panel that checks the Priority of the Case.",
+        "correct": false,
+        "explanation": "Ein Filter auf der Komponente blendet das ganze Highlights Panel samt allen Actions aus. Die übrigen Actions müssen aber sichtbar bleiben."
+      },
+      {
+        "id": "c",
+        "text": "Add a visibility filter on Priority to the Request Specialist action on that page.",
+        "correct": true,
+        "explanation": "Bei Dynamic Actions bekommt jede einzelne Action eigene Sichtbarkeitsfilter, hier auf das Feld Priority. So erscheint nur diese Action abhängig vom Wert."
+      },
+      {
+        "id": "d",
+        "text": "Create a second Case page layout without the action and assign it to the agents' profile.",
+        "correct": false,
+        "explanation": "Page Layouts werden nach Profile und Record Type zugewiesen, nicht nach dem Feldwert eines einzelnen Cases. Die Action würde dann nie angeboten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only while Priority is High' verlangt eine Bedingung auf der einzelnen Action, die sich mit dem Feldwert ändert.",
+      "'all other actions must stay available' schließt aus, das ganze Highlights Panel zu verstecken.",
+      "'Which two' markiert eine Multiple-Select-Frage."
+    ],
+    "germanExplanation": "Dynamic Actions werden in der Lightning App Builder auf der Record Page eingeschaltet, statt die Actions im Page Layout zu pflegen. Erst danach lässt sich jeder Action ein Sichtbarkeitsfilter auf ein Feld geben. Die vorhandenen Actions werden beim Upgrade übernommen, denn nach dem Upgrade zählen für diese Page nicht mehr die Actions aus dem Page Layout.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Dynamic Actions in Lightning App Builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_create_dynamic_action.htm",
+      "edition": "Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_page_components_visibility.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.permissions_record_type_access.htm"
+      ]
+    },
+    "topicKey": "lightning-app-builder"
+  },
+  {
+    "id": "q-adm-225",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Service managers at Universal Containers work on desktop in Lightning Experience and want the Account record page to list this account's open Cases and its closed Cases separately. Users must not be able to undo this split. What should the administrator add to the page?",
+    "questionTextDe": "Service-Verantwortliche bei Universal Containers arbeiten am Desktop in Lightning Experience und wollen, dass die Account-Record-Page die offenen und die geschlossenen Cases dieses Accounts getrennt auflistet. Benutzer dürfen diese Trennung nicht aufheben können. Was sollte der Administrator zur Page hinzufügen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two Related List – Single components for Cases, each with a visibility rule on case status.",
+        "correct": false,
+        "explanation": "Sichtbarkeitsregeln zeigen oder verstecken eine ganze Komponente. Sie filtern nicht, welche Cases in der Liste stehen."
+      },
+      {
+        "id": "b",
+        "text": "Two Dynamic Related List – Single components for Cases, each with its own record filter.",
+        "correct": true,
+        "explanation": "Dynamic Related Lists lassen sich auf der Page filtern, auch zweimal für dasselbe Objekt mit verschiedenen Filtern. Benutzer können diese Filter nicht entfernen."
+      },
+      {
+        "id": "c",
+        "text": "Two Related List Quick Links components for Cases, each with its own sort order.",
+        "correct": false,
+        "explanation": "Quick Links zeigen Links zu Related Lists, keine getrennt gefilterten Listen. Eine Sortierung trennt offene und geschlossene Cases nicht."
+      },
+      {
+        "id": "d",
+        "text": "Two List View components for Cases, one for open and one for closed records.",
+        "correct": false,
+        "explanation": "Eine List View Komponente zeigt die Cases einer List View, nicht automatisch nur die Cases des geöffneten Accounts."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'this account's open Cases and its closed Cases separately' verlangt zwei gefilterte Listen, die zum Datensatz gehören.",
+      "'must not be able to undo' heißt: Die Filter sind fest und vom Benutzer nicht entfernbar."
+    ],
+    "germanExplanation": "Mit Dynamic Related Lists werden Related Lists direkt in der Lightning App Builder hinzugefügt und gefiltert. Man kann zwei oder mehr Listen auf dasselbe Objekt mit unterschiedlichen Filtern setzen, und Benutzer können die Filter nicht entfernen. Sichtbarkeitsregeln ändern dagegen nur, ob eine Komponente angezeigt wird.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Dynamic Related Lists in Lightning App Builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_create_dynamic_related_list.htm",
+      "edition": "Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_page_components_visibility.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_page_components.htm"
+      ]
+    },
+    "topicKey": "related-lists"
+  },
+  {
+    "id": "q-adm-226",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Last month an administrator activated a custom Account record page as the org default. Today the administrator adds a new component to that page in the Lightning App Builder. What is enough for users to see the component?",
+    "questionTextDe": "Letzten Monat hat ein Administrator eine eigene Account-Record-Page als Org Default aktiviert. Heute fügt der Administrator dieser Page in der Lightning App Builder eine neue Komponente hinzu. Was reicht aus, damit die Benutzer die Komponente sehen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, because the builder sends each change to users while it is being made.",
+        "correct": false,
+        "explanation": "Änderungen kommen erst an, wenn die Page gespeichert wird. Ohne Speichern sehen die Benutzer den alten Stand."
+      },
+      {
+        "id": "b",
+        "text": "Adding the same component to the Account page layout and saving that layout.",
+        "correct": false,
+        "explanation": "Ein Page Layout steuert Felder und Related Lists, nicht die Komponenten einer Lightning Record Page."
+      },
+      {
+        "id": "c",
+        "text": "Cloning the page, while the activation of the original page stays as it is.",
+        "correct": false,
+        "explanation": "Ein Clone ist eine neue Page ohne eigene Aktivierung. Die Benutzer sehen weiter die ursprüngliche Page."
+      },
+      {
+        "id": "d",
+        "text": "Saving the page, because the earlier activation still applies to it.",
+        "correct": true,
+        "explanation": "Eine bereits aktivierte Page muss nach einer Änderung nicht erneut aktiviert werden. Mit Save gehen die Änderungen an die Benutzer."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'activated a custom Account record page as the org default' zeigt: Die Page ist bereits aktiv.",
+      "'What is enough' fragt nach dem kleinsten nötigen Schritt."
+    ],
+    "germanExplanation": "Nach der Aktivierung muss eine Lightning Page bei späteren Änderungen nicht erneut aktiviert werden. Ein Klick auf Save schickt die Änderungen an die Benutzer. Neu aktivieren muss man nur, wenn man die Zuordnung selbst ändern will.",
+    "source": "Eigene Formulierung; Salesforce Help: Activate Lightning Record or Home Pages",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_customize_lex_pages_activate.htm",
+      "edition": "Lightning App Builder: both Salesforce Classic and Lightning Experience; Lightning Home and utility bar pages: Lightning Experience; Lightning app and record pages: both the Salesforce mobile app and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "lightning-app-builder"
+  },
+  {
+    "id": "q-adm-227",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A custom Text field on Account holds values on thousands of records and is used in a record-triggered flow. The administrator must turn this field into a Picklist without losing the old information. Which two actions are required? (Choose two.)",
+    "questionTextDe": "Ein Custom-Text-Feld auf Account enthält Werte in Tausenden Datensätzen und wird in einem Record-Triggered Flow verwendet. Der Administrator muss daraus eine Picklist machen, ohne die alten Informationen zu verlieren. Welche zwei Schritte sind nötig? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mark the field as an External ID so that Salesforce keeps a copy of each value.",
+        "correct": false,
+        "explanation": "Eine External ID dient zum Abgleich mit externen Systemen. Sie sichert keine Werte, und als Picklist wäre das Feld keine External ID mehr."
+      },
+      {
+        "id": "b",
+        "text": "Export the current values first, because this type change can delete data.",
+        "correct": true,
+        "explanation": "Beim Wechsel von Text zu Picklist können Daten verloren gehen. Ein Export vorher bewahrt die alten Werte."
+      },
+      {
+        "id": "c",
+        "text": "Add the field to each Account page layout so that the values carry over.",
+        "correct": false,
+        "explanation": "Page Layouts bestimmen nur die Anzeige. Sie haben keinen Einfluss darauf, ob Werte beim Typwechsel erhalten bleiben."
+      },
+      {
+        "id": "d",
+        "text": "Remove the reference to the field from the flow before changing the type.",
+        "correct": true,
+        "explanation": "Den Datentyp eines Feldes kann man nicht ändern, solange es in Setup, etwa in einem Flow, referenziert wird."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'is used in a record-triggered flow' ist eine Einschränkung: Die Referenz verhindert den Typwechsel.",
+      "'without losing the old information' verlangt eine Sicherung vor der Änderung.",
+      "'Which two' markiert eine Multiple-Select-Frage."
+    ],
+    "germanExplanation": "Beim Ändern eines Feldtyps können Daten verloren gehen, unter anderem beim Wechsel von Text zu Picklist, deshalb sichert man die Werte vorher. Außerdem lässt sich der Datentyp nicht ändern, wenn das Feld an anderer Stelle referenziert wird, zum Beispiel in einem Flow. Beides muss erledigt werden: Eine Sicherung allein macht die Änderung nicht möglich, und das Entfernen der Referenz allein rettet keine Daten.",
+    "source": "Eigene Formulierung; Salesforce Help: Considerations for Converting the Field Type of a Custom Field",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.notes_on_changing_custom_field_types.htm",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "custom-field-types"
+  },
+  {
+    "id": "q-adm-228",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "The custom object Site Visit already holds thousands of records. Each Site Visit must now become a detail of a custom Building record in a master-detail relationship, and no existing record may be removed. How should the administrator proceed?",
+    "questionTextDe": "Das Custom Object Site Visit enthält bereits Tausende Datensätze. Jeder Site Visit soll nun Detail eines Building-Datensatzes (Custom Object) in einer Master-Detail Relationship werden, und kein vorhandener Datensatz darf entfernt werden. Wie sollte der Administrator vorgehen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the master-detail field right away and enter a default Building in its settings.",
+        "correct": false,
+        "explanation": "Enthält das Custom Object schon Daten, kann keine Master-Detail Relationship direkt angelegt werden. Ein automatisches Standard-Building für alte Datensätze sieht die Hilfe nicht vor."
+      },
+      {
+        "id": "b",
+        "text": "Set the sharing default of Site Visit to Controlled by Parent, then create the link.",
+        "correct": false,
+        "explanation": "Controlled by Parent ist die Folge einer Master-Detail Relationship, nicht ihre Vorbereitung. Ein Lookup lässt sich in diesem Zustand zudem nicht umwandeln."
+      },
+      {
+        "id": "c",
+        "text": "Add a lookup field first, fill it on every Site Visit, and then change its type.",
+        "correct": true,
+        "explanation": "Ein Lookup kann in Master-Detail umgewandelt werden, wenn in allen Datensätzen ein Wert steht. Die vorhandenen Datensätze bleiben erhalten."
+      },
+      {
+        "id": "d",
+        "text": "Add a lookup field and a roll-up summary field on Building to link the old records.",
+        "correct": false,
+        "explanation": "Roll-Up Summary Fields setzen eine Master-Detail Relationship voraus und verknüpfen keine Datensätze."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'already holds thousands of records' ist entscheidend: Die Beziehung kann nicht direkt angelegt werden.",
+      "'no existing record may be removed' schließt Löschen und neu Importieren aus."
+    ],
+    "germanExplanation": "Auf einem Custom Object mit Daten lässt sich keine Master-Detail Relationship anlegen. Man legt zuerst ein Lookup an, füllt es in allen Datensätzen und wandelt es dann in Master-Detail um. Dabei ändert sich die Freigabeeinstellung des Detail-Objekts auf Controlled by Parent.",
+    "source": "Eigene Formulierung; Salesforce Help: Considerations for Object Relationships",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.relationships_considerations.htm",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_about_roll_up_summary_fields.htm"
+      ]
+    },
+    "topicKey": "master-detail-relationship"
+  },
+  {
+    "id": "q-adm-229",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Last week an administrator deleted a custom field that did not accept empty or repeated values. Today the administrator restores it from the list of deleted fields, and the page layouts have not been changed in the meantime. What else must the administrator do so that the field again rejects such entries?",
+    "questionTextDe": "Letzte Woche hat ein Administrator ein Custom Field gelöscht, das keine leeren und keine doppelten Werte angenommen hat. Heute stellt der Administrator es aus der Liste der gelöschten Felder wieder her, und die Page Layouts wurden inzwischen nicht geändert. Was muss der Administrator noch tun, damit das Feld solche Eingaben wieder ablehnt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn on the Required and Unique settings for the field again.",
+        "correct": true,
+        "explanation": "Beim Löschen entfernt Salesforce die Einstellungen Required und Unique. Nach dem Wiederherstellen setzt man sie von Hand neu."
+      },
+      {
+        "id": "b",
+        "text": "Import the old values again from a backup file of the object.",
+        "correct": false,
+        "explanation": "Beim Wiederherstellen kommen auch die Daten des Feldes zurück. Ein Import ist nicht nötig."
+      },
+      {
+        "id": "c",
+        "text": "Create a second field with the same name and copy the data over.",
+        "correct": false,
+        "explanation": "Das wiederhergestellte Feld ist wieder vorhanden. Ein zweites Feld ist nicht nötig."
+      },
+      {
+        "id": "d",
+        "text": "Nothing, since every setting of the field returns with its data.",
+        "correct": false,
+        "explanation": "Einige Eigenschaften werden nicht automatisch wiederhergestellt, unter anderem Required und Unique."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'did not accept empty or repeated values' beschreibt die Einstellungen Required und Unique.",
+      "'the page layouts have not been changed' heißt: Das Feld steht noch im Layout.",
+      "'again rejects such entries' fragt nach den Einstellungen, die nicht automatisch zurückkommen."
+    ],
+    "germanExplanation": "Ein gelöschtes Custom Field kann mit seinen Daten wiederhergestellt werden, solange es nicht endgültig gelöscht wurde. Die Einstellungen Required und Unique entfernt Salesforce beim Löschen automatisch, sie müssen neu gesetzt werden. Ungeänderte Page Layouts behalten das Feld.",
+    "source": "Eigene Formulierung; Salesforce Help: Manually Restore Attributes of Deleted Fields",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_manually_restore_attributes.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_managing_deleted_fields.htm"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "deleting-custom-fields"
+  },
+  {
+    "id": "q-adm-230",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Three custom objects each need a custom picklist field called Region with exactly the same choices. The administrator wants to change the choices in one place only, and users must not add other entries. What should the administrator create?",
+    "questionTextDe": "Drei Custom Objects brauchen jeweils ein Custom-Picklist-Feld namens Region mit genau denselben Auswahlwerten. Der Administrator möchte die Werte nur an einer Stelle ändern, und Benutzer dürfen keine anderen Einträge hinzufügen. Was sollte der Administrator anlegen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A restricted picklist on each object, with the same entries typed in separately.",
+        "correct": false,
+        "explanation": "Damit werden andere Werte blockiert, aber jede Änderung muss dreimal gemacht werden."
+      },
+      {
+        "id": "b",
+        "text": "A global picklist value set that all three custom fields are based on.",
+        "correct": true,
+        "explanation": "Ein Global Picklist Value Set wird von allen darauf basierenden Feldern geteilt und ist eingeschränkt. Die Werte pflegt ein Administrator an einer Stelle."
+      },
+      {
+        "id": "c",
+        "text": "A dependent picklist on each object that is controlled by a second field.",
+        "correct": false,
+        "explanation": "Eine Dependent Picklist filtert Werte abhängig von einem anderen Feld. Die Werte werden weiter je Objekt gepflegt."
+      },
+      {
+        "id": "d",
+        "text": "A formula field on each object that shows the text of one master picklist.",
+        "correct": false,
+        "explanation": "Ein Formula Field zeigt Werte nur an und kann nicht ausgewählt werden."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'exactly the same choices' und 'change the choices in one place only' verlangen eine gemeinsame Werteliste.",
+      "'users must not add other entries' verlangt eine eingeschränkte Liste."
+    ],
+    "germanExplanation": "Ein Global Picklist Value Set existiert unabhängig von den Objekten, und seine Werte werden von allen darauf basierenden Feldern geteilt. Es ist von Natur aus eingeschränkt: Nur ein Salesforce-Administrator kann Werte ergänzen oder ändern. Die Verbindung eines Feldes mit dem Value Set lässt sich nicht mehr lösen.",
+    "source": "Eigene Formulierung; Salesforce Help: Create a Global Picklist Value Set",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_creating_global_picklists.htm",
+      "edition": "Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_about_dependent_fields.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.customize_formulas.htm"
+      ]
+    },
+    "topicKey": "picklists"
+  },
+  {
+    "id": "q-adm-231",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "On Monday an administrator turns on field history tracking for Rating and for a custom field Support Notes, a Long Text Area with 2,000 characters, on Account, whose page layout already shows the history list. On Friday a manager reviews an account whose fields were changed both last month and this week. Which two statements describe what the manager sees? (Choose two.)",
+    "questionTextDe": "Am Montag schaltet ein Administrator Field History Tracking für Rating und für das Custom Field Support Notes (Long Text Area mit 2.000 Zeichen) auf Account ein, dessen Page Layout die History-Liste bereits anzeigt. Am Freitag prüft eine Führungskraft einen Account, dessen Felder sowohl im letzten Monat als auch in dieser Woche geändert wurden. Welche zwei Aussagen beschreiben, was die Führungskraft sieht? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Last month's changes to Rating are listed, taken from the Setup Audit Trail.",
+        "correct": false,
+        "explanation": "Das Setup Audit Trail protokolliert Änderungen an der Konfiguration, nicht Feldwerte von Datensätzen. Frühere Änderungen werden nicht nachgetragen."
+      },
+      {
+        "id": "b",
+        "text": "The complete earlier text of Support Notes opens from each history entry.",
+        "correct": false,
+        "explanation": "Bei Long Text Area Feldern mit mehr als 255 Zeichen speichert Salesforce den alten und neuen Wert nicht."
+      },
+      {
+        "id": "c",
+        "text": "For Support Notes, an entry shows only that the field was edited.",
+        "correct": true,
+        "explanation": "Bei langen Textfeldern wird nur festgehalten, dass eine Änderung erfolgte, nicht die Werte vorher und nachher."
+      },
+      {
+        "id": "d",
+        "text": "The changes made last month do not appear for either of the two fields.",
+        "correct": true,
+        "explanation": "Die Historie beginnt mit dem Zeitpunkt, an dem das Tracking eingeschaltet wurde. Frühere Änderungen fehlen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'turns on field history tracking' legt fest, ab wann Änderungen aufgezeichnet werden.",
+      "'a Long Text Area with 2,000 characters' weist auf die Grenze bei langen Textfeldern hin.",
+      "'Which two' markiert eine Multiple-Select-Frage."
+    ],
+    "germanExplanation": "Field History Tracking zeichnet erst ab dem Zeitpunkt auf, an dem es für ein Feld eingeschaltet wurde. Ältere Änderungen erscheinen nicht. Bei langen Textfeldern mit mehr als 255 Zeichen merkt sich Salesforce nur, dass das Feld bearbeitet wurde, ohne die Werte zu speichern.",
+    "source": "Eigene Formulierung; Salesforce Help: Field History Tracking Overview",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.tracking_field_history.htm",
+      "edition": "Salesforce Classic, Lightning Experience, and the Salesforce app, Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.admin_monitorsetup.htm"
+      ]
+    },
+    "topicKey": "field-history-tracking"
+  },
+  {
+    "id": "q-adm-232",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "All users of an org work in Lightning Experience, and Account Name on Opportunity has a lookup filter, marked as optional, that allows only accounts with the record type Customer. A sales rep types the name of a Partner account into the field and clicks Save. What happens?",
+    "questionTextDe": "Alle Benutzer einer Organisation arbeiten in Lightning Experience, und Account Name auf Opportunity hat einen als optional markierten Lookup Filter, der nur Accounts mit dem Record Type Customer erlaubt. Ein Vertriebsmitarbeiter tippt den Namen eines Partner-Accounts in das Feld und klickt auf Save. Was passiert?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The save is stopped with an error, because the filter is enforced as required.",
+        "correct": true,
+        "explanation": "In Lightning Experience gelten alle Lookup Filters als Pflichtfilter, auch wenn sie in Setup als optional markiert sind. Ein ungültiger Wert wird beim Speichern abgelehnt."
+      },
+      {
+        "id": "b",
+        "text": "The record is saved, because an optional filter only shapes the search results.",
+        "correct": false,
+        "explanation": "So verhält sich ein optionaler Filter nur in Salesforce Classic. In Lightning Experience wird er wie ein Pflichtfilter behandelt."
+      },
+      {
+        "id": "c",
+        "text": "The rep can choose Show all results in the dialog and then save the Partner.",
+        "correct": false,
+        "explanation": "Show all results gibt es nur bei optionalen Filtern in Salesforce Classic."
+      },
+      {
+        "id": "d",
+        "text": "The record is saved, and Salesforce warns that the filter was not matched.",
+        "correct": false,
+        "explanation": "Eine reine Warnung sieht ein Lookup Filter nicht vor. In Lightning Experience wird der Wert abgelehnt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'work in Lightning Experience' ist entscheidend, weil sich optionale Filter nur in Classic anders verhalten.",
+      "'marked as optional' ist die Falle: Diese Markierung wirkt in Lightning Experience nicht."
+    ],
+    "germanExplanation": "In Salesforce Classic können Lookup Filters Pflicht oder optional sein. In Lightning Experience gelten alle Lookup Filters als Pflichtfilter, auch wenn sie in Setup als optional angelegt wurden. Deshalb lässt sich ein Wert, der die Kriterien nicht erfüllt, nicht speichern, und Salesforce zeigt eine Fehlermeldung.",
+    "source": "Eigene Formulierung; Salesforce Help: Lookup Filters",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_lookup_filters.htm",
+      "edition": "both Salesforce Classic and Lightning Experience, All Editions except for Database.com",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "lookup-relationship"
+  },
+  {
+    "id": "q-adm-233",
+    "certification": "administrator",
+    "examDomainId": "adm-object-manager",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A custom text field on a custom object stores part codes. AB12 and ab12 are two different parts, but the same code must never be saved twice. How should the administrator set up the field?",
+    "questionTextDe": "Ein Custom-Text-Feld auf einem Custom Object speichert Teilenummern. AB12 und ab12 sind zwei verschiedene Teile, aber derselbe Code darf niemals zweimal gespeichert werden. Wie sollte der Administrator das Feld einrichten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mark the field as an External ID and keep the Unique setting turned off.",
+        "correct": false,
+        "explanation": "Eine External ID allein verhindert keine doppelten Werte. Dafür braucht man zusätzlich Unique."
+      },
+      {
+        "id": "b",
+        "text": "Use Unique with the case-insensitive option for this custom text field.",
+        "correct": false,
+        "explanation": "Diese Variante behandelt AB12 und ab12 als doppelt und würde das zweite Teil ablehnen."
+      },
+      {
+        "id": "c",
+        "text": "Make the field Required and also mark it as an External ID for the codes.",
+        "correct": false,
+        "explanation": "Required verlangt einen Wert, verhindert aber keine Wiederholungen. Auch die External ID allein tut das nicht."
+      },
+      {
+        "id": "d",
+        "text": "Turn on Unique and choose to keep upper and lower case apart.",
+        "correct": true,
+        "explanation": "Bei Textfeldern lässt sich Unique mit Groß- und Kleinschreibung unterscheiden. AB12 und ab12 sind dann verschieden, exakt gleiche Codes werden abgelehnt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'AB12 and ab12 are two different parts' verlangt, dass Groß- und Kleinschreibung unterschieden wird.",
+      "'must never be saved twice' verlangt Eindeutigkeit."
+    ],
+    "germanExplanation": "Unique verhindert doppelte Werte in einem Feld. Bei Textfeldern kann man wählen, ob sich nur in Groß- und Kleinschreibung unterscheidende Werte als doppelt oder als verschieden gelten. Eine External ID dient zum Abgleich mit externen Systemen und macht allein noch keine Werte eindeutig.",
+    "source": "Eigene Formulierung; Salesforce Help: Custom Field Attributes",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.custom_field_attributes.htm",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "external-id-and-unique"
   },
   {
     "id": "fnd-new-001",
