@@ -4544,7 +4544,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Agentforce Testing Center",
-    "clozeSentence": "The ____ lets administrators run structured test conversations against an agent before it goes live.",
+    "clozeSentence": "The ____ lets administrators run automated batch tests with evaluations across many scenarios before an agent goes live.",
     "options": [
       "Agentforce Testing Center",
       "Agentforce Builder (formerly Agent Builder)",
@@ -4552,9 +4552,9 @@
       "Debug Log"
     ],
     "correctOption": "Agentforce Testing Center",
-    "germanExplanation": "Ermöglicht Administratoren, strukturierte Testgespräche mit einem Agenten durchzuführen, bevor dieser live geht.",
-    "salesforceContext": "Geht über die einfache Preview im Agentforce Builder (früher Agent Builder; im Legacy Builder: Conversation Preview) hinaus und erlaubt systematische Batch-Tests vor dem Go-Live.",
-    "memoryHook": "Agentforce Testing Center = der strukturierte Testlauf vor dem Go-Live.",
+    "germanExplanation": "Ermöglicht Administratoren, automatisierte Batch-Tests mit Auswertungen über viele Szenarien hinweg durchzuführen, bevor ein Agent live geht.",
+    "salesforceContext": "Geht über manuelle Einzelgespräche in der Preview des Agentforce Builder (früher Agent Builder) hinaus und führt automatische Testläufe im Paket (Batch) samt Qualitätsauswertung vor dem Go-Live durch.",
+    "memoryHook": "Agentforce Testing Center = automatische Batch-Tests mit Auswertung vor dem Go-Live.",
     "confusableTerms": [
       "Agentforce Builder (formerly Agent Builder)"
     ],

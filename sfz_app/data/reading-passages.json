@@ -130,7 +130,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "With Organization-Wide Defaults for Account and Opportunity set to Private and no broader Role Hierarchy grants, a new external consultant will work for six weeks. They need to view and edit Opportunities and Accounts only for one specific business unit, and access must be cleanly revocable by deactivating their user at contract end.",
+    "scenario": "Organization-Wide Defaults for Account and Opportunity are Private, with no broader Role Hierarchy grants. A six-week external consultant needs Read/Write access only to Accounts and Opportunities where each record's own Business Unit field matches Team North, because an Account and its Opportunities can belong to different units. At contract end, access must be cleanly revocable without deleting records.",
     "questions": [
       {
         "id": "read-adm-003-q1",
@@ -153,7 +153,7 @@
             "id": "a",
             "text": "A minimal profile, a scoped permission set, a public group with one Read/Write criteria-based sharing rule on Account and one on Opportunity, and user deactivation at contract end.",
             "correct": true,
-            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte; weil Sharing Rules je Objekt angelegt werden, braucht es je eine kriterienbasierte Read/Write-Sharing-Rule für Account und Opportunity an eine Public Group, und am Vertragsende beendet die Deaktivierung den Zugang."
+            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte. Weil der Geschäftsbereich auf Account und Opportunity unabhängig gepflegt wird, setzt die Account-Sharing-Rule den Zugriff auf zugehörige Opportunities auf ‚Private‘, und eine eigene kriterienbasierte Read/Write-Sharing-Rule auf Opportunity gibt nur passende Opportunities an die Public Group frei. Am Vertragsende beendet die Deaktivierung den Zugang."
           },
           {
             "id": "d",
@@ -167,13 +167,13 @@
       }
     ],
     "signalWordAnalysis": [
-      "'Organization-Wide Defaults for Account and Opportunity set to Private' und 'view and edit Opportunities and Accounts only for one specific business unit' verlangen je Objekt (Account und Opportunity) eine eigene kriterienbasierte Read/Write-Sharing-Rule.",
-      "'cleanly revocable by deactivating their user at contract end' wird direkt durch die Benutzerdeaktivierung erfüllt."
+      "'Organization-Wide Defaults for Account and Opportunity are Private', 'each record's own Business Unit field matches Team North' und 'an Account and its Opportunities can belong to different units' verlangen zwei getrennte kriterienbasierte Read/Write-Sharing-Rules (mit Opportunity-Zugriff in der Account-Regel auf Private).",
+      "'cleanly revocable without deleting records' wird durch die Benutzerdeaktivierung am Vertragsende erfüllt."
     ],
-    "germanExplanation": "Nur bei restriktivem OWD (Private) und ohne weitere Zugriffswege (z. B. höhere Rolle) greift die Trennung exakt: minimales Profil plus Permission Set für die Objektrechte, dazu eine Public Group sowie je eine eigene kriterienbasierte Read/Write-Sharing-Rule auf Account und auf Opportunity (da Sharing Rules je Objekt angelegt werden), und schließlich die Deaktivierung des Benutzers am Vertragsende.",
+    "germanExplanation": "Eine Account-Sharing-Rule kann grundsätzlich auch Zugriff auf zugehörige Opportunities geben. Weil hier jedoch der Geschäftsbereich auf Account und Opportunity getrennt festgelegt wird, braucht es zwei getrennte Regeln: Die Account-Regel lässt den Zugriff auf zugehörige Opportunities auf ‚Private‘, und eine eigene Opportunity-Regel gibt nur die passenden Opportunities frei. Ergänzt durch minimales Profil, passendes Permission Set, Public Group und Benutzerdeaktivierung am Vertragsende erfüllt die Kombination alle Vorgaben.",
     "source": "Eigene Formulierung; Salesforce Help: Create Criteria-Based Sharing Rules (sf.security_sharing_rules_criteria.htm)",
     "topicKey": "sharing-and-offboarding",
-    "scenarioDe": "Bei auf ‚Private‘ gesetzten Organization-Wide Defaults für Account und Opportunity (ohne weitere Freigaben über die Role Hierarchy) soll ein externer Berater sechs Wochen lang mitarbeiten. Er darf nur Opportunities und Accounts eines bestimmten Geschäftsbereichs sehen und bearbeiten; zum Vertragsende soll der Zugriff sauber per Benutzer-Deaktivierung enden.",
+    "scenarioDe": "Die Organization-Wide Defaults für Account und Opportunity stehen auf ‚Private‘, ohne weitergehende Freigaben in der Role Hierarchy. Ein externer Berater soll sechs Wochen lang Lese- und Schreibzugriff nur auf Accounts und Opportunities erhalten, deren eigenes Feld ‚Business Unit‘ auf ‚Team North‘ steht, weil Account und zugehörige Opportunities verschiedenen Bereichen angehören können. Am Vertragsende muss sich der Zugriff sauber beenden lassen, ohne Datensätze zu löschen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.security_sharing_rules_criteria.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
@@ -183,7 +183,8 @@
         "https://help.salesforce.com/s/articleView?id=xcloud.perm_sets_overview.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5"
       ]
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "read-adm-004",
@@ -1967,7 +1968,7 @@
             "id": "b",
             "text": "Define narrow Profile Login IP Ranges covering the corporate office subnet for finance users.",
             "correct": true,
-            "explanation": "Schmale Profile Login IP Ranges (unter dem Limit von 16.777.216 IPv4-Adressen) blockieren jeden Login außerhalb des Bereichs vollständig und lösen innerhalb keine Geräteaktivierung aus."
+            "explanation": "Profile Login IP Ranges blockieren jeden Login außerhalb des definierten Firmen-IPv4-Bereichs vollständig – unabhängig von anderen Einstellungen; diese externe Sperre genügt für die Anforderung an die Finanzgruppe."
           },
           {
             "id": "c",
@@ -1989,7 +1990,7 @@
       "'username and password' und 'bypass unfamiliar-device verification prompts even on a new browser' verlangen eine starke Authentifizierung (MFA), die Geräteaktivierung unabhängig von Browser-Cookies und IP-Bereichen überspringt.",
       "'blocked completely from logging in outside the corporate office IPv4 subnet' verlangt Profile Login IP Ranges, da org-weite Trusted IP Ranges externe Logins nicht sperren."
     ],
-    "germanExplanation": "Bei UI-Logins in aktiven Produktions-Orgs überspringt eine starke Authentifizierungsmethode (MFA beim Login mit Benutzername und Passwort) die Geräteaktivierung immer, selbst auf einem neuen Browser. Da MFA aber keine IP-Sperre erzwingt und org-weite Trusted IP Ranges externe Anmeldungen nicht ablehnen, sind für die Finanzgruppe zusätzlich schmale Profile Login IP Ranges (höchstens 16.777.216 IPv4-Adressen) nötig.",
+    "germanExplanation": "Bei UI-Logins in aktiven Produktions-Orgs überspringt eine starke Authentifizierungsmethode (MFA beim Login mit Benutzername und Passwort) die Geräteaktivierung immer, selbst auf einem neuen Browser. Da MFA aber keine IP-Sperre erzwingt und org-weite Trusted IP Ranges externe Anmeldungen nicht ablehnen, sind für die Finanzgruppe zusätzlich Profile Login IP Ranges nötig, die jeden Login außerhalb des Firmen-Subnetzes vollständig blockieren.",
     "source": "Eigene Formulierung; Salesforce Help: Device Activation for Salesforce Orgs (xcloud.device_activation_orgs.htm)",
     "topicKey": "ip-ranges-and-mfa",
     "scenarioDe": "In einer aktiven Salesforce-Produktions-Org melden sich Vertriebsmitarbeitende mit Benutzername und Passwort von zu Hause oder unterwegs an und sollen auch in einem neuen Browser keine zusätzliche Geräteaktivierung durchlaufen. Gleichzeitig müssen Finanzmitarbeitende außerhalb des Firmen-IPv4-Subnetzes (ein kleiner Büro-IP-Bereich) vollständig an der Anmeldung gehindert werden.",
@@ -4061,12 +4062,12 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants to reduce the risk of its customer-facing Agentforce agent discussing competitor pricing or issuing unauthorized refunds, combining clear subagent boundaries with strict technical enforcement and verification.",
+    "scenario": "Universal Containers plans to launch a customer-facing Agentforce agent that handles order questions. Leadership is concerned that prompt manipulation could trick the agent into discussing competitor pricing or triggering unauthorized refunds in production, so strict reliability before go-live is essential.",
     "questions": [
       {
         "id": "read-adm-059-q1",
         "type": "single-choice",
-        "text": "Which combination best enforces these boundaries reliably?",
+        "text": "Which approach best prevents these unwanted outcomes reliably?",
         "options": [
           {
             "id": "a",
@@ -4094,17 +4095,16 @@
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Welche Kombination setzt diese Grenzen am zuverlässigsten durch?"
+        "questionTextDe": "Welcher Ansatz verhindert diese unerwünschten Ergebnisse am zuverlässigsten?"
       }
     ],
     "signalWordAnalysis": [
-      "'reduce the risk' und 'combining clear subagent boundaries with strict technical enforcement and verification' verweisen auf Guardrails, technische Aktionsgrenzen und Grenzwerttests.",
-      "'best enforces these boundaries reliably' in der Frage verlangt die zuverlässige Kombination aus Leitplanken, technischer Begrenzung und Verifikation."
+      "'discussing competitor pricing or triggering unauthorized refunds' und 'strict reliability before go-live' beschreiben Risiko und Ziel, ohne die Lösung vorwegzunehmen; 'prevents these unwanted outcomes reliably' verlangt die Kombination aus Guardrails, technischer Begrenzung und Grenzwerttests."
     ],
     "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Subagent-Instructions definieren das zulässige Verhalten. In Kombination mit technischen Aktionsbeschränkungen über Berechtigungen oder deterministische Logik und gezielten Tests auf Grenzfälle lassen sich die Grenzen verlässlich durchsetzen.",
     "source": "Eigene Formulierung; Trailhead: Explore Agentforce Guardrails and Trust Patterns",
     "topicKey": "agentforce-guardrails",
-    "scenarioDe": "Universal Containers möchte das Risiko minimieren, dass ein kundenorientierter Agentforce-Agent über Wettbewerberpreise spricht oder unbefugte Erstattungen auslöst, und dazu klare Subagent-Grenzen mit strikter technischer Durchsetzung und Tests kombinieren.",
+    "scenarioDe": "Universal Containers plant den Start eines kundenorientierten Agentforce-Agenten für Bestellfragen. Die Leitung befürchtet, dass gezielte Eingaben den Agenten dazu verleiten könnten, über Wettbewerberpreise zu sprechen oder unbefugte Erstattungen auszulösen; vor dem Produktivstart ist daher höchste Verlässlichkeit erforderlich.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/trusted-agentic-ai/explore-agentforce-guardrails-and-trust-patterns",
@@ -4120,18 +4120,18 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Before letting customers interact with a new Agentforce agent, Universal Containers wants to run a structured series of test conversations covering typical and edge-case customer questions, to catch problems before go-live.",
+    "scenario": "Before letting customers interact with a new Agentforce agent in a sandbox, Universal Containers wants to simulate dozens of typical and edge-case conversations at once and automatically evaluate response accuracy and instruction adherence, instead of checking prompts one by one manually.",
     "questions": [
       {
         "id": "read-adm-060-q1",
         "type": "single-choice",
-        "text": "What should the administrator use to run these structured tests?",
+        "text": "Which capability should the administrator use to execute and score these large-scale pre-release checks?",
         "options": [
           {
             "id": "b",
             "text": "Only the Preview inside Agentforce Builder (formerly Agent Builder) for manual chats.",
             "correct": false,
-            "explanation": "Die Preview im Agentforce Builder (früher Agent Builder) dient einzelnen manuellen Testgesprächen, bietet aber keine strukturierten Batch-Tests wie das Testing Center."
+            "explanation": "Die Preview im Agentforce Builder (früher Agent Builder) dient einzelnen manuellen Testgesprächen, führt aber keine automatisierten Batch-Läufe samt Qualitätsauswertung über viele Szenarien hinweg aus."
           },
           {
             "id": "a",
@@ -4153,13 +4153,13 @@
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Welches Werkzeug sollte der Administrator für diese strukturierten Tests verwenden?"
+        "questionTextDe": "Welche Funktion sollte der Administrator verwenden, um diese umfangreichen Prüfungen vor der Freigabe auszuführen und auszuwerten?"
       }
     ],
     "signalWordAnalysis": [
-      "'run a structured series of test conversations' und 'to catch problems before go-live' verweisen direkt auf das Agentforce Testing Center."
+      "'simulate dozens of typical and edge-case conversations at once' und 'automatically evaluate response accuracy and instruction adherence' verlangen automatisierte Testläufe im Paket (Batch) mit Auswertung statt manueller Einzelchats in der Preview."
     ],
-    "germanExplanation": "Das Agentforce Testing Center ist für systematische, strukturierte Tests eines Agenten vor dem produktiven Einsatz gedacht.",
+    "germanExplanation": "Während man in der Preview einzelne Gespräche auch strukturiert von Hand testen kann, unterstützt nur das Agentforce Testing Center automatisierte Batch-Testläufe über viele Szenarien hinweg inklusive automatischer Qualitätsauswertung vor dem Produktivstart.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
@@ -4167,7 +4167,7 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-routing-boundaries-and-testing",
-    "scenarioDe": "Bevor Kunden mit einem neuen Agentforce-Agenten interagieren, möchte Universal Containers eine strukturierte Reihe von Testgesprächen mit typischen Anfragen und Grenzfällen durchführen, um Probleme vor dem Produktivstart zu erkennen."
+    "scenarioDe": "Bevor Kunden mit einem neuen Agentforce-Agenten interagieren, möchte Universal Containers in einer Sandbox Dutzende typischer und grenzwertiger Gespräche auf einmal simulieren und Antwortgenauigkeit sowie Regelbefolgung automatisch bewerten lassen, statt Anfragen einzeln von Hand zu prüfen."
   },
   {
     "id": "read-fnd-036",

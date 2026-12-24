@@ -194,7 +194,7 @@
       "Prüfe anhand der Canvas-/Tracer-Ansicht (bzw. Event Logs), ob dein Subagent gewählt wurde und die definierte Tonalität in jeder Antwort sichtbar ist."
     ],
     "verificationCriteria": [
-      "Der Agent wählt in der Preview anhand der Classification Description den passenden Subagent aus.",
+      "Der Agent wählt in der Preview anhand der Description den passenden Subagent aus.",
       "Die definierte Tonalität wird sichtbar über Instructions oder eine explizit eingebundene Prompt-Template-Action angewendet.",
       "Drei verschiedene Testfragen wurden protokolliert und bewertet."
     ],

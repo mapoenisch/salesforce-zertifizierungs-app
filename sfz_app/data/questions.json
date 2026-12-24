@@ -406,7 +406,8 @@
       ],
       "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "q-adm-009",
@@ -589,7 +590,7 @@
         "id": "a",
         "text": "Order of Execution",
         "correct": true,
-        "explanation": "Die Order of Execution legt fest, dass Validation Rules vor bestimmten automatisierten Aktionen wie Record-Triggered Flows laufen."
+        "explanation": "Die Order of Execution legt diese Reihenfolge fest: Zuerst laufen Before-Save-Flows (Schritt 3), danach System- und Custom Validation Rules (Schritt 5) und erst danach synchrone After-Save-Flows (Schritt 14). Schlägt die Custom Validation fehl, bricht der Speichervorgang vor den After-Save-Flows ab."
       },
       {
         "id": "d",
@@ -3123,7 +3124,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "q-adm-041",
@@ -3200,7 +3202,7 @@
         "id": "a",
         "text": "The Assigned Apps visibility on the relevant Profiles and Permission Sets.",
         "correct": true,
-        "explanation": "Über Assigned Apps am Profil und gegebenenfalls in Permission Sets steuerst du die Sichtbarkeit einer App je Nutzergruppe; das App Menu wirkt hingegen organisationsweit."
+        "explanation": "Über Assigned Apps am Profil und gegebenenfalls in Permission Sets steuerst du die Sichtbarkeit einer App gezielt je Nutzergruppe; das App Menu wirkt hingegen immer für die gesamte Organisation."
       },
       {
         "id": "c",
@@ -3212,13 +3214,13 @@
         "id": "d",
         "text": "The org-wide App Menu display ordering configured for all company users.",
         "correct": false,
-        "explanation": "Das App Menu legt nur die organisationsweite Standardreihenfolge fest und blendet keine Apps pro Profil gezielt aus."
+        "explanation": "Das App Menu steuert die org-weite Reihenfolge und kann eine App im App Launcher nur für alle Nutzer der Org gemeinsam ausblenden, aber nicht gezielt je Profil."
       }
     ],
     "signalWordAnalysis": [
       "'hide it from their view without affecting users who do need it' verlangt eine profilspezifische statt globale Änderung."
     ],
-    "germanExplanation": "App-Zugriff im App Launcher kommt über „Assigned Apps“ sowohl aus dem Profil als auch aus zugewiesenen Permission Sets. Stelle daher die Marketing-App auf den Profilen der betroffenen Nutzer aus und prüfe, dass sie auch über kein Permission Set aktiviert ist (das App Menu steuert dagegen nur die org-weite Reihenfolge).",
+    "germanExplanation": "App-Zugriff im App Launcher kommt über „Assigned Apps“ sowohl aus dem Profil als auch aus zugewiesenen Permission Sets. Stelle daher die Marketing-App auf den Profilen der betroffenen Nutzer aus und prüfe, dass sie auch über kein Permission Set aktiviert ist (das App Menu steuert dagegen die org-weite Reihenfolge und kann Apps nur für alle Nutzer gemeinsam ausblenden, nicht gezielt pro Profil).",
     "source": "Eigene Formulierung; Salesforce Help: View and Edit Assigned Apps in Profiles (platform.users_profiles_assigning_apps.htm)",
     "topicKey": "profile-assigned-apps",
     "keyChangedIn": "2026-12-23.1",
@@ -3227,7 +3229,8 @@
       "edition": "both Salesforce Classic and Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.perm_sets_assigning_apps.htm&type=5"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.perm_sets_assigning_apps.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.reordering_applauncher_lex.htm&language=en_US&type=5"
       ]
     }
   },
@@ -3992,7 +3995,8 @@
       ],
       "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "q-adm-058",
@@ -5506,15 +5510,15 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers needs to import 250,000 new Contact records from a legacy system into Salesforce in one import job, with the option to map fields precisely and run it from the command line as part of a larger migration script. Which tool is most appropriate?",
-    "questionTextDe": "Universal Containers muss 250.000 neue Contact-Datensätze aus einem Altsystem in einem Importjob nach Salesforce importieren – mit der Möglichkeit, Felder präzise zuzuordnen und den Import per Kommandozeile als Teil eines größeren Migrationsskripts auszuführen. Welches Werkzeug ist am geeignetsten?",
+    "questionText": "Universal Containers needs to import 250,000 new Contact records from a legacy system into Salesforce in one import job, with the option to map fields precisely and run it from the command line on a Windows host as part of a larger migration script. Which tool is most appropriate?",
+    "questionTextDe": "Universal Containers muss 250.000 neue Contact-Datensätze aus einem Altsystem in einem Importjob nach Salesforce importieren – mit der Möglichkeit, Felder präzise zuzuordnen und den Import auf einem Windows-Rechner per Kommandozeile als Teil eines größeren Migrationsskripts auszuführen. Welches Werkzeug ist am geeignetsten?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Data Loader",
         "correct": true,
-        "explanation": "Data Loader ist für große Datenmengen (bis 150.000.000 Datensätze je CSV), präzises Feldmapping und skriptgesteuerte Importjobs über die Kommandozeile konzipiert (Bulk API teilt dabei in Batches bis 10.000 Datensätze; Bulk API 2.0 teilt den Job automatisch auf)."
+        "explanation": "Data Loader unterstützt große CSV-Dateien bis 5 Millionen Datensätze mit der Bulk API (max. 10.000 Datensätze je Batch) und bis 150 Millionen Datensätze mit der Bulk API 2.0 (automatische Batch-Aufteilung). Die automatisierte Kommandozeilen-Ausführung steht dabei unter Windows zur Verfügung."
       },
       {
         "id": "b",
@@ -5536,9 +5540,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'250,000 new Contact records' und 'run it from the command line' verweisen auf große Datenmengen und Automatisierbarkeit, beides Domäne von Data Loader statt Data Import Wizard."
+      "'250,000 new Contact records' und 'run it from the command line on a Windows host' verweisen auf große Datenmengen und die Windows-Kommandozeilen-Automatisierung, beides Domäne von Data Loader statt Data Import Wizard."
     ],
-    "germanExplanation": "Data Loader eignet sich für große Datenmengen (bis 150.000.000 Datensätze je CSV), präzises Feldmapping und automatisierte Importjobs über die Kommandozeile. Bei Bulk API werden die Daten intern in Batches (max. 10.000 Datensätze je Batch bzw. automatische Aufteilung bei Bulk API 2.0) verarbeitet.",
+    "germanExplanation": "Data Loader eignet sich für große Datenmengen (bis zu 5 Millionen Datensätze je CSV mit Bulk API bzw. bis zu 150 Millionen mit Bulk API 2.0), präzises Feldmapping und automatisierte Importjobs über die Kommandozeile (nur unter Windows). Bei Bulk API werden maximal 10.000 Datensätze je Batch verarbeitet, während Bulk API 2.0 die Batches automatisch aufteilt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "data-loader-vs-import-wizard",
     "evidence": {
@@ -5546,6 +5550,7 @@
       "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience, Enterprise, Performance, Unlimited, and Developer editions",
       "checkedAt": "2026-12-24",
       "furtherUrls": [
+        "https://developer.salesforce.com/tools/data-loader",
         "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=sf.configuring_the_data_loader.htm&language=en_US&type=5",
         "https://developer.salesforce.com/docs/platform/api-asynch/guide/datafiles-understanding-bulk2-ingest.html"
@@ -10009,7 +10014,8 @@
         "https://help.salesforce.com/s/articleView?id=service.customize_leadrules.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=sf.for_leads.htm&language=en_US&type=5"
       ]
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "adm-new-012",
@@ -11599,27 +11605,27 @@
     "options": [
       {
         "id": "a",
-        "text": "An Opportunity Assignment Rule triggered seven days before the Opportunity CloseDate",
+        "text": "An Opportunity Assignment Rule triggered seven days before the Opportunity CloseDate value",
         "correct": false,
         "explanation": "Zuweisungsregeln gibt es für Leads und Cases, nicht für Opportunities oder zeitgesteuerte E-Mails."
       },
       {
         "id": "b",
-        "text": "Entry condition IsClosed = False with a Scheduled Path offset by 7 Days Before CloseDate and a Send Email action",
+        "text": "Entry condition IsClosed = False, Scheduled Path set to 7 Days Before CloseDate, and Send Email",
         "correct": true,
         "explanation": "Die Startbedingung IsClosed = False (mit Ausführung nur bei Erfüllung der Bedingungen nach Aktualisierung) plant den Scheduled Path nur für offene Opportunities ein und bricht offene Läufe bei Schließung ab; der Zeitversatz von 7 Tagen vor CloseDate versendet die E-Mail."
       },
       {
         "id": "c",
-        "text": "A Screen Flow Pause element configured to wait until seven days before CloseDate",
+        "text": "A Screen Flow Pause element configured to wait until seven days before the CloseDate field",
         "correct": false,
         "explanation": "Ein Screen Flow braucht eine Person, die ihn bedient, und ist kein datensatzgesteuerter Auslöser."
       },
       {
         "id": "d",
-        "text": "A Fast Field Update path that runs before save and emails the owner immediately on edit",
+        "text": "A Fast Field Update path running before save that emails the Account Owner seven days prior",
         "correct": false,
-        "explanation": "Fast Field Updates (Before-Save) können nur den auslösenden Datensatz ändern; E-Mails verschicken ist dort nicht möglich."
+        "explanation": "Fast Field Updates (Before-Save) können nur den auslösenden Datensatz ändern; zeitversetzte Pfade oder E-Mail-Aktionen sind dort nicht möglich."
       }
     ],
     "signalWordAnalysis": [
@@ -11632,7 +11638,8 @@
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "adm-new-053",
@@ -12715,39 +12722,39 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator is building a prompt template in Prompt Builder to summarize open Case details for support agents. The summary must dynamically pull the current Case's `Subject`, `Description`, and parent `Account.Name` at runtime without writing Apex code. Which Prompt Builder capability should the administrator use to insert live record data into the prompt template?",
-    "questionTextDe": "Ein Administrator baut in Prompt Builder eine Prompt-Vorlage, um offene Case-Details für Support-Agenten zusammenzufassen. Die Zusammenfassung muss zur Laufzeit dynamisch `Subject`, `Description` und den übergeordneten `Account.Name` des aktuellen Case einbinden, ohne Apex-Code zu schreiben. Welche Prompt-Builder-Funktion sollte der Administrator verwenden, um Live-Datensatzdaten in die Prompt-Vorlage einzufügen?",
+    "questionText": "An administrator is creating a prompt template in Prompt Builder to summarize open cases for an associated Account record. The prompt must dynamically insert the selected account's name at runtime without writing Apex code. Which Prompt Builder capability should the administrator use?",
+    "questionTextDe": "Ein Administrator erstellt im Prompt Builder eine Prompt-Vorlage, um offene Cases für einen verknüpften Account-Datensatz zusammenzufassen. Der Prompt soll zur Laufzeit dynamisch den Namen des ausgewählten Accounts einfügen, ohne Apex-Code zu schreiben. Welche Prompt-Builder-Funktion sollte der Administrator verwenden?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Scheduled Flow CSV export attachments emailed to support managers daily",
+        "text": "A Retriever in Prompt Builder pulling chunks from a Knowledge library",
         "correct": false,
-        "explanation": "Ein Export liefert Dateien, aber keine aktuellen Werte im Prompt."
+        "explanation": "Retriever über eine Agentforce Data Library binden unstrukturierte Wissensartikel per RAG ein, nicht direkt ein einzelnes Feld des ausgewählten Account-Datensatzes."
       },
       {
         "id": "b",
-        "text": "Validation Rule error message variables configured on the Case object",
+        "text": "Static instructions entered directly into the Agent Router description",
         "correct": false,
-        "explanation": "Fehlermeldungen einer Regel haben mit Prompt-Vorlagen nichts zu tun."
+        "explanation": "Statische Anweisungen in der Agent-Router-Beschreibung steuern die Gesprächslenkung, lösen aber zur Laufzeit keine Feldwerte des ausgewählten Accounts auf."
       },
       {
         "id": "c",
-        "text": "Static instructions written into the Subagent description in Agentforce",
+        "text": "A Prompt Builder global language rule for multi-language responses",
         "correct": false,
-        "explanation": "Statische Anweisungen enthalten keine Werte aus dem aktuellen Case."
+        "explanation": "Spracheinstellungen im Prompt Builder steuern die Antwortsprache der Vorlage, fügen aber keine dynamischen CRM-Feldwerte des verknüpften Datensatzes ein."
       },
       {
         "id": "d",
-        "text": "Record Merge Fields (e.g., `{!$Input:Case.Subject}` and `{!$Input:Case.Account.Name}`)",
+        "text": "Record Merge Fields added in the workspace, such as {!$Input:Account.Name}",
         "correct": true,
-        "explanation": "Merge Fields setzen beim Ausführen die Werte des aktuellen Case ein."
+        "explanation": "Record Merge Fields verbinden die Prompt-Vorlage mit Feldern des zugeordneten Objekts und ersetzen beim Ausführen Platzhalter wie {!$Input:Account.Name} durch den echten CRM-Wert."
       }
     ],
     "signalWordAnalysis": [
-      "'Prompt Builder', 'dynamically pull the current Case's' und 'at runtime without writing Apex code' sowie 'insert live record data into the prompt template' verweisen auf Record Merge Fields."
+      "'Prompt Builder', 'summarize open cases for an associated Account record' und 'dynamically insert the selected account's name at runtime without writing Apex code' verweisen auf Record Merge Fields ({!$Input:Account.Name})."
     ],
-    "germanExplanation": "In Prompt Builder werden Live-Felder aus Salesforce-Datensätzen und verknüpften Objekten über Merge Fields (`{!$Input:...}`) dynamisch zur Laufzeit in die Prompt-Vorlage eingebunden.",
+    "germanExplanation": "In Prompt Builder verbinden Record Merge Fields eine Prompt-Vorlage mit Feldern des zugeordneten Standard- oder benutzerdefinierten Objekts. Wählt man im Workspace das Feld Name des zugeordneten Accounts aus, fügt Prompt Builder {!$Input:Account.Name} ein und ersetzt den Platzhalter bei der Ausführung durch den aktuellen Account-Namen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Ground Prompt Templates with Record Merge Fields.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.prompt_builder_ground_merge_fields.htm&language=en_US&type=5",
@@ -12817,40 +12824,39 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Agent testers have a set of approved sample utterances and explicit expectations for the selected action. They want repeatable regression checks after instruction changes. Which two choices make the checks repeatable? (Choose two.)",
-    "questionTextDe": "Agenten-Tester verfügen über eine Reihe freigegebener Beispielanfragen und explizite Erwartungen für die erwartete Aktion je Anfrage. Sie möchten nach Änderungen an den Instructions wiederholbare Regressionstests durchführen. Welche zwei Auswahlmöglichkeiten machen die Prüfungen wiederholbar? (Wähle zwei.)",
+    "questionText": "After updating subagent instructions, an administrator cannot tell whether the agent still selects the right actions as reliably as before, because every manual check in Preview uses slightly different phrasing and informal judgments. Which two practices make regression testing repeatable across releases? (Choose two.)",
+    "questionTextDe": "Nach Änderungen an den Subagent-Instructions kann ein Administrator nicht verlässlich erkennen, ob der Agent weiterhin genauso zuverlässig die richtigen Aktionen wählt wie zuvor, weil jede manuelle Prüfung in der Preview leicht andere Formulierungen und informelle Bewertungen nutzt. Welche zwei Praktiken machen Regressionstests über Releases hinweg wiederholbar? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Use a different undocumented question on every run",
+        "text": "Test ad-hoc customer phrasing manually in Builder Preview after each change",
         "correct": false,
-        "explanation": "Wechselnde Fragen lassen sich nicht miteinander vergleichen."
+        "explanation": "Frei variierte Einzelchats in der Preview sind nicht standardisiert und liefern keine vergleichbaren Ergebnisse über mehrere Änderungen hinweg."
       },
       {
         "id": "b",
-        "text": "Keep a named test case for each representative utterance",
+        "text": "Define a fixed suite of representative utterances in Agentforce Testing Center",
         "correct": true,
-        "explanation": "Feste Testfälle liefern bei jedem Durchlauf dieselbe Eingabe."
+        "explanation": "Feste, benannte Testfälle bzw. hochgeladene benutzerdefinierte Szenarien im Agentforce Testing Center sorgen dafür, dass bei jedem Durchlauf exakt dieselben Eingaben geprüft werden."
       },
       {
         "id": "c",
-        "text": "Record and compare the expected action for each case",
+        "text": "Specify and evaluate the expected subagent and action for each test scenario",
         "correct": true,
-        "explanation": "Erst der Vergleich mit der erwarteten Aktion zeigt Abweichungen."
+        "explanation": "Erst definierte Erwartungswerte (z. B. erwarteter Subagent und erwartete Aktion) samt Auswertung machen Abweichungen nach Änderungen objektiv messbar."
       },
       {
         "id": "d",
-        "text": "Judge action selection solely by response length",
+        "text": "Increase prompt temperature so the agent produces varied wording per run",
         "correct": false,
-        "explanation": "Die Länge der Antwort sagt nichts über die gewählte Aktion."
+        "explanation": "Variierende Formulierungen testen keine konsistente Aktionswahl und erschweren den direkten Vergleich zwischen Testläufen."
       }
     ],
     "signalWordAnalysis": [
-      "'approved sample utterances' und 'explicit expectations for the selected action'.",
-      "'repeatable regression checks' und 'after instruction changes'."
+      "'cannot tell whether the agent still selects the right actions as reliably as before' und 'every manual check in Preview uses slightly different phrasing and informal judgments' beschreiben das Vergleichsproblem nach Änderungen und begründen feste Testfälle sowie definierte Erwartungswerte."
     ],
-    "germanExplanation": "Feste Testeingaben und erwartete Ergebnisse machen Abweichungen messbar.",
+    "germanExplanation": "Damit Regressionstests nach Änderungen an Instructions vergleichbar bleiben, braucht es im Agentforce Testing Center sowohl feste, wiederverwendbare Testfälle als auch definierte Erwartungswerte (erwarteter Subagent und erwartete Aktion), die automatisch ausgewertet werden.",
     "source": "https://admin.salesforce.com/blog/2026/what-the-salesforce-certified-platform-administrator-exam-update-means-for-admins",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
