@@ -11899,55 +11899,6 @@
     "topicKey": "web-to-lead"
   },
   {
-    "id": "adm-new-060",
-    "certification": "administrator",
-    "examDomainId": "adm-sales-marketing",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales director wants to track which external contacts at a customer account are the 'Economic Buyer', 'Technical Evaluator', and 'Champion' on a specific high-value Opportunity. Which standard Salesforce feature should sales reps use?",
-    "questionTextDe": "Ein Vertriebsleiter möchte festhalten, welche externen Kontakte beim Kundenkonto auf einer bestimmten hochwertigen Opportunity die Rollen ‚Economic Buyer‘, ‚Technical Evaluator‘ und ‚Champion‘ haben. Welche Standardfunktion von Salesforce sollten die Vertriebsmitarbeiter verwenden?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "Account Hierarchies",
-        "correct": false,
-        "explanation": "Sie zeigt, wie Unternehmen zusammengehören, nicht die Rollen von Personen."
-      },
-      {
-        "id": "b",
-        "text": "Opportunity Contact Roles",
-        "correct": true,
-        "explanation": "Hier hältst du fest, welche Rolle ein Kontakt bei diesem Kauf spielt."
-      },
-      {
-        "id": "c",
-        "text": "Campaign Member Statuses",
-        "correct": false,
-        "explanation": "Der Status zeigt die Reaktion auf eine Kampagne."
-      },
-      {
-        "id": "d",
-        "text": "Opportunity Teams",
-        "correct": false,
-        "explanation": "Ein Opportunity Team besteht aus eigenen Kollegen, nicht aus Kundenkontakten."
-      }
-    ],
-    "signalWordAnalysis": [
-      "Signalbegriffe: \"external contacts\", \"Economic Buyer\", \"Technical Evaluator\", \"Champion\", \"on a specific high-value Opportunity\". Opportunity Teams betreffen interne Salesforce-Benutzer, nicht Kundenkontakte."
-    ],
-    "germanExplanation": "Opportunity Contact Roles verknüpfen externe Kontakte mit einer Opportunity und definieren deren spezifische Rolle im Kaufprozess (z. B. Decision Maker, Evaluator).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Opportunity Contact Roles.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
-      "checkedAt": "2026-12-23"
-    },
-    "topicKey": "contact-roles"
-  },
-  {
     "id": "adm-new-061",
     "certification": "administrator",
     "examDomainId": "adm-sales-marketing",
@@ -13288,6 +13239,441 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "record-types"
+  },
+  {
+    "id": "q-adm-209",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company has created a product called Solar Kit and an empty custom price book for Europe. The sales operations team wants to enter a regional list price for this product in that price book, but the product has no prices yet. What must the administrator do first?",
+    "questionTextDe": "Ein Unternehmen hat ein Produkt namens Solar Kit und ein leeres eigenes Price Book für Europa angelegt. Das Sales-Operations-Team möchte für dieses Produkt in diesem Price Book einen regionalen List Price erfassen, aber das Produkt hat noch gar keinen Preis. Was muss der Administrator zuerst tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grant the sales team the Use access level on the European price book.",
+        "correct": false,
+        "explanation": "Der Zugriff auf ein Price Book regelt, wer es verwenden darf. Damit bekommt das Produkt noch keinen Preis."
+      },
+      {
+        "id": "b",
+        "text": "Attach a product schedule to Solar Kit that covers the planned sales period.",
+        "correct": false,
+        "explanation": "Ein Product Schedule verteilt Menge oder Umsatz eines Produkts über die Zeit. Er ersetzt keinen Preiseintrag."
+      },
+      {
+        "id": "c",
+        "text": "Enter an active standard price for Solar Kit in the standard price book.",
+        "correct": true,
+        "explanation": "Laut Hilfe braucht ein neues Produkt einen aktiven Standardpreis, bevor es in ein eigenes Price Book kommen kann."
+      },
+      {
+        "id": "d",
+        "text": "Add Solar Kit to an open opportunity and record the regional sales price.",
+        "correct": false,
+        "explanation": "Ein neues Produkt ohne aktiven Standardpreis lässt sich noch nicht zu einer Opportunity hinzufügen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'has no prices yet' beschreibt die Ausgangslage: Es fehlt noch jeder Preiseintrag.",
+      "'What must the administrator do first' fragt nach der Voraussetzung, die vor allen weiteren Schritten erfüllt sein muss."
+    ],
+    "germanExplanation": "Ein neues Produkt braucht zuerst einen aktiven Standardpreis im Standard Price Book. Erst danach kann es in ein eigenes Price Book (mit eigenem List Price), in eine Opportunity oder in ein Quote aufgenommen werden.",
+    "source": "Eigene Formulierung; Salesforce Help: Considerations for Setting Prices, Set Product Prices in Lightning Experience.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.products_considerations_for_setting_prices.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=products_prices_sfx.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.products_schedules_def.htm&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "products-and-price-books"
+  },
+  {
+    "id": "q-adm-210",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Opportunity splits are already enabled, and finance now wants team members to share credit for a custom currency field called Services Value. The shares for this field must always add up to the whole value, no more and no less. What should the administrator do?",
+    "questionTextDe": "Opportunity Splits sind bereits aktiviert, und die Finanzabteilung möchte nun, dass sich Teammitglieder die Gutschrift für ein eigenes Währungsfeld namens Services Value teilen. Die Anteile für dieses Feld müssen zusammen immer genau den ganzen Wert ergeben, nicht mehr und nicht weniger. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a custom split type for this field and require it to total 100%.",
+        "correct": true,
+        "explanation": "Für ein eigenes Währungsfeld legt man einen eigenen Split Type an und legt dabei fest, dass er immer 100 % ergeben muss."
+      },
+      {
+        "id": "b",
+        "text": "Switch the default revenue split from Amount over to Services Value.",
+        "correct": false,
+        "explanation": "Die Standard-Splits basieren laut Hilfe auf dem Feld Amount. Sie lassen sich umbenennen oder deaktivieren; für ein weiteres Feld ist ein neuer Split Type vorgesehen."
+      },
+      {
+        "id": "c",
+        "text": "Use opportunity product splits to divide this value by product line.",
+        "correct": false,
+        "explanation": "Product Splits verteilen den Betrag einzelner Produktpositionen, nicht das eigene Feld Services Value."
+      },
+      {
+        "id": "d",
+        "text": "Let reps record these shares on the default overlay split instead.",
+        "correct": false,
+        "explanation": "Der Standard-Overlay-Split basiert auf Amount und muss nicht genau 100 % ergeben."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'already enabled' bedeutet: Die Grundfunktion ist da, es fehlt nur die passende Konfiguration.",
+      "'custom currency field' zeigt, dass es nicht um das Standardfeld Amount geht.",
+      "'no more and no less' verlangt eine Summe von genau 100 %."
+    ],
+    "germanExplanation": "Opportunity Splits lassen sich außer für Amount auch für andere Währungsfelder anlegen, auch für eigene (nicht für Formelfelder). Beim Anlegen eines Custom Split Type wird festgelegt, ob er immer 100 % ergeben muss.",
+    "source": "Eigene Formulierung; Salesforce Help: Customize Opportunity Split Types, Enable Opportunity Splits.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.teamselling_opp_splits_create_custom_splits.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sf.teamselling_opp_splits_enable.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.opp_splits_manage.htm&language=en_US&type=5",
+        "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic; Performance and Developer Editions and Enterprise and Unlimited Editions with Sales",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "opportunity-splits"
+  },
+  {
+    "id": "q-adm-211",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A solar company records a custom date field called Preferred Installation Date on its leads. When a lead is converted, the entered date must appear on the new opportunity, without building any automation. What should the administrator do?",
+    "questionTextDe": "Ein Solarunternehmen erfasst auf seinen Leads ein eigenes Datumsfeld namens Preferred Installation Date. Bei der Lead-Umwandlung soll das eingetragene Datum auf der neuen Opportunity erscheinen, ohne dass eine Automatisierung gebaut wird. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the lead field itself to the page layout used for new opportunities.",
+        "correct": false,
+        "explanation": "Ein Page Layout enthält die Felder seines eigenen Objekts. Das Lead-Feld lässt sich nicht auf ein Opportunity-Layout legen."
+      },
+      {
+        "id": "b",
+        "text": "Create a formula field on Opportunity that reads the date from its lead.",
+        "correct": false,
+        "explanation": "Eine Opportunity hat standardmäßig kein Lookup-Feld auf den ursprünglichen Lead, über das eine Formel das Datum lesen könnte."
+      },
+      {
+        "id": "c",
+        "text": "Make the lead field required so that each converted lead carries a value.",
+        "correct": false,
+        "explanation": "Ein Pflichtfeld sorgt nur dafür, dass im Lead ein Wert steht. Es überträgt ihn nicht auf die Opportunity."
+      },
+      {
+        "id": "d",
+        "text": "Create a date field on Opportunity and map the lead field to that field.",
+        "correct": true,
+        "explanation": "Beim Map Lead Fields wird dem eigenen Lead-Feld ein passendes eigenes Feld auf Account, Contact oder Opportunity zugeordnet; Datumsfelder brauchen denselben Datentyp."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'When a lead is converted' zeigt, dass es um die Lead-Umwandlung geht.",
+      "'without building any automation' schließt Flows und Trigger aus."
+    ],
+    "germanExplanation": "Standardfelder werden bei der Umwandlung in Standardfelder übernommen. Eigene Lead-Felder werden nur übertragen, wenn ein eigenes Zielfeld existiert und zugeordnet ist (Map Lead Fields). Bei Datumsfeldern muss das Zielfeld denselben Datentyp haben.",
+    "source": "Eigene Formulierung; Salesforce Help: Map Custom Lead Fields for Lead Conversion, Guidelines for Mapping Custom Lead Fields.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.customize_mapleads.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.customize_mapleads_guidelines.htm&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions with Sales",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "lead-field-mapping"
+  },
+  {
+    "id": "q-adm-212",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A marketing team runs a webinar, an email series and a trade show as three separate campaigns for one product launch. The manager wants to open one campaign record that shows the total responses and won opportunities of all three. What should the administrator recommend?",
+    "questionTextDe": "Ein Marketingteam führt für einen Produktstart ein Webinar, eine E-Mail-Serie und eine Messe als drei getrennte Campaigns durch. Die Leitung möchte einen Campaign-Datensatz öffnen, der die gesamten Antworten und gewonnenen Opportunities aller drei zeigt. Was sollte der Administrator empfehlen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build a summary report on the three campaigns and share it in a folder.",
+        "correct": false,
+        "explanation": "Ein Report kann die Werte zusammenfassen, ist aber kein Campaign-Datensatz."
+      },
+      {
+        "id": "b",
+        "text": "Add a launch campaign and enter it as Parent Campaign on all three.",
+        "correct": true,
+        "explanation": "In einer Campaign Hierarchy fließen die Kennzahlen der untergeordneten Campaigns in die übergeordnete ein."
+      },
+      {
+        "id": "c",
+        "text": "Turn on Customizable Campaign Influence with one model for all three.",
+        "correct": false,
+        "explanation": "Campaign Influence verteilt Opportunity-Umsatz auf Campaigns. Es entsteht kein gemeinsamer Campaign-Datensatz mit allen Antworten."
+      },
+      {
+        "id": "d",
+        "text": "Give all three campaigns the same member status values for responses.",
+        "correct": false,
+        "explanation": "Gleiche Statuswerte machen die Campaigns vergleichbar, fassen ihre Zahlen aber nicht in einem Datensatz zusammen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'one campaign record' verlangt einen Datensatz, nicht nur eine Auswertung.",
+      "'of all three' verlangt Summen über alle drei Campaigns."
+    ],
+    "germanExplanation": "Mit dem Feld Parent Campaign entsteht eine Campaign Hierarchy. Die übergeordnete Campaign zeigt zusammengefasste Werte aller untergeordneten, zum Beispiel Total Responses in Hierarchy und Total Value Won Opportunities in Hierarchy. Die Felder müssen dafür auf der Seite sichtbar sein, und alle Campaigns brauchen dieselbe Währung.",
+    "source": "Eigene Formulierung; Salesforce Help: Understand Campaign Hierarchy, Campaign Fields.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.campaigns_hierarchy.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.campaigns_fields.htm&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "campaign-hierarchy"
+  },
+  {
+    "id": "q-adm-213",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Team features for accounts and opportunities are enabled, and the organization-wide default for accounts is Private. For one key account, the account owner wants a pre-sales engineer and a support specialist to work with the account and its cases, with each person's job shown on the account record. What should the account owner use?",
+    "questionTextDe": "Die Team-Funktionen für Accounts und Opportunities sind aktiviert, und der organisationsweite Standard (Organization-Wide Default) für Accounts ist Private. Für einen wichtigen Account möchte der Account Owner, dass ein Pre-Sales-Ingenieur und ein Support-Spezialist mit dem Account und seinen Cases arbeiten, wobei die Aufgabe jeder Person auf dem Account-Datensatz sichtbar ist. Was sollte der Account Owner verwenden?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Contact roles on the account with a suitable role value for each person.",
+        "correct": false,
+        "explanation": "Contact Roles verknüpfen Kontakte, also Personen beim Kunden, nicht die eigenen Benutzer. Sie geben keinen Zugriff."
+      },
+      {
+        "id": "b",
+        "text": "An opportunity team on the open opportunity that belongs to the account.",
+        "correct": false,
+        "explanation": "Ein Opportunity Team gehört zu einer Opportunity. Es gibt keinen Zugriff auf die Cases des Accounts."
+      },
+      {
+        "id": "c",
+        "text": "An account team with a team role and access levels for both colleagues.",
+        "correct": true,
+        "explanation": "Im Account Team erhält jedes Mitglied eine Rolle und Zugriffsstufen für Account, Contacts, Opportunities und Cases."
+      },
+      {
+        "id": "d",
+        "text": "A sharing rule based on the account owner that covers both colleagues.",
+        "correct": false,
+        "explanation": "Eine Owner-basierte Sharing Rule erfasst alle Accounts dieses Owners und zeigt keine Aufgabe auf dem Datensatz."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'For one key account' grenzt ein: Die Freigabe soll nur diesen einen Account betreffen.",
+      "'its cases' verlangt auch Zugriff auf die zugehörigen Cases.",
+      "'each person's job shown on the account record' verlangt eine sichtbare Rolle je Person."
+    ],
+    "germanExplanation": "Ein Account Team listet die beteiligten Kollegen auf dem Account, jeweils mit Team Role und Zugriffsstufen für Account und zugehörige Datensätze wie Cases. Teammitglieder kann der Account Owner oder jemand oberhalb in der Role Hierarchy hinzufügen.",
+    "source": "Eigene Formulierung; Salesforce Help: Working with Teams on Your Accounts, Account Team Fields.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.accountteam_add.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.accountteam_fields.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.accountteam_def.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "account-teams"
+  },
+  {
+    "id": "q-adm-214",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A retailer that already manages business customers in Lightning Experience is considering Person Accounts for its new consumer business. The administrator has to explain the consequences to the project team before the feature is enabled. Which two statements are true? (Choose two.)",
+    "questionTextDe": "Ein Händler, der in Lightning Experience bereits Geschäftskunden verwaltet, erwägt Person Accounts für sein neues Endkundengeschäft. Der Administrator muss dem Projektteam vor dem Aktivieren die Folgen erklären. Welche zwei Aussagen stimmen? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "A person account can get a parent account and join an account hierarchy.",
+        "correct": false,
+        "explanation": "Person Accounts unterstützen das Feld Parent Account nicht; für sie gibt es also keine Account Hierarchy."
+      },
+      {
+        "id": "b",
+        "text": "The feature stays in the org permanently once it has been turned on.",
+        "correct": true,
+        "explanation": "Nach dem Aktivieren lässt sich Person Accounts nicht mehr deaktivieren. Die Hilfe empfiehlt vorher eine Sandbox."
+      },
+      {
+        "id": "c",
+        "text": "A person account and a business account can be merged into one record.",
+        "correct": false,
+        "explanation": "Person Accounts lassen sich nur mit anderen Person Accounts zusammenführen."
+      },
+      {
+        "id": "d",
+        "text": "A lead with an empty Company field is converted into a person account.",
+        "correct": true,
+        "explanation": "In Lightning Experience werden Leads ohne Wert im Feld Company zu Person Accounts umgewandelt, Leads mit Wert zu Business Accounts."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'is considering' zeigt: Es wird noch entschieden, die Folgen sind vorab zu klären.",
+      "'in Lightning Experience' legt fest, welches Verhalten bei der Lead-Umwandlung gilt.",
+      "'Choose two' verlangt genau zwei richtige Antworten."
+    ],
+    "germanExplanation": "Person Accounts lässt sich nach dem Aktivieren nicht wieder ausschalten. In Lightning Experience entscheidet das Feld Company bei der Lead-Umwandlung: ohne Wert entsteht ein Person Account, mit Wert ein Business Account. Business Accounts bleiben daneben bestehen.",
+    "source": "Eigene Formulierung; Salesforce Help: Enable Person Accounts, Considerations for Using Person Accounts.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=account_person_enable.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.account_person_behavior.htm&type=5"
+      ],
+      "edition": "Business accounts: both Salesforce Classic and Lightning Experience; All Editions; Person accounts: Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "person-accounts"
+  },
+  {
+    "id": "q-adm-215",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Web-to-Lead feeds an active lead assignment rule, and its entries only cover visitors from Germany, Austria and Switzerland. A visitor from Portugal submits the form, and no rule entry matches. What happens to the new lead?",
+    "questionTextDe": "Web-to-Lead speist eine aktive Lead Assignment Rule, deren Einträge nur Besucher aus Deutschland, Österreich und der Schweiz abdecken. Eine Besucherin aus Portugal sendet das Formular ab, und kein Regeleintrag passt. Was passiert mit dem neuen Lead?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is assigned to the default lead owner chosen in the lead settings.",
+        "correct": true,
+        "explanation": "Findet die Assignment Rule keinen Owner, erhält der in den Lead Settings gewählte Default Lead Owner den Web-Lead."
+      },
+      {
+        "id": "b",
+        "text": "It goes to the user or queue of the first entry in the assignment rule.",
+        "correct": false,
+        "explanation": "Ein Eintrag greift nur, wenn seine Kriterien passen. Der erste Eintrag ist kein Auffangeintrag."
+      },
+      {
+        "id": "c",
+        "text": "It is assigned to the default lead creator selected for Web-to-Lead.",
+        "correct": false,
+        "explanation": "Den Default Lead Creator wählt man in den Web-to-Lead-Einstellungen für das Anlegen der Leads. Den Owner ohne Regeltreffer bestimmt der Default Lead Owner."
+      },
+      {
+        "id": "d",
+        "text": "It is rejected, so the visitor has to send the web form a second time.",
+        "correct": false,
+        "explanation": "Der Lead wird angelegt. Ein fehlender Treffer in der Regel verwirft ihn nicht."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'no rule entry matches' beschreibt den Ausnahmefall: Kein Kriterium trifft zu.",
+      "'What happens to the new lead' fragt nach dem Standardverhalten von Salesforce."
+    ],
+    "germanExplanation": "Passt kein Regeleintrag, weist Salesforce einen Web-Lead dem Default Lead Owner aus den Lead Settings zu. Als Absicherung empfiehlt die Hilfe zusätzlich einen letzten Regeleintrag ohne Kriterien.",
+    "source": "Eigene Formulierung; Salesforce Help: Who owns new web-generated leads?, Set Up Assignment Rules.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.faq_leads_who_owns_new.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.customize_leadsettings.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.setting_up_web-to-lead.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "lead-assignment-rules"
+  },
+  {
+    "id": "q-adm-216",
+    "certification": "administrator",
+    "examDomainId": "adm-sales-marketing",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Sales management has added the opportunity stage Verbal Agreement, and reps can already select it. Deals in this stage should be forecast as business the team promises to deliver, with a win likelihood of 90 percent filled in automatically. Which two changes to the stage value are needed? (Choose two.)",
+    "questionTextDe": "Die Vertriebsleitung hat die Opportunity Stage Verbal Agreement ergänzt, und die Reps können sie bereits auswählen. Abschlüsse in dieser Stage sollen im Forecast als Geschäft erscheinen, das das Team zusagt, und eine Abschlusswahrscheinlichkeit von 90 Prozent soll automatisch eingetragen werden. Welche zwei Änderungen am Stage-Wert sind nötig? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set the Forecast Category of this stage value to Commit.",
+        "correct": true,
+        "explanation": "Die Forecast Category des Stage-Werts bestimmt, wo der Betrag im Forecast zählt. Commit steht für zugesagtes Geschäft."
+      },
+      {
+        "id": "b",
+        "text": "Set the Type of this stage value to Closed/Won.",
+        "correct": false,
+        "explanation": "Damit gälte die Opportunity schon als gewonnen. Gewünscht ist eine Zusage, kein Abschluss."
+      },
+      {
+        "id": "c",
+        "text": "Set the Probability of this stage value to 90 percent.",
+        "correct": true,
+        "explanation": "Wechselt die Stage, übernimmt die Opportunity die Probability, die am Stage-Wert hinterlegt ist."
+      },
+      {
+        "id": "d",
+        "text": "Add guidance for success to this stage on the sales path.",
+        "correct": false,
+        "explanation": "Guidance for Success zeigt Hinweise an. Sie setzt keine Forecast Category und keine Probability."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'forecast as business the team promises to deliver' beschreibt die Kategorie im Forecast.",
+      "'filled in automatically' verlangt einen Vorgabewert, keine manuelle Eingabe.",
+      "'Choose two' verlangt genau zwei richtige Antworten."
+    ],
+    "germanExplanation": "Jeder Stage-Wert hat eine Forecast Category und eine Probability. Beim Wechsel der Stage werden beide Felder auf der Opportunity angepasst. Die Vorgaben pflegt man am Stage-Feld der Opportunity; Benutzer können die Forecast Category ihrer Opportunities noch ändern.",
+    "source": "Eigene Formulierung; Salesforce Help: Manage Opportunity Stage to Forecast Category Mappings, Edit or Delete Opportunity Stage Names.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.faq_forecasts_category_mapping.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000384827&type=1",
+        "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "opportunity-stages"
   },
   {
     "id": "fnd-new-001",
