@@ -12163,104 +12163,6 @@
     "topicKey": "knowledge"
   },
   {
-    "id": "adm-new-069",
-    "certification": "administrator",
-    "examDomainId": "adm-service-support",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "When a customer submits a support request via the company's Web-to-Case form, management wants an immediate personalized confirmation email sent to the customer with their new Case Number. Which native Salesforce rule type should the administrator configure?",
-    "questionTextDe": "Wenn ein Kunde eine Support-Anfrage über das Web-to-Case-Formular des Unternehmens einreicht, möchte das Management, dass dem Kunden sofort eine personalisierte Bestätigungs-E-Mail mit der neuen Case-Nummer geschickt wird. Welchen nativen Salesforce-Regeltyp sollte der Administrator konfigurieren?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "Case Escalation Rule",
-        "correct": false,
-        "explanation": "Eskalation greift erst, wenn ein Case zu lange offen ist."
-      },
-      {
-        "id": "b",
-        "text": "Duplicate Rule on Case",
-        "correct": false,
-        "explanation": "Sie warnt vor doppelten Datensätzen und verschickt keine Bestätigung."
-      },
-      {
-        "id": "c",
-        "text": "Case Assignment Rule",
-        "correct": false,
-        "explanation": "Sie bestimmt den Besitzer des Case, schreibt aber nicht dem Kunden."
-      },
-      {
-        "id": "d",
-        "text": "Case Auto-Response Rule",
-        "correct": true,
-        "explanation": "Sie schickt dem Kunden sofort die passende E-Mail-Vorlage."
-      }
-    ],
-    "signalWordAnalysis": [
-      "Signalbegriffe: \"submits a support request\", \"Web-to-Case form\", \"immediate personalized confirmation email sent to the customer\"."
-    ],
-    "germanExplanation": "Case Auto-Response Rules versenden sofort nach Erstellung eines Cases (über Web-to-Case, Email-to-Case oder Portal) eine passende E-Mail-Vorlage an den Kunden.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Set Up Auto-Response Rules.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
-    },
-    "topicKey": "auto-response-rules"
-  },
-  {
-    "id": "adm-new-070",
-    "certification": "administrator",
-    "examDomainId": "adm-service-support",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A support team needs a shared holding bucket for incoming Tier-1 Cases so any available Tier-1 agent can claim and take ownership of the next unassigned ticket. Which Salesforce feature should the administrator configure?",
-    "questionTextDe": "Ein Support-Team braucht einen gemeinsamen Sammelbereich für eingehende Tier-1-Cases, damit jeder verfügbare Tier-1-Agent den nächsten nicht zugewiesenen Ticket übernehmen und Eigentümer werden kann. Welche Salesforce-Funktion sollte der Administrator konfigurieren?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "A Public Group with Read-Only Case sharing",
-        "correct": false,
-        "explanation": "Eine Public Group kann keine Cases besitzen."
-      },
-      {
-        "id": "b",
-        "text": "A Case Team with Predefined Roles",
-        "correct": false,
-        "explanation": "Ein Case Team arbeitet gemeinsam an einem Case, sammelt aber keine neuen."
-      },
-      {
-        "id": "c",
-        "text": "A Case Queue containing the Tier-1 support agents",
-        "correct": true,
-        "explanation": "Neue Cases warten in der Queue, bis ein Agent sie übernimmt."
-      },
-      {
-        "id": "d",
-        "text": "A Territory Hierarchy for Support",
-        "correct": false,
-        "explanation": "Territories ordnen Datensätze wie Accounts, Leads und Opportunities zu, sind aber kein gemeinsames Case-Postfach."
-      }
-    ],
-    "signalWordAnalysis": [
-      "Signalbegriffe: \"shared holding bucket\", \"any available Tier-1 agent can claim and take ownership\"."
-    ],
-    "germanExplanation": "Queues dienen als gemeinsame Warteschlangen für nicht zugewiesene Datensätze (z. B. Cases oder Leads), aus denen berechtigte Gruppenmitglieder Datensätze übernehmen können.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Create Queues.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=service.setting_up_queues.htm&language=en_US&type=5",
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
-    },
-    "topicKey": "queue"
-  },
-  {
     "id": "adm-new-071",
     "certification": "administrator",
     "examDomainId": "adm-service-support",
@@ -14488,6 +14390,746 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "external-id-and-unique"
+  },
+  {
+    "id": "q-adm-234",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A support team in Lightning Experience has two Cases that one customer logged about the same broken printer; neither has attachments, and neither goes through Omni-Channel. Those two should become one record, while a complex installation request must be split so that a network specialist and a billing specialist each work on their own Case tied to the original. The reps have all Case permissions; which two actions should the administrator take? (Choose two.)",
+    "questionTextDe": "Ein Support-Team in Lightning Experience hat zwei Cases, die ein Kunde zum selben defekten Drucker angelegt hat; keiner hat Anhänge, und keiner läuft über Omni-Channel. Diese beiden sollen ein Datensatz werden, während eine komplexe Installationsanfrage so aufgeteilt werden muss, dass ein Netzwerkspezialist und ein Abrechnungsspezialist jeweils an einem eigenen, mit dem ursprünglichen Case verknüpften Case arbeiten. Die Mitarbeiter haben alle Case-Berechtigungen; welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Put both specialists into a Case Team on the original Case, each with their own role.",
+        "correct": false,
+        "explanation": "Ein Case Team bringt mehrere Personen an denselben Case. Die Spezialisten bekämen damit keinen eigenen Case."
+      },
+      {
+        "id": "b",
+        "text": "Enable Case Merge and let reps combine the two printer Cases into one master Case.",
+        "correct": true,
+        "explanation": "Case Merge führt bis zu drei Cases zu einem Master-Case zusammen. Vorher wird die Einstellung Case Merge aktiviert."
+      },
+      {
+        "id": "c",
+        "text": "Attach both printer Cases to one Entitlement so that they share its support terms.",
+        "correct": false,
+        "explanation": "Ein Entitlement regelt, welche Unterstützung ein Kunde erhält. Die beiden Cases blieben zwei Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "Create one Case per specialist and enter the original Case in the Parent Case field.",
+        "correct": true,
+        "explanation": "Über das Feld Parent Case entsteht eine Case Hierarchy. Sie eignet sich laut Hilfe, um einen Case auf mehrere Bearbeiter aufzuteilen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'should become one record' verlangt eine Zusammenführung der doppelten Cases.",
+      "'each work on their own Case tied to the original' verlangt getrennte Datensätze mit Verbindung zum Ausgangs-Case.",
+      "'(Choose two.)' verlangt je eine Aktion für beide Anliegen."
+    ],
+    "germanExplanation": "Doppelte Cases werden mit Case Merge zu einem Master-Case zusammengeführt. Zusammengehörige, aber getrennt zu bearbeitende Arbeit bildet man als Case Hierarchy über das Feld Parent Case ab. Zu beachten: Ein Merge lässt sich nicht rückgängig machen, und Cases mit Anhängen oder wartend in einer Omni-Channel-Queue werden nicht unterstützt.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.cases_set_up_lex_case_merge.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=cases_parent.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=service.cases_merge.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "case-merge-and-hierarchy"
+  },
+  {
+    "id": "q-adm-235",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "The Web-to-Case form on a company's public website is flooded with automated submissions. Genuine customers must still be able to send requests without signing in, but bot entries should no longer turn into Cases, and no Apex may be written. What should the administrator do?",
+    "questionTextDe": "Das Web-to-Case-Formular auf der öffentlichen Website einer Firma wird mit automatisierten Einsendungen überflutet. Echte Kunden müssen weiterhin Anfragen ohne Anmeldung senden können, aber Bot-Einträge sollen nicht mehr zu Cases werden, und es darf kein Apex geschrieben werden. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an assignment rule that sends web requests to a queue for daily spam review.",
+        "correct": false,
+        "explanation": "Eine Assignment Rule verteilt bereits angelegte Cases. Die Bot-Einträge würden weiterhin zu Cases."
+      },
+      {
+        "id": "b",
+        "text": "Add an auto-response rule that asks each sender to reply before work starts.",
+        "correct": false,
+        "explanation": "Eine Auto-Response Rule versendet Antworten auf neue Cases. Der Case ist dann schon angelegt."
+      },
+      {
+        "id": "c",
+        "text": "Require reCAPTCHA verification and publish the newly generated form HTML.",
+        "correct": true,
+        "explanation": "Mit Require reCAPTCHA Verification entstehen ohne bestandene Prüfung keine Cases. Das HTML muss neu erzeugt und auf der Website ersetzt werden."
+      },
+      {
+        "id": "d",
+        "text": "Set a default origin for web requests and hide those Cases from list views.",
+        "correct": false,
+        "explanation": "Ein Standardwert für Case Origin und gefilterte List Views ändern nur die Anzeige. Die Cases entstehen trotzdem."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'flooded with automated submissions' beschreibt Spam durch Bots.",
+      "'without signing in' schließt eine Anmeldung für echte Kunden aus.",
+      "'should no longer turn into Cases' verlangt, dass die Einträge gar nicht erst angelegt werden."
+    ],
+    "germanExplanation": "Für Spam im Web-to-Case-Formular empfiehlt Salesforce reCAPTCHA v2. Man registriert die Domain bei Google, aktiviert Require reCAPTCHA Verification und generiert das HTML neu. Bei aktivierter Einstellung werden Einsendungen ohne Verifizierung abgelehnt, und es wird kein Case angelegt.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.customizesupport_web_to_case_enable_recaptcha.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "web-to-case"
+  },
+  {
+    "id": "q-adm-236",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Support agents in a Lightning console type the same greetings and closing lines many times a day in emails, messaging conversations and call logs. They want to drop prepared sentences into whatever they are writing and change the wording afterwards, without changing any Case fields. What should the administrator set up?",
+    "questionTextDe": "Supportmitarbeiter in einer Lightning-Konsole tippen mehrmals täglich dieselben Begrüßungen und Schlusssätze in E-Mails, Messaging-Unterhaltungen und Anrufprotokolle. Sie möchten vorbereitete Sätze in das einfügen, was sie gerade schreiben, und die Formulierung danach anpassen, ohne Case-Felder zu ändern. Was sollte der Administrator einrichten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quick text messages assigned to the channels where agents write.",
+        "correct": true,
+        "explanation": "Quick Text fügt vordefinierte Nachrichten in E-Mails, Messaging und Log a Call ein. Danach lässt sich der Text noch anpassen."
+      },
+      {
+        "id": "b",
+        "text": "A macro that fills in the email body and updates the Case status.",
+        "correct": false,
+        "explanation": "Eine Macro führt mehrere Schritte aus. Diese hier ändert den Status, und das ist ausdrücklich nicht gewünscht."
+      },
+      {
+        "id": "c",
+        "text": "Lightning email templates containing the greeting and closing sentences.",
+        "correct": false,
+        "explanation": "E-Mail-Vorlagen dienen E-Mails. Messaging-Unterhaltungen und Anrufprotokolle decken sie nicht ab."
+      },
+      {
+        "id": "d",
+        "text": "Knowledge articles that contain the greeting and closing sentences.",
+        "correct": false,
+        "explanation": "Knowledge-Artikel halten Lösungswissen fest. Sie sind nicht dafür gedacht, kurze Sätze in laufende Texte zu setzen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'drop prepared sentences into whatever they are writing' verlangt Textbausteine, die in verschiedene Kanäle eingefügt werden.",
+      "'change the wording afterwards' verlangt, dass der eingefügte Text bearbeitbar bleibt.",
+      "'without changing any Case fields' schließt Aktionen aus, die Felder ändern."
+    ],
+    "germanExplanation": "Quick Text liefert vordefinierte Bausteine wie Begrüßungen und Antworten auf häufige Fragen. Jede Nachricht wird Kanälen zugeordnet, etwa Email, Messaging oder Phone (Log a Call); ohne Kanal ist sie nicht nutzbar. Nach dem Einfügen kann der Mitarbeiter den Text noch ändern. Eine Macro führt dagegen Arbeitsschritte aus.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.quick_text_setting_up.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.quick_text_create.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "quick-text"
+  },
+  {
+    "id": "q-adm-237",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Support reps work in a custom Lightning console app. While handling one Case they want their list of open Cases to stay on screen, and they want to jot down quick notes from wherever they are in the app. Which two features meet these needs? (Choose two.)",
+    "questionTextDe": "Supportmitarbeiter arbeiten in einer eigenen Lightning-Konsolen-App. Während sie einen Case bearbeiten, soll ihre Liste offener Cases auf dem Bildschirm bleiben, und sie möchten von überall in der App aus kurze Notizen festhalten. Welche zwei Funktionen erfüllen diese Anforderungen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Split view, which keeps the list beside the record that is open.",
+        "correct": true,
+        "explanation": "Mit Split View arbeitet man eine Liste ab, während der geöffnete Datensatz daneben sichtbar bleibt."
+      },
+      {
+        "id": "b",
+        "text": "Subtabs, which open related records under the current workspace tab.",
+        "correct": false,
+        "explanation": "Subtabs zeigen zugehörige Datensätze unter einem Workspace Tab. Sie halten die Liste offener Cases nicht sichtbar."
+      },
+      {
+        "id": "c",
+        "text": "An item in the app's utility bar, which sits along the bottom edge.",
+        "correct": true,
+        "explanation": "Die Utility Bar ist eine feste Fußzeile der App. Werkzeuge wie Notes öffnen sich dort in angedockten Fenstern."
+      },
+      {
+        "id": "d",
+        "text": "A pinned list view, which becomes the default view of the object.",
+        "correct": false,
+        "explanation": "Ein gepinntes List View bestimmt nur die Standardansicht. Neben dem geöffneten Case bleibt es dadurch nicht stehen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'stay on screen' verlangt, dass Liste und Datensatz gleichzeitig sichtbar sind.",
+      "'from wherever they are in the app' verlangt ein Werkzeug, das unabhängig von der Seite verfügbar ist.",
+      "'(Choose two.)' verlangt je eine Funktion für beide Wünsche."
+    ],
+    "germanExplanation": "In Lightning-Konsolen-Apps lässt sich eine Liste mit Split View neben den geöffneten Datensätzen abarbeiten. Die Utility Bar bietet unten in der App schnellen Zugriff auf Werkzeuge wie Notes und Recent Items. Subtabs ordnen zugehörige Datensätze, halten aber keine Liste offen.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=console_lex_intro.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "console-navigation"
+  },
+  {
+    "id": "q-adm-238",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "At a company that logs most Cases by phone, agents write new messages from the Case page, and a verified org-wide email address for the support team is available to them. Every new message started there should already show that address as sender, with no code and without agents choosing it or changing their personal settings. What should the administrator do?",
+    "questionTextDe": "In einer Firma, die die meisten Cases telefonisch erfasst, schreiben die Mitarbeiter neue Nachrichten von der Case-Seite aus, und eine verifizierte organisationsweite E-Mail-Adresse des Support-Teams steht ihnen zur Verfügung. Jede dort neu begonnene Nachricht soll diese Adresse bereits als Absender zeigen, ohne Code und ohne dass die Mitarbeiter sie auswählen oder ihre persönlichen Einstellungen ändern. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask each agent to set that address as their own return email address.",
+        "correct": false,
+        "explanation": "Die persönliche Antwortadresse ist eine Einstellung jedes Einzelnen und macht die organisationsweite Adresse nicht zur Vorgabe. Die Mitarbeiter müssten selbst handeln."
+      },
+      {
+        "id": "b",
+        "text": "Create a case auto-response rule that uses that address as the sender.",
+        "correct": false,
+        "explanation": "Auto-Response Rules senden automatische Antworten an Kunden. Sie steuern nicht die Absenderangabe in selbst geschriebenen E-Mails."
+      },
+      {
+        "id": "c",
+        "text": "Raise the access level in the org's email deliverability settings.",
+        "correct": false,
+        "explanation": "Deliverability regelt, welche E-Mails die Org überhaupt versenden darf, nicht welcher Absender vorausgewählt ist."
+      },
+      {
+        "id": "d",
+        "text": "Add a predefined value for the From field of the Case Email action.",
+        "correct": true,
+        "explanation": "Für das From-Feld der Email-Aktion lässt sich eine organisationsweite Adresse als vordefinierter Wert festlegen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'new messages' betrifft neu begonnene E-Mails, nicht Antworten oder Weiterleitungen.",
+      "'already show that address as sender' verlangt einen Vorgabewert.",
+      "'without agents choosing it or changing their personal settings' schließt Einstellungen der Mitarbeiter aus, 'with no code' schließt Apex aus."
+    ],
+    "germanExplanation": "Bei der Email-Aktion können Administratoren Felder mit vordefinierten Werten versehen. Für From sind unter anderem organisationsweite E-Mail-Adressen erlaubt. Grenze: Vordefinierte Werte gelten nicht für Reply und Forward aus diesem Aufruf.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.send_email_action_considerations.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000386781&language=en_US&type=1"
+      ],
+      "edition": "Lightning Experience and the Salesforce mobile app, Essentials, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "case-email-action"
+  },
+  {
+    "id": "q-adm-239",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A hardware seller has turned on entitlement management and wants agents to check, before they start work on a request, whether a particular business customer is eligible for support. No response or resolution times have to be tracked, and the company does not manage service contracts. What should the administrator set up?",
+    "questionTextDe": "Ein Hardwarehändler hat Entitlement Management aktiviert und möchte, dass die Mitarbeiter vor Beginn der Bearbeitung prüfen, ob ein bestimmter Geschäftskunde Anspruch auf Support hat. Es müssen keine Reaktions- oder Lösungszeiten verfolgt werden, und die Firma verwaltet keine Serviceverträge. Was sollte der Administrator einrichten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "An entitlement process with milestones for each warranty customer.",
+        "correct": false,
+        "explanation": "Entitlement Processes setzen zeitabhängige Schritte durch. Zeiten werden hier nicht verfolgt, und ein Prozess allein belegt noch keinen Anspruch."
+      },
+      {
+        "id": "b",
+        "text": "Entitlements on the customer accounts, shown as a related list.",
+        "correct": true,
+        "explanation": "Beim Modell Entitlements only prüfen die Mitarbeiter den Anspruch auf Account-, Contact- oder Asset-Ebene."
+      },
+      {
+        "id": "c",
+        "text": "Service contracts with contract line items for each warranty.",
+        "correct": false,
+        "explanation": "Service Contracts passen, wenn Verträge verwaltet, erneuert oder übertragen werden. Das ist hier ausdrücklich nicht der Fall."
+      },
+      {
+        "id": "d",
+        "text": "A case assignment rule that sorts Cases by warranty status.",
+        "correct": false,
+        "explanation": "Eine Assignment Rule verteilt Cases auf Personen oder Queues. Ob der Account anspruchsberechtigt ist, legt sie nicht fest."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'eligible for support' beschreibt die Prüfung eines Anspruchs.",
+      "'No response or resolution times have to be tracked' macht zeitgesteuerte Prozesse unnötig.",
+      "'does not manage service contracts' schließt das Vertragsmodell aus."
+    ],
+    "germanExplanation": "Für die Anspruchsprüfung gibt es mehrere Einrichtungsmodelle. Das einfachste, Entitlements only, passt, wenn kein Vertragsmanagement nötig ist: Die Mitarbeiter sehen die Entitlements am Account, Contact oder Asset. Entitlement Processes mit Milestones braucht man erst für zeitabhängige Schritte.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_determining_set_up.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "entitlements"
+  },
+  {
+    "id": "q-adm-240",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Case History entries for changes made by assignment and escalation rules should show a dedicated service user called Support Bot, not the name of a human administrator. Support Bot already has the System Administrator profile and a verified email address. What should the administrator do?",
+    "questionTextDe": "Einträge in der Case History zu Änderungen durch Assignment und Escalation Rules sollen einen eigenen Servicebenutzer namens Support Bot zeigen, nicht den Namen eines menschlichen Administrators. Support Bot hat bereits das Profil System Administrator und eine verifizierte E-Mail-Adresse. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Select Support Bot as Default Case Owner in Support Settings.",
+        "correct": false,
+        "explanation": "Default Case Owner bestimmt den Eigentümer für Cases, auf die kein Eintrag der Assignment Rule passt. In der History ändert das den Verursacher nicht."
+      },
+      {
+        "id": "b",
+        "text": "Select Support Bot as Default Workflow User in Process Automation Settings.",
+        "correct": false,
+        "explanation": "Der Default Workflow User gehört zu Workflow-Automatisierung. Den in der Case History genannten Nutzer für Case-Regeln legt Support Settings fest."
+      },
+      {
+        "id": "c",
+        "text": "Select Support Bot as Automated Case User in Support Settings.",
+        "correct": true,
+        "explanation": "Der Automated Case User wird in Case-Feed und Case History für automatische Änderungen angezeigt, auch durch Assignment und Escalation Rules."
+      },
+      {
+        "id": "d",
+        "text": "Turn on field history tracking for the Case Owner field.",
+        "correct": false,
+        "explanation": "Field History Tracking zeichnet Änderungen an einem Feld auf. Welcher Name bei automatischen Änderungen erscheint, ändert es nicht."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'changes made by assignment and escalation rules' betrifft automatische Änderungen.",
+      "'should show a dedicated service user' verlangt einen festgelegten Namen in der History.",
+      "'not the name of a human administrator' schließt eine Person als Anzeige aus."
+    ],
+    "germanExplanation": "In den Support Settings legt Automated Case User fest, wer in Case-Feed-Einträgen und in der Case History für automatische Änderungen steht, etwa durch Assignment, Auto-Response und Escalation Rules. Statt System kann ein Benutzer gewählt werden; er braucht das Profil System Administrator oder die Rechte Modify All Data, Send Email und Access Activities sowie eine verifizierte E-Mail-Adresse. Sein Name erscheint auch als Absender von Auto-Response-E-Mails.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=customize_supportrules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "support-settings"
+  },
+  {
+    "id": "q-adm-241",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A company with the required messaging licenses wants customers who are signed in to chat from inside its website and its mobile app. Customers often leave and come back hours later, sometimes on another device, and expect to see the earlier conversation and carry on. Which channel setup should the administrator choose?",
+    "questionTextDe": "Eine Firma mit den nötigen Messaging-Lizenzen möchte, dass angemeldete Kunden direkt auf ihrer Website und in ihrer Mobile App chatten. Kunden gehen oft weg und kommen Stunden später zurück, manchmal auf einem anderen Gerät, und erwarten, die frühere Unterhaltung zu sehen und fortzusetzen. Welche Kanaleinrichtung sollte der Administrator wählen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enhanced Chat for web and in-app, set up with user verification.",
+        "correct": true,
+        "explanation": "Enhanced Chat (früher Messaging for In-App and Web) bietet mit User Verification einen dauerhaften Verlauf, auch geräteübergreifend."
+      },
+      {
+        "id": "b",
+        "text": "Legacy Chat in an embedded window on the website and in the app.",
+        "correct": false,
+        "explanation": "Legacy Chat bietet laut Vergleich weder einen dauerhaften Verlauf noch asynchrone oder geräteübergreifende Unterhaltungen."
+      },
+      {
+        "id": "c",
+        "text": "Enhanced SMS with a company phone number shown on both.",
+        "correct": false,
+        "explanation": "SMS läuft über die Telefonnummer der Kunden außerhalb der Website und App, nicht als Chat darin."
+      },
+      {
+        "id": "d",
+        "text": "Enhanced WhatsApp linked from buttons on the website and the app.",
+        "correct": false,
+        "explanation": "WhatsApp führt Kunden aus Website und App heraus in einen anderen Dienst."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'from inside its website and its mobile app' verlangt einen Chat in den eigenen Oberflächen.",
+      "'sometimes on another device' und 'see the earlier conversation' verlangen einen dauerhaften, geräteübergreifenden Verlauf.",
+      "'signed in' deutet auf die Überprüfung der Nutzeridentität hin."
+    ],
+    "germanExplanation": "Enhanced Chat für Web und In-App hält den Gesprächsverlauf, erlaubt asynchrone Unterhaltungen und den Gerätewechsel, sofern User Verification eingerichtet ist. Legacy Chat kann das nicht. Damit Kunden zwischen Website und App dieselbe Unterhaltung weiterführen, erhalten beide Kanäle denselben Configuration Name.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=service.miaw_chat_vs_messaging.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.miaw_intro_landing.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=release-notes.rn_miaw_multiple_channels.htm&language=en_US&release=244&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "messaging-channels"
+  },
+  {
+    "id": "q-adm-242",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A service team wants its Agentforce agent to answer customer questions from product manuals that exist only as PDF files, with a citation for each answer. Data 360 (formerly Data Cloud) is set up, the required licenses are in place, and the agent has the Answer Questions with Knowledge action assigned. What should the administrator do?",
+    "questionTextDe": "Ein Serviceteam möchte, dass sein Agentforce-Agent Kundenfragen aus Produkthandbüchern beantwortet, die nur als PDF-Dateien vorliegen, und zu jeder Antwort eine Quellenangabe liefert. Data 360 (früher Data Cloud) ist eingerichtet, die nötigen Lizenzen sind vorhanden, und dem Agenten ist die Aktion Answer Questions with Knowledge zugewiesen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Copy the text of all manuals into the agent's subagent instructions.",
+        "correct": false,
+        "explanation": "Instructions steuern das Verhalten des Agenten. Sie indexieren keine Dateien und liefern keine Quellenangaben."
+      },
+      {
+        "id": "b",
+        "text": "Share the manuals with the agent user in a Salesforce Files library.",
+        "correct": false,
+        "explanation": "Die Data Library nimmt Knowledge-Artikel, hochgeladene Dateien oder Custom Retriever als Quelle. Ein in Files geteilter Ordner ist keine davon."
+      },
+      {
+        "id": "c",
+        "text": "Attach each manual as a file to the matching product record in Salesforce.",
+        "correct": false,
+        "explanation": "Angehängte Dateien am Produkt werden dadurch nicht als Wissensquelle des Agenten indexiert."
+      },
+      {
+        "id": "d",
+        "text": "Put the files in a data library, add it to the agent and show sources.",
+        "correct": true,
+        "explanation": "Eine dateibasierte Data Library indexiert die PDFs für das Grounding. Mit Show Sources erscheinen Quellenangaben in der Antwort."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'exist only as PDF files' verlangt eine Quelle, die Dateien indexieren kann.",
+      "'with a citation for each answer' verlangt sichtbare Quellen.",
+      "'answer customer questions from product manuals' beschreibt das Grounding auf eigenen Inhalten."
+    ],
+    "germanExplanation": "Die Agentforce Data Library indexiert die Inhalte, auf die der Agent seine Antworten stützen soll, zum Beispiel Knowledge-Artikel oder hochgeladene Dateien. Man wählt bei der Bibliothek die Datenquelle, lädt die PDF-Dateien hoch, wartet auf den Status Ready und wählt sie beim Agenten aus. Show Sources fügt Quellenangaben hinzu.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_setup_data_sources.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=ai.data_library_parent.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=ai.data_library_file_upload.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions with Foundations, or Agentforce 1 or Einstein 1 Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-data-library"
+  },
+  {
+    "id": "q-adm-243",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Sales reps want to click a button on an Account record page and have a draft summary written into a custom long text field called Account Overview, then edit it before saving. The page uses Dynamic Forms, the required licenses are in place, and no flow should be built. Which prompt template type should the administrator create?",
+    "questionTextDe": "Vertriebsmitarbeiter möchten auf einer Account-Datensatzseite auf eine Schaltfläche klicken, damit ein Entwurf einer Zusammenfassung in das eigene Langtextfeld Account Overview geschrieben wird, den sie vor dem Speichern bearbeiten. Die Seite nutzt Dynamic Forms, die nötigen Lizenzen sind vorhanden, und es soll kein Flow gebaut werden. Welchen Prompt-Template-Typ sollte der Administrator erstellen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Record Summary template that the Summarize Record action runs.",
+        "correct": false,
+        "explanation": "Record-Summary-Vorlagen werden von der Aktion Summarize Record genutzt. Sie füllen nicht per Klick ein bestimmtes Feld auf der Seite."
+      },
+      {
+        "id": "b",
+        "text": "A Field Generation template created for the Account object.",
+        "correct": true,
+        "explanation": "Field-Generation-Vorlagen erzeugen Feldinhalte: Ein Klick auf die Schaltfläche füllt das Feld mit der Ausgabe."
+      },
+      {
+        "id": "c",
+        "text": "A Sales Email template grounded on data from the Account.",
+        "correct": false,
+        "explanation": "Sales-Email-Vorlagen erstellen E-Mails an Kunden, keine Feldinhalte auf dem Account."
+      },
+      {
+        "id": "d",
+        "text": "A Flex template with the Account record defined as an input.",
+        "correct": false,
+        "explanation": "Flex-Vorlagen decken Fälle ab, die andere Typen nicht abdecken. Für ein Feld per Klick ist ohne Flow der Field-Generation-Typ vorgesehen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'click a button on an Account record page' und 'written into a custom long text field' beschreiben das Befüllen eines Feldes per Klick.",
+      "'edit it before saving' zeigt, dass der Text ein Entwurf bleibt.",
+      "'no flow should be built' schließt Umwege über Automatisierung aus."
+    ],
+    "germanExplanation": "Prompt Builder kennt mehrere Vorlagentypen. Field Generation erzeugt Inhalte für Datensatzfelder in Lightning; Benutzer starten den Prompt per Schaltfläche. Für die Seite wird Dynamic Forms benötigt. Record Summary dient der Aktion Summarize Record, Sales Emails erstellen E-Mails, Flex ist für Fälle, die kein anderer Typ abdeckt.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.prompt_builder_standard_template_types.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.prompt_builder_create_field_gen_prompt_template.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, and Unlimited Editions with the Einstein for Platform, or Einstein or Agentforce for Sales or Service add-on, or Agentforce Foundations",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "prompt-template-types"
+  },
+  {
+    "id": "q-adm-244",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A service agent answers customers on an enhanced messaging channel and already has the Escalation subagent, while Omni-Channel and a support queue are set up. When a customer asks for a person, the conversation must move to that queue. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Ein Service-Agent beantwortet Kunden in einem Enhanced-Messaging-Kanal und hat bereits den Escalation Subagent, während Omni-Channel und eine Support-Queue eingerichtet sind. Wenn ein Kunde nach einer Person fragt, muss die Unterhaltung in diese Queue wechseln. Welche zwei Schritte sollte der Administrator unternehmen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build and activate an Omni-Channel flow that routes to the queue.",
+        "correct": true,
+        "explanation": "Für die Übergabe braucht es einen Omni-Channel-Flow (outbound), der das Gespräch an ein Ziel wie die Queue weiterleitet; er muss aktiv sein."
+      },
+      {
+        "id": "b",
+        "text": "Add a Case escalation rule that reassigns waiting cases to the queue.",
+        "correct": false,
+        "explanation": "Case Escalation Rules eskalieren Cases nach Zeitablauf. Eine laufende Messaging-Unterhaltung übergeben sie nicht."
+      },
+      {
+        "id": "c",
+        "text": "Write the queue's name into the instructions of the Escalation subagent.",
+        "correct": false,
+        "explanation": "Instructions beschreiben das Verhalten des Agenten. Sie legen kein Routing-Ziel fest."
+      },
+      {
+        "id": "d",
+        "text": "Pick a routing flow as Escalation Flow on the agent's Messaging connection.",
+        "correct": true,
+        "explanation": "In Agentforce Builder (früher Agent Builder) wird der Flow bei der Messaging-Verbindung im Abschnitt Escalations als Escalation Flow ausgewählt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'asks for a person' ist der Auslöser für die Übergabe an Menschen.",
+      "'must move to that queue' verlangt ein Routing-Ziel.",
+      "'(Choose two.)' verlangt je einen Schritt zum Bauen und zum Verbinden."
+    ],
+    "germanExplanation": "Bei Service-Agents auf Enhanced-Messaging-Kanälen übergibt ein outbound Omni-Channel-Flow die Unterhaltung an Mitarbeiter, Queue oder anderen Agenten. Der Flow wird aktiviert und in Agentforce Builder (früher Agent Builder) bei der Messaging-Verbindung als Escalation Flow ausgewählt. Testen lässt sich die Eskalation nur auf einem verbundenen Kanal, nicht in Agentforce Builder.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.service_agent_escalation.htm&type=5",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-escalation"
+  },
+  {
+    "id": "q-adm-245",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A service agent is live, Data 360 (formerly Data Cloud) is set up with the needed add-ons, the org uses several data spaces, and no monitoring settings have been changed. From now on, the administrator wants to see how the agent handled each real customer conversation and use that data in reports. What should the administrator turn on or do?",
+    "questionTextDe": "Ein Service-Agent ist live, Data 360 (früher Data Cloud) ist mit den nötigen Add-ons eingerichtet, die Org nutzt mehrere Data Spaces, und es wurden noch keine Überwachungseinstellungen geändert. Ab jetzt möchte der Administrator sehen, wie der Agent jede echte Kundenunterhaltung bearbeitet hat, und diese Daten in Berichten nutzen. Was sollte der Administrator einschalten oder tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create test cases in Agentforce Testing Center from typical customer questions.",
+        "correct": false,
+        "explanation": "Testing Center prüft erwartetes Verhalten mit Testfällen. Echte Kundenunterhaltungen zeichnet es nicht auf."
+      },
+      {
+        "id": "b",
+        "text": "Turn on Agentforce Session Tracing to capture every agent session.",
+        "correct": true,
+        "explanation": "Session Tracing erfasst Interaktionen mit dem Agenten und speichert sie in Data 360 (früher Data Cloud), wo sich Reports und Dashboards bauen lassen."
+      },
+      {
+        "id": "c",
+        "text": "Review the Setup Audit Trail for entries created under the agent user.",
+        "correct": false,
+        "explanation": "Setup Audit Trail protokolliert Änderungen an der Konfiguration, nicht den Ablauf von Kundengesprächen."
+      },
+      {
+        "id": "d",
+        "text": "Open the agent preview and retype the customers' recent questions.",
+        "correct": false,
+        "explanation": "Die Agent-Vorschau erzeugt neue Testgespräche. Die echten Unterhaltungen lassen sich damit nicht nachvollziehen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'real customer conversation' verlangt Daten aus dem Live-Betrieb, nicht aus Tests.",
+      "'From now on' bedeutet: künftige Sitzungen sollen erfasst werden.",
+      "'use that data in reports' verlangt gespeicherte, auswertbare Daten.",
+      "'uses several data spaces' zeigt: Die Aufzeichnung ist dort nicht automatisch eingeschaltet."
+    ],
+    "germanExplanation": "Agentforce Session Tracing erfasst Interaktionen mit Agenten von Anfang bis Ende und legt sie in Data 360 (früher Data Cloud) ab. Darauf lassen sich Reports, Dashboards und Abfragen aufbauen. Standardmäßig ist es ausgeschaltet (bei Orgs mit nur einem Data Space eingeschaltet).",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_session_trace.htm&language=en_US&type=5",
+      "edition": "Enterprise, Performance, and Unlimited Editions with an Einstein for Sales, Einstein for Platform, Einstein for Service, Einstein 1 Service, or Einstein GPT Service add-on",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-session-tracing"
+  },
+  {
+    "id": "q-adm-246",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "LLM data masking is turned on in the Einstein Trust Layer, and one prompt template is used both directly for service replies and by an agent through an action. The privacy team asks where sensitive values are masked before they reach the model. What should the administrator tell them?",
+    "questionTextDe": "LLM Data Masking ist im Einstein Trust Layer eingeschaltet, und ein Prompt Template wird sowohl direkt für Service-Antworten als auch von einem Agenten über eine Aktion genutzt. Das Datenschutzteam fragt, wo sensible Werte maskiert werden, bevor sie das Modell erreichen. Was sollte der Administrator sagen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Masking covers the direct service replies, not the calls by the agent.",
+        "correct": true,
+        "explanation": "Laut Hilfe ist das Maskieren bei Aufrufen über eine Agent-Aktion deaktiviert. Bei direkter Nutzung gilt die Konfiguration im Trust Layer."
+      },
+      {
+        "id": "b",
+        "text": "Zero data retention replaces masking, so neither path sends sensitive values.",
+        "correct": false,
+        "explanation": "Zero Data Retention regelt, dass der Anbieter Daten nicht speichert. Die Werte werden dennoch übertragen."
+      },
+      {
+        "id": "c",
+        "text": "The agent user's field permissions mask the values in both paths.",
+        "correct": false,
+        "explanation": "Feldberechtigungen steuern, worauf ein Benutzer zugreifen darf. Sie ersetzen nicht die Maskierung im Trust Layer."
+      },
+      {
+        "id": "d",
+        "text": "Adding the template to an agent action switches masking on for both paths.",
+        "correct": false,
+        "explanation": "Die Hilfe beschreibt das Gegenteil: Beim Aufruf durch eine Agent-Aktion ist Masking deaktiviert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'used both directly for service replies and by an agent through an action' beschreibt zwei Wege, dasselbe Template aufzurufen.",
+      "'before they reach the model' fragt nach der Maskierung vor der Übertragung an das LLM.",
+      "'turned on in the Einstein Trust Layer' zeigt, dass die Einstellung aktiv ist."
+    ],
+    "germanExplanation": "Pattern- und feldbasiertes Data Masking ist für Agenten deaktiviert. Ein Prompt Template verhält sich je nach Aufrufweg unterschiedlich: direkt genutzt wird nach der Trust-Layer-Konfiguration maskiert, über eine Agent-Aktion nicht. Die Zusage zur Zero Data Retention gilt unabhängig davon, ersetzt aber keine Maskierung.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-trust-layer"
+  },
+  {
+    "id": "q-adm-247",
+    "certification": "administrator",
+    "examDomainId": "adm-agentforce",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A new Agentforce Employee agent is active, and neither the sales reps nor a new colleague on the admin team can use or edit it yet. The reps must be able to chat with the agent, and the colleague, who lacks Customize Application, must be able to change it in Agentforce Builder (formerly Agent Builder). Which two actions meet these needs? (Choose two.)",
+    "questionTextDe": "Ein neuer Agentforce Employee Agent ist aktiv, und weder die Vertriebsmitarbeiter noch ein neuer Kollege im Admin-Team können ihn bisher nutzen oder bearbeiten. Die Mitarbeiter müssen mit dem Agenten chatten können, und der Kollege, dem Customize Application fehlt, muss ihn in Agentforce Builder (früher Agent Builder) ändern können. Welche zwei Aktionen erfüllen diese Anforderungen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assign the permission set of the agent user to each of the sales reps.",
+        "correct": false,
+        "explanation": "Den Zugriff auf einen Employee Agent regelt man über Agent Access in Permission Sets oder Profilen, nicht über das Permission Set eines Agent User."
+      },
+      {
+        "id": "b",
+        "text": "Under Enabled Agent Access, select the agent in the reps' permission set.",
+        "correct": true,
+        "explanation": "Über Enabled Agent Access in einem Permission Set erhalten die zugewiesenen Personen Zugriff auf den Employee Agent."
+      },
+      {
+        "id": "c",
+        "text": "Give the colleague a permission set with Manage AI Agents.",
+        "correct": true,
+        "explanation": "Zum Bauen und Verwalten von Employee Agents braucht man Manage AI Agents oder Customize Application."
+      },
+      {
+        "id": "d",
+        "text": "Share the agent's data library with the sales role in the hierarchy.",
+        "correct": false,
+        "explanation": "Eine Data Library liefert dem Agenten Wissen. Sie gewährt weder den Zugriff auf den Agenten noch Bearbeitungsrechte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'reps must be able to chat with the agent' verlangt Zugriff auf den Agenten.",
+      "'change it in Agentforce Builder' verlangt eine Berechtigung zum Verwalten im Agentforce Builder (früher Agent Builder).",
+      "'who lacks Customize Application' schließt die zweite erlaubte Berechtigung aus.",
+      "'(Choose two.)' verlangt je eine Aktion für beide Anforderungen."
+    ],
+    "germanExplanation": "Zugriff auf Employee Agents steuert man mit Permission Sets oder Profilen: auf der Seite Agent Access in Agentforce Builder (früher Agent Builder) oder in den Einstellungen Enabled Agent Access. Zum Bauen und Verwalten braucht man die Berechtigung Manage AI Agents oder Customize Application.",
+    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_manage_aea_access.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-employee-agent-access"
   },
   {
     "id": "fnd-new-001",
