@@ -862,47 +862,47 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A project team wants an internal space to discuss updates and share files about a specific initiative, without it being visible to the entire company. What should the administrator recommend?",
-    "questionTextDe": "Ein Projektteam möchte einen internen Raum, um Updates zu diskutieren und Dateien zu einer bestimmten Initiative zu teilen – ohne für die gesamte Firma sichtbar zu sein. Was sollte der Administrator empfehlen?",
+    "questionText": "A project team wants an internal workspace to discuss updates and share files for an initiative. Nonmembers may find the workspace name and request access, while only members should see its posts and files. What should the administrator set up?",
+    "questionTextDe": "Ein Projektteam möchte einen internen Arbeitsbereich, um Updates zu diskutieren und Dateien zu einer Initiative zu teilen. Nichtmitglieder dürfen den Namen des Bereichs finden und Zugriff anfragen, doch nur Mitglieder sollen Beiträge und Dateien sehen. Was sollte der Administrator einrichten?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "A private Chatter group with only the project members added.",
+        "text": "A Private Chatter group with only the project members added",
         "correct": true,
-        "explanation": "Chatter Groups können privat sein und sind für genau diese Art von themenbezogener Zusammenarbeit gedacht."
+        "explanation": "Eine Private Chatter Group erlaubt nur Mitgliedern, Beiträge und Dateien zu sehen; Nichtmitglieder können sie finden und eine Aufnahme anfragen (Nutzer mit „View All Data“ oder „Modify All Data“ sehen allerdings weiterhin alle Inhalte)."
       },
       {
         "id": "b",
-        "text": "A public group that is used only for sharing rules and has no feed for posts.",
+        "text": "A Public Group used solely for sharing rules without a feed",
         "correct": false,
-        "explanation": "Public Groups sind primär ein Sharing-Mechanismus, kein Diskussions- oder Kollaborationsraum."
+        "explanation": "Public Groups bündeln Nutzer primär für Sharing Rules und Ordnerzugriffe, bieten aber keinen Diskussions- oder Dateiaustausch-Feed."
       },
       {
         "id": "c",
-        "text": "A dashboard shared with the whole company.",
+        "text": "A Public Chatter group open to every employee in the company",
         "correct": false,
-        "explanation": "Ein Dashboard zeigt Daten an, ist aber kein Diskussionsraum und wäre hier sogar zu breit sichtbar."
+        "explanation": "In einer Public Chatter Group können alle Mitarbeitenden ohne Anfrage beitreten sowie sämtliche Beiträge und Dateien einsehen."
       },
       {
         "id": "d",
-        "text": "A new role in the role hierarchy.",
+        "text": "A new role placed directly beneath the manager in the hierarchy",
         "correct": false,
-        "explanation": "Rollen steuern Sichtbarkeit von Datensätzen, nicht Team-Kommunikation."
+        "explanation": "Rollen in der Role Hierarchy steuern den Datensatzzugriff über Besitzergrenzen hinweg, schaffen aber keinen Team-Feed für Dateien und Beiträge."
       }
     ],
     "signalWordAnalysis": [
-      "'discuss updates and share files' sowie 'without it being visible to the entire company' verweisen auf eine private Chatter Group."
+      "'discuss updates and share files' und 'find the workspace name and request access' zusammen mit 'only members should see its posts and files' verweisen auf eine Private Chatter Group."
     ],
-    "germanExplanation": "Chatter Groups sind das Werkzeug für themenbezogene, ggf. private Zusammenarbeit innerhalb Salesforce.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Private Chatter Groups verbergen Beiträge, Kommentare und Dateien vor regulären Nichtmitgliedern, während die Gruppe auffindbar bleibt und Beitrittsanfragen möglich sind (Ausnahme: Nutzer mit „View All Data“ oder „Modify All Data“). Wichtig: Chatter muss in der Org aktiv sein – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help: Chatter Groups (experience.collab_group_about.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "chatter-groups-and-feed-tracking"
   },
@@ -1863,47 +1863,47 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Field service technicians need to view and update Case records while working at customer sites with unreliable internet access. Which tool best supports this?",
-    "questionTextDe": "Außendiensttechniker müssen Case-Datensätze bei Kunden vor Ort einsehen und aktualisieren – mit unzuverlässigem Internetzugang. Welches Werkzeug unterstützt dies am besten?",
+    "questionText": "Field service technicians need to view and update Case records while working at customer sites with unreliable internet access. Which setup best supports this?",
+    "questionTextDe": "Außendiensttechniker müssen Case-Datensätze bei Kunden vor Ort mit unzuverlässigem Internetzugang einsehen und aktualisieren. Welche Einrichtung unterstützt dies am besten?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Chatter Groups",
+        "text": "Chatter Groups configured with feed tracking for mobile notifications",
         "correct": false,
-        "explanation": "Chatter dient der internen Kommunikation, nicht der mobilen Datensatzbearbeitung."
+        "explanation": "Chatter Groups dienen der Teamkommunikation im Feed, ermöglichen aber keine Offline-Bearbeitung von Case-Datensätzen."
       },
       {
         "id": "a",
-        "text": "The Salesforce Mobile App, which supports limited offline access.",
+        "text": "The Salesforce Mobile App with caching and Offline Edit enabled in Setup",
         "correct": true,
-        "explanation": "Die Salesforce Mobile App ist für unterwegs konzipiert und unterstützt eingeschränkten Offline-Zugriff auf bereits geladene Datensätze."
+        "explanation": "Die Salesforce Mobile App für Android und iOS unterstützt das Anzeigen zwischengespeicherter Datensätze per Caching; für das Anlegen, Bearbeiten und Löschen ohne Verbindung muss zusätzlich „Offline Edit“ (Enable offline create, edit, and delete) unter Setup > Salesforce Offline aktiviert sein."
       },
       {
         "id": "c",
-        "text": "Outlook Integration",
+        "text": "Outlook Integration configured to sync desktop email threads locally",
         "correct": false,
-        "explanation": "Bezieht sich auf E-Mail-Programme am Arbeitsplatz, nicht auf mobile Außendienst-Nutzung."
+        "explanation": "Die Outlook Integration arbeitet im E-Mail-Postfach am Arbeitsplatz und bietet keine Offline-Datensatzbearbeitung im Außendienst."
       },
       {
         "id": "d",
-        "text": "Lightning App Builder, which stores every record page offline on the device.",
+        "text": "Lightning App Builder configured to store every record page locally",
         "correct": false,
-        "explanation": "Ein Konfigurationswerkzeug für Administratoren, kein Endnutzer-Werkzeug für den Außendienst."
+        "explanation": "Der Lightning App Builder gestaltet Seitenlayouts in Lightning, speichert aber keine Datensätze offline auf Endgeräten."
       }
     ],
     "signalWordAnalysis": [
-      "'working at customer sites with unreliable internet access' verweist auf eine mobile Lösung mit Offline-Fähigkeit."
+      "'view and update Case records' und 'working at customer sites with unreliable internet access' verweisen auf die Salesforce Mobile App mit Caching und Offline Edit."
     ],
-    "germanExplanation": "Die Salesforce Mobile App ist die passende Lösung für mobile Mitarbeitende mit eingeschränkter Konnektivität.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Für das reine Anzeigen im Offline-Modus nutzt die Salesforce Mobile App (Android und iOS) das Caching. Sollen Datensätze ohne Internetverbindung auch erstellt, bearbeitet oder gelöscht werden, muss unter Setup > Salesforce Offline zusätzlich zum Caching die Option „Offline Edit“ („Enable offline create, edit, and delete in Salesforce for Android and iOS“) aktiviert sein.",
+    "source": "Salesforce Help: Enable Offline Access and Offline Edit (xcloud.salesforce_app_enable_offline_access.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_offline.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_enable_offline_access.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_whats_available_offline.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_offline.htm&language=en_US&type=5"
       ],
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions (Lightning Experience); all editions except Database.com (Salesforce Classic)",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "salesforce-mobile-app"
   },
@@ -5084,44 +5084,45 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales rep just had a phone call with a prospect and needs a reminder to send a follow-up proposal in three days. What should the rep create?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter hat gerade ein Telefonat mit einem Interessenten geführt und braucht eine Erinnerung, in drei Tagen ein Folgeangebot zu senden. Was sollte der Mitarbeiter erstellen?",
+    "questionText": "A sales rep just finished a call with a prospect and wants a popup alert in three days to send a follow-up proposal. What should the rep create?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter hat gerade ein Telefonat mit einem Interessenten beendet und möchte in drei Tagen eine Popup-Erinnerung, um ein Folgeangebot zu senden. Was sollte der Mitarbeiter erstellen?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "An Event scheduled for right now.",
+        "text": "An Event scheduled for right now without attendees",
         "correct": false,
-        "explanation": "Events sind für terminierte Treffen mit Datum/Uhrzeit gedacht, nicht für eine einfache Erinnerung an eine spätere Aufgabe."
+        "explanation": "Events bilden Termine mit konkreter Start- und Endzeit im Kalender ab und erzeugen hier keinen passenden Aufgaben-Follow-up in drei Tagen."
       },
       {
         "id": "a",
-        "text": "A Task with a due date three days out.",
+        "text": "A Task with Due Date in three days and Reminder Set",
         "correct": true,
-        "explanation": "Tasks sind für To-do-Erinnerungen mit einem Fälligkeitsdatum gedacht, genau wie hier beschrieben."
+        "explanation": "Tasks bilden persönliche To-dos mit einem Fälligkeitsdatum (Due Date) ab; für eine Popup-Erinnerung muss zusätzlich das separate Feld „Reminder Set“ aktiviert werden."
       },
       {
         "id": "c",
-        "text": "A Chatter post tagging the manager.",
+        "text": "A Chatter post mentioning the sales manager today",
         "correct": false,
-        "explanation": "Informiert nur informell, erzeugt aber keine strukturierte Erinnerung mit Fälligkeitsdatum."
+        "explanation": "Ein Chatter-Post benachrichtigt im Feed, legt aber weder eine terminierte Aufgabe noch eine gezielte Popup-Erinnerung in drei Tagen an."
       },
       {
         "id": "d",
-        "text": "A new Campaign.",
+        "text": "A Campaign record assigned to the prospect account",
         "correct": false,
-        "explanation": "Campaigns bilden Marketingaktivitäten ab, keine persönliche Erinnerung."
+        "explanation": "Campaigns verwalten Marketingmaßnahmen und dienen nicht als persönliche Aufgaben- oder Terminerinnerung."
       }
     ],
     "signalWordAnalysis": [
-      "'needs a reminder to send a follow-up' und 'in three days' sind das Signal für eine Task mit Fälligkeitsdatum."
+      "'wants a popup alert in three days' und 'send a follow-up proposal' verweisen auf eine Task mit Due Date und aktiviertem Reminder Set."
     ],
-    "germanExplanation": "Tasks sind das Standardwerkzeug für persönliche To-dos mit einem Fälligkeitsdatum, im Unterschied zu Events, die einen konkreten Termin abbilden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Tasks sind das Standardwerkzeug für persönliche To-dos mit einem Fälligkeitsdatum (Due Date). Eine Popup-Erinnerung entsteht dabei nicht automatisch allein durch das Fälligkeitsdatum, sondern über das davon getrennte Feld „Reminder Set“.",
+    "source": "Salesforce Help: Task Fields (sf.task_fields.htm) & Activities (sales.activities.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.activities.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=sf.task_fields.htm&language=en_US&type=5",
+      "furtherUrls": [],
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions except Personal",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "activities-tasks-and-events"
   },
@@ -5133,44 +5134,47 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales rep needs to schedule a one-hour product demo meeting next Tuesday at 2 PM with the customer and invite two internal colleagues, so it appears correctly on everyone's calendar. What should the rep create?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter muss einen einstündigen Produktdemo-Termin für nächsten Dienstag um 14 Uhr mit dem Kunden planen und zwei interne Kollegen einladen, damit er korrekt in jedermanns Kalender erscheint. Was sollte der Mitarbeiter erstellen?",
+    "questionText": "In Lightning Experience, a sales rep needs to schedule a one-hour product demo next Tuesday at 2 PM and send calendar invitations to the customer and two colleagues. What should be used and configured?",
+    "questionTextDe": "In Lightning Experience muss ein Vertriebsmitarbeiter eine einstündige Produktdemo nächsten Dienstag um 14 Uhr planen und Kalendereinladungen an den Kunden sowie zwei Kollegen senden. Was sollte genutzt und eingerichtet sein?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "A Task due next Tuesday.",
+        "text": "A Task due next Tuesday with Reminder Set enabled on the activity layout",
         "correct": false,
-        "explanation": "Tasks sind To-dos mit Fälligkeitsdatum, sie bilden keinen konkreten Termin mit Uhrzeit und Teilnehmern im Kalender ab."
+        "explanation": "Tasks sind To-dos mit Fälligkeitsdatum, keine Kalendertermine mit Teilnehmern und externen Einladungen."
       },
       {
         "id": "c",
-        "text": "A Chatter post on the account that announces the date and time of the meeting.",
+        "text": "A Chatter post on the Account with @mentions for the two colleagues",
         "correct": false,
-        "explanation": "Informiert nur informell, erscheint aber nicht als Termin im Kalender."
+        "explanation": "Ein Chatter-Post informiert nur im internen Feed, erstellt aber keinen Kalendertermin und versendet keine Kalendereinladungen."
       },
       {
         "id": "a",
-        "text": "An Event with the specified date, time, and invitees.",
+        "text": "An Event with attendees, backed by Event Sync via Einstein Activity Capture",
         "correct": true,
-        "explanation": "Events bilden konkrete Termine mit Datum, Uhrzeit und Teilnehmern ab und erscheinen im Kalender aller Eingeladenen."
+        "explanation": "Events bilden Termine mit Datum, Uhrzeit und Teilnehmern (Attendees) ab. Damit Einladungen aus Lightning Experience versendet und Kalender abgeglichen werden, muss Event Sync eingerichtet sein (für Neukunden über Einstein Activity Capture)."
       },
       {
         "id": "d",
-        "text": "A new Case for the meeting.",
+        "text": "A Case record assigned to a queue with the scheduled meeting time",
         "correct": false,
-        "explanation": "Cases sind für Support-Anfragen gedacht, nicht für Terminplanung."
+        "explanation": "Cases sind Support-Anfragen und dienen nicht zur Terminplanung oder zum Versand von Kalendereinladungen."
       }
     ],
     "signalWordAnalysis": [
-      "'schedule a one-hour', 'at 2 PM' und 'invite two internal colleagues' verweisen eindeutig auf ein Event statt eine Task."
+      "'In Lightning Experience', 'schedule a one-hour product demo next Tuesday at 2 PM' und 'send calendar invitations' verweisen auf ein Event mit Event Sync über Einstein Activity Capture."
     ],
-    "germanExplanation": "Events bilden konkrete Termine mit Datum, Uhrzeit und Teilnehmern ab und erscheinen entsprechend im Kalender, im Unterschied zu Tasks als reinen To-dos.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Events bilden konkrete Termine mit Uhrzeit und Attendees ab. Wichtig in Lightning Experience: Damit Einladungen an Teilnehmer gesendet und Termine mit externen Kalendern synchronisiert werden, muss Event Sync eingerichtet sein – für neue Kunden über Einstein Activity Capture (Lightning Sync ist für Neukunden nicht mehr verfügbar).",
+    "source": "Salesforce Help: Set Up Users to Send Invitations (sales.customizeactivities_event_invite_lex.htm) & Considerations for Using Events in Lightning Experience (sf.creating_events_lex.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.activities.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=sales.customizeactivities_event_invite_lex.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.creating_events_lex.htm&language=en_US&type=5"
+      ],
+      "edition": "Events: Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app in Professional, Enterprise, Unlimited, and Developer Editions; Einstein Activity Capture: Lightning Experience and all versions of the Salesforce mobile app in Essentials, Professional, Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "activities-tasks-and-events"
   },
@@ -5329,47 +5333,47 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator builds a small internal utility on the AgentExchange (formerly AppExchange) for the company's own use, made up of a few custom objects and a Flow, and wants other admins on the team to be able to freely view and modify every component after installing it, without depending on the original creator for future updates. What packaging type fits best?",
-    "questionTextDe": "Ein Administrator baut ein kleines internes Dienstprogramm auf der AgentExchange (früher AppExchange) für den eigenen Firmengebrauch – aus ein paar benutzerdefinierten Objekten und einem Flow –, und möchte, dass andere Administratoren im Team nach der Installation alle Komponenten frei einsehen und ändern können, ohne vom ursprünglichen Ersteller für künftige Updates abhängig zu sein. Welcher Pakettyp passt am besten?",
+    "questionText": "An administrator builds a small internal utility made up of a few custom objects and a Flow in Package Manager and distributes it via an installation link. Other admins on the team should be able to customize every component directly in their org after installing it, without receiving version upgrades from the creator. What should the administrator create?",
+    "questionTextDe": "Ein Administrator erstellt im Package Manager ein kleines internes Hilfsprogramm aus ein paar benutzerdefinierten Objekten und einem Flow und verteilt es über einen Installationslink. Andere Administratoren im Team sollen nach der Installation jede Komponente direkt in ihrer Org anpassen können, ohne Versions-Upgrades vom Ersteller zu erhalten. Was sollte der Administrator erstellen?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "A Managed Package.",
+        "text": "A Managed Package",
         "correct": false,
-        "explanation": "Managed Packages schützen die Komponenten meist vor direkter Bearbeitung und sind für Anbieter-Updates gedacht, nicht für freie interne Anpassung."
+        "explanation": "Managed Packages schützen Komponenten vor direkter Bearbeitung in der Ziel-Org und sind für versionierte Upgrades vorgesehen."
       },
       {
         "id": "c",
-        "text": "A Permission Set Group.",
+        "text": "A Permission Set Group",
         "correct": false,
-        "explanation": "Bündelt nur Berechtigungen, ist kein Paketierungsformat für Metadaten wie Objekte und Flows."
+        "explanation": "Eine Permission Set Group bündelt nur Berechtigungen, verpackt aber keine Metadaten wie Objekte oder Flows."
       },
       {
         "id": "a",
-        "text": "An Unmanaged Package.",
+        "text": "An Unmanaged Package",
         "correct": true,
-        "explanation": "Unmanaged Packages sind nach der Installation vollständig offen und bearbeitbar, ideal für interne, frei anpassbare Vorlagen ohne Update-Mechanismus vom Anbieter."
+        "explanation": "Ein Unmanaged Package wird in Setup über den Package Manager erstellt, per Installationslink verteilt und erlaubt nach der Installation die freie Anpassung der Komponenten; direkte Upgrades werden nicht unterstützt."
       },
       {
         "id": "d",
-        "text": "A Change Set.",
+        "text": "An Outbound Change Set",
         "correct": false,
-        "explanation": "Change Sets übertragen Metadaten zwischen verbundenen Orgs derselben Organisation, sind kein AgentExchange-Paketformat (früher AppExchange)."
+        "explanation": "Outbound Change Sets übertragen Metadaten nur zwischen verbundenen Orgs derselben Produktionsumgebung, nicht als eigenständig per Link installierbares Paket."
       }
     ],
     "signalWordAnalysis": [
-      "'freely view and modify every component after installing it, without depending on the original creator' schließt Managed Packages aus."
+      "'in Package Manager and distributes it via an installation link' sowie 'customize every component directly in their org after installing it' und 'without receiving version upgrades' verweisen auf ein Unmanaged Package."
     ],
-    "germanExplanation": "Unmanaged Packages sind nach der Installation vollständig editierbar, im Gegensatz zu Managed Packages, die typischerweise für versionierte Anbieter-Updates gedacht sind.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Interne Unmanaged Packages werden in Setup im Package Manager zusammengestellt und per Installationslink verteilt. Nach der Installation lassen sich die Komponenten direkt in der Ziel-Org anpassen; im Gegensatz zu Managed Packages unterstützen Unmanaged Packages jedoch keine direkten Upgrades.",
+    "source": "Salesforce Developers (packaging-uploading-unmanaged.html) & Trailhead (install-and-customize-a-salesforce-labs-solution)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.os_managed_and_unmanaged_components_in_managed_packages.htm&language=en_US&type=5",
+      "url": "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/packaging-uploading-unmanaged.html",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=xcloud.distribution_managing_packages.htm&language=en_US&type=5"
+        "https://trailhead.salesforce.com/content/learn/modules/salesforce-labs-basics/install-and-customize-a-salesforce-labs-solution"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "managed-packages"
   },
@@ -5430,48 +5434,48 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers is deciding whether to build a loyalty-points feature from scratch or install an existing, well-reviewed solution from the AgentExchange (formerly AppExchange). Which two are realistic advantages of installing an AgentExchange package instead of building the same functionality in-house?",
-    "questionTextDe": "Universal Containers entscheidet, ob es ein Treuepunkte-Feature von Grund auf baut oder eine bestehende, gut bewertete Lösung von der AgentExchange (früher AppExchange) installiert. Welche zwei sind realistische Vorteile der Installation eines AgentExchange-Pakets statt den Bau derselben Funktionalität im Haus?",
+    "questionText": "Universal Containers is deciding whether to develop a custom loyalty-points feature in-house or install an existing solution from AgentExchange (formerly AppExchange). Which two are realistic advantages of installing an AgentExchange solution instead of developing it internally?",
+    "questionTextDe": "Universal Containers entscheidet, ob es eine eigene Treuepunkte-Funktion intern entwickelt oder eine bestehende Lösung von AgentExchange (früher AppExchange) installiert. Welche zwei sind realistische Vorteile einer AgentExchange-Lösung gegenüber einer Eigenentwicklung?",
     "type": "multiple-select",
     "options": [
       {
         "id": "c",
-        "text": "It guarantees the feature will exactly match every internal requirement without any configuration.",
+        "text": "It guarantees an exact fit for every internal process without configuration.",
         "correct": false,
-        "explanation": "Vorgefertigte Lösungen erfordern in der Regel dennoch Konfiguration und decken selten jede individuelle Anforderung ohne Anpassung ab."
+        "explanation": "Vorgefertigte Lösungen erfordern häufig noch Konfiguration und decken selten jede spezifische interne Anforderung automatisch ab."
       },
       {
         "id": "a",
-        "text": "It can be installed and configured much faster than building equivalent functionality from scratch.",
+        "text": "It saves time compared with building equivalent functionality from scratch.",
         "correct": true,
-        "explanation": "AgentExchange-Lösungen (früher AppExchange) sind vorgefertigt und lassen sich deutlich schneller einsetzen als eine komplette Eigenentwicklung."
+        "explanation": "Vorgefertigte Lösungen auf AgentExchange (früher AppExchange) sparen Zeit, wenn ein passendes Angebot existiert und man nicht alles von Grund auf selbst entwickeln möchte."
       },
       {
         "id": "d",
-        "text": "It is always completely free of licensing costs.",
+        "text": "Every listed package is completely free of ongoing licensing or usage fees.",
         "correct": false,
-        "explanation": "Viele AgentExchange-Pakete (früher AppExchange) sind kostenpflichtig; das ist kein pauschaler Vorteil."
+        "explanation": "Auf AgentExchange (früher AppExchange) gibt es sowohl kostenlose als auch kostenpflichtige Angebote; Kostenfreiheit ist kein pauschales Merkmal."
       },
       {
         "id": "b",
-        "text": "Listed packages have typically gone through a review process, providing some baseline confidence in quality and security.",
+        "text": "Listed apps must pass a Security Review and Assessment before publication.",
         "correct": true,
-        "explanation": "Öffentlich gelistete AgentExchange-Pakete (früher AppExchange) durchlaufen in der Regel eine Prüfung, was ein gewisses Grundvertrauen in Qualität und Sicherheit schafft."
+        "explanation": "Um auf AgentExchange (früher AppExchange) gelistet zu werden, muss eine Anwendung im ISV-Programm ein Security Review and Assessment bestehen."
       }
     ],
     "signalWordAnalysis": [
-      "'which two' markiert eine Multiple-Select-Frage.",
-      "'realistic advantages' verlangt eine nüchterne Abwägung statt übertriebener Versprechen wie garantierter Passung oder Kostenlosigkeit."
+      "'Which two' markiert eine Multiple-Select-Frage.",
+      "'realistic advantages' verlangt eine nüchterne Abwägung statt pauschaler Garantien wie vollständiger Passung oder Kostenfreiheit."
     ],
-    "germanExplanation": "AgentExchange-Pakete (früher AppExchange) bieten vor allem Geschwindigkeit und ein geprüftes Grundvertrauen, ersetzen aber nicht zwingend jede individuelle Konfiguration und sind nicht generell kostenlos.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "AgentExchange-Lösungen (früher AppExchange) sparen Entwicklungszeit gegenüber einem Eigenbau von Grund auf und durchlaufen vor der Listung ein Security Review and Assessment; sie sind jedoch nicht pauschal kostenlos und benötigen meist eigene Konfiguration.",
+    "source": "Trailhead: Get Started with AgentExchange (appexchange_basics_overview) & Salesforce Help: Partner Program FAQ (000394757)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=000394757&language=en_US&type=1",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_overview",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=xcloud.distribution_managing_packages.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=000394757&language=en_US&type=1"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentexchange-solutions"
   },
@@ -12412,47 +12416,48 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An executive committee needs a private Chatter space to discuss confidential M&A deals. Non-members must not be able to find the group in search results or see that it exists, and only group owners/managers should add members. Which Chatter Group access type should be created?",
-    "questionTextDe": "Ein Führungsgremium braucht einen privaten Chatter-Raum für vertrauliche M&A-Deals. Nichtmitglieder dürfen die Gruppe weder in Suchergebnissen finden noch sehen, dass sie existiert, und nur Gruppeninhaber/-manager sollen Mitglieder hinzufügen. Welcher Chatter-Gruppenzugriffstyp sollte erstellt werden?",
+    "questionText": "An executive committee needs a restricted collaboration space for confidential M&A deals. Regular nonmembers must not find the space in search results or list views, and only owners or managers may invite members. Which collaboration access type should be created?",
+    "questionTextDe": "Ein Führungsgremium braucht einen geschützten Zusammenarbeitsbereich für vertrauliche M&A-Deals. Reguläre Nichtmitglieder dürfen den Bereich weder in Suchergebnissen noch in Listenansichten finden, und nur Inhaber oder Manager dürfen Mitglieder einladen. Welcher Gruppenzugriffstyp sollte erstellt werden?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Broadcast-Only Chatter Group",
         "correct": false,
-        "explanation": "„Broadcast Only“ regelt, wer posten darf, nicht wer die Gruppe sieht."
+        "explanation": "„Broadcast Only“ steuert nur, wer in einer Gruppe posten darf, verbirgt die Gruppe aber nicht vor Nichtmitgliedern."
       },
       {
         "id": "b",
         "text": "Private Chatter Group",
         "correct": false,
-        "explanation": "Eine private Gruppe ist in der Suche weiterhin auffindbar."
+        "explanation": "Bei einer Private Chatter Group bleiben Beiträge verborgen, die Gruppe selbst bleibt jedoch in Listen und Suche auffindbar."
       },
       {
         "id": "c",
         "text": "Unlisted Chatter Group",
         "correct": true,
-        "explanation": "Nur eine Unlisted-Gruppe ist für Außenstehende unsichtbar."
+        "explanation": "Unlisted Chatter Groups erscheinen für reguläre Nichtmitglieder weder in Listenansichten noch in Suchergebnissen; nur Gruppenmitglieder und Nutzer mit „Manage Unlisted Groups“ haben Zugriff."
       },
       {
         "id": "d",
-        "text": "Public Chatter Group with Feed Tracking disabled and a note asking others not to join",
+        "text": "Public Chatter Group",
         "correct": false,
-        "explanation": "Einer öffentlichen Gruppe kann jeder beitreten."
+        "explanation": "Eine Public Chatter Group ist für alle internen Mitarbeitenden sichtbar und offen zum Beitreten."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Non-members must not be able to find the group in search results or see that it exists\". Bei privaten Gruppen sind die Inhalte verborgen, die Gruppe selbst bleibt aber auffindbar."
+      "'must not find the space in search results or list views' und 'only owners or managers may invite members' verweisen auf eine Unlisted Chatter Group."
     ],
-    "germanExplanation": "Eine Unlisted Chatter Group ist im Gegensatz zu einer Private Group für Nicht-Mitglieder komplett unsichtbar (weder in der Suche noch in Gruppenlisten auffindbar).",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Chatter Group Access Types (Public, Private, Unlisted).",
+    "germanExplanation": "Eine Unlisted Chatter Group ist im Gegensatz zu einer Private Group für reguläre Nichtmitglieder weder in Listenansichten noch in Feeds oder Suchergebnissen auffindbar; allerdings haben neben Mitgliedern auch Nutzer mit der Berechtigung „Manage Unlisted Groups“ Zugriff. Zudem muss die Erstellung von Unlisted-Gruppen vorab unter Setup > Chatter Settings („Enable unlisted groups“) aktiviert sein, und Chatter selbst muss eingeschaltet sein (in neuen Orgs seit Summer ’26 standardmäßig aus unter Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help (experience.collab_group_about.htm, experience.collab_chatter_default_off.htm) & Trailhead (lex_implementation_chatter_groups)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5",
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_chatter/lex_implementation_chatter_groups"
       ],
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "chatter-groups-and-feed-tracking"
   },
@@ -12518,44 +12523,47 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A VP of Sales wants to automatically highlight key changes to Opportunity `Amount`, `Stage`, and `CloseDate` directly in the Chatter feed on Opportunity records so team members can comment on deal updates. Which feature should the administrator configure?",
-    "questionTextDe": "Ein VP of Sales möchte wichtige Änderungen an Opportunity-`Amount`, `Stage` und `CloseDate` automatisch direkt im Chatter-Feed der Opportunity-Datensätze hervorheben, damit Teammitglieder Deals-Updates kommentieren können. Welche Funktion sollte der Administrator konfigurieren?",
+    "questionText": "A VP of Sales wants to automatically highlight key changes to Opportunity `Amount`, `Stage`, and `CloseDate` directly in the record feed on Opportunity records so team members can comment on deal updates. Which feature should the administrator configure?",
+    "questionTextDe": "Ein VP of Sales möchte wichtige Änderungen an Opportunity-`Amount`, `Stage` und `CloseDate` automatisch direkt im Datensatz-Feed von Opportunity-Datensätzen hervorheben, damit Teammitglieder Deal-Updates kommentieren können. Welche Funktion sollte der Administrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Opportunity Path Celebration animations",
+        "text": "Opportunity Path celebration animations on stage changes",
         "correct": false,
-        "explanation": "Das zeigt nur eine Animation beim Erreichen einer Phase."
+        "explanation": "Path Celebrations zeigen nur eine kurze Animation beim Erreichen einer Phase, keinen Feed-Beitrag zu Feldänderungen."
       },
       {
         "id": "b",
-        "text": "Setup Audit Trail notifications",
+        "text": "Setup Audit Trail notifications for configuration changes",
         "correct": false,
-        "explanation": "Der Audit Trail betrifft Änderungen im Setup, nicht an Opportunities."
+        "explanation": "Der Setup Audit Trail protokolliert Admin-Änderungen im Setup, keine Feldänderungen an Opportunity-Datensätzen."
       },
       {
         "id": "c",
-        "text": "Chatter Feed Tracking on the Opportunity object for those specific fields",
+        "text": "Feed Tracking on the Opportunity object for those fields",
         "correct": true,
-        "explanation": "Änderungen an den ausgewählten Feldern erscheinen als Beitrag und lassen sich kommentieren."
+        "explanation": "Mit Feed Tracking auf dem Objekt Opportunity und den gewählten Feldern erscheinen Änderungen als kommentierbare Beiträge im Feed."
       },
       {
         "id": "d",
-        "text": "Field History Tracking with 10-year Field Audit retention for every one of those specific fields",
+        "text": "Field History Tracking on Opportunity for those three fields",
         "correct": false,
-        "explanation": "Die Historie erscheint in einer Liste, nicht als Beitrag im Feed."
+        "explanation": "Field History Tracking speichert alte und neue Werte in einer Historienliste, erzeugt aber keine Beiträge im Datensatz-Feed."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"highlight key changes\", \"directly in the Chatter feed on Opportunity records\", \"team members can comment\"."
+      "'highlight key changes' sowie 'directly in the record feed on Opportunity records' und 'comment on deal updates' verweisen auf Feed Tracking."
     ],
-    "germanExplanation": "Chatter Feed Tracking (bis zu 20 Felder pro Objekt) postet Feldänderungen automatisch in den Chatter-Feed des Datensatzes und ermöglicht direkte Kommentare.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Customize Chatter Feed Tracking.",
+    "germanExplanation": "Feed Tracking (bis zu 20 Felder pro Objekt) postet Änderungen an ausgewählten Feldern automatisch in den Chatter-Feed des Datensatzes und ermöglicht Kommentare. Voraussetzung ist, dass Chatter in der Org aktiv ist – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help: Customize Chatter Feed Tracking (experience.collab_feed_tracking.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "chatter-groups-and-feed-tracking"
   },

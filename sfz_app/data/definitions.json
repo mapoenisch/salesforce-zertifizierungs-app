@@ -479,8 +479,17 @@
       "A baseline security rule controlling record visibility across the org.",
       "A page layout canvas used to assemble custom Lightning record pages."
     ],
-    "germanExplanation": "Eine Objekteinstellung, die festlegt, welche Feldänderungen automatisch als Updates im Chatter-Feed dieses Datensatzes erscheinen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Eine Objekteinstellung, die festlegt, welche Feldänderungen automatisch als Updates im Chatter-Feed dieses Datensatzes erscheinen. Voraussetzung ist, dass Chatter in der Org aktiv ist – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help (experience.collab_feed_tracking.htm, experience.collab_chatter_default_off.htm), geprüft am 2026-12-24",
+    "topicKey": "chatter-groups-and-feed-tracking",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "def-adm-018",
@@ -1105,14 +1114,23 @@
     "format": "definition-matching",
     "difficulty": "medium",
     "term": "Unmanaged Package",
-    "definition": "An AgentExchange (formerly AppExchange) package whose components become editable without automatic upgrades.",
+    "definition": "A distribution package whose components become editable after install and cannot be upgraded directly.",
     "distractorDefinitions": [
-      "An AgentExchange (formerly AppExchange) package whose components stay locked for automatic vendor upgrades.",
-      "An online Salesforce marketplace listing reviewed third-party add-ons and installable business components.",
+      "A distribution package whose components stay locked after install so the publisher can ship upgrades.",
+      "A deployment bundle transferring metadata between connected sandboxes and production orgs in one family.",
       "A bundled assignment uniting several permission sets so admins can grant or mute permissions together."
     ],
-    "germanExplanation": "Ein AgentExchange-Paket (früher AppExchange), dessen Komponenten nach der Installation frei bearbeitbar sind, im Gegensatz zum Managed Package; meist ohne automatische Updates.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Ein Unmanaged Package wird im Package Manager erstellt und über einen Installationslink verteilt. Seine Komponenten sind nach der Installation in der Ziel-Org frei bearbeitbar; im Gegensatz zu Managed Packages unterstützen Unmanaged Packages kein direktes Upgrade.",
+    "source": "Salesforce Developers (packaging-uploading-unmanaged.html) & Trailhead (install-and-customize-a-salesforce-labs-solution), geprüft am 2026-12-24",
+    "topicKey": "managed-packages",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-labs-basics/install-and-customize-a-salesforce-labs-solution",
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/packaging-uploading-unmanaged.html"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "def-adm-049",

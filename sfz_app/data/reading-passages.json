@@ -1068,55 +1068,53 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Sales reps at Universal Containers spend a lot of time switching between their email inbox and Salesforce to log calls and emails on the correct Opportunity. Management wants reps to log this activity with less manual copy-pasting.",
+    "scenario": "Sales reps at Universal Containers spend a lot of time switching between Microsoft Outlook and Salesforce to log emails and calendar events on the right Opportunity. Management wants reps to relate these emails and events to matching records directly from their inbox with less manual work.",
     "questions": [
       {
         "id": "read-adm-013-q1",
         "type": "single-choice",
-        "text": "Which tool would best address this need?",
+        "text": "Which tool best addresses this requirement?",
         "options": [
           {
             "id": "a",
-            "text": "Outlook Integration (or Gmail Integration), so reps can see and log Salesforce records directly from their inbox.",
+            "text": "Salesforce Outlook Integration to view records and log activity",
             "correct": true,
-            "explanation": "Integriert Salesforce-Datensätze direkt ins E-Mail-Programm und reduziert den Wechsel zwischen den Systemen sowie manuelles Kopieren."
+            "explanation": "Die Salesforce Outlook Integration zeigt passende Datensätze direkt im Seitenpanel in Outlook an und lässt E-Mails sowie Termine direkt dort an Datensätzen protokollieren."
           },
           {
             "id": "b",
-            "text": "A new Chatter Group for the sales team, where reps post a short summary of every important email they receive.",
+            "text": "A sales Chatter group where reps paste summaries of customer emails",
             "correct": false,
-            "explanation": "Chatter Groups dienen der internen Zusammenarbeit, nicht der E-Mail-Integration."
+            "explanation": "Chatter Groups dienen der internen Teamkommunikation, protokollieren aber keine E-Mails oder Kalendertermine aus Outlook."
           },
           {
             "id": "c",
-            "text": "A Managed Package that changes the Opportunity page layout and adds a long text field for pasting email content by hand.",
+            "text": "A custom long text field added to the Opportunity page layout view",
             "correct": false,
-            "explanation": "Betrifft die Darstellung in Salesforce, nicht das Problem des Wechsels zwischen E-Mail und Salesforce."
+            "explanation": "Ein zusätzliches Textfeld am Layout erfordert weiterhin manuelles Kopieren zwischen Outlook und Salesforce."
           },
           {
             "id": "d",
-            "text": "Additional Permission Sets for the sales team.",
+            "text": "Additional Permission Sets assigned to all sales team profiles",
             "correct": false,
-            "explanation": "Permission Sets steuern Zugriffsrechte, lösen aber kein Effizienzproblem beim E-Mail-Logging."
+            "explanation": "Permission Sets steuern Zugriffsrechte, verbinden aber kein E-Mail-Postfach direkt mit Salesforce."
           }
         ],
         "difficulty": "easy",
-        "questionTextDe": "Welches Werkzeug deckt diesen Bedarf am besten ab?"
+        "questionTextDe": "Welches Werkzeug erfüllt diese Anforderung am besten?"
       }
     ],
     "signalWordAnalysis": [
-      "'switching between their email inbox and Salesforce' und 'less manual copy-pasting' zeigen direkt auf eine E-Mail-Integrationslösung."
+      "'switching between Microsoft Outlook and Salesforce' sowie 'log emails and calendar events' und 'directly from their inbox' verweisen auf die Salesforce Outlook Integration."
     ],
-    "germanExplanation": "Outlook/Gmail Integration verbindet E-Mail-Programm und Salesforce, sodass Aktivitäten ohne Systemwechsel geloggt werden können.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers verbringen viel Zeit damit, zwischen ihrem E-Mail-Postfach und Salesforce zu wechseln, um Anrufe und E-Mails am richtigen Opportunity zu protokollieren. Das Management möchte, dass sie diese Aktivitäten mit weniger manuellem Kopieren und Einfügen erfassen.",
+    "germanExplanation": "Die Salesforce Outlook Integration verbindet Microsoft Outlook direkt mit Salesforce, sodass Vertriebsmitarbeiter E-Mails und Termine ohne Systemwechsel aus dem Seitenpanel an passenden Datensätzen protokollieren können (das Protokollieren von Telefonanrufen ist kein Standardbestandteil der Seitenleiste und würde ggf. eine zusätzliche Log-a-Call-Aktion erfordern).",
+    "source": "Salesforce Help: Outlook and Gmail Integration Tour (sales.email_int_user_overview.htm) & Set Up the Integration with Outlook (sales.app_for_outlook_setup_parent.htm)",
+    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers verbringen viel Zeit damit, zwischen Microsoft Outlook und Salesforce zu wechseln, um E-Mails und Kalendertermine an der richtigen Opportunity zu protokollieren. Das Management möchte, dass sie diese E-Mails und Termine direkt aus ihrem Postfach mit weniger manuellem Aufwand den passenden Datensätzen zuordnen.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.app_for_outlook_setup_parent.htm&language=en_US&type=5",
-      "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=sales.einstein_sales_aac.htm&language=en_US&type=5"
-      ],
+      "url": "https://help.salesforce.com/s/articleView?id=sales.email_int_user_overview.htm&language=en_US&type=5",
+      "furtherUrls": [],
       "edition": "Salesforce Classic and Lightning Experience; Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud), and Lightning Platform in Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "outlook-integration"
   },
@@ -1266,15 +1264,15 @@
           },
           {
             "id": "d",
-            "text": "Global Action",
+            "text": "A Global Action configured on the home page to create case records",
             "correct": false,
-            "explanation": "Ermöglicht schnelles Anlegen von Datensätzen, löst aber nicht die E-Mail-Integration."
+            "explanation": "Ermöglicht schnelles Anlegen von Datensätzen in Salesforce, löst aber nicht die E-Mail-Integration in Outlook."
           },
           {
             "id": "a",
             "text": "Salesforce Outlook Integration connected to the user's org session.",
             "correct": true,
-            "explanation": "Die Outlook Integration blendet Salesforce-Daten direkt im Postfach ein; ein erneutes manuelles Einloggen entfällt allerdings nur bei bestehender Salesforce-Sitzung bzw. passender Authentifizierung (SSO/OAuth)."
+            "explanation": "Die Outlook Integration blendet Salesforce-Daten direkt im Postfach ein, ohne dass eine separate Browser-Sitzung geöffnet werden muss (sofern SSO oder eine aktive Verbindungssitzung besteht)."
           }
         ],
         "difficulty": "medium",
@@ -1282,16 +1280,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'see relevant Salesforce records ... directly inside their email client' ist das Signal für die E-Mail-Integration."
+      "'see relevant Contacts and Cases directly inside Outlook' und 'without launching a separate browser session' zeigen auf die Salesforce Outlook Integration."
     ],
-    "germanExplanation": "Die Salesforce Outlook Integration bringt Contacts, Cases und weitere CRM-Daten direkt ins E-Mail-Postfach. Ein separater Login entfällt dabei nur, wenn eine passende Authentifizierung (z. B. SSO) oder eine aktive Verbindungssitzung hinterlegt ist.",
+    "germanExplanation": "Die Salesforce Outlook Integration bringt Contacts, Cases und weitere CRM-Daten direkt ins E-Mail-Postfach, ohne eine separate Browser-Sitzung zu starten – vorausgesetzt, eine passende Authentifizierung (z. B. SSO) oder aktive Verbindungssitzung besteht.",
     "source": "Eigene Formulierung; Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
     "topicKey": "outlook-integration",
-    "scenarioDe": "Support-Mitarbeiter bei Universal Containers wechseln ständig zwischen Outlook und Salesforce, um vor Antworten den Fallverlauf zu prüfen. Die Leitung möchte, dass Agenten relevante Contacts und Cases direkt in Outlook sehen – ohne separaten Browser-Login, sobald eine Anmeldung per SSO oder aktiver Sitzung besteht.",
+    "scenarioDe": "Support-Mitarbeiter bei Universal Containers wechseln ständig zwischen Outlook und Salesforce, um vor Antworten den Fallverlauf zu prüfen. Die Leitung möchte, dass Agenten relevante Contacts und Cases direkt in Outlook sehen – ohne eine eigene Browser-Sitzung öffnen zu müssen, sobald sie per SSO oder aktiver Verbindung authentifiziert sind.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
       "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1302,7 +1300,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A cross-functional project team at Universal Containers wants a dedicated space to post updates, share files, and ask each other questions about a product launch, visible only to the eight team members involved.",
+    "scenario": "A regional sales-enablement team of six specialists at Universal Containers needs a dedicated collaboration space to share slide decks and coordinate launch feedback. Other employees may find the workspace by name and request membership, but only members should see its posts and files.",
     "questions": [
       {
         "id": "read-adm-017-q1",
@@ -1311,27 +1309,27 @@
         "options": [
           {
             "id": "a",
-            "text": "A private Chatter Group with only those eight members added.",
+            "text": "A Private Chatter Group restricted to the project team",
             "correct": true,
-            "explanation": "Chatter Groups können privat sein und bieten genau diesen abgegrenzten Kollaborationsraum."
+            "explanation": "Eine Private Chatter Group lässt andere den Gruppennamen finden und eine Aufnahme anfragen, während nur Mitglieder Beiträge und Dateien sehen (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
           },
           {
             "id": "b",
-            "text": "A public dashboard shared company-wide with a text component for project notes.",
+            "text": "A Public dashboard shared across the whole organization",
             "correct": false,
-            "explanation": "Wäre für alle sichtbar, widerspricht der Vertraulichkeitsanforderung."
+            "explanation": "Ein öffentliches Dashboard zeigt Berichtsdaten für alle an und bietet keinen abgegrenzten Raum für Beiträge und Dateien."
           },
           {
             "id": "c",
-            "text": "A new role in the role hierarchy.",
+            "text": "An Unlisted Chatter Group hidden from all search results",
             "correct": false,
-            "explanation": "Steuert Datensicht, keine Diskussion oder Dateiaustausch."
+            "explanation": "Eine Unlisted Chatter Group ist in der Suche nicht auffindbar und erlaubt keine Beitrittsanfragen durch Nichtmitglieder."
           },
           {
             "id": "d",
-            "text": "A validation rule on a custom object that only lets those eight members save notes.",
+            "text": "A new custom role placed above the team in the hierarchy",
             "correct": false,
-            "explanation": "Betrifft Dateneingabe, keinen Kollaborationsraum."
+            "explanation": "Eine Rolle in der Role Hierarchy regelt Datensatz-Zugriffsrechte, schafft aber keinen gemeinsamen Bereich für Beiträge und Dateien."
           }
         ],
         "difficulty": "easy",
@@ -1339,18 +1337,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "'visible only to the eight team members' schließt öffentliche Optionen aus."
+      "'find the workspace by name and request membership' und 'only members should see its posts and files' verweisen zusammen auf eine Private Chatter Group."
     ],
-    "germanExplanation": "Eine private Chatter Group grenzt Sichtbarkeit klar auf die gewünschten Mitglieder ein.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
-    "scenarioDe": "Ein funktionsübergreifendes Projektteam bei Universal Containers möchte einen eigenen Raum, um Updates zu posten, Dateien zu teilen und sich gegenseitig Fragen zum Produktlaunch zu stellen – sichtbar nur für die acht beteiligten Teammitglieder.",
+    "germanExplanation": "Bei einer Private Chatter Group bleibt der Gruppenname auffindbar und Nichtmitglieder können um Beitritt bitten, während reguläre Nichtmitglieder weder Beiträge noch Dateien sehen (Ausnahmen: „View All Data“ und „Modify All Data“). Voraussetzung ist ein aktiviertes Chatter – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help: Chatter Groups (experience.collab_group_about.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
+    "scenarioDe": "Ein regionales Sales-Enablement-Team aus sechs Spezialisten bei Universal Containers braucht einen eigenen Arbeitsbereich, um Präsentationen zu teilen und Feedback abzustimmen. Andere Mitarbeitende dürfen den Bereich über den Namen finden und eine Mitgliedschaft anfragen, doch nur Mitglieder sollen Beiträge und Dateien sehen.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "chatter-groups-and-feed-tracking"
   },
@@ -2943,7 +2941,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants to install a third-party mapping app from AgentExchange (formerly AppExchange) that the vendor can upgrade automatically to newer versions via Push Upgrades without the customer manually reinstalling it each time.",
+    "scenario": "Universal Containers wants to install a third-party mapping app from AgentExchange (formerly AppExchange) that the vendor can upgrade automatically to newer versions without the customer manually reinstalling it each time.",
     "questions": [
       {
         "id": "read-adm-040-q1",
@@ -2980,16 +2978,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'update automatically... without having to reinstall it each time' verweist direkt auf ein Managed Package."
+      "'upgrade automatically to newer versions' und 'without the customer manually reinstalling it each time' verweisen direkt auf ein Managed Package mit Push Upgrades."
     ],
     "germanExplanation": "Managed Packages ermöglichen geordnete Upgrades und IP-Schutz. Automatische Aktualisierungen ohne Zutun der Kunden-Org setzen jedoch voraus, dass der App-Anbieter Push Upgrades (nach erfolgreichem AgentExchange-/AppExchange-Security-Review) nutzt.",
     "source": "Eigene Formulierung; Salesforce Developers: Push Package Upgrades to Subscribers (push-upgrade-intro.html)",
     "topicKey": "managed-packages-push-upgrades",
-    "scenarioDe": "Universal Containers möchte eine Kartierungs-App eines Drittanbieters von AgentExchange (früher AppExchange) installieren, die der Anbieter bei neuen Versionen automatisch per Push Upgrade aktualisieren kann, ohne dass das Unternehmen jedes Mal neu installieren muss.",
+    "scenarioDe": "Universal Containers möchte eine Kartierungs-App eines Drittanbieters von AgentExchange (früher AppExchange) installieren, die der Anbieter automatisch auf neuere Versionen aktualisieren kann, ohne dass das Unternehmen sie jedes Mal manuell neu installieren muss.",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/push-upgrade-intro.html",
       "edition": "Salesforce Platform (1st & 2nd Gen Managed Packages)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3120,53 +3118,56 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants a specific field change on the Opportunity, such as a stage update, to automatically appear as a visible post in that Opportunity's Chatter feed, so team members following the record are notified without checking field history manually.",
+    "scenario": "Universal Containers wants a specific field change on the Opportunity, such as a stage update, to automatically appear as a visible post on the record's collaboration stream, so followers are notified without checking audit logs manually.",
     "questions": [
       {
         "id": "read-adm-043-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure to make this change appear in the Chatter feed?",
+        "text": "What should the administrator configure to post this field change automatically?",
         "options": [
           {
             "id": "a",
-            "text": "Feed Tracking on the Stage field.",
+            "text": "Feed Tracking on the Opportunity Stage field",
             "correct": true,
-            "explanation": "Feed Tracking legt fest, welche Feldänderungen automatisch als Beiträge im Chatter-Feed des Datensatzes erscheinen."
+            "explanation": "Feed Tracking sorgt dafür, dass ausgewählte Feldänderungen automatisch als Beiträge im Chatter-Feed des Datensatzes erscheinen."
           },
           {
             "id": "b",
-            "text": "Field History Tracking on the Stage field.",
+            "text": "Field History Tracking for the Stage field",
             "correct": false,
-            "explanation": "Führt eine reine Änderungshistorie ohne sichtbaren Feed-Beitrag."
+            "explanation": "Field History Tracking führt eine reine Änderungshistorie als Liste ohne sichtbaren Feed-Beitrag."
           },
           {
             "id": "c",
-            "text": "A Validation Rule on the Stage field.",
+            "text": "A Validation Rule on the Opportunity Stage",
             "correct": false,
-            "explanation": "Prüft Eingaben, erzeugt aber keinen Chatter-Feed-Beitrag."
+            "explanation": "Eine Validation Rule prüft Eingaben beim Speichern, erzeugt aber keinen Feed-Beitrag."
           },
           {
             "id": "d",
-            "text": "A Report Subscription for Opportunity changes.",
+            "text": "A scheduled Report Subscription for Opportunity",
             "correct": false,
-            "explanation": "Sendet periodisch Reports per E-Mail, keine Echtzeit-Feed-Einträge."
+            "explanation": "Eine Report Subscription versendet Berichte zeitgesteuert per E-Mail, postet aber keine Echtzeit-Updates in den Datensatz-Feed."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, damit diese Änderung im Chatter-Feed erscheint?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Feldänderung automatisch zu posten?"
       }
     ],
     "signalWordAnalysis": [
-      "'automatically appear as a visible post in that Opportunity's Chatter feed' verweist direkt auf Feed Tracking.",
-      "'without checking field history manually' schließt die reine Field History Tracking-Option aus, da diese keinen sichtbaren Feed-Beitrag erzeugt."
+      "'automatically appear as a visible post on the record's collaboration stream' verweist direkt auf Feed Tracking.",
+      "'without checking audit logs manually' grenzt gegenüber passiven Änderungsprotokollen ohne sichtbaren Beitrag ab."
     ],
-    "germanExplanation": "Feed Tracking sorgt dafür, dass definierte Feldänderungen sichtbar im Chatter-Feed des Datensatzes erscheinen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers möchte, dass eine bestimmte Feldänderung an der Opportunity, etwa ein Phasenwechsel, automatisch als sichtbarer Beitrag im Chatter-Feed dieser Opportunity erscheint, damit Teammitglieder, die dem Datensatz folgen, benachrichtigt werden, ohne die Feldhistorie manuell prüfen zu müssen.",
+    "germanExplanation": "Feed Tracking sorgt dafür, dass definierte Feldänderungen sichtbar im Chatter-Feed des Datensatzes erscheinen. Voraussetzung ist ein aktiviertes Chatter – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help: Customize Chatter Feed Tracking (experience.collab_feed_tracking.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
+    "scenarioDe": "Universal Containers möchte, dass eine bestimmte Feldänderung an der Opportunity, etwa eine Phasenänderung, automatisch als sichtbarer Beitrag im Zusammenarbeits-Feed des Datensatzes erscheint, damit Follower benachrichtigt werden, ohne manuell Änderungsprotokolle prüfen zu müssen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "chatter-groups-and-feed-tracking"
   },
@@ -6287,7 +6288,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "A Chatter support group should be discoverable by nonmembers, but only members may read its posts. Eligible users should see Case Priority changes in the record feed.",
-    "scenarioDe": "Nichtmitglieder sollen die Chatter-Gruppe finden, aber keine Beiträge lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
+    "scenarioDe": "Eine Chatter-Support-Gruppe soll für Nichtmitglieder auffindbar sein, aber nur Mitglieder dürfen ihre Beiträge lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
     "questions": [
       {
         "id": "read-adm-exp-a7-q1",
@@ -6299,7 +6300,7 @@
             "id": "a",
             "text": "Private",
             "correct": true,
-            "explanation": "Die Gruppe ist auffindbar, aber nur Mitglieder lesen die Beiträge."
+            "explanation": "Die Gruppe ist auffindbar, aber nur reguläre Mitglieder lesen die Beiträge (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
           },
           {
             "id": "b",
@@ -6311,11 +6312,11 @@
             "id": "c",
             "text": "Unlisted",
             "correct": false,
-            "explanation": "Diese Gruppe wäre für andere gar nicht auffindbar."
+            "explanation": "Diese Gruppe wäre für reguläre Nichtmitglieder gar nicht auffindbar."
           },
           {
             "id": "d",
-            "text": "Broadcast-only as a visibility setting",
+            "text": "Broadcast Only",
             "correct": false,
             "explanation": "„Broadcast Only“ regelt das Posten, nicht die Sichtbarkeit."
           }
@@ -6342,7 +6343,7 @@
           },
           {
             "id": "c",
-            "text": "Make the group Public",
+            "text": "Set the support group to Public",
             "correct": false,
             "explanation": "Die Gruppe hat mit dem Feed am Case nichts zu tun."
           },
@@ -6361,15 +6362,16 @@
       "'record feed' und 'Case Priority changes' im Szenario.",
       "'Which two' in Teilfrage 2."
     ],
-    "germanExplanation": "Private Gruppen sind auffindbar; Unlisted-Gruppen regulär nicht. Feed Tracking am Objekt aktivieren und Priority als Feld auswählen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile",
+    "germanExplanation": "Private Gruppen sind auffindbar; Unlisted-Gruppen für reguläre Nichtmitglieder nicht. Feed Tracking am Objekt aktivieren und Priority als Feld auswählen. Voraussetzung für beides ist, dass Chatter in der Org aktiv ist – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help (experience.collab_group_about.htm, experience.collab_feed_tracking.htm, experience.collab_chatter_default_off.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "chatter-groups-and-feed-tracking"
   },
