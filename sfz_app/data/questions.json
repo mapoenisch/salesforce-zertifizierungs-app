@@ -13956,7 +13956,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Universal Containers, an Enterprise Edition org, is installing an AgentExchange (formerly AppExchange) package in production. Apart from administrators, only the custom profile Sales Operations may get access to the package's objects, and these users need full access as soon as the installation finishes. Which choice during installation meets this requirement?",
-    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (formerly AppExchange) in Production. Außer Administratoren darf nur das Custom Profile Sales Operations Zugriff auf die Objekte des Pakets erhalten, und diese Nutzer brauchen vollen Zugriff, sobald die Installation abgeschlossen ist. Welche Auswahl während der Installation erfüllt die Anforderung?",
+    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (früher AppExchange) in Production. Außer Administratoren darf nur das Custom Profile Sales Operations Zugriff auf die Objekte des Pakets erhalten, und diese Nutzer brauchen vollen Zugriff, sobald die Installation abgeschlossen ist. Welche Auswahl während der Installation erfüllt die Anforderung?",
     "type": "single-choice",
     "options": [
       {
