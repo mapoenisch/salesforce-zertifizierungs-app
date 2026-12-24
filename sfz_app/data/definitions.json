@@ -1301,14 +1301,20 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Running User",
-    "definition": "The fixed user whose permissions govern what data a static dashboard shows.",
+    "definition": "The user whose privileges and access determine what data a dashboard displays.",
     "distractorDefinitions": [
-      "A dashboard setting displaying records using each logged-in viewer's permissions.",
+      "A dashboard filter component that lets viewers slice chart data by region or owner.",
       "A fallback automation user running scheduled flow paths when a user becomes inactive.",
       "A named set of users, roles, or subgroups used as a sharing rule recipient."
     ],
-    "germanExplanation": "Der Nutzer, dessen Zugriffs- und Sicherheitseinstellungen bestimmen, welche Daten ein statisches Dashboard allen Betrachtern anzeigt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Der Running User ist der Benutzer, dessen Berechtigungen und Zugriffsrechte bestimmen, welche Daten ein Dashboard anzeigt – beim statischen Dashboard eine fest konfigurierte Person, beim dynamischen Dashboard der angemeldete Betrachter (oder eine gewählte Person).",
+    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1",
+    "topicKey": "dashboard-running-user",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.dashboards_view_as_considerations.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "def-adm-058",

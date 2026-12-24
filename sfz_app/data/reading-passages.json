@@ -79,7 +79,7 @@
             "id": "b",
             "text": "Continue using Process Builder, since it already does most of this.",
             "correct": false,
-            "explanation": "Process Builder ist offiziell Legacy und wird nicht weiterentwickelt. Das widerspricht 'continue to receive new features'."
+            "explanation": "Der Support für Process Builder und Workflow Rules endete am 31. Dezember 2025; bestehende aktive Prozesse laufen zwar weiter, erhalten aber weder Support noch Bugfixes oder neue Funktionen. Das widerspricht ‚continue to receive new features‘."
           },
           {
             "id": "a",
@@ -91,7 +91,7 @@
             "id": "c",
             "text": "Workflow Rules, since they are simpler to maintain.",
             "correct": false,
-            "explanation": "Ebenfalls Legacy und kann ohnehin keine Bildschirmeingaben anzeigen."
+            "explanation": "Auch Workflow Rules haben am 31. Dezember 2025 das Support-Ende erreicht (bestehende aktive Regeln laufen nur ohne Support und Fehlerbehebungen weiter) und können ohnehin keine Bildschirmeingaben anzeigen."
           },
           {
             "id": "d",
@@ -108,16 +108,17 @@
       "'continue to receive new features in future releases' schließt beide Legacy-Tools aus.",
       "'display a screen to collect additional input' verweist auf Screen-Flow-Fähigkeiten."
     ],
-    "germanExplanation": "Flow ist der offizielle Nachfolger von Workflow Rules und Process Builder und deckt sowohl Hintergrundautomatisierung als auch geführte Bildschirmeingaben ab.",
+    "germanExplanation": "Flow ist der offizielle Nachfolger von Workflow Rules und Process Builder (Support-Ende für beide am 31. Dezember 2025; bestehende aktive Automationen laufen weiter, erhalten aber keinen Support und keine Bugfixes mehr). Zudem deckt Flow sowohl Hintergrundautomatisierung als auch geführte Bildschirmeingaben ab.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "scenarioDe": "Universal Containers stellt einen alten Prozess ab, der Workflow Rules und Process Builder zum Versenden von E-Mail-Warnungen und zum Aktualisieren von Feldern auf Opportunities nutzte. Das Unternehmen möchte diese Logik in einem einzigen modernen Automatisierungswerkzeug bündeln, das bei Bedarf auch einen Bildschirm zur Eingabe zusätzlicher Informationen durch den Vertriebsmitarbeiter anzeigen kann und das auch in künftigen Releases neue Funktionen erhält.",
     "topicKey": "migrate-to-flow",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow_best_practices.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=000389396&language=en_US&type=1"
       ]
     }
   },
@@ -403,8 +404,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'200,000 historical invoice records' und 'several different custom objects' signalisieren Data Loader statt Import Wizard.",
-      "'reliable way to roll back' verweist auf die Export-/Backup-Funktion."
+      "'200,000 historical invoice records' und 'across several custom objects' signalisieren Data Loader statt Import Wizard.",
+      "'so changes can be undone' verweist auf den vorherigen Export sowie das Sichern von IDs und Objektreihenfolge."
     ],
     "germanExplanation": "Data Loader verarbeitet große Mengen auf beliebigen Custom Objects. Ein reiner Export garantiert für sich genommen noch keinen automatischen Rollback – du musst zusätzlich alte Werte, die neu erzeugten IDs aus den Erfolgsprotokollen sowie die korrekte Abhängigkeitsreihenfolge sichern.",
     "source": "Eigene Formulierung; Salesforce Data Loader Guide: Export Data from Salesforce (exporting-data.html)",
@@ -412,8 +413,8 @@
     "scenarioDe": "Das Finanzteam bei Universal Containers muss am Wochenende 200.000 historische Rechnungsdatensätze über mehrere Custom Objects nach Salesforce migrieren. Vor dem Laden müssen vorhandene Werte exportiert sowie beim Laden die neuen IDs und die Wiederherstellungsreihenfolge gesichert werden, damit Änderungen bei Bedarf rückgängig gemacht werden können.",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/exporting-data.html",
-      "edition": "Salesforce Platform (Data Loader)",
-      "checkedAt": "2026-12-23",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html"
       ]
@@ -3241,7 +3242,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A regional director at Universal Containers wants a single report showing Opportunity data next to completely unrelated Case data for the same accounts, arranged as two separate blocks side by side for a quarterly business review.",
+    "scenario": "A regional director at Universal Containers wants a single report showing Opportunity data alongside separate Case data for the same accounts, arranged as two distinct blocks side by side for a quarterly business review.",
     "questions": [
       {
         "id": "read-adm-045-q1",
@@ -3258,19 +3259,19 @@
             "id": "c",
             "text": "A Matrix Report.",
             "correct": false,
-            "explanation": "Gruppiert eine Datenquelle nach zwei Dimensionen, kombiniert aber keine unabhängigen Report-Typen."
+            "explanation": "Gruppiert einen einzelnen Berichtstyp nach zwei Dimensionen, kombiniert aber keine mehreren Blöcke verschiedener Berichtstypen."
           },
           {
             "id": "a",
             "text": "A Joined Report.",
             "correct": true,
-            "explanation": "Joined Reports kombinieren Daten aus mehreren, sonst unabhängigen Report-Typen als separate Blöcke in einem Report."
+            "explanation": "Joined Reports zeigen Daten aus bis zu fünf verschiedenen Standard- oder Custom-Berichtstypen in getrennten Blöcken nebeneinander an, sofern die Berichtstypen ein gemeinsames Bezugsobjekt bzw. gemeinsame Felder teilen (hier Account)."
           },
           {
             "id": "d",
             "text": "A Summary Report.",
             "correct": false,
-            "explanation": "Gruppiert eine einzelne Datenquelle, bietet keine separaten Blöcke für unabhängige Objekte."
+            "explanation": "Gruppiert einen einzelnen Berichtstyp, bietet aber keine getrennten Blöcke für verschiedene Berichtstypen."
           }
         ],
         "difficulty": "medium",
@@ -3278,16 +3279,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'completely unrelated Case data' und 'arranged as two separate blocks side by side' ist das zentrale Signal für einen Joined Report."
+      "'arranged as two distinct blocks side by side' und 'for the same accounts' verweisen auf einen Joined Report mit getrennten Blöcken über das gemeinsame Bezugsobjekt Account."
     ],
-    "germanExplanation": "Joined Reports sind speziell dafür gedacht, mehrere unabhängige Datenquellen als eigene Blöcke in einem Report zu kombinieren.",
+    "germanExplanation": "Joined Reports stellen Daten aus mehreren Standard- oder Custom-Berichtstypen in getrennten Blöcken innerhalb eines Berichts nebeneinander dar. Voraussetzung ist, dass die beteiligten Berichtstypen ein gemeinsames Objekt bzw. gemeinsame Felder teilen (hier Account für Opportunities und Cases).",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Ein Regionaldirektor bei Universal Containers möchte einen einzigen Bericht, der Opportunity-Daten neben völlig unabhängigen Case-Daten für dieselben Accounts zeigt, als zwei getrennte Blöcke nebeneinander für einen Quartalsreview.",
+    "scenarioDe": "Ein Regionaldirektor bei Universal Containers möchte einen einzigen Bericht, der Opportunity-Daten neben getrennten Case-Daten für dieselben Accounts zeigt – angeordnet als zwei separate Blöcke nebeneinander für einen Quartalsreview.",
     "topicKey": "joined-reports",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5"
+      ],
       "edition": "both Lightning Experience and Salesforce Classic, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3492,7 +3496,7 @@
             "id": "a",
             "text": "Mass Delete based on the criteria.",
             "correct": true,
-            "explanation": "Mass Delete löscht Datensätze anhand von Kriterien; laut Salesforce-Hilfe sind bis zu 250 Datensätze je Durchgang möglich, bei 500 Datensätzen also mehrere Durchgänge. Gelöschte Datensätze landen zunächst im Papierkorb."
+            "explanation": "Mass Delete löscht bis zu 250 Datensätze je Durchgang anhand von Kriterien (bei 500 Datensätzen also in zwei Durchgängen). Vor dem Löschen müssen die ausgewählten Datensätze sowie abhängige Datensätze auf Related Lists geprüft werden, da verknüpfte Einträge mitgelöscht werden. Ob gelöschte Datensätze im Papierkorb landen oder sofort endgültig gelöscht werden, hängt von der wählbaren Option ‚Permanently delete the selected records‘ ab."
           },
           {
             "id": "d",
@@ -3506,9 +3510,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'remove exactly these records based on a shared criterion' verweist auf eine kriterienbasierte Mass Delete."
+      "'remove exactly these records based on a shared criterion' verweist auf kriterienbasiertes Mass Delete; 'without affecting any real customer records' erfordert die Prüfung der Auswahl und abhängiger Datensätze vor dem Löschen."
     ],
-    "germanExplanation": "Mass Delete ist das Werkzeug, um viele Datensätze gezielt anhand von Kriterien zu entfernen; pro Durchgang sind bis zu 250 Datensätze möglich, und gelöschte Datensätze landen zunächst im Papierkorb.",
+    "germanExplanation": "Mass Delete entfernt bis zu 250 Datensätze je Durchgang anhand von Bedingungen. Damit keine echten Kundendaten betroffen sind, müssen vorab die ausgewählten Datensätze und abhängige Datensätze auf Related Lists geprüft werden (diese werden mitgelöscht); zudem ist wählbar, ob gelöschte Einträge in den Papierkorb gehen oder über ‚Permanently delete the selected records‘ endgültig gelöscht werden.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "scenarioDe": "Ein Administrator bei Universal Containers hat versehentlich 500 Test-Contact-Datensätze mit offensichtlich falschen Namen in die Produktion importiert und muss genau diese Datensätze anhand eines gemeinsamen Kriteriums, etwa eines bestimmten Feldwerts 'Test Data', wieder entfernen, ohne echte Kundendatensätze zu beeinflussen.",
     "topicKey": "mass-delete",
@@ -3518,7 +3522,7 @@
         "https://help.salesforce.com/s/articleView?id=xcloud.admin_massdelete_notes.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3652,25 +3656,25 @@
         "options": [
           {
             "id": "b",
-            "text": "Rebuild all three flows into a single Screen Flow.",
+            "text": "A single Screen Flow replacing all three flows.",
             "correct": false,
             "explanation": "Screen Flows erfordern Nutzerinteraktion und passen nicht zu automatisch nach Datensatzänderung laufender Logik."
           },
           {
             "id": "a",
-            "text": "Flow Trigger Explorer, then set an explicit Flow Trigger Order.",
+            "text": "Flow Trigger Explorer and the Trigger Order setting.",
             "correct": true,
-            "explanation": "Flow Trigger Explorer zeigt die aktuelle Ausführungsreihenfolge, und Flow Trigger Order erlaubt es, sie explizit über einen Zahlenwert festzulegen."
+            "explanation": "Flow Trigger Explorer zeigt die Ausführungsreihenfolge der Record-Triggered Flows eines Objekts, und die Einstellung ‚Trigger Order‘ erlaubt es, sie explizit über einen Zahlenwert festzulegen."
           },
           {
             "id": "c",
-            "text": "Add a Fault Path to each flow.",
+            "text": "A separate Fault Path on each of the three flows.",
             "correct": false,
             "explanation": "Fault Paths behandeln Fehler, steuern aber nicht die Ausführungsreihenfolge mehrerer Flows."
           },
           {
             "id": "d",
-            "text": "Convert the flows into Approval Processes.",
+            "text": "Classic Approval Processes instead of the flows.",
             "correct": false,
             "explanation": "Approval Processes dienen Genehmigungen, nicht der allgemeinen Ausführungsreihenfolge von Automatisierungen."
           }
@@ -3689,7 +3693,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_trigger_explorer.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.flow_task_trigger_run_order.htm&language=en_US&type=5"
       ]
@@ -5586,7 +5590,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "An open-case report uses filters 1 = High priority, 2 = Critical priority, 3 = EMEA. The director needs counts by owner and a weekly email only when at least 40 cases match.",
-    "scenarioDe": "Ein Bericht nutzt Filter 1 = hohe Priorität, 2 = kritisch, 3 = EMEA. Die Leitung braucht Fallzahlen je Bearbeiter und eine wöchentliche E-Mail nur ab 40 Fällen.",
+    "scenarioDe": "Ein Bericht über offene Cases nutzt Filter 1 = hohe Priorität, 2 = kritisch, 3 = EMEA. Die Leitung braucht Fallzahlen je Bearbeiter und eine wöchentliche E-Mail nur ab 40 Fällen.",
     "questions": [
       {
         "id": "read-adm-exp-a1-q1",
@@ -5697,7 +5701,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=analytics.reports_show_hide_details.htm&language=en_US&type=5"
@@ -5976,7 +5980,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "When an inspection changes to Failed, Salesforce must set a field before save and create a follow-up task. Editing a comment on an already Failed inspection must not create another task.",
-    "scenarioDe": "Wenn der Status einer Inspektion auf Failed wechselt, muss Salesforce vor dem Speichern ein Feld setzen und eine Folgeaufgabe erstellen. Wird der Kommentar einer bereits auf Failed stehenden Inspektion bearbeitet, darf keine weitere Aufgabe entstehen.",
+    "scenarioDe": "Wenn der Status einer Inspektion auf Failed wechselt, muss Salesforce ein Feld vor dem Speichern setzen und danach eine Folgeaufgabe erstellen. Wird der Kommentar einer bereits auf Failed stehenden Inspektion bearbeitet, darf keine weitere Aufgabe entstehen.",
     "questions": [
       {
         "id": "read-adm-exp-a4-q1",
@@ -6090,7 +6094,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_working_with_conditions_record_triggered_flows.htm&language=en_US&type=5"
       ]

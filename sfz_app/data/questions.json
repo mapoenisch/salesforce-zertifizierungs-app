@@ -147,10 +147,10 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23",
+      "edition": "Both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report"
+        "https://help.salesforce.com/s/articleView?id=000385141&language=en_US&type=1"
       ]
     }
   },
@@ -1826,7 +1826,7 @@
         "id": "b",
         "text": "Leave the Workflow Rules as they are, since they still technically work.",
         "correct": false,
-        "explanation": "Widerspricht der Anforderung nach dem aktuell empfohlenen Werkzeug: Der Support für Workflow Rules und Process Builder endete am 31. Dezember 2025, bestehende Regeln werden nicht mehr gewartet."
+        "explanation": "Widerspricht der Anforderung nach dem aktuell empfohlenen Werkzeug: Der Support für Workflow Rules und Process Builder endete am 31. Dezember 2025; bestehende aktive Regeln laufen zwar weiter, erhalten aber keinen Support und keine Bugfixes mehr."
       },
       {
         "id": "c",
@@ -1838,21 +1838,22 @@
         "id": "d",
         "text": "Rebuild the logic using Process Builder instead.",
         "correct": false,
-        "explanation": "Auch Process Builder hat am 31. Dezember 2025 das Support-Ende erreicht und wurde durch Flow Builder abgelöst."
+        "explanation": "Auch Process Builder hat am 31. Dezember 2025 das Support-Ende erreicht (bestehende aktive Prozesse laufen ohne Support/Bugfixes weiter) und wurde durch Flow Builder abgelöst."
       }
     ],
     "signalWordAnalysis": [
       "'current recommended tool' schließt sowohl Workflow Rules als auch Process Builder aus, denn beide gelten als Legacy."
     ],
-    "germanExplanation": "Flow Builder ist das aktuelle Automatisierungswerkzeug von Salesforce und löst Workflow Rules sowie Process Builder ab (Support-Ende für beide am 31. Dezember 2025). Mit dem Tool ‚Migrate to Flow‘ lassen sich Regeln konvertieren und anschließend die alten Workflow Rules deaktivieren.",
+    "germanExplanation": "Flow Builder ist das aktuelle Automatisierungswerkzeug von Salesforce und löst Workflow Rules sowie Process Builder ab (Support-Ende für beide am 31. Dezember 2025; bestehende aktive Automationen laufen weiter, erhalten aber keinen Support und keine Bugfixes mehr). Mit dem Tool ‚Migrate to Flow‘ lassen sich Regeln konvertieren und anschließend die alten Workflow Rules deaktivieren.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "flow-migration",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows"
+        "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+        "https://help.salesforce.com/s/articleView?id=000389396&language=en_US&type=1"
       ]
     }
   },
@@ -2379,13 +2380,13 @@
         "id": "b",
         "text": "Another Process Builder process",
         "correct": false,
-        "explanation": "Process Builder hat am 31. Dezember 2025 das Support-Ende erreicht und ist nicht mehr das aktuelle Best-Practice-Werkzeug."
+        "explanation": "Process Builder hat am 31. Dezember 2025 das Support-Ende erreicht (bestehende aktive Prozesse laufen weiter, aber ohne Support und Bugfixes) und ist nicht mehr das aktuelle Best-Practice-Werkzeug."
       },
       {
         "id": "c",
         "text": "A Workflow Rule",
         "correct": false,
-        "explanation": "Auch Workflow Rules haben am 31. Dezember 2025 das Support-Ende erreicht und sind nicht mehr empfohlen."
+        "explanation": "Auch Workflow Rules haben am 31. Dezember 2025 das Support-Ende erreicht (bestehende aktive Regeln laufen weiter, aber ohne Support und Bugfixes) und sind nicht mehr empfohlen."
       },
       {
         "id": "a",
@@ -2403,15 +2404,16 @@
     "signalWordAnalysis": [
       "'current best-practice tool' schließt sowohl Process Builder als auch Workflow Rule aus."
     ],
-    "germanExplanation": "Flow Builder ist das aktuelle deklarative Best-Practice-Werkzeug und vereint die Möglichkeiten von Process Builder und Workflow Rules (Support-Ende für beide am 31. Dezember 2025).",
+    "germanExplanation": "Flow Builder ist das aktuelle deklarative Best-Practice-Werkzeug und vereint die Möglichkeiten von Process Builder und Workflow Rules (Support-Ende für beide am 31. Dezember 2025; bestehende aktive Automationen laufen weiter, erhalten aber keinen Support und keine Bugfixes mehr).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "flow-migration",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=000389396&language=en_US&type=1"
       ]
     }
   },
@@ -5504,47 +5506,49 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers needs to import 250,000 new Contact records from a legacy system into Salesforce in one batch, with the option to map fields precisely and run it from the command line as part of a larger migration script. Which tool is most appropriate?",
-    "questionTextDe": "Universal Containers muss 250.000 neue Contact-Datensätze aus einem Altsystem in einem Batch nach Salesforce importieren – mit der Möglichkeit, Felder präzise zuzuordnen und den Import per Kommandozeile als Teil eines größeren Migrationsskripts auszuführen. Welches Werkzeug ist am geeignetsten?",
+    "questionText": "Universal Containers needs to import 250,000 new Contact records from a legacy system into Salesforce in one import job, with the option to map fields precisely and run it from the command line as part of a larger migration script. Which tool is most appropriate?",
+    "questionTextDe": "Universal Containers muss 250.000 neue Contact-Datensätze aus einem Altsystem in einem Importjob nach Salesforce importieren – mit der Möglichkeit, Felder präzise zuzuordnen und den Import per Kommandozeile als Teil eines größeren Migrationsskripts auszuführen. Welches Werkzeug ist am geeignetsten?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "Data Loader",
         "correct": true,
-        "explanation": "Data Loader ist für sehr große Datenmengen und wiederholbare, skriptgesteuerte Importe/Exporte über Kommandozeile oder API konzipiert."
+        "explanation": "Data Loader ist für große Datenmengen (bis 150.000.000 Datensätze je CSV), präzises Feldmapping und skriptgesteuerte Importjobs über die Kommandozeile konzipiert (Bulk API teilt dabei in Batches bis 10.000 Datensätze; Bulk API 2.0 teilt den Job automatisch auf)."
       },
       {
         "id": "b",
-        "text": "Import Wizard",
+        "text": "Data Import Wizard",
         "correct": false,
-        "explanation": "Import Wizard ist für kleinere Datenmengen (bis 50.000 Datensätze) über eine geführte Oberfläche gedacht, nicht für Kommandozeilen-Automatisierung großer Batches."
+        "explanation": "Data Import Wizard ist für kleinere Datenmengen (bis 50.000 Datensätze) über eine geführte Oberfläche gedacht, nicht für Kommandozeilen-Automatisierung großer Importjobs."
       },
       {
         "id": "c",
-        "text": "A Report export.",
+        "text": "Report Export",
         "correct": false,
         "explanation": "Reports exportieren nur vorhandene Daten, sie importieren keine neuen Datensätze."
       },
       {
         "id": "d",
-        "text": "Data Export Service.",
+        "text": "Data Export Service",
         "correct": false,
         "explanation": "Dient dem Export/Backup vorhandener Daten, nicht dem Import neuer Datensätze."
       }
     ],
     "signalWordAnalysis": [
-      "'250,000 new Contact records' und 'run it from the command line' verweisen auf große Datenmengen und Automatisierbarkeit, beides Domäne von Data Loader statt Import Wizard."
+      "'250,000 new Contact records' und 'run it from the command line' verweisen auf große Datenmengen und Automatisierbarkeit, beides Domäne von Data Loader statt Data Import Wizard."
     ],
-    "germanExplanation": "Data Loader eignet sich für große Datenmengen, präzises Feldmapping und automatisierte, skriptgesteuerte Importe/Exporte über die Kommandozeile.",
+    "germanExplanation": "Data Loader eignet sich für große Datenmengen (bis 150.000.000 Datensätze je CSV), präzises Feldmapping und automatisierte Importjobs über die Kommandozeile. Bei Bulk API werden die Daten intern in Batches (max. 10.000 Datensätze je Batch bzw. automatische Aufteilung bei Bulk API 2.0) verarbeitet.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "data-loader-vs-import-wizard",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/when-to-use-the-data-loader.html",
       "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience, Enterprise, Performance, Unlimited, and Developer editions",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.configuring_the_data_loader.htm&language=en_US&type=5",
+        "https://developer.salesforce.com/docs/platform/api-asynch/guide/datafiles-understanding-bulk2-ingest.html"
       ]
     }
   },
@@ -5606,45 +5610,48 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "For compliance reasons, Universal Containers must generate recurring scheduled backups of all Salesforce data as downloadable ZIP/CSV files, which a separate process then retrieves for external archival. Which native feature schedules the backup file generation?",
-    "questionTextDe": "Aus Compliance-Gründen muss Universal Containers regelmäßig geplante Backups aller Salesforce-Daten als herunterladbare ZIP-/CSV-Dateien erzeugen lassen, die ein separater Prozess anschließend zur externen Archivierung abruft. Welche native Funktion plant die Erstellung dieser Backup-Dateien?",
+    "questionText": "For compliance reasons, an Enterprise Edition org must generate recurring scheduled backups of its stored Salesforce object data—excluding formula, roll-up summary, and Recycle Bin records—as downloadable ZIP/CSV files, which a separate process then retrieves for external archival. Which native feature schedules this?",
+    "questionTextDe": "Aus Compliance-Gründen muss eine Org in der Enterprise Edition regelmäßig geplante Backups ihrer gespeicherten Salesforce-Objektdaten – ohne Formel-, Roll-up-Summary-Felder und Papierkorb-Datensätze – als herunterladbare ZIP-/CSV-Dateien erzeugen lassen, die ein separater Prozess zur externen Archivierung abruft. Welche native Funktion plant dies?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "A one-time manual export with Data Loader that the administrator repeats whenever they remember.",
+        "text": "A manual Data Loader extract triggered whenever remembered.",
         "correct": false,
-        "explanation": "Ein einmaliger manueller Export erfüllt nicht die Anforderung eines wiederkehrenden, automatischen Backups."
+        "explanation": "Ein manueller Data-Loader-Abzug erfüllt nicht die Anforderung eines regelmäßig geplanten, wiederkehrenden Exports."
       },
       {
         "id": "c",
-        "text": "A Report subscription.",
+        "text": "A Report subscription sending a single report via email.",
         "correct": false,
-        "explanation": "Versendet nur den Inhalt eines einzelnen Reports, kein vollständiges Datenexport-Backup."
+        "explanation": "Ein Berichtsabonnement versendet nur die Ergebnisse eines einzelnen Berichts per E-Mail, keine organisationsweiten ZIP-/CSV-Datenarchive."
       },
       {
         "id": "a",
         "text": "The Data Export Service configured on a weekly schedule.",
         "correct": true,
-        "explanation": "Der Data Export Service erzeugt regelmäßig geplante ZIP-/CSV-Exportdateien innerhalb von Salesforce; der automatische Download und die externe Ablage erfolgen getrennt davon."
+        "explanation": "Der Data Export Service erzeugt in der Enterprise Edition wöchentlich geplante ZIP-/CSV-Dateien. Ein vollständig lückenloses Backup verspricht er jedoch nicht: Formel- und Roll-up-Summary-Felder sowie der Papierkorb sind stets ausgeschlossen, und wöchentliche Exporte setzen Enterprise, Performance oder Unlimited Edition voraus."
       },
       {
         "id": "d",
-        "text": "A Dashboard scheduled refresh.",
+        "text": "A Dashboard scheduled refresh updating chart components.",
         "correct": false,
-        "explanation": "Aktualisiert nur die Anzeige eines Dashboards, kein Datenexport-Backup."
+        "explanation": "Eine geplante Dashboard-Aktualisierung erneuert nur die Diagrammdaten in Salesforce und erstellt keine herunterladbaren ZIP-/CSV-Dateien."
       }
     ],
     "signalWordAnalysis": [
-      "'generate recurring scheduled backups ... as downloadable ZIP/CSV files' verweist auf den Data Export Service; Abruf und externe Ablage geschehen separat."
+      "'recurring scheduled backups ... as downloadable ZIP/CSV files' verweist auf den Data Export Service; die Eingrenzung auf gespeicherte Objektdaten ohne Formel-, Roll-up- und Papierkorbdaten berücksichtigt die Exportgrenzen."
     ],
-    "germanExplanation": "Der Data Export Service erzeugt wiederkehrende vollständige Backups als ZIP-/CSV-Dateien in Salesforce. Der automatische Abruf und die dauerhafte externe Ablage sind nicht eingebaut und müssen separat erfolgen.",
+    "germanExplanation": "Der Data Export Service erzeugt wiederkehrende ZIP-/CSV-Exporte in Salesforce (wöchentlich in Enterprise, Performance und Unlimited Edition; sonst monatlich). Er ersetzt jedoch kein vollständiges Backup: Formel- und Roll-up-Summary-Felder sowie Papierkorb-Datensätze sind immer ausgeschlossen, und Herunterladen sowie externe Ablage erfolgen getrennt.",
     "source": "Eigene Formulierung; Salesforce Help: Salesforce Data Export FAQ (000383962)",
     "topicKey": "data-export-service",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=000383962&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic; Data Export Service",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=sf.admin_exportdata.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000383962&language=en_US&type=1"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Weekly export: Enterprise, Performance, and Unlimited Editions, Monthly export: All editions except Database.com",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -5979,7 +5986,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'in one block and Open Cases in an adjacent block side by side' + 'grouped across blocks by Account Name' beschreibt das klassische Joined-Report-Szenario ('Hot Accounts with Open Cases')."
+      "'in one block and Open Cases in an adjacent block side by side' und 'grouped across blocks by Account Name' verweisen direkt auf einen Joined Report."
     ],
     "germanExplanation": "Joined Reports verbinden bis zu fünf Blöcke aus Standard- oder Custom-Berichtstypen (hier Accounts und Cases, gemeinsam verknüpft über Account) nebeneinander auf einer Seite und lassen sich über gemeinsame Felder wie Account Name gruppieren.",
     "source": "Eigene Formulierung; Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm) & Trailhead: Joined Reports Quick Look (create-a-joined-report)",
@@ -5989,8 +5996,8 @@
       "furtherUrls": [
         "https://trailhead.salesforce.com/content/learn/modules/joined-reports-quick-look/create-a-joined-report"
       ],
-      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -6148,7 +6155,7 @@
     "id": "q-adm-101",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -6190,8 +6197,8 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_subscribe_overview.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=002575860&language=en_US&type=1"
       ]
@@ -6453,7 +6460,7 @@
     "id": "q-adm-107",
     "certification": "administrator",
     "examDomainId": "adm-automation",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -6495,7 +6502,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -6636,15 +6643,15 @@
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'must the administrator define for it to function' verlangt die zwingend notwendigen Grundbausteine eines Approval Process."
+      "'only expense reports over $500' und 'must the administrator define' verweisen auf die zwingend erforderlichen Entry Criteria und mindestens einen Genehmigungsschritt."
     ],
     "germanExplanation": "Für eine gefilterte Genehmigung (hier Betrag > 500 $) braucht der Classic Approval Process sowohl Entry Criteria als auch mindestens einen Genehmigungsschritt mit Genehmiger. (Sollen alle Datensätze zugelassen sein, sind Entry Criteria nicht nötig; zudem bietet Salesforce Flow Approval Processes als moderne Alternative.)",
     "source": "Eigene Formulierung; Salesforce Help: Prepare to Create a Classic Approval Process (platform.approvals_checklist.htm)",
     "topicKey": "approval-process-setup",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_checklist.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -6709,45 +6716,45 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Considering the Order of Execution when a record is saved, which two of the following happen before the record is actually committed to the database?",
-    "questionTextDe": "Betrachtet man die Reihenfolge der Ausführung beim Speichern eines Datensatzes: Welche zwei der folgenden Vorgänge finden statt, bevor der Datensatz tatsächlich in der Datenbank gespeichert wird?",
+    "questionTextDe": "Betrachtet man die Ausführungsreihenfolge (Order of Execution) beim Speichern eines Datensatzes: Welche zwei der folgenden Vorgänge finden statt, bevor die Änderungen endgültig per Commit in die Datenbank übernommen werden?",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
         "text": "Validation Rules are evaluated.",
         "correct": true,
-        "explanation": "Validation Rules laufen vor dem eigentlichen Speichern und können den Speichervorgang bei Verletzung blockieren."
+        "explanation": "Custom Validation Rules laufen in Schritt 5 vor dem endgültigen Datenbank-Commit (Schritt 19) und können den Speichervorgang bei Verletzung blockieren."
       },
       {
         "id": "c",
         "text": "Asynchronous paths (Run Asynchronously) of record-triggered Flows execute.",
         "correct": false,
-        "explanation": "Der Run-Asynchronously-Pfad gehört zur Post-Commit-Logik und läuft erst nach dem Commit in einer separaten Transaktion – während der synchrone After-Save-Flow noch vor dem Commit in Schritt 14 läuft."
+        "explanation": "Der asynchrone Pfad (Run Asynchronously) gehört zur Post-Commit-Logik in Schritt 20 und läuft erst nach dem endgültigen Commit (Schritt 19) in einer separaten Transaktion – während der synchrone After-Save-Flow noch davor in Schritt 14 läuft."
       },
       {
         "id": "b",
         "text": "Before-Save record-triggered Flows run.",
         "correct": true,
-        "explanation": "Before-Save-Flows laufen ebenfalls vor dem Commit und können Feldwerte des auslösenden Datensatzes anpassen."
+        "explanation": "Before-Save-Flows laufen in Schritt 3 bereits vor dem vorläufigen Speichern (Schritt 7) und dem endgültigen Commit (Schritt 19) und können Feldwerte des auslösenden Datensatzes anpassen."
       },
       {
         "id": "d",
         "text": "An Approval Process is submitted for the record.",
         "correct": false,
-        "explanation": "Eine Approval-Einreichung ist ein separater, meist nachgelagerter Schritt, kein Teil des Speichervorgangs selbst vor dem Commit."
+        "explanation": "Eine Approval-Einreichung ist ein separater, nachgelagerter Vorgang und kein Bestandteil der Speicher-Transaktion vor dem endgültigen Commit."
       }
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
       "'happen before the record is actually committed to the database' verlangt die genaue Kenntnis der Order of Execution."
     ],
-    "germanExplanation": "In der Order of Execution laufen Before-Save-Flows (Schritt 3), Validation Rules (Schritt 5) und auch synchrone After-Save-Flows (Schritt 14) bereits vor dem endgültigen Datenbank-Commit (Schritt 20). Erst Post-Commit-Logik wie der asynchrone Pfad (Run Asynchronously) und die Einreichung in einen Approval Process laufen außerhalb davor.",
+    "germanExplanation": "In der Order of Execution wird der Datensatz in Schritt 7 zunächst vorläufig gespeichert, aber erst in Schritt 19 endgültig per Commit in die Datenbank übernommen. Vor diesem endgültigen Commit laufen unter anderem Before-Save-Flows (Schritt 3), Custom Validation Rules (Schritt 5) und auch synchrone After-Save-Flows (Schritt 14). Danach folgt in Schritt 20 die Post-Commit-Logik wie asynchrone Flow-Pfade (Run Asynchronously); auch eine Approval-Einreichung erfolgt separat.",
     "source": "Eigene Formulierung; Salesforce Apex Developer Guide: Triggers and Order of Execution (apex-triggers-order-of-execution.html)",
     "topicKey": "order-of-execution",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
-      "edition": "Salesforce Platform (Apex & Flow Order of Execution)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -6772,7 +6779,7 @@
         "id": "b",
         "text": "Keep the existing Workflow Rule unchanged and wait until a future Salesforce release adds the missing capability to it.",
         "correct": false,
-        "explanation": "Workflow Rules werden nicht mehr weiterentwickelt – der Support endete am 31. Dezember 2025, neue Fähigkeiten werden dort nicht ergänzt."
+        "explanation": "Workflow Rules werden nicht mehr weiterentwickelt – der Support endete am 31. Dezember 2025; bestehende aktive Regeln laufen zwar weiter, erhalten aber keinen Support, keine Bugfixes und keine neuen Fähigkeiten."
       },
       {
         "id": "c",
@@ -6790,15 +6797,16 @@
     "signalWordAnalysis": [
       "'this is not possible in Workflow Rules' bestätigt explizit die technische Grenze der Legacy-Technologie und verweist auf Flow als Nachfolger."
     ],
-    "germanExplanation": "Flow Builder ist das aktuelle Automatisierungswerkzeug von Salesforce und unterstützt Integrationen und neuere Plattformfunktionen, die in den nicht mehr unterstützten Workflow Rules (Support-Ende 31. Dezember 2025) fehlen.",
+    "germanExplanation": "Flow Builder ist das aktuelle Automatisierungswerkzeug von Salesforce und unterstützt Integrationen und neuere Plattformfunktionen, die in Workflow Rules (Support-Ende 31. Dezember 2025; bestehende aktive Regeln laufen nur ohne Support und Bugfixes weiter) fehlen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "flow-migration",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=000389396&language=en_US&type=1"
       ]
     }
   },
@@ -9693,16 +9701,15 @@
       }
     ],
     "signalWordAnalysis": [
-      "no open",
-      "closed allowed"
+      "'with no open Opportunities' und 'closed Opportunities are allowed' verlangen einen Cross Filter WITHOUT Opportunities mit Subfilter Is Closed = False."
     ],
     "germanExplanation": "Die Gesamtlösung kombiniert den Feldfilter Industry = Manufacturing mit dem Cross Filter ‚Accounts WITHOUT Opportunities‘ und dessen Sekundärobjekt-Filter ‚Is Closed = False‘, sodass Accounts mit rein geschlossenen Opportunities sichtbar bleiben.",
     "source": "Eigene Formulierung; Salesforce Help: Create a Cross Filter (analytics.reports_cross_filters_create.htm)",
     "topicKey": "report-cross-filters",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.reports_cross_filters_create.htm&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions, Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -9792,8 +9799,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Summary Report\", \"percentage contribution of each Stage's total Amount relative to the Grand Total\". Distraktoren: PREVGROUPVAL vergleicht mit vorheriger Gruppe",
-      "IF/ISPICKVAL ist eine Row-Level-Formel."
+      "'Summary Report' und 'percentage contribution of each Stage's total Amount relative to the Grand Total' verweisen auf eine Summary Formula mit PARENTGROUPVAL(..., GRAND_SUMMARY)."
     ],
     "germanExplanation": "PARENTGROUPVAL(AMOUNT:SUM, GRAND_SUMMARY) greift auf die Gesamtsumme des Berichts zu, um den prozentualen Anteil jeder einzelnen Gruppierungsebene (Stage) zu berechnen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: PARENTGROUPVAL and PREVGROUPVAL Summary Functions.",
@@ -9801,7 +9807,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_summary_functions_about.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -9818,15 +9824,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Administrators can include images, documents, and attachments in the scheduled export",
+        "text": "Administrators can include images, documents, attachments, and Salesforce Files / CRM Content versions",
         "correct": true,
-        "explanation": "Bilder, Dokumente und Anhänge lassen sich beim Export mit auswählen."
+        "explanation": "Im Data Export lassen sich sowohl ‚Include images, documents, and attachments‘ als auch gesondert ‚Include Salesforce Files and Salesforce CRM Content document versions‘ (für Chatter- und Files-Dateien) auswählen."
       },
       {
         "id": "b",
         "text": "Downloaded export ZIP files remain available on Salesforce servers for 30 days",
         "correct": false,
-        "explanation": "Die Dateien stehen nur 48 Stunden bereit, nicht 30 Tage."
+        "explanation": "Die Export-ZIP-Dateien werden bereits 48 Stunden nach Versand der Benachrichtigungs-E-Mail gelöscht (Wochenenden nicht mitgerechnet), nicht erst nach 30 Tagen."
       },
       {
         "id": "c",
@@ -9842,16 +9848,15 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"automated weekly backups\", \"Data Export Service\". Distraktoren: ZIP-Dateien stehen nur 48 Stunden (nicht 30 Tage) zum Download bereit",
-      "wöchentliche Exporte sind nicht in allen Editionen (z. B. nicht Professional/Developer) verfügbar."
+      "'automated weekly backups' und 'attachments and Chatter files' verweisen auf die Exportoptionen für Anhänge sowie Salesforce Files / CRM Content und auf die Frist- und Editionsgrenzen."
     ],
-    "germanExplanation": "Der Data Export Service erzeugt CSV-Dateien in ZIP-Archiven und bietet die Option, Anhänge, Dokumente und Bilder einzuschließen. Die Dateien müssen jedoch innerhalb von 48 Stunden heruntergeladen werden.",
+    "germanExplanation": "Der Data Export Service erzeugt CSV-Dateien in ZIP-Archiven und bietet getrennte Auswahloptionen für ‚Include images, documents, and attachments‘ sowie ‚Include Salesforce Files and Salesforce CRM Content document versions‘ (für Chatter-Dateien). Die ZIP-Dateien werden 48 Stunden nach Versand der Benachrichtigungs-E-Mail gelöscht – Wochenenden werden dabei nicht mitgezählt. Zudem sind wöchentliche Exporte auf Enterprise, Performance und Unlimited Edition beschränkt.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Export Backup Data from Salesforce.",
     "topicKey": "data-export-service",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_exportdata.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.admin_exportdata.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Weekly export: Enterprise, Performance, and Unlimited Editions, Monthly export: All editions except Database.com",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -9979,9 +9984,9 @@
       },
       {
         "id": "c",
-        "text": "It runs active Lead Assignment Rules on the imported leads",
+        "text": "It runs active Lead Assignment Rules and matches leads (for example, by email) to prevent duplicates",
         "correct": true,
-        "explanation": "Die Zuweisungsregel lässt sich beim Import direkt auswählen."
+        "explanation": "Aktive Lead Assignment Rules lassen sich beim Import direkt ausführen, und über den gewählten Abgleich (z. B. Match by Email, Name, Salesforce ID oder External ID) werden doppelte Leads vermieden, da passende vorhandene Leads aktualisiert werden."
       },
       {
         "id": "d",
@@ -9991,17 +9996,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"35,000 new Lead records\", \"assign them using active Lead Assignment Rules\". Distraktoren: Data Import Wizard hat keine SFTP-Zeitplanung und unterstützt weder Opportunities noch Cases."
+      "'35,000 new Lead records', 'assign them using active Lead Assignment Rules' und 'preventing duplicate Leads' verweisen auf das 50.000-Limit, aktive Zuweisungsregeln und den Lead-Abgleich (z. B. per E-Mail) im Data Import Wizard."
     ],
-    "germanExplanation": "Der Data Import Wizard verarbeitet bis zu 50.000 Datensätze pro Durchlauf, unterstützt Leads, Accounts, Contacts, Solutions, Campaign Members und Custom Objects und erlaubt die direkte Aktivierung von Assignment Rules.",
+    "germanExplanation": "Der Data Import Wizard verarbeitet bis zu 50.000 Datensätze pro Durchlauf, unterstützt Leads, Accounts, Contacts, Solutions, Campaign Members und Custom Objects und erlaubt die direkte Aktivierung von Lead Assignment Rules. Um Dubletten zu vermeiden, wird beim Import ein Lead-Abgleich gewählt (z. B. per Email, Name, Salesforce ID oder External ID), sodass bestehende Leads aktualisiert statt neu angelegt werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Data Import Wizard Limits & Capabilities.",
     "topicKey": "data-import-wizard",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5",
       "edition": "Salesforce Classic and Lightning Experience, All Editions except Database.com",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=service.customize_leadrules.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=service.customize_leadrules.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.for_leads.htm&language=en_US&type=5"
       ]
     }
   },
@@ -11328,7 +11334,7 @@
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "On an Opportunity update, a flow should run when either of two checkbox values changes, including a change from True to False. Which flow start formula detects either change?",
-    "questionTextDe": "Ein Flow soll bei Änderung mindestens einer von zwei Checkboxen starten, auch von True zu False. Welche Startformel erkennt das?",
+    "questionTextDe": "Bei einer Aktualisierung der Opportunity soll ein Flow starten, wenn sich mindestens eine von zwei Checkboxen ändert, auch von True zu False. Welche Startformel erkennt diese Änderung?",
     "type": "single-choice",
     "options": [
       {
@@ -11366,7 +11372,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_functions_ischanged.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.customize_functions_or.htm&language=en_US&type=5"
       ]
@@ -11593,39 +11599,39 @@
     "options": [
       {
         "id": "a",
-        "text": "An Assignment Rule on Opportunity",
+        "text": "An Opportunity Assignment Rule triggered seven days before the Opportunity CloseDate",
         "correct": false,
-        "explanation": "Zuweisungsregeln gibt es für Leads und Cases, nicht für Opportunities."
+        "explanation": "Zuweisungsregeln gibt es für Leads und Cases, nicht für Opportunities oder zeitgesteuerte E-Mails."
       },
       {
         "id": "b",
-        "text": "A Scheduled Path offset by '7 Days Before CloseDate' with an Email Alert or Send Email action",
+        "text": "Entry condition IsClosed = False with a Scheduled Path offset by 7 Days Before CloseDate and a Send Email action",
         "correct": true,
-        "explanation": "Der Pfad startet genau sieben Tage vor dem Abschlussdatum."
+        "explanation": "Die Startbedingung IsClosed = False (mit Ausführung nur bei Erfüllung der Bedingungen nach Aktualisierung) plant den Scheduled Path nur für offene Opportunities ein und bricht offene Läufe bei Schließung ab; der Zeitversatz von 7 Tagen vor CloseDate versendet die E-Mail."
       },
       {
         "id": "c",
-        "text": "A Screen Flow pause element",
+        "text": "A Screen Flow Pause element configured to wait until seven days before CloseDate",
         "correct": false,
-        "explanation": "Ein Screen Flow braucht eine Person, die ihn bedient."
+        "explanation": "Ein Screen Flow braucht eine Person, die ihn bedient, und ist kein datensatzgesteuerter Auslöser."
       },
       {
         "id": "d",
-        "text": "A Fast Field Update path that runs before the record is saved and sends the reminder email immediately when the record is edited",
+        "text": "A Fast Field Update path that runs before save and emails the owner immediately on edit",
         "correct": false,
-        "explanation": "Fast Field Updates (Before-Save) kann nur den auslösenden Datensatz ändern; E-Mails verschicken ist dort nicht möglich."
+        "explanation": "Fast Field Updates (Before-Save) können nur den auslösenden Datensatz ändern; E-Mails verschicken ist dort nicht möglich."
       }
     ],
     "signalWordAnalysis": [
       "'7 days before an Opportunity's CloseDate' und 'if the Opportunity is still open' benennen Zeitpunkt und Bedingung des geplanten Pfads."
     ],
-    "germanExplanation": "Mit Scheduled Paths in Record-Triggered Flows lassen sich Aktionen zeitversetzt relativ zu einem Datumsfeld des Datensatzes (hier `CloseDate minus 7 Tage`) planen.",
+    "germanExplanation": "Mit der Startbedingung IsClosed = False (und der Ausführung nur, wenn ein Datensatz nach einer Aktualisierung die Bedingungen erfüllt) wird der Scheduled Path nur für offene Opportunities geplant und bei einer Schließung wieder abgebrochen. Der Scheduled Path führt dann die E-Mail-Aktion zeitversetzt relativ zu CloseDate (7 Tage vorher) aus.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Add a Scheduled Path to a Record-Triggered Flow.",
     "topicKey": "scheduled-path",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
