@@ -12535,8 +12535,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers has one Entitlement Process with a weekday schedule in use on open Cases, and Entitlement Versioning is enabled. In a new version, the administrator adds a VIP milestone that must count around the clock while the existing milestones stay as they are. Where should the administrator set the 24/7 business hours?",
-    "questionTextDe": "Universal Containers hat einen Entitlement Process mit Wochentags-Zeitplan, der bei offenen Cases in Benutzung ist, und Entitlement Versioning ist aktiviert. In einer neuen Version fügt der Administrator einen VIP-Milestone hinzu, der rund um die Uhr zählen muss, während die bestehenden Milestones so bleiben, wie sie sind. Wo sollte der Administrator die 24/7-Business-Hours festlegen?",
+    "questionText": "Universal Containers uses an Entitlement Process on open Cases; its weekday business hours apply to all existing milestones, and Entitlement Versioning is enabled. In a new version, the administrator adds a VIP milestone that must count around the clock while the existing milestones stay as they are. Where should the administrator set the 24/7 business hours?",
+    "questionTextDe": "Universal Containers nutzt bei offenen Cases einen Entitlement Process; dessen Wochentags-Business-Hours gelten für alle bestehenden Milestones, und Entitlement Versioning ist aktiviert. In einer neuen Version fügt der Administrator einen VIP-Milestone hinzu, der rund um die Uhr zählen muss, während die bestehenden Milestones so bleiben, wie sie sind. Wo sollte der Administrator die 24/7-Business-Hours festlegen?",
     "type": "single-choice",
     "options": [
       {
@@ -12565,7 +12565,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'in use on open Cases' und 'In a new version' weisen darauf hin, dass ein benutzter Prozess nur über eine neue Version erweitert wird.",
+      "'on open Cases' und 'In a new version' weisen darauf hin, dass ein benutzter Prozess nur über eine neue Version erweitert wird.",
       "'count around the clock' und 'the existing milestones stay as they are' verlangen eine Einstellung, die nur den neuen Milestone betrifft."
     ],
     "germanExplanation": "Bei Records mit Entitlement Process gilt eine Hierarchie der Business Hours: Die Business Hours eines Milestones setzen die des Entitlement Process außer Kraft, die wiederum die des Case oder Work Order verdrängen. Braucht nur ein Milestone abweichende Zeiten, werden sie auf Milestone-Ebene gesetzt; die übrigen bleiben unverändert. Zur Versionierung: In neuen Versionen eines benutzten Prozesses lassen sich Milestones hinzufügen, bestehende aber nicht bearbeiten. Genau deshalb passt ein neuer VIP-Milestone in eine neue Version.",
@@ -12573,7 +12573,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_business_hours.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=sf.entitlements_versioning_overview.htm&language=en_US&type=5"
       ]
@@ -13666,8 +13666,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers, an Enterprise Edition org, is installing an AgentExchange (formerly AppExchange) package in production. The company bought a site license for it. Apart from administrators, only the custom profile Sales Operations may get access to the package's objects, and these users need full access as soon as the installation finishes. Which choice during installation meets this requirement?",
-    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (früher AppExchange) in Production. Die Firma hat dafür eine Site License gekauft. Außer Administratoren darf nur das Custom Profile Sales Operations Zugriff auf die Objekte des Pakets erhalten, und diese Nutzer brauchen vollen Zugriff, sobald die Installation abgeschlossen ist. Welche Auswahl während der Installation erfüllt die Anforderung?",
+    "questionText": "Universal Containers, an Enterprise Edition org, is installing an AgentExchange (formerly AppExchange) package in production, and the company bought a site license for it. Apart from administrators, only the custom profile Sales Operations may receive object permissions for the package, and the installation itself must grant them. Which choice during installation meets this requirement?",
+    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (früher AppExchange) in Production, und die Firma hat dafür eine Site License gekauft. Außer Administratoren darf nur das Custom Profile Sales Operations Objektrechte für das Paket erhalten, und diese soll schon die Installation vergeben. Welche Auswahl während der Installation erfüllt die Anforderung?",
     "type": "single-choice",
     "options": [
       {
@@ -13686,7 +13686,7 @@
         "id": "c",
         "text": "Install for Admins Only and give Sales Operations access in a later step.",
         "correct": false,
-        "explanation": "Sales Operations hätte nach der Installation noch keinen Zugriff; die Rechte müssten nachträglich gesetzt werden."
+        "explanation": "Sales Operations bekäme durch die Installation noch keine Objektrechte; sie müssten nachträglich gesetzt werden."
       },
       {
         "id": "d",
@@ -13696,17 +13696,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "'Apart from administrators, only the custom profile Sales Operations' verlangt, dass andere Profile keinen Zugriff auf die Objekte bekommen.",
-      "'full access as soon as the installation finishes' schließt spätere Nacharbeit aus."
+      "'Apart from administrators, only the custom profile Sales Operations' verlangt, dass andere Profile keine Objektrechte bekommen.",
+      "'the installation itself must grant them' schließt das spätere Nachpflegen der Rechte aus."
     ],
-    "germanExplanation": "In Enterprise, Unlimited, Performance und Developer Editions wählt man bei der Installation eine Sicherheitsoption. Install for Specific Profiles lässt für jedes Custom Profile Full Access oder No Access festlegen. Install for Admins Only gibt Rechte dem installierenden Profil und Profilen mit Customize Application, Install for All Users allen internen Custom Profiles. Wegen der Site License muss hier keine einzelne Nutzerlizenz zugewiesen werden; bei einem Managed Package mit Einzellizenzen wäre das ein zusätzlicher Schritt in Setup.",
+    "germanExplanation": "In Enterprise, Unlimited, Performance und Developer Editions wählt man bei der Installation eine Sicherheitsoption. Install for Specific Profiles lässt für jedes Custom Profile Full Access oder No Access festlegen. Install for Admins Only gibt Rechte dem installierenden Profil und Profilen mit Customize Application, Install for All Users allen internen Custom Profiles. Custom Objects aus einem Paket haben nach der Installation zunächst den Status In Development und sind ohne die Berechtigung Customize Application verborgen; soll Sales Operations damit arbeiten, setzt man den Status auf Deployed. Wegen der Site License muss hier keine einzelne Nutzerlizenz zugewiesen werden; bei einem Managed Package mit Einzellizenzen wäre das ein zusätzlicher Schritt in Setup.",
     "source": "Eigene Formulierung; Salesforce Developers: Installing Packages (appexchange_install_installation.htm)",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/atlas.en-us.appExchangeInstallGuide.meta/appExchangeInstallGuide/appexchange_install_installation.htm",
       "edition": "Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=distribution_package_user_licenses.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=distribution_package_user_licenses.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.pkg_subscriber_determine_access.htm"
       ]
     },
     "topicKey": "managed-packages"
@@ -13719,8 +13720,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Folders and Enhanced Sharing is enabled for email templates, and the sales reps already have the needed email permissions. All reps must be able to reuse one approved invitation text, and 120 selected Leads must each receive it individually today. The org's remaining daily email allowance covers all 120. Which two actions should the administrator recommend? (Choose two.)",
-    "questionTextDe": "Folders and Enhanced Sharing ist für E-Mail-Vorlagen aktiviert, und die Vertriebsmitarbeiter haben bereits die nötigen E-Mail-Berechtigungen. Alle müssen einen freigegebenen Einladungstext wiederverwenden können, und 120 ausgewählte Leads sollen ihn heute einzeln erhalten. Das verbleibende Tageskontingent der Org für E-Mails reicht für alle 120. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
+    "questionText": "Folders and Enhanced Sharing is enabled for email templates, and the sales reps already have the needed email permissions. All reps must be able to reuse one approved invitation text, and 120 selected Leads must each receive it individually today. None of the Leads has opted out of email, and the org's remaining daily allowance covers all 120. Which two actions should the administrator recommend? (Choose two.)",
+    "questionTextDe": "Folders and Enhanced Sharing ist für E-Mail-Vorlagen aktiviert, und die Vertriebsmitarbeiter haben bereits die nötigen E-Mail-Berechtigungen. Alle müssen einen freigegebenen Einladungstext wiederverwenden können, und 120 ausgewählte Leads sollen ihn heute einzeln erhalten. Keiner dieser Leads hat E-Mails abbestellt, und das verbleibende Tageskontingent der Org reicht für alle 120. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13764,7 +13765,7 @@
         "https://help.salesforce.com/s/articleView?id=sf.limitations_email_list_email.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "email-templates"
   },
@@ -14322,9 +14323,9 @@
       },
       {
         "id": "b",
-        "text": "Enable Case Merge and let reps combine the two printer Cases into one master Case.",
+        "text": "Turn on Case Merge with Delete duplicate cases after merge, then merge them.",
         "correct": true,
-        "explanation": "Case Merge führt bis zu drei Cases zu einem Master-Case zusammen. Vorher wird die Einstellung Case Merge aktiviert."
+        "explanation": "Case Merge führt bis zu drei Cases zu einem Master-Case zusammen. Mit der Einstellung Delete duplicate cases after merge wird der zusammengeführte Quell-Case gelöscht, sodass ein Datensatz bleibt; ohne sie blieben beide Cases bestehen."
       },
       {
         "id": "c",
@@ -14344,7 +14345,7 @@
       "'each work on their own Case tied to the original' verlangt getrennte Datensätze mit Verbindung zum Ausgangs-Case.",
       "'(Choose two.)' verlangt je eine Aktion für beide Anliegen."
     ],
-    "germanExplanation": "Doppelte Cases werden mit Case Merge zu einem Master-Case zusammengeführt. Zusammengehörige, aber getrennt zu bearbeitende Arbeit bildet man als Case Hierarchy über das Feld Parent Case ab. Zu beachten: Ein Merge lässt sich nicht rückgängig machen, und Cases mit Anhängen oder wartend in einer Omni-Channel-Queue werden nicht unterstützt.",
+    "germanExplanation": "Doppelte Cases werden mit Case Merge zu einem Master-Case zusammengeführt. Damit danach nur ein Datensatz bleibt, wählt man in den Case-Merge-Einstellungen Delete duplicate cases after merge; behält man die Duplikate, bekommen sie einen Status für zusammengeführte Cases. Zusammengehörige, aber getrennt zu bearbeitende Arbeit bildet man als Case Hierarchy über das Feld Parent Case ab. Zu beachten: Ein Merge lässt sich nicht rückgängig machen, und Cases mit Anhängen oder wartend in einer Omni-Channel-Queue werden nicht unterstützt.",
     "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.cases_set_up_lex_case_merge.htm&language=en_US&type=5",
@@ -14353,7 +14354,7 @@
         "https://help.salesforce.com/s/articleView?id=service.cases_merge.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "case-merge-and-hierarchy"
   },
@@ -14391,7 +14392,7 @@
         "id": "d",
         "text": "Set a default origin for web requests and hide those Cases from list views.",
         "correct": false,
-        "explanation": "Ein Standardwert für Case Origin und gefilterte List Views ändern nur die Anzeige. Die Cases entstehen trotzdem."
+        "explanation": "Ein Standardwert für Case Origin schreibt nur einen Feldwert in den neuen Case; erst der List-View-Filter ändert die Anzeige. Die Bot-Einträge werden trotzdem zu Cases."
       }
     ],
     "signalWordAnalysis": [
@@ -14404,7 +14405,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.customizesupport_web_to_case_enable_recaptcha.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "web-to-case"
   },
@@ -14424,7 +14425,7 @@
         "id": "a",
         "text": "Quick text messages assigned to the channels where agents write.",
         "correct": true,
-        "explanation": "Quick Text fügt vordefinierte Nachrichten in E-Mails, Messaging und Log a Call ein. Danach lässt sich der Text noch anpassen."
+        "explanation": "Quick Text fügt vordefinierte Nachrichten in E-Mails, Messaging und Log a Call ein. Danach lässt sich der Text noch anpassen. Zum Einfügen brauchen die Mitarbeiter Read auf Quick Text."
       },
       {
         "id": "b",
@@ -14450,15 +14451,16 @@
       "'change the wording afterwards' verlangt, dass der eingefügte Text bearbeitbar bleibt.",
       "'without changing any Case fields' schließt Aktionen aus, die Felder ändern."
     ],
-    "germanExplanation": "Quick Text liefert vordefinierte Bausteine wie Begrüßungen und Antworten auf häufige Fragen. Jede Nachricht wird Kanälen zugeordnet, etwa Email, Messaging oder Phone (Log a Call); ohne Kanal ist sie nicht nutzbar. Nach dem Einfügen kann der Mitarbeiter den Text noch ändern. Eine Macro führt dagegen Arbeitsschritte aus.",
+    "germanExplanation": "Quick Text liefert vordefinierte Bausteine wie Begrüßungen und Antworten auf häufige Fragen. Jede Nachricht wird Kanälen zugeordnet, etwa Email, Messaging oder Phone (Log a Call); ohne Kanal ist sie nicht nutzbar. Zum Ansehen und Einfügen brauchen Benutzer Read auf Quick Text (in Orgs, die nach Spring ’18 erstellt wurden, ist das in allen Profilen enthalten); liegen die Texte in freigegebenen Ordnern, brauchen sie auch Zugriff auf den Ordner. Nach dem Einfügen kann der Mitarbeiter den Text noch ändern. Eine Macro führt dagegen Arbeitsschritte aus.",
     "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.quick_text_setting_up.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=service.quick_text_create.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=service.quick_text_create.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=service.quick_text_access.htm"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "quick-text"
   },
@@ -14470,49 +14472,49 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Support reps work in a custom Lightning console app. While handling one Case they want their list of open Cases to stay on screen, and they want to jot down quick notes from wherever they are in the app. Which two features meet these needs? (Choose two.)",
-    "questionTextDe": "Supportmitarbeiter arbeiten in einer eigenen Lightning-Konsolen-App. Während sie einen Case bearbeiten, soll ihre Liste offener Cases auf dem Bildschirm bleiben, und sie möchten von überall in der App aus kurze Notizen festhalten. Welche zwei Funktionen erfüllen diese Anforderungen? (Zwei auswählen.)",
-    "type": "multiple-select",
+    "questionText": "Reps in a custom Lightning console app open Contacts from a list view or from search results, and every Contact has an Account. Each Contact now lands in a tab of its own, but the team wants it to sit under the tab of its Account. What should the administrator do?",
+    "questionTextDe": "Mitarbeiter in einer eigenen Lightning-Konsolen-App öffnen Contacts aus einer List View oder aus Suchergebnissen, und jeder Contact hat einen Account. Jeder Contact landet jetzt in einem eigenen Tab, das Team möchte ihn aber unter dem Tab seines Accounts haben. Was sollte der Administrator tun?",
+    "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Split view, which keeps the list beside the record that is open.",
+        "text": "Set a navigation rule so Contacts open as subtabs of their Account.",
         "correct": true,
-        "explanation": "Mit Split View arbeitet man eine Liste ab, während der geöffnete Datensatz daneben sichtbar bleibt."
+        "explanation": "Mit den Navigation Rules legt man je Objekt fest, ob Datensätze als Workspace Tab oder als Subtab eines zugehörigen Datensatzes öffnen, hier Contact unter Account."
       },
       {
         "id": "b",
-        "text": "Subtabs, which open related records under the current workspace tab.",
+        "text": "Add the History utility item to the utility bar of the console app.",
         "correct": false,
-        "explanation": "Subtabs zeigen zugehörige Datensätze unter einem Workspace Tab. Sie halten die Liste offener Cases nicht sichtbar."
+        "explanation": "Das History-Element zeigt zuletzt besuchte Datensätze. Es ändert nicht, in welchem Tab ein Contact geöffnet wird."
       },
       {
         "id": "c",
-        "text": "An item in the app's utility bar, which sits along the bottom edge.",
-        "correct": true,
-        "explanation": "Die Utility Bar ist eine feste Fußzeile der App. Werkzeuge wie Notes öffnen sich dort in angedockten Fenstern."
+        "text": "Switch the app from console navigation to standard navigation.",
+        "correct": false,
+        "explanation": "Ohne Console Navigation gibt es keine Workspace Tabs und Subtabs; das Ziel würde damit nicht erreicht."
       },
       {
         "id": "d",
-        "text": "A pinned list view, which becomes the default view of the object.",
+        "text": "Add the Contacts related list to the Account record page layout.",
         "correct": false,
-        "explanation": "Ein gepinntes List View bestimmt nur die Standardansicht. Neben dem geöffneten Case bleibt es dadurch nicht stehen."
+        "explanation": "Die Related List zeigt Contacts im Account an. Sie bestimmt nicht, wie ein Contact aus Suche oder List View geöffnet wird."
       }
     ],
     "signalWordAnalysis": [
-      "'stay on screen' verlangt, dass Liste und Datensatz gleichzeitig sichtbar sind.",
-      "'from wherever they are in the app' verlangt ein Werkzeug, das unabhängig von der Seite verfügbar ist.",
-      "'(Choose two.)' verlangt je eine Funktion für beide Wünsche."
+      "'lands in a tab of its own' beschreibt den Workspace Tab, den man vermeiden will.",
+      "'under the tab of its Account' verlangt, dass der Contact unterhalb des Account-Tabs angeordnet wird.",
+      "'from a list view or from search results' meint Aufrufe außerhalb eines geöffneten Datensatzes."
     ],
-    "germanExplanation": "In Lightning-Konsolen-Apps lässt sich eine Liste mit Split View neben den geöffneten Datensätzen abarbeiten. Die Utility Bar bietet unten in der App schnellen Zugriff auf Werkzeuge wie Notes und Recent Items. Subtabs ordnen zugehörige Datensätze, halten aber keine Liste offen.",
-    "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
+    "germanExplanation": "In Lightning-Konsolen-Apps bestimmen die Navigation Rules (App Manager), wie Datensätze öffnen: als Workspace Tab oder als Subtab eines zugehörigen Datensatzes. Für Contact wählt man Subtab von Account. Die Regeln wirken, wenn ein Datensatz außerhalb eines bereits geöffneten Workspace Tabs oder Subtabs angeklickt wird.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=console_lex_intro.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=service.console_lex_create_custom.htm&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5"
+        "https://trailhead.salesforce.com/content/learn/projects/set-up-the-service-console/set-up-the-lightning-service-console"
       ],
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
+      "edition": "Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "console-navigation"
   },
@@ -14548,17 +14550,17 @@
       },
       {
         "id": "d",
-        "text": "Add a predefined value for the From field of the Case Email action.",
+        "text": "Create a custom Email Action that predefines its From field value.",
         "correct": true,
-        "explanation": "Für das From-Feld der Email-Aktion lässt sich eine organisationsweite Adresse als vordefinierter Wert festlegen."
+        "explanation": "Man legt eine eigene Email Action an und setzt für das From-Feld der Send-Email-Aktion einen Predefined Field Value; dafür ist auch eine organisationsweite E-Mail-Adresse zulässig. Die Aktion muss den Mitarbeitern auf der Case-Seite zur Verfügung stehen."
       }
     ],
     "signalWordAnalysis": [
-      "'new messages' betrifft neu begonnene E-Mails, nicht Antworten oder Weiterleitungen.",
+      "'new message' meint neu begonnene E-Mails; Antworten und Weiterleitungen sind hier nicht gefragt.",
       "'already show that address as sender' verlangt einen Vorgabewert.",
       "'without agents choosing it or changing their personal settings' schließt Einstellungen der Mitarbeiter aus, 'with no code' schließt Apex aus."
     ],
-    "germanExplanation": "Bei der Email-Aktion können Administratoren Felder mit vordefinierten Werten versehen. Für From sind unter anderem organisationsweite E-Mail-Adressen erlaubt. Grenze: Vordefinierte Werte gelten nicht für Reply und Forward aus diesem Aufruf.",
+    "germanExplanation": "Über eine eigene Email Action lässt sich das From-Feld vorbelegen, auch mit einer organisationsweiten E-Mail-Adresse. Die Hilfe nennt Vorbelegungen für die Inline-Email-Aktion am Datensatz. Für Reply und Forward beschreiben die Hilfeseiten die Vorbelegung nicht einheitlich; die Frage betrifft deshalb neu begonnene Nachrichten.",
     "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.send_email_action_considerations.htm&type=5",
@@ -14566,7 +14568,7 @@
         "https://help.salesforce.com/s/articleView?id=000386781&language=en_US&type=1"
       ],
       "edition": "Lightning Experience and the Salesforce mobile app, Essentials, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "case-email-action"
   },
@@ -14735,8 +14737,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A service team wants its Agentforce agent to answer customer questions from product manuals that exist only as PDF files, with a citation for each answer. Data 360 (formerly Data Cloud) is set up, the required licenses are in place, and the agent has the Answer Questions with Knowledge action assigned. What should the administrator do?",
-    "questionTextDe": "Ein Serviceteam möchte, dass sein Agentforce-Agent Kundenfragen aus Produkthandbüchern beantwortet, die nur als PDF-Dateien vorliegen, und zu jeder Antwort eine Quellenangabe liefert. Data 360 (früher Data Cloud) ist eingerichtet, die nötigen Lizenzen sind vorhanden, und dem Agenten ist die Aktion Answer Questions with Knowledge zugewiesen. Was sollte der Administrator tun?",
+    "questionText": "A service team wants its Agentforce agent to answer customer questions from product manuals that exist only as PDF files, with a citation for each answer. Data 360 (formerly Data Cloud) is set up, the licenses are in place, the files are within the library's size and count limits, and the agent has the Answer Questions with Knowledge action. What should the administrator do?",
+    "questionTextDe": "Ein Serviceteam möchte, dass sein Agentforce-Agent Kundenfragen aus Produkthandbüchern beantwortet, die nur als PDF-Dateien vorliegen, und zu jeder Antwort eine Quellenangabe liefert. Data 360 (früher Data Cloud) ist eingerichtet, die Lizenzen sind vorhanden, die Dateien liegen innerhalb der Größen- und Mengengrenzen der Bibliothek, und der Agent hat die Aktion Answer Questions with Knowledge. Was sollte der Administrator tun?",
     "type": "single-choice",
     "options": [
       {
@@ -14769,7 +14771,7 @@
       "'with a citation for each answer' verlangt sichtbare Quellen.",
       "'answer customer questions from product manuals' beschreibt das Grounding auf eigenen Inhalten."
     ],
-    "germanExplanation": "Die Agentforce Data Library indexiert die Inhalte, auf die der Agent seine Antworten stützen soll, zum Beispiel Knowledge-Artikel oder hochgeladene Dateien. Man wählt bei der Bibliothek die Datenquelle, lädt die PDF-Dateien hoch, wartet auf den Status Ready und wählt sie beim Agenten aus. Show Sources fügt Quellenangaben hinzu.",
+    "germanExplanation": "Die Agentforce Data Library indexiert die Inhalte, auf die der Agent seine Antworten stützen soll, zum Beispiel Knowledge-Artikel oder hochgeladene Dateien. Man wählt bei der Bibliothek die Datenquelle, lädt die PDF-Dateien hoch, wartet auf die Indexierung und wählt die Bibliothek beim Agenten aus. Je Bibliothek sind bis zu 1.000 Dateien möglich, PDF-Dateien bis 100 MB, Text- und HTML-Dateien bis 4 MB. Show Sources fügt Quellenangaben hinzu.",
     "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_setup_data_sources.htm&language=en_US&type=5",
@@ -14778,7 +14780,7 @@
         "https://help.salesforce.com/s/articleView?id=ai.data_library_file_upload.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions with Foundations, or Agentforce 1 or Einstein 1 Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25"
     },
     "topicKey": "agentforce-data-library"
   },
@@ -14844,8 +14846,8 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A service agent answers customers on an enhanced messaging channel and already has the Escalation subagent, while Omni-Channel and a support queue are set up. When a customer asks for a person, the conversation must move to that queue. Which two steps should the administrator take? (Choose two.)",
-    "questionTextDe": "Ein Service-Agent beantwortet Kunden in einem Enhanced-Messaging-Kanal und hat bereits den Escalation Subagent, während Omni-Channel und eine Support-Queue eingerichtet sind. Wenn ein Kunde nach einer Person fragt, muss die Unterhaltung in diese Queue wechseln. Welche zwei Schritte sollte der Administrator unternehmen? (Zwei auswählen.)",
+    "questionText": "A service agent answers customers on an enhanced messaging channel and already has the Escalation subagent. Omni-Channel is set up, including a support queue that accepts Messaging Session records. When a customer asks for a person, the conversation must move to that queue. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Ein Service-Agent beantwortet Kunden in einem Enhanced-Messaging-Kanal und hat bereits den Escalation Subagent. Omni-Channel ist eingerichtet, einschließlich einer Support-Queue, die Messaging-Session-Datensätze annimmt. Wenn ein Kunde nach einer Person fragt, muss die Unterhaltung in diese Queue wechseln. Welche zwei Schritte sollte der Administrator unternehmen? (Zwei auswählen.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14883,7 +14885,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.service_agent_escalation.htm&type=5",
       "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=service.messaging_routing_flows.htm"
+      ]
     },
     "topicKey": "agentforce-escalation"
   },
@@ -14895,8 +14900,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A service agent is live, Data 360 (formerly Data Cloud) is set up with the needed add-ons, the org uses several data spaces, and no monitoring settings have been changed. From now on, the administrator wants to see how the agent handled each real customer conversation and use that data in reports. What should the administrator turn on or do?",
-    "questionTextDe": "Ein Service-Agent ist live, Data 360 (früher Data Cloud) ist mit den nötigen Add-ons eingerichtet, die Org nutzt mehrere Data Spaces, und es wurden noch keine Überwachungseinstellungen geändert. Ab jetzt möchte der Administrator sehen, wie der Agent jede echte Kundenunterhaltung bearbeitet hat, und diese Daten in Berichten nutzen. Was sollte der Administrator einschalten oder tun?",
+    "questionText": "A service agent is live. Data 360 (formerly Data Cloud) and Einstein generative AI are set up, the required add-ons, data model version and permissions are in place, the org uses several data spaces, and no monitoring settings have changed. From now on, the administrator wants to see how the agent handled each real customer conversation and use that data in reports. What should the administrator turn on or do?",
+    "questionTextDe": "Ein Service-Agent ist live. Data 360 (früher Data Cloud) und Einstein Generative AI sind eingerichtet, die nötigen Add-ons, die Version des Datenmodells und die Berechtigungen sind vorhanden, die Org nutzt mehrere Data Spaces, und es wurden keine Überwachungseinstellungen geändert. Ab jetzt möchte der Administrator sehen, wie der Agent jede echte Kundenunterhaltung bearbeitet hat, und diese Daten in Berichten nutzen. Was sollte der Administrator einschalten oder tun?",
     "type": "single-choice",
     "options": [
       {
@@ -14935,7 +14940,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_session_trace.htm&language=en_US&type=5",
       "edition": "Enterprise, Performance, and Unlimited Editions with an Einstein for Sales, Einstein for Platform, Einstein for Service, Einstein 1 Service, or Einstein GPT Service add-on",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-25",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=ai.generative_ai_session_trace_setup.htm"
+      ]
     },
     "topicKey": "agentforce-session-tracing"
   },
