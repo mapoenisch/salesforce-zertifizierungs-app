@@ -1247,8 +1247,8 @@
     "topicKey": "agentforce-builder",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_builder_tour.htm&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, Developer Editions (with Agentforce licenses)",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3649,8 +3649,8 @@
     "topicKey": "joined-reports",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {

@@ -474,8 +474,8 @@
     "scenarioDe": "Eine regionale Vertriebsleitung erstellt einen Joined Report mit dem Berichtstyp Opportunities und möchte daneben einen Cases-Block hinzufügen, sodass beide Blöcke gemeinsam nach Account Name gruppiert werden können.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2468,8 +2468,8 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000385174&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic; Custom Fields & Data Loader",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3355,8 +3355,8 @@
     "topicKey": "report-bucketing",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3875,7 +3875,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_creating_approval_steps.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -6486,7 +6486,7 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-subagent-routing"
   },
