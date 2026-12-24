@@ -13682,6 +13682,378 @@
     "topicKey": "opportunity-stages"
   },
   {
+    "id": "q-adm-217",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales manager wants each active member of a public group to get an individual copy of one follow-up task, and later wants to see who has received a copy. Which two actions should the administrator recommend? (Choose two.)",
+    "questionTextDe": "Ein Vertriebsleiter möchte, dass jedes aktive Mitglied einer Public Group eine eigene Kopie derselben Folgeaufgabe bekommt, und will später sehen, wer eine Kopie erhalten hat. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Start a new task from the Tasks tab and pick the public group under Assigned To.",
+        "correct": true,
+        "explanation": "Beim Anlegen lässt sich unter Assigned To eine Gruppe wählen; jedes Mitglied bekommt dann eine eigene Aufgabenzuweisung."
+      },
+      {
+        "id": "b",
+        "text": "Save the task for one member first, then edit it to add all of the other members.",
+        "correct": false,
+        "explanation": "Beim Bearbeiten einer Aufgabe entstehen keine weiteren Aufgaben, wenn man unter Assigned To Personen ergänzt."
+      },
+      {
+        "id": "c",
+        "text": "Open the Delegated Tasks list view to find the people who were given a copy.",
+        "correct": true,
+        "explanation": "Die Hilfe nennt Delegated Tasks als List View, mit der man die Personen findet, denen eine Kopie zugewiesen wurde."
+      },
+      {
+        "id": "d",
+        "text": "Open the Today's Tasks list view to find the people who were given a copy.",
+        "correct": false,
+        "explanation": "Diese Ansicht ist auf die eigenen, heute fälligen Aufgaben ausgerichtet. Für die an andere verteilten Kopien nennt die Hilfe die Delegated Tasks List View."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'individual copy' und 'public group' verlangen eine Zuweisung an die Gruppe, bei der jede Person eine eigene Aufgabe bekommt.",
+      "'later wants to see who has received a copy' ist eine zweite, getrennte Aufgabe: die verteilten Kopien wiederfinden.",
+      "'(Choose two.)' verlangt je eine Aktion zum Verteilen und zum Nachsehen."
+    ],
+    "germanExplanation": "In Lightning Experience lässt sich eine neue Aufgabe mehreren Personen oder einer Gruppe zuweisen. Jede Person erhält eine eigene Aufgabe; eine Gruppe darf dabei bis zu 200 Personen enthalten, und Aufgaben entstehen für die aktiven Mitglieder. Das geht beim Anlegen, nicht nachträglich beim Bearbeiten. Wer eine Kopie bekommen hat, zeigt die List View Delegated Tasks.",
+    "source": "Eigene Formulierung; Salesforce Help: Considerations for Using Tasks (sales.task_considerations.htm), Assign New Tasks to Multiple People (Knowledge 000380133)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.task_considerations.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000380133&language=en_US&type=1"
+      ],
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Personal",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "activities-tasks-and-events"
+  },
+  {
+    "id": "q-adm-218",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales rep must call a key customer again 30 days after finishing the previous call, and the next task should appear only then, without being created by hand. The repeat options are already on the task page layout, and no automation should be built. What should the administrator recommend?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter muss einen wichtigen Kunden jeweils 30 Tage nach Abschluss des vorherigen Anrufs erneut anrufen, und die nächste Aufgabe soll erst dann erscheinen, ohne von Hand angelegt zu werden. Die Wiederholungsoptionen sind bereits im Seitenlayout der Aufgabe, und es soll keine Automatisierung gebaut werden. Was sollte der Administrator empfehlen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create a recurring task series with a fixed 30-day pattern from the first date.",
+        "correct": false,
+        "explanation": "Eine wiederkehrende Serie plant die Termine im Voraus nach einem festen Muster; sie richtet sich nicht danach, wann der letzte Anruf erledigt wurde."
+      },
+      {
+        "id": "b",
+        "text": "Set Repeat This Task to After date completed with a 30-day interval.",
+        "correct": true,
+        "explanation": "Die nächste Aufgabe entsteht, wenn die aktuelle erledigt ist, und wird 30 Tage nach dem Abschlussdatum fällig."
+      },
+      {
+        "id": "c",
+        "text": "Set a reminder on the open task for 30 days after its current due date.",
+        "correct": false,
+        "explanation": "Eine Erinnerung weist auf die bestehende Aufgabe hin, legt aber keine neue Aufgabe an."
+      },
+      {
+        "id": "d",
+        "text": "Use the Create Follow-up Task action each time the call task is closed.",
+        "correct": false,
+        "explanation": "Die Aktion legt eine Folgeaufgabe an, muss aber jedes Mal von Hand ausgeführt werden."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'30 days after finishing the previous call' heißt: Der Abstand zählt ab dem Abschluss, nicht ab einem festen Kalenderdatum.",
+      "'appear only then, without being created by hand' verlangt, dass Salesforce die nächste Aufgabe selbst anlegt, aber nicht im Voraus."
+    ],
+    "germanExplanation": "Repeating Tasks sind eine schlanke Alternative zu regelmäßig wiederkehrenden Aufgaben, wenn kein bestimmter Tag eingehalten werden muss. Bei Repeat This Task wählt man After due date oder After date completed und gibt das Intervall in Tagen an. Die nächste Aufgabe der Serie entsteht erst, wenn die aktuelle fällig ist oder als erledigt markiert wird; hier zählt der Abschluss.",
+    "source": "Eigene Formulierung; Salesforce Help: Repeat a Task (sales.tasks_repeating.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.tasks_repeating.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Personal",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "activities-tasks-and-events"
+  },
+  {
+    "id": "q-adm-219",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An Enterprise Edition org needs one common calendar for campaign launch dates. Members of the marketing public group must see the event details and add entries, but must not edit entries that are already there. What should the administrator set up?",
+    "questionTextDe": "Eine Organisation mit Enterprise Edition braucht einen gemeinsamen Kalender für Kampagnenstarts. Die Mitglieder der Marketing-Public-Group müssen die Termindetails sehen und Einträge hinzufügen können, dürfen aber vorhandene Einträge nicht bearbeiten. Was sollte der Administrator einrichten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A public calendar shared with that group at Show Details and Add Events.",
+        "correct": true,
+        "explanation": "Ein Public Calendar verwaltet Gruppentermine. Show Details and Add Events zeigt die Details und erlaubt das Einfügen von Terminen, aber nicht das Bearbeiten vorhandener Termine."
+      },
+      {
+        "id": "b",
+        "text": "A resource calendar shared with that group at Full Access.",
+        "correct": false,
+        "explanation": "Ein Resource Calendar dient zum Einplanen gemeinsam genutzter Ressourcen wie Räume. Full Access erlaubt außerdem, vorhandene Termine zu bearbeiten."
+      },
+      {
+        "id": "c",
+        "text": "Each marketer's My Events calendar shared with that group.",
+        "correct": false,
+        "explanation": "My Events lässt sich mit dem Manager oder mit Kollegen teilen, nicht mit persönlichen oder Public Groups."
+      },
+      {
+        "id": "d",
+        "text": "A user list calendar that shows the group members' calendars side by side.",
+        "correct": false,
+        "explanation": "Eine User-List-Ansicht zeigt die Kalender ausgewählter Nutzer nebeneinander. Es entsteht kein gemeinsamer Kalender, in den das Team die Starttermine einträgt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'one common calendar' verlangt einen Kalender für die Gruppe, nicht mehrere persönliche Kalender.",
+      "'see the event details and add entries, but must not edit entries that are already there' legt die Stufe der Calendar Access genau fest."
+    ],
+    "germanExplanation": "Public Calendars verwalten Termine einer Gruppe, etwa Marketingveranstaltungen oder Produktstarts. Der Administrator legt sie in Setup unter Public Calendars and Resources an und gibt sie über Sharing für Public Groups, Rollen oder Personen frei. Show Details and Add Events erlaubt, Details zu sehen und Termine einzufügen; das Bearbeiten vorhandener Termine kommt erst mit Full Access dazu. Public Calendars gibt es laut Hilfe in allen Editionen außer Essentials, Group und Personal.",
+    "source": "Eigene Formulierung; Salesforce Help: Create and Manage a Public Calendar or a Resource Calendar (sf.customize_groupcal.htm), Considerations for Using Calendars in Lightning Experience (sales.creating_calendars_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.customize_groupcal.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.creating_calendars_lex.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Essentials, Group, and Personal Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "calendar"
+  },
+  {
+    "id": "q-adm-220",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers uses Einstein Activity Capture, and its sales reps also email an outside law firm. Messages that involve only reps and people at that firm must not be added to any Salesforce record, for every rep and without relying on personal settings. What should the administrator do?",
+    "questionTextDe": "Universal Containers nutzt Einstein Activity Capture, und die Vertriebsmitarbeiter schreiben auch mit einer externen Anwaltskanzlei. Nachrichten, an denen nur Mitarbeiter und Personen der Kanzlei beteiligt sind, dürfen keinem Salesforce-Datensatz hinzugefügt werden, und zwar für alle Mitarbeiter und ohne sich auf persönliche Einstellungen zu verlassen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set the default activity sharing for new users to Don't Share.",
+        "correct": false,
+        "explanation": "Activity Sharing regelt, wer erfasste Aktivitäten sehen kann. Die E-Mails werden trotzdem erfasst, und die Voreinstellung gilt für neue Nutzer."
+      },
+      {
+        "id": "b",
+        "text": "Ask every rep to add the firm's domain to a personal Excluded Addresses list.",
+        "correct": false,
+        "explanation": "Persönliche Einstellungen wirken nur auf die eigenen Interaktionen. Die Vorgabe verlangt eine Lösung, die nicht von jedem Einzelnen abhängt."
+      },
+      {
+        "id": "c",
+        "text": "Turn off Sync Internal Events in the Einstein Activity Capture settings.",
+        "correct": false,
+        "explanation": "Diese Einstellung betrifft interne Termine, nicht die E-Mails mit einer externen Kanzlei."
+      },
+      {
+        "id": "d",
+        "text": "Add the firm's domain to the org-wide Excluded Addresses list.",
+        "correct": true,
+        "explanation": "Die organisationsweite Liste gilt für alle Einstein-Activity-Capture-Nutzer. E-Mails und Termine mit diesen Adressen werden den Datensätzen nicht hinzugefügt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'involve only reps and people at that firm' bedeutet: Kein weiterer Teilnehmer ist dabei, der nicht ausgeschlossen ist.",
+      "'for every rep and without relying on personal settings' verlangt eine zentrale Einstellung des Administrators.",
+      "'must not be added to any Salesforce record' meint Ausschluss von der Erfassung, nicht nur eingeschränkte Sichtbarkeit."
+    ],
+    "germanExplanation": "Der Administrator kann bestimmte E-Mail-Adressen oder Domains für das ganze Team von Erfassung und Synchronisierung ausschließen. Die organisationsweite Liste Excluded Addresses gilt für alle Einstein-Activity-Capture-Nutzer und hat Vorrang vor den Listen der Nutzer. Die interne Domain steht dort bereits standardmäßig. Eine Grenze: Ist an einer Nachricht zusätzlich eine nicht ausgeschlossene Person beteiligt, kann sie trotzdem erfasst werden.",
+    "source": "Eigene Formulierung; Salesforce Help: Considerations for Excluding Data from Einstein Activity Capture (aac_add_excluded_addresses_considerations.htm), Exclude Emails and Events (sales.aac_add_excluded_addresses.htm), Control How Your Captured Emails Are Shared (sales.aac_share_with_everyone.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=aac_add_excluded_addresses_considerations.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.aac_add_excluded_addresses.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.aac_share_with_everyone.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Einstein Activity Capture Standard in Sales in Starter, Pro Suite, Professional, and Enterprise Editions, Unlimited Edition, Einstein 1 Sales Edition, and Agentforce 1 Edition",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "einstein-activity-capture"
+  },
+  {
+    "id": "q-adm-221",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales team works in one custom Lightning app, on laptops and in the Salesforce mobile app, and no rep has personalized its navigation. Opportunities should be what reps see when they open this app, on both, without any action by the reps. What should the administrator do?",
+    "questionTextDe": "Ein Vertriebsteam arbeitet in einer eigenen Lightning App, am Laptop und in der Salesforce Mobile App, und niemand hat deren Navigation angepasst. Beim Öffnen dieser App sollen die Vertriebsmitarbeiter auf beiden Geräten Opportunities sehen, ohne selbst etwas tun zu müssen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reorder the Salesforce Navigation menu in Setup so that Opportunities leads it.",
+        "correct": false,
+        "explanation": "Salesforce Navigation steuert das Menü der Mobile Only App, nicht die Navigation einer eigenen Lightning App."
+      },
+      {
+        "id": "b",
+        "text": "Ask each rep to tap Menu, then Edit, and drag Opportunities to the top.",
+        "correct": false,
+        "explanation": "Das würde auf dem Gerät funktionieren, verlangt aber eine Aktion jedes Mitarbeiters."
+      },
+      {
+        "id": "c",
+        "text": "Put Opportunities at the top of the navigation items of the Lightning app.",
+        "correct": true,
+        "explanation": "Der oberste Navigationseintrag einer Lightning App wird ihre Startseite, am Desktop und auf dem Mobilgerät."
+      },
+      {
+        "id": "d",
+        "text": "Activate an Opportunity record page for the phone form factor as org default.",
+        "correct": false,
+        "explanation": "Eine Record Page bestimmt das Layout eines Datensatzes, nicht die Seite, mit der die App beginnt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'what reps see when they open this app' meint die Startseite der App.",
+      "'on laptops and in the Salesforce mobile app' und 'without any action by the reps' verlangen eine zentrale Einstellung, die auf beiden Geräten wirkt."
+    ],
+    "germanExplanation": "In den App-Einstellungen wird festgelegt, welche Einträge die Navigationsleiste einer Lightning App zeigt. Der oberste Eintrag ist die Startseite der App am Desktop und auf dem Mobilgerät. Nutzer mit passender Berechtigung können die Reihenfolge später persönlich ändern; im Fall ist das noch nicht geschehen. Die Mobile Only App hat ein eigenes Menü, das der Administrator unter Salesforce Navigation anpasst; Salesforce bezeichnet sie als Legacy-Funktion.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Lightning Apps (sf.apps_lightning_create.htm), Customize the Mobile Only Navigation Menu (salesforce_app_customize_nav_menu.htm), Customize a Lightning App Navigation Menu (xcloud.salesforce_app_customize_lex_app.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.apps_lightning_create.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=salesforce_app_customize_nav_menu.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_customize_lex_app.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "salesforce-mobile-app"
+  },
+  {
+    "id": "q-adm-222",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers, an Enterprise Edition org, is installing an AgentExchange (formerly AppExchange) package in production. Apart from administrators, only the custom profile Sales Operations may get access to the package's objects, and these users need full access as soon as the installation finishes. Which choice during installation meets this requirement?",
+    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (formerly AppExchange) in Production. Außer Administratoren darf nur das Custom Profile Sales Operations Zugriff auf die Objekte des Pakets erhalten, und diese Nutzer brauchen vollen Zugriff, sobald die Installation abgeschlossen ist. Welche Auswahl während der Installation erfüllt die Anforderung?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Install for All Users, then hide the package's tabs from all the other profiles.",
+        "correct": false,
+        "explanation": "Install for All Users gibt allen internen Custom Profiles Objektrechte. Ausgeblendete Tabs entziehen diese Rechte nicht."
+      },
+      {
+        "id": "b",
+        "text": "Install for Specific Profiles and grant Full Access only to Sales Operations.",
+        "correct": true,
+        "explanation": "Bei dieser Option legt man je Custom Profile Full Access oder No Access für das Paket und seine Komponenten fest."
+      },
+      {
+        "id": "c",
+        "text": "Install for Admins Only and give Sales Operations access in a later step.",
+        "correct": false,
+        "explanation": "Sales Operations hätte nach der Installation noch keinen Zugriff; die Rechte müssten nachträglich gesetzt werden."
+      },
+      {
+        "id": "d",
+        "text": "Install for All Users and set the package objects' sharing to Private.",
+        "correct": false,
+        "explanation": "Private Sharing schränkt Datensätze ein, entzieht den anderen Custom Profiles aber nicht die Objektrechte."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Apart from administrators, only the custom profile Sales Operations' verlangt, dass andere Profile keinen Zugriff auf die Objekte bekommen.",
+      "'full access as soon as the installation finishes' schließt spätere Nacharbeit aus."
+    ],
+    "germanExplanation": "In Enterprise, Unlimited, Performance und Developer Editions wählt man bei der Installation eine Sicherheitsoption. Install for Specific Profiles lässt für jedes Custom Profile Full Access oder No Access festlegen. Install for Admins Only gibt Rechte dem installierenden Profil und Profilen mit Customize Application, Install for All Users allen internen Custom Profiles.",
+    "source": "Eigene Formulierung; Salesforce Developers: Installing Packages (appexchange_install_installation.htm)",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.appExchangeInstallGuide.meta/appExchangeInstallGuide/appexchange_install_installation.htm",
+      "edition": "Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "managed-packages"
+  },
+  {
+    "id": "q-adm-223",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Folders and Enhanced Sharing is enabled for email templates, and the sales reps already have the needed email permissions. All reps must be able to reuse one approved invitation text, and 120 selected Leads must each receive it individually today. Which two actions should the administrator recommend? (Choose two.)",
+    "questionTextDe": "Folders and Enhanced Sharing ist für E-Mail-Vorlagen aktiviert, und die Vertriebsmitarbeiter haben bereits die nötigen E-Mail-Berechtigungen. Alle müssen einen freigegebenen Einladungstext wiederverwenden können, und 120 ausgewählte Leads sollen ihn heute einzeln erhalten. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Save the text as an enhanced letterhead and share it with the sales team.",
+        "correct": false,
+        "explanation": "Ein Enhanced Letterhead gestaltet den Rahmen einer Vorlage, etwa Kopf- und Fußbereich. Es ist nicht der Ort für den wiederverwendbaren Mailtext."
+      },
+      {
+        "id": "b",
+        "text": "Save the text as an email template in a folder shared with the sales team.",
+        "correct": true,
+        "explanation": "Eine Lightning-Vorlage erbt die Freigabe ihres Ordners; so kann das ganze Team den Text wiederverwenden."
+      },
+      {
+        "id": "c",
+        "text": "Set up a lead auto-response rule that sends the same text to the selected Leads.",
+        "correct": false,
+        "explanation": "Auto-Response Rules antworten auf neu eingehende Leads, etwa aus Web-to-Lead. Sie verschicken nichts an bereits ausgewählte Datensätze."
+      },
+      {
+        "id": "d",
+        "text": "Select the Leads in a list view and send them a list email with that text.",
+        "correct": true,
+        "explanation": "Eine List Email verschickt an jede ausgewählte Person eine einzelne Nachricht und kann eine Vorlage nutzen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'reuse one approved invitation text' ist die erste Aufgabe: den Text für alle bereitstellen.",
+      "'120 selected Leads must each receive it individually today' ist die zweite Aufgabe: sofort an ausgewählte Datensätze senden.",
+      "'(Choose two.)' verlangt je eine Aktion für Bereitstellen und Versenden."
+    ],
+    "germanExplanation": "Lightning-E-Mail-Vorlagen erben die Freigabe des Ordners, in dem sie liegen; neue Vorlagen liegen zunächst privat. Mit einem freigegebenen Ordner nutzen alle Reps denselben Text. Eine List Email sendet aus einer Lead- oder Contact-List-View jeder Person eine eigene E-Mail; dafür braucht der Absender die Berechtigung Allow sending of List Emails. Ein Letterhead gestaltet den Rahmen, und eine Auto-Response Rule reagiert auf neu eingehende Leads.",
+    "source": "Eigene Formulierung; Salesforce Help: Send a List Email (sales.email_list_email_create.htm), Manage Public and Private Email Templates (sales.email_templates_use_public_lex.htm), Considerations for Email Template Folders and Sharing (template_folder_create_share_considerations.htm), Set Up Auto-Response Rules (creating_auto-response_rules.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.email_list_email_create.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.email_templates_use_public_lex.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=template_folder_create_share_considerations.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=creating_auto-response_rules.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "email-templates"
+  },
+  {
     "id": "fnd-new-001",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
