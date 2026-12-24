@@ -1379,7 +1379,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
       "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2661,8 +2661,8 @@
     "topicKey": "object-specific-quick-actions",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.actions_overview_object_specific.htm&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Quick actions available in: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3400,8 +3400,8 @@
     "topicKey": "salesforce-inbox",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited (with Inbox license)",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4124,8 +4124,8 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Flow Builder",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {

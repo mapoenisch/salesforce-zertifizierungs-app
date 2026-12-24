@@ -2175,8 +2175,8 @@
     "scenarioDe": "Universal Containers möchte, dass die Opportunity-Datensatzseite das Feld ‚Discount Approved By‘ nur dann anzeigt, wenn der Rabatt 20 % übersteigt, und es sonst vollständig ausblendet – ohne dafür ein separates Page Layout oder einen eigenen Record Type anzulegen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&language=en_US&type=5",
-      "edition": "Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience & Salesforce Mobile App; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2826,7 +2826,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "auto-response-rules"
   },
@@ -3298,7 +3298,7 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5"
       ],
-      "edition": "both Lightning Experience and Salesforce Classic, Enterprise, Performance, Unlimited, and Developer Editions",
+      "edition": "both Lightning Experience and Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
     }
   },
@@ -3644,7 +3644,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {

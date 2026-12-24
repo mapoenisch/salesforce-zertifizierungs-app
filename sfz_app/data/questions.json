@@ -3279,8 +3279,8 @@
     "topicKey": "list-view-sharing",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.customviews_lex.htm&language=en_US&type=5",
-      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3329,8 +3329,8 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.creating_global_actions.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Global Actions",
-      "checkedAt": "2026-12-23",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.creating_object_specific_actions.htm&language=en_US&type=5"
       ]
@@ -3940,8 +3940,8 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_customize_lex_pages.htm&language=en_US&type=5"
       ],
-      "edition": "Lightning Experience and the Salesforce mobile app, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4043,8 +4043,8 @@
     "topicKey": "object-specific-quick-actions",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.actions_overview_object_specific.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Quick actions available in: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Quick actions available in: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -10824,8 +10824,8 @@
       "furtherUrls": [
         "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/add-visibility-rules-for-dynamic-pages-lab"
       ],
-      "edition": "Lightning Experience and the Salesforce mobile app, Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience & Salesforce Mobile App; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -11030,7 +11030,7 @@
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -11435,7 +11435,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_concepts_trigger_schedule.htm&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -11589,7 +11589,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_bulkification.htm&language=en_US&type=5"
       ]
@@ -12354,7 +12354,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "auto-response-rules"
   },
