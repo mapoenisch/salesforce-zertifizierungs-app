@@ -1046,13 +1046,14 @@
       "A rule evaluating unresolved case age to reassign overdue cases.",
       "A Case Status picklist configuration assigned to specific Case Record Types."
     ],
-    "germanExplanation": "Ein Pflichtschritt (z. B. Erstantwort oder Lösung) innerhalb eines Entitlement Process mit definierter Zielzeit. Optionale Warning- oder Violation Actions können bei Bedarf Benachrichtigungen vor oder bei Fristablauf auslösen, sind aber nicht automatisch Teil jedes Milestones.",
+    "germanExplanation": "Ein Pflichtschritt (z. B. Erstantwort oder Lösung) innerhalb eines Entitlement Process mit definierter Zielzeit, der durch die Zuordnung des Entitlements zum Case aktiv wird. Die Fristberechnung (z. B. in Business Hours) richtet sich nach den maßgeblichen Business Hours (Milestone vor Entitlement Process vor Case); optionale Warning- oder Violation Actions können vor oder bei Fristablauf Benachrichtigungen auslösen.",
     "source": "Trailhead: Set Up Milestones (entitlement-management-for-lightning-experience), geprüft am 2026-12-24",
     "topicKey": "case-team-and-entitlement-milestone",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=entitlements_business_hours.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
@@ -1125,17 +1126,18 @@
     "term": "Unmanaged Package",
     "definition": "A distribution package whose components become editable after install and cannot be upgraded directly.",
     "distractorDefinitions": [
-      "A distribution package whose components stay locked after install so the publisher can ship upgrades.",
+      "A distribution package with protected core properties that supports publisher upgrades after install.",
       "A deployment bundle transferring metadata between connected sandboxes and production orgs in one family.",
       "A bundled assignment uniting several permission sets so admins can grant or mute permissions together."
     ],
-    "germanExplanation": "Ein Unmanaged Package wird im Package Manager erstellt und über einen Installationslink verteilt. Seine Komponenten sind nach der Installation in der Ziel-Org frei bearbeitbar; im Gegensatz zu Managed Packages unterstützen Unmanaged Packages kein direktes Upgrade.",
+    "germanExplanation": "Ein Unmanaged Package wird im Package Manager erstellt und über einen Installationslink verteilt. Seine Komponenten sind nach der Installation in der Ziel-Org vollständig bearbeitbar; direkte Upgrades werden nicht unterstützt. Bei Managed Packages bleiben hingegen bestimmte Eigenschaften (z. B. Apex-Code oder API-Namen) geschützt, während der Kunde andere Eigenschaften wie Hilfetexte oder Page Layouts anpassen kann.",
     "source": "Salesforce Developers (packaging-uploading-unmanaged.html) & Trailhead (install-and-customize-a-salesforce-labs-solution), geprüft am 2026-12-24",
     "topicKey": "managed-packages",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-labs-basics/install-and-customize-a-salesforce-labs-solution",
       "furtherUrls": [
-        "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/packaging-uploading-unmanaged.html"
+        "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/packaging-uploading-unmanaged.html",
+        "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/mdc-editable-property-definitions.html"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"

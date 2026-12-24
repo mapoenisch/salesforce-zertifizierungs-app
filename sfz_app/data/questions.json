@@ -867,15 +867,15 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A project team wants an internal workspace to discuss updates and share files for an initiative. Nonmembers may find the workspace name and request access, while only members should see its posts and files. What should the administrator set up?",
-    "questionTextDe": "Ein Projektteam möchte einen internen Arbeitsbereich, um Updates zu diskutieren und Dateien zu einer Initiative zu teilen. Nichtmitglieder dürfen den Namen des Bereichs finden und Zugriff anfragen, doch nur Mitglieder sollen Beiträge und Dateien sehen. Was sollte der Administrator einrichten?",
+    "questionText": "A project team wants an internal workspace to discuss updates and share files for an initiative. Nonmembers may find the workspace name and request access, while regular nonmembers must not see its posts and files. What should the administrator set up?",
+    "questionTextDe": "Ein Projektteam möchte einen internen Arbeitsbereich, um Updates zu diskutieren und Dateien zu einer Initiative zu teilen. Nichtmitglieder dürfen den Namen des Bereichs finden und Zugriff anfragen, aber reguläre Nichtmitglieder dürfen Beiträge und Dateien nicht sehen. Was sollte der Administrator einrichten?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
         "text": "A Private Chatter group with only the project members added",
         "correct": true,
-        "explanation": "Eine Private Chatter Group erlaubt nur Mitgliedern, Beiträge und Dateien zu sehen; Nichtmitglieder können sie finden und eine Aufnahme anfragen (Nutzer mit „View All Data“ oder „Modify All Data“ sehen allerdings weiterhin alle Inhalte)."
+        "explanation": "Eine Private Chatter Group erlaubt Mitgliedern, Beiträge und Dateien zu sehen, und verbirgt sie vor regulären Nichtmitgliedern; diese können die Gruppe aber finden und eine Aufnahme anfragen (Nutzer mit „View All Data“ oder „Modify All Data“ sehen allerdings weiterhin alle Inhalte)."
       },
       {
         "id": "b",
@@ -897,7 +897,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'discuss updates and share files' und 'find the workspace name and request access' zusammen mit 'only members should see its posts and files' verweisen auf eine Private Chatter Group."
+      "'discuss updates and share files' und 'find the workspace name and request access' zusammen mit 'regular nonmembers must not see its posts and files' verweisen auf eine Private Chatter Group."
     ],
     "germanExplanation": "Private Chatter Groups verbergen Beiträge, Kommentare und Dateien vor regulären Nichtmitgliedern, während die Gruppe auffindbar bleibt und Beitrittsanfragen möglich sind (Ausnahme: Nutzer mit „View All Data“ oder „Modify All Data“). Wichtig: Chatter muss in der Org aktiv sein – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
     "source": "Salesforce Help: Chatter Groups (experience.collab_group_about.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
@@ -4857,7 +4857,7 @@
     "options": [
       {
         "id": "b",
-        "text": "Case Escalation Rules",
+        "text": "Standard Case Escalation Rules",
         "correct": false,
         "explanation": "Reagieren auf Zeitüberschreitung, klassifizieren aber nicht den Inhalt eines Cases."
       },
@@ -4869,15 +4869,15 @@
       },
       {
         "id": "c",
-        "text": "Auto-Response Rules",
+        "text": "Case Auto-Response Rules",
         "correct": false,
         "explanation": "Versenden Bestätigungs-E-Mails, klassifizieren aber keine Case-Felder."
       },
       {
         "id": "d",
-        "text": "Case Teams",
+        "text": "Case Teams and Case Team Roles",
         "correct": false,
-        "explanation": "Regeln Zusammenarbeit an einem Case, keine automatische Klassifizierung."
+        "explanation": "Regeln die Zusammenarbeit an einem Case über Teamrollen, übernehmen aber keine automatische Klassifizierung."
       }
     ],
     "signalWordAnalysis": [
@@ -5029,7 +5029,7 @@
         "id": "d",
         "text": "Web-to-Case settings configured without any active case assignment logic.",
         "correct": false,
-        "explanation": "Web-to-Case erfasst Cases von einem Webformular, nicht von eingehenden E-Mails, und routet ohnehin nicht ohne Assignment Rule."
+        "explanation": "Web-to-Case erfasst Cases aus einem Webformular, nicht aus eingehenden E-Mails. Ohne aktive Assignment Rule weist Salesforce Web-to-Case-Fälle zudem dem in den Support Settings festgelegten Default Case Owner zu (der ein Benutzer oder eine Queue sein kann), statt sie anhand des E-Mail-Betreffs auf Team-Queues zu verteilen."
       }
     ],
     "signalWordAnalysis": [
@@ -5043,7 +5043,8 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=service.setting_up_email-to-case.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
-        "https://help.salesforce.com/s/articleView?id=service.support_email_to_case_threading.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=service.support_email_to_case_threading.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.setting_up_web-to-case_prereqs.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
@@ -5113,37 +5114,39 @@
     "options": [
       {
         "id": "b",
-        "text": "An Event scheduled for right now without attendees",
+        "text": "An Event scheduled for right now without any attendees invited",
         "correct": false,
         "explanation": "Events bilden Termine mit konkreter Start- und Endzeit im Kalender ab und erzeugen hier keinen passenden Aufgaben-Follow-up in drei Tagen."
       },
       {
         "id": "a",
-        "text": "A Task with Due Date in three days and Reminder Set",
+        "text": "A Task with Reminder Set and reminder date/time in three days",
         "correct": true,
-        "explanation": "Tasks bilden persönliche To-dos mit einem Fälligkeitsdatum (Due Date) ab; für eine Popup-Erinnerung muss zusätzlich das separate Feld „Reminder Set“ aktiviert werden."
+        "explanation": "Tasks bilden persönliche To-dos ab. Für eine Popup-Erinnerung in genau drei Tagen wird das Feld „Reminder Set“ aktiviert und das Datum samt Uhrzeit der Erinnerung auf den Zeitpunkt in drei Tagen gesetzt (das Fälligkeitsdatum steuert den Hinweis nur über die persönliche Standardvoreinstellung)."
       },
       {
         "id": "c",
-        "text": "A Chatter post mentioning the sales manager today",
+        "text": "A Chatter post mentioning the sales manager right away today",
         "correct": false,
         "explanation": "Ein Chatter-Post benachrichtigt im Feed, legt aber weder eine terminierte Aufgabe noch eine gezielte Popup-Erinnerung in drei Tagen an."
       },
       {
         "id": "d",
-        "text": "A Campaign record assigned to the prospect account",
+        "text": "A Campaign record assigned directly to the prospect account",
         "correct": false,
         "explanation": "Campaigns verwalten Marketingmaßnahmen und dienen nicht als persönliche Aufgaben- oder Terminerinnerung."
       }
     ],
     "signalWordAnalysis": [
-      "'wants a popup alert in three days' und 'send a follow-up proposal' verweisen auf eine Task mit Due Date und aktiviertem Reminder Set."
+      "'wants a popup alert in three days' und 'send a follow-up proposal' verweisen auf eine Task mit aktiviertem Reminder Set sowie Erinnerungsdatum/-uhrzeit in drei Tagen."
     ],
-    "germanExplanation": "Tasks sind das Standardwerkzeug für persönliche To-dos mit einem Fälligkeitsdatum (Due Date). Eine Popup-Erinnerung entsteht dabei nicht automatisch allein durch das Fälligkeitsdatum, sondern über das davon getrennte Feld „Reminder Set“.",
+    "germanExplanation": "Tasks sind das Standardwerkzeug für persönliche To-dos. Eine Popup-Erinnerung in genau drei Tagen entsteht nicht allein durch das Fälligkeitsdatum (Due Date), sondern über das separate Feld „Reminder Set“ mit gesetztem Erinnerungsdatum und -uhrzeit in drei Tagen (das Fälligkeitsdatum steuert den Hinweis nur bei entsprechender persönlicher Voreinstellung, standardmäßig 8:00 Uhr am Fälligkeitstag).",
     "source": "Salesforce Help: Task Fields (sf.task_fields.htm) & Activities (sales.activities.htm)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sf.task_fields.htm&language=en_US&type=5",
-      "furtherUrls": [],
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sales.activities_reminder_lex.htm&language=en_US&type=5"
+      ],
       "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions except Personal",
       "checkedAt": "2026-12-24"
     },
@@ -5364,7 +5367,7 @@
         "id": "b",
         "text": "A Managed Package",
         "correct": false,
-        "explanation": "Managed Packages schützen Komponenten vor direkter Bearbeitung in der Ziel-Org und sind für versionierte Upgrades vorgesehen."
+        "explanation": "Managed Packages sind für versionierte Upgrades vorgesehen und schützen bestimmte Eigenschaften (z. B. Apex-Code oder API-Namen) vor Bearbeitung in der Ziel-Org; andere Eigenschaften wie Feld-Hilfetexte oder Page Layouts kann der Kunde bearbeiten, aber nicht jede Komponente frei anpassen."
       },
       {
         "id": "c",
@@ -5388,12 +5391,13 @@
     "signalWordAnalysis": [
       "'in Package Manager and distributes it via an installation link' sowie 'customize every component directly in their org after installing it' und 'without receiving version upgrades' verweisen auf ein Unmanaged Package."
     ],
-    "germanExplanation": "Interne Unmanaged Packages werden in Setup im Package Manager zusammengestellt und per Installationslink verteilt. Nach der Installation lassen sich die Komponenten direkt in der Ziel-Org anpassen; im Gegensatz zu Managed Packages unterstützen Unmanaged Packages jedoch keine direkten Upgrades.",
+    "germanExplanation": "Interne Unmanaged Packages werden in Setup im Package Manager zusammengestellt und per Installationslink verteilt. Nach der Installation lassen sich alle Komponenten direkt in der Ziel-Org frei anpassen; direkte Upgrades werden jedoch nicht unterstützt. Bei Managed Packages hingegen sind bestimmte Eigenschaften (etwa Apex-Code oder API-Namen) geschützt, während der Kunde andere Eigenschaften wie Hilfetexte oder Page Layouts bearbeiten kann.",
     "source": "Salesforce Developers (packaging-uploading-unmanaged.html) & Trailhead (install-and-customize-a-salesforce-labs-solution)",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/packaging-uploading-unmanaged.html",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/salesforce-labs-basics/install-and-customize-a-salesforce-labs-solution"
+        "https://trailhead.salesforce.com/content/learn/modules/salesforce-labs-basics/install-and-customize-a-salesforce-labs-solution",
+        "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/mdc-editable-property-definitions.html"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
@@ -12126,9 +12130,9 @@
       },
       {
         "id": "c",
-        "text": "Skills-Based Routing Rules (or Flow routing) mapping Case attributes to agent Skills",
+        "text": "Skills-Based Routing Rules or Omni-Channel Flows using Case, Messaging Session, or pre-chat data",
         "correct": true,
-        "explanation": "So gehen Anfragen an Agenten mit den passenden Fähigkeiten."
+        "explanation": "Für wechselnde Sprach-Skills je Vorgang werden erforderliche Skills dynamisch aus den Daten des Arbeitsvorgangs abgeleitet – bei Cases über Skills-Based Routing Rules oder einen Omni-Channel Flow, bei Enhanced Chat über einen Omni-Channel Flow aus Messaging-Session- bzw. Pre-Chat-Angaben."
       },
       {
         "id": "d",
@@ -12140,11 +12144,12 @@
     "signalWordAnalysis": [
       "Signalbegriffe: \"Enhanced Chat requests and high-priority Cases\", \"current workload capacity\", \"specific customer language required for each individual work item\"."
     ],
-    "germanExplanation": "Enhanced Omni-Channel (Standard Omni-Channel wurde mit Summer ’26 eingestellt) steuert die Kapazität von Agenten über Presence Configurations. Da die benötigte Sprache je Vorgang wechselt, sind dynamische Skills-Based Routing Rules oder ein Omni-Channel Flow nötig (einheitliche statische Skills ließen sich direkt in der Routing Configuration hinterlegen).",
+    "germanExplanation": "Enhanced Omni-Channel (Standard Omni-Channel wurde mit Summer ’26 eingestellt) steuert die Kapazität von Agenten über Presence Configurations. Da die benötigte Sprache je Vorgang wechselt, werden die erforderlichen Skills dynamisch aus den Daten des jeweiligen Vorgangs abgeleitet: bei Cases über Skills-Based Routing Rules oder einen Omni-Channel Flow, bei Enhanced Chat (Messaging Sessions ohne vorab angelegten Case) über einen Omni-Channel Flow anhand von Messaging-Session- oder Pre-Chat-Daten.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Omni-Channel for Administrators.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=omnichannel_skills_based_routing.htm&language=en_US&type=0",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.miaw_prepare_org_1.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=service.omnichannel_std_vs_enhanced.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=service.service_presence_create_presence_configurations.htm&language=en_US&type=5"
       ],
@@ -12410,15 +12415,15 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An older Salesforce org still relies on legacy Ref ID threading for Email-to-Case. When an incoming reply arrives without a valid Ref ID (for example from an email alert or Apex), Salesforce creates a brand-new Case instead of attaching the reply to the existing Case. Which Email-to-Case feature should the administrator switch to for more reliable, secure email matching using tokens and headers?",
-    "questionTextDe": "Eine ältere Salesforce-Org nutzt für Email-to-Case noch das alte Ref-ID-Verfahren. Wenn eine eingehende Antwort ohne gültige Ref-ID eintrifft (z. B. auf eine E-Mail-Benachrichtigung oder aus Apex), erstellt Salesforce einen brandneuen Case, statt die Antwort dem bestehenden Case zuzuordnen. Zu welcher Email-to-Case-Funktion sollte der Administrator wechseln, um eingehende Antworten zuverlässiger und sicherer über Tokens und Header zuzuordnen?",
+    "questionText": "An older Salesforce org still relies on legacy Ref ID threading for Email-to-Case, which is now in maintenance-only mode. When an incoming reply arrives without a valid Ref ID, Salesforce creates a brand-new Case instead of attaching the reply to the existing Case. Which Email-to-Case feature should the administrator switch to for more secure, modern case matching?",
+    "questionTextDe": "Eine ältere Salesforce-Org nutzt für Email-to-Case noch das alte Ref-ID-Verfahren, das sich inzwischen im reinen Wartungsmodus befindet. Wenn eine eingehende Antwort ohne gültige Ref-ID eintrifft, erstellt Salesforce einen brandneuen Case, statt die Antwort dem bestehenden Case zuzuordnen. Zu welcher Email-to-Case-Funktion sollte der Administrator für eine sicherere, zeitgemäße Fallzuordnung wechseln?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Lightning Threading (email header and token-based threading)",
+        "text": "Lightning Threading",
         "correct": true,
-        "explanation": "Antworten werden über E-Mail-Header und Token dem richtigen Case zugeordnet."
+        "explanation": "Lightning Threading kombiniert E-Mail-Header und einen 23-stelligen Threading-Token, um Antworten dem passenden Case zuzuordnen. Auch bei Lightning Threading entsteht jedoch ein neuer Case, wenn kein passender Token oder Header gefunden wird; E-Mails aus eigenem Apex benötigen daher weiterhin einen per Apex-Methode erzeugten Threading-Token oder Header."
       },
       {
         "id": "b",
@@ -12428,21 +12433,21 @@
       },
       {
         "id": "c",
-        "text": "Case Auto-Response Rule override",
+        "text": "Case Auto-Response Rules",
         "correct": false,
-        "explanation": "Diese Regel verschickt Bestätigungen und ordnet nichts zu."
+        "explanation": "Auto-Response Rules verschicken automatische Eingangsbestätigungen, ordnen Antworten aber keinem bestehenden Case zu."
       },
       {
         "id": "d",
-        "text": "Duplicate Rule matching on the Subject line so that replies are merged into the existing case",
+        "text": "Subject Duplicate Rule",
         "correct": false,
-        "explanation": "Gleiche Betreffzeilen sind nicht eindeutig, und Duplicate Rules führen keine E-Mails zusammen."
+        "explanation": "Gleiche Betreffzeilen sind nicht eindeutig, und Duplicate Rules führen keine eingehenden E-Mails zu einem Case zusammen."
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"legacy Ref ID threading\", \"instead of attaching the reply to the existing Case\", \"using tokens and headers\"."
+      "Signalbegriffe: \"legacy Ref ID threading\", \"instead of attaching the reply to the existing Case\"."
     ],
-    "germanExplanation": "Da Ref-ID-Threading veraltet ist und bei E-Mail-Alerts oder Apex-E-Mails nicht zuverlässig greift, empfiehlt Salesforce den Umstieg auf Lightning Threading. Es kombiniert 23-stellige Threading-Tokens mit E-Mail-Headern, um Antworten eindeutig dem bestehenden Case zuzuordnen.",
+    "germanExplanation": "Da Ref-ID-Threading veraltet ist (Maintenance-only-Modus), empfiehlt Salesforce den Umstieg auf Lightning Threading per Release Update. Es kombiniert 23-stellige Threading-Tokens mit E-Mail-Headern, um Antworten dem bestehenden Case zuzuordnen. Findet Email-to-Case keinen passenden Token oder Header, entsteht weiterhin ein neuer Case; beim Versand über eigenen Apex-Code müssen daher auch bei Lightning Threading passende Tokens oder Header in der ausgehenden E-Mail mitgegeben werden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Lightning Threading in Email-to-Case.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.support_email_to_case_threading.htm&language=en_US&type=5",

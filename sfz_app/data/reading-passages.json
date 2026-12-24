@@ -1015,7 +1015,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants support cases from VIP accounts to automatically go to a dedicated senior support queue, while all other cases continue to follow the existing distribution entries configured inside the active Case Assignment Rule. The solution must not require any code.",
+    "scenario": "Universal Containers wants support cases from VIP accounts to automatically go to a dedicated senior support queue. Existing entries in the active Case Assignment Rule evaluate broad criteria such as product or region and therefore also match VIP cases, while all non-VIP cases must continue to follow those existing distribution entries. The solution must not require any code.",
     "questions": [
       {
         "id": "read-adm-012-q1",
@@ -1026,7 +1026,7 @@
             "id": "b",
             "text": "Place the VIP entry last in order, behind all existing distribution entries.",
             "correct": false,
-            "explanation": "Falsch, weil der erste Treffer gewinnt: Steht der VIP-Eintrag hinter den bestehenden Einträgen, werden VIP-Cases oft schon vorher abgefangen und falsch zugewiesen."
+            "explanation": "Falsch, weil der erste Treffer gewinnt: Steht der VIP-Eintrag hinter den bestehenden Einträgen, die ebenfalls auf VIP-Cases zutreffen, werden VIP-Cases schon vorher abgefangen und falsch zugewiesen."
           },
           {
             "id": "c",
@@ -1038,27 +1038,29 @@
             "id": "d",
             "text": "Add the VIP criteria only inside the final catch-all entry at the end of the entry list.",
             "correct": false,
-            "explanation": "Steht das VIP-Kriterium erst im letzten Eintrag am Ende der Eintragsliste, greifen die darüberliegenden Standard-Einträge zuerst und übergehen die VIP-Zuordnung."
+            "explanation": "Steht das VIP-Kriterium erst im letzten Eintrag am Ende der Eintragsliste, greifen die darüberliegenden überlappenden Einträge zuerst und übergehen die VIP-Zuordnung."
           },
           {
             "id": "a",
             "text": "Place the VIP entry first in order, ahead of the existing distribution entries.",
             "correct": true,
-            "explanation": "Assignment Rules prüfen alle Einträge von oben nach unten und stoppen beim ersten Treffer; ein VIP-Eintrag an erster Stelle fängt VIP-Cases ab, bevor die übrigen Einträge greifen."
+            "explanation": "Assignment Rules prüfen alle Einträge von oben nach unten und stoppen beim ersten Treffer; ein VIP-Eintrag an erster Stelle fängt VIP-Cases ab, bevor die überlappenden bestehenden Einträge greifen."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Wie sollte der Administrator den VIP-Eintrag in der Reihenfolge innerhalb der aktiven Case Assignment Rule anordnen?"
+        "questionTextDe": "Wie sollte der Administrator den VIP-Eintrag in der Reihenfolge innerhalb der aktiven Case Assignment Rule anordnen?",
+        "signalWordAnalysis": [
+          "'order' und 'active Case Assignment Rule' weisen auf die Auswertungsreihenfolge der Einträge innerhalb der einen aktiven Regel von oben nach unten hin."
+        ]
       }
     ],
     "signalWordAnalysis": [
-      "'dedicated senior support queue' und 'while all other cases continue to follow the existing distribution entries' verlangen, VIP-Cases gezielt vor den übrigen Einträgen abzufangen.",
-      "'order the VIP entry inside the active Case Assignment Rule' weist auf die Reihenfolge der Auswertung von oben nach unten hin."
+      "'dedicated senior support queue', 'also match VIP cases' und 'continue to follow those existing distribution entries' verlangen, VIP-Cases gezielt vor den überlappenden bestehenden Einträgen abzufangen."
     ],
-    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Der VIP-Eintrag muss in der Reihenfolge vor den bestehenden Einträgen stehen, damit VIP-Fälle zuerst abgefangen werden und alle übrigen Fälle den nachgelagerten Einträgen folgen.",
+    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Weil die bestehenden Einträge durch allgemeine Kriterien auch VIP-Cases treffen (sich also überschneiden), muss der VIP-Eintrag in der Reihenfolge vor den bestehenden Einträgen stehen, damit VIP-Fälle zuerst abgefangen werden und Nicht-VIP-Fälle den nachgelagerten Einträgen folgen.",
     "source": "Eigene Formulierung; Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
     "topicKey": "case-assignment-rule-order",
-    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen, während alle übrigen Fälle weiterhin den bestehenden Verteilungs-Einträgen innerhalb der aktiven Case Assignment Rule folgen. Die Lösung muss ohne Code auskommen.",
+    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen. Bestehende Einträge in der aktiven Case Assignment Rule prüfen allgemeine Kriterien wie Produkt oder Region und treffen daher auch auf VIP-Fälle zu, während alle Nicht-VIP-Fälle weiterhin diesen bestehenden Verteilungs-Einträgen folgen müssen. Die Lösung muss ohne Code auskommen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
@@ -1144,27 +1146,27 @@
         "options": [
           {
             "id": "b",
-            "text": "A custom report type joining Leads and Cases, grouped by creation month.",
+            "text": "A custom report type joining Leads and Cases as an attribution model.",
             "correct": false,
-            "explanation": "Verbindet die falschen Objekte für diese Fragestellung."
+            "explanation": "Verbindet die falschen Objekte für diese Fragestellung und bildet kein Campaign-Influence-Attributionsmodell ab."
           },
           {
             "id": "a",
-            "text": "Customizable Campaign Influence with an active multi-touch attribution model.",
+            "text": "Customizable Campaign Influence using a multi-touch attribution model.",
             "correct": true,
-            "explanation": "Customizable Campaign Influence berechnet und zeigt mit einem passenden, befüllten Attributionsmodell die jeweilige Kampagnenbeteiligung an einer Opportunity."
+            "explanation": "Customizable Campaign Influence zeigt mit einem befüllten Attributionsmodell (Standardmodell per Auto-Association oder benutzerdefiniertes Modell, manuell bzw. per API gepflegt) die jeweiligen im Modell hinterlegten Anteile an einer Opportunity an."
           },
           {
             "id": "c",
-            "text": "Einstein Lead Scoring configured separately on both marketing campaigns.",
+            "text": "Einstein Lead Scoring configured as a custom attribution model on Campaigns.",
             "correct": false,
-            "explanation": "Bewertet Leads, misst aber keinen Kampagnenbeitrag zu einer bestehenden Opportunity."
+            "explanation": "Bewertet Leads, stellt aber kein Kampagnen-Attributionsmodell für Umsatzanteile an einer bestehenden Opportunity dar."
           },
           {
             "id": "d",
-            "text": "A standard Leads dashboard filtered by campaign name showing lead counts.",
+            "text": "A standard Leads dashboard showing lead counts as an attribution model.",
             "correct": false,
-            "explanation": "Zeigt Kampagnendaten an, berechnet aber keinen Attributions-Anteil zur Opportunity."
+            "explanation": "Zeigt Kampagnendaten und Lead-Anzahlen an, stellt aber keine im Attributionsmodell hinterlegten Anteile an der Opportunity dar."
           }
         ],
         "difficulty": "medium",
@@ -1174,7 +1176,7 @@
     "signalWordAnalysis": [
       "'revenue share' und 'distributes credit across multiple campaigns' verweisen auf Customizable Campaign Influence."
     ],
-    "germanExplanation": "Customizable Campaign Influence zeigt den Anteil mehrerer Kampagnen an einer Opportunity in Berichten und Related Lists. Das Standardmodell (Primary Campaign Source Model) gibt der Primary Campaign Source 100 %; für eine Aufteilung auf mehrere Kampagnen ist daher ein geeignetes, befülltes Attributionsmodell erforderlich.",
+    "germanExplanation": "Customizable Campaign Influence zeigt die im jeweiligen Attributionsmodell hinterlegten Anteile mehrerer Kampagnen an einer Opportunity in Berichten und Related Lists an. Das Standardmodell (Primary Campaign Source Model) ordnet der Primary Campaign Source 100 % zu; für eine Aufteilung auf mehrere Kampagnen ist daher ein geeignetes, befülltes Attributionsmodell erforderlich (bei benutzerdefinierten Modellen werden die Prozentwerte manuell oder per API/Automatisierung gepflegt).",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
     "scenarioDe": "Universal Containers führt im selben Quartal ein Produktlaunch-Event im Frühjahr und eine Partner-Empfehlungskampagne durch. Der VP of Marketing möchte auswerten, wie viel Umsatzanteil jede dieser beiden Kampagnen zu einer Opportunity über 50.000 $ beigetragen hat, an der Kontakte aus beiden Kampagnen beteiligt waren – unter der Voraussetzung eines aktiven, befüllten Attributionsmodells, das Anteile auf mehrere Kampagnen verteilt, statt alles einer einzigen Quelle zuzuschreiben.",
     "evidence": {
@@ -1309,7 +1311,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A regional sales-enablement team of six specialists at Universal Containers needs a dedicated collaboration space to share slide decks and coordinate launch feedback. Other employees may find the workspace by name and request membership, but only members should see its posts and files.",
+    "scenario": "A regional sales-enablement team of six specialists at Universal Containers needs a dedicated collaboration space to share slide decks and coordinate launch feedback. Other employees may find the workspace by name and request membership, but regular nonmembers must not see its posts and files.",
     "questions": [
       {
         "id": "read-adm-017-q1",
@@ -1320,7 +1322,7 @@
             "id": "a",
             "text": "A Private Chatter Group restricted to the project team",
             "correct": true,
-            "explanation": "Eine Private Chatter Group lässt andere den Gruppennamen finden und eine Aufnahme anfragen, während nur Mitglieder Beiträge und Dateien sehen (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
+            "explanation": "Eine Private Chatter Group lässt andere den Gruppennamen finden und eine Aufnahme anfragen, während reguläre Nichtmitglieder weder Beiträge noch Dateien sehen (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
           },
           {
             "id": "b",
@@ -1346,11 +1348,11 @@
       }
     ],
     "signalWordAnalysis": [
-      "'find the workspace by name and request membership' und 'only members should see its posts and files' verweisen zusammen auf eine Private Chatter Group."
+      "'find the workspace by name and request membership' und 'regular nonmembers must not see its posts and files' verweisen zusammen auf eine Private Chatter Group."
     ],
     "germanExplanation": "Bei einer Private Chatter Group bleibt der Gruppenname auffindbar und Nichtmitglieder können um Beitritt bitten, während reguläre Nichtmitglieder weder Beiträge noch Dateien sehen (Ausnahmen: „View All Data“ und „Modify All Data“). Voraussetzung ist ein aktiviertes Chatter – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
     "source": "Salesforce Help: Chatter Groups (experience.collab_group_about.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
-    "scenarioDe": "Ein regionales Sales-Enablement-Team aus sechs Spezialisten bei Universal Containers braucht einen eigenen Arbeitsbereich, um Präsentationen zu teilen und Feedback abzustimmen. Andere Mitarbeitende dürfen den Bereich über den Namen finden und eine Mitgliedschaft anfragen, doch nur Mitglieder sollen Beiträge und Dateien sehen.",
+    "scenarioDe": "Ein regionales Sales-Enablement-Team aus sechs Spezialisten bei Universal Containers braucht einen eigenen Arbeitsbereich, um Präsentationen zu teilen und Feedback abzustimmen. Andere Mitarbeitende dürfen den Bereich über den Namen finden und eine Mitgliedschaft anfragen, aber reguläre Nichtmitglieder dürfen Beiträge und Dateien nicht sehen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
@@ -2722,7 +2724,7 @@
       {
         "id": "read-adm-036-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure to track and enforce these promised timeframes?",
+        "text": "What should the administrator configure to track these promised timeframes and warn agents in time?",
         "options": [
           {
             "id": "b",
@@ -2734,7 +2736,7 @@
             "id": "a",
             "text": "An Entitlement Process with milestones and warning actions for both timeframes.",
             "correct": true,
-            "explanation": "Entitlement Processes mit Milestones bilden die zugesagten Reaktions- und Lösungszeiten ab; für eine automatische Warnung vor Ablauf wird am jeweiligen Milestone eine Warning Action eingerichtet."
+            "explanation": "Entitlement Processes mit Milestones überwachen die zugesagten Reaktions- und Lösungszeiten; für eine Warnung vor Ablauf wird am jeweiligen Milestone eine Warning Action eingerichtet. Voraussetzung ist die Zuordnung des passenden Entitlements zum Case; Fristen wie „one business day“ richten sich nach den maßgeblichen Business Hours (Milestone vor Entitlement Process vor Case)."
           },
           {
             "id": "c",
@@ -2750,20 +2752,21 @@
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zugesagten Fristen zu verfolgen und durchzusetzen?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zugesagten Fristen zu überwachen und Agenten rechtzeitig zu warnen?"
       }
     ],
     "signalWordAnalysis": [
       "'promising a first response within two hours and full resolution within one business day' beschreibt konkrete SLA-Fristen, die über Milestones abgebildet werden.",
       "'automatically warn agents when a deadline is approaching' verweist auf konfigurierte Warning Actions an den Milestones innerhalb eines Entitlement Process."
     ],
-    "germanExplanation": "Entitlement Processes mit Milestones überwachen zugesagte Service-Fristen; eine Warnung vor Ablauf wird bei Bedarf über eine konfigurierte Warning Action am Milestone ausgelöst.",
+    "germanExplanation": "Entitlement Processes mit Milestones überwachen zugesagte Service-Fristen und lösen über konfigurierte Warning Actions rechtzeitige Warnungen aus. Damit der Prozess greift, muss dem Case das passende Entitlement zugeordnet sein; Fristen wie „one business day“ werden anhand der maßgeblichen Business Hours berechnet (Milestone überschreibt Entitlement Process, dieser überschreibt den Case).",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten automatisch warnt, wenn eine Frist näher rückt.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=entitlements_business_hours.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
@@ -4099,7 +4102,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'discussing competitor pricing or triggering unauthorized refunds' und 'strict reliability before go-live' beschreiben Risiko und Ziel, ohne die Lösung vorwegzunehmen; 'prevents these unwanted outcomes reliably' verlangt die Kombination aus Guardrails, technischer Begrenzung und Grenzwerttests."
+      "'discussing competitor pricing or triggering unauthorized refunds' und 'strict reliability before go-live' beschreiben Risiko und Ziel; 'prevents these unwanted outcomes reliably' verlangt die Kombination aus Guardrails, technischer Begrenzung und Grenzwerttests."
     ],
     "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Subagent-Instructions definieren das zulässige Verhalten. In Kombination mit technischen Aktionsbeschränkungen über Berechtigungen oder deterministische Logik und gezielten Tests auf Grenzfälle lassen sich die Grenzen verlässlich durchsetzen.",
     "source": "Eigene Formulierung; Trailhead: Explore Agentforce Guardrails and Trust Patterns",
@@ -6304,8 +6307,8 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A Chatter support group should be discoverable by nonmembers, but only members may read its posts. Eligible users should see Case Priority changes in the record feed.",
-    "scenarioDe": "Eine Chatter-Support-Gruppe soll für Nichtmitglieder auffindbar sein, aber nur Mitglieder dürfen ihre Beiträge lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
+    "scenario": "A Chatter support group should be discoverable by nonmembers, but regular nonmembers must not read its posts. Eligible users should see Case Priority changes in the record feed.",
+    "scenarioDe": "Eine Chatter-Support-Gruppe soll für Nichtmitglieder auffindbar sein, aber reguläre Nichtmitglieder dürfen ihre Beiträge nicht lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
     "questions": [
       {
         "id": "read-adm-exp-a7-q1",
@@ -6317,7 +6320,7 @@
             "id": "a",
             "text": "Private",
             "correct": true,
-            "explanation": "Die Gruppe ist auffindbar, aber nur reguläre Mitglieder lesen die Beiträge (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
+            "explanation": "Die Gruppe ist auffindbar, aber reguläre Nichtmitglieder dürfen die Beiträge nicht lesen (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
           },
           {
             "id": "b",
@@ -6375,7 +6378,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'discoverable by nonmembers' und 'only members may read its posts' im Szenario.",
+      "'discoverable by nonmembers' und 'regular nonmembers must not read its posts' im Szenario.",
       "'record feed' und 'Case Priority changes' im Szenario.",
       "'Which two' in Teilfrage 2."
     ],
