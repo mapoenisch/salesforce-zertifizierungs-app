@@ -26,7 +26,7 @@ const overlappingCards = (page) => page.locator(".onboarding-card").evaluateAll(
   return boxes.some((box, i) => i > 0 && box.top < boxes[i - 1].bottom - 1);
 }).map((card) => card.textContent.slice(0, 40)));
 
-async function open(viewport) {
+async function open(viewport, pathId = "foundations") {
   const page = await (await browser.newContext({ viewport })).newPage();
   page.setDefaultTimeout(10000);
   page.on("pageerror", (err) => errors.push(err.message));
@@ -34,7 +34,8 @@ async function open(viewport) {
   await page.waitForSelector(".tour-bubble");
   await page.keyboard.press("Escape"); // beendet das Tutorial für alle Ansichten
   assert.deepEqual(await overlappingCards(page), [], "Lernpfad-Karten: Knopf und Prüfungsdetails überdecken sich");
-  await page.locator(".onboarding-card-recommended .onboarding-choose-btn").click();
+  assert.equal(await overflow(page), 0, `Einstieg läuft bei ${viewport.width} px seitlich über`);
+  await page.locator(`section[aria-labelledby='onboarding-${pathId}'] .onboarding-choose-btn`).click();
   await page.waitForSelector(".active-path-banner");
   return page;
 }
@@ -102,8 +103,7 @@ async function checkPhone(width, height) {
   await peek.waitFor({ state: "hidden" });
 
   // Der Verweis im Kopf führt zur geöffneten Fragenübersicht.
-  await page.locator(".exam-jump-link").click();
-  assert.ok(await reachable(page.locator(".exam-jump-list button").first()), `${name}: Fragenübersicht ist nicht im Bild`);
+  await assertOverview(page, name);
   await page.locator(".exam-jump-list button").nth(1).click();
   await page.waitForSelector("h2:has-text('Frage 2 von')");
 
@@ -114,6 +114,38 @@ async function checkPhone(width, height) {
   // Nach dem Drehen des Geräts bleibt der Fall wieder aufklappbar.
   await page.setViewportSize({ width: 1000, height: 700 });
   assert.ok(await summary.isVisible(), "Eingeklappter Fall ist im Querformat nicht mehr erreichbar");
+  await page.context().close();
+}
+
+/** Öffnet die Fragenübersicht; der erste Sprungknopf muss frei von festen Leisten sein. */
+async function assertOverview(page, name) {
+  await page.locator(".exam-jump-link").click();
+  await page.waitForTimeout(200); // Die Kurzansicht erscheint erst mit dem Scroll-Ereignis.
+  assert.ok(await reachable(page.locator(".exam-jump-list button").first()), `${name}: erster Sprungknopf ist verdeckt`);
+}
+
+/** Vollprüfung Administrator (65 Fragen): Einstellungen und Prüfung laufen nicht über, die Übersicht ist nutzbar. */
+async function checkAdministratorPhone(width, height) {
+  const page = await open({ width, height }, "administrator");
+  await page.goto(BASE + "/#/settings");
+  await page.locator("select[name='certificationPath']").waitFor();
+  assert.equal(await overflow(page), 0, `Einstellungen laufen bei ${width} px seitlich über`);
+  await shot(page, `einstellungen-${width}`);
+  await page.goto(BASE + "/#/quiz");
+  await page.locator("button:has-text('Administrator starten')").click();
+  await page.waitForSelector(".exam-question");
+  const name = `Vollprüfung Administrator bei ${width} px`;
+  assert.equal(await page.locator(".exam-jump-list button").count(), 65, `${name}: Fragenzahl`);
+  assert.equal(await overflow(page), 0, `${name} läuft seitlich über`);
+  await assertOverview(page, name);
+  await shot(page, `uebersicht-${width}-65`);
+  // Auch von weiter unten, wenn die Kurzansicht schon steht.
+  await page.locator(".exam-jump-list button").nth(1).click();
+  await page.waitForSelector("h2:has-text('Frage 2 von')");
+  await page.locator(".exam-jump-details").evaluate((node) => { node.open = false; });
+  await page.locator(".fallakte-question").evaluate((node) => window.scrollBy(0, node.getBoundingClientRect().bottom));
+  await assertOverview(page, `${name}, von unten`);
+  assert.equal(await overflow(page), 0, `${name}: offene Übersicht läuft über`);
   await page.context().close();
 }
 
@@ -142,7 +174,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
-  await Promise.all([checkPhone(320, 640), checkPhone(390, 780), checkDesktop()]);
+  await Promise.all([checkPhone(320, 640), checkPhone(390, 780), checkAdministratorPhone(320, 640), checkDesktop()]);
   assert.deepEqual(errors, [], `Browser-Fehler: ${errors.join(" | ")}`);
   console.log("Darstellung geprüft: 320, 390 und 1280 px.");
 } finally {

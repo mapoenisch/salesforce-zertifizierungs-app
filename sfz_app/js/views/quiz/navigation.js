@@ -29,7 +29,8 @@ export function createExamNavigation(examQuestions, goTo) {
   function openOverview() {
     jumpDetails.open = true;
     jumpSummary.focus({ preventScroll: true });
-    jump.scrollIntoView({ block: "center" });
+    // Oben ausrichten: Bei 65 Fragen ist die Übersicht höher als der Bildschirm, zentriert läge ihr Anfang unter der Leiste.
+    jump.scrollIntoView({ block: "start" });
   }
 
   function markAnswers(current, answers) {
