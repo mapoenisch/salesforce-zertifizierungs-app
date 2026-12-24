@@ -12871,6 +12871,425 @@
     "topicKey": "agentforce-routing-boundaries-and-testing"
   },
   {
+    "id": "q-adm-201",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers uses a single Entitlement Process whose weekday schedule applies to all Cases, but one VIP milestone must run on a continuous 24/7 schedule while the other milestones remain unchanged. Where should the administrator define the continuous schedule so it applies only to that milestone?",
+    "questionTextDe": "Universal Containers nutzt einen einzigen Entitlement Process, dessen Wochentags-Zeitplan für alle Cases gilt, aber ein einzelner VIP-Milestone durchgehend rund um die Uhr laufen soll, während die übrigen Milestones unverändert bleiben. Wo sollte der Administrator den durchgehenden Zeitplan festlegen, damit er nur für diesen Milestone gilt?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "On the Case record, because the record's schedule takes priority over the Entitlement Process.",
+        "correct": false,
+        "explanation": "Die Business Hours des Case stehen in der Hierarchie unter denen des Entitlement Process und eines Milestones; eine Einstellung am Case würde den VIP-Milestone nicht auf 24/7 umstellen."
+      },
+      {
+        "id": "b",
+        "text": "On the Entitlement Process, so every milestone inherits the continuous schedule.",
+        "correct": false,
+        "explanation": "Eine Änderung am Entitlement Process betrifft alle Milestones dieses Prozesses und damit auch diejenigen, die unverändert bleiben sollen."
+      },
+      {
+        "id": "c",
+        "text": "On the VIP milestone, whose schedule takes priority over the Entitlement Process and the Case.",
+        "correct": true,
+        "explanation": "Die Hilfe beschreibt eine Hierarchie: Die Business Hours eines Milestones setzen die des Entitlement Process außer Kraft, die wiederum die des Case oder Work Order verdrängen. Für unterschiedliche Zeiten je Schweregrad werden die Zeiten auf Milestone-Ebene empfohlen, sodass die übrigen Milestones unverändert bleiben."
+      },
+      {
+        "id": "d",
+        "text": "In Company Settings, by replacing the default schedule used by all support records.",
+        "correct": false,
+        "explanation": "Eine globale Änderung der Standardzeiten betrifft alle Support-Records und nicht nur den einen VIP-Milestone."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'single Entitlement Process' schließt das Anlegen eines zweiten Prozesses für den Sonderfall aus.",
+      "'continuous 24/7 schedule' und 'while the other milestones remain unchanged' verlangen eine Einstellung, die genau einen Milestone abweichend von der übergeordneten Ebene konfiguriert."
+    ],
+    "germanExplanation": "Bei Records mit Entitlement Process gilt eine Hierarchie der Business Hours: Salesforce verwendet die Business Hours auf der höchsten Ebene. Die Business Hours eines Milestones setzen die Business Hours des Entitlement Process außer Kraft, die wiederum die Business Hours des Case oder Work Order verdrängen. Wenn nur einzelne Milestones abweichende Zeiten brauchen, empfiehlt die Salesforce-Hilfe, die Business Hours auf Milestone-Ebene zu setzen; die übrigen Milestones bleiben dann unverändert. Für ein aktives Entitlement Process ist vorher ggf. Entitlement Versioning zu aktivieren und eine neue Version zu erstellen.",
+    "source": "Eigene Formulierung; Salesforce Help: How Business Hours Work in Entitlement Management (service.entitlements_business_hours.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_business_hours.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "entitlement-business-hours"
+  },
+  {
+    "id": "q-adm-202",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants stricter password expiration and complexity rules for agents on one dedicated profile, while the existing org-wide Password Policies remain unchanged for everyone else. What should the administrator configure?",
+    "questionTextDe": "Universal Containers möchte strengere Regeln für Passwort-Ablauf und -Komplexität für die Agents auf einem einzigen dedizierten Profil, während die bestehenden organizationsweiten Password Policies für alle anderen unverändert bleiben. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Password Policies on that profile, which take precedence over org-wide rules for its users.",
+        "correct": true,
+        "explanation": "Die Password Policies eines Profils setzen die organizationsweiten Password Policies für die Nutzer dieses Profils außer Kraft. Änderungen an den org-weiten Einstellungen gelten nicht für Profile mit eigenen Password Policies."
+      },
+      {
+        "id": "b",
+        "text": "Org-wide Password Policies combined with a separate profile for every other user group.",
+        "correct": false,
+        "explanation": "Organizationsweite Password Policies sind eine zentrale Einstellung ohne Ausnahmeliste; sie würden für alle Profile ohne eigene Password Policies gelten, nicht nur für die übrigen Gruppen."
+      },
+      {
+        "id": "c",
+        "text": "A Permission Set that carries password expiration and complexity settings for those agents.",
+        "correct": false,
+        "explanation": "Password Policies werden auf Ebene der Organization und der Profile definiert, nicht als Berechtigung in einem Permission Set."
+      },
+      {
+        "id": "d",
+        "text": "Login History tracking with a shorter expiration interval configured for that profile.",
+        "correct": false,
+        "explanation": "Login History zeichnet Anmeldeversuche auf, erzwingt aber keine Passwortabläufe oder Komplexitätsregeln."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'one dedicated profile' grenzt die strengeren Regeln auf die Nutzer eines einzigen Profils ein.",
+      "'org-wide Password Policies remain unchanged for everyone else' verlangt eine profilspezifische Einstellung, die die zentrale Richtlinie nicht verändert."
+    ],
+    "germanExplanation": "Laut Salesforce-Hilfe setzen Password Policies eines Profils die organizationsweiten Password Policies für die Nutzer dieses Profils außer Kraft. Umgekehrt gelten Änderungen an den organizationsweiten Password Policies nicht für Nutzer eines Profils mit eigenen Password Policies; Profile ohne eigene Einstellungen nutzen weiterhin die zentralen Regeln. Neue profilspezifische Password Policies werden für bestehende Nutzer wirksam, wenn sie ihr Passwort zurücksetzen.",
+    "source": "Eigene Formulierung; Salesforce Help: View and Edit Password Policies in Profiles (platform.users_profiles_password_policies.htm), Set Password Policies (xcloud.admin_password.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_profiles_password_policies.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.admin_password.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "password-policies"
+  },
+  {
+    "id": "q-adm-203",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator must review unsuccessful sign-in attempts across Salesforce and save the complete login records for the past six months for an audit. Which two resources should the administrator use? (Choose two.)",
+    "questionTextDe": "Ein Administrator muss fehlgeschlagene Anmeldeversuche in Salesforce prüfen und die vollständigen Anmeldedatensätze der letzten sechs Monate für ein Audit speichern. Welche zwei Ressourcen sollte der Administrator nutzen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Setup Audit Trail, to export the login attempts together with their status codes.",
+        "correct": false,
+        "explanation": "Der Setup Audit Trail protokolliert Konfigurationsänderungen durch Administratoren, nicht Anmeldeversuche."
+      },
+      {
+        "id": "b",
+        "text": "Login History, to monitor all attempts to sign in to Salesforce and see their status.",
+        "correct": true,
+        "explanation": "Login History erfasst Anmeldeversuche in Salesforce und Experience Cloud-Sites; die Login Status Column zeigt den Statuscode je Ereignis."
+      },
+      {
+        "id": "c",
+        "text": "Session Settings, to retrieve the sign-in records with user, time, and IP address.",
+        "correct": false,
+        "explanation": "Session Settings steuert Sitzungstimeout und Sitzungssicherheit, liefert aber keine Anmeldeprotokolle."
+      },
+      {
+        "id": "d",
+        "text": "A CSV or GZIP download of Login History, to see records beyond the 20,000 shown on the page.",
+        "correct": true,
+        "explanation": "Die Seite zeigt bis zu 20.000 Datensätze der letzten 6 Monate; für weitere und vollständige Auswertungen (einschließlich API-Logins) steht der CSV- oder GZIP-Download bereit."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'unsuccessful sign-in attempts' verlangt ein Protokoll aller Anmeldeversuche einschließlich fehlgeschlagener Versuche.",
+      "'past six months', 'Which two resources should the administrator use?' und '(Choose two.)' verlangen neben der Ansicht auch den vollständigen Export über die Anzeigegrenze hinaus."
+    ],
+    "germanExplanation": "Mit Login History überwacht ein Administrator alle Anmeldeversuche bei Salesforce und Experience Cloud-Sites und kann unter anderem Benutzer, Zeit, Login-URL und Statuscode einsehen. Auf der Seite werden bis zu 20.000 Anmeldedatensätze der letzten 6 Monate angezeigt; um mehr Datensätze zu sehen, wird die Information als CSV- oder GZIP-Datei heruntergeladen. Dieser Download umfasst die letzten 6 Monate und schließt Logins über die API ein. Setup Audit Trail und Session Settings erfüllen die Anforderung nicht: Ersteres protokolliert Setup-Änderungen, Letzteres konfiguriert Sitzungsregeln.",
+    "source": "Eigene Formulierung; Salesforce Help: Monitor Login History (xcloud.users_login_history.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.users_login_history.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "login-history"
+  },
+  {
+    "id": "q-adm-204",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers creates a Public Group containing All Internal Users as the target of a sharing rule. Managers above the members in the Role Hierarchy must not receive records through this group merely because of their position, and automatic upward access is already turned off for that custom object in Sharing Settings. What should the administrator set on the group?",
+    "questionTextDe": "Universal Containers legt eine Public Group mit All Internal Users als Ziel einer Sharing Rule an. Manager, die in der Role Hierarchy über den Mitgliedern stehen, sollen diese Records nicht allein aufgrund ihrer Position über die Gruppe erhalten, und der automatische Zugriff nach oben ist für dieses Custom Object in Sharing Settings bereits deaktiviert. Was sollte der Administrator an der Gruppe einstellen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Include Roles, Internal and Portal Subordinates instead of individual users as members.",
+        "correct": false,
+        "explanation": "Die Mitgliedschaftsart bestimmt, wer zur Gruppe gehört, nicht ob übergeordnete Rollen Zugriff auf für die Gruppe freigegebene Records erhalten."
+      },
+      {
+        "id": "b",
+        "text": "Add each manager as an individual member so their access is recorded explicitly.",
+        "correct": false,
+        "explanation": "Damit würden die Manager eine explizite Gruppenmitgliedschaft und genau den unerwünschten Zugriff erhalten."
+      },
+      {
+        "id": "c",
+        "text": "Set the access level of the sharing rule targeting the group to Read Only.",
+        "correct": false,
+        "explanation": "Die Zugriffsstufe einer Sharing Rule regelt Read Only oder Read/Write, nicht die Weitergabe über die Rollenhierarchie."
+      },
+      {
+        "id": "d",
+        "text": "Leave Grant Access Using Hierarchies deselected on the Public Group itself.",
+        "correct": true,
+        "explanation": "Für eine Public Group mit All Internal Users empfiehlt die Hilfe, Grant Access Using Hierarchies zu deaktivieren: Dann erhalten übergeordnete Nutzer keinen automatischen Zugriff auf Records, die mit dieser Gruppe geteilt werden."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Public Group containing All Internal Users' nennt die besondere Gruppenkonstellation, für die die Hilfe eine bestimmte Empfehlung gibt.",
+      "'must not receive records through this group merely because of their position' und 'automatic upward access is already turned off for that custom object in Sharing Settings' grenzen die Entscheidung auf die Einstellung an der Gruppe selbst ein."
+    ],
+    "germanExplanation": "Beim Anlegen oder Bearbeiten einer Public Group legt Grant Access Using Hierarchies fest, ob Records, die mit Nutzern der Gruppe geteilt werden, auch mit Nutzern höher in der Rollenhierarchie geteilt werden. Die Salesforce-Hilfe empfiehlt, diese Option für eine Gruppe mit All Internal Users zu deaktivieren (auch aus Performance-Gründen) und sie generell deaktiviert zu lassen, wenn übergeordnete Nutzer keinen Zugriff benötigen. Ist sie deaktiviert, erhalten übergeordnete Nutzer keinen automatischen Zugriff über die Gruppe; eine separat aktivierte gleichnamige Option in Sharing Settings könnte jedoch auf Objektebene weiterhin Zugriff gewähren – im Fall ist sie bereits ausgeschaltet.",
+    "source": "Eigene Formulierung; Salesforce Help: Create and Edit Public Groups (platform.creating_and_editing_groups.htm), Public Group Considerations (platform.user_groups_considerations.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_and_editing_groups.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.user_groups_considerations.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "public-groups"
+  },
+  {
+    "id": "q-adm-205",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "The Organization-Wide Default for Case is Public Read Only, and the support operations team already has the required object and field permissions. The team must be able to edit only Cases whose Priority is 'High', without receiving edit access to other Cases or changing the sharing default. Which configuration meets this requirement?",
+    "questionTextDe": "Der Organization-Wide Default für Case ist Public Read Only, und das Support-Operations-Team verfügt bereits über die nötigen Objekt- und Feldrechte. Das Team darf nur Cases mit Priority = 'High' bearbeiten, ohne Bearbeitungszugriff auf andere Cases zu erhalten und ohne den Sharing-Default zu ändern. Welche Konfiguration erfüllt diese Anforderung?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "An owner-based Sharing Rule sharing every Case owned by the support manager with the team's Public Group.",
+        "correct": false,
+        "explanation": "Owner-Based Sharing Rules teilen Records nach Eigentümer, nicht nach dem Feldwert Priority; außerdem würden alle Cases des Managers geteilt, nicht nur die mit hoher Priorität."
+      },
+      {
+        "id": "b",
+        "text": "A criteria-based Sharing Rule on Case matching Priority = 'High' and granting Read/Write to a Public Group.",
+        "correct": true,
+        "explanation": "Eine criteria-based Sharing Rule bestimmt anhand von Feldwerten, welche Records mit welcher Zugriffsstufe geteilt werden. Für Cases mit Priority = 'High' kann sie Read/Write an eine Public Group gewähren und damit über die OWD Public Read Only hinausgehen, ohne die OWD zu ändern."
+      },
+      {
+        "id": "c",
+        "text": "Modify All Records for Case in a Permission Set assigned to every member of the support operations team.",
+        "correct": false,
+        "explanation": "Modify All Records für Case ignoriert Sharing für das gesamte Objekt und würde auch das Bearbeiten aller übrigen Cases erlauben."
+      },
+      {
+        "id": "d",
+        "text": "A Restriction Rule on Case that narrows the team's visible records to those where Priority = 'High'.",
+        "correct": false,
+        "explanation": "Restriction Rules filtern vorhandenen Zugriff ein, können aber keinen Bearbeitungszugriff über die OWD hinaus gewähren und stehen nur für Custom und External Objects zur Verfügung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Organization-Wide Default for Case is Public Read Only' legt den Lesezugriff als Ausgangslage fest, sodass nur eine Erweiterung auf Read/Write nötig ist.",
+      "'edit only Cases' und 'without receiving edit access to other Cases or changing the sharing default' verlangen eine feldwertbasierte, objektbezogene Erweiterung statt einer pauschalen Freigabe."
+    ],
+    "germanExplanation": "Sharing Rules können die Organization-Wide Default nicht verschärfen, sondern nur für bestimmte Nutzer weitergehenden Zugriff gewähren. Eine criteria-based Sharing Rule wählt die zu teilenden Records über Feldwerte aus; die Hilfe nennt als Beispiel eine Regel, die Cases mit einem bestimmten Label mit Read/Write für eine Public Group freigibt. Bei OWD Public Read Only reicht eine solche Regel für Priority = 'High' aus, um genau diesen Cases Bearbeitungszugriff zu geben, während alle anderen Cases lesbar bleiben. Owner-Based Sharing Rules, Modify All Records und Restriction Rules erfüllen die Kombination aus Feldkriterium, begrenztem Schreibzugriff und unveränderter OWD nicht.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Criteria-Based Sharing Rules (sf.security_sharing_rules_criteria.htm), Sharing Rules (platform.security_about_sharing_rules.htm), Restriction Rules (platform.security_restriction_rule.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.security_sharing_rules_criteria.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.security_about_sharing_rules.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "criteria-based-sharing-rules"
+  },
+  {
+    "id": "q-adm-206",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A finance analyst must view and edit every Case in the organization regardless of ownership, without gaining access to other objects or bypassing field-level security. Which permission should the administrator grant through a Permission Set?",
+    "questionTextDe": "Ein Finance-Analyst muss jeden Case in der Organization unabhängig vom Eigentümer ansehen und bearbeiten, ohne Zugriff auf andere Objekte zu erhalten oder Field-Level Security zu umgehen. Welche Berechtigung sollte der Administrator über ein Permission Set vergeben?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Modify All Data, which grants access to records across all objects in the organization.",
+        "correct": false,
+        "explanation": "Modify All Data gilt organizationsweit für alle Objekte und geht damit über die auf Case begrenzte Anforderung hinaus."
+      },
+      {
+        "id": "b",
+        "text": "A Public Group that contains every Case owner in the organization as a member.",
+        "correct": false,
+        "explanation": "Die Gruppenmitgliedschaft der Eigentümer verschafft dem Analysten selbst keinen Zugriff auf deren Cases."
+      },
+      {
+        "id": "c",
+        "text": "Modify All Records for Case, which ignores sharing rules for that object only.",
+        "correct": true,
+        "explanation": "Modify All Records für ein Objekt ignoriert Sharing Rules und Settings für genau dieses Objekt und bietet View/Edit auf alle Case-Records; Field-Level Security bleibt dabei wirksam."
+      },
+      {
+        "id": "d",
+        "text": "A Restriction Rule on Case that limits the analyst's visibility to owned records.",
+        "correct": false,
+        "explanation": "Eine Restriction Rule filtert vorhandenen Zugriff ein und gewährt keinen Bearbeitungszugriff auf fremde Records."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'view and edit every Case in the organization regardless of ownership' verlangt Lese- und Schreibzugriff auf alle Records eines einzelnen Objekts.",
+      "'without gaining access to other objects or bypassing field-level security' schließt organizationsweite Datenberechtigungen aus und verlangt, dass Feldrechte weiterhin gelten."
+    ],
+    "germanExplanation": "Die Berechtigungen „View All“ und „Modify All“ ignorieren Sharing Rules und Settings und gewähren Zugriff auf Records eines bestimmten Objekts organizationsweit. „View All Records“ und „Modify All Records“ sind die objektbezogenen Alternativen zu den systemsweiten Berechtigungen „View All Data“ und „Modify All Data“. Für das Ansehen und Bearbeiten aller Cases genügt Modify All Records für Case in einem Permission Set. Diese Berechtigungen setzen Field-Level Security nicht außer Kraft: Für den Zugriff auf einzelne Felder sind weiterhin Feldrechte oder View All Fields erforderlich.",
+    "source": "Eigene Formulierung; Salesforce Help: “View All” and “Modify All” Permissions Overview (platform.users_profiles_view_all_mod_all.htm), Restriction Rules (platform.security_restriction_rule.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_profiles_view_all_mod_all.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5"
+      ],
+      "edition": "Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "view-all-modify-all"
+  },
+  {
+    "id": "q-adm-207",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers wants all users and SOAP API calls in production to reach the org only through its branded company URL, not through generic Salesforce or instance-specific login URLs. Which two settings enforce this? (Choose two.)",
+    "questionTextDe": "Universal Containers möchte, dass alle Nutzer und SOAP-API-Aufrufe in Production die Organization ausschließlich über die gebrandete Firmen-URL erreichen, nicht über allgemeine Salesforce- oder instanzspezifische Login-URLs. Welche zwei Einstellungen setzen das durch? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prevent login from https://login.salesforce.com and https://welcome.salesforce.com.",
+        "correct": true,
+        "explanation": "Diese Einstellung der My Domain Login Policy verlangt in Production den Login über die My Domain URL und blockiert zugleich instanzspezifische URLs wie https://usa77.salesforce.com."
+      },
+      {
+        "id": "b",
+        "text": "Enable a custom login page that displays the company logo and branding.",
+        "correct": false,
+        "explanation": "Eine eigene Login-Seite verändert nur das Aussehen der Anmeldeseite, nicht die zulässigen Login-URLs."
+      },
+      {
+        "id": "c",
+        "text": "Prevent SOAP API login from https://login.salesforce.com in production.",
+        "correct": true,
+        "explanation": "Diese getrennte Option der My Domain Login Policy zwingt SOAP-API-Logins in Production auf die My Domain Login-URL."
+      },
+      {
+        "id": "d",
+        "text": "Require multi-factor authentication for all direct Salesforce logins.",
+        "correct": false,
+        "explanation": "MFA prüft die Identität beim Anmelden, legt aber nicht fest, über welche Domain die Organization erreicht wird."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'all users and SOAP API calls in production' verlangt zwei Einstellungen: eine für Benutzer-Logins und eine für SOAP-API-Logins.",
+      "'only through its branded company URL, not through generic Salesforce or instance-specific login URLs', 'Which two settings enforce this?' und '(Choose two.)' verweisen auf die Sperre der allgemeinen Login-Endpunkte."
+    ],
+    "germanExplanation": "Mit der My Domain Login Policy kann ein Administrator in Production festlegen, dass Benutzer nur über die eigene Domain-URL anmelden dürfen: Prevent login from https://login.salesforce.com und https://welcome.salesforce.com sperrt diese allgemeinen Endpunkte und außerdem instanzspezifische URLs wie https://usa77.salesforce.com. Für SOAP-API-Logins existiert die separate Option Prevent SOAP API login from https://login.salesforce.com, damit auch API-Aufrufe die My Domain Login-URL nutzen. Eine gebrandete Login-Seite und MFA betreffen dagegen nur Gestaltung bzw. Identitätsprüfung.",
+    "source": "Eigene Formulierung; Salesforce Help: Set the My Domain Login Policy (xcloud.domain_name_setting_login_policy.htm), My Domain (xcloud.domain_name_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.domain_name_setting_login_policy.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=xcloud.domain_name_overview.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "my-domain"
+  },
+  {
+    "id": "q-adm-208",
+    "certification": "administrator",
+    "examDomainId": "adm-config-setup",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales team has the Master record type on its Profile and must start creating Opportunity records of a new custom record type without creating or reassigning Profiles. The page layout for that custom record type is already assigned on the existing Profile. What should the administrator assign?",
+    "questionTextDe": "Ein Vertriebsteam hat den Master record type in seinem Profil und soll Opportunity-Datensätze eines neuen Custom Record Type anlegen, ohne Profile zu erstellen oder neu zuzuweisen. Das Page Layout für diesen Custom Record Type ist im bestehenden Profil bereits zugeordnet. Was sollte der Administrator zuweisen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Page Layout assignment in a Permission Set for the new custom record type on Opportunity.",
+        "correct": false,
+        "explanation": "Page-Layout-Zuweisungen werden ausschließlich in Profilen festgelegt, nicht in Permission Sets; im vorhandenen Profil ist die Zuweisung bereits enthalten."
+      },
+      {
+        "id": "b",
+        "text": "A new Profile that includes the custom record type together with its page layout assignment.",
+        "correct": false,
+        "explanation": "Ein neues Profil würde eine Neuzuweisung der Nutzer erfordern und verstößt damit gegen die ausdrückliche Einschränkung, keine Profile zu erstellen oder zuzuweisen."
+      },
+      {
+        "id": "c",
+        "text": "A Validation Rule that requires the new custom record type on every newly created Opportunity.",
+        "correct": false,
+        "explanation": "Eine Validation Rule kann Record Types weder zuweisen noch die Auswahl für Nutzer freigeben; sie prüft nur bereits gesetzte Feldwerte beim Speichern."
+      },
+      {
+        "id": "d",
+        "text": "A Permission Set that assigns the custom record type while the Profile keeps the Master record type.",
+        "correct": true,
+        "explanation": "Record Types können zusätzlich zum Profil in Permission Sets zugewiesen werden. Bei --Master-- im Profil und genau einem Custom Record Type im Permission Set wird dieser Custom Record Type beim Anlegen automatisch verwendet; die Page-Layout-Zuweisung bleibt im Profil."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'Master record type on its Profile' und 'without creating or reassigning Profiles' schließen eine Änderung des Profils oder eine neue Profilzuweisung aus.",
+      "'page layout for that custom record type is already assigned on the existing Profile' stellt klar, dass nur der Zugriff auf den neuen Record Type ergänzt werden muss."
+    ],
+    "germanExplanation": "Die Salesforce-Hilfe beschreibt, dass Record-Type-Zugriff über Profile, Permission Sets (oder Permission Set Groups) oder eine Kombination daraus festgelegt wird. Einen Default Record Type kann man nur im Profil festlegen, nicht in einem Permission Set. Hat ein Nutzer im Profil --Master-- und erhält über ein Permission Set genau einen Custom Record Type, wird ein neu angelegter Record automatisch mit diesem Custom Record Type verknüpft; der Master Record Type ist dann nicht wählbar. Page-Layout-Zuweisungen bleiben Sache des Profils: Bei Zuweisung eines Custom Record Type im Permission Set greift die im Profil für diesen Record Type hinterlegte Zuweisung.",
+    "source": "Eigene Formulierung; Salesforce Help: How Is Record Type Access Specified? (platform.permissions_record_type_access.htm), Assign Custom Record Types in Permission Sets (platform.perm_sets_record_types_assign.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.permissions_record_type_access.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.perm_sets_record_types_assign.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "record-types"
+  },
+  {
     "id": "fnd-new-001",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
