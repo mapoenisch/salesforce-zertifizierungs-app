@@ -12745,7 +12745,7 @@
         "id": "b",
         "text": "On the Entitlement Process, so every milestone inherits the continuous schedule.",
         "correct": false,
-        "explanation": "Eine Änderung am Entitlement Process betrifft alle Milestones dieses Prozesses und damit auch diejenigen, die unverändert bleiben sollen."
+        "explanation": "Die Business Hours des Entitlement Process gelten für Milestones ohne eigene Zeiten. Eine Änderung dort träfe damit auch die bestehenden Milestones, die unverändert bleiben sollen."
       },
       {
         "id": "c",
@@ -12755,9 +12755,9 @@
       },
       {
         "id": "d",
-        "text": "In Company Settings, by replacing the default schedule used by all support records.",
+        "text": "In Company Settings, by replacing the organization's default business hours.",
         "correct": false,
-        "explanation": "Eine globale Änderung der Standardzeiten betrifft alle Support-Records und nicht nur den einen VIP-Milestone."
+        "explanation": "Die Standardzeiten der Firma verwendet nicht jeder Support-Datensatz: Eigene Zeiten am Milestone, Entitlement Process oder Case gehen vor. Die Änderung würde den VIP-Milestone nicht gezielt umstellen."
       }
     ],
     "signalWordAnalysis": [
@@ -12949,7 +12949,7 @@
         "id": "a",
         "text": "An owner-based Sharing Rule sharing every Case owned by the support manager with the team's Public Group.",
         "correct": false,
-        "explanation": "Owner-Based Sharing Rules teilen Records nach Eigentümer, nicht nach dem Feldwert Priority; außerdem würden alle Cases des Managers geteilt, nicht nur die mit hoher Priorität."
+        "explanation": "Owner-Based Sharing Rules wählen Records nach ihrem Eigentümer aus, nicht nach dem Feldwert Priority. Die Regel würde also nicht gezielt die Cases mit Priority = 'High' freigeben."
       },
       {
         "id": "b",
@@ -13210,8 +13210,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Opportunity splits are already enabled, and finance now wants team members to share credit for a custom currency field called Services Value. The shares for this field must always add up to the whole value, no more and no less. What should the administrator do?",
-    "questionTextDe": "Opportunity Splits sind bereits aktiviert, und die Finanzabteilung möchte nun, dass sich Teammitglieder die Gutschrift für ein eigenes Währungsfeld namens Services Value teilen. Die Anteile für dieses Feld müssen zusammen immer genau den ganzen Wert ergeben, nicht mehr und nicht weniger. Was sollte der Administrator tun?",
+    "questionText": "Opportunity splits are already enabled. Finance now wants team members to share credit for Services Value, a custom currency field that reps type in directly on the opportunity and that does not come from product line items. The shares for this field must always add up to the whole value, no more and no less. What should the administrator do?",
+    "questionTextDe": "Opportunity Splits sind bereits aktiviert. Die Finanzabteilung möchte nun, dass sich Teammitglieder die Gutschrift für Services Value teilen, ein eigenes Währungsfeld, das die Reps direkt auf der Opportunity von Hand eintragen und das nicht aus Produktpositionen stammt. Die Anteile für dieses Feld müssen zusammen immer genau den ganzen Wert ergeben, nicht mehr und nicht weniger. Was sollte der Administrator tun?",
     "type": "single-choice",
     "options": [
       {
@@ -13230,7 +13230,7 @@
         "id": "c",
         "text": "Use opportunity product splits to divide this value by product line.",
         "correct": false,
-        "explanation": "Product Splits verteilen den Betrag einzelner Produktpositionen, nicht das eigene Feld Services Value."
+        "explanation": "Product Splits hängen an Produktpositionen: Sie teilen Total Price (fließt in Amount) oder ein eigenes Währungsfeld der Opportunity Line Items, das in ein Roll-up-Feld der Opportunity fließt. Services Value wird hier direkt auf der Opportunity gepflegt."
       },
       {
         "id": "d",
@@ -13242,6 +13242,7 @@
     "signalWordAnalysis": [
       "'already enabled' bedeutet: Die Grundfunktion ist da, es fehlt nur die passende Konfiguration.",
       "'custom currency field' zeigt, dass es nicht um das Standardfeld Amount geht.",
+      "'directly on the opportunity' und 'does not come from product line items' schließen Product Splits aus.",
       "'no more and no less' verlangt eine Summe von genau 100 %."
     ],
     "germanExplanation": "Opportunity Splits lassen sich außer für Amount auch für andere Währungsfelder anlegen, auch für eigene (nicht für Formelfelder). Beim Anlegen eines Custom Split Type wird festgelegt, ob er immer 100 % ergeben muss.",
@@ -13251,7 +13252,8 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?language=en_US&id=sf.teamselling_opp_splits_enable.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=sf.opp_splits_manage.htm&language=en_US&type=5",
-        "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit"
+        "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit",
+        "https://help.salesforce.com/s/articleView?id=sf.teamselling_set_up_product_splits.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience and Salesforce Classic; Performance and Developer Editions and Enterprise and Unlimited Editions with Sales",
       "checkedAt": "2026-12-24"
@@ -13299,7 +13301,7 @@
       "'When a lead is converted' zeigt, dass es um die Lead-Umwandlung geht.",
       "'without building any automation' schließt Flows und Trigger aus."
     ],
-    "germanExplanation": "Standardfelder werden bei der Umwandlung in Standardfelder übernommen. Eigene Lead-Felder werden nur übertragen, wenn ein eigenes Zielfeld existiert und zugeordnet ist (Map Lead Fields). Bei Datumsfeldern muss das Zielfeld denselben Datentyp haben.",
+    "germanExplanation": "Standardfelder werden bei der Umwandlung in Standardfelder übernommen. Eigene Lead-Felder werden nur übertragen, wenn ein eigenes Zielfeld existiert und zugeordnet ist (Map Lead Fields). Bei Datumsfeldern muss das Zielfeld denselben Datentyp haben. Die Zuordnung eigener Lead-Felder setzt Apex Lead Convert voraus; alte Orgs mit PLSQL Lead Convert können das nicht.",
     "source": "Eigene Formulierung; Salesforce Help: Map Custom Lead Fields for Lead Conversion, Guidelines for Mapping Custom Lead Fields.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.customize_mapleads.htm&language=en_US&type=5",
@@ -13352,7 +13354,7 @@
       "'one campaign record' verlangt einen Datensatz, nicht nur eine Auswertung.",
       "'of all three' verlangt Summen über alle drei Campaigns."
     ],
-    "germanExplanation": "Mit dem Feld Parent Campaign entsteht eine Campaign Hierarchy. Die übergeordnete Campaign zeigt zusammengefasste Werte aller untergeordneten, zum Beispiel Total Responses in Hierarchy und Total Value Won Opportunities in Hierarchy. Die Felder müssen dafür auf der Seite sichtbar sein, und alle Campaigns brauchen dieselbe Währung.",
+    "germanExplanation": "Mit dem Feld Parent Campaign entsteht eine Campaign Hierarchy. Die übergeordnete Campaign zeigt zusammengefasste Werte aller untergeordneten, zum Beispiel Total Responses in Hierarchy und Total Won Opportunities in Hierarchy (die Anzahl; Total Value Won Opportunities in Hierarchy ist der Betrag). Die Felder müssen dafür auf der Seite sichtbar sein, und alle Campaigns brauchen dieselbe Währung.",
     "source": "Eigene Formulierung; Salesforce Help: Understand Campaign Hierarchy, Campaign Fields.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.campaigns_hierarchy.htm&type=5",
@@ -13461,7 +13463,7 @@
       "'in Lightning Experience' legt fest, welches Verhalten bei der Lead-Umwandlung gilt.",
       "'Choose two' verlangt genau zwei richtige Antworten."
     ],
-    "germanExplanation": "Person Accounts lässt sich nach dem Aktivieren nicht wieder ausschalten. In Lightning Experience entscheidet das Feld Company bei der Lead-Umwandlung: ohne Wert entsteht ein Person Account, mit Wert ein Business Account. Business Accounts bleiben daneben bestehen.",
+    "germanExplanation": "Person Accounts lässt sich nach dem Aktivieren nicht wieder ausschalten. In Lightning Experience entscheidet das Feld Company bei der Lead-Umwandlung: Ein Lead ohne Wert wird zu einem Person Account umgewandelt, ein Lead mit Wert zu einem Business Account. Business Accounts bleiben daneben bestehen.",
     "source": "Eigene Formulierung; Salesforce Help: Enable Person Accounts, Considerations for Using Person Accounts.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=account_person_enable.htm&language=en_US&type=5",
@@ -13536,8 +13538,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Sales management has added the opportunity stage Verbal Agreement, and reps can already select it. Deals in this stage should be forecast as business the team promises to deliver, with a win likelihood of 90 percent filled in automatically. Which two changes to the stage value are needed? (Choose two.)",
-    "questionTextDe": "Die Vertriebsleitung hat die Opportunity Stage Verbal Agreement ergänzt, und die Reps können sie bereits auswählen. Abschlüsse in dieser Stage sollen im Forecast als Geschäft erscheinen, das das Team zusagt, und eine Abschlusswahrscheinlichkeit von 90 Prozent soll automatisch eingetragen werden. Welche zwei Änderungen am Stage-Wert sind nötig? (Wähle zwei.)",
+    "questionText": "Sales management has added the opportunity stage Verbal Agreement, and reps can already select it. Deals moved into this stage from now on should be forecast as business the team promises to deliver, with a win likelihood of 90 percent filled in automatically. Which two changes to the stage value are needed? (Choose two.)",
+    "questionTextDe": "Die Vertriebsleitung hat die Opportunity Stage Verbal Agreement ergänzt, und die Reps können sie bereits auswählen. Abschlüsse, die ab jetzt in diese Stage wechseln, sollen im Forecast als Geschäft erscheinen, das das Team zusagt, und eine Abschlusswahrscheinlichkeit von 90 Prozent soll automatisch eingetragen werden. Welche zwei Änderungen am Stage-Wert sind nötig? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13566,17 +13568,19 @@
       }
     ],
     "signalWordAnalysis": [
+      "'from now on' begrenzt die Anforderung auf künftige Stage-Wechsel.",
       "'forecast as business the team promises to deliver' beschreibt die Kategorie im Forecast.",
       "'filled in automatically' verlangt einen Vorgabewert, keine manuelle Eingabe.",
       "'Choose two' verlangt genau zwei richtige Antworten."
     ],
-    "germanExplanation": "Jeder Stage-Wert hat eine Forecast Category und eine Probability. Beim Wechsel der Stage werden beide Felder auf der Opportunity angepasst. Die Vorgaben pflegt man am Stage-Feld der Opportunity; Benutzer können die Forecast Category ihrer Opportunities noch ändern.",
+    "germanExplanation": "Jeder Stage-Wert hat eine Forecast Category und eine Probability. Beim Wechsel der Stage werden beide Felder auf der Opportunity angepasst. Die Vorgaben pflegt man am Stage-Feld der Opportunity; Benutzer können die Forecast Category ihrer Opportunities noch ändern. Bereits gespeicherte Opportunities behalten ihre Probability, wenn der Vorgabewert später geändert wird; der neue Wert greift erst, wenn ihre Stage neu gesetzt wird.",
     "source": "Eigene Formulierung; Salesforce Help: Manage Opportunity Stage to Forecast Category Mappings, Edit or Delete Opportunity Stage Names.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.faq_forecasts_category_mapping.htm&language=en_US&type=5",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=000384827&type=1",
-        "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce"
+        "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
+        "https://help.salesforce.com/s/articleView?id=000385915&language=en_US&type=1"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
@@ -13591,8 +13595,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales manager wants each active member of a public group to get an individual copy of one follow-up task, and later wants to see who has received a copy. Which two actions should the administrator recommend? (Choose two.)",
-    "questionTextDe": "Ein Vertriebsleiter möchte, dass jedes aktive Mitglied einer Public Group eine eigene Kopie derselben Folgeaufgabe bekommt, und will später sehen, wer eine Kopie erhalten hat. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
+    "questionText": "A sales manager wants each active member of a public group of 40 people to get an individual copy of one follow-up task, and later wants to see who has received a copy. Which two actions should the administrator recommend? (Choose two.)",
+    "questionTextDe": "Ein Vertriebsleiter möchte, dass jedes aktive Mitglied einer Public Group mit 40 Personen eine eigene Kopie derselben Folgeaufgabe bekommt, und will später sehen, wer eine Kopie erhalten hat. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13645,8 +13649,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales rep must call a key customer again 30 days after finishing the previous call, and the next task should appear only then, without being created by hand. The repeat options are already on the task page layout, and no automation should be built. What should the administrator recommend?",
-    "questionTextDe": "Ein Vertriebsmitarbeiter muss einen wichtigen Kunden jeweils 30 Tage nach Abschluss des vorherigen Anrufs erneut anrufen, und die nächste Aufgabe soll erst dann erscheinen, ohne von Hand angelegt zu werden. Die Wiederholungsoptionen sind bereits im Seitenlayout der Aufgabe, und es soll keine Automatisierung gebaut werden. Was sollte der Administrator empfehlen?",
+    "questionText": "A sales rep must call a key customer again after each finished call. The next task should be created as soon as the current call task is closed and be due 30 days after it was closed, without anyone creating it by hand. The repeat options are already on the task page layout, and no automation should be built. What should the administrator recommend?",
+    "questionTextDe": "Ein Vertriebsmitarbeiter muss einen wichtigen Kunden nach jedem erledigten Anruf erneut anrufen. Die nächste Aufgabe soll angelegt werden, sobald die aktuelle Anrufaufgabe erledigt ist, und 30 Tage nach diesem Abschluss fällig sein, ohne dass jemand sie von Hand anlegt. Die Wiederholungsoptionen sind bereits im Seitenlayout der Aufgabe, und es soll keine Automatisierung gebaut werden. Was sollte der Administrator empfehlen?",
     "type": "single-choice",
     "options": [
       {
@@ -13675,10 +13679,11 @@
       }
     ],
     "signalWordAnalysis": [
-      "'30 days after finishing the previous call' heißt: Der Abstand zählt ab dem Abschluss, nicht ab einem festen Kalenderdatum.",
-      "'appear only then, without being created by hand' verlangt, dass Salesforce die nächste Aufgabe selbst anlegt, aber nicht im Voraus."
+      "'created as soon as the current call task is closed' beschreibt, wann die nächste Aufgabe angelegt wird.",
+      "'due 30 days after it was closed' beschreibt die Fälligkeit: Der Abstand zählt ab dem Abschluss, nicht ab einem festen Kalenderdatum.",
+      "'without anyone creating it by hand' verlangt, dass Salesforce die nächste Aufgabe selbst anlegt."
     ],
-    "germanExplanation": "Repeating Tasks sind eine schlanke Alternative zu regelmäßig wiederkehrenden Aufgaben, wenn kein bestimmter Tag eingehalten werden muss. Bei Repeat This Task wählt man After due date oder After date completed und gibt das Intervall in Tagen an. Die nächste Aufgabe der Serie entsteht erst, wenn die aktuelle fällig ist oder als erledigt markiert wird; hier zählt der Abschluss.",
+    "germanExplanation": "Repeating Tasks sind eine schlanke Alternative zu regelmäßig wiederkehrenden Aufgaben, wenn kein bestimmter Tag eingehalten werden muss. Bei Repeat This Task wählt man After due date oder After date completed und gibt das Intervall in Tagen an. Bei After date completed wird die nächste Aufgabe der Serie angelegt, wenn die aktuelle als erledigt markiert wird, und ist um das Intervall nach dem Abschluss fällig.",
     "source": "Eigene Formulierung; Salesforce Help: Repeat a Task (sales.tasks_repeating.htm)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.tasks_repeating.htm&language=en_US&type=5",
@@ -13748,8 +13753,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers uses Einstein Activity Capture, and its sales reps also email an outside law firm. Messages that involve only reps and people at that firm must not be added to any Salesforce record, for every rep and without relying on personal settings. What should the administrator do?",
-    "questionTextDe": "Universal Containers nutzt Einstein Activity Capture, und die Vertriebsmitarbeiter schreiben auch mit einer externen Anwaltskanzlei. Nachrichten, an denen nur Mitarbeiter und Personen der Kanzlei beteiligt sind, dürfen keinem Salesforce-Datensatz hinzugefügt werden, und zwar für alle Mitarbeiter und ohne sich auf persönliche Einstellungen zu verlassen. Was sollte der Administrator tun?",
+    "questionText": "Universal Containers uses Einstein Activity Capture. All users, including the administrator, have email addresses in the same company domain, and the sales reps also email an outside law firm. Messages that involve only reps and people at that firm must not be added to any Salesforce record, for every rep and without relying on personal settings. What should the administrator do?",
+    "questionTextDe": "Universal Containers nutzt Einstein Activity Capture. Alle Nutzer einschließlich des Administrators haben E-Mail-Adressen derselben Firmendomain, und die Vertriebsmitarbeiter schreiben auch mit einer externen Anwaltskanzlei. Nachrichten, an denen nur Mitarbeiter und Personen der Kanzlei beteiligt sind, dürfen keinem Salesforce-Datensatz hinzugefügt werden, und zwar für alle Mitarbeiter und ohne sich auf persönliche Einstellungen zu verlassen. Was sollte der Administrator tun?",
     "type": "single-choice",
     "options": [
       {
@@ -13782,7 +13787,7 @@
       "'for every rep and without relying on personal settings' verlangt eine zentrale Einstellung des Administrators.",
       "'must not be added to any Salesforce record' meint Ausschluss von der Erfassung, nicht nur eingeschränkte Sichtbarkeit."
     ],
-    "germanExplanation": "Der Administrator kann bestimmte E-Mail-Adressen oder Domains für das ganze Team von Erfassung und Synchronisierung ausschließen. Die organisationsweite Liste Excluded Addresses gilt für alle Einstein-Activity-Capture-Nutzer und hat Vorrang vor den Listen der Nutzer. Die interne Domain steht dort bereits standardmäßig. Eine Grenze: Ist an einer Nachricht zusätzlich eine nicht ausgeschlossene Person beteiligt, kann sie trotzdem erfasst werden.",
+    "germanExplanation": "Der Administrator kann bestimmte E-Mail-Adressen oder Domains für das ganze Team von Erfassung und Synchronisierung ausschließen. Die organisationsweite Liste Excluded Addresses gilt für alle Einstein-Activity-Capture-Nutzer und hat Vorrang vor den Listen der Nutzer. Die Standarddomain der Firma, also die Domain der Admin-Adresse, steht dort automatisch; weitere interne Domains müsste der Administrator selbst ergänzen. Eine Grenze: Ist an einer Nachricht zusätzlich eine nicht ausgeschlossene Person beteiligt, kann sie trotzdem erfasst werden.",
     "source": "Eigene Formulierung; Salesforce Help: Considerations for Excluding Data from Einstein Activity Capture (aac_add_excluded_addresses_considerations.htm), Exclude Emails and Events (sales.aac_add_excluded_addresses.htm), Control How Your Captured Emails Are Shared (sales.aac_share_with_everyone.htm)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=aac_add_excluded_addresses_considerations.htm&language=en_US&type=5",
@@ -13857,8 +13862,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers, an Enterprise Edition org, is installing an AgentExchange (formerly AppExchange) package in production. Apart from administrators, only the custom profile Sales Operations may get access to the package's objects, and these users need full access as soon as the installation finishes. Which choice during installation meets this requirement?",
-    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (früher AppExchange) in Production. Außer Administratoren darf nur das Custom Profile Sales Operations Zugriff auf die Objekte des Pakets erhalten, und diese Nutzer brauchen vollen Zugriff, sobald die Installation abgeschlossen ist. Welche Auswahl während der Installation erfüllt die Anforderung?",
+    "questionText": "Universal Containers, an Enterprise Edition org, is installing an AgentExchange (formerly AppExchange) package in production. The company bought a site license for it. Apart from administrators, only the custom profile Sales Operations may get access to the package's objects, and these users need full access as soon as the installation finishes. Which choice during installation meets this requirement?",
+    "questionTextDe": "Universal Containers, eine Organisation mit Enterprise Edition, installiert ein Paket von AgentExchange (früher AppExchange) in Production. Die Firma hat dafür eine Site License gekauft. Außer Administratoren darf nur das Custom Profile Sales Operations Zugriff auf die Objekte des Pakets erhalten, und diese Nutzer brauchen vollen Zugriff, sobald die Installation abgeschlossen ist. Welche Auswahl während der Installation erfüllt die Anforderung?",
     "type": "single-choice",
     "options": [
       {
@@ -13890,12 +13895,15 @@
       "'Apart from administrators, only the custom profile Sales Operations' verlangt, dass andere Profile keinen Zugriff auf die Objekte bekommen.",
       "'full access as soon as the installation finishes' schließt spätere Nacharbeit aus."
     ],
-    "germanExplanation": "In Enterprise, Unlimited, Performance und Developer Editions wählt man bei der Installation eine Sicherheitsoption. Install for Specific Profiles lässt für jedes Custom Profile Full Access oder No Access festlegen. Install for Admins Only gibt Rechte dem installierenden Profil und Profilen mit Customize Application, Install for All Users allen internen Custom Profiles.",
+    "germanExplanation": "In Enterprise, Unlimited, Performance und Developer Editions wählt man bei der Installation eine Sicherheitsoption. Install for Specific Profiles lässt für jedes Custom Profile Full Access oder No Access festlegen. Install for Admins Only gibt Rechte dem installierenden Profil und Profilen mit Customize Application, Install for All Users allen internen Custom Profiles. Wegen der Site License muss hier keine einzelne Nutzerlizenz zugewiesen werden; bei einem Managed Package mit Einzellizenzen wäre das ein zusätzlicher Schritt in Setup.",
     "source": "Eigene Formulierung; Salesforce Developers: Installing Packages (appexchange_install_installation.htm)",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/atlas.en-us.appExchangeInstallGuide.meta/appExchangeInstallGuide/appexchange_install_installation.htm",
       "edition": "Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=distribution_package_user_licenses.htm&language=en_US&type=5"
+      ]
     },
     "topicKey": "managed-packages"
   },
@@ -13907,8 +13915,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Folders and Enhanced Sharing is enabled for email templates, and the sales reps already have the needed email permissions. All reps must be able to reuse one approved invitation text, and 120 selected Leads must each receive it individually today. Which two actions should the administrator recommend? (Choose two.)",
-    "questionTextDe": "Folders and Enhanced Sharing ist für E-Mail-Vorlagen aktiviert, und die Vertriebsmitarbeiter haben bereits die nötigen E-Mail-Berechtigungen. Alle müssen einen freigegebenen Einladungstext wiederverwenden können, und 120 ausgewählte Leads sollen ihn heute einzeln erhalten. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
+    "questionText": "Folders and Enhanced Sharing is enabled for email templates, and the sales reps already have the needed email permissions. All reps must be able to reuse one approved invitation text, and 120 selected Leads must each receive it individually today. The org's remaining daily email allowance covers all 120. Which two actions should the administrator recommend? (Choose two.)",
+    "questionTextDe": "Folders and Enhanced Sharing ist für E-Mail-Vorlagen aktiviert, und die Vertriebsmitarbeiter haben bereits die nötigen E-Mail-Berechtigungen. Alle müssen einen freigegebenen Einladungstext wiederverwenden können, und 120 ausgewählte Leads sollen ihn heute einzeln erhalten. Das verbleibende Tageskontingent der Org für E-Mails reicht für alle 120. Welche zwei Aktionen sollte der Administrator empfehlen? (Zwei auswählen.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13941,14 +13949,15 @@
       "'120 selected Leads must each receive it individually today' ist die zweite Aufgabe: sofort an ausgewählte Datensätze senden.",
       "'(Choose two.)' verlangt je eine Aktion für Bereitstellen und Versenden."
     ],
-    "germanExplanation": "Lightning-E-Mail-Vorlagen erben die Freigabe des Ordners, in dem sie liegen; neue Vorlagen liegen zunächst privat. Mit einem freigegebenen Ordner nutzen alle Reps denselben Text. Eine List Email sendet aus einer Lead- oder Contact-List-View jeder Person eine eigene E-Mail; dafür braucht der Absender die Berechtigung Allow sending of List Emails. Ein Letterhead gestaltet den Rahmen, und eine Auto-Response Rule reagiert auf neu eingehende Leads.",
+    "germanExplanation": "Lightning-E-Mail-Vorlagen erben die Freigabe des Ordners, in dem sie liegen; neue Vorlagen liegen zunächst privat. Mit einem freigegebenen Ordner nutzen alle Reps denselben Text. Eine List Email sendet aus einer Lead- oder Contact-List-View jeder Person eine eigene E-Mail; dafür braucht der Absender die Berechtigung Allow sending of List Emails. List Emails zählen gegen das tägliche Sendelimit der Org; Developer- und Trial-Orgs erlauben höchstens 10 externe Empfänger pro Tag. Ein Letterhead gestaltet den Rahmen, und eine Auto-Response Rule reagiert auf neu eingehende Leads.",
     "source": "Eigene Formulierung; Salesforce Help: Send a List Email (sales.email_list_email_create.htm), Manage Public and Private Email Templates (sales.email_templates_use_public_lex.htm), Considerations for Email Template Folders and Sharing (template_folder_create_share_considerations.htm), Set Up Auto-Response Rules (creating_auto-response_rules.htm)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=sales.email_list_email_create.htm&language=en_US&type=5",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=sales.email_templates_use_public_lex.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=template_folder_create_share_considerations.htm&language=en_US&type=5",
-        "https://help.salesforce.com/s/articleView?id=creating_auto-response_rules.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=creating_auto-response_rules.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.limitations_email_list_email.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
@@ -21801,7 +21810,7 @@
         "id": "d",
         "text": "AgentExchange (formerly AppExchange)",
         "correct": false,
-        "explanation": "AgentExchange (formerly AppExchange) ist ein Marktplatz für Apps und Agents, keine Karriereberatung."
+        "explanation": "AgentExchange (früher AppExchange) ist ein Marktplatz für Apps und Agents, keine Karriereberatung."
       }
     ],
     "signalWordAnalysis": [
