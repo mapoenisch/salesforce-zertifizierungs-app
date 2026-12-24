@@ -9673,55 +9673,6 @@
     }
   },
   {
-    "id": "adm-new-006",
-    "certification": "administrator",
-    "examDomainId": "adm-data-analytics",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator is creating a Custom Report Type with Accounts as the primary object and Contacts as the secondary object, and wants the report to include Accounts even if they have no Contacts. Which object relationship setting must be selected when defining the Custom Report Type?",
-    "questionTextDe": "Ein Administrator erstellt einen Custom Report Type mit Accounts als Hauptobjekt und Contacts als zweitem Objekt und möchte, dass der Bericht auch Accounts enthält, die keine Contacts haben. Welche Einstellung für die Objektbeziehung muss bei der Definition des Custom Report Types ausgewählt werden?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "'A' records may or may not have related 'B' records",
-        "correct": true,
-        "explanation": "Diese Einstellung zeigt alle Accounts, auch solche ohne Kontakte."
-      },
-      {
-        "id": "b",
-        "text": "Enable Outer Join automatically via Field-Level Security",
-        "correct": false,
-        "explanation": "Feldsicherheit steuert die Sichtbarkeit von Feldern, nicht die Verknüpfung im Berichtstyp."
-      },
-      {
-        "id": "c",
-        "text": "Each 'A' record must have at least one related 'B' record",
-        "correct": false,
-        "explanation": "Damit fehlen alle Accounts ohne Kontakt."
-      },
-      {
-        "id": "d",
-        "text": "Only 'B' records without an 'A' parent record are displayed",
-        "correct": false,
-        "explanation": "Diese Auswahl gibt es nicht. Das Hauptobjekt ist immer Teil des Berichts."
-      }
-    ],
-    "signalWordAnalysis": [
-      "Signalbegriffe: \"Custom Report Type\", \"include Accounts even if they have no Contacts\". Distraktoren: 'must have at least one' schließt Accounts ohne Kontakte aus."
-    ],
-    "germanExplanation": "In Custom Report Types steuert die Option \"'A' records may or may not have related 'B' records\" einen Left Outer Join, sodass auch übergeordnete Datensätze ohne Kind-Datensätze erscheinen.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Design the Record Set for a Custom Report Type.",
-    "topicKey": "report-types",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=xcloud.reports_enhanced_defining_report_types.htm&language=en_US&type=5",
-      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
-    }
-  },
-  {
     "id": "adm-new-007",
     "certification": "administrator",
     "examDomainId": "adm-data-analytics",
@@ -9867,55 +9818,6 @@
       "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
       "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
-    }
-  },
-  {
-    "id": "adm-new-010",
-    "certification": "administrator",
-    "examDomainId": "adm-data-analytics",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A sales operations specialist wants to group Opportunity records in a report into 'Small (<25k)', 'Mid-Market (25k-100k)', and 'Enterprise (>100k)' tiers without creating a new custom formula field on the Opportunity object. Which report builder feature should be used?",
-    "questionTextDe": "Ein Spezialist für Vertriebsoperationen möchte Opportunity-Datensätze in einem Bericht in die Stufen 'Small (<25k)', 'Mid-Market (25k-100k)' und 'Enterprise (>100k)' gruppieren, ohne ein neues benutzerdefiniertes Formelfeld am Opportunity-Objekt anzulegen. Welche Funktion im Report Builder sollte verwendet werden?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "Conditional Highlighting",
-        "correct": false,
-        "explanation": "Das färbt Werte ein, bildet aber keine Gruppen."
-      },
-      {
-        "id": "b",
-        "text": "Report Subscription Filter",
-        "correct": false,
-        "explanation": "Ein Abo verschickt den Bericht und gruppiert nichts."
-      },
-      {
-        "id": "c",
-        "text": "Joined Report Block Grouping",
-        "correct": false,
-        "explanation": "Ein Joined Report kombiniert Berichtsblöcke, teilt aber keine Beträge in Stufen ein."
-      },
-      {
-        "id": "d",
-        "text": "Bucket Column on the Amount field",
-        "correct": true,
-        "explanation": "Eine Bucket-Spalte teilt die Beträge direkt im Bericht in Stufen ein."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'group Opportunity records in a report' und 'without creating a new custom formula field' verweisen auf eine Bucket Column; Conditional Highlighting färbt nur Zellen ein."
-    ],
-    "germanExplanation": "Mit einer Bucket Column lassen sich numerische Felder, Picklisten oder Textfelder direkt im Report Builder in benutzerdefinierte Kategorien einteilen, ohne das Datenmodell zu erweitern.",
-    "source": "Synthetisches Prüfungsszenario; Salesforce Help: Categorize Data with Bucket Columns.",
-    "topicKey": "report-bucketing",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
-      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -15139,6 +15041,570 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-employee-agent-access"
+  },
+  {
+    "id": "q-adm-248",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers has a custom report type on the custom object Service Visit, which has a lookup to Account, and managers can read the lookup and the Account Rating field. They want to see the Rating of each visit's account as a report column, without creating any new field. What should the administrator do?",
+    "questionTextDe": "Universal Containers hat einen Custom Report Type auf dem Custom Object Service Visit, das ein Lookup auf Account hat, und die Führungskräfte dürfen das Lookup und das Account-Feld Rating lesen. Sie möchten das Rating des Accounts zu jedem Einsatz als Berichtsspalte sehen, ohne ein neues Feld anzulegen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relate Account as a child object of Service Visit inside the report type.",
+        "correct": false,
+        "explanation": "Account ist hier das Zielobjekt des Lookups, kein Kindobjekt von Service Visit. Als zugehöriges Objekt lässt es sich so nicht anhängen."
+      },
+      {
+        "id": "b",
+        "text": "Add the field via the Account lookup in the report type field layout.",
+        "correct": true,
+        "explanation": "Im Field Layout des Report Type holt man Felder über ein Lookup in den Bericht, ohne neue Felder anzulegen."
+      },
+      {
+        "id": "c",
+        "text": "Add the Account Rating field to the Service Visit page layout.",
+        "correct": false,
+        "explanation": "Ein Page Layout steuert die Datensatzseite, nicht die Felder eines Report Type."
+      },
+      {
+        "id": "d",
+        "text": "Add a cross filter on Account and show the Account Rating in the results.",
+        "correct": false,
+        "explanation": "Ein Cross Filter grenzt Datensätze ein. Er fügt dem Bericht keine Spalten hinzu."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'has a lookup to Account' zeigt: Das gesuchte Feld gehört zu einem verknüpften Objekt, nicht zum Primärobjekt.",
+      "'without creating any new field' schließt ein Formelfeld aus."
+    ],
+    "germanExplanation": "Felder eines über ein Lookup verknüpften Objekts erscheinen nicht automatisch im Report Builder. Man fügt sie im Field Layout des Custom Report Type über das Lookup hinzu. Die Benutzer brauchen dafür Lesezugriff auf das Lookup und das Feld.",
+    "source": "Eigene Formulierung; Salesforce Help: Create a Custom Report Type in the Enhanced Custom Report Type Builder",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.reports_enhanced_defining_report_types.htm",
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000384387"
+      ]
+    },
+    "topicKey": "report-types"
+  },
+  {
+    "id": "q-adm-249",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers records jobs in the custom object Service Job with the date fields Planned Date and Completion Date. In Lightning Experience, a manager wants a report of jobs that were finished later than planned, without creating new fields. How should the administrator build this report?",
+    "questionTextDe": "Universal Containers erfasst Aufträge im Custom Object Service Job mit den Datumsfeldern Planned Date und Completion Date. In Lightning Experience möchte eine Führungskraft einen Bericht über Aufträge, die später als geplant abgeschlossen wurden, ohne neue Felder anzulegen. Wie sollte der Administrator diesen Bericht bauen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a cross filter on Planned Date with a subfilter on the Completion Date.",
+        "correct": false,
+        "explanation": "Cross Filters beziehen sich auf verknüpfte Objekte, nicht auf den Vergleich zweier Felder desselben Datensatzes."
+      },
+      {
+        "id": "b",
+        "text": "Combine one relative date filter for each field with filter logic.",
+        "correct": false,
+        "explanation": "Relative Werte vergleichen ein Feld mit dem heutigen Tag, nicht mit dem anderen Feld."
+      },
+      {
+        "id": "c",
+        "text": "Filter Completion Date, set Type to Field and compare with Planned Date.",
+        "correct": true,
+        "explanation": "Ein Field-to-Field-Filter vergleicht die Werte zweier Datumsfelder desselben Datensatzes."
+      },
+      {
+        "id": "d",
+        "text": "Add a bucket column that groups the jobs by their Completion Date values.",
+        "correct": false,
+        "explanation": "Eine Bucket-Spalte fasst Werte eines Feldes in Gruppen zusammen. Sie vergleicht keine zwei Felder."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'later than planned' verlangt den Vergleich zweier Datumsfelder desselben Datensatzes.",
+      "'without creating new fields' schließt ein Formelfeld aus."
+    ],
+    "germanExplanation": "Field-to-Field-Filter vergleichen zwei Felder desselben Berichts, hier zwei Datumsfelder. Man wählt im Filter das eine Feld, setzt Type auf Field und gibt das andere als Vergleichswert an. Beide Felder müssen denselben Datentyp haben.",
+    "source": "Eigene Formulierung; Salesforce Help: Filter Reports Using Field Comparisons with Field-To-Field Filters",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.reports_builder_filtering_field_to_field.htm",
+      "edition": "Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions, Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "report-filters"
+  },
+  {
+    "id": "q-adm-250",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers uses Enterprise Edition and Lightning Experience. The sales director wants one report that shows the current amount of each opportunity next to its amount from a week ago, without creating a custom object. What should the administrator do?",
+    "questionTextDe": "Universal Containers nutzt die Enterprise Edition und Lightning Experience. Die Vertriebsleitung möchte einen Bericht, der zu jeder Opportunity den aktuellen Betrag neben dem Betrag von vor einer Woche zeigt, ohne ein Custom Object anzulegen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Schedule a reporting snapshot that writes the opportunity amounts to an object.",
+        "correct": false,
+        "explanation": "Ein Reporting Snapshot braucht ein Custom Object als Ziel, und genau das soll hier nicht angelegt werden."
+      },
+      {
+        "id": "b",
+        "text": "Add a relative date filter for last week to an opportunity report on amounts.",
+        "correct": false,
+        "explanation": "Ein Datumsfilter wählt Datensätze nach einem Datum aus. Er liefert nicht den früheren Betrag."
+      },
+      {
+        "id": "c",
+        "text": "Build a joined report with one block for this week and one for last week.",
+        "correct": false,
+        "explanation": "Beide Blöcke zeigen aktuelle Werte. Frühere Beträge entstehen dadurch nicht."
+      },
+      {
+        "id": "d",
+        "text": "Enable historical trending for opportunities and report with its new report type.",
+        "correct": true,
+        "explanation": "Historical Trend Reporting zeigt aktuelle und frühere Werte nebeneinander und braucht kein Custom Object."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'next to its amount from a week ago' verlangt den früheren Wert, nicht nur eine Auswahl nach Datum.",
+      "'without creating a custom object' schließt ein Reporting Snapshot aus."
+    ],
+    "germanExplanation": "Historical Trend Reporting speichert, wie sich Feldwerte im Zeitverlauf ändern, und stellt nach dem Einschalten einen eigenen Berichtstyp bereit. Bei Opportunities gehören unter anderem Amount zu den vorausgewählten Feldern. Aktuelle und frühere Werte stehen nebeneinander.",
+    "source": "Eigene Formulierung; Salesforce Help: Set Up Historical Trend Reporting",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.reports_historical_setup.htm",
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions, Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.reports_historical_opportunities.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.data_about_analytic_snap.htm"
+      ]
+    },
+    "topicKey": "historical-trending"
+  },
+  {
+    "id": "q-adm-251",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "In Lightning Experience, a manager opens a tabular report of opportunities and wants amounts below a target to stand out in red, but that colouring cannot be applied yet. Which two changes are needed? (Choose two.)",
+    "questionTextDe": "In Lightning Experience öffnet eine Führungskraft einen Tabular Report über Opportunities und möchte, dass Beträge unter einem Zielwert rot hervorgehoben werden, doch diese Einfärbung lässt sich noch nicht anwenden. Welche zwei Änderungen sind nötig? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Group the report rows, for example by opportunity owner.",
+        "correct": true,
+        "explanation": "Conditional Formatting setzt eine Summary- oder Matrix-Ansicht voraus, also mindestens eine Gruppierung."
+      },
+      {
+        "id": "b",
+        "text": "Add a bucket column that sorts the opportunity amounts into ranges.",
+        "correct": false,
+        "explanation": "Eine Bucket-Spalte bildet Kategorien, ist aber keine Voraussetzung für die Einfärbung."
+      },
+      {
+        "id": "c",
+        "text": "Summarize a number column, for example as the sum of Amount.",
+        "correct": true,
+        "explanation": "Die Regeln beziehen sich auf ein Summary Field oder eine Custom Summary Formula."
+      },
+      {
+        "id": "d",
+        "text": "Add filter logic that compares the Amount field with the target value.",
+        "correct": false,
+        "explanation": "Filter Logic grenzt Datensätze ein. Sie färbt nichts ein und ersetzt keine Summierung."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'tabular report' zeigt: Es fehlt die Gruppierung, die Conditional Formatting verlangt.",
+      "'Which two' markiert eine Multiple-Select-Frage."
+    ],
+    "germanExplanation": "Conditional Formatting setzt in Lightning Experience einen Summary oder Matrix Report voraus, der mindestens ein Summary Field oder eine Custom Summary Formula enthält. Man braucht also beides: Gruppieren und eine Zahlenspalte zusammenfassen.",
+    "source": "Eigene Formulierung; Salesforce Help: Highlight Data Ranges with Conditional Formatting",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.reports_builder_highlighting.htm",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions, Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "conditional-highlighting"
+  },
+  {
+    "id": "q-adm-252",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A Lightning Experience dashboard has a Region filter, but one widget, which shows the chart of a joined report, does not react to it. A summary report on the same data could show the same figures. What should the administrator do?",
+    "questionTextDe": "Ein Dashboard in Lightning Experience hat einen Filter für Region, und ein Widget zeigt das Diagramm eines Joined Report, das nicht darauf reagiert. Ein Summary Report über dieselben Daten könnte dieselben Zahlen zeigen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the Region field as a chart filter inside the joined report itself.",
+        "correct": false,
+        "explanation": "Ein Filter im Bericht wirkt fest und lässt die Auswahl im Dashboard nicht auf das Widget wirken."
+      },
+      {
+        "id": "b",
+        "text": "Replace that widget with a widget built on the summary report.",
+        "correct": true,
+        "explanation": "Filtern wird für Widgets mit Joined-Report-Diagrammen nicht unterstützt. Ein Widget auf einem Summary Report kann auf den Filter reagieren."
+      },
+      {
+        "id": "c",
+        "text": "Add a second dashboard filter for Region that targets the joined widget.",
+        "correct": false,
+        "explanation": "Auch ein weiterer Dashboard-Filter wirkt nicht auf ein Widget mit Joined-Report-Diagramm."
+      },
+      {
+        "id": "d",
+        "text": "Make the dashboard dynamic so that each viewer sees their own region.",
+        "correct": false,
+        "explanation": "Ein Dynamic Dashboard steuert die Sichtbarkeit nach Benutzer und ändert nichts daran, dass der Filter das Widget nicht erreicht."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'chart of a joined report' ist der Grund, warum der Filter nicht wirkt.",
+      "'could show the same figures' erlaubt, das Widget auf einen anderen Bericht umzustellen."
+    ],
+    "germanExplanation": "Man kann das Diagramm eines Joined Report als Dashboard-Widget nutzen, aber Dashboard-Filter werden für dieses Widget nicht unterstützt. Wenn ein Summary Report dieselben Zahlen liefert, baut man das Widget darauf auf.",
+    "source": "Eigene Formulierung; Salesforce Help: Build a Lightning Experience Dashboard",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.dashboards_create_lex.htm",
+      "edition": "Lightning Experience, Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "dashboard-filters"
+  },
+  {
+    "id": "q-adm-253",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers uses Unlimited Edition. After several list imports, sales reps think that many contacts appear twice, and the administrator wants a list of these records across the org. What should the administrator do?",
+    "questionTextDe": "Universal Containers nutzt die Unlimited Edition. Nach mehreren Listenimporten vermuten die Vertriebsmitarbeitenden, dass viele Contacts doppelt vorhanden sind, und der Administrator möchte eine Liste dieser Datensätze aus der ganzen Org. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Activate a duplicate rule on contacts with the action set to Block.",
+        "correct": false,
+        "explanation": "Eine Duplicate Rule greift beim Anlegen oder Bearbeiten. Sie liefert keine Liste der vorhandenen Dubletten."
+      },
+      {
+        "id": "b",
+        "text": "Activate a matching rule on contacts and wait for the next record edits.",
+        "correct": false,
+        "explanation": "Eine Matching Rule legt nur fest, wie verglichen wird. Sie erzeugt allein keine Liste."
+      },
+      {
+        "id": "c",
+        "text": "Turn on a validation rule that rejects a contact with a used email.",
+        "correct": false,
+        "explanation": "Eine Validation Rule prüft beim Speichern und findet keine vorhandenen Dubletten."
+      },
+      {
+        "id": "d",
+        "text": "Run a duplicate job for contacts that uses a matching rule.",
+        "correct": true,
+        "explanation": "Ein Duplicate Job durchsucht die vorhandenen Contacts mit einer Matching Rule und zeigt die Dubletten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'appear twice' und 'across the org' meinen vorhandene Datensätze, nicht neue Eingaben.",
+      "'Unlimited Edition' ist wichtig: Duplicate Jobs gibt es nicht in jeder Edition."
+    ],
+    "germanExplanation": "Duplicate Jobs prüfen die vorhandenen Accounts, Contacts oder Leads mit einer Standard- oder Custom Matching Rule auf Dubletten. Sie stehen laut Hilfe in Performance und Unlimited Edition zur Verfügung.",
+    "source": "Eigene Formulierung; Salesforce Help: Find Duplicates Across Your Org Using Duplicate Jobs",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.duplicate_jobs.htm",
+      "edition": "Lightning Experience and Salesforce Classic (not available in all orgs), Performance and Unlimited Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "duplicate-rules"
+  },
+  {
+    "id": "q-adm-254",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Universal Containers is close to its data storage limit. One colleague suggests emptying the Recycle Bin, and another suggests deleting old attachments from cases. Which two answers should the administrator give? (Choose two.)",
+    "questionTextDe": "Universal Containers ist nahe an seinem Limit für Data Storage. Eine Kollegin schlägt vor, den Recycle Bin zu leeren, ein Kollege, alte Anhänge an Cases zu löschen. Welche zwei Antworten sollte der Administrator geben? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Emptying the bin is the fastest way to get space back after a large clean-up.",
+        "correct": false,
+        "explanation": "Datensätze im Recycle Bin belegen keinen Speicher. Das Leeren bringt für den Data Storage nichts."
+      },
+      {
+        "id": "b",
+        "text": "Emptying the bin frees nothing, because items in it do not use storage.",
+        "correct": true,
+        "explanation": "Datensätze im Recycle Bin zählen laut Hilfe nicht zum Speicherverbrauch."
+      },
+      {
+        "id": "c",
+        "text": "Attachments take up more data storage than cases, so removing them helps most.",
+        "correct": false,
+        "explanation": "Anhänge zählen zum File Storage. Sie belegen keinen Data Storage."
+      },
+      {
+        "id": "d",
+        "text": "Removing attachments only lowers file storage, not data storage.",
+        "correct": true,
+        "explanation": "Attachments gehören zum File Storage, Cases zum Data Storage."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'data storage limit' fragt nach Data Storage, nicht nach File Storage.",
+      "'Which two' markiert eine Multiple-Select-Frage."
+    ],
+    "germanExplanation": "Salesforce trennt File Storage und Data Storage. Anhänge zählen zum File Storage, Cases zum Data Storage. Datensätze im Recycle Bin zählen nicht zum Speicherverbrauch, deshalb bringt das Leeren keinen Platz.",
+    "source": "Eigene Formulierung; Salesforce Help: Data and File Storage Allocations; Manage the Recycle Bin in Lightning Experience",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=xcloud.recycle_bin_manage.htm",
+      "edition": "Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.overview_storage.htm"
+      ]
+    },
+    "topicKey": "data-storage"
+  },
+  {
+    "id": "q-adm-255",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales rep who owns 40 business accounts moves to another team. The administrator gives these accounts to a colleague with Mass Transfer Records and selects none of the optional checkboxes. Which two kinds of related records also move to the new owner? (Choose two.)",
+    "questionTextDe": "Eine Vertriebsmitarbeiterin, der 40 Business Accounts gehören, wechselt in ein anderes Team. Der Administrator überträgt diese Accounts mit Mass Transfer Records auf eine Kollegin und wählt keine der optionalen Checkboxen. Welche zwei Arten zugehöriger Datensätze gehen ebenfalls auf die neue Inhaberin über? (Wähle zwei.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Open opportunities on these accounts that belong to the departing rep.",
+        "correct": true,
+        "explanation": "Offene Opportunities des bisherigen Account-Inhabers gehen automatisch mit."
+      },
+      {
+        "id": "b",
+        "text": "Closed opportunities on these accounts that the departing rep had already won.",
+        "correct": false,
+        "explanation": "Geschlossene Opportunities gehen nur mit, wenn man die entsprechende Checkbox wählt."
+      },
+      {
+        "id": "c",
+        "text": "Open deals on these accounts that are handled by a teammate of the rep.",
+        "correct": false,
+        "explanation": "Offene Opportunities anderer Benutzer gehen nur mit der passenden Checkbox mit."
+      },
+      {
+        "id": "d",
+        "text": "Open activities on these accounts that are assigned to the departing rep.",
+        "correct": true,
+        "explanation": "Offene Aktivitäten des bisherigen Inhabers gehen mit den Accounts auf die neue Person über."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'selects none of the optional checkboxes' heißt: Es wandert nur mit, was ohne Zusatzoption übertragen wird.",
+      "'move to the new owner' fragt nach dem, was zusammen mit den Accounts übertragen wird.",
+      "'Which two' markiert eine Multiple-Select-Frage."
+    ],
+    "germanExplanation": "Beim Übertragen von Accounts gehen unter anderem Contacts an Business Accounts, Anhänge, Notizen, offene Aktivitäten und offene Opportunities mit, die dem bisherigen Inhaber gehören. Geschlossene Opportunities und offene Opportunities anderer brauchen eine eigene Auswahl.",
+    "source": "Eigene Formulierung; Salesforce Help: Mass Transfer Records",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.admin_transfer.htm",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "record-transfer"
+  },
+  {
+    "id": "q-adm-256",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "An administrator has to insert 3,000 contacts with Data Loader and link each one to its existing account. The file only contains the account names, and the accounts have no external ID field. What should the administrator do before the insert?",
+    "questionTextDe": "Ein Administrator soll mit Data Loader 3.000 Contacts anlegen und jeden mit seinem vorhandenen Account verknüpfen. Die Datei enthält nur die Account-Namen, und die Accounts haben kein External-ID-Feld. Was sollte der Administrator vor dem Einfügen tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Export the accounts with their IDs and add the matching ID to every row of the file.",
+        "correct": true,
+        "explanation": "Data Loader verknüpft über die Record ID oder eine External ID. Die IDs holt man per Export und fügt sie in die Datei ein."
+      },
+      {
+        "id": "b",
+        "text": "Map the column with the account names to the Account ID field.",
+        "correct": false,
+        "explanation": "Das Feld erwartet eine Salesforce-ID. Ein Name wird nicht in eine ID umgewandelt."
+      },
+      {
+        "id": "c",
+        "text": "Sort the file by account name so that the contacts of each account sit together.",
+        "correct": false,
+        "explanation": "Die Reihenfolge der Zeilen ändert nichts an der Verknüpfung."
+      },
+      {
+        "id": "d",
+        "text": "Turn on a matching rule for accounts so that the names are looked up.",
+        "correct": false,
+        "explanation": "Matching Rules erkennen Dubletten. Sie tragen beim Import keine Account IDs ein."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only contains the account names' heißt: Die für die Verknüpfung nötige ID fehlt.",
+      "'no external ID field' schließt den Abgleich über eine External ID aus."
+    ],
+    "germanExplanation": "Um Datensätze beim Laden mit vorhandenen zu verknüpfen, braucht man ihre Record ID oder ein External-ID-Feld. Da kein External ID vorhanden ist, exportiert man die Accounts mit ihren IDs und ergänzt die passende ID in der Datei.",
+    "source": "Eigene Formulierung; Salesforce Help: Import Related Records with an External ID in Salesforce Data Loader",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000383207",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000313396"
+      ]
+    },
+    "topicKey": "data-load-relationships"
+  },
+  {
+    "id": "q-adm-257",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A sales manager needs a report of opportunities that are due to close in the ninety days starting today. The manager wants to run it every week without changing any dates. What should the administrator do?",
+    "questionTextDe": "Eine Vertriebsleiterin braucht einen Bericht über Opportunities, die in den neunzig Tagen ab heute abgeschlossen werden sollen. Sie möchte ihn jede Woche ausführen, ohne Datumswerte zu ändern. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Filter Close Date between today's date and a fixed date three months later.",
+        "correct": false,
+        "explanation": "Feste Datumswerte verschieben sich nicht. Die Leiterin müsste sie jede Woche anpassen."
+      },
+      {
+        "id": "b",
+        "text": "Set the standard date filter on Close Date to Current and Next FQ.",
+        "correct": false,
+        "explanation": "Dieser Wert folgt den Geschäftsquartalen, nicht den neunzig Tagen ab heute."
+      },
+      {
+        "id": "c",
+        "text": "Set the standard date filter on Close Date to the value NEXT 90 DAYS.",
+        "correct": true,
+        "explanation": "Der relative Wert zählt jeweils ab dem Ausführungstag, einschließlich heute."
+      },
+      {
+        "id": "d",
+        "text": "Schedule the report to run every Monday and email it to the manager.",
+        "correct": false,
+        "explanation": "Ein Zeitplan verschickt den Bericht, ändert aber nicht, welche Daten er auswählt."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'starting today' verlangt einen Zeitraum, der mit dem Ausführungstag beginnt.",
+      "'without changing any dates' schließt feste Datumswerte aus."
+    ],
+    "germanExplanation": "Relative Datumswerte wie NEXT n DAYS rechnen bei jeder Ausführung neu. Im Standard Date Filter beginnt der Zeitraum am Ausführungstag, sodass heute eingeschlossen ist. In Standard Filtern kann n 7, 30, 60, 90 oder 120 sein.",
+    "source": "Eigene Formulierung; Salesforce Help: Relative Date Filter Reference",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.filter_dates_relative.htm",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "report-filters"
+  },
+  {
+    "id": "q-adm-258",
+    "certification": "administrator",
+    "examDomainId": "adm-data-analytics",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Two sales teams have edit access to the folder of a shared report with a UK and a US revenue column, and field-level security hides each column from the other team. After a UK rep saved the report, the US column was gone for everyone. Both teams must keep using this one report. What should the administrator do?",
+    "questionTextDe": "Zwei Vertriebsteams dürfen den Ordner eines gemeinsamen Berichts mit einer UK- und einer US-Umsatzspalte bearbeiten, und Field-Level Security blendet jeweils die Spalte des anderen Teams aus. Nachdem ein UK-Mitarbeiter den Bericht gespeichert hatte, fehlte die US-Spalte bei allen. Beide Teams müssen weiter diesen einen Bericht nutzen. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allow edit access on the folder only to people who can see both fields.",
+        "correct": true,
+        "explanation": "Beim Speichern entfernt Salesforce Felder, die der Speichernde nicht sehen darf. Wer nur liest, ändert die Definition nicht."
+      },
+      {
+        "id": "b",
+        "text": "Lock the report filters so that users cannot change them while viewing it.",
+        "correct": false,
+        "explanation": "Gesperrte Filter ändern nichts daran, was beim Speichern aus dem Bericht entfernt wird."
+      },
+      {
+        "id": "c",
+        "text": "Select both columns as checked by default in the report type layout.",
+        "correct": false,
+        "explanation": "Die Voreinstellung im Report Type hebt die Field-Level Security beim Speichern nicht auf."
+      },
+      {
+        "id": "d",
+        "text": "Add both revenue fields to the page layout that the two teams use.",
+        "correct": false,
+        "explanation": "Ein Page Layout steuert die Datensatzseite, nicht die Spalten eines gespeicherten Berichts."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'was gone for everyone' zeigt: Die Definition des Berichts wurde verändert, nicht nur die Anzeige.",
+      "'must keep using this one report' schließt getrennte Berichte je Team aus."
+    ],
+    "germanExplanation": "Der Report Builder lädt nur Felder, auf die der angemeldete Benutzer Zugriff hat. Speichert ein Editor ohne Zugriff, werden diese Felder aus dem Bericht entfernt. Deshalb sollten nur Benutzer mit Zugriff auf alle Felder den gemeinsamen Bericht bearbeiten dürfen.",
+    "source": "Eigene Formulierung; Salesforce Help: Fields Hidden by Field-Level Security Are Removed When an Editor Saves the Report",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000989537",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "report-and-dashboard-folders"
   },
   {
     "id": "fnd-new-001",
