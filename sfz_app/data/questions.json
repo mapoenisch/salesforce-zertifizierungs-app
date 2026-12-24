@@ -6165,55 +6165,6 @@
     }
   },
   {
-    "id": "q-adm-102",
-    "certification": "administrator",
-    "examDomainId": "adm-automation",
-    "cefr": "B2",
-    "format": "scenario-question",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A record-triggered Flow on Opportunity needs to update a field on the same record that triggered it, and Universal Containers wants this update to happen as efficiently as possible, without a second, separate save operation to the database. What should the administrator configure?",
-    "questionTextDe": "Ein datensatzgesteuerter Flow auf Opportunity muss ein Feld auf demselben Datensatz aktualisieren, der ihn ausgelöst hat, und Universal Containers möchte, dass diese Aktualisierung so effizient wie möglich erfolgt – ohne einen zweiten, separaten Speichervorgang in der Datenbank. Was sollte der Administrator konfigurieren?",
-    "type": "single-choice",
-    "options": [
-      {
-        "id": "a",
-        "text": "A Before-Save (fast field update) record-triggered Flow.",
-        "correct": true,
-        "explanation": "Before-Save-Flows ändern Felder des auslösenden Datensatzes, bevor er überhaupt gespeichert wird, ohne einen zusätzlichen Speichervorgang."
-      },
-      {
-        "id": "b",
-        "text": "An After-Save record-triggered Flow that updates the same record again.",
-        "correct": false,
-        "explanation": "After-Save-Flows lösen einen zusätzlichen Speichervorgang aus, weil die Aktualisierung des auslösenden Datensatzes ein weiteres Speichern im Backend erfordert. Der Datensatz ist dabei gespeichert, aber noch nicht committed. Das ist weniger effizient für dieses Szenario."
-      },
-      {
-        "id": "c",
-        "text": "A Screen Flow launched manually.",
-        "correct": false,
-        "explanation": "Erfordert manuelles Starten durch einen Nutzer, keine automatische, effiziente Feldaktualisierung beim Speichern."
-      },
-      {
-        "id": "d",
-        "text": "An Approval Process.",
-        "correct": false,
-        "explanation": "Dient Freigabeworkflows, nicht der effizienten Feldaktualisierung desselben Datensatzes."
-      }
-    ],
-    "signalWordAnalysis": [
-      "'as efficiently as possible, without a second, separate save operation' verweist direkt auf einen Before-Save-Flow."
-    ],
-    "germanExplanation": "Before-Save-Flows aktualisieren Felder desselben Datensatzes, bevor er gespeichert wird, und vermeiden dadurch einen zusätzlichen, ressourcenintensiveren Speichervorgang.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "before-save-flow",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&language=en_US&type=5",
-      "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
-    }
-  },
-  {
     "id": "q-adm-121",
     "certification": "administrator",
     "examDomainId": "adm-automation",
@@ -15613,6 +15564,522 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "report-and-dashboard-folders"
+  },
+  {
+    "id": "q-adm-259",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Reps at Universal Containers often pause a long onboarding screen flow and finish it days later. The administrator fixes a screen label, saves the change as a new version and activates it. What happens when a rep resumes an interview that was paused before this change?",
+    "questionTextDe": "Mitarbeiter bei Universal Containers pausieren oft einen langen Onboarding-Screen-Flow und beenden ihn Tage später. Der Administrator korrigiert eine Bildschirmbeschriftung, speichert die Änderung als neue Version und aktiviert sie. Was passiert, wenn ein Mitarbeiter ein Interview fortsetzt, das vor dieser Änderung pausiert wurde?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "It continues on the version that was active when it was paused.",
+        "correct": true,
+        "explanation": "Ein fortgesetztes Interview verwendet die Version, die beim Pausieren aktiv war."
+      },
+      {
+        "id": "b",
+        "text": "It restarts from the first screen of the newly activated version.",
+        "correct": false,
+        "explanation": "Ein pausiertes Interview wird beim Fortsetzen nicht neu auf der neuen Version gestartet."
+      },
+      {
+        "id": "c",
+        "text": "It moves to the matching screen of the newly activated version.",
+        "correct": false,
+        "explanation": "Der Stand eines Interviews wird nicht auf eine andere Flow-Version übertragen."
+      },
+      {
+        "id": "d",
+        "text": "It is discarded as soon as the new version has been activated.",
+        "correct": false,
+        "explanation": "Beim Aktivieren wird die bisherige Version deaktiviert; ihre pausierten Interviews bleiben bestehen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'paused before this change' zeigt: Das Interview lief bereits, als die neue Version kam.",
+      "'saves the change as a new version and activates it' beschreibt den Versionswechsel."
+    ],
+    "germanExplanation": "Beim Aktivieren einer Flow-Version wird die zuvor aktive Version deaktiviert. Laufende Interviews bleiben auf der Version, mit der sie begonnen haben; ein pausiertes Interview nutzt beim Fortsetzen die beim Pausieren aktive Version. Die Korrektur erscheint damit in neu gestarteten Interviews. Eine Version mit pausierten Interviews lässt sich nicht löschen.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_distribute_activate.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=flow_interviews_resume.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sf.flow_considerations_design_pause.htm&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "flow-versions"
+  },
+  {
+    "id": "q-adm-260",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A record-triggered flow on Case behaves as expected when the administrator debugs it in Flow Builder. Reps still see different results when they save Cases, and other record-triggered flows also run on Case. How can the administrator see how the flow behaves in real use?",
+    "questionTextDe": "Ein Record-Triggered Flow auf Case verhält sich wie erwartet, wenn der Administrator ihn im Flow Builder debuggt. Die Mitarbeiter sehen beim Speichern von Cases trotzdem andere Ergebnisse, und auf Case laufen noch weitere Record-Triggered Flows. Wie kann der Administrator sehen, wie sich der Flow im echten Einsatz verhält?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Debug it again with rollback mode switched off in Flow Builder.",
+        "correct": false,
+        "explanation": "Record-Triggered Flows laufen im Debugger immer im Rollback-Modus; das lässt sich dort nicht abschalten."
+      },
+      {
+        "id": "b",
+        "text": "Save it as a new version and debug that new version in Flow Builder.",
+        "correct": false,
+        "explanation": "Auch eine neue Version wird im Debugger ohne die anderen Automatisierungen getestet."
+      },
+      {
+        "id": "c",
+        "text": "Debug it again while running the flow as one of the affected reps.",
+        "correct": false,
+        "explanation": "Ein anderer Running User ändert nichts daran, dass der Debugger nur diesen Flow testet."
+      },
+      {
+        "id": "d",
+        "text": "Save test Cases in a sandbox and review the resulting debug logs.",
+        "correct": true,
+        "explanation": "Außerhalb des Debuggers laufen alle Automatisierungen mit; die Debug Logs zeigen, was passiert."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'behaves as expected when the administrator debugs it' heißt: Der Test im Debugger ist bereits bestanden.",
+      "'other record-triggered flows also run on Case' zeigt, dass beim Speichern weitere Automatisierungen mitwirken."
+    ],
+    "germanExplanation": "Der Debugger testet nur, was im Flow selbst steckt. Andere Flows und Prozesse können dazu führen, dass ein Flow beim Debuggen wie geplant läuft, zur Laufzeit aber nicht. Um das reale Verhalten zu sehen, führt man den Flow außerhalb des Debuggers in einer Sandbox aus und wertet Debug Logs aus. Record-Triggered Flows laufen im Debugger immer im Rollback-Modus.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=flow_considerations_troubleshooting.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "flow-debug"
+  },
+  {
+    "id": "q-adm-261",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A screen flow on Account grants service credits, and only the Service Leads may run it, although many other users can already run flows. The Service Leads share one permission set and cannot run any flows yet. Which two actions should the administrator take? (Choose two.)",
+    "questionTextDe": "Ein Screen Flow auf Account vergibt Service-Gutschriften, und nur die Service Leads dürfen ihn ausführen, obwohl viele andere Benutzer bereits Flows ausführen können. Die Service Leads teilen sich ein Permission Set und können noch keine Flows ausführen. Welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Override the flow's default access and enable just that permission set.",
+        "correct": true,
+        "explanation": "Mit Override default behavior and restrict access to enabled profiles or permission sets brauchen Benutzer zusätzlich Zugriff auf genau diesen Flow. Aktiviert ist nur das Set der Service Leads."
+      },
+      {
+        "id": "b",
+        "text": "Show the flow component only to Service Leads on the Lightning page.",
+        "correct": false,
+        "explanation": "Eine Sichtbarkeitsregel blendet die Komponente auf dieser Seite aus. Sie beschränkt nicht, wer den Flow ausführen darf."
+      },
+      {
+        "id": "c",
+        "text": "Give that permission set View All access to the Account object.",
+        "correct": false,
+        "explanation": "View All regelt den Zugriff auf Account-Datensätze, nicht wer den Flow ausführen darf."
+      },
+      {
+        "id": "d",
+        "text": "Add the Run Flows permission to the Service Leads permission set.",
+        "correct": true,
+        "explanation": "Screen Flows auszuführen verlangt die Berechtigung Run Flows; das Permission Set gibt sie der Gruppe."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only the Service Leads may run it' verlangt eine Beschränkung auf diese Gruppe.",
+      "'many other users can already run flows' zeigt: Die allgemeine Berechtigung allein schützt diesen Flow nicht.",
+      "'cannot run any flows yet' zeigt, dass die Service Leads die Berechtigung erst erhalten müssen.",
+      "'(Choose two.)' verlangt je eine Aktion zum Erlauben und zum Beschränken."
+    ],
+    "germanExplanation": "Um Screen Flows auszuführen, brauchen Benutzer die Berechtigung Run Flows. Für einen einzelnen Flow lässt sich das Standardverhalten überschreiben: Dann braucht man zusätzlich Zugriff auf diesen Flow über ein aktiviertes Profil oder Permission Set, auch mit Run Flows. So bekommen die Service Leads das Ausführrecht, und die anderen Benutzer bleiben von diesem Flow ausgeschlossen.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_distribute_security.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "screen-flow"
+  },
+  {
+    "id": "q-adm-262",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A classic approval process locks expense records when they are submitted. The director who approves a request must be able to fix its cost center before deciding, but the submitter must not edit it. The director can edit the object but has no Modify All permission. What should the administrator configure?",
+    "questionTextDe": "Ein Classic Approval Process sperrt Spesendatensätze beim Einreichen. Die Person in der Direktion, die eine Anfrage genehmigt, muss vor der Entscheidung deren Kostenstelle korrigieren können, die einreichende Person darf sie aber nicht bearbeiten. Die genehmigende Person darf das Objekt bearbeiten, hat aber keine Modify-All-Berechtigung. Was sollte der Administrator konfigurieren?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a final approval action that unlocks the approved record.",
+        "correct": false,
+        "explanation": "Final Approval Actions laufen erst nach der Genehmigung; vorher kann die Kostenstelle nicht korrigiert werden."
+      },
+      {
+        "id": "b",
+        "text": "Set record editability to admins or the current approver.",
+        "correct": true,
+        "explanation": "Mit der Einstellung Administrators OR … dürfen der zugewiesene Genehmiger und Administratoren den gesperrten Datensatz bearbeiten."
+      },
+      {
+        "id": "c",
+        "text": "Share the submitted records with the director with write access.",
+        "correct": false,
+        "explanation": "Die Freigabe ändert nichts an der Genehmigungssperre; der Datensatz bleibt gesperrt."
+      },
+      {
+        "id": "d",
+        "text": "Let submitters recall their requests and correct the record first.",
+        "correct": false,
+        "explanation": "Beim Recall korrigiert die einreichende Person selbst; sie soll den Datensatz aber nicht bearbeiten."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'locks expense records when they are submitted' beschreibt die Genehmigungssperre.",
+      "'before deciding' verlangt, dass die Korrektur während der laufenden Genehmigung möglich ist.",
+      "'the submitter must not edit it' schließt ein Entsperren durch die einreichende Person aus."
+    ],
+    "germanExplanation": "Beim Einreichen wird der Datensatz gesperrt. Wer gesperrte Datensätze bearbeiten darf, legen die Record-Editability-Einstellungen des Classic Approval Process fest. Standard ist Administrators ONLY, also Benutzer mit Modify All für das Objekt oder Modify All Data. Administrators OR … erlaubt zusätzlich dem zugewiesenen Genehmiger das Bearbeiten; die einreichende Person ohne solche Rechte bleibt ausgesperrt.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.approvals_create_recordeditability.htm&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "approval-process"
+  },
+  {
+    "id": "q-adm-263",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Expense requests in a classic approval process go to the finance director, who will be away for a month. A deputy who can already view the records must be able to approve them meanwhile, and the step's assigned approver must stay the same. Which two actions should the administrator take? (Choose two.)",
+    "questionTextDe": "Spesenanfragen in einem Classic Approval Process gehen an die Finanzdirektion, die einen Monat lang abwesend ist. Eine Stellvertretung, die die Datensätze bereits sehen kann, muss sie in dieser Zeit genehmigen können, und der zugewiesene Genehmiger des Schritts muss derselbe bleiben. Welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enter the deputy as Delegated Approver in the director's settings.",
+        "correct": true,
+        "explanation": "Die Vertretung wird in den Approval-Einstellungen der abwesenden Person als Delegated Approver hinterlegt."
+      },
+      {
+        "id": "b",
+        "text": "Add the deputy as a second assigned approver on that same step.",
+        "correct": false,
+        "explanation": "Damit ändert sich, wer dem Schritt als Genehmiger zugewiesen ist; das soll nicht passieren."
+      },
+      {
+        "id": "c",
+        "text": "Allow the approver's delegate to approve requests on that step.",
+        "correct": true,
+        "explanation": "Am Genehmigungsschritt wird erlaubt, dass auch der Delegate des Genehmigers die Anfrage genehmigt."
+      },
+      {
+        "id": "d",
+        "text": "Make the deputy a delegated administrator for the finance users.",
+        "correct": false,
+        "explanation": "Delegated Administration erlaubt Verwaltungsaufgaben wie die Benutzerpflege, keine Genehmigungen."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'will be away for a month' beschreibt eine zeitlich begrenzte Vertretung.",
+      "'the step's assigned approver must stay the same' schließt einen zusätzlichen oder neuen Genehmiger aus.",
+      "'(Choose two.)' verlangt je eine Aktion beim Benutzer und am Genehmigungsschritt."
+    ],
+    "germanExplanation": "Für eine Vertretung braucht es zwei Schritte: Bei der genehmigenden Person wird die Stellvertretung als Delegated Approver eingetragen, und im Genehmigungsschritt wird zugelassen, dass dieser Delegate mitgenehmigt. Delegates können eine Anfrage genehmigen oder ablehnen, aber nicht weiterreichen.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.approvals_step_approver.htm&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "approval-process"
+  },
+  {
+    "id": "q-adm-264",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A classic approval process for discounts was created with the Jump Start Wizard and has not been changed since. Reps want to withdraw their own pending requests to correct mistakes without asking an administrator. What should the administrator do?",
+    "questionTextDe": "Ein Classic Approval Process für Rabatte wurde mit dem Jump Start Wizard erstellt und seitdem nicht geändert. Die Vertriebsmitarbeiter möchten ihre eigenen offenen Anfragen zurückziehen, um Fehler zu korrigieren, ohne einen Administrator zu bitten. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an action that unlocks the record when a request is rejected.",
+        "correct": false,
+        "explanation": "Die Aktion wirkt erst nach einer Ablehnung durch den Genehmiger; zurückziehen kann die einreichende Person damit nicht."
+      },
+      {
+        "id": "b",
+        "text": "Let the submitter choose who approves the first approval step.",
+        "correct": false,
+        "explanation": "Die Wahl des Genehmigers hat nichts mit dem Zurückziehen einer Anfrage zu tun."
+      },
+      {
+        "id": "c",
+        "text": "Select the option that lets submitters recall approval requests.",
+        "correct": true,
+        "explanation": "Die Option Allow submitters to recall approval requests ist bei diesem Wizard nicht ausgewählt; mit ihr können Einreichende selbst zurückrufen."
+      },
+      {
+        "id": "d",
+        "text": "Add an email alert that asks the approver to reject the request.",
+        "correct": false,
+        "explanation": "Eine Benachrichtigung überlässt die Entscheidung dem Genehmiger; die einreichende Person bleibt abhängig."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'created with the Jump Start Wizard and has not been changed since' heißt: Es gelten die Vorgabewerte.",
+      "'without asking an administrator' verlangt, dass die Einreichenden selbst handeln können."
+    ],
+    "germanExplanation": "Beim Jump Start Wizard ist Allow submitters to recall approval requests nicht ausgewählt, sodass nur Administratoren einen eingereichten Datensatz zurückrufen können. Die Vorgaben lassen sich nachträglich auf der Detailseite des Genehmigungsprozesses ändern. Danach können Einreichende ihre offenen Anfragen selbst zurückziehen.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=approvals_jump_start_defaults.htm&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "approval-process"
+  },
+  {
+    "id": "q-adm-265",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "Large contracts must be approved by both the legal lead and the finance lead. Both must receive the request at the same time, and a rejection by either one must reject it. What should the administrator set up in the approval process?",
+    "questionTextDe": "Große Verträge müssen sowohl von der Leitung Recht als auch von der Leitung Finanzen genehmigt werden. Beide müssen die Anfrage gleichzeitig erhalten, und eine Ablehnung durch eine der beiden Personen muss die Anfrage ablehnen. Was sollte der Administrator im Genehmigungsprozess einrichten?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add both leads to one step and accept the first response.",
+        "correct": false,
+        "explanation": "Beim Verfahren First Response entscheidet die erste Reaktion; die zweite Person muss nicht mehr zustimmen."
+      },
+      {
+        "id": "b",
+        "text": "Let the submitter pick which of the two leads gets the step.",
+        "correct": false,
+        "explanation": "Dann wird eine Person gewählt; die andere ist an der Entscheidung nicht beteiligt."
+      },
+      {
+        "id": "c",
+        "text": "Create two steps in sequence with one lead in each of them.",
+        "correct": false,
+        "explanation": "Die Schritte laufen nacheinander; die zweite Person erhält die Anfrage erst nach der ersten Genehmigung."
+      },
+      {
+        "id": "d",
+        "text": "Add both leads to one step and require unanimous approval.",
+        "correct": true,
+        "explanation": "Require unanimous approval verlangt die Zustimmung aller ausgewählten Genehmiger; eine Ablehnung lehnt die Anfrage ab."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'at the same time' verlangt einen gemeinsamen Schritt statt zweier aufeinanderfolgender Schritte.",
+      "'a rejection by either one must reject it' verlangt, dass beide zustimmen müssen."
+    ],
+    "germanExplanation": "Sind mehrere Genehmiger in einem Schritt ausgewählt, gibt es zwei Verfahren: Die erste Reaktion entscheidet, oder alle müssen einstimmig zustimmen. Bei Require unanimous approval gilt der Datensatz erst als genehmigt, wenn alle zustimmen; lehnt eine Person ab, ist die Anfrage abgelehnt. Beide Personen erhalten die Anfrage gleichzeitig.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.approvals_step_approver.htm&type=5",
+      "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "approval-process"
+  },
+  {
+    "id": "q-adm-266",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B1",
+    "format": "scenario-question",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "The sales operations team maintains an email alert in Setup with its template and recipients. A record-triggered flow on Lead should send exactly that alert, and its merge fields should use the Lead that started the flow. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Das Sales-Operations-Team pflegt im Setup eine Email Alert mit Vorlage und Empfängern. Ein Record-Triggered Flow auf Lead soll genau diese Email Alert versenden, und ihre Merge Fields sollen den Lead verwenden, der den Flow gestartet hat. Welche zwei Schritte sollte der Administrator unternehmen? (Zwei auswählen.)",
+    "type": "multiple-select",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a Send Email action and retype the alert's text and recipients.",
+        "correct": false,
+        "explanation": "Text und Empfänger müssten dann doppelt gepflegt werden; die vorhandene Email Alert bliebe ungenutzt."
+      },
+      {
+        "id": "b",
+        "text": "Add an Action element and select the configured email alert.",
+        "correct": true,
+        "explanation": "Im Action-Element sucht man die bereits eingerichtete Email Alert über ihren Namen und wählt sie aus."
+      },
+      {
+        "id": "c",
+        "text": "Reference the email alert in a new workflow rule on that object.",
+        "correct": false,
+        "explanation": "Die Email Alert soll aus dem Flow versendet werden; Workflow Rules werden nicht mehr unterstützt."
+      },
+      {
+        "id": "d",
+        "text": "Pass the triggering record's ID into the action's Record ID field.",
+        "correct": true,
+        "explanation": "Record ID gibt den Datensatz an, auf den sich die Merge Fields beziehen; hier die ID des auslösenden Lead."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'send exactly that alert' verlangt, die vorhandene Email Alert zu verwenden.",
+      "'the Lead that started the flow' bestimmt, welche Record ID übergeben wird.",
+      "'(Choose two.)' verlangt je einen Schritt zum Versenden und zum Datensatzbezug."
+    ],
+    "germanExplanation": "Eine bereits konfigurierte Email Alert lässt sich in Flow über ein Action-Element nutzen; Vorlage und Empfängerliste kommen aus der Alert. Das Feld Record ID bestimmt den Datensatz, auf den sich die Merge Fields beziehen; sein Objekt muss zum Objekt der Email Alert passen. Die E-Mail wird erst gesendet, wenn die Transaktion des Interviews abgeschlossen ist.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_ref_elements_emailalert.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.workflow_defaultuser.htm&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "flow-email-alert"
+  },
+  {
+    "id": "q-adm-267",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "hard",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A record-triggered flow runs when Opportunities are updated, and every Opportunity already has an Amount. A follow-up task should be created only when an update raises the Amount, not when it lowers it. What should the Decision element check?",
+    "questionTextDe": "Ein Record-Triggered Flow läuft, wenn Opportunities aktualisiert werden, und jede Opportunity hat bereits einen Amount. Eine Folgeaufgabe soll nur entstehen, wenn eine Änderung den Amount erhöht, nicht wenn sie ihn senkt. Was sollte das Decision-Element prüfen?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply the Is Changed operator to $Record Amount and expect True.",
+        "correct": false,
+        "explanation": "Is Changed ist bei jeder Änderung wahr, auch wenn der Amount sinkt."
+      },
+      {
+        "id": "b",
+        "text": "Compare $Record Amount as Greater Than the $Record__Prior Amount.",
+        "correct": true,
+        "explanation": "$Record__Prior enthält den Wert vor der Änderung; Greater Than trifft nur bei einer Erhöhung zu."
+      },
+      {
+        "id": "c",
+        "text": "Set an entry condition that $Record Amount is greater than zero.",
+        "correct": false,
+        "explanation": "Die Bedingung prüft nur, ob der Amount positiv ist, nicht ob er gestiegen ist."
+      },
+      {
+        "id": "d",
+        "text": "Use the Is Null operator to test the $Record__Prior Amount value.",
+        "correct": false,
+        "explanation": "Is Null prüft, ob ein Wert fehlt; jede Opportunity hat hier bereits einen Amount."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'raises the Amount' verlangt einen Vergleich der Richtung.",
+      "'not when it lowers it' schließt eine reine Änderungsprüfung aus."
+    ],
+    "germanExplanation": "In Record-Triggered Flows, die bei Updates laufen, enthält $Record__Prior die Werte, die der Datensatz unmittelbar vor dem Start des Flows hatte. Ein Decision-Element kann $Record mit diesem Wert vergleichen. Is Changed erkennt, dass sich ein Wert geändert hat, aber nicht in welche Richtung.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=flow_ref_resources_global_variables.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_ref_operators_condition.htm&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "record-triggered-flow"
+  },
+  {
+    "id": "q-adm-268",
+    "certification": "administrator",
+    "examDomainId": "adm-automation",
+    "cefr": "B2",
+    "format": "scenario-question",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "questionText": "A record-triggered flow on Opportunity uses a scheduled path to create a follow-up task two weeks after a change. Reps sometimes leave the company before that path runs. Those actions should then be tied to one dedicated, active operations user. What should the administrator do?",
+    "questionTextDe": "Ein Record-Triggered Flow auf Opportunity nutzt einen Scheduled Path, um zwei Wochen nach einer Änderung eine Folgeaufgabe zu erstellen. Vertriebsmitarbeiter verlassen manchmal die Firma, bevor dieser Pfad läuft. Diese Aktionen sollen dann an einen festen, aktiven Operations-Benutzer gebunden sein. Was sollte der Administrator tun?",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set that user as the Default Case Owner on the Support Settings page.",
+        "correct": false,
+        "explanation": "Der Default Case Owner betrifft die Zuweisung von Cases, nicht die Aktionen dieses Scheduled Path."
+      },
+      {
+        "id": "b",
+        "text": "Set that user's email as the Automated Process User Email Address.",
+        "correct": false,
+        "explanation": "Diese Adresse dient als Absender von E-Mails aus Automatisierungen, nicht als Benutzer der Aktionen."
+      },
+      {
+        "id": "c",
+        "text": "Set that user as Default Workflow User in Process Automation Settings.",
+        "correct": true,
+        "explanation": "Ist der auslösende Benutzer nicht mehr aktiv, werden die Aktionen dem Default Workflow User zugeordnet."
+      },
+      {
+        "id": "d",
+        "text": "Name that user as the Default Lead Owner on the Lead Settings Setup page.",
+        "correct": false,
+        "explanation": "Der Default Lead Owner betrifft die Lead-Zuweisung, nicht die Aktionen dieses Scheduled Path."
+      }
+    ],
+    "signalWordAnalysis": [
+      "'uses a scheduled path' heißt: Die Aktion läuft zeitversetzt.",
+      "'before that path runs' beschreibt, dass der auslösende Benutzer dann nicht mehr da ist.",
+      "'one dedicated, active operations user' verlangt einen festen Ersatzbenutzer."
+    ],
+    "germanExplanation": "Der Default Workflow User wird für Scheduled Paths in Record-Triggered Flows benötigt. Ist der auslösende Benutzer nicht mehr aktiv, wird der dort hinterlegte Benutzer mit den Aktionen verknüpft, die die Automatisierung ausführt. Ausgewählt wird er in den Process Automation Settings.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.automation_about_settings.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "default-workflow-user"
   },
   {
     "id": "fnd-new-001",

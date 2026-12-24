@@ -2891,64 +2891,6 @@
     "topicKey": "case-team"
   },
   {
-    "id": "read-adm-039",
-    "certification": "administrator",
-    "examDomainId": "adm-service-support",
-    "cefr": "B2",
-    "format": "scenario-reading",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers offers two very different support experiences: a lightweight self-service flow for simple product questions with only two statuses, and a detailed multi-stage process for complex technical issues with additional statuses like 'Waiting on Engineering'. Both are still logged as Case records.",
-    "questions": [
-      {
-        "id": "read-adm-039-q1",
-        "type": "single-choice",
-        "text": "What should the administrator configure to offer these two distinct sets of case statuses?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Two different Support Processes, each linked to its own Record Type.",
-            "correct": true,
-            "explanation": "Support Processes legen fest, welche Case-Status für einen bestimmten Record Type verfügbar sind, wie hier verlangt."
-          },
-          {
-            "id": "b",
-            "text": "A single Support Process shared by both case types.",
-            "correct": false,
-            "explanation": "Würde beiden Case-Typen dieselben Status zwingen, statt unterschiedliche Abläufe zu ermöglichen."
-          },
-          {
-            "id": "c",
-            "text": "A Validation Rule restricting which statuses can be selected.",
-            "correct": false,
-            "explanation": "Kann Werte einschränken, definiert aber nicht grundsätzlich unterschiedliche Statuslisten je Record Type."
-          },
-          {
-            "id": "d",
-            "text": "Two separate Queues for the two case types.",
-            "correct": false,
-            "explanation": "Queues betreffen Zuweisung, nicht die verfügbaren Status-Werte eines Case."
-          }
-        ],
-        "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zwei unterschiedlichen Status-Sets für Cases anzubieten?"
-      }
-    ],
-    "signalWordAnalysis": [
-      "'two very different support experiences', 'with only two statuses' und 'additional statuses' verweisen auf unterschiedliche Support Processes je Record Type.",
-      "'Both are still logged as Case records' bestätigt, dass es sich um dasselbe Objekt mit unterschiedlichen Prozessen handelt."
-    ],
-    "germanExplanation": "Support Processes gekoppelt an Record Types ermöglichen unterschiedliche Status-Sets für verschiedene Case-Typen desselben Objekts.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers bietet zwei sehr unterschiedliche Support-Erfahrungen: einen leichten Self-Service-Ablauf für einfache Produktfragen mit nur zwei Statuswerten und einen detaillierten mehrstufigen Prozess für komplexe technische Probleme mit zusätzlichen Statuswerten wie 'Waiting on Engineering'. Beide werden weiterhin als Case-Datensätze erfasst.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
-      "checkedAt": "2026-12-23"
-    },
-    "topicKey": "support-process"
-  },
-  {
     "id": "read-adm-040",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -3066,64 +3008,6 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
     }
-  },
-  {
-    "id": "read-adm-042",
-    "certification": "administrator",
-    "examDomainId": "adm-productivity-collab",
-    "cefr": "B1",
-    "format": "scenario-reading",
-    "difficulty": "easy",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A cross-functional project team at Universal Containers wants a dedicated space, visible only to its eight members, to post updates, share files, and ask each other questions about an upcoming product launch, separate from any single record.",
-    "questions": [
-      {
-        "id": "read-adm-042-q1",
-        "type": "single-choice",
-        "text": "What should the administrator create for this team?",
-        "options": [
-          {
-            "id": "b",
-            "text": "A Public Group used for sharing rules.",
-            "correct": false,
-            "explanation": "Public Groups dienen der Datensatzsichtbarkeit, nicht der aktiven Zusammenarbeit mit Beiträgen und Dateien."
-          },
-          {
-            "id": "c",
-            "text": "A Queue for the project team.",
-            "correct": false,
-            "explanation": "Queues sind Sammelbereiche für Datensatz-Zuweisung, kein Diskussionsraum."
-          },
-          {
-            "id": "d",
-            "text": "A Case Team.",
-            "correct": false,
-            "explanation": "Case Teams sind an einen einzelnen Case gebunden, nicht an ein allgemeines Projektthema."
-          },
-          {
-            "id": "a",
-            "text": "A Chatter Group with restricted membership.",
-            "correct": true,
-            "explanation": "Chatter Groups ermöglichen genau diese Art gemeinsamer, abgeschotteter Zusammenarbeit außerhalb eines einzelnen Datensatzes."
-          }
-        ],
-        "difficulty": "easy",
-        "questionTextDe": "Was sollte der Administrator für dieses Team erstellen?"
-      }
-    ],
-    "signalWordAnalysis": [
-      "'post updates, share files, and ask each other questions' beschreibt typische Chatter-Group-Funktionen.",
-      "'separate from any single record' schließt reine Case- oder Datensatz-gebundene Lösungen aus."
-    ],
-    "germanExplanation": "Chatter Groups bieten einen abgeschotteten, themenbezogenen Raum für Zusammenarbeit unabhängig von einem einzelnen Datensatz.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Ein funktionsübergreifendes Projektteam bei Universal Containers möchte einen eigenen Raum, sichtbar nur für seine acht Mitglieder, um Updates zu posten, Dateien zu teilen und sich gegenseitig Fragen zu einem bevorstehenden Produktlaunch zu stellen – unabhängig von einem einzelnen Datensatz.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
-    },
-    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "read-adm-043",
@@ -6491,6 +6375,130 @@
       "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-subagent-routing"
+  },
+  {
+    "id": "read-adm-062",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Sales reps at Universal Containers often meet several people from one account at the same time. Today, each Event can be linked to only one Contact, so reps log a copy of the meeting for every attendee. They want to log one Event, link all attending Contacts to it and see them on the Event record page.",
+    "questions": [
+      {
+        "id": "read-adm-062-q1",
+        "type": "multiple-select",
+        "text": "Which two actions should the administrator take? (Choose two.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Allow users to relate multiple contacts to events and tasks.",
+            "correct": true,
+            "explanation": "Diese Einstellung in den Activity Settings schaltet Shared Activities ein; danach lassen sich mehrere Contacts an ein Event hängen."
+          },
+          {
+            "id": "b",
+            "text": "Set the org-wide default for Activities to Controlled by Parent.",
+            "correct": false,
+            "explanation": "Das Sharing regelt, wer Activities sieht, nicht wie viele Contacts verknüpft werden."
+          },
+          {
+            "id": "c",
+            "text": "Create a Chatter group for the attendees and post the notes there.",
+            "correct": false,
+            "explanation": "Eine Gruppe mit Beiträgen verknüpft das Event nicht mit den Contacts."
+          },
+          {
+            "id": "d",
+            "text": "Add the Name related list to the event page layouts.",
+            "correct": true,
+            "explanation": "Damit die verknüpften Contacts auf der Datensatzseite erscheinen, muss die Related List Name auf dem Layout liegen."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only one Contact' beschreibt die heutige Grenze.",
+      "'link all attending Contacts' verlangt, mehrere Contacts an ein Event zu hängen.",
+      "'see them on the Event record page' verlangt, dass die verknüpften Contacts auf der Seite angezeigt werden."
+    ],
+    "germanExplanation": "Shared Activities wird in den Activity Settings mit Allow users to relate multiple contacts to events and tasks eingeschaltet; danach sind bis zu 50 Contacts und höchstens ein Lead je Event oder Task möglich. Damit die Contacts auf der Datensatzseite erscheinen, gehört die Related List Name auf die Page Layouts von Events und Tasks. Die Einstellung lässt sich nicht wieder abschalten, und die Einrichtung kann bis zu 48 Stunden dauern.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers treffen sich oft gleichzeitig mit mehreren Personen eines Accounts. Heute lässt sich jedes Event nur mit einem Contact verknüpfen, deshalb erfassen sie für jede teilnehmende Person eine Kopie des Termins. Sie möchten ein Event erfassen, alle teilnehmenden Contacts damit verknüpfen und diese auf der Event-Datensatzseite sehen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sales.activities_enable_shared_activities.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sf.activities_shared_considerations.htm&type=5"
+      ],
+      "edition": "Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "shared-activities"
+  },
+  {
+    "id": "read-adm-063",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Support agents at Universal Containers add public comments to Cases and have all the permissions they need. The contacts on these Cases have valid email addresses, but they receive no email when a public comment is added or changed. A suitable email template is already available for use.",
+    "questions": [
+      {
+        "id": "read-adm-063-q1",
+        "type": "single-choice",
+        "text": "What should the administrator configure so that these contacts are informed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Select Notify Case Owner of New Case Comments in Support Settings.",
+            "correct": false,
+            "explanation": "Diese Einstellung informiert die für den Case zuständige Person, nicht den Contact."
+          },
+          {
+            "id": "b",
+            "text": "Set up a case auto-response rule that emails the contact on the Case.",
+            "correct": false,
+            "explanation": "Auto-Response Rules antworten auf neu angelegte Cases, nicht auf spätere Kommentare."
+          },
+          {
+            "id": "c",
+            "text": "Enable Case Comment Notification to Contacts and pick the template.",
+            "correct": true,
+            "explanation": "Mit dieser Support-Einstellung werden Contacts bei hinzugefügten oder geänderten Kommentaren benachrichtigt, mit der gewählten Vorlage."
+          },
+          {
+            "id": "d",
+            "text": "Choose a Case Close Template that includes the latest comments.",
+            "correct": false,
+            "explanation": "Die Vorlage wird beim Schließen eines Case verwendet, nicht bei neuen Kommentaren."
+          }
+        ],
+        "difficulty": "easy",
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit diese Contacts informiert werden?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'add public comments' nennt den Auslöser der gewünschten Benachrichtigung.",
+      "'The contacts on these Cases' bestimmt den Empfänger.",
+      "'receive no email when a public comment is added or changed' beschreibt, was fehlt."
+    ],
+    "germanExplanation": "In den Support Settings gibt es Enable Case Comment Notification to Contacts. Ist sie aktiv, werden Contacts informiert, wenn ein Case-Kommentar hinzugefügt oder geändert wird; dazu wählt man eine Vorlage, die zur Verwendung verfügbar ist. Notify Case Owner of New Case Comments benachrichtigt dagegen die zuständige Person.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Supportmitarbeiter bei Universal Containers fügen Cases öffentliche Kommentare hinzu und haben alle nötigen Berechtigungen. Die Contacts dieser Cases haben gültige E-Mail-Adressen, erhalten aber keine E-Mail, wenn ein öffentlicher Kommentar hinzugefügt oder geändert wird. Eine passende E-Mail-Vorlage ist bereits zur Verwendung verfügbar.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=customize_supportrules.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=service.case_comments_edit.htm&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "case-comment-notification"
   },
   {
     "id": "read-fnd-exp-f1",
