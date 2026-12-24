@@ -14338,7 +14338,7 @@
         "id": "c",
         "text": "Require reCAPTCHA verification and publish the newly generated form HTML.",
         "correct": true,
-        "explanation": "Mit Require reCAPTCHA Verification entstehen ohne bestandene Prüfung keine Cases. Das HTML muss neu erzeugt und auf der Website ersetzt werden."
+        "explanation": "Mit Require reCAPTCHA Verification entstehen ohne bestandene Prüfung keine Cases, außer bei einem Ausfall von reCAPTCHA mit aktivem Server Fallback. Das HTML muss neu erzeugt und auf der Website ersetzt werden."
       },
       {
         "id": "d",
@@ -14352,10 +14352,13 @@
       "'without signing in' schließt eine Anmeldung für echte Kunden aus.",
       "'should no longer turn into Cases' verlangt, dass die Einträge gar nicht erst angelegt werden."
     ],
-    "germanExplanation": "Für Spam im Web-to-Case-Formular empfiehlt Salesforce reCAPTCHA v2. Man registriert die Domain bei Google, aktiviert Require reCAPTCHA Verification und generiert das HTML neu. Bei aktivierter Einstellung werden Einsendungen ohne Verifizierung abgelehnt, und es wird kein Case angelegt.",
+    "germanExplanation": "Für Spam im Web-to-Case-Formular empfiehlt Salesforce reCAPTCHA v2. Man registriert die Domain bei Google, aktiviert Require reCAPTCHA Verification und generiert das HTML neu. Einsendungen ohne Verifizierung werden dann abgelehnt, und es wird kein Case angelegt. Ausnahme: Ist beim Erzeugen des HTML Enable Server Fallback aktiv und fällt der reCAPTCHA-Server von Google aus, lässt Salesforce während des Ausfalls alle Einsendungen durch.",
     "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.customizesupport_web_to_case_enable_recaptcha.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.web_to_case_html.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-25"
     },
@@ -14504,7 +14507,7 @@
         "id": "d",
         "text": "Create a custom Email Action that predefines its From field value.",
         "correct": true,
-        "explanation": "Man legt eine eigene Email Action an und setzt für das From-Feld der Send-Email-Aktion einen Predefined Field Value; dafür ist auch eine organisationsweite E-Mail-Adresse zulässig. Die Aktion muss den Mitarbeitern auf der Case-Seite zur Verfügung stehen."
+        "explanation": "Man legt eine eigene Email Action an und setzt für das From-Feld der Send-Email-Aktion einen Predefined Field Value; dafür ist auch eine organisationsweite E-Mail-Adresse zulässig. Verwendet wird die Aktion auf der Case-Seite, weil sie auf dem Case-Layout liegt."
       }
     ],
     "signalWordAnalysis": [
@@ -14512,12 +14515,13 @@
       "'already show that address as sender' verlangt einen Vorgabewert.",
       "'without agents choosing it or changing their personal settings' schließt Einstellungen der Mitarbeiter aus, 'with no code' schließt Apex aus."
     ],
-    "germanExplanation": "Über eine eigene Email Action lässt sich das From-Feld vorbelegen, auch mit einer organisationsweiten E-Mail-Adresse. Die Hilfe nennt Vorbelegungen für die Inline-Email-Aktion am Datensatz. Für Reply und Forward beschreiben die Hilfeseiten die Vorbelegung nicht einheitlich; die Frage betrifft deshalb neu begonnene Nachrichten.",
+    "germanExplanation": "Über eine eigene Email Action lässt sich das From-Feld vorbelegen, auch mit einer organisationsweiten E-Mail-Adresse. Die hier verwendete Email Action liegt auf dem Case-Layout, damit die Mitarbeiter sie auf der Case-Seite nutzen. Die Hilfe nennt Vorbelegungen für die Inline-Email-Aktion am Datensatz. Für Reply und Forward beschreiben die Hilfeseiten die Vorbelegung nicht einheitlich; die Frage betrifft deshalb neu begonnene Nachrichten.",
     "source": "Eigene Formulierung auf Grundlage offizieller Salesforce-Dokumentation",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.send_email_action_considerations.htm&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=000386781&language=en_US&type=1"
+        "https://help.salesforce.com/s/articleView?id=000386781&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=000380144&language=en_US&type=1"
       ],
       "edition": "Lightning Experience and the Salesforce mobile app, Essentials, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-25"
@@ -15738,8 +15742,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A classic approval process locks expense records when they are submitted. The director who approves a request must be able to fix its cost center before deciding, but the submitter must not edit it. The director can edit the object but has no Modify All permission. What should the administrator configure?",
-    "questionTextDe": "Ein Classic Approval Process sperrt Spesendatensätze beim Einreichen. Die Person in der Direktion, die eine Anfrage genehmigt, muss vor der Entscheidung deren Kostenstelle korrigieren können, die einreichende Person darf sie aber nicht bearbeiten. Die genehmigende Person darf das Objekt bearbeiten, hat aber keine Modify-All-Berechtigung. Was sollte der Administrator konfigurieren?",
+    "questionText": "A classic approval process locks expense records when they are submitted. The director who approves a request can edit the object and its cost center field but has no Modify All permission. The director must be able to fix that field before deciding, but the submitter, who has no administrator rights for the object or the approval process, must not edit it. What should the administrator configure?",
+    "questionTextDe": "Ein Classic Approval Process sperrt Spesendatensätze beim Einreichen. Die Person in der Direktion, die eine Anfrage genehmigt, darf das Objekt und dessen Feld für die Kostenstelle bearbeiten, hat aber keine Modify-All-Berechtigung. Sie muss dieses Feld vor der Entscheidung korrigieren können, die einreichende Person, die keine Administratorrechte für das Objekt oder den Genehmigungsprozess hat, darf es aber nicht bearbeiten. Was sollte der Administrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
@@ -15770,7 +15774,7 @@
     "signalWordAnalysis": [
       "'locks expense records when they are submitted' beschreibt die Genehmigungssperre.",
       "'before deciding' verlangt, dass die Korrektur während der laufenden Genehmigung möglich ist.",
-      "'the submitter must not edit it' schließt ein Entsperren durch die einreichende Person aus."
+      "'no administrator rights for the object or the approval process' und 'must not edit it' schließen ein Bearbeiten durch die einreichende Person aus."
     ],
     "germanExplanation": "Beim Einreichen wird der Datensatz gesperrt. Wer gesperrte Datensätze bearbeiten darf, legen die Record-Editability-Einstellungen des Classic Approval Process fest. Standard ist Administrators ONLY, also Benutzer mit Modify All für das Objekt oder Modify All Data. Administrators OR … erlaubt zusätzlich dem zugewiesenen Genehmiger das Bearbeiten; die einreichende Person ohne solche Rechte bleibt ausgesperrt.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
@@ -15789,8 +15793,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Expense requests in a classic approval process go to the finance director, who will be away for a month. A deputy who can already view the records must be able to approve them meanwhile, and the step's assigned approver must stay the same. Which two actions should the administrator take? (Choose two.)",
-    "questionTextDe": "Spesenanfragen in einem Classic Approval Process gehen an die Finanzdirektion, die einen Monat lang abwesend ist. Eine Stellvertretung, die die Datensätze bereits sehen kann, muss sie in dieser Zeit genehmigen können, und der zugewiesene Genehmiger des Schritts muss derselbe bleiben. Welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)",
+    "questionText": "A classic approval process for expense requests is still being set up and has never been activated. Its step assigns requests to the finance director, who will be away during the first month after go-live. A deputy who can already view the records must be able to approve those requests then, and the step's assigned approver must stay the same. Which two actions should the administrator take? (Choose two.)",
+    "questionTextDe": "Ein Classic Approval Process für Spesenanfragen wird gerade eingerichtet und war noch nie aktiviert. Sein Schritt weist die Anfragen der Finanzdirektion zu, die im ersten Monat nach dem Start abwesend ist. Eine Stellvertretung, die die Datensätze bereits sehen kann, muss diese Anfragen dann genehmigen können, und der zugewiesene Genehmiger des Schritts muss derselbe bleiben. Welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)",
     "type": "multiple-select",
     "options": [
       {
@@ -15819,14 +15823,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "'will be away for a month' beschreibt eine zeitlich begrenzte Vertretung.",
+      "'has never been activated' heißt: Der Schritt lässt sich noch bearbeiten.",
+      "'away during the first month' beschreibt eine zeitlich begrenzte Vertretung.",
       "'the step's assigned approver must stay the same' schließt einen zusätzlichen oder neuen Genehmiger aus.",
       "'(Choose two.)' verlangt je eine Aktion beim Benutzer und am Genehmigungsschritt."
     ],
-    "germanExplanation": "Für eine Vertretung braucht es zwei Schritte: Bei der genehmigenden Person wird die Stellvertretung als Delegated Approver eingetragen, und im Genehmigungsschritt wird zugelassen, dass dieser Delegate mitgenehmigt. Delegates können eine Anfrage genehmigen oder ablehnen, aber nicht weiterreichen.",
+    "germanExplanation": "Für eine Vertretung braucht es zwei Schritte: Bei der genehmigenden Person wird die Stellvertretung als Delegated Approver eingetragen, und im Genehmigungsschritt wird zugelassen, dass dieser Delegate mitgenehmigt. Delegates können eine Anfrage genehmigen oder ablehnen, aber nicht weiterreichen. Der Schritt lässt sich hier noch ändern, weil der Prozess noch nie aktiviert war. Nach der Aktivierung lassen sich Schritte nicht mehr hinzufügen, ändern, umsortieren oder löschen; dann müsste man den Prozess deaktivieren und klonen.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.approvals_step_approver.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000386954&language=en_US&type=1"
+      ],
       "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-25"
     },
@@ -15940,8 +15948,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "The sales operations team maintains an email alert in Setup with its template and recipients. A record-triggered flow on Lead should send exactly that alert, and its merge fields should use the Lead that started the flow. Which two steps should the administrator take? (Choose two.)",
-    "questionTextDe": "Das Sales-Operations-Team pflegt im Setup eine Email Alert mit Vorlage und Empfängern. Ein Record-Triggered Flow auf Lead soll genau diese Email Alert versenden, und ihre Merge Fields sollen den Lead verwenden, der den Flow gestartet hat. Welche zwei Schritte sollte der Administrator unternehmen? (Zwei auswählen.)",
+    "questionText": "The sales operations team maintains an email alert on the Lead object in Setup with its template and recipients. An after-save record-triggered flow on Lead, optimized for Actions and Related Records, should send exactly that alert, and its merge fields should use the Lead that started the flow. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Das Sales-Operations-Team pflegt im Setup eine Email Alert für das Object Lead mit Vorlage und Empfängern. Ein After-Save-Flow (Record-Triggered) auf Lead, optimiert für Actions and Related Records, soll genau diese Email Alert versenden, und ihre Merge Fields sollen den Lead verwenden, der den Flow gestartet hat. Welche zwei Schritte sollte der Administrator unternehmen? (Zwei auswählen.)",
     "type": "multiple-select",
     "options": [
       {
@@ -15970,16 +15978,19 @@
       }
     ],
     "signalWordAnalysis": [
+      "'after-save record-triggered flow' heißt: Der Flow läuft nach dem Speichern und kann Aktionen ausführen.",
       "'send exactly that alert' verlangt, die vorhandene Email Alert zu verwenden.",
       "'the Lead that started the flow' bestimmt, welche Record ID übergeben wird.",
       "'(Choose two.)' verlangt je einen Schritt zum Versenden und zum Datensatzbezug."
     ],
-    "germanExplanation": "Eine bereits konfigurierte Email Alert lässt sich in Flow über ein Action-Element nutzen; Vorlage und Empfängerliste kommen aus der Alert. Das Feld Record ID bestimmt den Datensatz, auf den sich die Merge Fields beziehen; sein Objekt muss zum Objekt der Email Alert passen. Die E-Mail wird erst gesendet, wenn die Transaktion des Interviews abgeschlossen ist.",
+    "germanExplanation": "Eine bereits konfigurierte Email Alert lässt sich in Flow über ein Action-Element nutzen; Vorlage und Empfängerliste kommen aus der Alert. Das Feld Record ID bestimmt den Datensatz, auf den sich die Merge Fields beziehen; sein Objekt muss zum Objekt der Email Alert passen, hier Lead. Aktionen gehören in einen After-Save-Flow: Die Before-Save-Variante führt das Action-Element nicht unter den unterstützten Elementen. Die E-Mail wird erst gesendet, wenn die Transaktion des Interviews abgeschlossen ist.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.flow_ref_elements_emailalert.htm&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.workflow_defaultuser.htm&type=5"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.workflow_defaultuser.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.flow_concepts_trigger_record.htm&language=en_US&type=5",
+        "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow"
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-25"
@@ -16047,8 +16058,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A record-triggered flow on Opportunity uses a scheduled path to create a follow-up task two weeks after a change. Reps sometimes leave the company before that path runs. Those actions should then be tied to one dedicated, active operations user. What should the administrator do?",
-    "questionTextDe": "Ein Record-Triggered Flow auf Opportunity nutzt einen Scheduled Path, um zwei Wochen nach einer Änderung eine Folgeaufgabe zu erstellen. Vertriebsmitarbeiter verlassen manchmal die Firma, bevor dieser Pfad läuft. Diese Aktionen sollen dann an einen festen, aktiven Operations-Benutzer gebunden sein. Was sollte der Administrator tun?",
+    "questionText": "A record-triggered flow on Opportunity uses a scheduled path to create a follow-up task two weeks after a change. Sometimes a rep leaves the company, and their Salesforce user is deactivated before that path runs. Those actions should then be tied to one dedicated, active operations user. What should the administrator do?",
+    "questionTextDe": "Ein Record-Triggered Flow auf Opportunity nutzt einen Scheduled Path, um zwei Wochen nach einer Änderung eine Folgeaufgabe zu erstellen. Manchmal verlässt eine Person aus dem Vertrieb die Firma, und ihr Salesforce-Benutzer wird deaktiviert, bevor dieser Pfad läuft. Diese Aktionen sollen dann an einen festen, aktiven Operations-Benutzer gebunden sein. Was sollte der Administrator tun?",
     "type": "single-choice",
     "options": [
       {
@@ -16078,7 +16089,7 @@
     ],
     "signalWordAnalysis": [
       "'uses a scheduled path' heißt: Die Aktion läuft zeitversetzt.",
-      "'before that path runs' beschreibt, dass der auslösende Benutzer dann nicht mehr da ist.",
+      "'deactivated before that path runs' beschreibt, dass der auslösende Benutzer dann nicht mehr aktiv ist.",
       "'one dedicated, active operations user' verlangt einen festen Ersatzbenutzer."
     ],
     "germanExplanation": "Der Default Workflow User wird für Scheduled Paths in Record-Triggered Flows benötigt. Ist der auslösende Benutzer nicht mehr aktiv, wird der dort hinterlegte Benutzer mit den Aktionen verknüpft, die die Automatisierung ausführt. Ausgewählt wird er in den Process Automation Settings.",

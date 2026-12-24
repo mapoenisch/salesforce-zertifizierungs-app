@@ -1327,19 +1327,23 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Default Workflow User",
-    "definition": "The fallback account for delayed flow or workflow actions and all schedule-triggered flows.",
+    "definition": "The stand-in account for delayed actions and for schedule-triggered flows on API version 53.0 or later.",
     "distractorDefinitions": [
       "The fixed dashboard account whose own sharing permissions decide which metrics static viewers see.",
       "A mandatory profile template bundling baseline object, field, app, and administrative permissions for users.",
       "A multi-step governance workflow routing submitted records to designated approvers before changes finish."
     ],
-    "germanExplanation": "Der in den Process Automation Settings hinterlegte Standardbenutzer (Default Workflow User). Er springt ein, wenn die ursprünglich auslösende Person bei Scheduled Paths oder zeitgesteuerten Workflow-Aktionen inaktiv ist, und führt Schedule-Triggered Flows immer aus.",
-    "source": "Salesforce Help (platform.automation_about_settings.htm) zu Process Automation Settings und Default Workflow User, geprüft am 2026-12-23",
+    "germanExplanation": "Der in den Process Automation Settings hinterlegte Standardbenutzer (Default Workflow User). Er springt ein, wenn die auslösende Person bei Scheduled Paths oder zeitgesteuerten Workflow-Aktionen nicht mehr aktiv ist. Schedule-Triggered Flows laufen ab API-Version 53.0 als dieser Benutzer, bis Version 52.0 als Automated Process.",
+    "source": "Salesforce Help (platform.automation_about_settings.htm, Artikel 002471425 und flow_considerations_trigger_schedule) zu Default Workflow User und Schedule-Triggered Flows, geprüft am 2026-12-25",
     "topicKey": "default-workflow-user",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.automation_about_settings.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=002471425&language=en_US&type=1",
+        "https://help.salesforce.com/s/articleView?id=sf.flow_considerations_trigger_schedule.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-25"
     }
   },
   {

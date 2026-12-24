@@ -6425,13 +6425,14 @@
       "'link all attending Contacts' verlangt, mehrere Contacts an ein Event zu hängen.",
       "'see them on the Event record page' verlangt, dass die verknüpften Contacts auf der Seite angezeigt werden."
     ],
-    "germanExplanation": "Shared Activities wird in den Activity Settings mit Allow users to relate multiple contacts to events and tasks eingeschaltet; danach sind bis zu 50 Contacts und höchstens ein Lead je Event oder Task möglich. Damit die Contacts auf der Datensatzseite erscheinen, gehört die Related List Name auf die Page Layouts von Events und Tasks. Die Einstellung lässt sich nicht wieder abschalten, und die Einrichtung kann bis zu 48 Stunden dauern.",
+    "germanExplanation": "Shared Activities wird in den Activity Settings mit Allow users to relate multiple contacts to events and tasks eingeschaltet; danach sind je Event oder Task bis zu 50 Contacts oder ein Lead möglich. Damit die Contacts auf der Datensatzseite erscheinen, gehört die Related List Name auf die Page Layouts von Events und Tasks. Abschalten geht nur über den Salesforce Support und kann Daten löschen. Die Einrichtung kann bis zu 48 Stunden oder länger dauern.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers treffen sich oft gleichzeitig mit mehreren Personen eines Accounts. Heute lässt sich jedes Event nur mit einem Contact verknüpfen, deshalb erfassen sie für jede teilnehmende Person eine Kopie des Termins. Sie möchten ein Event erfassen, alle teilnehmenden Contacts damit verknüpfen und diese auf der Event-Datensatzseite sehen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sales.activities_enable_shared_activities.htm&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=sf.activities_shared_considerations.htm&type=5"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sf.activities_shared_considerations.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=000380368&language=en_US&type=1"
       ],
       "edition": "Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-25"
@@ -6446,12 +6447,12 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Support agents at Universal Containers add public comments to Cases and have all the permissions they need. The contacts on these Cases have valid email addresses, but they receive no email when a public comment is added or changed. A suitable email template is already available for use.",
+    "scenario": "Support agents at Universal Containers add public comments to Cases and have all the permissions they need. The contacts on these Cases have valid email addresses and are not Self-Service portal users. No email about a new or changed public comment reaches them yet, although a suitable email template is already available for use.",
     "questions": [
       {
         "id": "read-adm-063-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure so that these contacts are informed?",
+        "text": "Which support setting should the administrator configure to make this email notification possible?",
         "options": [
           {
             "id": "a",
@@ -6469,7 +6470,7 @@
             "id": "c",
             "text": "Enable Case Comment Notification to Contacts and pick the template.",
             "correct": true,
-            "explanation": "Mit dieser Support-Einstellung werden Contacts bei hinzugefügten oder geänderten Kommentaren benachrichtigt, mit der gewählten Vorlage."
+            "explanation": "Diese Support-Einstellung macht die Benachrichtigung der Contacts bei hinzugefügten oder geänderten Kommentaren möglich, mit der gewählten Vorlage."
           },
           {
             "id": "d",
@@ -6479,17 +6480,17 @@
           }
         ],
         "difficulty": "easy",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, damit diese Contacts informiert werden?"
+        "questionTextDe": "Welche Support-Einstellung sollte der Administrator konfigurieren, damit diese E-Mail-Benachrichtigung möglich wird?"
       }
     ],
     "signalWordAnalysis": [
       "'add public comments' nennt den Auslöser der gewünschten Benachrichtigung.",
-      "'The contacts on these Cases' bestimmt den Empfänger.",
-      "'receive no email when a public comment is added or changed' beschreibt, was fehlt."
+      "'are not Self-Service portal users' schließt Empfänger aus, an die keine solche E-Mail geht.",
+      "'No email about a new or changed public comment reaches them yet' beschreibt, was fehlt."
     ],
-    "germanExplanation": "In den Support Settings gibt es Enable Case Comment Notification to Contacts. Ist sie aktiv, werden Contacts informiert, wenn ein Case-Kommentar hinzugefügt oder geändert wird; dazu wählt man eine Vorlage, die zur Verwendung verfügbar ist. Notify Case Owner of New Case Comments benachrichtigt dagegen die zuständige Person.",
+    "germanExplanation": "In den Support Settings gibt es Enable Case Comment Notification to Contacts. Sie macht die Benachrichtigung bei hinzugefügten oder geänderten Case-Kommentaren möglich; dazu wählt man eine Vorlage, die zur Verwendung verfügbar ist. Auf der Case-Edit-Seite wählt man für die E-Mail zusätzlich Send Customer Notification; die Option erscheint, wenn der Kommentar öffentlich ist und der Case einen Contact mit gültiger E-Mail-Adresse hat. An Contacts, die Self-Service-Portal-Benutzer sind, werden solche E-Mails nicht verschickt. Notify Case Owner of New Case Comments benachrichtigt dagegen die für den Case zuständige Person.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Supportmitarbeiter bei Universal Containers fügen Cases öffentliche Kommentare hinzu und haben alle nötigen Berechtigungen. Die Contacts dieser Cases haben gültige E-Mail-Adressen, erhalten aber keine E-Mail, wenn ein öffentlicher Kommentar hinzugefügt oder geändert wird. Eine passende E-Mail-Vorlage ist bereits zur Verwendung verfügbar.",
+    "scenarioDe": "Supportmitarbeiter bei Universal Containers fügen Cases öffentliche Kommentare hinzu und haben alle nötigen Berechtigungen. Die Contacts dieser Cases haben gültige E-Mail-Adressen und sind keine Self-Service-Portal-Benutzer. Noch erreicht sie keine E-Mail zu einem neuen oder geänderten öffentlichen Kommentar, obwohl eine passende E-Mail-Vorlage bereits zur Verwendung verfügbar ist.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=customize_supportrules.htm",
       "furtherUrls": [
