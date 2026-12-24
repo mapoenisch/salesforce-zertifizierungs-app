@@ -1,11 +1,20 @@
 // views/quiz/results.js — Auswertung einer abgegebenen Prüfung.
 
-import { offeredPaths } from "../../learningScope.js";
-import { domainMap } from "../../state.js";
+import { domainMap, pathCertifications, state } from "../../state.js";
 import { scenarioTranslation } from "../../itemRenderer.js";
 import { el, focusContent } from "../../utils.js";
 import { examPassed, reviewPracticeItems, scoredResults, summarizeExamDomains } from "../../examSession.js";
 import { startFreePractice } from "./practiceRun.js";
+
+const THRESHOLDS = {
+  foundations: "62 % (Foundations, 40 Fragen)",
+  administrator: "68 % (Administrator, 60 Fragen)"
+};
+
+/** Nur die Grenzen der Prüfungen, die zum gewählten Lernpfad gehören. */
+function pathThresholds() {
+  return pathCertifications(state.settings.certificationPath).map((certification) => THRESHOLDS[certification]).join(" bzw. ");
+}
 
 /** Zeigt das Ergebnis in `host`. `stored`: Entwurf gesichert, `saveError`: Lernstand nicht gespeichert. */
 export function renderExamResults({ runHost, host, exam, graded, optionOrderByKey, expired, stored, saveError, showSetup, navigate }) {
@@ -35,7 +44,7 @@ export function renderExamResults({ runHost, host, exam, graded, optionOrderByKe
       class: "item-hint",
       text: exam.passing != null
         ? `Lernindikator, keine Bestehensgarantie: Die Fragen sind selbst formuliert.${unscoredText(extra)}`
-        : `Orientierungswert: Offizielle Bestehensgrenze 62 % (Foundations, 40 Fragen)${offeredPaths.length > 1 ? " bzw. 68 % (Administrator, 60 Fragen)" : ""}. Hinweis: Dieses Ergebnis beruht auf einer kleinen Stichprobe (${graded.length} Fragen).`
+        : `Orientierungswert: Offizielle Bestehensgrenze ${pathThresholds()}. Hinweis: Dieses Ergebnis beruht auf einer kleinen Stichprobe (${graded.length} Fragen).`
     })
   ]);
 

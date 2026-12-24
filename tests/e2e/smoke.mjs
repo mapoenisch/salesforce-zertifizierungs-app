@@ -50,20 +50,172 @@ async function clickThroughTour(page) {
 const errors = [];
 let browser;
 
+function watch(page) {
+  page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+  });
+}
+
+const assertNoPauseTexts = async (page) => assert.doesNotMatch(await page.locator("body").textContent(),
+  /Under construction|vorübergehend abgeschaltet/, "Die Oberfläche nennt noch einen abgeschalteten Pfad");
+
+/** Erststart in einem frischen Browser: Tutorial beenden und den Lernpfad im Einstieg wählen. */
+async function startWith(pathId) {
+  const page = await (await browser.newContext()).newPage();
+  page.setDefaultTimeout(15000);
+  watch(page);
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.waitForSelector(".tour-bubble");
+  await page.keyboard.press("Escape");
+  await page.locator(`section[aria-labelledby='onboarding-${pathId}'] .onboarding-choose-btn`).click();
+  await page.waitForSelector(".active-path-banner");
+  return page;
+}
+
+async function openSettings(page) {
+  await page.goto(BASE + "/#/settings");
+  await page.waitForSelector("select[name='certificationPath']");
+}
+
+async function switchPath(page, pathId) {
+  await openSettings(page);
+  await page.locator("select[name='certificationPath']").selectOption(pathId);
+  await page.waitForSelector("text=Lernpfad gespeichert.");
+}
+
+async function openQuiz(page) {
+  await page.goto(BASE + "/#/quiz");
+  await page.waitForSelector(".mode-list");
+}
+
+async function submitExam(page) {
+  await page.locator(".exam-actions button:has-text('Abgeben')").click();
+  await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
+  await page.waitForSelector("h1:has-text('ausgewertet')");
+}
+
+async function checkFirstStarts() {
+  const labels = {
+    foundations: "Foundations",
+    administrator: "Administrator (mit Foundations-Grundwissen)",
+    "administrator-full": "Administrator (inkl. Foundations)"
+  };
+  for (const [pathId, label] of Object.entries(labels)) {
+    const page = await startWith(pathId);
+    await assertNoPauseTexts(page);
+    // Der gespeicherte Pfad bleibt beim nächsten Start erhalten.
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await page.locator(".active-path-banner").textContent(), `Aktiver Lernpfad: ${label}`);
+    // Lernmodus und Fortschritt laufen in jedem Pfad.
+    await page.locator(".hero-btn").click();
+    await page.waitForSelector(".item-card");
+    await assertNoPauseTexts(page);
+    await page.goto(BASE + "/#/progress");
+    await page.waitForSelector("#progress-tab-overview");
+    await openSettings(page);
+    assert.equal(await page.locator("select[name='certificationPath']").inputValue(), pathId);
+    assert.equal(await page.locator("select[name='certificationPath'] option:enabled").count(), 3);
+    await assertNoPauseTexts(page);
+    await page.context().close();
+  }
+}
+
+async function checkAdministratorExam() {
+  const page = await startWith("administrator");
+  await openQuiz(page);
+  assert.equal(await page.locator("button:has-text('Foundations starten')").count(), 0);
+  await page.locator("button:has-text('Administrator starten')").click();
+  await page.waitForSelector("h1:has-text('Vollprüfung Administrator')");
+  assert.match(await page.locator(".quiz-timer").textContent(), /Restzeit (105:00|104:\d\d)/, "Vollprüfung startet nicht mit 105 Minuten");
+  assert.equal(await page.locator(".exam-jump-list button").count(), 65, "Nicht 60 gewertete und 5 ungewertete Fragen");
+  assert.doesNotMatch(await page.locator(".exam-run").textContent(), /Wertung|gewertet/, "Ungewertete Fragen sind während der Prüfung erkennbar");
+  await page.locator(".exam-question .fall-option").first().click();
+  await page.locator("button:has-text('Unterbrechen')").click();
+  await page.locator("dialog[open] button", { hasText: "Unterbrechen" }).click();
+  await page.waitForSelector("button:has-text('Vollprüfung Administrator fortsetzen')");
+
+  // Im anderen Lernpfad ist der Versuch nicht sichtbar, nach dem Rückwechsel läuft er weiter.
+  await switchPath(page, "foundations");
+  await openQuiz(page);
+  assert.equal(await page.locator("h2:has-text('Unterbrochen')").count(), 0);
+  await switchPath(page, "administrator");
+  await openQuiz(page);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("button:has-text('Vollprüfung Administrator fortsetzen')").click();
+  await page.waitForSelector(".exam-question");
+  assert.match(await page.locator(".exam-stat-answered").textContent(), /^1 von 65 beantwortet/, "Antwort ging beim Fortsetzen verloren");
+  await submitExam(page);
+  await page.waitForSelector("h1:has-text('Vollprüfung Administrator ausgewertet')");
+  const result = await page.locator("#app").textContent();
+  assert.match(result, /[01] von 60/);
+  assert.match(result, /Bestehensgrenze nicht erreicht: 41 von 60/);
+  assert.equal(await page.locator(".exam-review > summary", { hasText: "ohne Wertung" }).count(), 5);
+
+  await page.locator("button:has-text('Zur Übungsauswahl')").click();
+  await page.locator("button:has-text('Tempotraining starten')").click();
+  await page.waitForSelector(".exam-question");
+  await submitExam(page);
+  const mini = await page.locator("#app").textContent();
+  assert.match(mini, /68 % \(Administrator, 60 Fragen\)/);
+  assert.doesNotMatch(mini, /62 %/);
+  await page.context().close();
+}
+
+async function checkCombinedPathAndSwitch() {
+  const page = await startWith("administrator-full");
+  await openQuiz(page);
+  for (const label of ["Foundations", "Administrator"]) {
+    assert.equal(await page.locator(`button:has-text('${label} starten')`).count(), 1, `Kombi-Pfad ohne Vollprüfung ${label}`);
+  }
+
+  const card = (term) => page.locator(".glossary-card").filter({ has: page.getByRole("heading", { name: term, exact: true }) });
+  const openGlossary = async () => {
+    await page.goto(BASE + "/#/glossary");
+    await page.waitForSelector(".glossary-card");
+  };
+  // Je Zertifizierung einen Begriff vormerken: Das ist der Lernstand, der Wechsel überstehen muss.
+  await openGlossary();
+  await page.locator(".glossary-filters-details > summary").click();
+  const marked = {};
+  for (const certification of ["foundations", "administrator"]) {
+    await page.getByLabel("Zertifizierung").selectOption(certification);
+    const first = page.locator(".glossary-card").first();
+    assert.equal(await first.locator(".meta-pill").first().textContent(), certification === "administrator" ? "Administrator" : "Foundations");
+    marked[certification] = await first.locator("h2").textContent();
+    await first.locator(".glossary-review-btn").click();
+    await card(marked[certification]).locator(".glossary-review-btn[aria-pressed='true']:not([aria-disabled])").waitFor();
+  }
+
+  await switchPath(page, "foundations");
+  await openGlossary();
+  await page.locator("input[type=search]").fill(marked.administrator);
+  await page.waitForTimeout(400);
+  assert.equal(await card(marked.administrator).count(), 0, "Foundations-Pfad zeigt einen Administrator-Begriff");
+  await page.locator("input[type=search]").fill(marked.foundations);
+  await card(marked.foundations).locator(".glossary-review-btn[aria-pressed='true']").waitFor();
+
+  await switchPath(page, "administrator-full");
+  await page.reload({ waitUntil: "networkidle" });
+  await openGlossary();
+  for (const term of Object.values(marked)) {
+    await page.locator("input[type=search]").fill(term);
+    await card(term).locator(".glossary-review-btn[aria-pressed='true']").waitFor();
+  }
+  await page.context().close();
+}
+
 try {
   await waitForServer();
   // E2E_CHANNEL=chrome nutzt den installierten Chrome statt des Playwright-Browsers.
   browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
   const context = await browser.newContext();
   const page = await context.newPage();
-  page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
-  page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
-  });
+  watch(page);
 
   // 1) Onboarding
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.waitForSelector("h1:has-text('Dein Lernpfad')");
+  await page.waitForSelector("h1:has-text('Wähle deinen Lernpfad')");
   assert.ok(await page.locator(".start-intro .start-logo").evaluate((img) => img.complete && img.naturalWidth > 0),
     "Das große Logo auf der Startseite lädt nicht");
   assert.deepEqual(await clickThroughTour(page), ["1/9 Weiter", "2/9 Pfad wählen"],
@@ -73,16 +225,8 @@ try {
   assert.match(await recommended.textContent(), /Empfohlen.*Platform Foundations.*Prüfung am Ende der Weiterbildung/s,
     "Foundations ist nicht als empfohlener Pfad mit Prüfung am Ende der Weiterbildung gekennzeichnet");
   const later = page.locator("section[aria-labelledby='onboarding-later']");
-  assert.equal(await later.getByText("Under construction", { exact: true }).count(), 2, "Administrator-Pfade fehlen oder tragen keinen Hinweis");
-  assert.equal(await later.locator(".onboarding-choose-btn:disabled").count(), 2, "Abgeschaltete Administrator-Pfade sind noch wählbar");
-  assert.equal(await page.getByText("vorübergehend abgeschaltet").count(), 0, "Hinweis erscheint auch ohne früheren Administrator-Pfad");
-  // Wer bisher einen Administrator-Pfad hatte, landet im Einstieg und bekommt den Grund genannt.
-  await page.evaluate(() => {
-    const key = "salesforce-trainer-settings";
-    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), certificationPath: "administrator-full" }));
-  });
-  await page.reload({ waitUntil: "networkidle" });
-  await page.getByText("vorübergehend abgeschaltet").waitFor();
+  assert.equal(await later.locator(".onboarding-choose-btn:enabled").count(), 2, "Administrator-Pfade fehlen oder sind nicht wählbar");
+  await assertNoPauseTexts(page);
   await recommended.locator(".onboarding-choose-btn").click();
   await page.waitForSelector(".active-path-banner", { timeout: 15000 });
 
@@ -148,9 +292,12 @@ try {
   await page.waitForSelector("h1:has-text('ausgewertet'), h1:has-text('Zeit abgelaufen')", { timeout: 15000 });
   const resultText = await page.locator("#app").textContent();
   assert.match(resultText, /\d+ von \d+/, "Tempotraining zeigt kein Ergebnis");
+  assert.doesNotMatch(resultText, /68 %|Administrator, 60 Fragen/, "Foundations-Ergebnis nennt die Administrator-Grenze");
 
   // 4b) Vollprüfung: offizieller Umfang, Fortsetzen nach Reload, Abgabe mit offenen Fragen
   await page.locator("button:has-text('Zur Übungsauswahl')").click();
+  await page.waitForSelector(".mode-list");
+  assert.equal(await page.locator("button:has-text('Administrator starten')").count(), 0, "Foundations-Pfad bietet die Administrator-Prüfung an");
   await page.locator("button:has-text('Foundations starten')").click();
   await page.waitForSelector("h1:has-text('Vollprüfung Foundations')", { timeout: 15000 });
   assert.match(await page.locator(".quiz-timer").textContent(), /Restzeit (70:00|69:\d\d)/, "Vollprüfung startet nicht mit 70 Minuten");
@@ -232,6 +379,11 @@ try {
   const progressText = await page.locator("#app").textContent();
   assert.match(progressText, /\(\d+ von [1-9]\d* Antworten richtig\)/,
     "Fortschritt zeigt nach Import und Reload keine beantworteten Aufgaben");
+
+  // 8) Alle drei Lernpfade: Erststart, Vollprüfung Administrator, Kombi-Pfad und Pfadwechsel
+  await checkFirstStarts();
+  await checkAdministratorExam();
+  await checkCombinedPathAndSwitch();
 
   assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);
   console.log("E2E-Smoke-Test erfolgreich: Onboarding, Einheit, Tempotraining, Vollprüfung, Export, Import und Persistenz laufen.");
