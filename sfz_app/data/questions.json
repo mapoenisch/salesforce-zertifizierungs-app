@@ -13110,7 +13110,7 @@
         "id": "d",
         "text": "A Restriction Rule on Case that narrows the team's visible records to those where Priority = 'High'.",
         "correct": false,
-        "explanation": "Restriction Rules filtern vorhandenen Zugriff ein, können aber keinen Bearbeitungszugriff über die OWD hinaus gewähren und stehen nur für Custom und External Objects zur Verfügung."
+        "explanation": "Restriction Rules filtern vorhandenen Zugriff ein, können aber keinen Bearbeitungszugriff über die OWD hinaus gewähren und sind für Case nicht verfügbar."
       }
     ],
     "signalWordAnalysis": [
@@ -13164,7 +13164,7 @@
         "id": "d",
         "text": "A Restriction Rule on Case that limits the analyst's visibility to owned records.",
         "correct": false,
-        "explanation": "Eine Restriction Rule filtert vorhandenen Zugriff ein und gewährt keinen Bearbeitungszugriff auf fremde Records."
+        "explanation": "Eine Restriction Rule filtert vorhandenen Zugriff ein und gewährt keinen Bearbeitungszugriff auf fremde Records; außerdem sind Restriction Rules für Case nicht verfügbar."
       }
     ],
     "signalWordAnalysis": [
