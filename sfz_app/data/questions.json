@@ -920,41 +920,41 @@
     "options": [
       {
         "id": "b",
-        "text": "The dashboard refresh schedule.",
+        "text": "The dashboard refresh schedule and daily analytical snapshot delivery configuration.",
         "correct": false,
-        "explanation": "Betrifft Reporting, nicht Agent-Sicherheit."
+        "explanation": "Aktualisierungspläne von Dashboards betreffen Berichtsdaten, nicht den Datenzugriff eines Agenten."
       },
       {
         "id": "a",
-        "text": "The agent's permissions and the security model of the acting user.",
+        "text": "The agent's execution context, assigned permissions, and sharing model for Case access.",
         "correct": true,
-        "explanation": "Agentforce-Agenten laufen im Sicherheitskontext eines Agent-Users; Profil, Berechtigungen, Feldsicherheit und Sharing Rules bestimmen den Datenzugriff."
+        "explanation": "Ein Employee Agent läuft als angemeldeter Nutzer, ein Service Agent meist als eigener Agent User (ohne nutzerbezogene Verifizierung). Bei Flow-Actions zählt zusätzlich der Flow-Kontext (User oder System Context)."
       },
       {
         "id": "c",
-        "text": "The organization's fiscal year settings, which determine the data an agent may read at all.",
+        "text": "The organization's fiscal year settings and standard currency conversion definitions.",
         "correct": false,
-        "explanation": "Unabhängig von Agent-Berechtigungen."
+        "explanation": "Geschäftsjahres- und Währungseinstellungen haben keinen Einfluss auf Objekt-, Feld- oder Datensatzrechte."
       },
       {
         "id": "d",
-        "text": "The page layout of the Case object.",
+        "text": "The page layout section arrangement and compact layout fields on the Case object.",
         "correct": false,
-        "explanation": "Betrifft Darstellung, nicht Zugriffsrechte des Agenten."
+        "explanation": "Page Layouts und Compact Layouts steuern nur die Anzeige in der Oberfläche, nicht welche Datensätze ein Agent lesen oder ändern darf."
       }
     ],
     "signalWordAnalysis": [
-      "'cannot see or act on records the underlying user should not have access to' verweist direkt auf Sicherheit/Berechtigungsprüfung."
+      "'cannot see or act on records' und 'the underlying user should not have access to' verweisen direkt auf den Ausführungskontext und die Zugriffsrechte."
     ],
-    "germanExplanation": "Agentforce-Agenten handeln im Rahmen der Berechtigungen des zugrundeliegenden Nutzers/Kontexts. Diese Sicherheitsprüfung ist vor dem Rollout Pflicht.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Je nach Agententyp unterscheidet sich der Ausführungskontext: Ein Employee Agent läuft im Kontext des angemeldeten Nutzers, ein Service Agent in der Regel über einen dedizierten Agent User (sofern keine Credential-basierte Nutzerverifizierung auf einer Experience-Cloud-Site aktiv ist). Ruft eine Agent-Action einen Flow auf, gilt zusätzlich dessen Flow-Kontext (User oder System Context).",
+    "source": "Salesforce Help: Agent Execution Context and Data Access by Type (ai.agent_execution_data.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_execution_data.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_arch.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5"
       ],
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-trust-layer"
   },
@@ -972,41 +972,38 @@
     "options": [
       {
         "id": "b",
-        "text": "Schema Builder, using its visual diagram of the agent's related objects and fields.",
+        "text": "Schema Builder, using its visual canvas of custom objects and fields.",
         "correct": false,
-        "explanation": "Schema Builder betrifft Objekte und Felder, nicht Agentenverhalten."
+        "explanation": "Schema Builder stellt Objekte, Felder und Beziehungen grafisch dar, steuert oder testet aber keine Agenten."
       },
       {
         "id": "c",
-        "text": "Flow Builder",
+        "text": "Flow Builder, using its debug panel for autolaunched record flows.",
         "correct": false,
-        "explanation": "Flow Builder erstellt Automatisierungsflows, nicht Agent-Prompts."
+        "explanation": "Flow Builder erstellt und debuggt Automatisierungsflows, dient aber nicht zur Bearbeitung von Agenten-Anweisungen."
       },
       {
         "id": "a",
-        "text": "Agentforce Builder (formerly Agent Builder), using its preview.",
+        "text": "Agentforce Builder (formerly Agent Builder), using its Preview panel.",
         "correct": true,
-        "explanation": "Agentforce Builder (früher Agent Builder) ist das Werkzeug zum Pflegen von Anweisungen und bietet eine Preview zum leichten Testen."
+        "explanation": "Im aktuellen Agentforce Builder (früher Agent Builder) pflegst du Subagent-Anweisungen und prüfst Antworten direkt über das integrierte Preview-Panel."
       },
       {
         "id": "d",
-        "text": "Report Builder",
+        "text": "Report Builder, using its live preview table for filtered CRM data.",
         "correct": false,
-        "explanation": "Report Builder betrifft Datenauswertung, nicht Agentenkonfiguration."
+        "explanation": "Report Builder wertet Datensätze tabellarisch aus und hat keinen Bezug zur Konfiguration oder Prüfung von Agenten."
       }
     ],
     "signalWordAnalysis": [
-      "'update the wording' und 'quickly check how it responds' verweisen auf Agentforce Builder (früher Agent Builder) inkl. Preview."
+      "'update the wording' und 'quickly check how it responds' verweisen auf den Agentforce Builder (früher Agent Builder) und dessen Preview-Funktion."
     ],
-    "germanExplanation": "Agentforce Builder (früher Agent Builder) ist laut Exam Outline explizit für Pflege/Aktualisierung von Prompts und leichtes Testen über die Conversation Preview zuständig.",
+    "germanExplanation": "Der Agentforce Builder (früher Agent Builder) ist das zentrale Werkzeug zum Anpassen der Anweisungen und bietet mit der Preview (im Legacy Builder: Conversation Preview) ein schnelles Testen anhand von Beispielanfragen vor dem Veröffentlichen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
-      "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5"
-      ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-builder"
   },
@@ -1915,44 +1912,49 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An administrator wants to define which subagents (formerly topics) and actions an Agentforce agent is allowed to handle, before fine-tuning how the agent phrases its responses. Which tool should be used first?",
-    "questionTextDe": "Ein Administrator möchte definieren, welche Subagents (früher Topics) und Actions ein Agentforce-Agent übernehmen darf, bevor er festlegt, wie der Agent seine Antworten formuliert. Welches Werkzeug sollte zuerst verwendet werden?",
+    "questionText": "An administrator needs to configure which tasks an Agentforce agent may perform and guide how the agent behaves and phrases replies during customer chats. Which tool handles this configuration directly, without requiring a separate prompt-template tool first?",
+    "questionTextDe": "Ein Administrator möchte festlegen, welche Aufgaben ein Agentforce-Agent übernehmen darf und wie er sich in Kundengesprächen verhält und formuliert. Welches Werkzeug übernimmt diese Konfiguration direkt, ohne dass zuerst ein separates Werkzeug für Prompt-Vorlagen nötig ist?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Prompt Builder, to write the exact wording of every reply the agent will ever send to a customer in advance.",
+        "text": "Prompt Builder, as a mandatory follow-up step for every customer chat reply.",
         "correct": false,
-        "explanation": "Prompt Builder feilt an der Formulierung, setzt aber voraus, dass Subagents (früher Topics)/Actions bereits definiert sind."
+        "explanation": "Prompt Builder erstellt wiederverwendbare Prompt-Vorlagen, die optional über eine Action eingebunden werden können, ist aber keine Pflichtstation für Agenten-Antworten."
       },
       {
         "id": "c",
-        "text": "Flow Builder, to automate the agent's replies.",
+        "text": "Flow Builder, to author every natural-language agent chat reply step by step.",
         "correct": false,
-        "explanation": "Flow Builder automatisiert Prozesse, ist aber nicht das primäre Werkzeug zur Agentenkonfiguration."
+        "explanation": "Flow Builder automatisiert Geschäftslogik und kann als Action hinterlegt werden, konfiguriert aber weder Subagents noch deren Gesprächsanweisungen."
       },
       {
         "id": "a",
-        "text": "Agentforce Builder (formerly Agent Builder), to define subagents (formerly topics) and actions.",
+        "text": "Agentforce Builder (formerly Agent Builder), using subagents, actions, and instructions.",
         "correct": true,
-        "explanation": "Agentforce Builder (früher Agent Builder) legt fest, WAS ein Agent leisten darf (Subagents, früher Topics, sowie Actions), bevor die Formulierung im Prompt Builder verfeinert wird."
+        "explanation": "Im Agentforce Builder (früher Agent Builder) konfigurierst du Subagents, Actions und die Instructions, mit denen Verhalten und Formulierungen des Agenten direkt gesteuert werden."
       },
       {
         "id": "d",
-        "text": "Lightning App Builder, to design the agent's chat window.",
+        "text": "Lightning App Builder, to customize the agent's conversational reply behavior.",
         "correct": false,
-        "explanation": "Betrifft Seitenlayouts, nicht die inhaltliche Konfiguration eines Agenten."
+        "explanation": "Lightning App Builder gestaltet Lightning-Seiten und Komponenten-Platzierungen, nicht die Logik oder Formulierungen eines Agenten."
       }
     ],
     "signalWordAnalysis": [
-      "'before fine-tuning how the agent phrases its responses' zeigt die richtige Reihenfolge: erst Fähigkeiten (Agentforce Builder, früher Agent Builder), dann Formulierung (Prompt Builder)."
+      "'configure which tasks an Agentforce agent may perform' und 'guide how the agent behaves and phrases replies' verweisen direkt auf Subagents, Actions und Instructions im Agentforce Builder (früher Agent Builder).",
+      "'without requiring a separate prompt-template tool first' grenzt vom Prompt Builder ab, der nur optionale Vorlagen für Actions liefert."
     ],
-    "germanExplanation": "Agentforce Builder (früher Agent Builder) definiert die Fähigkeiten eines Agentforce-Agenten, Prompt Builder verfeinert anschließend die Formulierung.",
+    "germanExplanation": "Es gibt keine feste Reihenfolge zwischen Agentforce Builder (früher Agent Builder) und Prompt Builder: Subagents, Actions und die Instructions zur Steuerung von Verhalten und Formulierung werden direkt im Agentforce Builder (früher Agent Builder) gepflegt. Prompt Builder erstellt eigenständige Prompt-Vorlagen, die optional als Action eingebunden werden können.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.prompt_builder_ground_template.htm&language=en_US&type=5"
+      ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-builder"
   },
@@ -6799,39 +6801,42 @@
     "options": [
       {
         "id": "b",
-        "text": "Yes – Agentforce should replace all existing formulas and Flows for every calculation going forward, because a generative agent is always more precise.",
+        "text": "Yes – generative AI responses should replace all formulas and Flows for exact order calculations.",
         "correct": false,
-        "explanation": "Generative KI ist nicht für exakte, wiederholbare Berechnungen mit garantiert gleichem Ergebnis vorgesehen."
+        "explanation": "Generative LLM-Antworten liefern sprachbasierte, nicht-deterministische Ergebnisse und ersetzen keine exakten deklarativen Berechnungen."
       },
       {
         "id": "a",
-        "text": "No – a deterministic calculation like this is better handled by a Formula Field or Flow, not a generative AI agent.",
+        "text": "No – deterministic calculations belong in a Formula Field or Flow, not in generative LLM responses.",
         "correct": true,
-        "explanation": "Generative KI ist für variable, sprachbasierte Aufgaben gedacht; exakte, deterministische Berechnungen gehören zu den deklarativen Werkzeugen wie Formula Field oder Flow."
+        "explanation": "Generative KI-Antworten eines LLM sind nicht-deterministisch und daher für exakte Berechnungen ungeeignet; feste Logik gehört in Formula Fields oder Flows (bzw. deterministische Agent-Script-Regeln im Agenten)."
       },
       {
         "id": "c",
-        "text": "Yes, but only if the agent is given unlimited permissions.",
+        "text": "Yes – provided the agent is granted Modify All Data permissions on the Order and Shipping objects.",
         "correct": false,
-        "explanation": "Das Problem ist nicht die Berechtigung, sondern die grundsätzliche Eignung von generativer KI für deterministische Berechnungen."
+        "explanation": "Das Problem ist nicht die Objektberechtigung, sondern dass generative KI-Antworten für exakt wiederholbare Berechnungen ungeeignet sind."
       },
       {
         "id": "d",
-        "text": "No – Salesforce cannot perform any calculations at all without Agentforce.",
+        "text": "No – Salesforce cannot calculate order values without an active generative AI prompt template.",
         "correct": false,
-        "explanation": "Salesforce konnte Berechnungen schon lange vor Agentforce über Formula Fields, Flows usw. durchführen."
+        "explanation": "Salesforce berechnet solche Werte klassisch und deterministisch über Formula Fields, Flows oder Apex – ganz ohne generative Prompt-Antworten."
       }
     ],
     "signalWordAnalysis": [
-      "'exact' und 'with no variation allowed' beschreiben eine deterministische Anforderung, für die generative KI ungeeignet ist.",
-      "'is the appropriate tool for this specific calculation' verlangt eine Bewertung der Eignung von KI, nicht nur eine allgemeine Beschreibung."
+      "'exact' und 'with no variation allowed' beschreiben eine deterministische Anforderung, für die generative LLM-Antworten ungeeignet sind.",
+      "'is the appropriate tool for this specific calculation' verlangt eine Bewertung anhand von Determinismus versus generativer KI."
     ],
-    "germanExplanation": "Für exakte, deterministische Berechnungen sind deklarative Werkzeuge wie Formula Fields oder Flow geeignet; generative KI/Agentforce eignet sich eher für variable, sprachbasierte Aufgabenstellungen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Für exakte, deterministische Berechnungen sind deklarative Werkzeuge wie Formula Fields oder Flow geeignet. Zwar unterstützt Agent Script innerhalb eines Agentforce-Agenten auch deterministische Logik, doch generative LLM-Antworten selbst sind nicht-deterministisch und für feste Rechenformeln ungeeignet.",
+    "source": "Salesforce Developers: Agent Script Language Characteristics (ascript-lang.html) & Salesforce Help: Agentforce Testing Center (ai.agent_testing_center.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-lang.html",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-use-cases"
   },
@@ -6843,46 +6848,48 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "An Agentforce agent successfully updates Case records for most support agents, but consistently fails to update a specific custom field on Case for one particular agent, even though the agent's subagents (formerly topics) and actions are configured correctly. What should the administrator investigate first?",
-    "questionTextDe": "Ein Agentforce-Agent aktualisiert Case-Datensätze für die meisten Supportmitarbeiter erfolgreich, schlägt aber konsistent fehl, wenn ein bestimmtes benutzerdefiniertes Feld auf Case für einen ganz bestimmten Mitarbeiter aktualisiert werden soll – obwohl die Subagents (früher Topics) und Actions des Agenten korrekt konfiguriert sind. Was sollte der Administrator zuerst untersuchen?",
+    "questionText": "An Agentforce Employee agent invokes an autolaunched Flow configured to run in user context to update Case records. Most support representatives can trigger this update without issues, but it consistently fails for one specific employee when modifying a restricted Case field, even though the subagent and action setup work for everyone else. What should the administrator investigate first?",
+    "questionTextDe": "Ein Agentforce Employee Agent ruft einen automatisch gestarteten Flow im User Context auf, um Case-Datensätze zu aktualisieren. Bei den meisten Supportmitarbeitern klappt diese Änderung problemlos, doch bei einem bestimmten Mitarbeiter schlägt sie beim Ändern eines eingeschränkten Case-Felds konsistent fehl, obwohl Subagent und Action bei allen anderen funktionieren. Was sollte der Administrator zuerst untersuchen?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "The wording of the agent's conversation preview.",
+        "text": "The greeting wording and setup inside the Agentforce Builder (formerly Agent Builder) Preview panel.",
         "correct": false,
-        "explanation": "Betrifft die Formulierung von Antworten, nicht technische Berechtigungsfehler bei einem bestimmten Nutzer."
+        "explanation": "Die Formulierungen und die Preview im Agentforce Builder (früher Agent Builder) steuern das Gesprächsverhalten, ändern aber keine Schreibrechte einzelner Mitarbeiter."
       },
       {
         "id": "c",
-        "text": "The org's fiscal year settings.",
+        "text": "The org's fiscal year configuration and default business hours assigned to the support department.",
         "correct": false,
-        "explanation": "Steht in keinem Zusammenhang mit Feldberechtigungen eines einzelnen Nutzers."
+        "explanation": "Geschäftsjahres- und Geschäftszeiteneinstellungen haben keinen Einfluss darauf, ob ein Mitarbeiter ein bestimmtes Case-Feld bearbeiten darf."
       },
       {
         "id": "a",
-        "text": "That specific user's field-level security and object permissions for the Case field in question.",
+        "text": "That specific employee's profile, permission sets, and field-level security for the Case object and field.",
         "correct": true,
-        "explanation": "Da der Agent im Sicherheitskontext des zugrunde liegenden Nutzers agiert, verhindern fehlende Feld- oder Objektrechte dieses einen Nutzers die Aktualisierung, selbst wenn die Agent-Konfiguration korrekt ist."
+        "explanation": "Da der Employee Agent im Kontext des angemeldeten Mitarbeiters läuft und auch die Flow-Action im User Context ausgeführt wird, gelten Profil, Permission Sets und Feldsicherheit genau dieses Nutzers."
       },
       {
         "id": "d",
-        "text": "The page layout assignment of the Case object for the administrator who originally built and tested the agent.",
+        "text": "The page layout assignment of the Case object for the administrator who originally activated it.",
         "correct": false,
-        "explanation": "Betrifft die Darstellung, nicht die zugrunde liegenden Schreibrechte, die der Agent-Aktion im Namen des Nutzers zugrunde liegen."
+        "explanation": "Das Seitenlayout steuert nur die Darstellung auf der Oberfläche, nicht die Schreibrechte bei einer Flow-Ausführung im User Context."
       }
     ],
     "signalWordAnalysis": [
-      "'consistently fails' und 'for one particular agent' und 'even though the agent's subagents (formerly topics) and actions are configured correctly' lenken weg von der Agent-Konfiguration hin zu individuellen Nutzerrechten."
+      "'Agentforce Employee agent' und 'Flow configured to run in user context' legen fest, dass sowohl Agent als auch Flow mit den Rechten des angemeldeten Mitarbeiters laufen.",
+      "'consistently fails for one specific employee' und 'even though the subagent and action setup work for everyone else' lenken von der Agentenkonfiguration auf die individuellen Nutzerrechte."
     ],
-    "germanExplanation": "Agentforce-Agenten handeln im Berechtigungsrahmen des zugrunde liegenden Nutzers; fehlende Feld- oder Objektrechte bei einem einzelnen Nutzer verhindern die Aktion, auch wenn die Agent-Konfiguration selbst korrekt ist.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Ein Agentforce Employee Agent läuft im Ausführungskontext des angemeldeten internen Nutzers. Da auch die verknüpfte Flow-Action im User Context läuft, greifen beide Prüfungen gemeinsam auf Profil, Permission Sets und Feldsicherheit dieses einzelnen Mitarbeiters zurück.",
+    "source": "Salesforce Help: Agent Execution Context and Data Access by Type (ai.agent_execution_data.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_execution_data.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-trust-layer",
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "q-adm-116",
@@ -6898,25 +6905,25 @@
     "options": [
       {
         "id": "b",
-        "text": "A single Action",
+        "text": "A single Action defined without any surrounding topic or subagent container",
         "correct": false,
         "explanation": "Eine einzelne Action ist eine konkrete Fähigkeit, kein übergeordnetes Gruppierungskonzept für mehrere zusammengehörige Fähigkeiten."
       },
       {
         "id": "c",
-        "text": "A Prompt Template with merge fields",
+        "text": "A Prompt Template configured with dynamic record merge fields and inputs",
         "correct": false,
         "explanation": "Betrifft die Formulierung von Texten, nicht die strukturelle Gruppierung von Fähigkeiten."
       },
       {
         "id": "d",
-        "text": "A Permission Set",
+        "text": "A Permission Set assigned directly to the dedicated agent user record",
         "correct": false,
         "explanation": "Steuert Zugriffsrechte, keine inhaltliche Gruppierung von Agenten-Fähigkeiten."
       },
       {
         "id": "a",
-        "text": "A Subagent (formerly Topic)",
+        "text": "A Subagent (formerly Topic) in Agentforce Builder (formerly Agent Builder)",
         "correct": true,
         "explanation": "Subagents (früher Topics) bündeln zusammengehörige Actions und Anweisungen zu einem klar abgegrenzten Themenbereich innerhalb eines Agenten."
       }
@@ -6927,9 +6934,12 @@
     "germanExplanation": "Subagents (früher Topics) bündeln thematisch zusammengehörige Actions und Anweisungen innerhalb eines Agentforce-Agenten und grenzen sie von anderen Themenbereichen ab.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5"
+      ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-subagent-routing"
   },
@@ -6947,38 +6957,41 @@
     "options": [
       {
         "id": "a",
-        "text": "AgentExchange (formerly AppExchange), the Salesforce marketplace for apps and agent components.",
+        "text": "AgentExchange (formerly AppExchange), the marketplace for partner agent assets.",
         "correct": true,
-        "explanation": "AgentExchange (früher AppExchange) bietet neben Apps auch vorgefertigte Agent-Aktionen und Prompts von Partnern zur Installation an."
+        "explanation": "Über AgentExchange (früher AppExchange) beziehen Administratoren vorgefertigte Partner-Subagents, Actions (z. B. Flows oder Prompt Templates) und Apps zur Installation."
       },
       {
         "id": "b",
-        "text": "Schema Builder.",
+        "text": "Schema Builder, the visual diagram canvas for custom CRM objects and fields.",
         "correct": false,
-        "explanation": "Dient der Datenmodellierung, keine Quelle für vorgefertigte Agent-Aktionen."
+        "explanation": "Schema Builder dient der grafischen Datenmodellierung von Objekten und Feldern, nicht dem Bezug von Partner-Vorlagen."
       },
       {
         "id": "c",
-        "text": "Setup Audit Trail, the log of configuration changes where components can be downloaded and installed.",
+        "text": "Setup Audit Trail, the change log listing recent configuration modifications.",
         "correct": false,
-        "explanation": "Protokolliert Konfigurationsänderungen, ist keine Quelle für installierbare Vorlagen."
+        "explanation": "Der Setup Audit Trail protokolliert Konfigurationsänderungen in der Org und ist kein Marktplatz für installierbare Komponenten."
       },
       {
         "id": "d",
-        "text": "Report Builder.",
+        "text": "Report Builder, the drag-and-drop editor for creating tabular CRM reports.",
         "correct": false,
-        "explanation": "Erstellt Reports, keine Agent-Funktionalität."
+        "explanation": "Report Builder erstellt Auswertungen und Berichte auf Salesforce-Daten, stellt aber keine Agent-Vorlagen bereit."
       }
     ],
     "signalWordAnalysis": [
       "'pre-built agent action template published by a partner' verweist direkt auf AgentExchange (früher AppExchange) als Quelle installierbarer Agent-Komponenten."
     ],
     "germanExplanation": "AgentExchange (früher AppExchange) stellt neben Apps auch vorgefertigte Agent-Aktionen und Prompts von Partnern bereit, die sich als Paket installieren lassen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "source": "Salesforce Developers: Agentforce Action Types on AgentExchange (agentexchange-agentforce-action-types.html) & Knowledge Article 005387252",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=005387252&language=en_US&type=1",
+      "url": "https://developer.salesforce.com/docs/platform/appexchange-install-guide/guide/agentexchange-agentforce-action-types.html",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=005387252&language=en_US&type=1"
+      ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentexchange-solutions"
   },
@@ -6996,38 +7009,41 @@
     "options": [
       {
         "id": "b",
-        "text": "No – Agentforce can only be used internally by a company's own employees and is never suitable for any kind of customer-facing self-service, regardless of how repetitive the questions are.",
+        "text": "No – Agentforce only supports internal employee requests and cannot serve external customers on self-service channels.",
         "correct": false,
-        "explanation": "Agentforce kann durchaus für kundengerichtete Self-Service-Szenarien eingesetzt werden."
+        "explanation": "Agentforce for Service ist ausdrücklich für kundenorientierte Self-Service-Szenarien geeignet."
       },
       {
         "id": "a",
-        "text": "Yes – this is a well-suited use case, since it involves a high volume of repetitive, data-lookup-based questions that benefit from instant, 24/7 self-service.",
+        "text": "Yes – high-volume, repetitive order inquiries grounded in CRM data are a classic Agentforce for Service use case.",
         "correct": true,
-        "explanation": "Hohes Volumen, wiederkehrende Fragen, Antworten aus vorhandenen Daten und Verfügbarkeit rund um die Uhr sprechen für einen Agentforce-Agenten."
+        "explanation": "Hohes Volumen, wiederkehrende Bestellstatus-Fragen auf Basis von Bestelldaten und ständige Verfügbarkeit sind ein Standard-Anwendungsfall von Agentforce for Service."
       },
       {
         "id": "c",
-        "text": "No – order status can only ever be communicated by a human agent.",
+        "text": "No – order status lookups require manual verification by a live service agent for every customer interaction.",
         "correct": false,
-        "explanation": "Datenbasierte, wiederkehrende Statusabfragen sind ein klassischer, gut geeigneter Anwendungsfall für einen Agenten."
+        "explanation": "Datenbasierte, wiederkehrende Statusabfragen können automatisiert über Standard-Subagents und Actions bearbeitet werden."
       },
       {
         "id": "d",
-        "text": "Yes, but only if the company completely removes all live human agents.",
+        "text": "Yes – provided the organization removes all live human support agents and disables standard case escalation.",
         "correct": false,
-        "explanation": "Der Einsatz eines Agenten schließt menschliche Agenten nicht zwingend aus; beides kann parallel bestehen."
+        "explanation": "Der Einsatz eines Service Agent schließt menschliche Mitarbeiter nicht aus; Eskalationen an Live-Agenten bleiben regulärer Bestandteil."
       }
     ],
     "signalWordAnalysis": [
       "'is an Agentforce agent an appropriate use case here' verlangt eine begründete Bewertung anhand von Volumen, Wiederholbarkeit und Datenbasiertheit der Anfrage."
     ],
     "germanExplanation": "Hohe Volumina wiederkehrender, datenbasierter Fragen mit Bedarf an permanenter Verfügbarkeit sind ein typischer, gut geeigneter Anwendungsfall für einen Agentforce-Agenten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "source": "Trailhead: Explore Use Cases for Agentforce for Service (agentforce-service-agent-quick-look) & Salesforce Help: ai.agent_builder_explore.htm",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-service-agent-quick-look/explore-use-cases-for-agentforce-for-service",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-use-cases"
   },
@@ -7045,41 +7061,42 @@
     "options": [
       {
         "id": "b",
-        "text": "Prompt wording alone.",
+        "text": "Prompt wording and conversational phrasing written inside the subagent instructions.",
         "correct": false,
-        "explanation": "Beeinflusst nur die Formulierung der Antworten, nicht den tatsächlichen Datenzugriff."
+        "explanation": "Prompt-Formulierungen steuern nur Antwortstil und Anleitung, erzwingen aber keinen Objekt-, Feld- oder Datensatzzugriff."
       },
       {
         "id": "c",
-        "text": "The agent's Conversation Preview settings.",
+        "text": "Simulation settings of the Preview panel in Agentforce Builder (formerly Agent Builder).",
         "correct": false,
-        "explanation": "Dient nur dem Testen von Konversationen, steuert keine Zugriffsrechte."
+        "explanation": "Die Preview im Agentforce Builder (früher Agent Builder) dient nur dem Testen von Äußerungen vor dem Go-Live und steuert keine Laufzeit-Zugriffsrechte."
       },
       {
         "id": "a",
-        "text": "Agent Permissions, tied to the security context the agent runs in.",
+        "text": "Agent permissions and the security context in which the agent executes at runtime.",
         "correct": true,
-        "explanation": "Agent Permissions bestimmen den konkreten Zugriffsrahmen (Datensätze/Felder) eines Agenten zur Laufzeit, unabhängig von der konzeptionellen Definition der Subagents (früher Topics)/Actions."
+        "explanation": "Ein Employee Agent läuft als angemeldeter Nutzer, ein Service Agent meist als dedizierter Agent User; bei Flow-Actions zählt zusätzlich der Flow-Kontext (User oder System Context)."
       },
       {
         "id": "d",
-        "text": "The Lightning App Builder page the agent is embedded on.",
+        "text": "The Lightning App Builder page layout where the customer chat component is placed.",
         "correct": false,
-        "explanation": "Betrifft nur die visuelle Platzierung, nicht die zugrunde liegenden Zugriffsrechte."
+        "explanation": "Die Platzierung auf einer Lightning-Seite legt nur die Oberflächeneinbindung fest, nicht welche Daten der Agent lesen oder ändern darf."
       }
     ],
     "signalWordAnalysis": [
-      "'strictly control which specific records and fields' und 'can access at runtime' und 'separate from' unterscheiden bewusst Fähigkeitsdefinition von tatsächlichem Zugriff, also Agent Permissions."
+      "'strictly control which specific records and fields' und 'access at runtime' sowie 'separate from' grenzen die technische Zugriffskontrolle von der fachlichen Beschreibung der Subagents und Actions ab."
     ],
-    "germanExplanation": "Agent Permissions steuern den konkreten Zugriff eines Agenten auf Datensätze und Felder zur Laufzeit und sind von der reinen konzeptionellen Definition der Subagents (früher Topics)/Actions zu unterscheiden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Der tatsächliche Datenzugriff zur Laufzeit hängt vom Ausführungskontext und seinen Berechtigungen ab: Employee Agents laufen als angemeldeter Nutzer, Service Agents in der Regel als eigener Agent User (ohne nutzerbezogene Verifizierung), und bei Flow-Actions greift zusätzlich der Flow-Kontext.",
+    "source": "Salesforce Help: Agent Execution Context and Data Access by Type (ai.agent_execution_data.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_execution_data.htm&language=en_US&type=5",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=ai.agent_manage_aea_access.htm&language=en_US&type=5"
       ],
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-trust-layer"
   },
@@ -7097,34 +7114,34 @@
     "options": [
       {
         "id": "c",
-        "text": "Delete the agent's previous version history entirely.",
+        "text": "Delete the agent's previous saved version history and audit logs completely.",
         "correct": false,
-        "explanation": "Unnötig und potenziell riskant; das Löschen der Historie ist kein notwendiger oder empfohlener Schritt vor einer Veröffentlichung."
+        "explanation": "Das Löschen früherer Versionen oder Protokolle ist kein erforderlicher Schritt vor einem Update und erschwert zudem die Nachvollziehbarkeit."
       },
       {
         "id": "a",
-        "text": "Test the updated behavior with sample conversations in the Preview.",
+        "text": "Test the updated behavior with sample utterances in the Preview panel.",
         "correct": true,
-        "explanation": "Die Conversation Preview erlaubt leichtgewichtiges Testen der aktualisierten Formulierungen/Logik, bevor die Änderung live geht."
+        "explanation": "Über die Preview im neuen Agentforce Builder (früher Agent Builder; im Legacy Builder: Conversation Preview) testest du aktualisierte Formulierungen und Abläufe vor der Veröffentlichung."
       },
       {
         "id": "d",
-        "text": "Disable Preview permanently after testing once.",
+        "text": "Disable the Preview panel permanently once a single utterance has succeeded.",
         "correct": false,
-        "explanation": "Es gibt keinen Grund, das Testwerkzeug dauerhaft zu deaktivieren; es bleibt für künftige Updates nützlich."
+        "explanation": "Die Preview bleibt für künftige Änderungen ein zentrales Testwerkzeug und muss vor einer Veröffentlichung nicht abgeschaltet werden."
       },
       {
         "id": "b",
-        "text": "Re-review the agent's permissions and security context to confirm they still match the intended scope.",
+        "text": "Verify that the agent's permissions and security context still fit the scope.",
         "correct": true,
-        "explanation": "Da Agenten im Sicherheitskontext des zugrunde liegenden Nutzers handeln, muss vor jeder Veröffentlichung sichergestellt werden, dass Berechtigungen weiterhin dem gewünschten Zugriffsrahmen entsprechen."
+        "explanation": "Da Agenten je nach Typ im Kontext des Nutzers oder eines Agent Users handeln, müssen Berechtigungen und Zugriffsrahmen vor jeder Aktivierung geprüft werden."
       }
     ],
     "signalWordAnalysis": [
       "'which two' markiert eine Multiple-Select-Frage.",
-      "'Before publishing an update' und 'already-deployed' verlangen sowohl funktionales Testen (Preview) als auch eine erneute Sicherheitsprüfung vor dem Go-Live."
+      "'Before publishing an update' und 'already-deployed' verlangen funktionale Tests in der Preview sowie eine erneute Sicherheitsprüfung vor der Aktivierung."
     ],
-    "germanExplanation": "Vor der Veröffentlichung einer Aktualisierung an einem produktiven Agentforce-Agenten sollten sowohl das Verhalten über die Conversation Preview getestet als auch Berechtigungen/Sicherheitskontext erneut geprüft werden.",
+    "germanExplanation": "Vor dem Veröffentlichen einer Änderung an einem aktiven Agentforce-Agenten sollten sowohl das Verhalten in der Preview getestet als auch Berechtigungen und Ausführungskontext erneut überprüft werden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
@@ -7132,7 +7149,7 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-builder"
   },
@@ -12682,19 +12699,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Scheduled Flow CSV export attachments",
+        "text": "Scheduled Flow CSV export attachments emailed to support managers daily",
         "correct": false,
         "explanation": "Ein Export liefert Dateien, aber keine aktuellen Werte im Prompt."
       },
       {
         "id": "b",
-        "text": "Validation Rule error message variables",
+        "text": "Validation Rule error message variables configured on the Case object",
         "correct": false,
         "explanation": "Fehlermeldungen einer Regel haben mit Prompt-Vorlagen nichts zu tun."
       },
       {
         "id": "c",
-        "text": "Static Agent Instructions in the Subagent (formerly Topic) description",
+        "text": "Static instructions written into the Subagent description in Agentforce",
         "correct": false,
         "explanation": "Statische Anweisungen enthalten keine Werte aus dem aktuellen Case."
       },
@@ -12706,14 +12723,14 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Prompt Builder\", \"dynamically pull the current Case's Subject, Description, and parent Account.Name at runtime without writing Apex code\"."
+      "'Prompt Builder', 'dynamically pull the current Case's' und 'at runtime without writing Apex code' sowie 'insert live record data into the prompt template' verweisen auf Record Merge Fields."
     ],
     "germanExplanation": "In Prompt Builder werden Live-Felder aus Salesforce-Datensätzen und verknüpften Objekten über Merge Fields (`{!$Input:...}`) dynamisch zur Laufzeit in die Prompt-Vorlage eingebunden.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Ground Prompt Templates with Record Merge Fields.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.prompt_builder_ground_merge_fields.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions with the Einstein for Platform, or Einstein or Agentforce for Sales or Service add-on, or Agentforce Foundations",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "prompt-builder"
   },
@@ -12779,7 +12796,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "questionText": "Agent testers have a set of approved sample utterances and explicit expectations for the selected action. They want repeatable regression checks after instruction changes. Which two choices make the checks repeatable? (Choose two.)",
-    "questionTextDe": "Ein Team hat freigegebene Beispielanfragen und erwartete Aktionen. Nach Änderungen sollen die Regressionstests wiederholbar sein. Welche zwei Schritte helfen? (Wähle zwei.)",
+    "questionTextDe": "Agenten-Tester verfügen über eine Reihe freigegebener Beispielanfragen und explizite Erwartungen für die erwartete Aktion je Anfrage. Sie möchten nach Änderungen an den Instructions wiederholbare Regressionstests durchführen. Welche zwei Auswahlmöglichkeiten machen die Prüfungen wiederholbar? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -12816,7 +12833,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-routing-boundaries-and-testing"
   },

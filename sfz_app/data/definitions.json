@@ -1450,15 +1450,21 @@
     "cefr": "B2",
     "format": "definition-matching",
     "difficulty": "medium",
-    "term": "Conversation Preview",
-    "definition": "A testing view in Agentforce Builder (formerly Agent Builder) simulating agent chats pre-launch.",
+    "term": "Preview",
+    "definition": "A testing panel in Agentforce Builder (formerly Agent Builder) simulating agent chats pre-launch.",
     "distractorDefinitions": [
-      "A dedicated authoring studio used to write, ground, and test reusable generative prompt templates.",
+      "A dedicated authoring studio used to write, ground, and test reusable prompt templates.",
       "A focused subagent bundling instructions and actions around one specific customer request.",
-      "An executable capability wired to Flow or Apex allowing an AI agent to modify records."
+      "An executable capability wired to Flow or Apex allowing an AI agent to modify CRM records."
     ],
-    "germanExplanation": "Eine Testfunktion im Agentforce Builder (früher Agent Builder), mit der ein Administrator eine Konversation mit einem Agenten simulieren kann, bevor dieser live geht.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Die Testansicht ‚Preview‘ im aktuellen Agentforce Builder (früher Agent Builder), mit der ein Administrator Konversationen mit einem Agenten simulieren kann, bevor dieser live geht (im Legacy Builder heißt die Ansicht ‚Conversation Preview‘).",
+    "source": "Salesforce Help: Explore Agentforce Builder (ai.agent_builder_tour.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-builder"
   },
   {
     "id": "def-adm-067",
@@ -1468,14 +1474,20 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Agent Permission",
-    "definition": "User-based access rights governing which objects and actions an agent uses.",
+    "definition": "Execution-context rights governing which objects and records an agent uses.",
     "distractorDefinitions": [
       "Written instructions and grounding context guiding how an AI agent responds.",
       "A builder simulation panel letting admins test agent replies before rollout.",
       "A modular Agentforce subagent grouping related rules around one task domain."
     ],
-    "germanExplanation": "Die auf dem zugrundeliegenden Nutzer basierenden Zugriffsrechte, die festlegen, welche Objekte, Felder und Actions ein Agentforce-Agent nutzen darf.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Zugriffsrechte gemäß Ausführungskontext: Ein Employee Agent läuft als angemeldeter Nutzer, ein Service Agent in der Regel als dedizierter Agent User; bei Flow-Actions zählt zusätzlich der Flow-Kontext (User oder System Context).",
+    "source": "Salesforce Help: Agent Execution Context and Data Access by Type (ai.agent_execution_data.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_execution_data.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-trust-layer"
   },
   {
     "id": "def-adm-068",

@@ -610,36 +610,37 @@
         "options": [
           {
             "id": "b",
-            "text": "Skip testing altogether and activate the agent right away, since Agentforce agents are pre-validated by Salesforce for every possible use case.",
+            "text": "Skip pre-launch testing and activate the agent immediately because standard templates are pre-validated.",
             "correct": false,
             "explanation": "Widerspricht der Anforderung, vor dem Go-Live selbst zu prüfen, ob der Agent korrekt funktioniert."
           },
           {
             "id": "c",
-            "text": "Only check the agent's response time.",
+            "text": "Check only the average response latency of the underlying language model without checking actions.",
             "correct": false,
             "explanation": "Reagiert nicht auf die Anforderung, korrektes Verhalten und Berechtigungen zu prüfen."
           },
           {
             "id": "a",
-            "text": "Use the preview in Agentforce Builder (formerly Agent Builder) to test responses, and review the agent's permissions.",
+            "text": "Test responses in the Agentforce Builder (formerly Agent Builder) Preview and review permissions.",
             "correct": true,
-            "explanation": "Die Preview testet Antworten vor dem Go-Live; die Berechtigungen des Agent-Users bestimmen, welche Daten der Agent lesen oder ändern kann."
+            "explanation": "Die Preview testet Antworten vor dem Go-Live; die Berechtigungen bestimmen, welche Daten der Agent lesen oder ändern kann."
           },
           {
             "id": "d",
-            "text": "Grant the agent full administrator permissions in the production org and check after one week whether any access errors have been reported by users.",
+            "text": "Assign full system administrator permissions in production and review error logs one week after launch.",
             "correct": false,
             "explanation": "Widerspricht dem Sicherheitsprinzip minimaler Berechtigungen und 'cannot take unintended actions'."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator tun, bevor er den Agenten in die Produktion übernimmt?"
       }
     ],
     "signalWordAnalysis": [
-      "'must confirm the agent behaves correctly and cannot take unintended actions' verweist auf Testing (Conversation Preview) und Berechtigungsprüfung."
+      "'must confirm the agent behaves correctly and cannot take unintended actions' verweist auf Tests in der Preview und eine Prüfung der Berechtigungen."
     ],
-    "germanExplanation": "Vor dem produktiven Einsatz eines Agentforce-Agenten gehören Testen über die Conversation Preview und die Prüfung der Agent-Berechtigungen zu den Pflichtaufgaben des Administrators.",
+    "germanExplanation": "Vor dem produktiven Einsatz eines Agentforce-Agenten gehören Tests über die Preview im Agentforce Builder (früher Agent Builder) sowie die Überprüfung der Agent-Berechtigungen zu den Pflichtaufgaben des Administrators.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
@@ -647,9 +648,10 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-trust-layer",
+    "scenarioDe": "Universal Containers möchte, dass ein Agentforce-Agent einfache Kundenfragen zum Bestellstatus direkt auf der Website beantwortet und nur bei zu komplexen Anfragen an einen menschlichen Mitarbeiter eskaliert. Vor dem Produktivgang muss der Administrator sicherstellen, dass sich der Agent korrekt verhält und keine unbeabsichtigten Aktionen ausführen kann."
   },
   {
     "id": "read-fnd-001",
@@ -3923,7 +3925,7 @@
     "id": "read-adm-057",
     "certification": "administrator",
     "examDomainId": "adm-agentforce",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -3943,30 +3945,30 @@
           },
           {
             "id": "c",
-            "text": "Attach a static PDF file as the only grounding source.",
+            "text": "Attach a static PDF file to the subagent as the sole grounding data source.",
             "correct": false,
             "explanation": "Grounding liefert Fakten für Antworten, definiert aber nicht die Auswahlkriterien des Subagenten."
           },
           {
             "id": "a",
-            "text": "Refine the subagent's Name and Classification Description for the Agent Router.",
+            "text": "Refine the subagent's Name and Description fields for classification.",
             "correct": true,
-            "explanation": "Die Auswahl des richtigen Subagenten durch den Agent Router basiert ausschließlich auf Name und Classification Description des Subagenten (während Instructions erst das Verhalten danach steuern und Beispieläußerungen als Testfälle dienen)."
+            "explanation": "Die Auswahl des richtigen Subagenten durch den Agent Router basiert auf Name und Description des Subagenten (während Instructions erst das Verhalten danach steuern und Beispieläußerungen als Testfälle dienen)."
           },
           {
             "id": "d",
-            "text": "Retrain the underlying Large Language Model with customer chat logs.",
+            "text": "Retrain the underlying Large Language Model with historical chat transcripts.",
             "correct": false,
-            "explanation": "Die Auswahl erfolgt deklarativ über Beschreibung und Anweisungen des Subagenten, nicht durch eigenes Neutrainieren des LLM."
+            "explanation": "Die Auswahl erfolgt deklarativ über Name und Description des Subagenten, nicht durch eigenes Neutrainieren des LLM."
           }
         ],
         "difficulty": "easy"
       }
     ],
     "signalWordAnalysis": [
-      "'reliably selects this subagent at runtime' verweist auf Name und Classification Description für den Agent Router – klar getrennt von Instructions (Verhalten nach Auswahl)."
+      "'reliably selects this subagent at runtime' verweist auf Name und Description für den Agent Router – klar getrennt von Instructions (Verhalten nach Auswahl)."
     ],
-    "germanExplanation": "Name und Classification Description legen fest, wann der Agent Router einen Subagenten auswählt; die Instructions bestimmen erst danach, wie sich der Subagent im Gespräch verhält und welche Actions er ausführt. Beispieläußerungen sind Testfälle, kein separates Training.",
+    "germanExplanation": "Name und Description (im Legacy Builder: Classification Description) legen fest, wann der Agent Router einen Subagenten auswählt; die Instructions bestimmen erst danach, wie sich der Subagent im Gespräch verhält und welche Actions er ausführt. Beispieläußerungen sind Testfälle.",
     "source": "Eigene Formulierung; Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
     "topicKey": "agentforce-subagent-routing",
     "scenarioDe": "Ein Administrator entwirft einen benutzerdefinierten Subagent (früher Topic) für Sendungsverfolgung in Agentforce. Während Beispielsätze wie ‚Wo ist meine Bestellung?‘ als Testfälle nützlich sind, muss der Administrator sicherstellen, dass der Agent Router zur Laufzeit zuverlässig diesen Subagent auswählt.",
@@ -3977,8 +3979,8 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
         "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent"
       ],
-      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (Agentforce)",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4021,7 +4023,8 @@
             "explanation": "Grounding verbindet die Antworten des Agenten mit echten, aktuellen Salesforce-Daten statt nur allgemeinem KI-Wissen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Konzept stellt sicher, dass die Antworten des Agenten auf echten Salesforce-Daten basieren?"
       }
     ],
     "signalWordAnalysis": [
@@ -4035,9 +4038,10 @@
         "https://help.salesforce.com/s/articleView?id=service.einstein_generative_ai_grounding_setup.htm&language=en_US&type=5"
       ],
       "edition": "Enterprise, Performance, and Unlimited Editions with an Einstein for Sales, Einstein for Platform, Einstein for Service, Einstein 1 Service, or Einstein GPT Service add-on",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-trust-layer",
+    "scenarioDe": "Universal Containers möchte, dass sein Agentforce-Agent Fragen zum Bestellstatus auf Basis echter, aktueller Salesforce-Bestelldaten beantwortet, anstatt eine plausibel klingende, aber möglicherweise ungenaue Antwort allein aus allgemeinem Wissen zu erzeugen."
   },
   {
     "id": "read-adm-059",
@@ -4047,7 +4051,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants to reduce the risk of its customer-facing Agentforce agent discussing competitor pricing or issuing unauthorized refunds, combining clear topic boundaries with strict technical enforcement and verification.",
+    "scenario": "Universal Containers wants to reduce the risk of its customer-facing Agentforce agent discussing competitor pricing or issuing unauthorized refunds, combining clear subagent boundaries with strict technical enforcement and verification.",
     "questions": [
       {
         "id": "read-adm-059-q1",
@@ -4058,25 +4062,25 @@
             "id": "a",
             "text": "Agentforce Guardrails, technical action limits, and edge-case tests.",
             "correct": true,
-            "explanation": "Guardrails und Anweisungen steuern das Gesprächsverhalten; weil Textanweisungen allein kein ausnahmsloses Verbot garantieren, musst du Aktionen technisch per Berechtigungen/Flow-Logik begrenzen und Grenzfälle testen."
+            "explanation": "Agentforce-Guardrails und Subagent-Instructions steuern das Gesprächsverhalten; technische Aktionsgrenzen (Berechtigungen, Flow-Logik oder Agent-Script-Regeln) und Grenzwerttests sichern die Durchsetzung zuverlässig ab."
           },
           {
             "id": "b",
-            "text": "Extra sample Utterances added to the subagent test suite.",
+            "text": "Extra sample Utterances added to the subagent evaluation test suite.",
             "correct": false,
-            "explanation": "Utterances helfen bei der Themenerkennung, sie verhindern kein unerwünschtes Verhalten."
+            "explanation": "Utterances helfen beim Testen und der Themenerkennung, verhindern aber kein unerwünschtes Verhalten."
           },
           {
             "id": "c",
-            "text": "A Grounding data library storing approved competitor tables.",
+            "text": "A Grounding data library storing approved competitor pricing tables.",
             "correct": false,
-            "explanation": "Verbindet Antworten mit echten Daten, verhindert aber nicht gezielt bestimmte Themen oder Aktionen."
+            "explanation": "Verbindet Antworten mit Referenzdaten, verhindert aber nicht gezielt unerwünschte Themen oder Aktionen."
           },
           {
             "id": "d",
-            "text": "A new Agent Action invoking an unrestricted Flow.",
+            "text": "A new Agent Action invoking an unrestricted autolaunched Flow model.",
             "correct": false,
-            "explanation": "Fügt eine neue Fähigkeit hinzu, verhindert aber nicht gezielt ein bestimmtes Verhalten."
+            "explanation": "Fügt eine neue Fähigkeit ohne Zugriffsbeschränkung hinzu, statt Risiken technisch einzugrenzen."
           }
         ],
         "difficulty": "medium",
@@ -4084,17 +4088,18 @@
       }
     ],
     "signalWordAnalysis": [
-      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze, also ein Guardrail."
+      "'reduce the risk' und 'combining clear subagent boundaries with strict technical enforcement and verification' verweisen auf Guardrails, technische Aktionsgrenzen und Grenzwerttests.",
+      "'best enforces these boundaries reliably' in der Frage verlangt die zuverlässige Kombination aus Leitplanken, technischer Begrenzung und Verifikation."
     ],
-    "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Topic-Anweisungen definieren zulässiges Verhalten. Da eine bloße Textanweisung kein ausnahmsloses Verbot garantiert, müssen sensible Aktionen zusätzlich technisch über Berechtigungen/Logik eingeschränkt und durch Tests auf Grenzfälle abgesichert werden.",
+    "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Subagent-Instructions definieren das zulässige Verhalten. In Kombination mit technischen Aktionsbeschränkungen über Berechtigungen oder deterministische Logik und gezielten Tests auf Grenzfälle lassen sich die Grenzen verlässlich durchsetzen.",
     "source": "Eigene Formulierung; Trailhead: Explore Agentforce Guardrails and Trust Patterns",
     "topicKey": "agentforce-guardrails",
-    "scenarioDe": "Universal Containers möchte das Risiko minimieren, dass ein kundenorientierter Agentforce-Agent über Wettbewerberpreise spricht oder unbefugte Erstattungen auslöst, und dazu klare thematische Grenzen mit technischer Durchsetzung und Tests kombinieren.",
+    "scenarioDe": "Universal Containers möchte das Risiko minimieren, dass ein kundenorientierter Agentforce-Agent über Wettbewerberpreise spricht oder unbefugte Erstattungen auslöst, und dazu klare Subagent-Grenzen mit strikter technischer Durchsetzung und Tests kombinieren.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/trusted-agentic-ai/explore-agentforce-guardrails-and-trust-patterns",
-      "edition": "Lightning Experience; Agentforce & Einstein Trust Layer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4114,30 +4119,31 @@
         "options": [
           {
             "id": "b",
-            "text": "The Conversation Preview inside Agentforce Builder (formerly Agent Builder) only.",
+            "text": "Only the Preview inside Agentforce Builder (formerly Agent Builder) for manual chats.",
             "correct": false,
-            "explanation": "Bietet nur einen einfachen, weniger strukturierten Testdialog, nicht die systematische Testabdeckung des Testing Centers."
+            "explanation": "Die Preview im Agentforce Builder (früher Agent Builder) dient einzelnen manuellen Testgesprächen, bietet aber keine strukturierten Batch-Tests wie das Testing Center."
           },
           {
             "id": "a",
-            "text": "The Agentforce Testing Center.",
+            "text": "The Agentforce Testing Center for batch test runs and automated scoring.",
             "correct": true,
-            "explanation": "Das Agentforce Testing Center ermöglicht strukturierte Testgespräche mit einem Agenten vor dem Go-Live."
+            "explanation": "Das Agentforce Testing Center ermöglicht strukturierte Testgespräche im Batch-Verfahren inklusive automatischer Auswertung vor dem Go-Live."
           },
           {
             "id": "c",
-            "text": "The Setup Audit Trail.",
+            "text": "The Setup Audit Trail log for reviewing recent administrative changes.",
             "correct": false,
             "explanation": "Protokolliert Konfigurationsänderungen, testet keine Agentengespräche."
           },
           {
             "id": "d",
-            "text": "A Report Subscription.",
+            "text": "A scheduled Report Subscription for emailing weekly service summaries.",
             "correct": false,
-            "explanation": "Versendet Reports nach Zeitplan, hat keinen Bezug zu Agentforce-Tests."
+            "explanation": "Versendet Reports nach Zeitplan und hat keinen Bezug zu Agentforce-Tests."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Werkzeug sollte der Administrator für diese strukturierten Tests verwenden?"
       }
     ],
     "signalWordAnalysis": [
@@ -4148,9 +4154,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-routing-boundaries-and-testing"
+    "topicKey": "agentforce-routing-boundaries-and-testing",
+    "scenarioDe": "Bevor Kunden mit einem neuen Agentforce-Agenten interagieren, möchte Universal Containers eine strukturierte Reihe von Testgesprächen mit typischen Anfragen und Grenzfällen durchführen, um Probleme vor dem Produktivstart zu erkennen."
   },
   {
     "id": "read-fnd-036",

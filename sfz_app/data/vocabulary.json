@@ -4548,17 +4548,23 @@
     "options": [
       "Agentforce Testing Center",
       "Agentforce Builder (formerly Agent Builder)",
-      "Conversation Preview",
+      "Preview",
       "Debug Log"
     ],
     "correctOption": "Agentforce Testing Center",
     "germanExplanation": "Ermöglicht Administratoren, strukturierte Testgespräche mit einem Agenten durchzuführen, bevor dieser live geht.",
-    "salesforceContext": "Geht über die einfache Conversation Preview im Agentforce Builder (früher Agent Builder) hinaus und erlaubt systematischeres Testen.",
+    "salesforceContext": "Geht über die einfache Preview im Agentforce Builder (früher Agent Builder; im Legacy Builder: Conversation Preview) hinaus und erlaubt systematische Batch-Tests vor dem Go-Live.",
     "memoryHook": "Agentforce Testing Center = der strukturierte Testlauf vor dem Go-Live.",
     "confusableTerms": [
       "Agentforce Builder (formerly Agent Builder)"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Agentforce Testing Center (ai.agent_testing_center.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-24"
+    },
+    "topicKey": "agentforce-routing-boundaries-and-testing"
   },
   {
     "id": "vocab-adm-154",

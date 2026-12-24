@@ -181,28 +181,28 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Agentforce-Subagent mit direkter Tonalität und Preview testen",
-    "instructions": "Erstelle in einer Übungsorg mit aktivem Agentforce über Agentforce Builder (früher Agent Builder) einen einfachen Agenten mit einem Subagent (früher Topic), etwa für Öffnungszeiten oder Rückfragen. Passe die gewünschte Tonalität direkt in den Subagent Instructions an – oder binde ein Prompt Template explizit über eine verknüpfte Agent Action ein, da ein Prompt Template den Agenten erst bei tatsächlicher Einbindung beeinflusst – und teste das Verhalten in der Conversation Preview mit drei unterschiedlichen Fragen.",
+    "instructions": "Erstelle in einer Übungsorg mit aktivem Agentforce über Agentforce Builder (früher Agent Builder) einen einfachen Agenten mit einem Subagent (früher Topic), etwa für Öffnungszeiten oder Rückfragen. Passe die gewünschte Tonalität direkt in den Subagent Instructions an – oder binde ein Prompt Template explizit über eine verknüpfte Agent Action ein, da ein Prompt Template den Agenten erst bei tatsächlicher Einbindung beeinflusst – und teste das Verhalten in der Preview (im Legacy Builder: Conversation Preview) mit drei unterschiedlichen Fragen.",
     "environment": "Trailhead Playground mit aktivierter Agentforce-Funktion (Verfügbarkeit je nach Edition/Playground-Typ unterschiedlich)",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (ai.agent_builder_tour.htm und ai.prompt_builder_key_concepts.htm) zu Agentforce Builder und Prompt Builder, geprüft am 2026-12-23",
     "topicKey": "agentforce-subagent-tone-and-preview",
     "steps": [
       "Prüfe vorab, ob deine Übungsorg Agentforce aktiviert hat (z. B. ein spezieller Trailhead Playground für Agentforce-Module), und öffne Agentforce Builder (früher Agent Builder) im Setup.",
-      "Lege einen neuen Agenten an und füge einen benutzerdefinierten Subagent (früher Topic) inklusive klarer Classification Description hinzu.",
+      "Lege einen neuen Agenten an und füge einen benutzerdefinierten Subagent (früher Topic) inklusive klarer Description hinzu.",
       "Steuere die Tonalität direkt in den Subagent Instructions (oder verknüpfe eine Custom Agent Action, die ein aktives Prompt Template aufruft, damit dieses tatsächlich greift).",
-      "Öffne rechts die Conversation Preview und gib mindestens drei unterschiedliche Testfragen rund um dein gewähltes Thema ein.",
-      "Prüfe anhand der Event Logs / Tracer-Ansicht, ob dein Subagent gewählt wurde und die definierte Tonalität in jeder Antwort sichtbar ist."
+      "Öffne die Preview im Agentforce Builder (früher Agent Builder) und gib mindestens drei unterschiedliche Testfragen rund um dein gewähltes Thema ein.",
+      "Prüfe anhand der Canvas-/Tracer-Ansicht (bzw. Event Logs), ob dein Subagent gewählt wurde und die definierte Tonalität in jeder Antwort sichtbar ist."
     ],
     "verificationCriteria": [
       "Der Agent wählt in der Preview anhand der Classification Description den passenden Subagent aus.",
       "Die definierte Tonalität wird sichtbar über Instructions oder eine explizit eingebundene Prompt-Template-Action angewendet.",
       "Drei verschiedene Testfragen wurden protokolliert und bewertet."
     ],
-    "hint": "Ein isoliertes Prompt Template ändert am Agenten noch nichts: Erst wenn es über eine Agent Action im Subagent verdrahtet wird – oder du die Tonalitätsregeln direkt in die Subagent Instructions schreibst –, siehst du die Wirkung in der Conversation Preview.",
+    "hint": "Ein isoliertes Prompt Template ändert am Agenten noch nichts: Erst wenn es über eine Agent Action im Subagent verdrahtet wird – oder du die Tonalitätsregeln direkt in die Subagent Instructions schreibst –, siehst du die Wirkung in der Preview.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
-      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (with Agentforce add-ons)",
-      "checkedAt": "2026-12-23",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?language=en_US&id=ai.prompt_builder_key_concepts.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5"
@@ -568,7 +568,7 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Agentforce-Subagent mit Abgrenzung und Testäußerungen prüfen",
-    "instructions": "Öffne in einer Org mit Agentforce-Zugang (z. B. einem passenden Agentforce-Playground) einen Agenten im Agentforce Builder (früher Agent Builder). Definiere bei einem Subagent (früher Topic) die Zuständigkeit über Name und Classification Description sowie einen klaren Themenausschluss in den Subagent Instructions. Formuliere anschließend mindestens drei konkrete Beispieläußerungen (Testfälle für erlaubte und ausgeschlossene Anfragen) und prüfe sie in der Conversation Preview.",
+    "instructions": "Öffne in einer Org mit Agentforce-Zugang (z. B. einem passenden Agentforce-Playground) einen Agenten im Agentforce Builder (früher Agent Builder). Definiere bei einem Subagent (früher Topic) die Zuständigkeit über Name und Description sowie einen klaren Themenausschluss in den Subagent Instructions. Formuliere anschließend mindestens drei konkrete Beispieläußerungen (Testfälle für erlaubte und ausgeschlossene Anfragen) und prüfe sie in der Preview (im Legacy Builder: Conversation Preview).",
     "environment": "Trailhead Playground oder Developer Edition (Agentforce-Funktionen erforderlich)",
     "estimatedMinutes": 30,
     "source": "Trailhead-Module prototype-the-agent und explore-agentforce-guardrails-and-trust-patterns sowie Salesforce Help (ai.agent_topics.htm), geprüft am 2026-12-23",
@@ -578,18 +578,18 @@
       "Öffne deinen Agenten im Agentforce Builder (früher Agent Builder) und erstelle oder bearbeite einen Subagent (früher Topic).",
       "Lege im Feld Description klar fest, für welche Anfragen der Subagent zuständig ist (Routing-Kriterium für den Agent Router), und schreibe in die Instructions explizit, welche Themen abgelehnt oder nicht beantwortet werden dürfen.",
       "Notiere drei Beispieläußerungen als Testfälle: zwei gültige Kundenanfragen in unterschiedlicher Formulierung und eine klar außerhalb des Geltungsbereichs liegende Anfrage.",
-      "Führe alle drei Testfälle in der Conversation Preview aus und prüfe anhand des Execution-/Tracer-Protokolls, dass gültige Fälle bearbeitet und der ausgeschlossene Fall sauber abgewiesen wird."
+      "Führe alle drei Testfälle in der Preview aus und prüfe anhand der Canvas-Begründung bzw. des Execution-Protokolls, dass gültige Fälle bearbeitet und der ausgeschlossene Fall sauber abgewiesen wird."
     ],
     "verificationCriteria": [
       "Agentforce-Zugang in der Test-Org wurde vorab geprüft.",
-      "Classification Description (Zuständigkeit) und Instructions (Verhaltensgrenzen/Ausschluss) sind sauber getrennt konfiguriert.",
-      "Mindestens drei konkrete Beispieläußerungen (inklusive Ausschlussfall) wurden in der Conversation Preview getestet und ausgewertet."
+      "Description (Zuständigkeit) und Instructions (Verhaltensgrenzen/Ausschluss) sind sauber getrennt konfiguriert.",
+      "Mindestens drei konkrete Beispieläußerungen (inklusive Ausschlussfall) wurden in der Preview getestet und ausgewertet."
     ],
     "hint": "Achte auf die Aufgabenteilung: Name und Description steuern, ob der Agent Router den Subagent auswählt; die Instructions legen fest, wie sich der Subagent danach verhält und welche Anfragen er abweist.",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent",
-      "edition": "Lightning Experience, Agentforce",
-      "checkedAt": "2026-12-23",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_test_prep.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=ai.agent_topics_routing.htm&language=en_US&type=5"
