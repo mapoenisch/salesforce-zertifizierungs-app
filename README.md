@@ -5,7 +5,7 @@
 <h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
 <p align="center">
-  Lern-App für <strong>Salesforce Certified Platform Foundations</strong>. Aktuell: <strong>v1.1</strong>, eine Zwischenstufe auf dem Weg zu v2.0.
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Platform Administrator</strong>. Aktuell: <strong>v2.0</strong>.
 </p>
 
 <p align="center">
@@ -20,22 +20,44 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 
 | Startseite | Tutorial beim ersten Start |
 |---|---|
-| ![Startseite „Heute“ im Hellmodus mit Logo und Knopf „Erste Einheit starten“](docs/bilder/startseite-hell.webp) | ![Tutorial im Dunkelmodus: Sprechblase zu „Heute“ mit dem Knopf „3/10 Weiter“](docs/bilder/tutorial-dunkel.webp) |
+| ![Startseite „Heute“ im Hellmodus mit Logo und Knopf „Erste Einheit starten“](docs/bilder/startseite-hell.webp) | ![Tutorial im Dunkelmodus: Sprechblase zu „Heute“ mit dem Knopf „3/9 Weiter“](docs/bilder/tutorial-dunkel.webp) |
 
-## Stand und Ausblick
+## Stand
 
 | Version | Inhalt | Status |
 |---|---|---|
 | v1.0 | Erste feste Fassung mit Foundations und Administrator | abgeschlossen |
-| **v1.1** | Fehlerbehebung und Umbau des Lernpfads **Foundations** | aktuell |
-| v2.0 | Die zwei weiteren Lernpfade **Platform Administrator** und **Platform Administrator (inkl. Foundations)**, nach demselben Verfahren überarbeitet | geplant |
+| v1.1 | Fehlerbehebung und Umbau des Lernpfads **Foundations** | abgeschlossen |
+| **v2.0** | Überarbeitete Administrator-Inhalte, alle drei Lernpfade wählbar | aktuell |
 
-Bis v2.0 sind die beiden Administrator-Pfade in der App sichtbar, aber als „Under construction“ gesperrt. Ein vorhandener Lernstand bleibt erhalten.
+Die drei Lernpfade:
 
-## Wie die Foundations-Inhalte geprüft sind
+- **Foundations (empfohlen):** die Prüfung am Ende der Weiterbildung, ohne Vorkenntnisse.
+- **Platform Administrator:** nur Administrator-Stoff, Foundations sollte sitzen.
+- **Platform Administrator (inkl. Foundations):** beides in einem gemeinsamen Zwölf-Wochen-Plan.
 
-- **Salesforce-Belege:** Alle 260 Fragen und 39 Lesetexte tragen die Adresse einer offiziellen Salesforce-Seite mit Prüfdatum.
-- **Stichprobe in Salesforce:** 15 Fragen und Lesetexte zur Bedienung sowie eine Praxisaufgabe wurden zusätzlich in einer echten Salesforce Developer Edition nachgesehen, ohne dort etwas zu speichern. Die übrigen Inhalte stützen sich auf die Belege.
+Den Lernpfad kannst du in den Einstellungen wechseln. Dein Lernstand bleibt dabei erhalten.
+
+## Wie die Inhalte geprüft sind
+
+**Salesforce-Belege:** Alle 504 Fragen und 107 Lesetexte tragen die Adresse einer offiziellen Salesforce-Seite mit Prüfdatum. Bei den übrigen Formaten hat nur ein Teil einen eigenen Beleg:
+
+| Einträge mit Salesforce-Beleg | Foundations | Administrator |
+|---|---:|---:|
+| Fragen | 260 von 260 | 244 von 244 |
+| Lesetexte | 39 von 39 | 68 von 68 |
+| Fachbegriffe | 9 von 84 | 25 von 156 |
+| Definitions-Aufgaben | 2 von 42 | 20 von 68 |
+| Praxisaufgaben | 1 von 8 | 12 von 22 |
+
+**Stichprobe in Salesforce:** Ein kleiner Teil wurde zusätzlich in einer echten Salesforce Developer Edition nachgesehen.
+
+- **Foundations:** 15 Fragen und Lesetexte zur Bedienung sowie eine Praxisaufgabe, ohne dort etwas zu speichern.
+- **Administrator, im Kern bestätigt:** sechs Praxisaufgaben und ein Lesetext. Nicht ausgeführt wurden dabei der Datenimport in der einen und der E-Mail-Versand in einer anderen Aufgabe.
+- **Administrator, nur teilweise geprüft:** vier Praxisaufgaben.
+- **Administrator, nicht testbar:** zwei Praxisaufgaben zu Agentforce, weil es dort nicht eingeschaltet war.
+
+Alle anderen Inhalte wurden nicht in Salesforce nachgesehen.
 
 ## Was die App kann
 
@@ -43,7 +65,7 @@ Bis v2.0 sind die beiden Administrator-Pfade in der App sichtbar, aber als „Un
 - **Heute:** zeigt, was in der nächsten Einheit steckt und ob du im Zwölf-Wochen-Plan liegst.
 - **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
 - **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
-- **Glossar:** 84 Fachbegriffe für Foundations mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
+- **Glossar:** die Fachbegriffe deines Lernpfads (84 Foundations, 156 Administrator) mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
 - **Fortschritt:** Trefferquote, Schwachpunkte und Abdeckung nach Prüfungsthema.
@@ -55,13 +77,13 @@ Bis v2.0 sind die beiden Administrator-Pfade in der App sichtbar, aber als „Un
 
 | | Foundations | Administrator | Gesamt |
 |---|---:|---:|---:|
-| Fragen | 260 | 184 | 444 |
+| Fragen | 260 | 244 | 504 |
 | Fachbegriffe | 84 | 156 | 240 |
 | Definitions-Aufgaben | 42 | 68 | 110 |
 | Lesetexte | 39 | 68 | 107 |
 | Praxisaufgaben | 8 | 22 | 30 |
 
-Zu den 107 Lesetexten gehören 127 Teilfragen. Die Administrator-Spalte ist der Bestand, der bis v2.0 überarbeitet wird und derzeit nicht wählbar ist.
+Zu den 107 Lesetexten gehören 127 Teilfragen.
 
 ### Vollprüfung
 
@@ -85,7 +107,7 @@ Salesforce kann Umfang und Gewichte ändern. Prüfe vor der Anmeldung den offizi
 
 ### Online
 
-Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und starte mit dem Lernpfad Foundations. Eine Installation ist nicht nötig.
+Öffne **[mapoenisch.github.io/salesforce-zertifizierungs-app](https://mapoenisch.github.io/salesforce-zertifizierungs-app/)** und wähle beim ersten Start deinen Lernpfad. Für die Prüfung am Ende der Weiterbildung ist Foundations empfohlen. Eine Installation ist nicht nötig.
 
 Nach dem ersten Öffnen läuft die App auch ohne Internet. Ein Update lädt im Hintergrund und gilt ab dem nächsten Öffnen. Bricht es ab, läuft die bisherige Fassung weiter. Lädt die App bei der Umstellung auf diese Fassung einmal nicht, öffne sie mit Internetverbindung erneut.
 
