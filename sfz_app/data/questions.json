@@ -590,7 +590,7 @@
         "id": "a",
         "text": "Order of Execution",
         "correct": true,
-        "explanation": "Die Order of Execution legt diese Reihenfolge fest: Einige Systemprüfungen laufen schon vor dem Before-Save-Flow (Schritt 2), dann folgen Before-Save-Flows (Schritt 3), danach werden die meisten Systemprüfungen zusammen mit den Custom Validation Rules wiederholt (Schritt 5), und erst danach laufen synchrone After-Save-Flows (Schritt 14). Schlägt die Custom Validation fehl, bricht der Speichervorgang vor den After-Save-Flows ab."
+        "explanation": "Die Order of Execution legt diese Reihenfolge fest: Einige Systemprüfungen laufen schon vor dem Before-Save-Flow (Schritt 2), dann folgen Before-Save-Flows (Schritt 3), danach werden die meisten Systemprüfungen wiederholt und die Custom Validation Rules erstmals ausgeführt (Schritt 5), und erst danach laufen synchrone After-Save-Flows (Schritt 14). Schlägt die Custom Validation fehl, bricht der Speichervorgang vor den After-Save-Flows ab."
       },
       {
         "id": "d",
@@ -602,7 +602,7 @@
     "signalWordAnalysis": [
       "'Before-Save record-triggered Flow updated a field' und 'immediately afterward a custom Validation Rule evaluated that updated value and blocked the save, preventing After-Save Flows from running' beschreiben direkt die Salesforce Order of Execution."
     ],
-    "germanExplanation": "Laut Order of Execution laufen erste Systemprüfungen vor Before-Save-Flows (Schritt 2); nach dem Before-Save-Flow (Schritt 3) werden die meisten Systemprüfungen zusammen mit den Custom Validation Rules wiederholt (Schritt 5). Schlägt die Validierung fehl, bricht der Speichervorgang ab, sodass synchrone After-Save-Flows (Schritt 14) gar nicht erst ausgeführt werden.",
+    "germanExplanation": "Laut Order of Execution laufen erste Systemprüfungen vor Before-Save-Flows (Schritt 2); nach dem Before-Save-Flow (Schritt 3) werden die meisten Systemprüfungen wiederholt und die Custom Validation Rules erstmals ausgeführt (Schritt 5). Schlägt die Validierung fehl, bricht der Speichervorgang ab, sodass synchrone After-Save-Flows (Schritt 14) gar nicht erst ausgeführt werden.",
     "source": "Eigene Formulierung; Salesforce Apex Developer Guide: Triggers and Order of Execution (apex-triggers-order-of-execution.html)",
     "topicKey": "order-of-execution",
     "evidence": {
