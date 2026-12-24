@@ -363,45 +363,49 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers runs two very different sales processes: a fast-track process for small deals and a multi-stage process for enterprise deals, each with different picklist values and page layouts on the Opportunity object. What should the administrator configure?",
-    "questionTextDe": "Universal Containers betreibt zwei sehr unterschiedliche Vertriebsprozesse: einen Schnellprozess für kleine Deals und einen mehrstufigen Prozess für Großaufträge, jeweils mit anderen Auswahllisten-Werten und Seitenlayouts auf dem Opportunity-Objekt. Was sollte der Administrator konfigurieren?",
+    "questionText": "Universal Containers runs two distinct Opportunity lifecycles—a fast-track flow for small deals and a multi-stage flow for enterprise deals—each needing different Stage values, other picklist options, and page layouts on the Opportunity object. What should the administrator configure?",
+    "questionTextDe": "Universal Containers betreibt zwei unterschiedliche Opportunity-Lebenszyklen – einen Schnellablauf für kleine Deals und einen mehrstufigen Ablauf für Großaufträge –, die jeweils andere Stage-Werte, weitere Auswahllisten-Werte und Seitenlayouts auf dem Opportunity-Objekt benötigen. Was sollte der Administrator konfigurieren?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Two separate custom objects, one for each deal size.",
+        "text": "Two separate custom objects, each with its own stage picklist values, custom fields, and dedicated page layout.",
         "correct": false,
-        "explanation": "Unnötig aufwendig und trennt Reporting/Automatisierung unnötig, wenn Record Types ausreichen."
+        "explanation": "Unnötig aufwendig und trennt Reporting sowie Automatisierung unnötig, obwohl sich beides auf dem Standardobjekt Opportunity abbilden lässt."
       },
       {
         "id": "c",
-        "text": "One validation rule that blocks the wrong picklist value.",
+        "text": "One validation rule on Opportunity that blocks incompatible stage names and enforces different layout sections.",
         "correct": false,
-        "explanation": "Verhindert falsche Werte, bietet aber keine unterschiedlichen Layouts oder Prozessschritte."
+        "explanation": "Validation Rules prüfen Eingaben beim Speichern, steuern aber keine Seitenlayouts und bieten keine unterschiedlichen Standard-Auswahllistenwerte."
       },
       {
         "id": "a",
-        "text": "Two record types with separate page layouts and picklist value sets.",
+        "text": "Two sales processes, each assigned to a separate Opportunity record type with its own page layout and picklist values.",
         "correct": true,
-        "explanation": "Record Types ermöglichen genau diese Trennung von Geschäftsprozessen, Layouts und Picklist-Werten auf demselben Objekt."
+        "explanation": "Da das Feld ‚Stage‘ auf Opportunity über Sales Processes gesteuert wird, werden zwei Sales Processes erstellt und jeweils einem eigenen Record Type (mit eigenem Page Layout und übrigen Picklist-Werten) zugeordnet."
       },
       {
         "id": "d",
-        "text": "Two separate permission sets.",
+        "text": "Two separate permission sets that restrict Opportunity stage values and assign distinct page layouts per team.",
         "correct": false,
-        "explanation": "Permission Sets steuern Zugriffsrechte, nicht Geschäftsprozesse oder Layouts."
+        "explanation": "Permission Sets steuern Zugriffsrechte auf Objekte, Felder und Funktionen, weisen aber keine Sales Processes, Picklist-Werte oder Page Layouts zu."
       }
     ],
     "signalWordAnalysis": [
-      "'different picklist values and page layouts' auf demselben Objekt ist das Record-Type-Signal."
+      "'different Stage values, other picklist options, and page layouts on the Opportunity object' erfordert zwei Sales Processes (für Opportunity Stage), jeweils zugeordnet zu einem eigenen Record Type."
     ],
-    "germanExplanation": "Record Types sind das Standardwerkzeug, um unterschiedliche Geschäftsprozesse auf einem Objekt abzubilden.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Auf dem Opportunity-Objekt lässt sich das Feld ‚Stage‘ nicht direkt über einen Record Type einschränken, sondern über einen Sales Process. Daher erstellt der Administrator zwei Sales Processes und ordnet jeden einem eigenen Record Type samt passendem Page Layout und übrigen Picklist-Werten zu.",
+    "source": "Eigene Formulierung; Salesforce Help: Tailor Business Processes to Different Record Types Users (platform.customize_recordtype.htm)",
     "topicKey": "record-types",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.customize_processes.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.recordtypes_picklists_limitations.htm&language=en_US&type=5"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -595,15 +599,15 @@
       }
     ],
     "signalWordAnalysis": [
-      "'Before-Save ... updated a field, and immediately afterward a custom Validation Rule ... preventing After-Save Flows' beschreibt direkt die Salesforce Order of Execution."
+      "'Before-Save record-triggered Flow updated a field' und 'immediately afterward a custom Validation Rule evaluated that updated value and blocked the save, preventing After-Save Flows from running' beschreiben direkt die Salesforce Order of Execution."
     ],
     "germanExplanation": "Laut Order of Execution laufen Before-Save-Flows (Schritt 3) vor benutzerdefinierten Validation Rules (Schritt 5); schlägt die Validierung fehl, bricht der Speichervorgang ab, sodass synchrone After-Save-Flows (Schritt 14) gar nicht erst ausgeführt werden.",
     "source": "Eigene Formulierung; Salesforce Apex Developer Guide: Triggers and Order of Execution (apex-triggers-order-of-execution.html)",
     "topicKey": "order-of-execution",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
-      "edition": "Salesforce Platform (Apex & Flow Order of Execution)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3080,35 +3084,35 @@
     "options": [
       {
         "id": "b",
-        "text": "A stricter Validation Rule on the Case object.",
+        "text": "A Validation Rule on Case checking the CreatedDate field before saving escalation records.",
         "correct": false,
-        "explanation": "Validation Rules prüfen Dateneingaben, sie beeinflussen keine Zeitmessung."
+        "explanation": "Validation Rules prüfen Dateneingaben beim Speichern, beeinflussen aber keine Eskalations-Zeitmessung."
       },
       {
         "id": "c",
-        "text": "A Public Group containing all support agents.",
+        "text": "A Public Group containing all regional support agents and managers for weekend routing.",
         "correct": false,
-        "explanation": "Eine Gruppe steuert Sharing/Zuordnung, keine Zeitmessung."
+        "explanation": "Eine Public Group bündelt Nutzer für Sharing oder Zuweisung, steuert aber keine Geschäftszeiten für Eskalationen."
       },
       {
         "id": "d",
-        "text": "A Custom Fiscal Year for the support department.",
+        "text": "A Custom Fiscal Year defining working periods and quarter boundaries for the support team.",
         "correct": false,
-        "explanation": "Fiscal Year betrifft Finanz-/Reportingperioden, nicht Servicezeiten für Cases."
+        "explanation": "Ein Custom Fiscal Year betrifft Finanz- und Berichtsperioden, nicht Servicezeiten für Cases."
       },
       {
         "id": "a",
-        "text": "Business Hours assigned to the case or entitlement.",
+        "text": "Business Hours applied on the escalation rule entry (case or chosen hours) and entitlement hierarchy.",
         "correct": true,
-        "explanation": "Business Hours definieren, wann die Uhr für Fristen wie Erstantwort oder Eskalation überhaupt läuft, inklusive Nächten und Wochenenden."
+        "explanation": "Business Hours auf Case oder Entitlement allein greifen bei der Eskalation nicht: Der Escalation Rule Entry darf nicht auf ‚Ignore business hours‘ stehen, sondern muss ‚Use business hours specified on the case‘ oder ‚Set business hours‘ nutzen; bei Entitlements gilt die Hierarchie Milestone > Entitlement Process > Case."
       }
     ],
     "signalWordAnalysis": [
       "'not incorrectly flagged as overdue' verweist auf eine Zeitmessung, die Nicht-Geschäftszeiten ausschließt.",
-      "'stop counting overnight and on weekends' ist das klare Signal für Business Hours."
+      "'stop counting overnight and on weekends' ist das klare Signal für Business Hours im Escalation Rule Entry und der Entitlement-Logik."
     ],
-    "germanExplanation": "Business Hours legen fest, während welcher Zeiten Eskalations- und Entitlement-Fristen tatsächlich laufen; außerhalb dieser Zeiten pausiert die Uhr.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Business Hours legen fest, während welcher Zeiten Eskalations- und Milestone-Uhren laufen. Bei Escalation Rules reicht die Angabe am Case oder Entitlement allein nicht aus: Der Rule Entry darf nicht auf ‚Ignore business hours‘ bleiben (sonst eskaliert er unabhängig von den Zeiten), sondern muss ‚Use business hours specified on the case‘ verwenden oder eigene Zeiten über ‚Set business hours‘ festlegen. Bei Entitlement Processes greift zudem die Hierarchie Milestone > Entitlement Process > Case.",
+    "source": "Eigene Formulierung; Salesforce Help: Escalation Rule Entries (service.rules_escalation_rule_entry.htm)",
     "topicKey": "case-escalation-rules",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_rule_entry.htm&language=en_US&type=5",
@@ -3116,7 +3120,7 @@
         "https://help.salesforce.com/s/articleView?id=service.entitlements_business_hours.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3133,40 +3137,43 @@
     "options": [
       {
         "id": "a",
-        "text": "Multiple Currencies in Company Settings, with a defined corporate currency and exchange rates.",
+        "text": "Multiple Currencies with active currencies, a corporate currency, and conversion rates.",
         "correct": true,
-        "explanation": "'Multiple Currencies' erlaubt Datensätze in verschiedenen Währungen und rechnet sie für aggregierte Reports in die festgelegte Corporate Currency um."
+        "explanation": "Multiple Currencies erlaubt Beträge in verschiedenen aktiven Währungen und definiert Wechselkurse zur Corporate Currency; in Reports erscheinen Summen standardmäßig in der persönlichen Währung des Nutzers, die Berichtswährung ist über ‚Show | Currencies‘ auswählbar."
       },
       {
         "id": "b",
-        "text": "A formula field that manually converts every single amount to USD using a fixed exchange rate typed into the formula.",
+        "text": "A custom formula field converting every Opportunity amount with a hard-coded exchange rate.",
         "correct": false,
-        "explanation": "Manuelle Formeln sind fehleranfällig und veralten, sobald sich Wechselkurse ändern; das native Feature ist vorgesehen."
+        "explanation": "Manuelle Formeln sind fehleranfällig, veralten bei Kursänderungen und ersetzen keine natives Währungsmanagement."
       },
       {
         "id": "c",
-        "text": "A separate Opportunity object for European deals.",
+        "text": "A separate custom Opportunity object dedicated solely to tracking European customer deals.",
         "correct": false,
-        "explanation": "Unnötig aufwendig; Multiple Currencies löst das Problem auf demselben Objekt."
+        "explanation": "Unnötig aufwendig und trennt die Pipeline; Multiple Currencies löst dies auf demselben Standardobjekt."
       },
       {
         "id": "d",
-        "text": "A Record Type that restricts the Amount field to EUR only.",
+        "text": "A second Opportunity record type that restricts the Amount field to EUR values exclusively.",
         "correct": false,
-        "explanation": "Record Types steuern Prozesse/Layouts, keine Währungslogik."
+        "explanation": "Record Types steuern Prozesse und Layouts, keine Währungsumrechnung oder Berichtssummen."
       }
     ],
     "signalWordAnalysis": [
-      "'in either USD or EUR' zeigt die Notwendigkeit mehrerer Währungen auf demselben Objekt.",
-      "'roll up total pipeline value into a single corporate currency' verweist auf die Umrechnungsfunktion von Multiple Currencies."
+      "'in either USD or EUR' zeigt die Notwendigkeit mehrerer aktiver Währungen auf demselben Objekt.",
+      "'roll up total pipeline value into a single corporate currency' verweist auf Multiple Currencies mit Wechselkursen und wählbarer Berichtswährung."
     ],
-    "germanExplanation": "Multiple Currencies ist die native Lösung, um Datensätze in unterschiedlichen Währungen zu erfassen und dennoch konsolidiert in einer Corporate Currency auszuwerten.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Multiple Currencies ist die native Lösung, um Datensätze in verschiedenen aktiven Währungen zu erfassen und Umrechnungskurse relativ zur Corporate Currency zu pflegen. In Berichten werden Einzelwerte in der Datensatzwährung und Berichtssummen standardmäßig in der persönlichen Währung angezeigt; über ‚Show | Currencies‘ (bzw. Converted-Spalten) lässt sich die Corporate Currency oder jede andere aktive Berichtswährung gezielt auswählen.",
+    "source": "Eigene Formulierung; Salesforce Help: Manage Multiple Currencies (xcloud.admin_currency.htm)",
     "topicKey": "company-settings",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_currency.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=sf.filtering_multiple_currencies.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3183,9 +3190,9 @@
     "options": [
       {
         "id": "b",
-        "text": "The page layout of the Marketing app's main object.",
+        "text": "The Page Layout assignments on the Marketing app's primary custom objects.",
         "correct": false,
-        "explanation": "Page Layouts steuern Felder auf Datensätzen, nicht die Sichtbarkeit einer App im Launcher."
+        "explanation": "Page Layouts steuern Felder auf Datensätzen, nicht die Sichtbarkeit einer App im App Launcher."
       },
       {
         "id": "a",
@@ -3195,13 +3202,13 @@
       },
       {
         "id": "c",
-        "text": "The org-wide default for the Campaign object.",
+        "text": "The Organization-Wide Default sharing setting for the Campaign object.",
         "correct": false,
         "explanation": "OWD steuert Datensatzsichtbarkeit, nicht die App-Sichtbarkeit selbst."
       },
       {
         "id": "d",
-        "text": "The org-wide App Menu ordering for all company users.",
+        "text": "The org-wide App Menu display ordering configured for all company users.",
         "correct": false,
         "explanation": "Das App Menu legt nur die organisationsweite Standardreihenfolge fest und blendet keine Apps pro Profil gezielt aus."
       }
@@ -3215,8 +3222,8 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.users_profiles_assigning_apps.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
-      "checkedAt": "2026-12-23",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?language=en_US&id=platform.perm_sets_assigning_apps.htm&type=5"
       ]
@@ -3390,39 +3397,42 @@
     "options": [
       {
         "id": "b",
-        "text": "They automatically gain access to every custom and standard object in the organization, including all records that previously required a full Salesforce license.",
+        "text": "They automatically gain access to every custom and standard CRM object in the org.",
         "correct": false,
-        "explanation": "Lizenztypen schränken den Zugriff gerade ein, statt ihn zu erweitern."
+        "explanation": "Lizenztypen schränken den Zugriff gerade ein, statt ihn auf alle Objekte auszuweiten."
       },
       {
         "id": "a",
-        "text": "They cannot access standard CRM objects like Opportunities or Campaigns, which are reserved for full Salesforce licenses.",
+        "text": "They lose access to standard CRM objects such as Opportunities, Leads, and Campaigns.",
         "correct": true,
-        "explanation": "Der Lizenztyp bestimmt, auf welche Standardobjekte ein Nutzer überhaupt zugreifen darf; Platform-Lizenzen schließen klassische CRM-Objekte wie Opportunities aus."
+        "explanation": "Die Salesforce-Platform-Lizenz richtet sich an interne Nutzer für Custom Apps ohne vollen Zugriff auf Standard-CRM-Objekte wie Opportunities, Leads oder Campaigns (andere Lizenzen wie Salesforce oder Partner-Lizenzen bieten Zugriff darauf)."
       },
       {
         "id": "c",
-        "text": "They can no longer log into Salesforce at all.",
+        "text": "They can no longer log in to the Salesforce user interface or open custom apps.",
         "correct": false,
-        "explanation": "Der Nutzer kann sich weiterhin anmelden, nur mit eingeschränktem Objektzugriff."
+        "explanation": "Der Nutzer kann sich weiterhin anmelden und auf Custom Apps sowie Kernfunktionen zugreifen, nur mit eingeschränktem Standard-CRM-Zugriff."
       },
       {
         "id": "d",
-        "text": "Their username automatically changes.",
+        "text": "Their username and primary role in the role hierarchy are automatically changed.",
         "correct": false,
-        "explanation": "Der Lizenztyp hat keinen Einfluss auf den Benutzernamen."
+        "explanation": "Der Lizenztyp hat keinen Einfluss auf Benutzernamen oder die bestehende Rollenzuordnung."
       }
     ],
     "signalWordAnalysis": [
       "'most likely implication' verlangt eine Ableitung aus dem Lizenztyp, keine reine Definition."
     ],
-    "germanExplanation": "Der User-Lizenztyp (z. B. Salesforce vs. Salesforce Platform) bestimmt grundlegend, auf welche Standardobjekte ein Nutzer zugreifen kann.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Der User-Lizenztyp (z. B. Salesforce vs. Salesforce Platform) bestimmt grundlegend, auf welche Standardobjekte ein Nutzer zugreifen kann: Die Salesforce-Platform-Lizenz bietet Zugriff auf Custom Apps und Kernfunktionen, aber keinen vollen Zugriff auf Standard-CRM-Objekte wie Forecasts, Leads, Campaigns oder Opportunities.",
+    "source": "Eigene Formulierung; Salesforce Help: Standard User Licenses (platform.users_license_types_available.htm)",
     "topicKey": "company-settings",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.users_license_types_available.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience (Salesforce Platform: Enterprise, Unlimited, Performance, and Developer Editions)",
-      "checkedAt": "2026-12-23"
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=networks_partners_profiles.htm&language=en_US&type=5"
+      ],
+      "edition": "both Salesforce Classic and Lightning Experience, Edition requirements vary for each user license type",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3468,13 +3478,14 @@
     "germanExplanation": "Multi-Factor Authentication (Teil der Identity Verification) verlangt beim Login einen zweiten Faktor und ist der Standardmechanismus für diese Anforderung. Für Admins und privilegierte Nutzer verlangt Salesforce seit 2026 phishing-resistente MFA (Passkeys/Security Keys).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
     "topicKey": "ip-ranges-and-mfa",
+    "keyChangedIn": "2026-12-24.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_identity_mfa.htm&language=en_US&type=5",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=000388982&language=en_US&type=1"
       ],
-      "edition": "Salesforce Classic and Lightning Experience, all editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, all editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3936,45 +3947,49 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers wants Leads coming from event sign-ups to follow a different qualification path, with different required fields and picklist stage values, than Leads coming from inbound website inquiries – all on the standard Lead object. What is the most appropriate configuration?",
-    "questionTextDe": "Universal Containers möchte, dass Leads aus Event-Anmeldungen einem anderen Qualifizierungsweg folgen – mit anderen Pflichtfeldern und Auswahllisten-Phasenwerten – als Leads aus Website-Anfragen, alles auf dem Standard-Lead-Objekt. Was ist die passendste Konfiguration?",
+    "questionText": "Universal Containers wants Leads coming from event sign-ups to follow a different qualification path, with different required fields and status options, than Leads coming from inbound website inquiries – all on the standard Lead object. What is the most appropriate configuration?",
+    "questionTextDe": "Universal Containers möchte, dass Leads aus Event-Anmeldungen einem anderen Qualifizierungsweg folgen – mit anderen Pflichtfeldern und Statuswerten – als Leads aus Website-Anfragen, alles auf dem Standard-Lead-Objekt. Was ist die passendste Konfiguration?",
     "type": "single-choice",
     "options": [
       {
         "id": "b",
-        "text": "Two separate custom objects instead of using Lead.",
+        "text": "Two separate custom objects instead of the standard Lead object, each with its own status field.",
         "correct": false,
-        "explanation": "Unnötig aufwendig, verliert außerdem die native Lead-Convert-Funktionalität."
+        "explanation": "Unnötig aufwendig und verliert außerdem die native Lead-Convert-Funktionalität."
       },
       {
         "id": "c",
-        "text": "A single validation rule that enforces all of the listed fields for every Lead, whatever its source is.",
+        "text": "A single validation rule on Lead that enforces every listed field regardless of the lead source.",
         "correct": false,
-        "explanation": "Würde beide Prozesse gleich behandeln, statt sie zu unterscheiden."
+        "explanation": "Würde beide Qualifizierungswege gleich behandeln, statt sie nach Quelle zu unterscheiden."
       },
       {
         "id": "a",
-        "text": "Two record types on Lead, each with its own picklist values and page layout.",
+        "text": "Two lead processes, each assigned to its own Lead record type with separate page layouts and picklists.",
         "correct": true,
-        "explanation": "Record Types bilden unterschiedliche Geschäftsprozesse mit eigenen Picklist-Werten und Layouts auf demselben Objekt ab, auch beim Lead-Objekt."
+        "explanation": "Das Feld ‚Lead Status‘ wird über Lead Processes gesteuert. Der Administrator erstellt zwei Lead Processes und ordnet jeden einem eigenen Lead Record Type samt Page Layout und weiteren Picklist-Werten zu."
       },
       {
         "id": "d",
-        "text": "A permission set restricting access to the Lead object.",
+        "text": "Two separate permission sets that grant distinct required fields and status values per marketing team.",
         "correct": false,
-        "explanation": "Permission Sets steuern Zugriffsrechte, nicht unterschiedliche Prozessschritte."
+        "explanation": "Permission Sets steuern Zugriffsrechte, aber keine Lead-Statuswerte, Pflichtfelder im Layout oder Qualifizierungsprozesse."
       }
     ],
     "signalWordAnalysis": [
-      "'different qualification path, with different required fields and picklist stage values' und 'all on the standard Lead object' sind das Record-Type-Signal."
+      "'different qualification path, with different required fields and status options' und 'all on the standard Lead object' verweisen auf zwei Lead Processes mit jeweils zugeordnetem Lead Record Type."
     ],
-    "germanExplanation": "Record Types ermöglichen unterschiedliche Geschäftsprozesse, Picklist-Werte und Layouts auf ein und demselben Standardobjekt wie Lead.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Auf dem Standardobjekt Lead lässt sich das Feld ‚Lead Status‘ nicht direkt über Record Types einschränken, sondern über Lead Processes. Daher erstellt man zwei Lead Processes und ordnet jeden einem eigenen Record Type mit passendem Page Layout und übrigen Picklist-Werten zu.",
+    "source": "Eigene Formulierung; Salesforce Help: Tailor Business Processes to Different Record Types Users (platform.customize_recordtype.htm)",
     "topicKey": "record-types",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.customize_processes.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=platform.recordtypes_picklists_limitations.htm&language=en_US&type=5"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -10197,50 +10212,51 @@
     "format": "scenario-question",
     "difficulty": "hard",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Support users may log in only from the corporate VPN IP ranges. Idle sessions must end after 30 minutes. MFA stays enabled. Which two settings are required? (Choose two.)",
-    "questionTextDe": "Der Support darf sich nur aus den Firmen-VPN-Bereichen anmelden. Sitzungen enden nach 30 Minuten Inaktivität; MFA bleibt aktiv. Welche zwei Einstellungen sind nötig? (Wähle zwei.)",
+    "questionText": "Support users may log in only from the corporate VPN IP ranges, must have a configured 30-minute inactivity timeout, and must keep MFA enabled. Which two settings are required? (Choose two.)",
+    "questionTextDe": "Support-Mitarbeitende dürfen sich nur aus den Firmen-VPN-IP-Bereichen anmelden, benötigen ein konfiguriertes Inaktivitäts-Timeout von 30 Minuten und müssen MFA aktiviert lassen. Welche zwei Einstellungen sind nötig? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
         "id": "a",
-        "text": "Set the applicable session timeout to 30 minutes",
+        "text": "Configure the applicable session timeout setting to 30 minutes.",
         "correct": true,
-        "explanation": "Dieser Wert beendet Sitzungen nach 30 Minuten ohne Aktivität."
+        "explanation": "Dieser eingestellte Timeout-Wert steuert die Inaktivitätsgrenze (Salesforce aktualisiert die letzte Aktivitätszeit alle 5 Minuten, sodass eine Sitzung bis zu 35 Minuten dauern kann)."
       },
       {
         "id": "b",
-        "text": "Set Login IP Ranges on the support team profiles",
+        "text": "Configure Login IP Ranges on the support team's user profiles.",
         "correct": true,
-        "explanation": "Anmeldungen außerhalb dieser Bereiche werden abgelehnt."
+        "explanation": "Anmeldungen außerhalb dieser Profil-IP-Bereiche werden vollständig abgelehnt."
       },
       {
         "id": "c",
-        "text": "Disable MFA for support users",
+        "text": "Disable Multi-Factor Authentication for all support user profiles.",
         "correct": false,
-        "explanation": "MFA soll laut Aufgabe aktiv bleiben."
+        "explanation": "MFA soll laut Aufgabe aktiv bleiben und ist für UI-Anmeldungen vorgeschrieben."
       },
       {
         "id": "d",
-        "text": "Set only org-level Trusted IP Ranges",
+        "text": "Configure only org-wide Trusted IP Ranges in Network Access.",
         "correct": false,
-        "explanation": "Diese Bereiche ersparen nur die zusätzliche Prüfung. Andere IP-Adressen bleiben möglich."
+        "explanation": "Diese Bereiche ersparen nur die zusätzliche Identitätsprüfung; andere IP-Adressen bleiben weiterhin möglich."
       }
     ],
     "signalWordAnalysis": [
       "'only from the corporate VPN IP ranges' verlangt Login IP Ranges im Profil statt bloß org-weiter Trusted IP Ranges.",
-      "'Idle sessions must end after 30 minutes' verweist auf das Session-Timeout im Profil oder der Org.",
-      "'MFA stays enabled' schließt das Abschalten von MFA aus."
+      "'configured 30-minute inactivity timeout' verweist auf den Timeout-Wert im Profil oder in den Session Settings.",
+      "'keep MFA enabled' schließt das Abschalten von MFA aus."
     ],
-    "germanExplanation": "Profil-IP-Bereiche verweigern andere IP-Adressen. Der wirksame Timeout steuert die Inaktivität.",
-    "source": "https://help.salesforce.com/s/articleView?id=platform.login_ip_ranges.htm&language=en_US ; https://help.salesforce.com/s/articleView?id=platform.users_profiles_session.htm&type=5",
+    "germanExplanation": "Profil-IP-Bereiche verweigern andere IP-Adressen vollständig. Der eingestellte Session-Timeout von 30 Minuten legt die Inaktivitätsgrenze fest – da Salesforce die letzte Sitzungsaktivität im Fünf-Minuten-Raster aktualisiert, endet die Sitzung nicht auf die Sekunde bei 30 Minuten, sondern je nach letzter Aktivität nach bis zu 35 Minuten.",
+    "source": "Salesforce Help: Modify Session Security Settings (xcloud.admin_sessions.htm) & Restrict Login IP Addresses in Profiles (platform.login_ip_ranges.htm)",
     "topicKey": "login-ip-ranges-and-hours",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.login_ip_ranges.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_sessions.htm&language=en_US&type=5",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.login_ip_ranges.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=platform.users_profiles_session.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience, all editions (Login IP Ranges), Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions (Session Settings in Profiles)",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Personal, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -10863,13 +10879,13 @@
     "options": [
       {
         "id": "a",
-        "text": "List View Search Layout",
+        "text": "List View Search Layout columns on Case objects",
         "correct": false,
         "explanation": "Das steuert Spalten in Listen und Suche, nicht den Seitenkopf."
       },
       {
         "id": "b",
-        "text": "Utility Bar item configuration",
+        "text": "Utility Bar item configuration in Lightning apps",
         "correct": false,
         "explanation": "Die Utility Bar liegt am unteren Rand und zeigt Werkzeuge."
       },
@@ -10881,7 +10897,7 @@
       },
       {
         "id": "d",
-        "text": "Related List Quick Links component",
+        "text": "Related List Quick Links component on the page",
         "correct": false,
         "explanation": "Diese Komponente verlinkt verwandte Listen, zeigt aber keine Case-Felder."
       }
@@ -10895,7 +10911,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
       "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -11088,8 +11104,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "Signalbegriffe: \"Roll-Up Summary field behavior and limitations\". Distraktoren: Nur COUNT, SUM, MIN, MAX werden unterstützt (kein AVG)",
-      "Cross-Object-Formeln sind ausgeschlossen."
+      "Signalbegriffe: \"Roll-Up Summary field\", \"count the number of\", \"amount greater than $10,000\" und \"Roll-Up Summary field behavior and limitations\".",
+      "Bei den Einschränkungen werden nur COUNT, SUM, MIN und MAX unterstützt (kein AVG), und Cross-Object-Formelfelder sind ausgeschlossen."
     ],
     "germanExplanation": "Roll-Up Summary Fields unterstützen COUNT, SUM, MIN und MAX sowie Filterkriterien auf Detail-Datensätzen, können jedoch keine Cross-Object-Formelfelder oder dynamische Datumsfunktionen aggregieren.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Roll-Up Summary Field Considerations.",
@@ -11100,7 +11116,7 @@
         "https://help.salesforce.com/s/articleView?id=004634380&language=en_US&type=1"
       ],
       "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {

@@ -626,20 +626,23 @@
     "cefr": "B1",
     "format": "definition-matching",
     "difficulty": "easy",
-    "term": "Company Settings",
-    "definition": "Org-wide Company Information storing defaults for Language, Locale, Time Zone, and Corporate Currency.",
+    "term": "Company Information",
+    "definition": "The central org profile page displaying corporate defaults for language, locale, time zone, and currency.",
     "distractorDefinitions": [
-      "A support calendar specifying the active working days and hours used for tracking case handling.",
-      "An org-wide setup enabling multiple active currencies and managing exchange rates across transactions.",
-      "A core user license assignment controlling which baseline platform features and standard objects apply."
+      "A support calendar specifying the active working days, shifts, and holidays used for case escalations.",
+      "The Manage Currencies setup screen where active currencies, exchange rates, and corporate currency change.",
+      "A baseline user license assignment controlling which standard CRM objects and platform features apply."
     ],
-    "germanExplanation": "Unternehmensweite Grundeinstellungen im Setup (Company Information), in denen neben Firmendaten unter anderem Standardsprache (Default Language), Standard-Gebietsschema (Default Locale), Standardzeitzone und Unternehmenswährung festgelegt werden.",
-    "source": "Salesforce Help (xcloud.admin_language_locale_currency.htm) zu Language, Locale und Currency Settings, geprüft am 2026-12-23",
+    "germanExplanation": "Zentrale Setup-Seite (‚Company Information‘), auf der unternehmensweite Vorgaben wie Default Language, Default Locale, Default Time Zone und (bei Einzelwährung) Currency Locale gepflegt werden; bei aktivierten Multiple Currencies wird die Corporate Currency dagegen unter ‚Manage Currencies‘ geändert.",
+    "source": "Salesforce Help: Language, Locale, and Currency Settings (xcloud.admin_language_locale_currency.htm) & Set Your Corporate Currency (admin_currency_set_corporate.htm)",
     "topicKey": "company-settings",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.admin_language_locale_currency.htm&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_language_locale_currency.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=admin_currency_set_corporate.htm&language=en_US&type=5"
+      ],
+      "edition": "Lightning Experience and Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -815,14 +818,20 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Picklist Dependency",
-    "definition": "A field pairing where controlling selections filter available dependent options.",
+    "definition": "A relationship where a controlling picklist or checkbox filters available dependent picklist values.",
     "distractorDefinitions": [
-      "A process assigning valid status or stage picklists by record type.",
-      "A read-only formula computing output using fields on a linked parent.",
-      "A single predefined dropdown list functioning independently of other fields."
+      "A business process assigning valid Opportunity stage or Case status picklist values per record type.",
+      "A read-only formula field computing output automatically from fields located on a linked parent record.",
+      "A standalone custom dropdown list whose available options remain identical regardless of other fields."
     ],
-    "germanExplanation": "Eine Beziehung zwischen zwei Auswahllistenfeldern, bei der die verfügbaren Werte im abhängigen Feld vom gewählten Wert des steuernden Felds abhängen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Eine Feldabhängigkeit zwischen zwei Feldern desselben Datensatzes: Das steuernde Feld kann eine Auswahlliste (unter 300 Werten) oder eine Checkbox sein, das abhängige Feld ist eine benutzerdefinierte Auswahlliste (Picklist oder Multi-Select Picklist), deren gültige Werte gefiltert werden.",
+    "source": "Salesforce Help: Dependent Picklists (platform.fields_about_dependent_fields.htm)",
+    "topicKey": "dependent-picklists",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, All Editions",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "def-adm-033",
