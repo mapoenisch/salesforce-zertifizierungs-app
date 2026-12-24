@@ -20,7 +20,7 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Record-Triggered Flow mit Case-Eskalation seit Erstellung kombinieren",
-    "instructions": "Baue einen Record-Triggered Flow, der bei einem neuen Case mit Priorität High automatisch ein Kennzeichnungsfeld setzt. Richte zusätzlich eine Case Escalation Rule ein, die offene Cases nach 24 Stunden seit Erstellung eskaliert (Auswahl „When case is created“, mit „Ignore business hours“ für 24 echte Stunden). Beachte dabei, dass die Option Last Modification Time auf jede beliebige Feldänderung reagiert und ein echtes Zeitfenster ohne Statusänderung ein separates Status-Zeitstempelfeld erfordern würde. Prüfe anhand von zwei Testfällen, wie beide Automatisierungen zusammenwirken.",
+    "instructions": "Baue einen Record-Triggered Flow, der bei einem neuen Case mit Priorität High automatisch ein Kennzeichnungsfeld setzt. Richte zusätzlich eine Case Escalation Rule ein, die offene Cases mit Priorität High nach 24 Stunden seit Erstellung eskaliert (Auswahl „When case is created“, mit „Ignore business hours“ für 24 echte Stunden). Beachte dabei, dass die Option Last Modification Time auf jede beliebige Feldänderung reagiert und ein echtes Zeitfenster ohne Statusänderung ein separates Status-Zeitstempelfeld erfordern würde. Prüfe anhand von zwei Testfällen, wie beide Automatisierungen zusammenwirken.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 40,
     "source": "Salesforce Help (service.rules_escalation_rule_entry.htm) zu Escalation Rule Entries, geprüft am 2026-12-23",
@@ -144,33 +144,35 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Data Import Wizard, Duplikatprüfung und Dynamic Dashboard testen",
-    "instructions": "Prüfe vorab unter Setup > Duplicate Rules, ob eine aktive Standard-Contact-Duplicate-Rule mit Action Block den Import-Test überlagert, deaktiviere konkurrierende Regeln gezielt für die Übung und stelle sie am Ende wieder her. Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit Alert) ein und vergleiche Data Import Wizard gegen manuelle UI-Anlage. Konfiguriere danach ein Dynamic Dashboard (benötigte Berechtigung: ‚Manage Dynamic Dashboards‘; zum Wechseln der Benutzersicht: ‚View My Team’s Dashboards‘ oder ‚View All Data‘): Wähle unter View Dashboard As zuerst ‚The dashboard viewer‘ und aktiviere die Umschalt-Option separat. Speichere das Dynamic Dashboard in einem freigegebenen Ordner.",
+    "instructions": "Prüfe vorab unter Setup > Duplicate Rules, ob eine aktive Contact-Duplicate-Rule den Import-Test überlagert, deaktiviere konkurrierende Regeln für die Übung und merke dir ihre Namen. Richte für Contact eine Matching Rule und eine Duplicate Rule (Action = Allow mit Alert) ein und vergleiche den Data Import Wizard mit der manuellen Anlage. Baue danach ein Dynamic Dashboard (Berechtigung ‚Manage Dynamic Dashboards‘; zum Wechseln der Benutzersicht ‚View My Team’s Dashboards‘ oder ‚View All Data‘) mit mindestens einer Komponente aus einem Quellbericht. Wähle unter View Dashboard As ‚The dashboard viewer‘, aktiviere die Umschalt-Option separat und speichere in einem freigegebenen Ordner. Zum Umschalten brauchst du zwei auswählbare Benutzer mit unterschiedlichem Datenzugriff.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (000391118 und analytics.dashboards_dynamic_setting_up.htm) zu Data Import und Dynamic Dashboards, geprüft am 2026-12-23",
     "topicKey": "import-duplicates-and-dynamic-dashboard",
     "steps": [
-      "Vorprüfung: Öffne Setup > Duplicate Rules für Contact; falls eine aktive Standard-Duplicate-Rule (z. B. mit Block) den Test überlagert, notiere ihren Namen und deaktiviere sie vorübergehend.",
+      "Vorprüfung: Öffne Setup > Duplicate Rules für Contact; notiere aktive Regeln, die den Test überlagern (z. B. mit Block), und deaktiviere sie vorübergehend.",
       "Aktiviere auf Contact zuerst eine Matching Rule und danach eine eigene Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
-      "Lege einen ersten Kontakt manuell an, teste die interaktive Duplikatwarnung bei manueller Anlage und importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard.",
-      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs / Import-Status-E-Mail und vergleiche den Importbericht mit der interaktiven UI-Warnung.",
-      "Stelle zum Abschluss des Duplikat-Tests unter Setup > Duplicate Rules den ursprünglichen Aktivierungsstatus der vorübergehend deaktivierten Standard-Contact-Duplicate-Rule wieder her.",
-      "Prüfe, ob dein Admin-Profil/Permission Set ‚Manage Dynamic Dashboards‘ (sowie ‚View My Team’s Dashboards‘ oder ‚View All Data‘ für den Viewer-Wechsel) besitzt, erstelle ein Dashboard und wähle in den Dashboard Properties unter View Dashboard As zuerst ‚The dashboard viewer‘.",
-      "Aktiviere anschließend separat die Checkbox ‚Let dashboard viewers choose whom they view the dashboard as‘ (sofern deine Edition Dynamic Dashboards unterstützt), speichere das Dashboard in einem freigegebenen Ordner (in einem privaten Ordner lässt sich ein Dynamic Dashboard nicht speichern) und schalte über Change zwischen zwei verschiedenen Testusern um."
+      "Lege einen ersten Kontakt manuell an und teste die Duplikatwarnung bei der zweiten manuellen Anlage. Importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard: wähle Add new records und stelle beim Wizard keinen Abgleich (Match by) ein.",
+      "Kontrolliere das Ergebnis unter Bulk Data Load Jobs bzw. in der Status-E-Mail. Laut Hilfe zeigen Datenimport-Werkzeuge keine Warnung und speichern einen erkannten Duplikat-Datensatz nicht; vergleiche das mit der interaktiven Warnung.",
+      "Deaktiviere zuerst deine eigene Testregel und schalte danach alle vorher deaktivierten Duplicate Rules wieder ein.",
+      "Erstelle einen Bericht (z. B. Opportunities) und ein Dashboard mit einer Komponente aus diesem Quellbericht. Prüfe deine Berechtigungen und wähle in den Dashboard Properties unter View Dashboard As ‚The dashboard viewer‘.",
+      "Aktiviere separat ‚Let dashboard viewers choose whom they view the dashboard as‘ (sofern deine Edition Dynamic Dashboards unterstützt), speichere in einem freigegebenen Ordner und wechsle über Change zwischen zwei Benutzern mit unterschiedlichem Datenzugriff. Ohne zweiten Benutzer: Prüfe, dass sich das Dashboard so speichern lässt und deine eigenen Daten zeigt."
     ],
     "verificationCriteria": [
-      "Du hast sowohl die interaktive Duplikatwarnung als auch das Ergebnisprotokoll des Data Import Wizard separat geprüft und etwaig deaktivierte Standard-Duplicate-Rules wiederhergestellt.",
-      "Dein Profil/Permission Set besitzt ‚Manage Dynamic Dashboards‘ und das Dynamic Dashboard liegt in einem freigegebenen Ordner und lässt sich zwischen zwei Benutzern umschalten (sofern die Edition Dynamic Dashboards unterstützt).",
-      "Unterschiedliche Sichtbarkeiten zeigen nachvollziehbar unterschiedliche Kennzahlen oder den erwarteten Rollenumfang."
+      "Du hast die interaktive Duplikatwarnung und das Ergebnis des Data Import Wizard getrennt geprüft.",
+      "Deine Testregel ist deaktiviert und alle vorher deaktivierten Duplicate Rules sind wieder aktiv.",
+      "Das Dynamic Dashboard hat mindestens eine Komponente aus einem Quellbericht, liegt in einem freigegebenen Ordner und zeigt je nach Benutzer den passenden Datenumfang (ohne zweiten Benutzer: deinen eigenen)."
     ],
-    "hint": "Hinweis zu Editionen & Berechtigungen: Dynamic Dashboards stehen in Enterprise, Performance, Unlimited und Developer Edition zur Verfügung und erfordern 'Manage Dynamic Dashboards' (Viewer benötigen zum Umschalten 'View My Team’s Dashboards' oder 'View All Data'). CSV-Importe öffnen keine interaktive Alert-Box, sondern zeigen Ergebnisse in den Import-Logs; konkurrierende Standard-Duplicate-Rules auf Contact vorab prüfen und nach dem Test wieder aktivieren. Aktiviere die Matching Rule vor der Duplicate Rule. Ein Dynamic Dashboard kannst du nicht in einem privaten Ordner speichern.",
+    "hint": "Dynamic Dashboards stehen in Enterprise, Performance, Unlimited und Developer Edition zur Verfügung und brauchen 'Manage Dynamic Dashboards'; in einem privaten Ordner lässt sich keines speichern. Data-Import-Werkzeuge öffnen keine Alert-Box: Das Ergebnis steht in den Import-Logs. Aktiviere die Matching Rule vor der Duplicate Rule.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000391118&language=en_US&type=1",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.dashboards_view_as.htm&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
-        "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.dashboards_components.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.duplicate_rules_overview.htm&type=5"
       ],
       "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-24"
@@ -233,7 +235,7 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Case Team, Entitlement-Zuordnung und Milestone im Case Layout prüfen",
-    "instructions": "Erstelle im Playground eine Case Team Role, ergänze bei Bedarf die Related List Case Team auf dem Case Page Layout und füge einem Test-Case direkt ein Case Team mit zwei Mitgliedern hinzu. Richte anschließend einen einfachen Entitlement Process mit dem Meilenstein First Response ein, ordne einem Test-Account ein aktives Entitlement zu, verknüpfe es am neuen Test-Case und prüfe die Milestone-Anzeige im Case Page Layout (über die Komponente Milestones oder die Related List Case Milestones).",
+    "instructions": "Erstelle im Playground eine Case Team Role, ergänze bei Bedarf die Related List Case Team auf dem Case Page Layout und füge einem Test-Case direkt ein Case Team mit zwei Mitgliedern hinzu. Richte anschließend einen einfachen Entitlement Process mit dem Meilenstein First Response ein, ordne einem Test-Account ein aktives Entitlement zu, verknüpfe es am neuen Test-Case und prüfe den Countdown in der Komponente Milestones auf der Case Record Page. In Lightning Experience ist die Related List Case Milestones dafür keine Alternative.",
     "environment": "Trailhead Playground oder Developer Edition (Entitlement-Funktionen ggf. editionsabhängig)",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (service.entitlements_parent_admin.htm und service.caseteam_predefine_team.htm) zu Entitlement Management und Case Teams, geprüft am 2026-12-23",
@@ -241,22 +243,25 @@
     "steps": [
       "Lege unter Setup > Case Team Roles eine Rolle (z. B. Support Specialist) mit passendem Case-Zugriff an.",
       "Prüfe im Case Page Layout, dass die Related List Case Team eingeblendet ist, öffne danach einen Test-Case und füge darüber zwei interne Benutzer mit definierten Rollen direkt hinzu.",
-      "Aktiviere Entitlement Management (falls noch nicht aktiv), lege einen Milestone (First Response) sowie einen aktiven Entitlement Process mit diesem Meilenstein an und hinterlege diesen auf einem neuen Entitlement beim Test-Account.",
-      "Ergänze im Case Page Layout (bzw. Lightning Record Page) die Komponente Milestones oder die Related List Case Milestones, damit laufende Meilensteine sichtbar werden.",
-      "Erstelle einen neuen Case zum Test-Account, wähle im Lookup-Feld Entitlement das gültige Entitlement aus und prüfe, dass der Milestone First Response samt Countdown angezeigt wird."
+      "Aktiviere Entitlement Management (falls noch nicht aktiv), lege einen Milestone (First Response) sowie einen aktiven Entitlement Process an, trage beim Meilenstein unter Time Trigger (Minutes) die Zeit für First Response ein und hinterlege den Process auf einem neuen Entitlement beim Test-Account.",
+      "Blende bei Bedarf das Feld Entitlement Name im Case Page Layout ein, gib es per Field-Level Security frei und füge in der Lightning App Builder die Komponente Milestones zur Case Record Page hinzu.",
+      "Erstelle einen neuen Case zum Test-Account, wähle im Lookup-Feld Entitlement Name das gültige Entitlement aus und prüfe, dass die Komponente First Response mit Countdown anzeigt."
     ],
     "verificationCriteria": [
       "Am ersten Test-Case sind zwei Teammitglieder über Case Team Roles hinterlegt.",
-      "Dem Test-Case ist ein aktives Entitlement zugeordnet, dessen Entitlement Process den Meilenstein First Response enthält.",
-      "Das Case Layout zeigt den laufenden Meilenstein First Response sichtbar an."
+      "Dem Test-Case ist ein aktives Entitlement zugeordnet, dessen Entitlement Process den Meilenstein First Response mit Time Trigger enthält.",
+      "Die Komponente Milestones zeigt den laufenden Meilenstein First Response mit Countdown an."
     ],
-    "hint": "Ohne zwei Dinge bleibt der Milestone-Bereich am Case leer: Erstens braucht der Case eine Verknüpfung zu einem gültigen, aktiven Entitlement (meist über den Account), und zweitens muss die Komponente Milestones bzw. Related List Case Milestones auf der Case-Seite eingeblendet sein. Für die zwei Teammitglieder brauchst du einen zweiten aktiven Benutzer. Ohne ihn kannst du trotzdem die Case Team Role anlegen, die Related List Case Team im Layout prüfen und den Entitlement- und Milestone-Teil durchspielen.",
+    "hint": "Ohne zwei Dinge bleibt der Milestone-Bereich am Case leer: Der Case braucht eine Verknüpfung zu einem gültigen, aktiven Entitlement (meist über den Account), und die Komponente Milestones muss auf der Case Record Page liegen. Für die zwei Teammitglieder brauchst du einen zweiten aktiven Benutzer. Ohne ihn kannst du trotzdem die Case Team Role anlegen, die Related List Case Team im Layout prüfen und den Entitlement- und Milestone-Teil durchspielen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_parent_admin.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer (Agentforce Service / Service Cloud)",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=service.caseteam_setup.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=entitlements_milestones_app_visibility.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=sf.entitlements_milestone_adding_sla.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=service.entitlements_setting_up.htm"
       ]
     }
   },
@@ -288,6 +293,7 @@
     "topicKey": "matrix-report-folders",
     "steps": [
       "Lege im Bereich Reports zuerst einen neuen Report Folder an und teile ihn mit einer Testrolle oder Public Group.",
+      "Lege zwei Test-Opportunities an: eine mit Stage = Negotiation/Review (oder deinem gewählten Stage-Wert) und Amount unter 50000, eine mit anderer Stage und Amount über 50000.",
       "Erstelle einen neuen Report vom Typ Opportunities und wechsle in der Vorschau über Zeilen- und Spaltengruppierungen in das Matrix-Format.",
       "Gruppiere die Zeilen nach Opportunity Owner und die Spalten nach Close Date (unter Group Date By... auf Calendar Month umstellen).",
       "Stelle im Filtermenü den Standardfilter Close Date = Current FQ auf All Time, füge die beiden Filter Stage equals Negotiation/Review (oder ein anderer Stage-Wert deiner Org) und Amount greater than 50000 hinzu und klicke auf Add Filter Logic.",
@@ -295,7 +301,7 @@
     ],
     "verificationCriteria": [
       "Der Matrix-Report zeigt Spaltengruppen je Kalendermonat auf Basis von Close Date.",
-      "Der Standardfilter Close Date steht auf All Time, und die Filter Logic (1 OR 2) nutzt einen Stage-Wert deiner Org und liefert Treffer für beide Teilbedingungen.",
+      "Der Standardfilter Close Date steht auf All Time, und die Filter Logic (1 OR 2) zeigt beide Test-Opportunities: die eine passt nur zur Stage, die andere nur zu Amount > 50000.",
       "Der Report liegt sauber in einem freigegebenen Report Folder (nicht in einem Dashboard Folder)."
     ],
     "hint": "Berichte gehören in Report Folders, Dashboards in Dashboard Folders. Der Bericht filtert von sich aus auf Close Date = Current FQ. Achte beim Stage-Filter auf den exakten Picklistwert deiner Org (zum Beispiel Negotiation/Review statt nur Negotiation) und stelle am Datumsfeld Close Date explizit Calendar Month ein.",
@@ -337,6 +343,7 @@
     "topicKey": "login-ip-ranges-and-hours",
     "steps": [
       "Stelle sicher, dass dein eigener System-Administrator-Zugang ohne IP- oder Zeitbeschränkung aktiv bleibt (halte ein separates Browser-Fenster angemeldet), und klone im Setup unter Profiles ein Testprofil für einen separaten Testbenutzer.",
+      "Weise unter Setup > Users dem separaten Testbenutzer das geklonte Testprofil zu (die User License des Benutzers muss zum Profil passen).",
       "Schritt 1 – Nur Login Hours testen: Trage auf dem Testprofil enge Login Hours außerhalb der aktuellen Uhrzeit ein (Login IP Ranges leer lassen), teste die Anmeldung im Inkognito-Fenster, dokumentiere die Sperre und setze die Login Hours wieder zurück.",
       "Schritt 2 – Nur Login IP Range testen: Lege nun auf demselben Testprofil eine enge Login IP Range fest (ohne restriktive Login Hours), versuche den Login von einer abweichenden IP bzw. prüfe die Sperrmeldung im Login History-Protokoll.",
       "Entferne die restriktive Login IP Range wieder über dein offenes Administrator-Fenster.",
@@ -351,9 +358,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.login_hours.htm&type=5"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=platform.login_hours.htm&type=5",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.adding_new_users.htm"
       ]
     }
   },
@@ -448,17 +456,17 @@
     "format": "practice-task",
     "difficulty": "easy",
     "title": "Chatter-Gruppe mit Testnutzer und getrenntem Feed Tracking testen",
-    "instructions": "Erstelle eine private Chatter-Gruppe, füge einen zweiten Testbenutzer als Gruppenmitglied hinzu (da du als Ersteller bereits automatisch Gruppeninhaber bist), poste ein Update und teile eine Datei. Aktiviere danach getrennt unter Setup > Feed Tracking die Nachverfolgung für ein Feld eines Objekts und prüfe direkt am Datensatz-Feed, wie Wertänderungen protokolliert werden.",
+    "instructions": "Prüfe zuerst unter Setup > Chatter Settings, ob Chatter eingeschaltet ist (in neu angelegten Orgs ist Chatter seit Summer ’26 ausgeschaltet). Erstelle dann eine private Chatter-Gruppe, füge einen zweiten Testbenutzer als Gruppenmitglied hinzu (als Ersteller bist du bereits Gruppeninhaber), poste ein Update und teile eine Datei. Aktiviere danach getrennt unter Setup > Feed Tracking die Nachverfolgung für ein Feld eines Objekts und prüfe am Datensatz-Feed, wie Wertänderungen protokolliert werden.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 20,
     "source": "Salesforce Help (experience.collab_group_creating.htm) zu Chatter Groups, geprüft am 2026-12-23",
     "topicKey": "chatter-groups-and-feed-tracking",
     "steps": [
+      "Öffne Setup > Chatter Settings und prüfe, ob Enable angehakt ist. Falls nicht, klicke auf Edit, wähle Enable und speichere.",
       "Öffne in der App den Tab Groups, erstelle eine neue Private Chatter Group und prüfe, dass du selbst automatisch als Owner/Member eingetragen bist.",
       "Füge über Add Members einen zweiten aktiven Testbenutzer deiner Org als Mitglied hinzu und teile einen Beitrag inklusive Dateianhang in der Gruppe.",
-      "Öffne getrennt Setup > Feed Tracking, wähle ein Standard- oder Custom Object (z. B. Account oder Case) und aktiviere die Nachverfolgung für mindestens ein Feld.",
-      "Öffne einen Datensatz dieses Objekts, ändere den Wert des verfolgten Felds und speichere.",
-      "Prüfe direkt im Feed des Datensatzes, dass der Feldwechsel dort protokolliert wird – unabhängig von der zuvor erstellten Chatter-Gruppe."
+      "Öffne getrennt Setup > Feed Tracking, wähle ein Objekt (z. B. Account oder Case) und aktiviere die Nachverfolgung für mindestens ein Feld.",
+      "Öffne einen Datensatz dieses Objekts und prüfe, dass die Record Page die Chatter-Komponente zeigt; falls nicht, ergänze sie in der Lightning App Builder. Ändere dann den verfolgten Feldwert, speichere und prüfe den Eintrag im Feed des Datensatzes."
     ],
     "verificationCriteria": [
       "Die private Chatter-Gruppe enthält dich als Inhaber sowie einen zweiten Testbenutzer und zeigt Beitrag plus Dateianhang.",
@@ -469,9 +477,11 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_creating.htm&language=en_US&type=5",
       "edition": "Lightning Experience & Salesforce Classic, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_chatter/lex_implementation_chatter_feed_tracking"
+        "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_chatter/lex_implementation_chatter_feed_tracking",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=experience.collab_chatter_default_off.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=005318589"
       ]
     }
   },
@@ -505,22 +515,23 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Duplikatwarnung mit Action Allow und Alert auf Contact testen",
-    "instructions": "Prüfe vor dem Anlegen zuerst unter Setup > Duplicate Rules, ob in deinem Playground bereits eine aktive Standard- oder Test-Duplicate-Rule für Contact greift, deaktiviere konkurrierende Regeln gezielt für diese Übung und stelle ihren ursprünglichen Status am Ende wieder her. Konfiguriere anschließend auf Contact eine Matching Rule auf Name und E-Mail sowie eine eigene Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert, lege einen zweiten Kontakt mit denselben Daten an und bestätige Warnung und Speichern. Aktiviere nach dem Speichern über Activate zuerst die Matching Rule, dann die Duplicate Rule.",
+    "instructions": "Prüfe vor dem Anlegen zuerst unter Setup > Duplicate Rules, ob in deinem Playground bereits eine aktive Duplicate Rule für Contact greift, und deaktiviere konkurrierende Regeln gezielt für diese Übung. Konfiguriere anschließend auf Contact eine Matching Rule auf Name und E-Mail sowie eine eigene Duplicate Rule mit Action on Create = Allow und aktivierter Option Alert, aktiviere nach dem Speichern über Activate zuerst die Matching Rule und dann die Duplicate Rule, lege einen zweiten Kontakt mit denselben Daten an und bestätige Warnung und Speichern. Zum Schluss deaktivierst du zuerst deine eigene Testregel und schaltest dann alle vorher deaktivierten Regeln wieder ein.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 25,
     "source": "Salesforce Help (sales.duplicate_rules_create.htm) zu Create or Edit Duplicate Rules, geprüft am 2026-12-23",
     "topicKey": "duplicate-and-matching-rules",
     "steps": [
-      "Vorprüfung: Öffne Setup > Duplicate Rules, filtere auf Contact und prüfe, ob bereits eine aktive Standard- oder Testregel eingeschaltet ist; notiere ihren Namen und deaktiviere konkurrierende Regeln vorübergehend.",
+      "Vorprüfung: Öffne Setup > Duplicate Rules, filtere auf Contact und prüfe, ob bereits eine aktive Standard- oder Testregel eingeschaltet ist; notiere ihre Namen und deaktiviere konkurrierende Regeln vorübergehend.",
       "Prüfe oder erstelle unter Setup > Matching Rules eine Matching Rule für Contact (z. B. Abgleich über First Name, Last Name und Email), speichere sie und schalte sie über Activate ein.",
       "Erstelle unter Setup > Duplicate Rules deine Duplicate Rule für Contact, wähle unter Action on Create den Wert Allow und aktiviere die Checkbox Alert (sowie optional Report).",
       "Verknüpfe deine Matching Rule im Abschnitt Matching Rules, speichere die Duplicate Rule und schalte sie danach über Activate ein.",
-      "Lege nacheinander zwei Test-Kontakte mit demselben Namen und derselben E-Mail an, prüfe das Duplikat-Banner, speichere den zweiten Kontakt trotz Warnung und stelle anschließend den vorherigen Aktivierungsstatus der Standard-Contact-Duplicate-Rule wieder her."
+      "Lege nacheinander zwei Test-Kontakte mit demselben Namen und derselben E-Mail an, prüfe das Duplikat-Banner und speichere den zweiten Kontakt trotz Warnung.",
+      "Deaktiviere zuerst deine eigene Testregel und schalte danach alle vorher deaktivierten Regeln wieder ein."
     ],
     "verificationCriteria": [
       "Die eigene Duplicate Rule steht während des Tests auf Action = Allow mit aktivem Alert; Matching Rule und Duplicate Rule wurden in dieser Reihenfolge aktiviert.",
       "Beim Anlegen des zweiten Kontakts erscheint das Duplikat-Banner und der Kontakt lässt sich trotz Warnung speichern.",
-      "Nach Abschluss des Tests ist eine vorübergehend deaktivierte Standard-Duplicate-Rule auf Contact wieder in ihrem Ausgangszustand."
+      "Nach dem Test ist deine eigene Regel deaktiviert und jede vorher deaktivierte Regel wieder aktiv."
     ],
     "hint": "Wenn bereits eine Standard-Contact-Duplicate-Rule mit Block aktiv ist, greift diese je nach Reihenfolge vor deiner neuen Regel. Prüfe daher Setup > Duplicate Rules vorab und halte für diesen Test nur deine Allow+Alert-Regel aktiv. Speichern reicht nicht: Beide Regeln musst du über Activate einschalten, erst die Matching Rule.",
     "evidence": {
@@ -537,20 +548,20 @@
     "format": "practice-task",
     "difficulty": "medium",
     "title": "Schedule-Triggered Flow per Debug und Fault Path testen",
-    "instructions": "Baue einen Schedule-Triggered Flow auf Opportunity, der einmal täglich offene Datensätze mit überschrittenem Close Date prüft und ein Feld aktualisiert. Ergänze am Update-Element einen Fault Path mit E-Mail-Benachrichtigung, teste den Flow im Flow Builder über Debug mit einem ausgewählten Testdatensatz und prüfe den Fault Path anschließend separat durch einen gezielt ausgelösten Fehler. Speichere den Flow vor dem Debug und schalte Run automation in rollback mode ein, sonst ändert Debug den Datensatz wirklich.",
+    "instructions": "Baue einen Schedule-Triggered Flow auf Opportunity, der einmal täglich offene Datensätze mit überschrittenem Close Date findet und ein Feld aktualisiert. Der Startfilter nimmt bei Datumswerten nur feste Werte an: Filtere dort nur auf IsClosed = false und prüfe das Close Date danach per Decision (alternativ über ein Boolean-Formelfeld). Ergänze am Update-Element einen Fault Path mit E-Mail-Benachrichtigung, teste den Flow im Flow Builder über Debug mit einem ausgewählten Testdatensatz und prüfe den Fault Path anschließend separat durch einen gezielt ausgelösten Fehler. Speichere den Flow vor dem Debug und schalte Run automation in rollback mode ein, sonst ändert Debug den Datensatz wirklich.",
     "environment": "Trailhead Playground oder Developer Edition",
     "estimatedMinutes": 35,
     "source": "Salesforce Help (platform.flow_test_debug.htm und platform.flow_concepts_trigger_schedule.htm) zu Flow Builder Debugger und Schedule-Triggered Flows, geprüft am 2026-12-23",
     "topicKey": "schedule-triggered-flow",
     "steps": [
-      "Erstelle in Setup > Flows einen Schedule-Triggered Flow für das Objekt Opportunity (Start-Bedingung: IsClosed = false und passendes Close Date; täglicher Zeitplan).",
-      "Füge ein Update Records-Element für den aktuellen $Record hinzu und ergänze über das Element-Menü Add Fault Path eine Send Email Action.",
-      "Speichere den Flow, klicke im Flow Builder auf Debug, wähle gezielt eine passende Test-Opportunity als Datensatz aus, schalte Run automation in rollback mode ein (nicht vorausgewählt) und führe den Debug-Lauf aus.",
-      "Prüfe im Debug-Panel, dass der reguläre Update-Pfad ohne Fehler durchläuft.",
-      "Provoziere zum getrennten Test des Fault Paths einen kontrollierten Fehler (z. B. durch eine aktive Validation Rule auf Opportunity oder ein ungültiges Pflichtfeld im Update) und führe erneut Debug mit demselben Testdatensatz und eingeschaltetem Rollback-Modus aus. Der Lauf meldet oben Failed, obwohl er den Fault Path durchläuft."
+      "Erstelle in Setup > Flows einen Schedule-Triggered Flow für das Objekt Opportunity (Startfilter nur IsClosed = false; täglicher Zeitplan).",
+      "Füge ein Decision-Element ein: Close Date Less Than {!$Flow.CurrentDate}. Nur der Zweig für überschrittene Daten führt weiter. Alternative: ein Boolean-Formelfeld am Opportunity-Objekt anlegen und im Startfilter auf True prüfen.",
+      "Füge im Zweig ein Update Records-Element für den aktuellen $Record hinzu und ergänze über das Element-Menü Add Fault Path eine Send Email Action.",
+      "Speichere den Flow, klicke im Flow Builder auf Debug, wähle eine Test-Opportunity mit Close Date in der Vergangenheit, schalte Run automation in rollback mode ein (nicht vorausgewählt) und prüfe im Debug-Panel, dass Decision und Update-Pfad ohne Fehler durchlaufen.",
+      "Provoziere zum getrennten Test des Fault Paths einen kontrollierten Fehler (z. B. durch eine aktive Validation Rule auf Opportunity) und führe erneut Debug mit demselben Testdatensatz und eingeschaltetem Rollback-Modus aus. Der Lauf meldet oben Failed, obwohl er den Fault Path durchläuft."
     ],
     "verificationCriteria": [
-      "Der Flow verwendet korrekt Schedule-Triggered Flow und lässt sich per Debug auf einen ausgewählten Testdatensatz ausführen.",
+      "Der Startfilter enthält nur IsClosed = false; das überschrittene Close Date prüft die Decision (oder das Formelfeld).",
       "Im Normalfall zeigt das Debug-Panel Completed und ein erfolgreiches Update; der Datensatz bleibt durch den Rollback-Modus unverändert.",
       "Beim provozierten Fehler zeigt das Debug-Panel den Weg durch den Fault Path bis zur Send Email Action, auch wenn oben Failed steht. Im Rollback-Modus wird dabei keine E-Mail verschickt."
     ],
@@ -562,7 +573,9 @@
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.flow_considerations_troubleshooting.htm",
-        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.flow_ref_elements_actions_sendemail.htm"
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.flow_ref_elements_actions_sendemail.htm",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000390424",
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.flow_ref_operators_condition.htm"
       ]
     }
   },

@@ -13874,8 +13874,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Universal Containers service agents use Lightning Experience on desktop, and the header of the Case record page shows the quick action Request Specialist on every Case. In future it should be offered only while Priority is High, and all other actions must stay available. Which two steps should the administrator take? (Choose two.)",
-    "questionTextDe": "Die Service-Mitarbeitenden von Universal Containers nutzen Lightning Experience am Desktop, und der Kopfbereich der Case-Record-Page zeigt die Quick Action Request Specialist bei jedem Case. Künftig soll sie nur angeboten werden, solange Priority auf High steht, und alle anderen Actions müssen verfügbar bleiben. Welche zwei Schritte sollte der Administrator ausführen? (Wähle zwei.)",
+    "questionText": "Universal Containers service agents use Lightning Experience on desktop and have read access to the Case field Priority. The header of the Case record page shows the quick action Request Specialist on every Case. In future it should be offered only while Priority is High, and all other actions must stay available. Which two steps should the administrator take? (Choose two.)",
+    "questionTextDe": "Die Service-Mitarbeitenden von Universal Containers nutzen Lightning Experience am Desktop und haben Lesezugriff auf das Case-Feld Priority. Der Kopfbereich der Case-Record-Page zeigt die Quick Action Request Specialist bei jedem Case. Künftig soll sie nur angeboten werden, solange Priority auf High steht, und alle anderen Actions müssen verfügbar bleiben. Welche zwei Schritte sollte der Administrator ausführen? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -13904,11 +13904,12 @@
       }
     ],
     "signalWordAnalysis": [
+      "'have read access to the Case field Priority' ist eine Voraussetzung: Ohne Zugriff auf das Feld greift der Sichtbarkeitsfilter nicht.",
       "'only while Priority is High' verlangt eine Bedingung auf der einzelnen Action, die sich mit dem Feldwert ändert.",
       "'all other actions must stay available' schließt aus, das ganze Highlights Panel zu verstecken.",
       "'Which two' markiert eine Multiple-Select-Frage."
     ],
-    "germanExplanation": "Dynamic Actions werden in der Lightning App Builder auf der Record Page eingeschaltet, statt die Actions im Page Layout zu pflegen. Erst danach lässt sich jeder Action ein Sichtbarkeitsfilter auf ein Feld geben. Die vorhandenen Actions werden beim Upgrade übernommen, denn nach dem Upgrade zählen für diese Page nicht mehr die Actions aus dem Page Layout.",
+    "germanExplanation": "Dynamic Actions werden in der Lightning App Builder auf der Record Page eingeschaltet, statt die Actions im Page Layout zu pflegen. Erst danach lässt sich jeder Action ein Sichtbarkeitsfilter auf ein Feld geben. Die vorhandenen Actions werden beim Upgrade übernommen, denn nach dem Upgrade zählen für diese Page nicht mehr die Actions aus dem Page Layout. Die Benutzer brauchen Zugriff auf das Feld im Filter: Ohne ihn wird das Kriterium im Highlights Panel nicht angewendet und gilt als wahr.",
     "source": "Eigene Formulierung; Salesforce Help: Create Dynamic Actions in Lightning App Builder",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_create_dynamic_action.htm",
@@ -13983,8 +13984,8 @@
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Last month an administrator activated a custom Account record page as the org default. Today the administrator adds a new component to that page in the Lightning App Builder. What is enough for users to see the component?",
-    "questionTextDe": "Letzten Monat hat ein Administrator eine eigene Account-Record-Page als Org Default aktiviert. Heute fügt der Administrator dieser Page in der Lightning App Builder eine neue Komponente hinzu. Was reicht aus, damit die Benutzer die Komponente sehen?",
+    "questionText": "Last month an administrator activated a custom Account record page as the org default, and the affected users have no app, record type, or profile assignment for this object. Today the administrator adds a new component to that page in the Lightning App Builder. What is enough for these users to see the component?",
+    "questionTextDe": "Letzten Monat hat ein Administrator eine eigene Account-Record-Page als Org Default aktiviert, und die betroffenen Benutzer haben für dieses Object keine Zuordnung nach App, Record Type oder Profile. Heute fügt der Administrator dieser Page in der Lightning App Builder eine neue Komponente hinzu. Was reicht aus, damit diese Benutzer die Komponente sehen?",
     "type": "single-choice",
     "options": [
       {
@@ -14014,14 +14015,18 @@
     ],
     "signalWordAnalysis": [
       "'activated a custom Account record page as the org default' zeigt: Die Page ist bereits aktiv.",
+      "'no app, record type, or profile assignment' bedeutet: Diese Benutzer sehen den Org Default und keine andere Page.",
       "'What is enough' fragt nach dem kleinsten nötigen Schritt."
     ],
-    "germanExplanation": "Nach der Aktivierung muss eine Lightning Page bei späteren Änderungen nicht erneut aktiviert werden. Ein Klick auf Save schickt die Änderungen an die Benutzer. Neu aktivieren muss man nur, wenn man die Zuordnung selbst ändern will.",
+    "germanExplanation": "Nach der Aktivierung muss eine Lightning Page bei späteren Änderungen nicht erneut aktiviert werden. Ein Klick auf Save schickt die Änderungen an die Benutzer. Neu aktivieren muss man nur, wenn man die Zuordnung selbst ändern will. Das gilt hier für Benutzer mit Org Default: Eine Zuordnung nach App, Record Type oder Profile würde ihnen eine andere Page zeigen.",
     "source": "Eigene Formulierung; Salesforce Help: Activate Lightning Record or Home Pages",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_customize_lex_pages_activate.htm",
       "edition": "Lightning App Builder: both Salesforce Classic and Lightning Experience; Lightning Home and utility bar pages: Lightning Experience; Lightning app and record pages: both the Salesforce mobile app and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_customize_lex_pages_activate.htm"
+      ]
     },
     "topicKey": "lightning-app-builder"
   },
@@ -14047,7 +14052,7 @@
         "id": "b",
         "text": "Export the current values first, because this type change can delete data.",
         "correct": true,
-        "explanation": "Beim Wechsel von Text zu Picklist können Daten verloren gehen. Ein Export vorher bewahrt die alten Werte."
+        "explanation": "Beim Wechsel von Text zu Picklist können Daten verloren gehen. Der Export legt vorher eine Sicherung außerhalb von Salesforce an."
       },
       {
         "id": "c",
@@ -14067,12 +14072,15 @@
       "'without losing the old information' verlangt eine Sicherung vor der Änderung.",
       "'Which two' markiert eine Multiple-Select-Frage."
     ],
-    "germanExplanation": "Beim Ändern eines Feldtyps können Daten verloren gehen, unter anderem beim Wechsel von Text zu Picklist, deshalb sichert man die Werte vorher. Außerdem lässt sich der Datentyp nicht ändern, wenn das Feld an anderer Stelle referenziert wird, zum Beispiel in einem Flow. Beides muss erledigt werden: Eine Sicherung allein macht die Änderung nicht möglich, und das Entfernen der Referenz allein rettet keine Daten.",
+    "germanExplanation": "Beim Ändern eines Feldtyps können Daten verloren gehen, unter anderem beim Wechsel von Text zu Picklist. Der Export sichert die Werte außerhalb von Salesforce; in die neue Picklist gelangen sie erst, wenn man sie den Picklist-Werten zuordnet und zurückimportiert, denn jeder Wert muss genau passen. Außerdem lässt sich der Datentyp nicht ändern, wenn das Feld an anderer Stelle referenziert wird, zum Beispiel in einem Flow. Beides muss erledigt werden: Eine Sicherung allein macht die Änderung nicht möglich, und das Entfernen der Referenz allein rettet keine Daten.",
     "source": "Eigene Formulierung; Salesforce Help: Considerations for Converting the Field Type of a Custom Field",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.notes_on_changing_custom_field_types.htm",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-24",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000313396"
+      ]
     },
     "topicKey": "custom-field-types"
   },
@@ -14084,8 +14092,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "The custom object Site Visit already holds thousands of records. Each Site Visit must now become a detail of a custom Building record in a master-detail relationship, and no existing record may be removed. How should the administrator proceed?",
-    "questionTextDe": "Das Custom Object Site Visit enthält bereits Tausende Datensätze. Jeder Site Visit soll nun Detail eines Building-Datensatzes (Custom Object) in einer Master-Detail Relationship werden, und kein vorhandener Datensatz darf entfernt werden. Wie sollte der Administrator vorgehen?",
+    "questionText": "The custom object Site Visit already holds thousands of records, has no master-detail relationship yet, and its organization-wide default is not Controlled by Parent. Each Site Visit must now become a detail of a custom Building record in a master-detail relationship, and no existing record may be removed. How should the administrator proceed?",
+    "questionTextDe": "Das Custom Object Site Visit enthält bereits Tausende Datensätze, hat noch keine Master-Detail Relationship, und sein Organization-Wide Default ist nicht Controlled by Parent. Jeder Site Visit soll nun Detail eines Building-Datensatzes (Custom Object) in einer Master-Detail Relationship werden, und kein vorhandener Datensatz darf entfernt werden. Wie sollte der Administrator vorgehen?",
     "type": "single-choice",
     "options": [
       {
@@ -14115,6 +14123,7 @@
     ],
     "signalWordAnalysis": [
       "'already holds thousands of records' ist entscheidend: Die Beziehung kann nicht direkt angelegt werden.",
+      "'not Controlled by Parent' räumt ein Hindernis aus: Mit diesem Sharing-Default ließe sich ein Lookup nicht umwandeln.",
       "'no existing record may be removed' schließt Löschen und neu Importieren aus."
     ],
     "germanExplanation": "Auf einem Custom Object mit Daten lässt sich keine Master-Detail Relationship anlegen. Man legt zuerst ein Lookup an, füllt es in allen Datensätzen und wandelt es dann in Master-Detail um. Dabei ändert sich die Freigabeeinstellung des Detail-Objekts auf Controlled by Parent.",
@@ -14135,53 +14144,52 @@
     "examDomainId": "adm-object-manager",
     "cefr": "B1",
     "format": "scenario-question",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "Last week an administrator deleted a custom field that did not accept empty or repeated values. Today the administrator restores it from the list of deleted fields, and the page layouts have not been changed in the meantime. What else must the administrator do so that the field again rejects such entries?",
-    "questionTextDe": "Letzte Woche hat ein Administrator ein Custom Field gelöscht, das keine leeren und keine doppelten Werte angenommen hat. Heute stellt der Administrator es aus der Liste der gelöschten Felder wieder her, und die Page Layouts wurden inzwischen nicht geändert. Was muss der Administrator noch tun, damit das Feld solche Eingaben wieder ablehnt?",
+    "questionText": "Last year an administrator created the custom object Site Inspection, and users work with its records every day. Now they want to create tasks about single inspections, but the Related To field of a task does not offer Site Inspection. What should the administrator do?",
+    "questionTextDe": "Letztes Jahr hat ein Administrator das Custom Object Site Inspection angelegt, und die Benutzer arbeiten täglich mit seinen Datensätzen. Jetzt möchten sie Tasks zu einzelnen Inspektionen anlegen, aber das Feld Related To eines Task bietet Site Inspection nicht an. Was sollte der Administrator tun?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "Turn on the Required and Unique settings for the field again.",
-        "correct": true,
-        "explanation": "Beim Löschen entfernt Salesforce die Einstellungen Required und Unique. Nach dem Wiederherstellen setzt man sie von Hand neu."
+        "text": "Add the Open Activities related list to the Site Inspection page layout.",
+        "correct": false,
+        "explanation": "Die Related List zeigt Aktivitäten an einem Datensatz. Sie macht das Object nicht im Feld Related To wählbar."
       },
       {
         "id": "b",
-        "text": "Import the old values again from a backup file of the object.",
+        "text": "Set the organization-wide default of Site Inspection to Public Read/Write.",
         "correct": false,
-        "explanation": "Beim Wiederherstellen kommen auch die Daten des Feldes zurück. Ein Import ist nicht nötig."
+        "explanation": "Die Freigabe steuert den Zugriff auf Datensätze, nicht, welche Objects ein Task in Related To anbietet."
       },
       {
         "id": "c",
-        "text": "Create a second field with the same name and copy the data over.",
-        "correct": false,
-        "explanation": "Das wiederhergestellte Feld ist wieder vorhanden. Ein zweites Feld ist nicht nötig."
+        "text": "Select Allow Activities in the object definition of Site Inspection.",
+        "correct": true,
+        "explanation": "Erst mit Allow Activities (Track Activities) erscheint ein Custom Object in der Liste Related To von Tasks und Events."
       },
       {
         "id": "d",
-        "text": "Nothing, since every setting of the field returns with its data.",
+        "text": "Create a custom tab for Site Inspection and show it to these users.",
         "correct": false,
-        "explanation": "Einige Eigenschaften werden nicht automatisch wiederhergestellt, unter anderem Required und Unique."
+        "explanation": "Ein Tab dient der Navigation zu den Datensätzen. Für die Auswahl in Related To ist er nicht die Voraussetzung."
       }
     ],
     "signalWordAnalysis": [
-      "'did not accept empty or repeated values' beschreibt die Einstellungen Required und Unique.",
-      "'the page layouts have not been changed' heißt: Das Feld steht noch im Layout.",
-      "'again rejects such entries' fragt nach den Einstellungen, die nicht automatisch zurückkommen."
+      "'created the custom object Site Inspection' zeigt: Es geht um eine Einstellung dieses Custom Object.",
+      "'does not offer Site Inspection' beschreibt, dass das Object in der Auswahl Related To fehlt."
     ],
-    "germanExplanation": "Ein gelöschtes Custom Field kann mit seinen Daten wiederhergestellt werden, solange es nicht endgültig gelöscht wurde. Die Einstellungen Required und Unique entfernt Salesforce beim Löschen automatisch, sie müssen neu gesetzt werden. Ungeänderte Page Layouts behalten das Feld.",
-    "source": "Eigene Formulierung; Salesforce Help: Manually Restore Attributes of Deleted Fields",
+    "germanExplanation": "Ein Custom Object erscheint im Feld Related To eines Task oder Event erst, wenn in seiner Objektdefinition Allow Activities (Track Activities) gewählt ist. Schaltet man die Einstellung nachträglich ein, muss man die Activity Related Lists selbst in das Page Layout aufnehmen, damit die Aktivitäten am Datensatz sichtbar sind.",
+    "source": "Eigene Formulierung; Salesforce Help: Notes on Enabling Activities for Custom Objects",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_manually_restore_attributes.htm",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.tracking_activities_for_custom_objects.htm",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.fields_managing_deleted_fields.htm"
-      ],
-      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-24"
+        "https://help.salesforce.com/s/articleView?language=en_US&type=1&id=000385007"
+      ]
     },
-    "topicKey": "deleting-custom-fields"
+    "topicKey": "custom-object-activities"
   },
   {
     "id": "q-adm-230",
@@ -14245,8 +14253,8 @@
     "format": "scenario-question",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "On Monday an administrator turns on field history tracking for Rating and for a custom field Support Notes, a Long Text Area with 2,000 characters, on Account, whose page layout already shows the history list. On Friday a manager reviews an account whose fields were changed both last month and this week. Which two statements describe what the manager sees? (Choose two.)",
-    "questionTextDe": "Am Montag schaltet ein Administrator Field History Tracking für Rating und für das Custom Field Support Notes (Long Text Area mit 2.000 Zeichen) auf Account ein, dessen Page Layout die History-Liste bereits anzeigt. Am Freitag prüft eine Führungskraft einen Account, dessen Felder sowohl im letzten Monat als auch in dieser Woche geändert wurden. Welche zwei Aussagen beschreiben, was die Führungskraft sieht? (Wähle zwei.)",
+    "questionText": "On Monday an administrator turns on field history tracking for Rating and for a custom field Support Notes, a Long Text Area with 2,000 characters, on Account, whose page layout already shows the history list. On Wednesday a user edits both fields of an account that was also changed last month. On Friday a manager reviews the history of this account. Which two statements describe what the manager sees? (Choose two.)",
+    "questionTextDe": "Am Montag schaltet ein Administrator Field History Tracking für Rating und für das Custom Field Support Notes (Long Text Area mit 2.000 Zeichen) auf Account ein, dessen Page Layout die History-Liste bereits anzeigt. Am Mittwoch bearbeitet ein Benutzer beide Felder eines Accounts, der auch im letzten Monat geändert wurde. Am Freitag prüft eine Führungskraft die History dieses Accounts. Welche zwei Aussagen beschreiben, was die Führungskraft sieht? (Wähle zwei.)",
     "type": "multiple-select",
     "options": [
       {
@@ -14265,7 +14273,7 @@
         "id": "c",
         "text": "For Support Notes, an entry shows only that the field was edited.",
         "correct": true,
-        "explanation": "Bei langen Textfeldern wird nur festgehalten, dass eine Änderung erfolgte, nicht die Werte vorher und nachher."
+        "explanation": "Bei langen Textfeldern wird festgehalten, dass am Mittwoch eine Änderung erfolgte, nicht die Werte vorher und nachher."
       },
       {
         "id": "d",
@@ -14276,6 +14284,7 @@
     ],
     "signalWordAnalysis": [
       "'turns on field history tracking' legt fest, ab wann Änderungen aufgezeichnet werden.",
+      "'On Wednesday' liegt nach dem Einschalten am Montag, deshalb werden diese Änderungen aufgezeichnet.",
       "'a Long Text Area with 2,000 characters' weist auf die Grenze bei langen Textfeldern hin.",
       "'Which two' markiert eine Multiple-Select-Frage."
     ],
