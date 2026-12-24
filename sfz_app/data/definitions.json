@@ -150,12 +150,15 @@
       "An automated email rule checking new case fields to send an initial customer confirmation."
     ],
     "germanExplanation": "Ein Support Process steuert, welche Statuswerte im Feld Case Status für bestimmte Case Record Types verfügbar sind. Er erzwingt dabei keine feste Reihenfolge und definiert keine zusätzlichen Phasen.",
-    "source": "Salesforce Help (000380709) zu Support Processes, geprüft am 2026-12-23",
+    "source": "Trailhead: Create Support Processes (set-up-case-escalation-entitlements), geprüft am 2026-12-24",
     "topicKey": "support-process",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=000380709&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "url": "https://trailhead.salesforce.com/content/learn/projects/set-up-case-escalation-entitlements/create-support-processes-cases",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/projects/create-a-process-for-managing-support-cases/support-cases-record-types"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1019,14 +1022,23 @@
     "format": "definition-matching",
     "difficulty": "hard",
     "term": "Milestone",
-    "definition": "A timed entitlement step tracking a required SLA deadline with alerts.",
+    "definition": "A required support process step tracking a target SLA time limit.",
     "distractorDefinitions": [
       "An SLA timeline organizing customer support commitments on cases.",
       "A rule evaluating unresolved case age to reassign overdue cases.",
       "A Case Status picklist configuration assigned to specific Case Record Types."
     ],
-    "germanExplanation": "Ein Pflichtschritt innerhalb eines Entitlement Process, z. B. Erstantwort oder Lösung, mit Zielzeit, die bei Überschreitung Alarme auslösen kann.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "germanExplanation": "Ein Pflichtschritt (z. B. Erstantwort oder Lösung) innerhalb eines Entitlement Process mit definierter Zielzeit. Optionale Warning- oder Violation Actions können bei Bedarf Benachrichtigungen vor oder bei Fristablauf auslösen, sind aber nicht automatisch Teil jedes Milestones.",
+    "source": "Trailhead: Set Up Milestones (entitlement-management-for-lightning-experience), geprüft am 2026-12-24",
+    "topicKey": "case-team-and-entitlement-milestone",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
+    }
   },
   {
     "id": "def-adm-045",

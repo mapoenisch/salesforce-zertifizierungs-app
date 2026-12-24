@@ -520,7 +520,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'standard Campaigns with Influenced Opportunities report' + 'influenced by that campaign' fragt nach den Konfigurationswegen für Campaign Influence im Standardbericht."
+      "'Campaigns with Influenced Opportunities' und 'influenced by that campaign' verweisen auf die Konfigurationswege für Campaign Influence im Standardbericht."
     ],
     "germanExplanation": "Voraussetzung für den Standardbericht 'Campaigns with Influenced Opportunities' ist aktiviertes Campaign Influence. Laut Salesforce Help (000382825) werden Kampagnen dort erfasst, wenn ein Contact auf einer Contact Role einer offenen Opportunity als Campaign Member verknüpft ist, oder separat, wenn eine Kampagne im Feld Primary Campaign Source auf der Opportunity gespeichert wurde (auch nach späterem Entfernen/Ersetzen).",
     "source": "Eigene Formulierung; Salesforce Help: Overview of the 'Campaigns with Influenced Opportunities' Report (000382825)",
@@ -528,8 +528,8 @@
     "scenarioDe": "Universal Containers führt eine monatliche Webinar-Kampagne durch, deren Leads später in Opportunities konvertiert werden. Das Marketingteam möchte im Standardbericht ‚Campaigns with Influenced Opportunities‘ sehen, welche Opportunities durch diese Kampagne beeinflusst wurden.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000382825&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic, Agentforce Sales (formerly Sales Cloud) / Campaign Influence",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "keyChangedIn": "2026-12-23.1"
   },
@@ -541,52 +541,55 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers handles two very different kinds of support requests: simple product questions that should follow a short two-step resolution process, and complex technical issues that require a longer, multi-stage process with additional status values. Both request types are still logged as the same object.",
+    "scenario": "Universal Containers handles two very different kinds of support requests: simple product questions that only need basic Status values, and complex technical issues that require additional specialized Status values such as Defect Logged and Defect Fixed. Both request types are still logged on the Case object.",
     "questions": [
       {
         "id": "read-adm-010-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure so each request type follows its own status process on the same object?",
+        "text": "What should the administrator configure so each request type displays only its relevant Status values on the same object?",
         "options": [
           {
             "id": "b",
-            "text": "Two separate case assignment rules.",
+            "text": "Two separate case assignment rules routing each request type.",
             "correct": false,
-            "explanation": "Assignment Rules regeln die Zuweisung, nicht die Statusabfolge."
+            "explanation": "Assignment Rules regeln die Zuweisung, nicht die verfügbaren Statuswerte."
           },
           {
             "id": "a",
             "text": "Two support processes, each linked to a different case record type.",
             "correct": true,
-            "explanation": "Support Processes definieren je Record Type eine eigene Abfolge von Status-Werten für Cases."
+            "explanation": "Support Processes definieren je Record Type die verfügbaren Statuswerte für Cases."
           },
           {
             "id": "c",
-            "text": "A single validation rule requiring the status field to be filled in.",
+            "text": "A single validation rule requiring the status field on save.",
             "correct": false,
-            "explanation": "Erzwingt keine unterschiedlichen Prozessschritte, nur ein ausgefülltes Feld."
+            "explanation": "Erzwingt nur ein ausgefülltes Feld, steuert aber keine unterschiedlichen Statuslisten."
           },
           {
             "id": "d",
-            "text": "A single auto-response rule.",
+            "text": "A single auto-response rule with two different email templates.",
             "correct": false,
-            "explanation": "Betrifft automatische Bestätigungs-E-Mails, nicht die Statusabfolge eines Cases."
+            "explanation": "Betrifft automatische Bestätigungs-E-Mails, nicht die Statuswerte eines Cases."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, damit jede Anfrageart ihren eigenen Statusprozess auf demselben Objekt durchläuft?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit jede Anfrageart auf demselben Objekt nur ihre passenden Statuswerte anzeigt?"
       }
     ],
     "signalWordAnalysis": [
-      "'short two-step' vs. 'longer, multi-stage process' auf demselben Objekt verweist auf unterschiedliche Support Processes je Record Type."
+      "'only need basic Status values' und 'additional specialized Status values' auf demselben Objekt verweisen auf unterschiedliche Support Processes je Record Type."
     ],
-    "germanExplanation": "Support Processes sind Salesforces Werkzeug, um je Case-Record-Type eine eigene Statusabfolge zu definieren.",
+    "germanExplanation": "Support Processes bestimmen, welche Case-Statuswerte je Case Record Type verfügbar sind (für eine erzwungene Reihenfolge wären zusätzliche Regeln oder ein Flow nötig).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "scenarioDe": "Universal Containers bearbeitet zwei sehr unterschiedliche Arten von Support-Anfragen: einfache Produktfragen, die einem kurzen zweistufigen Lösungsprozess folgen sollen, und komplexe technische Probleme, die einen längeren, mehrstufigen Prozess mit zusätzlichen Statuswerten erfordern. Beide Anfragearten werden weiterhin als dasselbe Objekt erfasst.",
+    "scenarioDe": "Universal Containers bearbeitet zwei sehr unterschiedliche Arten von Support-Anfragen: einfache Produktfragen, die nur grundlegende Statuswerte benötigen, und komplexe technische Probleme, die zusätzliche spezielle Statuswerte wie ‚Defect Logged‘ und ‚Defect Fixed‘ erfordern. Beide Anfragearten werden weiterhin auf dem Case-Objekt erfasst.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
-      "checkedAt": "2026-12-23"
+      "url": "https://trailhead.salesforce.com/content/learn/projects/set-up-case-escalation-entitlements/create-support-processes-cases",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/projects/create-a-process-for-managing-support-cases/support-cases-record-types"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "support-process"
   },
@@ -1012,49 +1015,49 @@
       {
         "id": "read-adm-012-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure?",
+        "text": "How should the administrator order the VIP entry inside the active Case Assignment Rule?",
         "options": [
           {
             "id": "b",
-            "text": "An Apex trigger written by a developer that checks the account type on every case creation and then changes the case owner in code.",
+            "text": "An Apex trigger checking the account type on case creation and changing owner in code.",
             "correct": false,
             "explanation": "Verstößt gegen 'must not require any code'."
           },
           {
             "id": "c",
-            "text": "A single validation rule on the Case object that restricts which users are allowed to create new cases for accounts marked as VIP.",
+            "text": "A validation rule on Case restricting which users may create cases for VIP accounts.",
             "correct": false,
             "explanation": "Validation Rules verhindern fehlerhafte Eingaben, weisen aber keine Datensätze zu."
           },
           {
             "id": "d",
-            "text": "A Public Group containing all VIP customers.",
+            "text": "A Public Group containing all VIP customers added to the Case Assignment Rule page.",
             "correct": false,
             "explanation": "Public Groups bündeln Nutzer für Sharing, lösen aber keine Case-Zuweisung nach Kriterien aus."
           },
           {
             "id": "a",
-            "text": "A case assignment rule with a rule entry that matches VIP account criteria before the default entries.",
+            "text": "Place the VIP account rule entry ahead of the existing default entries in the active rule.",
             "correct": true,
-            "explanation": "Assignment Rules werden der Reihe nach von oben nach unten geprüft; eine VIP-Regel vor den bestehenden Standardregeln fängt VIP-Fälle gezielt ab, ohne die restliche Logik zu verändern."
+            "explanation": "Assignment Rules werden der Reihe nach von oben nach unten geprüft; ein VIP-Eintrag vor den bestehenden Einträgen fängt VIP-Fälle gezielt ab, ohne die restliche Reihenfolge zu verändern."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren?"
+        "questionTextDe": "Wie sollte der Administrator den VIP-Eintrag in der Reihenfolge innerhalb der aktiven Case Assignment Rule anordnen?"
       }
     ],
     "signalWordAnalysis": [
       "'must not require any code' schließt die Apex-Option aus.",
-      "'while all other cases continue... existing logic' verlangt, die Reihenfolge/Priorität der Regeln zu beachten."
+      "'while all other cases continue to follow the existing distribution entries' verlangt, die Reihenfolge der Einträge in der aktiven Regel zu beachten."
     ],
-    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Der VIP-Eintrag steht vor den nachgelagerten Einträgen (die eigentliche Round-Robin-Verteilung muss separat über Kriterien/Nummerierung oder einen Flow abgebildet sein).",
+    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Der VIP-Eintrag muss in der Reihenfolge vor den bestehenden Einträgen stehen, damit VIP-Fälle zuerst abgefangen werden und alle übrigen Fälle den nachgelagerten Einträgen folgen.",
     "source": "Eigene Formulierung; Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
     "topicKey": "case-assignment-rule-order",
-    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen, während alle übrigen Fälle weiterhin den bestehenden Verteilungsregeln innerhalb der aktiven Case Assignment Rule folgen (eine separat eingerichtete Round-Robin-Verteilung greift für den Rest). Die Lösung muss ohne Code auskommen.",
+    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen, während alle übrigen Fälle weiterhin den bestehenden Verteilungs-Einträgen innerhalb der aktiven Case Assignment Rule folgen. Die Lösung muss ohne Code auskommen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Service Cloud (Agentforce Service)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1125,56 +1128,55 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers runs both an email newsletter campaign and a trade show campaign in the same quarter. The VP of Marketing wants to know which of these two campaigns actually contributed the most to a specific $50,000 opportunity that involved contacts from both campaigns, without guessing based on gut feeling.",
+    "scenario": "Universal Containers runs a spring product launch event and a partner referral campaign in the same quarter. The VP of Marketing wants to analyze how much revenue share each of those two campaigns contributed to a $50,000 opportunity involving contacts from both campaigns, assuming an active, populated attribution model that distributes credit across multiple campaigns rather than assigning everything to one source.",
     "questions": [
       {
         "id": "read-adm-014-q1",
         "type": "single-choice",
-        "text": "What should the administrator enable to answer this question with data?",
+        "text": "Which feature should the administrator use to display each campaign's attributed share on the opportunity?",
         "options": [
           {
             "id": "b",
-            "text": "A new report type joining Leads and Cases, grouped by the month each record was created.",
+            "text": "A custom report type joining Leads and Cases, grouped by creation month.",
             "correct": false,
             "explanation": "Verbindet die falschen Objekte für diese Fragestellung."
           },
           {
             "id": "a",
-            "text": "Campaign Influence, to see each campaign's contribution to the opportunity.",
+            "text": "Customizable Campaign Influence, displaying each campaign's attributed share.",
             "correct": true,
-            "explanation": "Campaign Influence weist genau nach, wie viel Anteil einzelne Kampagnen an einer Opportunity haben, auch bei mehreren beteiligten Kampagnen."
+            "explanation": "Customizable Campaign Influence weist nach, wie viel Anteil einzelne Kampagnen an einer Opportunity haben, sobald ein passendes Attributionsmodell befüllt ist."
           },
           {
             "id": "c",
-            "text": "Lead Scoring on both campaigns.",
+            "text": "Einstein Lead Scoring configured separately on both marketing campaigns.",
             "correct": false,
             "explanation": "Bewertet Leads, misst aber keinen Kampagnenbeitrag zu einer bestehenden Opportunity."
           },
           {
             "id": "d",
-            "text": "A dashboard filtered by campaign name that shows the number of leads each campaign generated.",
+            "text": "A standard Leads dashboard filtered by campaign name showing lead counts.",
             "correct": false,
             "explanation": "Zeigt Kampagnendaten an, berechnet aber keinen Attributions-Anteil zur Opportunity."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator aktivieren, um diese Frage mit Daten zu beantworten?"
+        "questionTextDe": "Welche Funktion sollte der Administrator nutzen, um den jeweils zugewiesenen Anteil jeder Kampagne an der Opportunity anzuzeigen?"
       }
     ],
     "signalWordAnalysis": [
-      "'actually contributed the most' und 'without guessing' verweisen auf ein Attributionsfeature, also Campaign Influence.",
-      "'both campaigns' signalisiert Multi-Campaign-Zuordnung."
+      "'revenue share' und 'distributes credit across multiple campaigns' verweisen auf Customizable Campaign Influence."
     ],
-    "germanExplanation": "Campaign Influence macht sichtbar, wie mehrere Kampagnen gemeinsam zu einer Opportunity beigetragen haben, statt nur eine einzelne Quelle zu erfassen.",
+    "germanExplanation": "Customizable Campaign Influence zeigt den Anteil mehrerer Kampagnen an einer Opportunity in Berichten und Related Lists. Das Standardmodell (Primary Campaign Source Model) gibt der Primary Campaign Source 100 %; für eine Aufteilung auf mehrere Kampagnen ist daher ein geeignetes, befülltes Attributionsmodell erforderlich.",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
-    "scenarioDe": "Universal Containers führt im selben Quartal sowohl eine E-Mail-Newsletter-Kampagne als auch eine Messe-Kampagne durch. Der VP of Marketing möchte wissen, welche dieser beiden Kampagnen tatsächlich am meisten zu einer bestimmten Opportunity über 50.000 $ beigetragen hat, an der Kontakte aus beiden Kampagnen beteiligt waren – ohne auf Bauchgefühl zu raten.",
+    "scenarioDe": "Universal Containers führt im selben Quartal ein Produktlaunch-Event im Frühjahr und eine Partner-Empfehlungskampagne durch. Der VP of Marketing möchte auswerten, wie viel Umsatzanteil jede dieser beiden Kampagnen zu einer Opportunity über 50.000 $ beigetragen hat, an der Kontakte aus beiden Kampagnen beteiligt waren – unter der Voraussetzung eines aktiven, befüllten Attributionsmodells, das Anteile auf mehrere Kampagnen verteilt, statt alles einer einzigen Quelle zuzuschreiben.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.campaign_influence_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable_understanding.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=sales.campaign_influence_parent.htm&language=en_US&type=5"
       ],
-      "edition": "Campaign Influence 1.0: Salesforce Classic; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions. Customizable Campaign Influence (v2): Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience, Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "campaign-influence"
   },
@@ -2563,8 +2565,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'three product lines at different prices depending on ... regional market' verweist auf Custom Price Books.",
-      "'only see and use their regional custom Price Book' erfordert OWD 'No Access', 'Use'-Sharing und fehlendes Edit-Recht auf Price Books."
+      "'three product lines at different prices' und 'regional market' verweisen auf Custom Price Books.",
+      "'only see and use their regional custom Price Book' erfordert ein Price-Book-OWD auf No Access, Use-Sharing und fehlendes Edit-Recht."
     ],
     "germanExplanation": "Reines „View Only“ beim OWD lässt Preisbücher weiter sichtbar. Damit Teams nur ihr regionales Preisbuch sehen und nutzen, setzt du OWD auf „No Access“, gibst regionale Preisbücher mit „Use“ frei und entziehst den Nutzern das Edit-Recht auf Price Books.",
     "source": "Eigene Formulierung; Salesforce Help (000386177, sales.products_sharing.htm) & Trailhead (control-access-price-books-products)",
@@ -2574,11 +2576,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000386177&language=en_US&type=1",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.products_sharing.htm&type=5",
-        "https://trailhead.salesforce.com/content/learn/projects/manage-products-prices-quotes-orders/control-access-price-books-products"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.products_sharing.htm&type=5"
       ],
-      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2646,7 +2647,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Sales leadership at Universal Containers wants the whole team to be automatically and instantly notified in Chatter whenever any Opportunity above $250,000 is marked Closed Won, without anyone having to manually post an update.",
+    "scenario": "Sales leadership at Universal Containers wants an automatic post published in the team's Chatter feed whenever any Opportunity above $250,000 is marked Closed Won, without anyone having to manually post an update.",
     "questions": [
       {
         "id": "read-adm-035-q1",
@@ -2657,7 +2658,7 @@
             "id": "a",
             "text": "A Big Deal Alert configured with a $250,000 amount threshold.",
             "correct": false,
-            "explanation": "Big Deal Alerts versenden reine Text-E-Mails anhand von Betrag und Wahrscheinlichkeit, erstellen aber keine automatischen Chatter-Posts."
+            "explanation": "Big Deal Alerts versenden reine Text-E-Mails anhand von Betrag und Wahrscheinlichkeit, erstellen aber keine automatischen Chatter-Beiträge."
           },
           {
             "id": "b",
@@ -2669,13 +2670,13 @@
             "id": "c",
             "text": "An After-Save Flow on Closed Won deals > $250,000 posting to Chatter.",
             "correct": true,
-            "explanation": "Ein After-Save Record-Triggered Flow beim Wechsel auf ‚Closed Won‘ mit Prüfung auf Betrag > 250.000 $ kann automatisch eine Chatter-Nachricht absetzen."
+            "explanation": "Ein After-Save Record-Triggered Flow mit der Aktion ‚Post to Chatter‘ veröffentlicht beim Wechsel auf ‚Closed Won‘ automatisch einen Beitrag im angegebenen Team-Feed."
           },
           {
             "id": "d",
             "text": "A Dashboard Filter highlighting won deals above $250,000.",
             "correct": false,
-            "explanation": "Ändert nur die Anzeige eines Dashboards, löst keine automatische Benachrichtigung aus."
+            "explanation": "Ändert nur die Anzeige eines Dashboards, veröffentlicht aber keinen Chatter-Beitrag."
           }
         ],
         "difficulty": "medium",
@@ -2683,21 +2684,21 @@
       }
     ],
     "signalWordAnalysis": [
-      "'notified in Chatter whenever ... marked Closed Won' erfordert einen After-Save Flow (Big Deal Alerts senden nur E-Mails nach Betrag und Wahrscheinlichkeit)."
+      "\"automatic post published in the team's Chatter feed\" und \"marked Closed Won\" erfordern einen After-Save Flow mit Post to Chatter (Big Deal Alerts senden nur E-Mails nach Betrag und Wahrscheinlichkeit)."
     ],
-    "germanExplanation": "Big Deal Alerts versenden E-Mails anhand von Betrags- und Wahrscheinlichkeitsschwellen, posten aber nicht in Chatter. Für einen automatischen Chatter-Post beim Wechsel auf ‚Closed Won‘ mit Betragsprüfung nutzt man einen After-Save Record-Triggered Flow.",
+    "germanExplanation": "Big Deal Alerts versenden E-Mails anhand von Betrags- und Wahrscheinlichkeitsschwellen, posten aber nicht in Chatter. Für einen automatischen Beitrag im Chatter-Feed des Teams beim Wechsel auf ‚Closed Won‘ mit Betragsprüfung nutzt man einen After-Save Record-Triggered Flow mit der Aktion ‚Post to Chatter‘.",
     "source": "Eigene Formulierung; Salesforce Help: Set Up Big Deal Alerts for Opportunities (sales.activating_big_deal_alerts.htm)",
     "topicKey": "big-deal-alerts-vs-flow",
-    "scenarioDe": "Die Vertriebsleitung bei Universal Containers möchte, dass das gesamte Team automatisch und sofort in Chatter benachrichtigt wird, sobald eine Opportunity über 250.000 $ auf ‚Closed Won‘ gesetzt wird – ohne manuelle Beiträge.",
+    "scenarioDe": "Die Vertriebsleitung bei Universal Containers möchte, dass automatisch ein Beitrag im Chatter-Feed des Teams veröffentlicht wird, sobald eine Opportunity über 250.000 $ auf ‚Closed Won‘ gesetzt wird – ohne dass jemand manuell ein Update posten muss.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_actions_chatter.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://developer.salesforce.com/docs/platform/api-action/guide/actions-obj-post-to-chatter.html",
+        "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5"
       ],
-      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2708,7 +2709,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers has a premium support contract with certain customers, promising a first response within two hours and full resolution within one business day. The company wants Salesforce to track whether each case meets these promised timeframes and warn agents when a deadline is approaching.",
+    "scenario": "Universal Containers has a premium support contract with certain customers, promising a first response within two hours and full resolution within one business day. The company wants Salesforce to track whether each case meets these promised timeframes and automatically warn agents via a configured warning action when a deadline is approaching.",
     "questions": [
       {
         "id": "read-adm-036-q1",
@@ -2717,15 +2718,15 @@
         "options": [
           {
             "id": "b",
-            "text": "A Case Assignment Rule that sends each case to a different queue depending on its case priority.",
+            "text": "A Case Assignment Rule sending cases to queues based on priority without tracking SLAs.",
             "correct": false,
-            "explanation": "Steuert nur die Zuweisung, nicht die Verfolgung zugesagter Fristen."
+            "explanation": "Steuert nur die Zuweisung, nicht die Verfolgung zugesagter Fristen oder Warnungen."
           },
           {
             "id": "a",
-            "text": "An Entitlement Process with milestones for first response and resolution.",
+            "text": "An Entitlement Process with milestones and warning actions for both timeframes.",
             "correct": true,
-            "explanation": "Entitlement Processes mit Milestones bilden genau zugesagte Reaktions- und Lösungszeiten aus einem Servicevertrag ab."
+            "explanation": "Entitlement Processes mit Milestones bilden die zugesagten Reaktions- und Lösungszeiten ab; für eine automatische Warnung vor Ablauf wird am jeweiligen Milestone eine Warning Action eingerichtet."
           },
           {
             "id": "c",
@@ -2735,9 +2736,9 @@
           },
           {
             "id": "d",
-            "text": "A Case Comment template mentioning the SLA.",
+            "text": "A standard Case Comment template reminding reps of the contractual SLA timeframe.",
             "correct": false,
-            "explanation": "Rein informativer Text, keine technische Fristüberwachung."
+            "explanation": "Rein informativer Text, keine technische Fristüberwachung oder Warnaktion."
           }
         ],
         "difficulty": "medium",
@@ -2746,15 +2747,18 @@
     ],
     "signalWordAnalysis": [
       "'promising a first response within two hours and full resolution within one business day' beschreibt konkrete SLA-Fristen, die über Milestones abgebildet werden.",
-      "'warn agents when a deadline is approaching' verweist auf die Warnfunktion von Milestones innerhalb eines Entitlement Process."
+      "'automatically warn agents via a configured warning action' verweist auf Warning Actions an den Milestones innerhalb eines Entitlement Process."
     ],
-    "germanExplanation": "Entitlement Processes mit Milestones sind der Standardmechanismus, um zugesagte Service-Fristen zu verfolgen und zu warnen.",
+    "germanExplanation": "Entitlement Processes mit Milestones überwachen zugesagte Service-Fristen; eine Warnung vor Ablauf wird bei Bedarf über eine konfigurierte Warning Action am Milestone ausgelöst.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten warnt, wenn eine Frist näher rückt.",
+    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten über eine konfigurierte Warning Action automatisch warnt, wenn eine Frist näher rückt.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "case-team-and-entitlement-milestone"
   },
@@ -6185,8 +6189,8 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Email-to-Case receives hardware requests. New cases must go to the Hardware queue. Open cases must be escalated after a time limit. Customers should get an initial acknowledgment.",
-    "scenarioDe": "Hardwareanfragen kommen per Email-to-Case. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden sollen eine Eingangsbestätigung erhalten.",
+    "scenario": "Email-to-Case receives new hardware requests with the Case Owner field on the Routing Address left blank. New cases must go to the Hardware queue. Open cases must be escalated after a time limit. Customers should get an initial acknowledgment.",
+    "scenarioDe": "Neue Hardwareanfragen kommen per Email-to-Case herein, wobei das Feld Case Owner an der Routing Address leer gelassen wurde. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden sollen eine Eingangsbestätigung erhalten.",
     "questions": [
       {
         "id": "read-adm-exp-a6-q1",
@@ -6260,16 +6264,17 @@
       "'initial acknowledgment' im Szenario.",
       "'matching template' in Teilfrage 2."
     ],
-    "germanExplanation": "Zuweisung bestimmt den Besitzer; Eskalation reagiert auf das Fallalter. Die Auto-Response Rule sendet die passende Eingangsbestätigung.",
+    "germanExplanation": "Da das Feld Case Owner an der Routing Address leer ist, greift die aktive Case Assignment Rule und bestimmt den Besitzer; Eskalation reagiert auf das Fallalter. Die Auto-Response Rule sendet die passende Eingangsbestätigung.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/prep-for-service-and-support-applications",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000381831&language=en_US&type=1",
         "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "assignment-and-escalation-rules"
   },
