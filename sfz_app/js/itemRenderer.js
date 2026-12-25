@@ -335,7 +335,7 @@ function triggerConfidenceShortcut(root, n) {
 }
 
 function triggerContinueShortcut(root) {
-  const btn = root.querySelector(".confidence-wrap .primary-btn, .passage-subquestion .primary-btn, .vocab-intro-card .primary-btn");
+  const btn = root.querySelector(".confidence-wrap .primary-btn, .fall-next-row .primary-btn, .vocab-intro-card .primary-btn");
   if (!btn || btn.disabled) return false;
   btn.click();
   return true;
@@ -682,7 +682,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
   response.appendChild(actionsWrap);
 
   const shortcutScope = card;
-  bindItemShortcuts(shortcutScope, () => ({
+  const shortcuts = {
     onNumber: (n) => {
       if (!answered && n <= optRows.length) {
         const entry = optRows[n - 1];
@@ -696,7 +696,9 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
       if (!answered) { submit(); return true; }
       return triggerContinueShortcut(shortcutScope);
     }
-  }));
+  };
+  // Eingebettete Teilfragen binden nicht selbst: Die Lesepassage hört einmal für alle.
+  if (!opts.embedded) bindItemShortcuts(shortcutScope, () => shortcuts);
 
   function submit() {
     if (answered) return;
@@ -798,6 +800,7 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
 
   container.appendChild(card);
   if (draft.data.checked && selected.size) submit();
+  return shortcuts;
 }
 
 /** Fall-Text, aufgeklappt. Einklappen lässt er sich nur in der einspaltigen Ansicht (siehe styles.css). */
@@ -862,8 +865,18 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
     revealScenarioSignals(questions.length === 1 ? passageSignalAnalysis : analysis);
   }
 
+  // Ein Listener auf der ganzen Passage: Beim Öffnen und zwischen den Teilfragen liegt der Fokus
+  // auf Überschriften außerhalb der Fragenkarte.
+  let shortcuts = {
+    onNumber: (n) => triggerConfidenceShortcut(wrap, n),
+    onEnter: () => triggerContinueShortcut(wrap)
+  };
+  const confidenceShortcuts = shortcuts;
+  bindItemShortcuts(wrap, () => shortcuts);
+
   function next() {
     if (index >= questions.length) {
+      shortcuts = confidenceShortcuts;
       const allCorrect = results.every(Boolean);
       clear(questionHost);
       questionHost.hidden = true;
@@ -885,17 +898,13 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
         panel.appendChild(el("p", {}, [el("strong", { text: "Fachliche Erklärung: " }), document.createTextNode(content.germanExplanation)]));
       }
       wrap.appendChild(panel);
-      bindItemShortcuts(wrap, () => ({
-        onNumber: (n) => triggerConfidenceShortcut(wrap, n),
-        onEnter: () => triggerContinueShortcut(wrap)
-      }));
       appendConfidenceAndContinue(wrap, content, allCorrect, elapsed, onAnswered, { draft, partial: Boolean(item.partialPassage), answeredSubquestions: questions.length, totalSubquestions: item.fullQuestionCount || questions.length });
       return;
     }
     clear(questionHost);
     revealScenarioSignals();
     const q = questions[index];
-    renderQuestion(questionHost, q, {
+    shortcuts = renderQuestion(questionHost, q, {
       disclaimerAlreadyShown: true,
       skipConfidence: true,
       embedded: true,

@@ -1006,6 +1006,9 @@ li,
 }
 
 .onboarding-details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--link);
   text-underline-offset: 0.2em;
 }
