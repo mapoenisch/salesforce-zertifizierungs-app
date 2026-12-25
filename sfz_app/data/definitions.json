@@ -14,7 +14,12 @@
       "A rule checking entry filter criteria to route incoming records to a target owner or queue."
     ],
     "germanExplanation": "Definiert die Kriterien, nach denen mögliche Duplikate erkannt werden, z. B. Übereinstimmung bei Name und E-Mail.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Things to Know About Matching Rules (sales.matching_rules_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.matching_rules_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-002",
@@ -31,7 +36,12 @@
       "A read-only object field calculating dynamic values from existing fields."
     ],
     "germanExplanation": "Ein im Report selbst erstelltes Feld, das Werte in eigene Kategorien gruppiert, ohne die zugrundeliegenden Daten zu verändern.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Categorize Data with Bucket Columns (analytics.reports_bucketing_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-003",
@@ -48,7 +58,12 @@
       "An assignable collection granting users additional object or app rights."
     ],
     "germanExplanation": "Eine benannte Sammlung von Nutzern, Rollen oder anderen Gruppen, die als Ziel für Sharing Rules genutzt werden kann.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Public and Personal Groups (platform.user_groups.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.user_groups.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-004",
@@ -65,7 +80,12 @@
       "A management hierarchy opening record visibility up to senior roles."
     ],
     "germanExplanation": "Bündelt mehrere Permission Sets, die in einem Schritt zugewiesen werden können; einzelne Berechtigungen lassen sich dabei gezielt stummschalten (muten).",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Permission Set Groups (platform.perm_set_groups.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic (not available in all orgs) and Lightning Experience, Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-005",
@@ -82,7 +102,12 @@
       "An object variation controlling picklist options and assigned page layouts."
     ],
     "germanExplanation": "Ein Custom Object mit zwei Master-Detail-Beziehungen, das zwei andere Objekte in einer Many-to-Many-Beziehung verbindet.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Many-to-Many Object Relationship (platform.relationships_manytomany.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-006",
@@ -99,7 +124,12 @@
       "A client utility for bulk importing and exporting records from CSV files."
     ],
     "germanExplanation": "Visuelles Werkzeug, mit dem Objekte, Felder und Beziehungen auf einer Drag-and-Drop-Oberfläche betrachtet und erstellt werden können.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Design Your Own Data Model With Schema Builder (platform.schema_builder.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "edition": "Lightning Experience & Salesforce Classic; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-007",
@@ -116,7 +146,12 @@
       "A legacy point-and-click automation builder replaced by Flow Builder."
     ],
     "germanExplanation": "Flow-Typ, der eine oder mehrere Bildschirmmasken anzeigt, um während der Automatisierung Eingaben von einem Nutzer zu erfassen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Triggered Flows for Salesforce Automation (record-triggered-flows/get-started-with-triggered-flows)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-008",
@@ -133,7 +168,12 @@
       "A visual stage bar guiding sales reps through key opportunity steps."
     ],
     "germanExplanation": "Bewertet Leads automatisch nach ihrer Konversionswahrscheinlichkeit, basierend auf definierten Kriterien oder KI-Prognosen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Einstein Lead Scoring (ai.einstein_sales_lead_insights.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.einstein_sales_lead_insights.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Agentforce Sales (formerly Sales Cloud) Einstein, available in Performance and Unlimited Editions, and for an extra cost in Enterprise Edition",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-009",
@@ -176,7 +216,12 @@
       "A drag-and-drop builder for designing custom Lightning record screens."
     ],
     "germanExplanation": "Offizielle Salesforce-App, mit der Nutzer von Smartphone oder Tablet aus auf Datensätze, Lightning-Seiten und Benachrichtigungen zugreifen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Salesforce Mobile App (xcloud.salesforce_app.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.salesforce_app.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-001",
@@ -193,7 +238,12 @@
       "The product family dedicated to managing sales pipelines and opportunities."
     ],
     "germanExplanation": "Online-Community, in der sich Salesforce-Nutzer, Admins und Entwickler vernetzen, Fragen stellen und Wissen teilen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Explore Trailblazer Community (trailblazer-community-quick-look/explore-the-trailblazer-community)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/trailblazer-community-quick-look/explore-the-trailblazer-community",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-002",
@@ -210,7 +260,12 @@
       "A general software category used to organize customer interactions and deals."
     ],
     "germanExplanation": "Salesforce-Produktfamilie mit Fokus auf Leads, Opportunities und die Vertriebspipeline.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Explore Salesforce Foundations: Features and Benefits (salesforce-foundations-quick-look/get-to-know-salesforce-foundations)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-003",
@@ -227,7 +282,12 @@
       "A top-bar lookup tool that finds matching records across multiple objects."
     ],
     "germanExplanation": "Bereich, in dem ein einzelner Nutzer seine eigenen Profildaten anpassen kann, z. B. E-Mail, Sprache und Benachrichtigungen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Language, Locale, and Currency Settings (xcloud.admin_language_locale_currency.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.admin_language_locale_currency.htm&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-004",
@@ -244,7 +304,12 @@
       "An automation rule routing new records to the appropriate owner."
     ],
     "germanExplanation": "Ein bereits von Salesforce mitgeliefertes Objekt, z. B. Account, Contact oder Opportunity.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-005",
@@ -261,7 +326,12 @@
       "The shared storage container controlling who can view or manage reports."
     ],
     "germanExplanation": "Bestimmt die Darstellungsform eines Reports (tabellarisch, zusammenfassend, Matrix, verbunden) und damit, wie Zeilen und Gruppierungen angezeigt werden.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Reports (analytics.rd_reports_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-006",
@@ -278,7 +348,12 @@
       "A digital marketplace for installing third-party Salesforce add-ons."
     ],
     "germanExplanation": "Ein Salesforce-Produkt mit Fokus auf Kundenservice, u. a. mit Cases, Knowledge-Artikeln und Omni-Channel-Routing.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Explore Salesforce Foundations: Features and Benefits (salesforce-foundations-quick-look/get-to-know-salesforce-foundations)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-007",
@@ -295,7 +370,12 @@
       "A Trailhead profile dashboard tracking earned points and completed badges."
     ],
     "germanExplanation": "Eine kostenlose, voll funktionsfähige Salesforce-Org zum praktischen Üben, getrennt von jeder produktiven Umgebung.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Set Up Your Training Playground for Salesforce (trailhead_playground_management/create-a-trailhead-playground)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/create-a-trailhead-playground",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-008",
@@ -312,7 +392,12 @@
       "A dedicated admin console for managing org users and permissions."
     ],
     "germanExplanation": "Eine Fußleiste in Lightning Experience mit Schnellzugriff auf Werkzeuge wie Telefonwähler, Notizen oder zuletzt genutzte Datensätze, ohne die aktuelle Seite zu verlassen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Add a Utility Bar to Lightning Apps (platform.apps_lightning_utilities.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=platform.apps_lightning_utilities.htm&type=5",
+      "edition": "Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-009",
@@ -351,8 +436,13 @@
       "A custom field inside a report that groups values into defined categories.",
       "A scheduled notification emailing refreshed dashboard results to recipients."
     ],
-    "germanExplanation": "Ein einzelnes Diagramm, eine Tabelle oder eine Kennzahl auf einem Dashboard, basierend auf den Daten eines zugrundeliegenden Reports.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "germanExplanation": "Ein einzelnes Diagramm, eine Tabelle oder eine Kennzahl auf einem Dashboard, basierend auf den Daten eines zugrundeliegenden Reports. In Lightning Experience heißt das Element auch Widget.",
+    "source": "Salesforce Help: Dashboards (analytics.rd_dashboards_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_dashboards_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-011",
@@ -369,7 +459,12 @@
       "A folder permission setting deciding who can view or edit saved reports."
     ],
     "germanExplanation": "Eine Funktion, die einen Report automatisch nach einem festgelegten Zeitplan per E-Mail versendet, z. B. jeden Montagmorgen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Subscribe to Reports in Lightning Experience (analytics.reports_subscribe_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Group, Platform, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-012",
@@ -386,7 +481,12 @@
       "A subflow invoked only from another automation process rather than edits."
     ],
     "germanExplanation": "Ein Flow, der automatisch im Hintergrund läuft, sobald ein Datensatz erstellt, geändert oder gelöscht wird, ohne Nutzerinteraktion.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Decide Between Before-Save and After-Save Record-Triggered Flows (platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-013",
@@ -403,7 +503,12 @@
       "A planning dashboard projecting expected revenue from open opportunity rows."
     ],
     "germanExplanation": "Eine geführte, visuelle Abfolge von Phasen oben auf einem Datensatz wie Opportunity, die wichtige Felder und Best Practices für die aktuelle Phase hervorhebt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Guide Users with Path (sales.path_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.path_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-014",
@@ -420,7 +525,12 @@
       "A sales step turning qualified leads into Account and Contact records."
     ],
     "germanExplanation": "Erzeugt automatisch einen neuen Lead-Datensatz in Salesforce, sobald ein Besucher ein Formular auf der öffentlichen Unternehmenswebsite ausfüllt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Generate Leads from Your Website with Web-to-Lead (sales.setting_up_web-to-lead.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.setting_up_web-to-lead.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-015",
@@ -437,7 +547,12 @@
       "A trigger rule emailing instant receipt confirmations to new case senders."
     ],
     "germanExplanation": "Ein Zeitplan aus Meilensteinen wie Erstantwort- oder Lösungsfristen, der den Service-Level nachverfolgt, auf den ein Case Anspruch hat.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Entitlement Processes (service.entitlements_process_parent.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-016",
@@ -506,7 +621,12 @@
       "A permission bundle granting selected users access to specific objects."
     ],
     "germanExplanation": "Eine Sammlung von Tabs und Seiten, erreichbar über den App Launcher, die für den Workflow eines bestimmten Teams gebaut wird, z. B. eine Marketing-App.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-019",
@@ -523,7 +643,12 @@
       "A tight relationship deleting child records if the parent is deleted."
     ],
     "germanExplanation": "Eine verkürzte Auswahl wichtiger Felder oben auf einem Datensatz oder auf einer mobilen Karte, unabhängig vom vollständigen Page Layout.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Compact Layouts (platform.compact_layout_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-020",
@@ -540,7 +665,12 @@
       "A Flow Builder element inserting new Salesforce records into the database."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das den Flow anhand definierter Bedingungen in unterschiedliche Pfade aufteilt, ähnlich einer if/else-Verzweigung.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Decision Element (platform.flow_ref_elements_decision.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_decision.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-021",
@@ -583,7 +713,12 @@
       "A header search box locating matching records across many objects."
     ],
     "germanExplanation": "Ein kurzer Hinweis über das Glockensymbol, der Nutzer über relevante Aktivitäten informiert, z. B. eine Erwähnung in Chatter oder eine zugewiesene Aufgabe.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Considerations for Using Tasks (sales.task_considerations.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.task_considerations.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Personal",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-012",
@@ -600,7 +735,12 @@
       "A standard object capturing an unqualified prospect showing interest."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine einzelne Person repräsentiert, typischerweise verknüpft mit dem Account, für den sie arbeitet.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-013",
@@ -617,7 +757,12 @@
       "A report format displaying blocks from multiple report types side by side."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze gleichzeitig nach Zeilen und Spalten gruppiert. Damit lassen sich zwei Dimensionen wie Region und Produkt vergleichen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Reports (analytics.rd_reports_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-022",
@@ -683,7 +828,12 @@
       "A time-based rule checking unresolved case age to trigger reassignment."
     ],
     "germanExplanation": "Ein festgelegter Zeitplan aus Tagen und Uhrzeiten, oft je Zeitzone, der für Entitlements, Case-Eskalation und Support-Prozesszeiten genutzt wird.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Escalation Rule Entries (service.rules_escalation_rule_entry.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_rule_entry.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-025",
@@ -700,7 +850,12 @@
       "A baseline user license controlling which standard objects and tools users get."
     ],
     "germanExplanation": "Ermöglicht einer Organisation, mehrere Währungen zu aktivieren, Umrechnungskurse festzulegen und Beträge in verschiedenen Währungen zu erfassen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Manage Multiple Currencies (platform.admin_currency.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_currency.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-026",
@@ -717,7 +872,12 @@
       "A chronological change log recording recent Setup updates and editing admins."
     ],
     "germanExplanation": "Jedem Nutzer zugewiesene Lizenz, die den grundlegenden Funktions- und Objektumfang festlegt, z. B. Salesforce- oder Platform-Lizenz.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: User Licenses (platform.users_understanding_license_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.users_understanding_license_types.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Edition requirements vary for each user license type",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-027",
@@ -734,7 +894,12 @@
       "An authentication requirement prompting users for a second login verification."
     ],
     "germanExplanation": "Setup-Optionen, die das Sitzungsverhalten steuern, z. B. Session-Timeout, Bindung der Sitzung an die IP-Adresse und Clickjack-Schutz.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Modify Session Security Settings (xcloud.admin_sessions.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_sessions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Personal, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-028",
@@ -751,7 +916,12 @@
       "A login verification step requiring a second factor alongside credentials."
     ],
     "germanExplanation": "Ein Protokoll, das kürzlich vorgenommene Konfigurationsänderungen in Setup nachverfolgt, inklusive Administrator und Zeitpunkt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Monitor Setup Changes with Setup Audit Trail (platform.admin_monitorsetup.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-029",
@@ -768,7 +938,12 @@
       "A visual canvas letting admins inspect and create objects, fields, and links."
     ],
     "germanExplanation": "Ein Container in Salesforce, der die Struktur für einen bestimmten Datentyp festlegt, besteht aus Feldern; einzelne Instanzen heißen Records.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-030",
@@ -808,7 +983,12 @@
       "A report-only grouping field organizing report rows into custom categories."
     ],
     "germanExplanation": "Ein Formelfeld, das Werte aus Feldern eines verknüpften Objekts referenziert und berechnet, z. B. ein Feld vom übergeordneten Account auf einem Kind-Datensatz.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: What Is a Cross-Object Formula? (platform.customize_cross_object.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_cross_object.htm&language=en_US&type=5",
+      "edition": "all editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-032",
@@ -848,7 +1028,12 @@
       "A drag-and-drop canvas displaying object models and field relationships."
     ],
     "germanExplanation": "Eine festgelegte Menge von Picklist-Werten, z. B. Vertriebsphasen, die bestimmten Record Types zugeordnet werden, um unterschiedliche Abläufe auf demselben Objekt abzubilden.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Managing Multiple Business Processes (sales.customize_processes.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.customize_processes.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-034",
@@ -865,7 +1050,12 @@
       "A brief summary strip showing key fields in record headers and mobile."
     ],
     "germanExplanation": "Eine mit dem Lightning App Builder für ein bestimmtes Objekt erstellte Seite, auf der Komponenten wie Related Lists, Felder und Diagramme angeordnet werden.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Custom Record Pages for Salesforce Lightning Experience (lightning_app_builder/lightning_app_builder_recordpage)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-035",
@@ -882,7 +1072,12 @@
       "A baseline user template bundling assigned app, tab, and object permissions."
     ],
     "germanExplanation": "Sicherheitseinstellungen über Profile und Permission Sets, die festlegen, ob ein bestimmtes Feld für einen Nutzer sichtbar, bearbeitbar oder verborgen ist.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Improve Field-Level Security Settings - Learn How (data_security/data_security_fields)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_fields",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-036",
@@ -899,7 +1094,12 @@
       "An attribution model dividing closed-deal credit across marketing touches."
     ],
     "germanExplanation": "Eine Einstein-gestützte Funktion, die automatisch die Gewinnwahrscheinlichkeit einer offenen Opportunity anhand historischer Datenmuster prognostiziert.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Understand How Einstein Scores Your Opportunities (ai.einstein_sales_opportunity_scoring_how_it_works.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.einstein_sales_opportunity_scoring_how_it_works.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-037",
@@ -916,7 +1116,12 @@
       "An automated evaluation checking lead attributes to assign a predictive conversion score."
     ],
     "germanExplanation": "Weist neue Leads automatisch anhand von Kriterien wie Gebiet, Branche oder Lead-Quelle dem richtigen Besitzer oder einer Queue zu.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Who owns new web-generated leads? (sales.faq_leads_who_owns_new.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.faq_leads_who_owns_new.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-038",
@@ -956,7 +1161,12 @@
       "A pipeline projection calculating expected revenue across active sales team opportunities."
     ],
     "germanExplanation": "Eine Reihe KI-gestützter Funktionen für Agentforce Sales (früher Sales Cloud), z. B. Opportunity Scoring und Forecasting-Insights, die Vertriebsmitarbeitern helfen zu priorisieren.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Sales Cloud Einstein (sales.einstein_sales.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.einstein_sales.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-040",
@@ -973,7 +1183,12 @@
       "A visual stage guide highlighting key fields along sales stages."
     ],
     "germanExplanation": "Verknüpft einen Contact mit einer Opportunity und legt dessen Rolle im Geschäft fest, z. B. Entscheider oder wirtschaftlicher Käufer.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Opportunity Contact Roles (sales.sales_core_opp_contact_roles.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-041",
@@ -990,7 +1205,12 @@
       "A rule inspecting incoming case fields to send automated customer confirmation."
     ],
     "germanExplanation": "Weist neue Cases automatisch anhand von Kriterien wie Ursprung, Typ oder Priorität dem richtigen Besitzer oder einer Queue zu.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-042",
@@ -1030,7 +1250,12 @@
       "A real-time routing engine matching incoming support work to available service agents."
     ],
     "germanExplanation": "KI-gestützte Funktionen für Agentforce Service (früher Service Cloud), z. B. Case-Klassifizierung und Antwortvorschläge, die Agents helfen, Cases schneller zu lösen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Make Service Smarter with AI Solutions (service.einstein_service_intro.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.einstein_service_intro.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Agentforce Service (formerly Service Cloud), Agentforce 1 Edition",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-044",
@@ -1098,7 +1323,12 @@
       "A bell-icon alert informing a user about relevant record activity."
     ],
     "germanExplanation": "Ein Aktivitätsdatensatz für eine To-do-Aufgabe, z. B. ein Follow-up-Anruf, mit Fälligkeitsdatum, Besitzer und Verknüpfung zu einem Datensatz.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Tasks (sales.tasks.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.tasks.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app, All editions except Personal",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-047",
@@ -1115,7 +1345,12 @@
       "A persistent footer strip giving users quick tools across Lightning app pages."
     ],
     "germanExplanation": "Ein kalenderbasierter Aktivitätsdatensatz für einen geplanten Termin mit festgelegtem Start- und Endzeitpunkt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Events and Calendars (sales.events_and_calendars.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.events_and_calendars.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, All Editions except Personal and Contact Manager Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-048",
@@ -1159,7 +1394,12 @@
       "A curated collection of tabs and pages tailored for a specific team's workflow."
     ],
     "germanExplanation": "Salesforces Online-Marktplatz, auf dem Organisationen Drittanbieter-Apps und -Komponenten durchsuchen, bewerten und installieren können.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: AppExchange Strategy and Solutions (appexchange_basics/appexchange_basics_overview)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_overview",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-050",
@@ -1199,7 +1439,12 @@
       "Checking incoming field criteria to detect and flag candidate duplicate records."
     ],
     "germanExplanation": "Praxis, ältere, selten genutzte Datensätze aus dem aktiven Speicher der Org zu verschieben, um Speichergrenzen zu managen, bei weiterhin möglichem Zugriff.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Get Started with the Archive App (xcloud.archive_get_started_with_archive.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.archive_get_started_with_archive.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-052",
@@ -1216,7 +1461,12 @@
       "A report-level calculated field categorizing row values into custom user brackets."
     ],
     "germanExplanation": "Ein Report-Format, das Daten mehrerer Report-Typen in unterschiedlichen Blöcken auf einer Seite kombiniert und so den direkten Vergleich ermöglicht.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: How Joined Reports Work (analytics.reports_joined_format_concepts.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-053",
@@ -1233,7 +1483,12 @@
       "A structural layout controlling how rows and columns group in a report."
     ],
     "germanExplanation": "Konfigurationsoptionen für ein Report- oder Dashboard-Diagramm, z. B. Diagrammtyp, Achsenfelder und Gruppierung, die die Visualisierung steuern.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Chart Properties (analytics.reports_chart_properties.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_chart_properties.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-054",
@@ -1250,7 +1505,12 @@
       "An automated schedule emailing refreshed report snapshots to subscribers."
     ],
     "germanExplanation": "Speicherort für Reports, dessen Freigabeeinstellungen bestimmen, wer die enthaltenen Reports ansehen, bearbeiten oder verwalten darf.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Report and Dashboard Folders (analytics.analytics_sharing.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-055",
@@ -1267,7 +1527,12 @@
       "A quality check comparing incoming records to block saving or warn the user."
     ],
     "germanExplanation": "Ein von einem Administrator erstellter Report-Typ, der eine bestimmte Kombination verknüpfter Objekte und Felder festlegt, z. B. Accounts mit Opportunities.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Custom Report Type in the Enhanced Custom Report Type Builder (xcloud.reports_enhanced_defining_report_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.reports_enhanced_defining_report_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-056",
@@ -1361,7 +1626,12 @@
       "A Flow Builder pause element suspending execution until a trigger fires."
     ],
     "germanExplanation": "Ein Zweig im Flow Builder, der festlegt, was passiert, wenn ein Element wie ein Datensatz-Update fehlschlägt, um Fehler kontrolliert abzufangen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Customize What Happens When a Flow Fails (platform.flow_build_logic_fault.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-060",
@@ -1378,7 +1648,12 @@
       "A Flow Builder screen component gathering input interactively from a user."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das einen oder mehrere Datensätze anhand von Filterkriterien abruft, um sie später im Flow zu verwenden.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Get Records Element (platform.flow_ref_elements_data_get.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_data_get.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-061",
@@ -1395,7 +1670,12 @@
       "A background automation launching automatically whenever records change."
     ],
     "germanExplanation": "Ein Flow-Builder-Element, das eine Reihe von Aktionen für jedes Element einer Sammlung wiederholt, z. B. für jeden Datensatz einer Liste.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Loop Element (platform.flow_ref_elements_loop.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_loop.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-062",
@@ -1412,7 +1692,12 @@
       "An interactive Flow rendering screens to collect guided input from users."
     ],
     "germanExplanation": "Ein Flow, der automatisch zu einem festgelegten Datum, Zeitpunkt und in einer definierten Häufigkeit läuft, unabhängig von einer Datensatzänderung.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Schedule-Triggered Flows (platform.flow_concepts_trigger_schedule.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-063",
@@ -1429,7 +1714,12 @@
       "A Flow Builder element routing execution paths by conditional criteria."
     ],
     "germanExplanation": "Eine einzelne Stufe innerhalb eines Approval Process, die Eintrittskriterien und den zuständigen Genehmiger oder die Genehmiger dieser Stufe festlegt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up a Classic Approval Process (platform.approvals_getting_started.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_getting_started.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-064",
@@ -1446,7 +1736,12 @@
       "A Flow Builder element pausing execution until a scheduled time or event."
     ],
     "germanExplanation": "Ein Flow-Element, das einen anderen, separaten Flow innerhalb des aktuellen Flows aufruft, sodass wiederverwendbare Automatisierungslogik geteilt werden kann.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Subflow Element (platform.flow_ref_elements_subflow.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_subflow.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-065",
@@ -1463,7 +1758,12 @@
       "A studio workspace used to author, test, and refine reusable agent prompts."
     ],
     "germanExplanation": "In Agentforce die Anweisungen und der Kontext, die steuern, wie ein KI-Agent eine Anfrage interpretiert und seine Antwort formuliert.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Prompt Builder Key Concepts (ai.prompt_builder_key_concepts.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=ai.prompt_builder_key_concepts.htm&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited Editions (with Einstein/Agentforce add-ons)",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-adm-066",
@@ -1549,7 +1849,12 @@
       "A shared cloud architecture keeping each customer organization's data isolated."
     ],
     "germanExplanation": "Salesforces Vision und verbundene Produktfamilie, die Unternehmen eine einheitliche Kundensicht über Sales, Service, Marketing und mehr ermöglicht.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Get Started with Service Cloud: AI‑Driven Customer Care (service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-015",
@@ -1566,7 +1871,12 @@
       "A multi-tenant architecture separating each organization's stored records."
     ],
     "germanExplanation": "Customer Relationship Management, die Softwarekategorie, die sich auf die Verwaltung von Kundenbeziehungen und Interessenten konzentriert.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Salesforce CRM Basics (lex_implementation_basics/lex_implementation_basics_welcome)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-016",
@@ -1583,7 +1893,12 @@
       "A business software category built for managing customer relationships."
     ],
     "germanExplanation": "Eine Architektur, bei der sich viele Kunden-Organisationen dieselbe Infrastruktur teilen, während ihre Daten logisch voneinander getrennt bleiben.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Optimize Your Salesforce Security Settings (security_basics/security_basics_features)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/security_basics/security_basics_features",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-017",
@@ -1600,7 +1915,12 @@
       "Software designed to organize company interactions with buyers and prospects."
     ],
     "germanExplanation": "Die Bereitstellung von Rechenressourcen wie Speicher, Servern und Software über das Internet, statt sie auf lokaler Hardware zu betreiben.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Concepts, Products, and Services (xcloud.basics_sf_concepts_terms.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_sf_concepts_terms.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic (not available in all orgs)",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-018",
@@ -1617,7 +1937,12 @@
       "A software category focused on managing buyer interactions and customer support."
     ],
     "germanExplanation": "Software as a Service, ein Liefermodell, bei dem Nutzer Software abonnementbasiert über das Internet verwenden, statt sie lokal zu installieren.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Concepts, Products, and Services (xcloud.basics_sf_concepts_terms.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_sf_concepts_terms.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic (not available in all orgs)",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-019",
@@ -1634,7 +1959,12 @@
       "A free online learning hub offering interactive modules and hands-on challenges."
     ],
     "germanExplanation": "Die Bandbreite an Rollen, z. B. Administrator, Entwickler oder Berater, die eine Person im Salesforce-Ökosystem verfolgen kann, oft unterstützt durch Trailhead-Trails.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Explore Salesforce Learning Paths and Certifications (salesforce-in-the-classroom/discover-learning-paths-and-capstones)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-020",
@@ -1651,7 +1981,12 @@
       "A free practice org used for completing hands-on platform exercises."
     ],
     "germanExplanation": "Ein durch das Bestehen einer offiziellen Prüfung erworbener Nachweis, der Kenntnisse und Fähigkeiten in einem bestimmten Salesforce-Bereich bestätigt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Certification - Salesforce Certified Platform Administrator (credentials/platformadministrator)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/en/credentials/platformadministrator",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-021",
@@ -1668,7 +2003,12 @@
       "An online marketplace offering third-party apps built for the platform."
     ],
     "germanExplanation": "Salesforces kostenlose, offizielle Online-Lernplattform mit Modulen, Trails und praktischen Übungen zum Aufbau von Plattform-Kenntnissen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Trailhead ()",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-022",
@@ -1684,8 +2024,13 @@
       "An object setting that posts automatic updates whenever selected fields change.",
       "A chronological record panel listing completed calls, emails, and open tasks."
     ],
-    "germanExplanation": "Salesforces eingebautes Kollaborationswerkzeug, mit dem Nutzer Updates posten, Datensätzen folgen und kommentieren können, ähnlich einem sozialen Feed.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "germanExplanation": "Salesforces eingebautes Kollaborationswerkzeug, mit dem Nutzer Updates posten, Datensätzen folgen und kommentieren können, ähnlich einem sozialen Feed. In neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet.",
+    "source": "Salesforce Help: Chatter Overview (sf.collab_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.collab_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-023",
@@ -1702,7 +2047,12 @@
       "A central admin workspace accessed via the gear icon to configure orgs."
     ],
     "germanExplanation": "Ein über das Raster-Symbol geöffnetes Menü, mit dem Nutzer schnell zwischen verschiedenen Salesforce-Apps wie Sales oder Service wechseln können.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-024",
@@ -1719,7 +2069,12 @@
       "A header search input finding matching records across multiple objects."
     ],
     "germanExplanation": "Die horizontale Leiste oben in einer Salesforce-App, die deren Tabs wie Home, Accounts oder Opportunities auflistet, um zwischen Bereichen zu wechseln.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: App Switching in Lightning Experience (xcloud.basics_app_launcher_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_app_launcher_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, all editions except Database.com>",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-025",
@@ -1736,7 +2091,12 @@
       "A header search field querying records across multiple objects."
     ],
     "germanExplanation": "Der zentrale Administrationsbereich, erreichbar über das Zahnrad-Symbol, in dem Objekte, Nutzer, Sicherheit und weitere Org-Einstellungen konfiguriert werden.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Setup and Object Manager Tips (setup-quick-look/learn-to-use-setup-and-the-object-manager)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-026",
@@ -1753,7 +2113,12 @@
       "A grid menu allowing quick switching between different Salesforce apps."
     ],
     "germanExplanation": "Eine Suchleiste am oberen Seitenrand, mit der ein Nutzer objektübergreifend Datensätze finden kann, entsprechend seinen Zugriffsrechten.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Search for Records in Lightning Experience (xcloud.basics_search_records_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_search_records_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience, All editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-027",
@@ -1770,7 +2135,12 @@
       "An automatic list view displaying records a user opened most recently."
     ],
     "germanExplanation": "Zeigt Datensätze als Karten in Spalten, z. B. Opportunity-Stages, sodass Fortschritt auf einen Blick sichtbar ist und Karten verschoben werden können.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Use Kanban to Work with Graphical Views of Your Records (xcloud.kanban.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.kanban.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-028",
@@ -1787,7 +2157,12 @@
       "A record-page section showing other records connected to the open item."
     ],
     "germanExplanation": "Eine eingebaute List View, die automatisch die zuletzt geöffneten Datensätze eines Nutzers anzeigt, ohne manuelle Einrichtung.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Duplicate view when viewing 'Recently Viewed' objects in Lightning (000381807)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000381807&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-029",
@@ -1804,7 +2179,12 @@
       "A cross-object query grouping matching records into grouped summary totals."
     ],
     "germanExplanation": "Eine gefilterte, oft gespeicherte Ansicht der Datensätze eines einzelnen Objekts (z. B. 'My Open Opportunities'), darstellbar als Tabelle oder Kanban-Board.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-030",
@@ -1821,7 +2201,12 @@
       "A persistent top search field finding records across multiple objects."
     ],
     "germanExplanation": "Ein Bereich auf der Detailseite eines Datensatzes, der verknüpfte Datensätze zeigt, z. B. die Liste der Contacts zu einem Account.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Customize Related Lists (platform.customizing_related_lists.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customizing_related_lists.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-031",
@@ -1838,7 +2223,12 @@
       "A standard object representing an established business or household entity."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine Person oder ein Unternehmen repräsentiert, das Interesse gezeigt hat, aber noch nicht als echte Verkaufschance qualifiziert wurde.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Leads (sales.leads_def.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_def.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-032",
@@ -1855,7 +2245,12 @@
       "A standard object recording an individual person working at an organization."
     ],
     "germanExplanation": "Ein Standardobjekt, das ein potenzielles Geschäft repräsentiert, das ein Vertriebsteam durch definierte Phasen bis zum Gewinn oder Verlust verfolgt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Opportunities (sales.opportunities.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.opportunities.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-033",
@@ -1872,7 +2267,12 @@
       "A standard object organizing marketing outreach initiatives and targets."
     ],
     "germanExplanation": "Ein Standardobjekt, das eine Kundenanfrage, ein Feedback oder ein Problem erfasst, während es einen Support-Prozess durchläuft.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Set Up and Manage Cases (service.cases_intro.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.cases_intro.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-034",
@@ -1889,7 +2289,12 @@
       "A rule defining exact or fuzzy criteria to detect possible duplicate entries."
     ],
     "germanExplanation": "Die Genauigkeit, Konsistenz und Qualität der in Salesforce gespeicherten Daten, sichergestellt durch Werkzeuge wie Validation Rules und Duplicate Rules.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Data Quality (platform.data_quality.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.data_quality.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-035",
@@ -1906,7 +2311,12 @@
       "A single typed attribute storing one piece of information on an object."
     ],
     "germanExplanation": "Ein von der Organisation selbst erstelltes Objekt für Daten, die vorgefertigte Standardobjekte wie Account oder Case nicht abdecken.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-036",
@@ -1923,7 +2333,12 @@
       "A user-defined table added for business data beyond built-in objects."
     ],
     "germanExplanation": "Eine einzelne Information eines Datensatzes, z. B. ein Name, ein Datum oder ein Betrag, definiert durch das zugehörige Objekt.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Reports (analytics.rd_reports_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-037",
@@ -1940,7 +2355,12 @@
       "An interface arrangement controlling visible fields and lists."
     ],
     "germanExplanation": "Eine einzelne Dateninstanz innerhalb eines Objekts, z. B. der Account eines bestimmten Kunden oder eine bestimmte Opportunity.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-038",
@@ -1957,7 +2377,12 @@
       "The layout option deciding whether rows appear flat, grouped, or matrixed."
     ],
     "germanExplanation": "Eine gefilterte Abfrage von Datensätzen, dargestellt in strukturierten Zeilen, Spalten und Gruppierungen – eigenständig nutzbar oder als Datenquelle für Dashboards.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-039",
@@ -1974,7 +2399,12 @@
       "A shared storage container managing who can view or edit saved reports."
     ],
     "germanExplanation": "Eine visuelle Darstellung von Daten aus einem oder mehreren zugrundeliegenden Reports mittels Diagrammen, Messanzeigen und Tabellen.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Provide Dashboards (analytics.dashboards_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_overview.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-040",
@@ -2014,7 +2444,12 @@
       "A report format combining multiple report type blocks inside one view."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze nach einer oder mehreren Zeilen-Gruppierungen ordnet und Zwischensummen zeigen kann, aber nicht nach Spalten gruppiert.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Report Formats in Salesforce Classic (analytics.reports_changing_format.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_changing_format.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "def-fnd-042",
@@ -2031,6 +2466,11 @@
       "A report format stacking separate report-type blocks side by side."
     ],
     "germanExplanation": "Ein Report-Format, das Datensätze als einfache, ungruppierte Tabelle aus Zeilen und Spalten auflistet, gut geeignet für Exportlisten wie Mailinglisten.",
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Reports (analytics.rd_reports_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   }
 ]

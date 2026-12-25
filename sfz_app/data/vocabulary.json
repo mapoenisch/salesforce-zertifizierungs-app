@@ -22,7 +22,12 @@
       "Profile",
       "Permission Set Group"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Permission Sets (platform.perm_sets_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-002",
@@ -78,7 +83,12 @@
       "Public Group",
       "Sharing Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-004",
@@ -103,7 +113,12 @@
       "Validation Rule",
       "Assignment Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Sharing Rules (platform.security_about_sharing_rules.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_about_sharing_rules.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-005",
@@ -159,7 +174,12 @@
       "Lookup Relationship",
       "Junction Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Object Relationships Overview (platform.overview_of_custom_object_relationships.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.overview_of_custom_object_relationships.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-007",
@@ -187,7 +207,12 @@
     "confusableNotes": {
       "Business Process": "Legt für Leads, Opportunities oder Cases fest, welche Status- oder Phasenwerte zur Auswahl stehen, und wird einem Record Type zugeordnet."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Tailor Business Processes to Different Record Types Users (platform.customize_recordtype.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-008",
@@ -215,7 +240,12 @@
     "confusableNotes": {
       "Cross-Object Formula": "Formelfeld, das Werte aus einem verknüpften übergeordneten Datensatz anzeigt. Es fasst keine untergeordneten Datensätze zusammen."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Roll-Up Summary Field (platform.fields_about_roll_up_summary_fields.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-009",
@@ -240,7 +270,12 @@
       "Workflow Rule (Legacy)",
       "Process Builder (Legacy)"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 2 und 7.1"
+    "source": "Trailhead: Triggered Flows for Salesforce Automation (record-triggered-flows/get-started-with-triggered-flows)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/get-started-with-triggered-flows",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-010",
@@ -268,7 +303,12 @@
     "confusableNotes": {
       "Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Classic Approval Processes (platform.what_are_approvals.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.what_are_approvals.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-011",
@@ -296,7 +336,12 @@
     "confusableNotes": {
       "Escalation Rule": "Leitet Cases weiter oder benachrichtigt, wenn sie nicht rechtzeitig gelöst werden."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-012",
@@ -320,7 +365,12 @@
     "confusableTerms": [
       "Approval Process"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Developers: Triggers and Order of Execution",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-013",
@@ -378,7 +428,12 @@
       "Matching Rule",
       "Validation Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Stop Users from Creating Duplicate Records (sales.duplicate_prevention.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.duplicate_prevention.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-015",
@@ -432,7 +487,12 @@
     "confusableTerms": [
       "Report Folder"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Custom Report Types (analytics.reports_report_type_setup.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_report_type_setup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-017",
@@ -456,7 +516,12 @@
     "confusableTerms": [
       "Joined Report"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Dynamic Dashboards (analytics.dashboards_dynamic_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5",
+      "edition": "Both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-018",
@@ -483,7 +548,12 @@
     "confusableNotes": {
       "Lead Assignment Rule": "Weist neue Leads anhand von Kriterien einem Nutzer oder einer Queue zu. Umgewandelt wird der Lead dabei nicht."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: What happens when I convert leads? (sf.faq_leads_what_happens_when.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.faq_leads_what_happens_when.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-019",
@@ -507,7 +577,12 @@
     "confusableTerms": [
       "Lead"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Opportunities (sales.opportunities.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.opportunities.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer (Essentials usw. je nach Anlagedatum der Org)",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-020",
@@ -531,7 +606,12 @@
     "confusableTerms": [
       "Territory Management"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Salesforce Forecasting Elements (sales.forecasts3_definitions.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.forecasts3_definitions.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Performance, and Developer Editions and in Enterprise and Unlimited Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-021",
@@ -555,7 +635,12 @@
     "confusableTerms": [
       "Task"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: What’s a Case? (service.cases_def.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.cases_def.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-022",
@@ -579,7 +664,12 @@
     "confusableTerms": [
       "Public Group"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up Queues (service.queues_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.queues_overview.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-023",
@@ -604,7 +694,12 @@
       "Case Assignment Rule",
       "Auto-Response Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up Escalation Rules (service.rules_escalation_create.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-024",
@@ -628,7 +723,12 @@
     "confusableTerms": [
       "Managed Package"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: AppExchange Strategy and Solutions (appexchange_basics/appexchange_basics_overview)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_overview",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-025",
@@ -638,7 +738,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Managed Package",
-    "clozeSentence": "Installing ____ from AgentExchange (formerly AppExchange) brings locked, upgradeable components that the installing org typically cannot modify.",
+    "clozeSentence": "Installing ____ from AgentExchange (formerly AppExchange) brings upgradeable components, some of which are locked so that the installing org cannot modify them.",
     "options": [
       "Managed Package",
       "Unmanaged Package",
@@ -646,13 +746,18 @@
       "Custom Object"
     ],
     "correctOption": "Managed Package",
-    "germanExplanation": "AgentExchange-Paket (früher AppExchange) mit gesperrten, aktualisierbaren Komponenten, die die installierende Org meist nicht verändern kann.",
+    "germanExplanation": "AgentExchange-Paket (früher AppExchange) mit aktualisierbaren Komponenten. Ein Teil davon ist gesperrt und lässt sich in der installierenden Org nicht verändern.",
     "salesforceContext": "Im Gegensatz zum Unmanaged Package, dessen Komponenten nach der Installation frei bearbeitbar sind.",
-    "memoryHook": "Managed = verschlossen, aber update-fähig; Unmanaged = offen, aber statisch.",
+    "memoryHook": "Managed = teils gesperrt, dafür update-fähig; Unmanaged = offen, aber statisch.",
     "confusableTerms": [
       "Unmanaged Package"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Key Considerations Before Creating a Managed Package in Salesforce AppExchange (000385206)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000385206&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-026",
@@ -676,7 +781,12 @@
     "confusableTerms": [
       "Public Group"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Chatter Groups (experience.collab_group_about.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-027",
@@ -700,7 +810,12 @@
     "confusableTerms": [
       "Agentforce Builder (formerly Agent Builder)"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Understanding Agentforce: AI Solutions for Business (introduction-to-agentforce/get-to-know-agentforce-functionality)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/introduction-to-agentforce/get-to-know-agentforce-functionality",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-001",
@@ -724,7 +839,12 @@
     "confusableTerms": [
       "CRM"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 2 und 7.2"
+    "source": "Trailhead: Get Started with Service Cloud: AI-Driven Customer Care (service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/service-cloud-platform-quick-look/get-to-know-the-service-cloud-platform",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-002",
@@ -748,7 +868,12 @@
     "confusableTerms": [
       "Customer 360"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Salesforce CRM Basics (lex_implementation_basics/lex_implementation_basics_welcome)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_basics/lex_implementation_basics_welcome",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-003",
@@ -772,7 +897,12 @@
     "confusableTerms": [
       "Cloud Computing"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Explore Salesforce Architecture and Its Key Components (starting_force_com/starting_understanding_arch)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-004",
@@ -796,7 +926,12 @@
     "confusableTerms": [
       "Trailblazer Community"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Trailhead Terminology (005299079)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005299079&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-005",
@@ -823,7 +958,12 @@
     "confusableNotes": {
       "Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: App Switching in Lightning Experience (xcloud.basics_app_launcher_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_app_launcher_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; all editions except Database.com",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-006",
@@ -850,7 +990,12 @@
     "confusableNotes": {
       "Personal Settings": "Eigene Einstellungen wie Sprache und Zeitzone. Sie gelten nur für die eigene Person."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Explore the Salesforce Setup Menu (xcloud.basics_nav_setup.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_nav_setup.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; all editions except Database.com",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-007",
@@ -904,7 +1049,12 @@
     "confusableTerms": [
       "Contact"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-009",
@@ -931,7 +1081,12 @@
     "confusableNotes": {
       "Data Integrity": "Beschreibt, ob Daten korrekt, vollständig und einheitlich sind, nicht wer sie sehen darf."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 3.2 und 7.2"
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-010",
@@ -955,7 +1110,12 @@
     "confusableTerms": [
       "Standard Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-011",
@@ -1012,7 +1172,12 @@
     "confusableTerms": [
       "Report"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Dashboards (analytics.rd_dashboards_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_dashboards_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-013",
@@ -1037,7 +1202,12 @@
       "Trailhead",
       "Trailblazer Community"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Trailhead Terminology (005299079)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=005299079&language=en_US&type=1",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-014",
@@ -1064,7 +1234,12 @@
     "confusableNotes": {
       "Salesforce Classic": "Die ältere Benutzeroberfläche von Salesforce vor Lightning Experience."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Salesforce Lightning Experience Getting Started Guide (lex_salesforce_basics/lex_salesforce_basics_getting_started)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-015",
@@ -1092,7 +1267,12 @@
     "confusableNotes": {
       "PaaS": "Platform as a Service: eine Plattform, auf der Unternehmen eigene Anwendungen entwickeln und betreiben."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Concepts, Products, and Services (xcloud.basics_sf_concepts_terms.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_sf_concepts_terms.htm&language=en_US&type=5",
+      "edition": "All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-016",
@@ -1117,7 +1297,12 @@
       "Report",
       "Related List"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Work with List Views in Lightning Experience (xcloud.basics_understanding_list_views_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_understanding_list_views_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-017",
@@ -1141,7 +1326,12 @@
     "confusableTerms": [
       "List View"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Customize Related Lists (platform.customizing_related_lists.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customizing_related_lists.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-018",
@@ -1166,7 +1356,12 @@
       "Record",
       "Custom Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-019",
@@ -1191,7 +1386,12 @@
       "Field",
       "Custom Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-020",
@@ -1215,7 +1415,12 @@
     "confusableTerms": [
       "Bucket Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Filter Reports by Values (sf.reports_builder_filtering.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.reports_builder_filtering.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-028",
@@ -1259,7 +1464,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Import Wizard",
-    "clozeSentence": "The ____ is a simple, wizard-guided tool for importing a limited number of standard object records like Accounts, Contacts, or Leads.",
+    "clozeSentence": "The ____ is a simple, wizard-guided tool for importing up to 50,000 records, such as Accounts, Contacts, Leads, or custom object records.",
     "options": [
       "Import Wizard",
       "Data Loader",
@@ -1267,13 +1472,18 @@
       "Report Type"
     ],
     "correctOption": "Import Wizard",
-    "germanExplanation": "Ein einfaches, assistentengeführtes Werkzeug zum Import einer begrenzten Anzahl von Standardobjekt-Datensätzen wie Accounts, Contacts oder Leads.",
-    "salesforceContext": "Für größere Datenmengen oder Custom Objects wird stattdessen der Data Loader genutzt.",
+    "germanExplanation": "Ein einfaches, assistentengeführtes Werkzeug zum Import von bis zu 50.000 Datensätzen, z. B. Accounts, Contacts, Leads oder Custom Objects.",
+    "salesforceContext": "Für größere Datenmengen oder Objekte, die der Wizard nicht unterstützt (z. B. Opportunities), wird stattdessen der Data Loader genutzt.",
     "memoryHook": "Import Wizard = klein & einfach per Klick, Data Loader = groß & für Massenimporte.",
     "confusableTerms": [
       "Data Loader"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Data Import Wizard (xcloud.data_import_wizard.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-030",
@@ -1297,7 +1507,12 @@
     "confusableTerms": [
       "Permission Set"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: What Is Multi-Factor Authentication? (xcloud.basics_identity_mfa.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_identity_mfa.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; all editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-031",
@@ -1325,7 +1540,12 @@
     "confusableNotes": {
       "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Get Help for Lightning App Builder (platform.lightning_app_builder_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-032",
@@ -1335,7 +1555,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Workflow Rule",
-    "clozeSentence": "Legacy ____ automation can send email alerts, update fields, or create tasks based on record criteria, but is no longer recommended for new automations.",
+    "clozeSentence": "Legacy ____ automation can send email alerts, update fields, or create tasks based on record criteria, but Salesforce ended support for it on December 31, 2025.",
     "options": [
       "Workflow Rule",
       "Flow",
@@ -1343,14 +1563,19 @@
       "Assignment Rule"
     ],
     "correctOption": "Workflow Rule",
-    "germanExplanation": "Ein Legacy-Automatisierungswerkzeug, das E-Mail-Alerts, Feldupdates oder Aufgaben basierend auf Datensatzkriterien auslösen kann, für neue Automatisierungen aber nicht mehr empfohlen wird.",
-    "salesforceContext": "Salesforce empfiehlt, bestehende Workflow Rules und Process-Builder-Prozesse schrittweise zu Flow zu migrieren.",
+    "germanExplanation": "Ein Legacy-Automatisierungswerkzeug, das E-Mail-Alerts, Feldupdates oder Aufgaben basierend auf Datensatzkriterien auslösen kann, seit dem 31.12.2025 aber nicht mehr unterstützt wird.",
+    "salesforceContext": "Bestehende Regeln laufen weiter, bekommen aber keinen Support mehr. Salesforce empfiehlt, bestehende Workflow Rules und Process-Builder-Prozesse schrittweise zu Flow zu migrieren.",
     "memoryHook": "Workflow Rule = altes Werkzeug, Flow = aktueller Standard.",
     "confusableTerms": [
       "Flow",
       "Process Builder"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Salesforce Workflow Rules & Process Builder End of Support (001096524)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=001096524&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-033",
@@ -1438,7 +1663,12 @@
     "confusableNotes": {
       "Role": "Position in der Role Hierarchy. Sie beeinflusst, welche Datensätze jemand sieht, nicht welche Objektrechte gelten."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Permission Sets (platform.perm_sets_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-036",
@@ -1467,7 +1697,12 @@
       "Trailhead Playground": "Kostenlose Übungs-Org für Trailhead-Aufgaben, keine Kopie der eigenen Firmen-Org.",
       "Production Org": "Die echte Org mit Live-Daten, in der das Unternehmen täglich arbeitet."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: When to Use a Sandbox (platform.deploy_sandboxes_intro.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.deploy_sandboxes_intro.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-037",
@@ -1492,7 +1727,12 @@
       "Record Type",
       "Compact Layout"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Page Layouts (platform.customize_layout.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.customize_layout.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; page layouts: all editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-038",
@@ -1516,7 +1756,12 @@
     "confusableTerms": [
       "Roll-Up Summary Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-039",
@@ -1540,7 +1785,12 @@
     "confusableTerms": [
       "Bucket Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Optimize Report Filtering Techniques (lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-040",
@@ -1564,7 +1814,12 @@
     "confusableTerms": [
       "Dashboard Component"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Report and Dashboard Folders (analytics.analytics_sharing.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-041",
@@ -1574,7 +1829,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Process Builder",
-    "clozeSentence": "____ is a legacy point-and-click automation tool, similar to Workflow Rules, that Salesforce recommends migrating to Flow.",
+    "clozeSentence": "____ is a legacy point-and-click automation tool, similar to Workflow Rules, that Salesforce retired on December 31, 2025, in favor of Flow.",
     "options": [
       "Process Builder",
       "Flow",
@@ -1582,14 +1837,19 @@
       "Schema Builder"
     ],
     "correctOption": "Process Builder",
-    "germanExplanation": "Legacy-Automatisierungswerkzeug ähnlich Workflow Rules; Salesforce empfiehlt die Migration zu Flow.",
+    "germanExplanation": "Legacy-Automatisierungswerkzeug ähnlich Workflow Rules, seit dem 31.12.2025 ohne Support; Salesforce empfiehlt die Migration zu Flow.",
     "salesforceContext": "Konnte mehrere Kriterien und Aktionen in einem Prozess bündeln, wird aber wie Workflow Rules nicht mehr weiterentwickelt.",
     "memoryHook": "Process Builder = wie Workflow Rule, nur neuer und trotzdem Legacy.",
     "confusableTerms": [
       "Workflow Rule",
       "Flow"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Salesforce Workflow Rules & Process Builder End of Support (001096524)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=001096524&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-042",
@@ -1644,7 +1904,12 @@
     "confusableTerms": [
       "Forecasting"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Managing Territories (sales.tm2_territory_mgmt_concepts_managing.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.tm2_territory_mgmt_concepts_managing.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-044",
@@ -1668,7 +1933,12 @@
     "confusableTerms": [
       "Lead Scoring"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: How Customizable Campaign Influence Works (sales.campaigns_influence_customizable_understanding.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable_understanding.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-045",
@@ -1692,7 +1962,12 @@
     "confusableTerms": [
       "Case"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Knowledge Base with Salesforce Knowledge (service.knowledge_whatis.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.knowledge_whatis.htm&language=en_US&type=5",
+      "edition": "Available in Salesforce Classic and Lightning Experience.",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-046",
@@ -1717,7 +1992,12 @@
       "Case Assignment Rule",
       "Queue"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: How Does Skills-Based Routing Work? (omnichannel_skills_based_routing.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=omnichannel_skills_based_routing.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-047",
@@ -1741,7 +2021,12 @@
     "confusableTerms": [
       "Related List"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Quick Actions (platform.actions_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.actions_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Quick actions available in: Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Database.com, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-048",
@@ -1768,7 +2053,12 @@
     "confusableNotes": {
       "Chatter Feed": "Zeigt vor allem Beiträge, Kommentare und Fragen, keine geplanten Aufgaben oder Termine."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Manage Activities with the Activity Timeline (xcloud.lex_pro_tips_activity_timeline.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.lex_pro_tips_activity_timeline.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-049",
@@ -1797,7 +2087,12 @@
       "Action": "Eine einzelne Aufgabe, die ein Agent ausführen kann, etwa einen Datensatz suchen oder eine E-Mail entwerfen.",
       "Prompt": "Text mit einer Anweisung an das KI-Modell, nicht die Bündelung mehrerer Anweisungen und Actions."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Understanding Agentforce: AI Solutions for Business (introduction-to-agentforce/get-to-know-agentforce-functionality)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/introduction-to-agentforce/get-to-know-agentforce-functionality",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-021",
@@ -1822,7 +2117,12 @@
       "SaaS",
       "Multi-Tenancy"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Cloud Computing Essentials (cloud-security-engineering/learn-about-the-cloud)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/cloud-security-engineering/learn-about-the-cloud",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-022",
@@ -1841,12 +2141,17 @@
     ],
     "correctOption": "Chatter",
     "germanExplanation": "Salesforces eingebautes Kollaborationswerkzeug, mit dem Nutzer Updates posten, Datensätzen folgen und kommentieren können, ähnlich einem sozialen Feed.",
-    "salesforceContext": "Chatter Groups sind eine themenbezogene Erweiterung dieses grundlegenden Feed-Konzepts.",
+    "salesforceContext": "In neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet. Chatter Groups sind eine themenbezogene Erweiterung dieses grundlegenden Feed-Konzepts.",
     "memoryHook": "Chatter = der Feed an sich, Chatter Group = ein Raum darin.",
     "confusableTerms": [
       "Chatter Group"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Chatter Overview (experience.collab_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Group und höher, Contact Manager, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-023",
@@ -1870,7 +2175,12 @@
     "confusableTerms": [
       "List View"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Work in a Kanban View (xcloud.kanban_use.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.kanban_use.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-024",
@@ -1894,7 +2204,12 @@
     "confusableTerms": [
       "List View"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Duplicate view when viewing 'Recently Viewed' objects in Lightning (000381807)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000381807&language=en_US&type=1",
+      "edition": "Lightning Experience",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-025",
@@ -1919,7 +2234,12 @@
       "Contact",
       "Opportunity"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Track Potential Customers with Leads (leads_opportunities_lightning_experience/create-and-convert-leads-lightning)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-026",
@@ -1943,7 +2263,12 @@
     "confusableTerms": [
       "Lead"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Get to Know Salesforce Campaigns (sales.campaigns_def.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_def.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Professional und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-050",
@@ -1968,7 +2293,12 @@
       "Permission Set",
       "Public Group"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Permission Set Groups (platform.perm_set_groups.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience; Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-051",
@@ -1993,7 +2323,12 @@
       "Role Hierarchy",
       "Queue"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create and Edit Public Groups (platform.creating_and_editing_groups.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_and_editing_groups.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-052",
@@ -2048,7 +2383,12 @@
     "confusableTerms": [
       "Field-Level Security"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Control Who Sees What (platform.security_data_access.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_data_access.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-054",
@@ -2072,7 +2412,12 @@
     "confusableTerms": [
       "Login IP Ranges"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: View and Edit Login Hours in Profiles (platform.login_hours.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.login_hours.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-055",
@@ -2125,12 +2470,17 @@
     ],
     "correctOption": "Password Policy",
     "germanExplanation": "Definiert Regeln wie Mindestlänge, Komplexität und Ablaufzeitraum für Nutzerpasswörter in der gesamten Org.",
-    "salesforceContext": "Wird zentral in Setup konfiguriert und gilt org-weit für alle Nutzer.",
+    "salesforceContext": "Wird zentral in Setup für die ganze Org konfiguriert. Eigene Password Policies in einem Profil haben für dessen Nutzer Vorrang.",
     "memoryHook": "Password Policy = die Spielregeln fürs Passwort.",
     "confusableTerms": [
       "Multi-Factor Authentication"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Password Policies (xcloud.admin_password.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_password.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-057",
@@ -2184,7 +2534,12 @@
     "confusableTerms": [
       "Field History Tracking"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Monitor Setup Changes with Setup Audit Trail (platform.admin_monitorsetup.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.admin_monitorsetup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-059",
@@ -2208,7 +2563,12 @@
     "confusableTerms": [
       "Setup Audit Trail"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Security Health Check (platform.security_health_check.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_health_check.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-060",
@@ -2257,12 +2617,17 @@
     ],
     "correctOption": "Connected App",
     "germanExplanation": "Ermöglicht es einer externen Anwendung, sich über Standardprotokolle wie OAuth mit Salesforce zu verbinden.",
-    "salesforceContext": "Wird u. a. für mobile Apps, Single Sign-On und API-Zugriff Dritter konfiguriert.",
+    "salesforceContext": "Neue Connected Apps lassen sich seit Spring ’26 in der Regel nicht mehr anlegen, Nachfolger sind External Client Apps. Bestehende werden u. a. für mobile Apps, Single Sign-On und API-Zugriff Dritter weiter genutzt.",
     "memoryHook": "Connected App = die Eintrittskarte für externe Apps in die Org.",
     "confusableTerms": [
       "Named Credential"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Connected Apps (xcloud.connected_app_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_overview.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Connected Apps can be created in: Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-062",
@@ -2286,7 +2651,12 @@
     "confusableTerms": [
       "Multi-Factor Authentication"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Single Sign-On (xcloud.sso_about.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.sso_about.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Federated Authentication is available in: All Editions Delegated Authentication is available in: Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-063",
@@ -2310,7 +2680,12 @@
     "confusableTerms": [
       "Sharing Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Restriction Rules (platform.security_restriction_rule.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-064",
@@ -2320,7 +2695,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Manual Sharing",
-    "clozeSentence": "____ lets a record owner grant one-off access to a single specific user for a single record.",
+    "clozeSentence": "____ lets a record owner grant one-off access to a single record to specific users, public groups, or roles.",
     "options": [
       "Manual Sharing",
       "Sharing Rule",
@@ -2328,13 +2703,18 @@
       "Role Hierarchy"
     ],
     "correctOption": "Manual Sharing",
-    "germanExplanation": "Ermöglicht es dem Besitzer eines Datensatzes, einem einzelnen Nutzer punktuell Zugriff auf genau diesen einen Datensatz zu geben.",
+    "germanExplanation": "Ermöglicht es dem Besitzer eines Datensatzes, einzelnen Nutzern, Public Groups oder Roles punktuell Zugriff auf genau diesen einen Datensatz zu geben.",
     "salesforceContext": "Im Gegensatz zu Sharing Rules gilt es nur für einen einzelnen Datensatz, nicht für ganze Kriterienmengen.",
     "memoryHook": "Manual Sharing = punktueller Zugriff für genau einen Datensatz.",
     "confusableTerms": [
       "Sharing Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Sharing and Record Access Features (platform.managing_the_sharing_model.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-065",
@@ -2358,7 +2738,12 @@
     "confusableTerms": [
       "Login Hours"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Modify Session Security Settings (xcloud.admin_sessions.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_sessions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-066",
@@ -2382,7 +2767,12 @@
     "confusableTerms": [
       "Page Layout"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Compact Layouts (platform.compact_layout_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-067",
@@ -2407,7 +2797,12 @@
       "Dynamic Actions",
       "Compact Layout"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Break Up Your Record Details with Dynamic Forms (platform.dynamic_forms_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Salesforce-Mobile-App; Group, Essentials, Professional, Enterprise und weitere",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-068",
@@ -2431,7 +2826,12 @@
     "confusableTerms": [
       "Dynamic Forms"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create Dynamic Actions in Lightning App Builder (platform.lightning_app_builder_create_dynamic_action.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_create_dynamic_action.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-069",
@@ -2455,7 +2855,12 @@
     "confusableTerms": [
       "Field Dependency"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Global Picklist Value Set (platform.fields_creating_global_picklists.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_creating_global_picklists.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; all editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-070",
@@ -2479,7 +2884,12 @@
     "confusableTerms": [
       "Validation Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Dependent Picklists (platform.fields_about_dependent_fields.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_dependent_fields.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-071",
@@ -2504,7 +2914,12 @@
       "Lookup Relationship",
       "Master-Detail Relationship"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Many-to-Many Object Relationship (platform.relationships_manytomany.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-072",
@@ -2531,7 +2946,12 @@
     "confusableNotes": {
       "Object Manager": "Bereich im Setup, in dem Objekte mit ihren Feldern, Beziehungen und Page Layouts verwaltet werden."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Design Your Own Data Model With Schema Builder (platform.schema_builder.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.schema_builder.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-073",
@@ -2555,7 +2975,12 @@
     "confusableTerms": [
       "Formula Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Custom Field Attributes (platform.custom_field_attributes.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_attributes.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-074",
@@ -2579,7 +3004,12 @@
     "confusableTerms": [
       "Custom Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Custom Object Tab (platform.creating_custom_object_tabs.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.creating_custom_object_tabs.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Custom Object Tabs and Web Tabs available in: Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-075",
@@ -2603,7 +3033,12 @@
     "confusableTerms": [
       "Custom Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: What are Custom Metadata Types? (platform.custommetadatatypes_about.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custommetadatatypes_about.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-076",
@@ -2687,7 +3122,12 @@
     "confusableTerms": [
       "Long Text Area Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Editing Rich Text Area Fields in Records (platform.fields_using_rich_text_area.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_using_rich_text_area.htm&language=en_US&type=5",
+      "edition": "the Salesforce mobile app, Salesforce Classic, and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-079",
@@ -2711,7 +3151,12 @@
     "confusableTerms": [
       "Page Layout"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Custom Record Pages for Salesforce Lightning Experience (lightning_app_builder/lightning_app_builder_recordpage)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-080",
@@ -2765,7 +3210,12 @@
     "confusableTerms": [
       "Setup Audit Trail"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Field History Tracking Overview (platform.tracking_field_history.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.tracking_field_history.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and the Salesforce app; Contact Manager, Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-082",
@@ -2789,7 +3239,12 @@
     "confusableTerms": [
       "Campaign Influence"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: How can I calculate the ROI for my campaigns? (sales.faq_campaigns_how_can_i_calculate.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.faq_campaigns_how_can_i_calculate.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-083",
@@ -2813,7 +3268,12 @@
     "confusableTerms": [
       "Campaign Influence"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Campaign Member Statuses (sales.campaigns_customize_member_status_parent.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_customize_member_status_parent.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-084",
@@ -2840,7 +3300,12 @@
     "confusableNotes": {
       "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Move an Opportunity to the Next Stage (sales.opp_move_next_stage.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.opp_move_next_stage.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; all editions for orgs created before Summer ’09; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-085",
@@ -2897,7 +3362,12 @@
     "confusableTerms": [
       "Campaign Member"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Opportunity Contact Roles (sales.sales_core_opp_contact_roles.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.sales_core_opp_contact_roles.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-087",
@@ -2921,7 +3391,12 @@
     "confusableTerms": [
       "Price Book"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Products Concepts (sales.products_def.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.products_def.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-088",
@@ -2945,7 +3420,12 @@
     "confusableTerms": [
       "Product"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Products and Price Books (sales.products_pricebooks.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.products_pricebooks.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-089",
@@ -2972,7 +3452,12 @@
     "confusableNotes": {
       "Order": "Auftrag, nachdem der Kunde zugesagt hat. Ein Quote ist nur das Angebot."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Quotes (sales.quotes_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.quotes_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Performance and Developer Editions; in Sales also available in: Professional, Enterprise, and Unlimited Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-090",
@@ -2999,7 +3484,12 @@
     "confusableNotes": {
       "Lead Status": "Zeigt, wie weit die Bearbeitung eines Leads ist, etwa noch offen oder bereits kontaktiert."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Lead Fields (sales.leads_fields.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.leads_fields.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Starter, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Pro Suite, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-091",
@@ -3023,7 +3513,12 @@
     "confusableTerms": [
       "Lead Source"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Einstein Lead Scoring (sales.einstein_sales_lead_insights.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.einstein_sales_lead_insights.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; with Agentforce Sales (formerly Sales Cloud) Einstein, Performance and Unlimited Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-092",
@@ -3077,7 +3572,12 @@
     "confusableTerms": [
       "Case Escalation Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-094",
@@ -3101,7 +3601,12 @@
     "confusableTerms": [
       "Case Assignment Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Set Up Auto-Response Rules (service.creating_auto-response_rules.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-095",
@@ -3111,7 +3616,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "hard",
     "term": "Entitlement Process",
-    "clozeSentence": "Configuring ____ tracks the specific customer support terms a case is eligible for, such as response times based on a purchased service level.",
+    "clozeSentence": "Configuring ____ creates a timeline of all the required steps, such as first response and resolution, that a support team must complete to resolve a case.",
     "options": [
       "Entitlement Process",
       "Milestone",
@@ -3119,14 +3624,19 @@
       "Case Team"
     ],
     "correctOption": "Entitlement Process",
-    "germanExplanation": "Verfolgt, welche konkreten Support-Konditionen für einen Case gelten, z. B. Reaktionszeiten basierend auf einem gekauften Service-Level.",
-    "salesforceContext": "Definiert Milestones wie 'First Response' und deren Fristen für unterschiedliche Kundenverträge.",
-    "memoryHook": "Entitlement Process = welcher Support-Vertrag gilt für diesen Case.",
+    "germanExplanation": "Eine Zeitleiste mit allen Schritten (Milestones), die das Support-Team bei einem Case fristgerecht erledigen muss, z. B. erste Antwort und Lösung.",
+    "salesforceContext": "Legt Milestones wie 'First Response' und deren Fristen fest. Welche Support-Leistung einem Kunden zusteht, regelt das Entitlement. Im neuen Setup heißen Entitlement Processes SLA Policies.",
+    "memoryHook": "Entitlement Process = der Zeitplan mit allen Milestones für diesen Case.",
     "confusableTerms": [
       "Milestone",
       "Service Level Agreement"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Entitlement Processes (service.entitlements_process_parent.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-096",
@@ -3145,12 +3655,17 @@
     ],
     "correctOption": "Milestone",
     "germanExplanation": "Repräsentiert einen erforderlichen Schritt in einem Entitlement Process, z. B. 'First Response', mit eigener Frist.",
-    "salesforceContext": "Kann Warnungen oder Eskalationen auslösen, wenn die Frist überschritten wird.",
+    "salesforceContext": "Im neuen Setup heißt der Entitlement Process SLA Policy. Ein Milestone kann Warnungen oder Eskalationen auslösen, wenn die Frist überschritten wird.",
     "memoryHook": "Milestone = ein einzelner Meilenstein mit eigener Frist innerhalb des Entitlement Process.",
     "confusableTerms": [
       "Entitlement Process"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Milestones (service.entitlements_milestones_parent.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_milestones_parent.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-097",
@@ -3174,7 +3689,12 @@
     "confusableTerms": [
       "Entitlement Process"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Understand SLA Policies for Enhanced Customer Support (sla-and-entitlements-setup/get-started-with-sla-policies)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sla-and-entitlements-setup/get-started-with-sla-policies",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-098",
@@ -3198,7 +3718,12 @@
     "confusableTerms": [
       "Queue"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Predefine Case Teams (service.caseteam_predefine_team.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.caseteam_predefine_team.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-099",
@@ -3222,7 +3747,12 @@
     "confusableTerms": [
       "Knowledge Article"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create and Edit Case Comments (service.case_comments.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.case_comments.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-100",
@@ -3246,7 +3776,12 @@
     "confusableTerms": [
       "Entitlement Process"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Custom Process for Manage Support Cases (sf.ec_custom_support_process.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.ec_custom_support_process.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-101",
@@ -3270,7 +3805,12 @@
     "confusableTerms": [
       "Email-to-Case"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Turn On and Customize Web-to-Case (sf.setting_up_web-to-case.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.setting_up_web-to-case.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-102",
@@ -3294,7 +3834,12 @@
     "confusableTerms": [
       "Web-to-Case"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Send and Receive Emails with Email-to-Case (service.customizesupport_email.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.customizesupport_email.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-103",
@@ -3313,12 +3858,17 @@
     ],
     "correctOption": "Omni-Channel Supervisor",
     "germanExplanation": "Gibt einer Servicemanagerin eine Echtzeitübersicht über Agentenkapazität und wartende Arbeit im gesamten Omni-Channel-Routing.",
-    "salesforceContext": "Nützlich, um Engpässe zu erkennen, bevor Wartezeiten für Kunden zu lang werden.",
+    "salesforceContext": "Neuere Hilfeseiten nennen das Werkzeug Command Center for Service. Nützlich, um Engpässe zu erkennen, bevor Wartezeiten für Kunden zu lang werden.",
     "memoryHook": "Omni-Channel Supervisor = das Cockpit für die Teamleitung.",
     "confusableTerms": [
       "Omni-Channel Routing"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Get to Know the Command Center for Service Tabs (service.omnichannel_supervisor_tabs_intro.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=service.omnichannel_supervisor_tabs_intro.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-104",
@@ -3342,7 +3892,12 @@
     "confusableTerms": [
       "Managed Package"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Developers: Developing and Distributing Unmanaged Packages",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/packaging_developing_unmanaged.htm",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-105",
@@ -3429,7 +3984,12 @@
     "confusableNotes": {
       "Quote Template": "Vorlage für das PDF eines Angebots, nicht für E-Mails."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Email Templates in Lightning Experience (sales.email_templates_lightning_parent.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.email_templates_lightning_parent.htm&language=en_US&type=5",
+      "edition": "Salesforce Lightning Experience; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-108",
@@ -3448,12 +4008,17 @@
     ],
     "correctOption": "Quip",
     "germanExplanation": "Salesforces Werkzeug für gemeinsame Dokumente, Tabellen und Chat, das direkt auf Datensatzseiten eingebettet werden kann.",
-    "salesforceContext": "Nützlich für Teams, die gemeinsam an Kontoplänen oder Projektnotizen direkt neben den Salesforce-Daten arbeiten wollen.",
+    "salesforceContext": "Salesforce stellt Quip ein: Abos lassen sich nach dem 1. März 2027 nicht mehr verlängern. Bisher nützlich für Teams, die gemeinsam an Kontoplänen oder Projektnotizen direkt neben den Salesforce-Daten arbeiten wollen.",
     "memoryHook": "Quip = Dokumente und Chat direkt neben dem Datensatz.",
     "confusableTerms": [
       "Chatter"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Enhance Team Collaboration with Slack and Quip (sales-team-collaboration/collaborate-your-way-to-success)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sales-team-collaboration/collaborate-your-way-to-success",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-109",
@@ -3477,7 +4042,12 @@
     "confusableTerms": [
       "Shared Activities"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Share Your Calendar in Lightning Experience (sales.calendar_sharing_share_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.calendar_sharing_share_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Professional, Enterprise, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-110",
@@ -3501,7 +4071,12 @@
     "confusableTerms": [
       "Event"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Tasks (sales.tasks.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.tasks.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions except Personal",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-111",
@@ -3525,7 +4100,12 @@
     "confusableTerms": [
       "Task"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Activities: Tasks, Events, and Calendars (sales.activities.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activities.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic, Lightning Experience, and all versions of the Salesforce mobile app; All editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-112",
@@ -3549,7 +4129,12 @@
     "confusableTerms": [
       "Field History Tracking"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Customize Chatter Feed Tracking (experience.collab_feed_tracking.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-113",
@@ -3573,7 +4158,12 @@
     "confusableTerms": [
       "Feed Tracking"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Follow Records (experience.collab_following_records.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_following_records.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-114",
@@ -3597,7 +4187,12 @@
     "confusableTerms": [
       "Calendar Sharing"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Enable Shared Activities (sales.activities_enable_shared_activities.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.activities_enable_shared_activities.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-115",
@@ -3621,7 +4216,12 @@
     "confusableTerms": [
       "Duplicate Rule"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Matching Rules (sales.matching_rule_map_of_reference.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sales.matching_rule_map_of_reference.htm&language=en_US&type=5",
+      "edition": "Lightning Experience and Salesforce Classic; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-116",
@@ -3675,7 +4275,12 @@
     "confusableTerms": [
       "Formula Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Categorize Data with Bucket Columns (analytics.reports_bucketing_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-118",
@@ -3699,7 +4304,12 @@
     "confusableTerms": [
       "Filter Logic"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Filter Across Objects with Cross Filters (analytics.reports_cross_filters.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_cross_filters.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-119",
@@ -3783,7 +4393,12 @@
     "confusableTerms": [
       "Custom Report Type"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Custom Report Types (analytics.reports_report_type_setup.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_report_type_setup.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-122",
@@ -3807,7 +4422,12 @@
     "confusableTerms": [
       "Standard Report Type"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Create a Custom Report Type in the Enhanced Custom Report Type Builder (xcloud.reports_enhanced_defining_report_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.reports_enhanced_defining_report_types.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-123",
@@ -3831,7 +4451,12 @@
     "confusableTerms": [
       "Bucket Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Get the Most Out of Row-Level Formulas: Tips, Limits, and Limitations (analytics.reports_formulas_row_level_limits.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_formulas_row_level_limits.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-124",
@@ -3850,12 +4475,17 @@
     ],
     "correctOption": "Dashboard Component",
     "germanExplanation": "Ein einzelnes Diagramm, eine Messanzeige oder eine Tabelle auf einem Dashboard, basierend auf den Daten eines Reports.",
-    "salesforceContext": "Ein Dashboard besteht typischerweise aus mehreren solcher Komponenten.",
+    "salesforceContext": "Ein Dashboard besteht typischerweise aus mehreren solcher Komponenten. In Lightning Experience heißen sie auch Widgets.",
     "memoryHook": "Dashboard Component = ein einzelner Baustein des gesamten Dashboards.",
     "confusableTerms": [
       "Report Chart"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Build a Lightning Experience Dashboard (analytics.dashboards_create_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_create_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials, Group (View Only), Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-125",
@@ -3879,7 +4509,12 @@
     "confusableTerms": [
       "Dynamic Dashboard"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Control Dashboard Data Visibility (analytics.dashboards_view_as_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_view_as_overview.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-126",
@@ -3903,7 +4538,12 @@
     "confusableTerms": [
       "Data Loader"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Export Backup Data from Salesforce (xcloud.admin_exportdata.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_exportdata.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Weekly export available in: Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-127",
@@ -3927,7 +4567,12 @@
     "confusableTerms": [
       "Recycle Bin"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Delete Multiple Records and Reports (xcloud.admin_massdelete.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.admin_massdelete.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-128",
@@ -3951,7 +4596,12 @@
     "confusableTerms": [
       "Dashboard Component"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Add a Chart to a Report (analytics.reports_builder_charts.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_charts.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-129",
@@ -3975,7 +4625,12 @@
     "confusableTerms": [
       "Summary Report"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Improve Your Data Analysis with Report Formats (lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-130",
@@ -3999,7 +4654,12 @@
     "confusableTerms": [
       "Matrix Report"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Improve Your Data Analysis with Report Formats (lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-131",
@@ -4023,7 +4683,12 @@
     "confusableTerms": [
       "Summary Report"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Improve Your Data Analysis with Report Formats (lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-132",
@@ -4042,12 +4707,17 @@
     ],
     "correctOption": "Conditional Highlighting",
     "germanExplanation": "Färbt Report-Zellen automatisch basierend auf definierten Wertebereichen ein, wodurch Ausreißer auf einen Blick erkennbar werden.",
-    "salesforceContext": "Wird direkt in den Summary-Feldern eines Reports konfiguriert, z. B. rot für Umsatz unter Zielwert.",
+    "salesforceContext": "Heißt in Lightning Experience auch Conditional Formatting und funktioniert nur bei Summary- und Matrix-Reports. Wird direkt in den Summary-Feldern eines Reports konfiguriert, z. B. rot für Umsatz unter Zielwert.",
     "memoryHook": "Conditional Highlighting = Ampelfarben direkt im Report.",
     "confusableTerms": [
       "Bucket Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Highlight Data Ranges with Conditional Formatting (analytics.reports_builder_highlighting.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_highlighting.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-133",
@@ -4071,7 +4741,12 @@
     "confusableTerms": [
       "Autolaunched Flow"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Flow Types (platform.flow_concepts_type.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-134",
@@ -4095,7 +4770,12 @@
     "confusableTerms": [
       "Schedule-Triggered Flow"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Manage Record-Triggered Flows (platform.flow_trigger_explorer.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_trigger_explorer.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-135",
@@ -4150,7 +4830,12 @@
     "confusableTerms": [
       "Flow Trigger Order"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Manage Record-Triggered Flows (platform.flow_trigger_explorer.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_trigger_explorer.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-137",
@@ -4174,7 +4859,12 @@
     "confusableTerms": [
       "Loop Element"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Subflow Element (platform.flow_ref_elements_subflow.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_subflow.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-138",
@@ -4198,7 +4888,12 @@
     "confusableTerms": [
       "Flow Formula Resource"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Variable Resource (platform.flow_ref_resources_variable.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_resources_variable.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-139",
@@ -4222,7 +4917,12 @@
     "confusableTerms": [
       "Decision Element"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Get Records Element (platform.flow_ref_elements_data_get.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_data_get.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-140",
@@ -4246,7 +4946,12 @@
     "confusableTerms": [
       "Loop Element"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Decision Element (platform.flow_ref_elements_decision.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_decision.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-141",
@@ -4270,7 +4975,12 @@
     "confusableTerms": [
       "Decision Element"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Loop Element (platform.flow_ref_elements_loop.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_loop.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-142",
@@ -4294,7 +5004,12 @@
     "confusableTerms": [
       "Decision Element"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Handle Flow Errors Effectively (flow-implementation-2/handle-flow-errors-with-fault-paths)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/flow-implementation-2/handle-flow-errors-with-fault-paths",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-143",
@@ -4318,7 +5033,12 @@
     "confusableTerms": [
       "Final Approval Action"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Add an Approval Step to a Classic Approval Process (platform.approvals_creating_approval_steps.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_creating_approval_steps.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-144",
@@ -4342,7 +5062,12 @@
     "confusableTerms": [
       "Approval Step"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Groups of Automated Actions in a Classic Approval Process (platform.approvals_automated_actions_groups.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_automated_actions_groups.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-145",
@@ -4366,7 +5091,12 @@
     "confusableTerms": [
       "Flow Variable"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Formula Resource (platform.flow_ref_resources_formula.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_resources_formula.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-146",
@@ -4390,7 +5120,12 @@
     "confusableTerms": [
       "Flow Trigger Explorer"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Define the Run Order of Record-Triggered Flows for an Object (platform.flow_task_trigger_run_order.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_task_trigger_run_order.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-147",
@@ -4414,7 +5149,12 @@
     "confusableTerms": [
       "Decision Element"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Assignment Element (platform.flow_ref_elements_assignment.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_assignment.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-148",
@@ -4438,7 +5178,12 @@
     "confusableTerms": [
       "Schedule-Triggered Flow"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Paused Flow Interview Considerations (sf.flow_considerations_design_pause.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.flow_considerations_design_pause.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic (not available in all orgs) and Lightning Experience; Time-based resume events are available in: Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-149",
@@ -4462,7 +5207,12 @@
     "confusableTerms": [
       "Subagent (formerly Topic)"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Agent Actions (ai.copilot_actions.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.copilot_actions.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-150",
@@ -4486,7 +5236,12 @@
     "confusableTerms": [
       "Guardrail"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Grounding Agents with Data: Key Mechanisms Explained (grounding-an-agent-with-data/review-options-to-ground-an-agent-with-data)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/grounding-an-agent-with-data/review-options-to-ground-an-agent-with-data",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-151",
@@ -4510,7 +5265,12 @@
     "confusableTerms": [
       "Data Loader"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: About Salesforce Data 360 (data.c360_a_data_cloud.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-152",
@@ -4534,7 +5294,12 @@
     "confusableTerms": [
       "Agentforce Builder (formerly Agent Builder)"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Einstein Trust Layer: Designed for Trust (ai.generative_ai_trust_arch.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_arch.htm&language=en_US&type=5",
+      "edition": "Enterprise, Performance, and Unlimited Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-153",
@@ -4621,7 +5386,12 @@
     "confusableTerms": [
       "Guardrail"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Salesforce Help: Subagents (ai.agent_topics.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-adm-156",
@@ -4645,7 +5415,12 @@
     "confusableTerms": [
       "Instructions"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.1"
+    "source": "Trailhead: Define the Agent Guardrails (agentforce-agent-planning/define-the-agent-guardrails)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/define-the-agent-guardrails",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-027",
@@ -4672,7 +5447,12 @@
     "confusableNotes": {
       "Trailhead Badge": "Abzeichen für ein abgeschlossenes Lernmodul oder Projekt auf Trailhead, keine offizielle Prüfung."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Earn Salesforce Credentials (salesforce-credentials-quick-look/get-familiar-with-salesforce-credentials-on-trailhead)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-credentials-quick-look/get-familiar-with-salesforce-credentials-on-trailhead",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-028",
@@ -4729,7 +5509,12 @@
     "confusableTerms": [
       "Seasonal Release"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Release Notes (release-notes.salesforce_release_notes.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-030",
@@ -4753,7 +5538,12 @@
     "confusableTerms": [
       "Release Notes"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Salesforce Release Process and Transitioning Tips (sf_releases/sf_releases_start)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sf_releases/sf_releases_start",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-031",
@@ -4777,7 +5567,12 @@
     "confusableTerms": [
       "Trailblazer Community"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Salesforce Ecosystem Career Opportunities (build-an-app-to-track-your-trailblazer-journey/discover-jobs-in-the-salesforce-ecosystem)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/projects/build-an-app-to-track-your-trailblazer-journey/discover-jobs-in-the-salesforce-ecosystem",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-032",
@@ -4801,7 +5596,12 @@
     "confusableTerms": [
       "Lightning Experience"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Explore Salesforce Architecture and Its Key Components (starting_force_com/starting_understanding_arch)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_understanding_arch",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-033",
@@ -4825,7 +5625,12 @@
     "confusableTerms": [
       "No-Code"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: No-Code Development Benefits & Examples (platform-development-basics/develop-without-code-01)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/platform-development-basics/develop-without-code-01",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-034",
@@ -4849,7 +5654,12 @@
     "confusableTerms": [
       "Low-Code"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: No-Code Development Benefits & Examples (platform-development-basics/develop-without-code-01)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/platform-development-basics/develop-without-code-01",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-035",
@@ -4876,7 +5686,12 @@
     "confusableNotes": {
       "Programmatic": "Anpassung mit Code, etwa mit Apex oder Lightning Web Components."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Concepts, Products, and Services (xcloud.basics_sf_concepts_terms.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_sf_concepts_terms.htm&language=en_US&type=5",
+      "edition": "All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-036",
@@ -4900,7 +5715,12 @@
     "confusableTerms": [
       "Implementation Partner"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: AppExchange Strategy and Solutions (appexchange_basics/appexchange_basics_overview)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_overview",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-037",
@@ -4924,7 +5744,12 @@
     "confusableTerms": [
       "ISV"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Unlock the Power of Consultants for Your Business Growth (consultants-on-appexchange/get-started-with-consultants-on-appexchange)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/consultants-on-appexchange/get-started-with-consultants-on-appexchange",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-038",
@@ -4948,7 +5773,12 @@
     "confusableTerms": [
       "Implementation Partner"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Become a Salesforce Partner: Program Insights (sf_partner_community/sf_partner_community_learn)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/sf_partner_community/sf_partner_community_learn",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-039",
@@ -4972,7 +5802,12 @@
     "confusableTerms": [
       "Administrator"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Unlock the Power of Consultants for Your Business Growth (consultants-on-appexchange/get-started-with-consultants-on-appexchange)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/consultants-on-appexchange/get-started-with-consultants-on-appexchange",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-040",
@@ -4996,7 +5831,12 @@
     "confusableTerms": [
       "Consultant"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-041",
@@ -5020,7 +5860,12 @@
     "confusableTerms": [
       "Administrator"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Certification - Developer Overview (credentials/developeroverview)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/en/credentials/developeroverview/",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-042",
@@ -5103,7 +5948,12 @@
     "confusableTerms": [
       "Health Check"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Check for Ongoing Incidents or Maintenance (xcloud.ongoing_incidents.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.ongoing_incidents.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-045",
@@ -5127,7 +5977,12 @@
     "confusableTerms": [
       "Agentforce"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: What is Salesforce Einstein? (000372205)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=000372205&language=en_US&type=3",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-046",
@@ -5151,7 +6006,12 @@
     "confusableTerms": [
       "Global Header"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Add a Utility Bar to Lightning Apps (platform.apps_lightning_utilities.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.apps_lightning_utilities.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Contact Manager, Group, Professional und höher",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-047",
@@ -5175,7 +6035,12 @@
     "confusableTerms": [
       "User Menu"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Chatter Introduction & Engagement (chatter_basics_for_users/chatter_basics_for_users_basics)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/chatter_basics_for_users/chatter_basics_for_users_basics",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-048",
@@ -5229,7 +6094,12 @@
     "confusableTerms": [
       "Recently Viewed"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Create Shortcuts to Salesforce Pages with Favorites (xcloud.user_userdisplay_favorites.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.user_userdisplay_favorites.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-050",
@@ -5253,7 +6123,12 @@
     "confusableTerms": [
       "Filter Logic"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Create a Custom List View in Lightning Experience (customviews_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=customviews_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Essentials und höher",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-051",
@@ -5277,7 +6152,12 @@
     "confusableTerms": [
       "Kanban View"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Salesforce Lightning Experience Getting Started Guide (lex_salesforce_basics/lex_salesforce_basics_getting_started)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_salesforce_basics/lex_salesforce_basics_getting_started",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-052",
@@ -5301,7 +6181,12 @@
     "confusableTerms": [
       "Utility Bar"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-053",
@@ -5325,7 +6210,12 @@
     "confusableTerms": [
       "Quick Action"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Create a Record in Lightning Experience (xcloud.basics_creating_records_sfx.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.basics_creating_records_sfx.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-054",
@@ -5352,7 +6242,12 @@
     "confusableNotes": {
       "Mass Edit": "Ändert ein Feld bei mehreren ausgewählten Datensätzen einer Liste gleichzeitig."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Update Records Inline from a List View in Lightning Experience (customviews_edit_inline_listview_lex.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=customviews_edit_inline_listview_lex.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; All Editions",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-055",
@@ -5379,7 +6274,12 @@
     "confusableNotes": {
       "Navigation Bar": "Leiste mit den Tabs der geöffneten App, etwa Accounts oder Opportunities."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Navigate Lightning Experience Pages (xcloud.accessibility_screen_reader.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.accessibility_screen_reader.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-056",
@@ -5403,7 +6303,12 @@
     "confusableTerms": [
       "Global Search"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Setup and Object Manager Tips (setup-quick-look/learn-to-use-setup-and-the-object-manager)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/setup-quick-look/learn-to-use-setup-and-the-object-manager",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-057",
@@ -5427,7 +6332,12 @@
     "confusableTerms": [
       "Mass Delete"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Manage the Recycle Bin in Lightning Experience (xcloud.recycle_bin_manage.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.recycle_bin_manage.htm&language=en_US&type=5",
+      "edition": "Lightning Experience; Group, Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-058",
@@ -5451,7 +6361,12 @@
     "confusableTerms": [
       "Related List"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Developers: Breadcrumbs (Lightning Component Reference)",
+    "evidence": {
+      "url": "https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/lightning-breadcrumbs.html",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-059",
@@ -5475,7 +6390,12 @@
     "confusableTerms": [
       "Record Detail Page"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Explore Objects (sf.basics_object_page.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.basics_object_page.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-060",
@@ -5515,7 +6435,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "medium",
     "term": "Action Bar",
-    "clozeSentence": "On the Salesforce mobile app, the ____ at the bottom of a record page groups the most common actions for quick thumb access.",
+    "clozeSentence": "On the Salesforce mobile app, the ____ on a record page groups the most common actions for quick thumb access.",
     "options": [
       "Action Bar",
       "Utility Bar",
@@ -5523,13 +6443,18 @@
       "Global Action"
     ],
     "correctOption": "Action Bar",
-    "germanExplanation": "In der Salesforce-Mobile-App bündelt die untere Leiste einer Datensatzseite die häufigsten Aktionen für schnellen Daumenzugriff.",
+    "germanExplanation": "In der Salesforce-Mobile-App bündelt eine Leiste auf der Datensatzseite die häufigsten Aktionen für schnellen Daumenzugriff.",
     "salesforceContext": "Mobiles Gegenstück zu Quick Actions und Global Actions auf dem Desktop.",
-    "memoryHook": "Action Bar = die mobile Aktionsleiste unten am Bildschirm.",
+    "memoryHook": "Action Bar = die mobile Aktionsleiste auf dem Datensatz.",
     "confusableTerms": [
       "Utility Bar"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Navigation and Actions: What’s Different or Not Available in the Salesforce Mobile App (xcloud.limits_mobile_sf1_nav_and_actions.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.limits_mobile_sf1_nav_and_actions.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-062",
@@ -5554,7 +6479,12 @@
       "Account",
       "Lead"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-063",
@@ -5578,7 +6508,12 @@
     "confusableTerms": [
       "Custom Object"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-064",
@@ -5602,7 +6537,12 @@
     "confusableTerms": [
       "Field Dependency"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-065",
@@ -5626,7 +6566,12 @@
     "confusableTerms": [
       "Text Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-066",
@@ -5650,7 +6595,12 @@
     "confusableTerms": [
       "Field Dependency"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Manage Your Picklist Values (picklist_admin/picklist_admin_manage)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/picklist_admin/picklist_admin_manage",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-067",
@@ -5677,7 +6627,12 @@
     "confusableNotes": {
       "Read-Only Field": "Kann auf dem Layout angesehen, aber nicht bearbeitet werden."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Considerations for Universally Required Fields (platform.fields_universally_required_field_considerations.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.fields_universally_required_field_considerations.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Contact Manager, Group, Professional und höher",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-068",
@@ -5731,7 +6686,12 @@
     "confusableTerms": [
       "External ID"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-070",
@@ -5755,7 +6715,12 @@
     "confusableTerms": [
       "Picklist"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-071",
@@ -5782,7 +6747,12 @@
     "confusableNotes": {
       "Date/Time Field": "Speichert Datum und Uhrzeit."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-072",
@@ -5809,7 +6779,12 @@
     "confusableNotes": {
       "Number Field": "Speichert eine Zahl ohne Währung."
     },
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-073",
@@ -5833,7 +6808,12 @@
     "confusableTerms": [
       "Long Text Area Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Custom Field Types (platform.custom_field_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=platform.custom_field_types.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-074",
@@ -5890,7 +6870,12 @@
     "confusableTerms": [
       "Rich Text Area Field"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Salesforce Glossary (sf.glossary.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=sf.glossary.htm&language=en_US&type=5",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-076",
@@ -5914,7 +6899,12 @@
     "confusableTerms": [
       "Dashboard Folder"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Report and Dashboard Folders (analytics.analytics_sharing.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-077",
@@ -5924,7 +6914,7 @@
     "format": "vocabulary-in-context",
     "difficulty": "easy",
     "term": "Report Format",
-    "clozeSentence": "The ____ of a report – tabular, summary, or matrix – determines how its data is grouped and displayed.",
+    "clozeSentence": "The ____ of a report – tabular, summary, matrix, or joined – determines how its data is grouped and displayed.",
     "options": [
       "Report Format",
       "Report Type",
@@ -5932,13 +6922,18 @@
       "Filter Logic"
     ],
     "correctOption": "Report Format",
-    "germanExplanation": "Bestimmt, wie die Daten eines Reports gruppiert und dargestellt werden: tabellarisch, als Summary oder als Matrix.",
+    "germanExplanation": "Bestimmt, wie die Daten eines Reports gruppiert und dargestellt werden: tabellarisch, als Summary, als Matrix oder als Joined Report.",
     "salesforceContext": "Kann nachträglich geändert werden, ohne den Report neu aufbauen zu müssen.",
-    "memoryHook": "Report Format = tabellarisch, Summary oder Matrix.",
+    "memoryHook": "Report Format = tabellarisch, Summary, Matrix oder Joined.",
     "confusableTerms": [
       "Report Type"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Trailhead: Improve Your Data Analysis with Report Formats (lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats)",
+    "evidence": {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_report_formats",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-078",
@@ -5962,7 +6957,12 @@
     "confusableTerms": [
       "Report Format"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Group Your Report Data in Salesforce Classic (analytics.reports_builder_fields_groupings.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_builder_fields_groupings.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-079",
@@ -5986,7 +6986,12 @@
     "confusableTerms": [
       "Gauge Component"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Dashboard Component Types (analytics.dashboards_component_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Group (View Only), Professional und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-080",
@@ -6010,7 +7015,12 @@
     "confusableTerms": [
       "Metric Component"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Dashboard Component Types (analytics.dashboards_component_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Group (View Only), Professional und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-081",
@@ -6034,7 +7044,12 @@
     "confusableTerms": [
       "Gauge Component"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Dashboard Component Types (analytics.dashboards_component_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Group (View Only), Professional und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-082",
@@ -6058,7 +7073,12 @@
     "confusableTerms": [
       "Dashboard Chart"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Dashboard Component Types (analytics.dashboards_component_types.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_component_types.htm&language=en_US&type=5",
+      "edition": "Salesforce Classic; Group (View Only), Professional und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-083",
@@ -6082,7 +7102,12 @@
     "confusableTerms": [
       "List View Filter"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Filter a Dashboard (analytics.dashboard_filters_overview.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboard_filters_overview.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   },
   {
     "id": "vocab-fnd-084",
@@ -6106,6 +7131,11 @@
     "confusableTerms": [
       "Scheduled Report"
     ],
-    "source": "01_Recherchebasis_und_Content-Grundlage.md, Kapitel 7.2"
+    "source": "Salesforce Help: Refresh Dashboard Data (analytics.dashboards_refresh.htm)",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?id=analytics.dashboards_refresh.htm&language=en_US&type=5",
+      "edition": "Lightning Experience und Classic; Essentials und höher, Developer",
+      "checkedAt": "2026-12-25"
+    }
   }
 ]

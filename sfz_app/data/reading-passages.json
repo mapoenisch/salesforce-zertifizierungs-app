@@ -381,7 +381,7 @@
             "id": "b",
             "text": "Import Wizard, since it supports every object type and creates a backup automatically before each load.",
             "correct": false,
-            "explanation": "Import Wizard unterstützt nur eine begrenzte Anzahl an Standardobjekten und ist für so große Mengen nicht die empfohlene Wahl."
+            "explanation": "Der Import Wizard verarbeitet höchstens 50.000 Datensätze auf einmal und unterstützt nur bestimmte Objekte. Für so große Mengen ist er nicht die empfohlene Wahl."
           },
           {
             "id": "c",

@@ -40,14 +40,14 @@ Den Lernpfad kannst du in den Einstellungen wechseln. Dein Lernstand bleibt dabe
 
 ## Wie die Inhalte geprüft sind
 
-**Salesforce-Belege:** Alle 504 Fragen und 107 Lesetexte tragen die Adresse einer offiziellen Salesforce-Seite mit Prüfdatum. Bei den übrigen Formaten hat nur ein Teil einen eigenen Beleg:
+**Salesforce-Belege:** Alle 504 Fragen und 107 Lesetexte tragen die Adresse einer offiziellen Salesforce-Seite mit Prüfdatum. Auch alle Fachbegriffe und Definitions-Aufgaben haben jetzt einen eigenen Beleg, bei den Praxisaufgaben nur ein Teil:
 
 | Einträge mit Salesforce-Beleg | Foundations | Administrator |
 |---|---:|---:|
 | Fragen | 260 von 260 | 244 von 244 |
 | Lesetexte | 39 von 39 | 68 von 68 |
-| Fachbegriffe | 9 von 84 | 25 von 156 |
-| Definitions-Aufgaben | 2 von 42 | 20 von 68 |
+| Fachbegriffe | 84 von 84 | 156 von 156 |
+| Definitions-Aufgaben | 42 von 42 | 68 von 68 |
 | Praxisaufgaben | 1 von 8 | 12 von 22 |
 
 **Stichprobe in Salesforce:** Ein kleiner Teil wurde zusätzlich in einer echten Salesforce Developer Edition nachgesehen.
@@ -94,7 +94,7 @@ Zu den 107 Lesetexten gehören 127 Teilfragen.
 | Zeit | 70 Minuten | 105 Minuten |
 | Bestehensgrenze | 62 % | 68 % |
 
-In der offiziellen Prüfung sind bis zu fünf Fragen ohne Wertung, die App nimmt immer fünf dazu. Welche das sind, zeigt die App wie in der echten Prüfung nicht an. Erst das Ergebnis kennzeichnet sie. Ein Tempotraining zwischendurch lässt eine unterbrochene Vollprüfung unberührt.
+In der offiziellen Prüfung sind bis zu fünf Fragen ohne Wertung, die App nimmt immer fünf dazu. Welche das sind, zeigt die App wie in der echten Prüfung nicht an. Erst das Ergebnis kennzeichnet sie. Jeder Lesetext kommt höchstens mit einer Teilfrage vor und jedes Unterthema höchstens zweimal. Ein Tempotraining zwischendurch lässt eine unterbrochene Vollprüfung unberührt.
 
 Die gewerteten Fragen verteilen sich nach den offiziellen Themengewichten:
 
