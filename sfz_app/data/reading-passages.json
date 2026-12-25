@@ -655,7 +655,7 @@
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer",
+    "topicKey": "agentforce-routing-boundaries-and-testing",
     "scenarioDe": "Universal Containers möchte, dass ein Agentforce-Agent einfache Kundenfragen zum Bestellstatus direkt auf der Website beantwortet und nur bei zu komplexen Anfragen an einen menschlichen Mitarbeiter eskaliert. Vor dem Produktivgang muss der Administrator sicherstellen, dass sich der Agent korrekt verhält und keine unbeabsichtigten Aktionen ausführen kann."
   },
   {
@@ -941,7 +941,7 @@
     ],
     "germanExplanation": "Administratoren konfigurieren Salesforce deklarativ ('clicks not code'), Developer erweitern die Plattform zusätzlich mit Code wie Apex.",
     "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-admin-role",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "furtherUrls": [
@@ -1363,7 +1363,7 @@
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "chatter-groups"
   },
   {
     "id": "read-adm-018",
@@ -3068,7 +3068,7 @@
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "feed-tracking"
   },
   {
     "id": "read-adm-044",
@@ -3484,7 +3484,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers needs a new Opportunity approval process to run every night at 1 a.m. and check all Opportunities for a specific overdue condition, independent of whether any individual record was just edited that day.",
+    "scenario": "Universal Containers needs an automated check that runs every night at 1 a.m. and flags all Opportunities that meet a specific overdue condition, independent of whether any individual record was just edited that day.",
     "questions": [
       {
         "id": "read-adm-051-q1",
@@ -3526,7 +3526,7 @@
     "germanExplanation": "Schedule-Triggered Flows sind für zeitgesteuerte, wiederkehrende Prüfungen unabhängig von Datensatzänderungen gedacht.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "topicKey": "schedule-triggered-flow",
-    "scenarioDe": "Universal Containers braucht einen neuen Opportunity-Genehmigungsprozess, der jede Nacht um 1 Uhr läuft und alle Opportunities auf eine bestimmte Überfälligkeitsbedingung prüft, unabhängig davon, ob an diesem Tag ein einzelner Datensatz bearbeitet wurde.",
+    "scenarioDe": "Universal Containers braucht eine automatische Prüfung, die jede Nacht um 1 Uhr läuft und alle Opportunities markiert, die eine bestimmte Überfälligkeitsbedingung erfüllen, unabhängig davon, ob an diesem Tag ein einzelner Datensatz bearbeitet wurde.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
@@ -3908,7 +3908,7 @@
             "id": "c",
             "text": "Utterance.",
             "correct": false,
-            "explanation": "Beispielformulierung zur Themenerkennung, betrifft nicht die Datenbasis der Antwort."
+            "explanation": "Beispielformulierung einer Nutzeranfrage, hier nur zum Testen des Agenten. Sie betrifft nicht die Datenbasis der Antwort."
           },
           {
             "id": "d",
@@ -3968,7 +3968,7 @@
             "id": "b",
             "text": "Extra sample Utterances added to the subagent evaluation test suite.",
             "correct": false,
-            "explanation": "Utterances helfen beim Testen und der Themenerkennung, verhindern aber kein unerwünschtes Verhalten."
+            "explanation": "Utterances sind Beispielanfragen zum Testen. Sie zeigen Schwächen, verhindern aber kein unerwünschtes Verhalten."
           },
           {
             "id": "c",
@@ -4288,7 +4288,7 @@
     ],
     "germanExplanation": "trust.salesforce.com zeigt in Echtzeit den Systemstatus, aktuelle Störungen und geplante Wartungsfenster und hilft, unternehmensweite Plattformausfälle von individuellen Problemen zu unterscheiden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "topicKey": "salesforce-trust",
+    "topicKey": "salesforce-trust-status",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
       "furtherUrls": [
@@ -4349,7 +4349,7 @@
     ],
     "germanExplanation": "Salesforce bietet mehrere spezialisierte Clouds innerhalb derselben Plattform; Agentforce Service (früher Service Cloud) ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "sales-and-service-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -4887,7 +4887,7 @@
       "edition": "Lightning Experience, All Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views",
+    "topicKey": "leads",
     "scenarioDe": "Ein Vertriebsmitarbeiter hat gerade ein Telefonat mit einem ganz neuen Interessenten beendet und möchte schnell einen neuen Lead-Datensatz anlegen, während er sich noch in der Listenansicht des Lead-Objekts befindet, ohne erst durch mehrere andere Bildschirme zu navigieren."
   },
   {
@@ -5720,7 +5720,7 @@
     ],
     "germanExplanation": "Sharing gibt Datensätze frei; Feldsicherheit schützt Risk Notes. Zusätzliche Berechtigungszuweisungen entziehen bestehende Rechte nicht. Der Setup Audit Trail erfasst Änderungen der Konfiguration.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_configure_user_access-hoc",
-    "topicKey": "organization-wide-defaults",
+    "topicKey": "criteria-based-sharing-rules",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
       "furtherUrls": [
@@ -5852,7 +5852,7 @@
     ],
     "germanExplanation": "Die Formel liest den aktuellen Wert des verknüpften Datensatzes. Sichtbarkeitsfilter steuern die Komponente; die Aktivierung steuert die App-Zuweisung. Ausblenden auf einer Seite ersetzt keine Feldsicherheit.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
-    "topicKey": "lightning-app-builder",
+    "topicKey": "formula-fields",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_cross_object.htm&language=en_US&type=5",
       "edition": "all editions",
@@ -5983,7 +5983,7 @@
     ],
     "germanExplanation": "Fast Field Updates aktualisiert das auslösende Objekt im Speichervorgang. After-Save kann andere Datensätze anlegen. Die Startbedingung erkennt den Übergang. Statuswechsel und unveränderter Status sind der Positiv- und Negativfall.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow",
-    "topicKey": "record-triggered-flow",
+    "topicKey": "before-save-flow",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
@@ -6279,7 +6279,7 @@
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "feed-tracking"
   },
   {
     "id": "read-adm-exp-a8",
@@ -6620,7 +6620,7 @@
     ],
     "germanExplanation": "Agentforce Sales (früher Sales Cloud) deckt Deals ab, Agentforce Service (früher Service Cloud) die Fallbearbeitung. Trailhead bietet Praxisübungen, eine Zertifizierungsprüfung weist die Kenntnisse nach. Der Salesforce-Marktplatz listet installierbare Erweiterungen.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate",
-    "topicKey": "salesforce-products",
+    "topicKey": "customer-360",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -6760,7 +6760,7 @@
       "edition": "Lightning Experience, all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "lightning-navigation-and-utility-bar"
+    "topicKey": "app-launcher"
   },
   {
     "id": "read-fnd-exp-f3",
@@ -6892,7 +6892,7 @@
       "edition": "Lightning Experience and Salesforce Classic, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "account-and-contact"
+    "topicKey": "crm-basics"
   },
   {
     "id": "read-fnd-exp-f4",

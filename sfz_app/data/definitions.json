@@ -824,7 +824,7 @@
       "A read-only formula field computing output automatically from fields located on a linked parent record.",
       "A standalone custom dropdown list whose available options remain identical regardless of other fields."
     ],
-    "germanExplanation": "Eine Feldabhängigkeit zwischen zwei Feldern desselben Datensatzes: Das steuernde Feld kann eine Auswahlliste (unter 300 Werten) oder eine Checkbox sein, das abhängige Feld ist eine benutzerdefinierte Auswahlliste (Picklist oder Multi-Select Picklist), deren gültige Werte gefiltert werden.",
+    "germanExplanation": "Eine Feldabhängigkeit zwischen zwei Feldern desselben Datensatzes: Das steuernde Feld kann eine Auswahlliste (bis zu 300 Werte) oder eine Checkbox sein, das abhängige Feld ist eine benutzerdefinierte Auswahlliste (Picklist oder Multi-Select Picklist), deren gültige Werte gefiltert werden.",
     "source": "Salesforce Help: Dependent Picklists (platform.fields_about_dependent_fields.htm)",
     "topicKey": "dependent-picklists",
     "evidence": {

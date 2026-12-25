@@ -1,6 +1,6 @@
 // Offline-Lernen. Jede Fassung der App liegt vollständig in einem eigenen Speicher und wird erst
 // aktiv, wenn alle Dateien geladen sind. Bricht das Laden ab, läuft die bisherige Fassung weiter.
-const CONTENT_VERSION = "2026-12-25.1"; // wie contentVersion in data/manifest.json
+const CONTENT_VERSION = "2026-12-25.2"; // wie contentVersion in data/manifest.json
 const BUILD = "lokal"; // Die Veröffentlichung setzt hier ihre Kennung ein (.github/workflows/pages.yml).
 // Speicher gelten für die ganze Internetadresse. Der Pfad im Namen trennt mehrere Ausgaben der App.
 const LEGACY_CACHE = "sfz-trainer";

@@ -909,7 +909,7 @@
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "chatter-groups"
   },
   {
     "id": "q-adm-019",
@@ -961,7 +961,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-agent-permissions"
   },
   {
     "id": "q-adm-020",
@@ -1155,7 +1155,7 @@
     ],
     "germanExplanation": "Die Administrator-Rolle ist auf deklarative Konfiguration ausgerichtet, im Unterschied zur code-basierten Entwicklerrolle.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-admin-role",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "edition": "keine Angabe auf der Seite",
@@ -1656,7 +1656,7 @@
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views"
+    "topicKey": "list-view-filters"
   },
   {
     "id": "q-fnd-014",
@@ -1708,53 +1708,53 @@
     "topicKey": "lightning-navigation-and-utility-bar"
   },
   {
-    "id": "q-fnd-015",
+    "id": "fnd-new-261",
     "certification": "foundations",
     "examDomainId": "fnd-data-model",
     "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company tracks companies it sells to as one object, and the individual people working at those companies as a separate, but related, object. Which pair of standard objects does this describe?",
-    "questionTextDe": "Ein Unternehmen erfasst die Firmen, an die es verkauft, als ein Objekt und die einzelnen Menschen in diesen Firmen als ein separates, aber verwandtes Objekt. Welches Paar von Standardobjekten beschreibt dies?",
+    "questionText": "Three accounts share the same name. A colleague needs the automatically generated value that uniquely identifies exactly one of these records. What should you send?",
+    "questionTextDe": "Drei Accounts haben denselben Namen. Ein Kollege braucht den automatisch erzeugten Wert, der genau einen dieser Datensätze eindeutig kennzeichnet. Was solltest du senden?",
     "type": "single-choice",
     "options": [
       {
-        "id": "b",
-        "text": "Lead and Opportunity",
+        "id": "a",
+        "text": "The Account Name displayed at the top of the record page",
         "correct": false,
-        "explanation": "Leads sind unqualifizierte Interessenten, Opportunities laufende Verkaufschancen, also kein Unternehmen-Personen-Paar."
+        "explanation": "Den Namen teilen sich hier drei Accounts. Er kennzeichnet also keinen Datensatz eindeutig."
       },
       {
-        "id": "a",
-        "text": "Account and Contact",
+        "id": "b",
+        "text": "The record ID, which is part of the record's URL",
         "correct": true,
-        "explanation": "Account repräsentiert das Unternehmen, Contact die einzelnen Personen, die dort arbeiten; beide sind über eine Lookup-Beziehung verbunden."
+        "explanation": "Salesforce erzeugt für jeden Datensatz automatisch eine ID. Du findest sie in der Adresse (URL) des geöffneten Datensatzes."
       },
       {
         "id": "c",
-        "text": "Case and Queue",
+        "text": "The object's API name, which is listed in Object Manager",
         "correct": false,
-        "explanation": "Ein Case ist ein Supportvorgang, eine Queue eine Warteschlange für Zuweisungen, also kein passendes Datenmodell-Paar."
+        "explanation": "Der API-Name bezeichnet das ganze Objekt, z. B. Account, und nicht einen einzelnen Datensatz."
       },
       {
         "id": "d",
-        "text": "Campaign and Report",
+        "text": "The name of the user who owns the record",
         "correct": false,
-        "explanation": "Eine Campaign ist eine Marketingaktion, ein Report eine Datenauswertung, also kein passendes Paar."
+        "explanation": "Einem Benutzer können viele Datensätze gehören. Der Besitzer kennzeichnet deshalb keinen davon eindeutig."
       }
     ],
     "signalWordAnalysis": [
-      "'companies it sells to' und 'individual people working at those companies' beschreiben exakt Account und Contact."
+      "'automatically generated' und 'uniquely identifies exactly one' verweisen auf die Record ID. Namen dürfen mehrfach vorkommen."
     ],
-    "germanExplanation": "Account und Contact sind die zentralen Standardobjekte für Unternehmen und die dort arbeitenden Personen.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
+    "germanExplanation": "Jeder Datensatz bekommt beim Anlegen automatisch eine ID. Sie bleibt eindeutig, auch wenn mehrere Datensätze gleich heißen.",
+    "source": "Trailhead: Optimize Customer Data with Objects (data_modeling/objects_intro)",
     "evidence": {
-      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/object_relationships",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/data_modeling/objects_intro",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-25"
     },
-    "topicKey": "account-and-contact"
+    "topicKey": "objects-records-fields"
   },
   {
     "id": "q-adm-021",
@@ -2720,53 +2720,53 @@
     }
   },
   {
-    "id": "q-fnd-017",
+    "id": "fnd-new-262",
     "certification": "foundations",
     "examDomainId": "fnd-ecosystem",
     "cefr": "B1",
     "format": "scenario-question",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "questionText": "A company delivers its software entirely over the internet, handles all upgrades and server maintenance itself, and customers simply log in through a browser. What delivery model does this describe?",
-    "questionTextDe": "Ein Unternehmen stellt seine Software vollständig über das Internet bereit, kümmert sich selbst um alle Updates und die Serverwartung, und Kunden melden sich einfach über einen Browser an. Welches Bereitstellungsmodell beschreibt dies?",
+    "questionText": "In a meeting, an administrator says, \"We have one org for Europe and a second org for Asia.\" What does \"org\" mean here?",
+    "questionTextDe": "In einem Meeting sagt eine Administratorin: „Wir haben eine Org für Europa und eine zweite für Asien.“ Was bedeutet „Org“ hier?",
     "type": "single-choice",
     "options": [
       {
         "id": "a",
-        "text": "SaaS (Software as a Service)",
-        "correct": true,
-        "explanation": "SaaS beschreibt genau dieses Modell: zentrale Wartung durch den Anbieter, Nutzung über den Browser."
+        "text": "A level in the company's role hierarchy",
+        "correct": false,
+        "explanation": "Rollen und ihre Hierarchie liegen innerhalb einer Org und regeln dort den Datenzugriff."
       },
       {
         "id": "b",
-        "text": "Cloud Computing only, without any specific model",
+        "text": "A public group that shares records within a region",
         "correct": false,
-        "explanation": "Cloud Computing ist der Oberbegriff; die Beschreibung passt konkreter zu SaaS."
+        "explanation": "Public Groups fassen Benutzer innerhalb einer Org zusammen, z. B. für Sharing Rules."
       },
       {
         "id": "c",
-        "text": "Multi-Tenancy",
-        "correct": false,
-        "explanation": "Beschreibt geteilte Infrastruktur, nicht das Liefermodell an sich."
+        "text": "A specific instance of Salesforce",
+        "correct": true,
+        "explanation": "Org steht für Organization und meint eine bestimmte Salesforce-Instanz. Ein Unternehmen kann eine oder mehrere Orgs haben."
       },
       {
         "id": "d",
-        "text": "AgentExchange (formerly AppExchange)",
+        "text": "An app that users open from the App Launcher",
         "correct": false,
-        "explanation": "Ein App-Marktplatz, kein Liefermodell."
+        "explanation": "Apps sind Teil einer Org. Eine Org kann viele Apps enthalten."
       }
     ],
     "signalWordAnalysis": [
-      "'over the internet', 'handles all upgrades and server maintenance' und 'log in through a browser' beschreiben SaaS (Software as a Service)."
+      "'one org ... and a second org' zeigt: Ein Unternehmen kann mehrere getrennte Salesforce-Instanzen haben."
     ],
-    "germanExplanation": "SaaS ist das konkrete Liefermodell, bei dem der Anbieter Wartung und Hosting übernimmt.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "cloud-and-saas",
+    "germanExplanation": "„Org“ ist die Kurzform von Organization und bezeichnet eine bestimmte Salesforce-Instanz. Benutzer, Rollen und Apps gehören jeweils zu einer Org.",
+    "source": "Trailhead: Optimize Salesforce CRM Capabilities (starting_force_com/starting_intro)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
-      "edition": "Salesforce Classic (not available in all orgs), All Editions",
-      "checkedAt": "2026-12-23"
-    }
+      "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com/starting_intro",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "salesforce-org"
   },
   {
     "id": "q-fnd-018",
@@ -3021,7 +3021,7 @@
       "edition": "Lightning Experience and Salesforce Classic; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-formats"
+    "topicKey": "matrix-reports"
   },
   {
     "id": "q-adm-039",
@@ -3934,7 +3934,7 @@
     ],
     "germanExplanation": "Lightning Record Pages lassen sich pro Formfaktor (z. B. Phone vs. Desktop) getrennt gestalten und aktivieren.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "lightning-app-builder",
+    "topicKey": "lightning-page-activation",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
       "furtherUrls": [
@@ -5171,7 +5171,7 @@
         "id": "b",
         "text": "A full internal Salesforce license for the customer.",
         "correct": false,
-        "explanation": "Wäre unnötig weitreichend und teuer für reine Chatter-Kollaboration an einem einzelnen Datensatz."
+        "explanation": "Wäre unnötig weitreichend und teuer für die reine Zusammenarbeit in ausgewählten Chatter-Gruppen."
       },
       {
         "id": "c",
@@ -5183,7 +5183,7 @@
         "id": "d",
         "text": "Sharing the organization-wide default for Opportunity with everyone.",
         "correct": false,
-        "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für einen externen Gast auf einem Datensatz."
+        "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, und gibt einem externen Gast trotzdem keinen Zugang zu einer Chatter-Gruppe."
       },
       {
         "id": "a",
@@ -5300,7 +5300,7 @@
       "edition": "Lightning App Builder: both Salesforce Classic and Lightning Experience; Lightning Home and utility bar pages: Lightning Experience; Lightning app and record pages: both the Salesforce mobile app and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "lightning-app-builder"
+    "topicKey": "lightning-page-activation"
   },
   {
     "id": "q-adm-085",
@@ -6409,7 +6409,7 @@
     ],
     "germanExplanation": "Case Escalation Rules sind das native, speziell für zeitbasierte Fallverfolgung vorgesehene Feature und gelten als Best Practice gegenüber dem manuellen Nachbau derselben Logik in einem Flow.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "assignment-and-escalation-rules",
+    "topicKey": "case-escalation-rules",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
@@ -6822,7 +6822,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer",
+    "topicKey": "agentforce-agent-permissions",
     "keyChangedIn": "2026-12-24.1"
   },
   {
@@ -7032,7 +7032,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-agent-permissions"
   },
   {
     "id": "q-adm-120",
@@ -7285,7 +7285,7 @@
     ],
     "germanExplanation": "Agentforce Sales (früher Sales Cloud) ist das Salesforce-Produkt speziell für Vertriebsprozesse wie Lead- und Opportunity-Management.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "sales-and-service-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -7337,7 +7337,7 @@
     ],
     "germanExplanation": "Agentforce Service (früher Service Cloud) ist das Salesforce-Produkt speziell für Kundenservice und Case-Management.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "sales-and-service-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -7389,7 +7389,7 @@
     ],
     "germanExplanation": "Agentforce Marketing (früher Marketing Cloud) ist das Salesforce-Produkt für Marketingautomatisierung über mehrere Kanäle.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "marketing-and-commerce-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -7441,7 +7441,7 @@
     ],
     "germanExplanation": "Agentforce Commerce (früher Commerce Cloud) ist das Salesforce-Produkt für E-Commerce, etwa Onlineshops und Checkout-Prozesse.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "marketing-and-commerce-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -7546,7 +7546,7 @@
     ],
     "germanExplanation": "Consultants arbeiten meist extern für verschiedene Kunden und planen/implementieren maßgeschneiderte Salesforce-Lösungen, im Unterschied zum intern angestellten Administrator.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-consulting-roles",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "edition": "keine Angabe auf der Seite",
@@ -7595,7 +7595,7 @@
     ],
     "germanExplanation": "Entwickler übernehmen komplexe, code-basierte Anforderungen, die über deklarative Konfiguration hinausgehen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-technical-roles",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "edition": "keine Angabe auf der Seite",
@@ -7647,7 +7647,7 @@
     ],
     "germanExplanation": "Business Analysts sammeln und übersetzen fachliche Anforderungen, bevor die technische Umsetzung beginnt.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-consulting-roles",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "furtherUrls": [
@@ -7699,7 +7699,7 @@
     ],
     "germanExplanation": "Architects treffen übergeordnete technische Entscheidungen zu Systemintegration und Skalierbarkeit, im Unterschied zur operativen Admin-Tätigkeit.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-technical-roles",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "edition": "keine Angabe auf der Seite",
@@ -7748,7 +7748,7 @@
     ],
     "germanExplanation": "AgentExchange-Listings (früher AppExchange) enthalten Bewertungen und Erfahrungsberichte anderer Kunden, die vor einer Installation geprüft werden sollten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "agentexchange-solutions",
+    "topicKey": "agentexchange-app-evaluation",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_listings",
       "edition": "keine Angabe auf der Seite",
@@ -7798,7 +7798,7 @@
     ],
     "germanExplanation": "Agentforce Education (früher Education Cloud) und Agentforce Nonprofit (früher Nonprofit Cloud) sind branchenspezifische Salesforce-Produkte, im Gegensatz zu den branchenübergreifenden Agentforce Sales (früher Sales Cloud) und Agentforce Service (früher Service Cloud).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "industry-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/education-cloud-basics/get-to-know-education-cloud",
       "furtherUrls": [
@@ -7851,7 +7851,7 @@
     ],
     "germanExplanation": "Zertifizierungen belegen geprüfte Fähigkeiten und viele (z. B. Platform Administrator) erfordern jährliche Trailhead-Maintenance-Badges, während kostenpflichtige Kurse nicht verpflichtend sind und Trailhead-Punkte allein keine Zertifizierung verleihen.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "topicKey": "salesforce-certifications",
+    "topicKey": "certification-maintenance",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
       "furtherUrls": [
@@ -8006,7 +8006,7 @@
       "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-navigation"
+    "topicKey": "setup-quick-find"
   },
   {
     "id": "q-fnd-041",
@@ -8055,7 +8055,7 @@
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views"
+    "topicKey": "list-view-filters"
   },
   {
     "id": "q-fnd-042",
@@ -9016,7 +9016,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "schema-and-data-model"
+    "topicKey": "objects-records-fields"
   },
   {
     "id": "q-fnd-061",
@@ -9065,7 +9065,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "schema-and-data-model"
+    "topicKey": "objects-records-fields"
   },
   {
     "id": "q-fnd-062",
@@ -10017,7 +10017,7 @@
     ],
     "germanExplanation": "Da die Rollenhierarchie nur vertikal nach oben öffnet, ist für den seitlichen Zugriff zwischen parallelen Rollenzweigen eine Owner-Based Sharing Rule die gezielte Best-Practice-Lösung.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Sharing Rules Overview & Record-Level Access.",
-    "topicKey": "organization-wide-defaults",
+    "topicKey": "criteria-based-sharing-rules",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
       "edition": "Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
@@ -10622,7 +10622,7 @@
     ],
     "germanExplanation": "Mit Dynamic Forms im Lightning App Builder lassen sich Felder und Feldabschnitte direkt auf der Lightning-Seite platzieren und über Sichtbarkeitsregeln (Component Visibility) dynamisch steuern.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Break Up Your Record Details with Dynamic Forms.",
-    "topicKey": "lightning-app-builder",
+    "topicKey": "dynamic-forms",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&language=en_US&type=5",
       "furtherUrls": [
@@ -10830,7 +10830,7 @@
     ],
     "germanExplanation": "Die granulare Zuweisung gilt für die Kombination aus App, Datensatztyp und Profil.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
-    "topicKey": "lightning-app-builder",
+    "topicKey": "lightning-page-activation",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
       "edition": "keine Angabe auf der Seite",
@@ -11083,7 +11083,7 @@
     ],
     "germanExplanation": "Im Lightning App Builder unterstützen Komponenten (wie Rich Text) bedingte Sichtbarkeitsfilter (Set Component Visibility), die auch über Objektbeziehungen hinweg (z. B. `Record > Account > SLA__c`) ausgewertet werden können.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Help: Dynamic Lightning Pages & Component Visibility.",
-    "topicKey": "lightning-app-builder",
+    "topicKey": "component-visibility",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.lightning_page_components_visibility.htm&language=en_US&type=5",
       "edition": "Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
@@ -12118,7 +12118,7 @@
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "chatter-groups"
   },
   {
     "id": "adm-new-074",
@@ -12224,7 +12224,7 @@
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
       "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "feed-tracking"
   },
   {
     "id": "adm-new-076",
@@ -13774,7 +13774,7 @@
         "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.permissions_record_type_access.htm"
       ]
     },
-    "topicKey": "lightning-app-builder"
+    "topicKey": "component-visibility"
   },
   {
     "id": "q-adm-225",
@@ -13882,7 +13882,7 @@
         "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=platform.lightning_app_builder_customize_lex_pages_activate.htm"
       ]
     },
-    "topicKey": "lightning-app-builder"
+    "topicKey": "lightning-page-activation"
   },
   {
     "id": "q-adm-227",
@@ -15783,7 +15783,7 @@
       "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-25"
     },
-    "topicKey": "approval-process"
+    "topicKey": "approval-process-setup"
   },
   {
     "id": "q-adm-263",
@@ -15838,7 +15838,7 @@
       "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-25"
     },
-    "topicKey": "approval-process"
+    "topicKey": "approval-process-setup"
   },
   {
     "id": "q-adm-264",
@@ -15888,7 +15888,7 @@
       "edition": "Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-25"
     },
-    "topicKey": "approval-process"
+    "topicKey": "approval-process-setup"
   },
   {
     "id": "q-adm-265",
@@ -16302,7 +16302,7 @@
     ],
     "germanExplanation": "Auf status.salesforce.com (Salesforce Trust) können Administratoren den aktuellen Betriebsstatus, Vorfälle und Wartungspläne für jede Salesforce-Instanz (z. B. EU45, NA200) transparent einsehen.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Trust: Platform Status and Security Transparency Documentation.",
-    "topicKey": "salesforce-trust",
+    "topicKey": "salesforce-trust-status",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=xcloud.trust_status_overview.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
@@ -16915,7 +16915,7 @@
     ],
     "germanExplanation": "Kommerzielle Managed Packages für die öffentliche Verbreitung auf AgentExchange (früher AppExchange) müssen den Salesforce Security Review bestehen und im AgentExchange ISV Track (früher AppExchange) angemeldet sein.",
     "source": "Synthetisches Prüfungsszenario; Salesforce Partner Community: AppExchange Security Review and Publishing Guide.",
-    "topicKey": "agentexchange-solutions",
+    "topicKey": "managed-packages",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html",
       "furtherUrls": [
@@ -17746,7 +17746,7 @@
       "edition": "Salesforce Classic and Lightning Experience; all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-navigation"
+    "topicKey": "setup-quick-find"
   },
   {
     "id": "fnd-new-038",
@@ -18514,7 +18514,7 @@
       "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-formats"
+    "topicKey": "matrix-reports"
   },
   {
     "id": "fnd-new-057",
@@ -18559,7 +18559,7 @@
     ],
     "germanExplanation": "Der Umfang beschränkt den Bericht auf eigene Opportunities. Die Gruppierung nach Stage zeigt die Anzahl der Opportunities je Phase.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/review-reports-dashboards",
-    "topicKey": "report-filters",
+    "topicKey": "report-scope-and-date-filters",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_filter_your_report",
       "furtherUrls": [
@@ -18617,7 +18617,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "report-filters"
+    "topicKey": "report-scope-and-date-filters"
   },
   {
     "id": "fnd-new-061",
@@ -18861,7 +18861,7 @@
     ],
     "germanExplanation": "Mit einem Trailmix stellst du Trails, Module und Projekte aus Trailhead selbst zusammen und teilst sie.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones",
-    "topicKey": "trailhead-learning",
+    "topicKey": "trailhead-formats",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-in-the-classroom/discover-learning-paths-and-capstones",
       "edition": "keine Angabe auf der Seite",
@@ -18910,7 +18910,7 @@
     ],
     "germanExplanation": "MuleSoft verbindet Salesforce mit anderen Systemen wie ERP oder Lagerverwaltung.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-products",
+    "topicKey": "integration-and-analytics-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/anypoint-platform-basics/get-to-know-anypoint-platform",
       "furtherUrls": [
@@ -18962,7 +18962,7 @@
     ],
     "germanExplanation": "Slack gehört zu Salesforce und bringt Personen, Kanäle und CRM-Daten zusammen.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-products",
+    "topicKey": "integration-and-analytics-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-channels/discover-salesforce-channels",
       "edition": "keine Angabe auf der Seite",
@@ -19011,7 +19011,7 @@
     ],
     "germanExplanation": "Tableau verbindet unterschiedliche Datenquellen und macht sie in interaktiven Grafiken sichtbar.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-products",
+    "topicKey": "integration-and-analytics-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/learn-about-tableau/get-to-know-tableau-basics",
       "edition": "keine Angabe auf der Seite",
@@ -19158,7 +19158,7 @@
     ],
     "germanExplanation": "Im Trailhead Playground löst du praktische Aufgaben, ohne echte Daten zu gefährden.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "trailhead-learning",
+    "topicKey": "trailhead-formats",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/trailhead_playground_management/create-a-trailhead-playground",
       "edition": "keine Angabe auf der Seite",
@@ -19208,7 +19208,7 @@
     ],
     "germanExplanation": "Agentforce ist das Angebot von Salesforce für KI-Agenten, die Aufgaben erledigen und bei Bedarf an Menschen übergeben.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-products",
+    "topicKey": "agentforce-use-cases",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look/discover-agentforce-agents",
       "edition": "keine Angabe auf der Seite",
@@ -19257,7 +19257,7 @@
     ],
     "germanExplanation": "Administratoren verwalten Benutzer, Daten und Konfiguration. Code schreiben vor allem Developer, die Server betreibt Salesforce.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-admin-role",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_adding_users-hoc",
       "furtherUrls": [
@@ -19359,7 +19359,7 @@
     ],
     "germanExplanation": "Die beiden Anforderungen gehören zu zwei Produkten: Vertrieb zu Agentforce Sales (früher Sales Cloud), Kundenservice zu Agentforce Service (früher Service Cloud).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-products",
+    "topicKey": "sales-and-service-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "edition": "keine Angabe auf der Seite",
@@ -19408,7 +19408,7 @@
     ],
     "germanExplanation": "Das Trailblazer-Profil ist die öffentliche Seite mit Lernerfolgen und Zertifizierungen einer Person.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "trailhead-learning",
+    "topicKey": "trailblazer-community",
     "evidence": {
       "url": "https://trailhead.salesforce.com/help?article=Trailhead-Profile-Overview",
       "edition": "keine Angabe auf der Seite",
@@ -20838,7 +20838,7 @@
     ],
     "germanExplanation": "Ein Managed Package schützt das geistige Eigentum (z. B. verborgenen Apex-Code) und ermöglicht dem Anbieter spätere Upgrades bis hin zu Push-Upgrades. Unmanaged Packages sind dagegen einmalige, offene Vorlagen ohne Update-Möglichkeit.",
     "source": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_manpkgs_dev.htm",
-    "topicKey": "agentexchange-solutions",
+    "topicKey": "managed-packages",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-dev.html",
       "furtherUrls": [
@@ -20890,7 +20890,7 @@
     ],
     "germanExplanation": "Salesforce Designer richten Lösungen an den Bedürfnissen der Nutzenden aus.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-career-paths",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "furtherUrls": [
@@ -20942,7 +20942,7 @@
     ],
     "germanExplanation": "Foundations ist eine Einstiegszertifizierung ohne vorgeschriebene Auffrischung. Bei Administrator kann sie ablaufen, wenn du Module versäumst.",
     "source": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
-    "topicKey": "salesforce-certifications",
+    "topicKey": "certification-maintenance",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=005298841&language=en_US&type=1",
       "edition": "keine Angabe auf der Seite",
@@ -21190,7 +21190,7 @@
     ],
     "germanExplanation": "Salesforce bietet Berufswege für viele Bereiche. Marketer arbeiten zum Beispiel mit Agentforce Marketing (früher Marketing Cloud).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-career-paths",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "furtherUrls": [
@@ -21340,7 +21340,7 @@
     ],
     "germanExplanation": "Salesforce bietet Produkte für einzelne Branchen an. Für Finanzdienstleister ist es Agentforce Financial Services (früher Financial Services Cloud).",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "salesforce-products",
+    "topicKey": "industry-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/financial-services-cloud-basics/explore-financial-services-cloud-sectors",
       "edition": "keine Angabe auf der Seite",
@@ -21390,7 +21390,7 @@
     ],
     "germanExplanation": "Vor der Installation prüfst du Anforderungen und Edition und testest die App in einer Sandbox.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate/learn-about-the-salesforce-ecosystem",
-    "topicKey": "agentexchange-solutions",
+    "topicKey": "agentexchange-app-evaluation",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/appexchange_basics/appexchange_basics_listings",
       "furtherUrls": [
@@ -21447,7 +21447,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "setup-navigation"
+    "topicKey": "setup-quick-find"
   },
   {
     "id": "fnd-new-119",
@@ -21793,7 +21793,7 @@
       "edition": "Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views"
+    "topicKey": "list-view-filters"
   },
   {
     "id": "fnd-new-126",
@@ -22341,7 +22341,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "schema-and-data-model"
+    "topicKey": "objects-records-fields"
   },
   {
     "id": "fnd-new-137",
@@ -22884,7 +22884,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "trailhead-learning"
+    "topicKey": "trailhead-formats"
   },
   {
     "id": "fnd-new-206",
@@ -23086,7 +23086,7 @@
       "edition": "Lightning Experience and Salesforce Classic (UI improvements in Lightning Experience); Enterprise, Unlimited, Einstein 1 Sales, Einstein 1 Service Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-products"
+    "topicKey": "small-business-suites"
   },
   {
     "id": "fnd-new-210",
@@ -23386,7 +23386,7 @@
       "edition": "Free Suite, Starter Suite, Pro Suite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-products"
+    "topicKey": "small-business-suites"
   },
   {
     "id": "fnd-new-216",
@@ -23435,7 +23435,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-roles"
+    "topicKey": "salesforce-career-paths"
   },
   {
     "id": "fnd-new-217",
@@ -23539,7 +23539,7 @@
       "edition": "Free Suite, Starter Suite, Pro Suite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-products"
+    "topicKey": "small-business-suites"
   },
   {
     "id": "fnd-new-219",
@@ -23592,7 +23592,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "salesforce-trust"
+    "topicKey": "salesforce-trust-status"
   },
   {
     "id": "fnd-new-220",
@@ -23714,7 +23714,7 @@
         "id": "a",
         "text": "Edit the list view filter criteria first",
         "correct": false,
-        "explanation": "Listenfilter grenzen an, welche Datensätze in der Ansicht erscheinen, ändern aber keine Feldwerte."
+        "explanation": "Listenfilter grenzen ein, welche Datensätze in der Ansicht erscheinen, ändern aber keine Feldwerte."
       },
       {
         "id": "b",
@@ -24146,7 +24146,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "object-manager-and-setup"
+    "topicKey": "custom-objects"
   },
   {
     "id": "fnd-new-231",
@@ -24342,7 +24342,7 @@
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views"
+    "topicKey": "list-view-filters"
   },
   {
     "id": "fnd-new-235",

@@ -1787,7 +1787,7 @@
     ],
     "correctOption": "Subagent (formerly Topic)",
     "germanExplanation": "In Agentforce bündelt ein Subagent (früher Topic) zusammengehörige Anweisungen und Actions rund um eine einzelne Aufgabe des Agenten, z. B. Fragen zum Versand beantworten.",
-    "salesforceContext": "Ein Agent kann mehrere Subagents (früher Topics) haben; jeder Subagent entscheidet, wann es zuständig ist und welche Actions es nutzen darf.",
+    "salesforceContext": "Ein Agent kann mehrere Subagents (früher Topics) haben; der Agent Router wählt anhand von Name und Beschreibung den passenden aus. Der Subagent legt fest, welche Anweisungen und Actions dann gelten.",
     "memoryHook": "Subagent (früher Topic) = das 'Thema/Zuständigkeitsbereich' eines Agenten.",
     "confusableTerms": [
       "Action",
@@ -3391,7 +3391,7 @@
     ],
     "correctOption": "Salesforce Inbox",
     "germanExplanation": "Erweitert die Outlook- oder Gmail-Integration um Zusatzfunktionen wie E-Mail-Öffnungstracking, zeitversetztes Senden (Send Later) und Kalendersynchronisation.",
-    "salesforceContext": "Während schon die Basis-Outlook-Integration CRM-Daten anzeigt und E-Mails protokolliert, erfordert ____ eine Inbox-Lizenz und die Berechtigung ‚Use Inbox‘ für Send Later, Tracking und Kalender-Sync.",
+    "salesforceContext": "Während schon die Basis-Outlook-Integration CRM-Daten anzeigt und E-Mails protokolliert, erfordert Salesforce Inbox eine Inbox-Lizenz und die Berechtigung ‚Use Inbox‘ für Send Later, Tracking und Kalender-Sync.",
     "memoryHook": "Salesforce Inbox = Salesforce direkt im E-Mail-Postfach.",
     "confusableTerms": [
       "Lightning Sync"
@@ -3520,7 +3520,7 @@
     ],
     "correctOption": "Event",
     "germanExplanation": "Repräsentiert ein geplantes Meeting oder einen Anruf mit fester Start- und Endzeit, verknüpft mit einem Datensatz.",
-    "salesforceContext": "Kann mit dem Kalender synchronisiert werden, z. B. über Lightning Sync oder Salesforce Inbox.",
+    "salesforceContext": "Kann mit dem Kalender synchronisiert werden, z. B. über Einstein Activity Capture. Das ältere Lightning Sync gibt es für Neukunden seit Winter ’21 nicht mehr.",
     "memoryHook": "Event = fester Termin mit Uhrzeit im Kalender.",
     "confusableTerms": [
       "Task"
@@ -4504,7 +4504,7 @@
       "Schema Builder"
     ],
     "correctOption": "Data 360 (formerly Data Cloud)",
-    "germanExplanation": "Vereinheitlicht und harmonisiert Kundendaten aus mehreren Quellen, die anschließend zur Grundierung von Agentforce-Agenten genutzt werden können.",
+    "germanExplanation": "Vereinheitlicht und harmonisiert Kundendaten aus mehreren Quellen, die Agentforce-Agenten anschließend als Datengrundlage für ihre Antworten nutzen können (Grounding).",
     "salesforceContext": "Bildet häufig die Datenbasis, auf der Agentforce-Agenten fachlich fundierte Antworten geben.",
     "memoryHook": "Data 360 (früher Data Cloud) = die vereinheitlichte Datenbasis hinter Agentforce.",
     "confusableTerms": [
