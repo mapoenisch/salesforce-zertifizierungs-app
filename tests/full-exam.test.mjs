@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import {
+  MAX_PER_TOPIC,
   MINI_EXAM_COUNT,
   examConfig,
   examPassed,
@@ -143,4 +144,80 @@ test("ein Entwurf merkt sich ungewertete Fragen, ältere Entwürfe bleiben volls
   assert.deepEqual(flags({ unscoredKeys: ["2"] }), [true, false]);
   assert.deepEqual(flags({}), [true, true]);
   assert.deepEqual(flags({ unscoredKeys: "defekt" }), [true, true]);
+});
+
+/** Höchste Häufigkeit eines Werts; Einträge ohne Wert zählen nicht mit. */
+const maxRepeat = (values) => {
+  const counts = new Map();
+  for (const value of values.filter(Boolean)) counts.set(value, (counts.get(value) || 0) + 1);
+  return Math.max(0, ...counts.values());
+};
+const passageIds = (selection) => selection
+  .filter(({ item }) => item.contentType === "readingPassage")
+  .map(({ item }) => item.content.id);
+
+for (const certification of ["foundations", "administrator"]) {
+  test(`Vollprüfung ${certification} wiederholt keinen Lesetext und begrenzt Unterthemen (500 Ziehungen)`, () => {
+    const { count, unscored } = examConfig(certification, exams);
+    const pool = fullExamPool(items, certification);
+    for (let run = 0; run < 500; run++) {
+      const selection = selectExamEntries(pool, domains, count, unscored);
+      assert.equal(selection.length, count + unscored);
+      assert.equal(new Set(selection.map(({ key }) => key)).size, count + unscored);
+      assert.ok(maxRepeat(passageIds(selection)) <= 1, "Lesetext mehrfach");
+      const topics = selection.map(({ item }) => item.content.topicKey);
+      assert.ok(maxRepeat(topics) <= MAX_PER_TOPIC, "Unterthema zu oft");
+      const scored = selection.filter((entry) => entry.scored !== false);
+      assert.equal(scored.length, count);
+      for (const [id, domain] of domains) {
+        if (domain.certification !== certification) continue;
+        const actual = scored.filter(({ item }) => item.content.examDomainId === id).length;
+        assert.ok(Math.abs(actual - count * domain.weightPercent / 100) < 1, `${id}: ${actual} gewertete Fragen`);
+      }
+    }
+  });
+}
+
+test("reicht der Pool nur mit Wiederholungen, bleibt die Fragenzahl voll", () => {
+  const passage = {
+    contentType: "readingPassage",
+    content: {
+      id: "rp", examDomainId: "thema", topicKey: "gleich",
+      questions: [0, 1, 2].map((n) => ({ id: `q${n}`, options: [{ id: "x", correct: true }] }))
+    }
+  };
+  assert.equal(selectExamEntries([passage], domains, 3).length, 3);
+  const five = (topicKey) => [1, 2, 3, 4, 5].map((n) => {
+    const item = question(String(n));
+    return { ...item, content: { ...item.content, topicKey } };
+  });
+  assert.equal(selectExamEntries(five("gleich"), domains, 5).length, 5);
+  assert.equal(selectExamEntries(five(undefined), domains, 5).length, 5);
+});
+
+test("Lesetext und Unterthema werden gemieden, solange die Domain Alternativen hat", () => {
+  const passage = {
+    contentType: "readingPassage",
+    content: {
+      id: "rp", examDomainId: "a",
+      questions: [0, 1, 2].map((n) => ({ id: `q${n}`, options: [{ id: "x", correct: true }] }))
+    }
+  };
+  const topical = (id, domain, topicKey) => {
+    const item = question(id, domain);
+    return { ...item, content: { ...item.content, topicKey } };
+  };
+  const pool = [
+    passage,
+    ...["1", "2"].map((id) => question(id, "a")),
+    ...["3", "4", "5"].map((id) => topical(id, "a", "gleich")),
+    ...["6", "7", "8"].map((id) => topical(id, "b", "gleich")),
+    ...["9", "10", "11"].map((id) => question(id, "b"))
+  ];
+  const weights = new Map([["a", { weightPercent: 50 }], ["b", { weightPercent: 50 }]]);
+  for (let run = 0; run < 500; run++) {
+    const selection = selectExamEntries(pool, weights, 4, 2);
+    assert.ok(maxRepeat(passageIds(selection)) <= 1);
+    assert.ok(maxRepeat(selection.map(({ item }) => item.content.topicKey)) <= MAX_PER_TOPIC);
+  }
 });

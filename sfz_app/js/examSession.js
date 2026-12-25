@@ -5,6 +5,8 @@ import { isOlderVersion, shuffle } from "./utils.js";
 
 export const MINI_EXAM_COUNT = 10;
 export const MINI_EXAM_SECONDS = 10 * 60;
+/** So viele Fragen desselben Unterthemas (`topicKey`) enthält eine Prüfung höchstens, solange der Pool reicht. */
+export const MAX_PER_TOPIC = 2;
 
 const FULL_EXAM_LABELS = {
   foundations: "Vollprüfung Foundations",
@@ -103,6 +105,7 @@ export function restoreExamEntries(saved, items) {
  * nicht die übergeordnete Passage: Acht dreiteilige Passagen ergeben 24 Fragen, von denen
  * genau `limit` ausgewählt werden. `unscored` weitere Fragen kommen wie in der echten Prüfung
  * ohne Wertung dazu (`scored: false`) und stehen verstreut zwischen den gewerteten.
+ * Lesetexte und Unterthemen wiederholen sich nur, wenn die Domain sonst nicht voll würde.
  */
 export function selectExamEntries(pool, domains, limit, unscored = 0) {
   const groups = new Map();
@@ -111,13 +114,15 @@ export function selectExamEntries(pool, domains, limit, unscored = 0) {
     if (!groups.has(id)) groups.set(id, { items: [], weight: domains.get(id)?.weightPercent || 1 });
     groups.get(id).items.push(entry);
   }
-  const scored = takeByWeight([...groups.values()], limit);
-  const extra = takeByWeight([...groups.values()], unscored).map((entry) => ({ ...entry, scored: false }));
+  // Gilt für gewertete und ungewertete Fragen gemeinsam und über alle Domains hinweg.
+  const seen = { passages: new Set(), topics: new Map() };
+  const scored = takeByWeight([...groups.values()], limit, seen);
+  const extra = takeByWeight([...groups.values()], unscored, seen).map((entry) => ({ ...entry, scored: false }));
   return shuffle([...scored, ...extra]);
 }
 
 /** Entnimmt den Gruppen bis zu `limit` Fragen, möglichst nah an den Gewichten. */
-function takeByWeight(groups, limit) {
+function takeByWeight(groups, limit, seen) {
   const totalWeight = groups.reduce((total, group) => total + group.weight, 0);
   const count = Math.min(limit, groups.reduce((total, group) => total + group.items.length, 0));
   const used = new Map(groups.map((group) => [group, 0]));
@@ -125,10 +130,28 @@ function takeByWeight(groups, limit) {
   const selection = [];
   while (selection.length < count) {
     const [next] = groups.filter((group) => group.items.length).sort((a, b) => priority(b) - priority(a));
-    selection.push(next.items.pop());
+    selection.push(takeEntry(next.items, seen));
     used.set(next, used.get(next) + 1);
   }
   return selection;
+}
+
+/**
+ * Zieht aus einer Domain zuerst eine Frage mit neuem Lesetext und freiem Unterthema, sonst
+ * eine mit neuem Lesetext, sonst irgendeine. Ohne `topicKey` gilt keine Themengrenze.
+ */
+function takeEntry(entries, seen) {
+  const passageId = ({ item }) => item.contentType === "readingPassage" ? item.content.id : null;
+  const isNewCase = (entry) => !seen.passages.has(passageId(entry));
+  const topicIsFree = ({ item }) => (seen.topics.get(item.content.topicKey) || 0) < MAX_PER_TOPIC;
+  let index = entries.findIndex((entry) => isNewCase(entry) && topicIsFree(entry));
+  if (index < 0) index = entries.findIndex(isNewCase);
+  const [entry] = entries.splice(Math.max(0, index), 1);
+  const passage = passageId(entry);
+  const { topicKey } = entry.item.content;
+  if (passage) seen.passages.add(passage);
+  if (topicKey) seen.topics.set(topicKey, (seen.topics.get(topicKey) || 0) + 1);
+  return entry;
 }
 
 /** Behält Lernstand-ID und Szenario einer Passage, übt aber nur die betroffenen Teilfragen. */
