@@ -155,7 +155,7 @@
     "steps": [
       "Vorprüfung: Öffne Setup > Duplicate Rules für Contact; notiere aktive Regeln, die den Test überlagern (z. B. mit Block), und deaktiviere sie vorübergehend.",
       "Aktiviere auf Contact zuerst eine Matching Rule und danach eine eigene Duplicate Rule mit Action on Create = Allow und Checkbox Alert.",
-      "Lege einen ersten Kontakt manuell an und teste die Duplikatwarnung bei der zweiten manuellen Anlage. Importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard: wähle Accounts and Contacts > Add new records und stelle „Match Contact by“ auf „--None--“.",
+      "Lege einen ersten Kontakt manuell an und teste die Duplikatwarnung bei der zweiten manuellen Anlage. Importiere dann eine kleine CSV mit einem passenden Duplikat über Setup > Data Import Wizard: wähle Accounts and Contacts > Add new records, ohne unter „Match Contact by“ ein Feld für den Abgleich auszuwählen.",
       "Kontrolliere das Ergebnis unter Bulk Data Load Jobs bzw. in der Status-E-Mail. Bei diesem Test mit dem Data Import Wizard öffnet sich keine Warnbox. Allow mit Alert kann dort den Fehler DUPLICATES_DETECTED auslösen, dann wird der erkannte Duplikat-Datensatz nicht gespeichert. Vergleiche das mit der interaktiven Warnung.",
       "Deaktiviere zuerst deine eigene Testregel und schalte danach alle vorher deaktivierten Duplicate Rules wieder ein.",
       "Erstelle einen Bericht (z. B. Opportunities) und ein Dashboard mit einer Komponente aus diesem Quellbericht. Prüfe deine Berechtigungen und wähle in den Dashboard Properties unter View Dashboard As ‚The dashboard viewer‘.",
@@ -175,8 +175,7 @@
         "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.data_import_wizard.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_create.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&type=5&id=analytics.dashboards_components.htm",
-        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.duplicate_rules_overview.htm&type=5",
-        "https://help.salesforce.com/s/articleView?id=005101842&language=en_US&type=1"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.duplicate_rules_overview.htm&type=5"
       ],
       "edition": "Lightning Experience & Salesforce Classic, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
       "checkedAt": "2026-12-25"
