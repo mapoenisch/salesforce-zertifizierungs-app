@@ -114,7 +114,7 @@ try {
   await rival.close();
   await second.close();
 
-  // Entwürfe abgeschalteter Lernpfade aus der alten Version bleiben erhalten, ohne Foundations zu stören.
+  // Entwürfe anderer Lernpfade aus der alten Version bleiben erhalten, ohne Foundations zu stören.
   await helper.evaluate((saved) => {
     localStorage.clear();
     localStorage.setItem("salesforce-trainer-settings", JSON.stringify({ certificationPath: "foundations" }));
@@ -137,7 +137,7 @@ try {
     .filter((text) => text.startsWith("{")).map((text) => JSON.parse(text)).filter((entry) => entry.path?.startsWith("administrator")));
   assert.deepEqual(kept.map((entry) => entry.sessionId).sort(), [running.sessionId, "kombi"].sort(), "Entwurf eines anderen Lernpfads ist weg");
 
-  // Administrator-Inhalte erscheinen weder im Glossar noch über die Adresse.
+  // Wer nur Foundations gewählt hat, sieht Administrator-Inhalte weder im Glossar noch über die Adresse.
   await helper.goto(BASE + "/#/glossary");
   await helper.locator("input[type=search]").fill("Case Escalation Rule");
   await helper.waitForTimeout(400);

@@ -55,7 +55,7 @@
     "week": 5,
     "certification": "foundations",
     "phase": "foundations",
-    "focus": "Erste vollständige Mini-Prüfung + Wiederholung",
+    "focus": "Erstes Tempotraining + Wiederholung",
     "newVocabTarget": 0,
     "reviewsTarget": 51,
     "readingExercisesTarget": 0,
@@ -69,7 +69,7 @@
     "newVocabTarget": 0,
     "reviewsTarget": 58,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 2: mindestens 80 % in Mini-Prüfungen"
+    "milestone": "Monat 2: mindestens 80 % im Tempotraining"
   },
   {
     "week": 7,
@@ -230,7 +230,7 @@
     "newVocabTarget": 19,
     "reviewsTarget": 77,
     "readingExercisesTarget": 7,
-    "milestone": "Monat 2: Automation, Sales/Service/Productivity und Agentforce eingeführt, mindestens 65 % in Admin-Übungsprüfungen (Schwellenwert)",
+    "milestone": "Monat 2: Automation, Sales/Service/Productivity und Agentforce eingeführt, mindestens 65 % in Admin-Übungsprüfungen (Zwischenziel; Bestehensgrenze der echten Prüfung: 68 %)",
     "focusDomains": [
       "adm-productivity-collab",
       "adm-agentforce"
@@ -269,7 +269,7 @@
     "newVocabTarget": 0,
     "reviewsTarget": 83,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: mindestens 75 % in vollständigen Mini-Prüfungen"
+    "milestone": "Monat 3: mindestens 75 % im Tempotraining"
   },
   {
     "week": 12,
@@ -324,11 +324,11 @@
     "week": 4,
     "certification": "administrator-full",
     "phase": "foundations",
-    "focus": "Reports & Dashboards + Foundations-Mini-Prüfung",
+    "focus": "Reports & Dashboards + Foundations-Tempotraining",
     "newVocabTarget": 21,
     "reviewsTarget": 45,
     "readingExercisesTarget": 8,
-    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards), Foundations-Mini-Prüfung mit mindestens 65 % bestehen",
+    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards), Foundations-Tempotraining mit mindestens 65 % bestehen",
     "focusDomains": [
       "fnd-reports-dashboards"
     ]
@@ -429,6 +429,6 @@
     "newVocabTarget": 0,
     "reviewsTarget": 77,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, mindestens 75 % in vollständigen Mini-Prüfungen, Administrator-Prüfung ablegen"
+    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, mindestens 75 % im Tempotraining, Administrator-Prüfung ablegen"
   }
 ]

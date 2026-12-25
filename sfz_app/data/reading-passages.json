@@ -56,8 +56,8 @@
       "furtherUrls": [
         "https://trailhead.salesforce.com/content/learn/modules/service_lex/service_lex_case_manage"
       ],
-      "edition": "Lightning Experience & Salesforce Classic, Agentforce Service (formerly Service Cloud)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -79,7 +79,7 @@
             "id": "b",
             "text": "Continue using Process Builder, since it already does most of this.",
             "correct": false,
-            "explanation": "Process Builder ist offiziell Legacy und wird nicht weiterentwickelt. Das widerspricht 'continue to receive new features'."
+            "explanation": "Der Support für Process Builder und Workflow Rules endete am 31. Dezember 2025; bestehende aktive Prozesse laufen zwar weiter, erhalten aber weder Support noch Bugfixes oder neue Funktionen. Das widerspricht ‚continue to receive new features‘."
           },
           {
             "id": "a",
@@ -91,7 +91,7 @@
             "id": "c",
             "text": "Workflow Rules, since they are simpler to maintain.",
             "correct": false,
-            "explanation": "Ebenfalls Legacy und kann ohnehin keine Bildschirmeingaben anzeigen."
+            "explanation": "Auch Workflow Rules haben am 31. Dezember 2025 das Support-Ende erreicht (bestehende aktive Regeln laufen nur ohne Support und Fehlerbehebungen weiter) und können ohnehin keine Bildschirmeingaben anzeigen."
           },
           {
             "id": "d",
@@ -108,16 +108,17 @@
       "'continue to receive new features in future releases' schließt beide Legacy-Tools aus.",
       "'display a screen to collect additional input' verweist auf Screen-Flow-Fähigkeiten."
     ],
-    "germanExplanation": "Flow ist der offizielle Nachfolger von Workflow Rules und Process Builder und deckt sowohl Hintergrundautomatisierung als auch geführte Bildschirmeingaben ab.",
+    "germanExplanation": "Flow ist der offizielle Nachfolger von Workflow Rules und Process Builder (Support-Ende für beide am 31. Dezember 2025; bestehende aktive Automationen laufen weiter, erhalten aber keinen Support und keine Bugfixes mehr). Zudem deckt Flow sowohl Hintergrundautomatisierung als auch geführte Bildschirmeingaben ab.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "scenarioDe": "Universal Containers stellt einen alten Prozess ab, der Workflow Rules und Process Builder zum Versenden von E-Mail-Warnungen und zum Aktualisieren von Feldern auf Opportunities nutzte. Das Unternehmen möchte diese Logik in einem einzigen modernen Automatisierungswerkzeug bündeln, das bei Bedarf auch einen Bildschirm zur Eingabe zusätzlicher Informationen durch den Vertriebsmitarbeiter anzeigen kann und das auch in künftigen Releases neue Funktionen erhält.",
     "topicKey": "migrate-to-flow",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_migrate_to_flow_best_practices.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=000389396&language=en_US&type=1"
       ]
     }
   },
@@ -129,7 +130,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "With Organization-Wide Defaults for Account and Opportunity set to Private and no broader Role Hierarchy grants, a new external consultant will work for six weeks. They need to view and edit Opportunities and Accounts only for one specific business unit, and access must be cleanly revocable by deactivating their user at contract end.",
+    "scenario": "Account and Opportunity Organization-Wide Defaults are Private, with no Role Hierarchy grants. A six-week consultant needs Read/Write access only to Accounts and Opportunities where each record's own Business Unit field is Team North. Read-only access to an Opportunity's parent Account is acceptable, even when that Account belongs to another unit. When the contract ends, access must be cleanly revocable without deleting records.",
     "questions": [
       {
         "id": "read-adm-003-q1",
@@ -138,27 +139,27 @@
         "options": [
           {
             "id": "b",
-            "text": "A System Administrator profile for the consultant, since it guarantees access to everything that could possibly be needed during the project, and it can simply be removed again afterwards.",
+            "text": "A System Administrator profile for the consultant, because it ensures full object access throughout the six-week project and can simply be unassigned again afterwards.",
             "correct": false,
-            "explanation": "Verstößt klar gegen 'must not be able to see any other data' und reicht viel zu weit."
+            "explanation": "Verstößt klar gegen die Begrenzung auf ‚Team North‘ und gewährt dem Berater weit über das Ziel hinaus volle Administratorrechte."
           },
           {
             "id": "c",
-            "text": "Changing the organization-wide default for Opportunity and Account to Public Read/Write, so that the consultant can work with the business unit's records without any further setup or assignment.",
+            "text": "Changing the organization-wide default for Opportunity and Account to Public Read/Write so the consultant can work on the business unit's records right away.",
             "correct": false,
-            "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, nicht nur für den Consultant."
+            "explanation": "Würde die Sichtbarkeit für die gesamte Organisation öffnen, statt sie auf die eine Business Unit zu begrenzen."
           },
           {
             "id": "a",
-            "text": "A minimal profile, a scoped permission set, and a criteria-based sharing rule to a public group (plus deactivating the user at contract end).",
+            "text": "A minimal profile, a scoped permission set, a public group with one Read/Write criteria-based sharing rule on Account and one on Opportunity, and user deactivation at contract end.",
             "correct": true,
-            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte, die Sharing Rule über eine Public Group teilt exakt den Geschäftsbereich, und am Vertragsende sperrt die Deaktivierung den Zugang zuverlässig."
+            "explanation": "Bei privatem OWD geben minimales Profil + Permission Set nur die nötigen Objektrechte. Weil ‚Business Unit‘ auf Account und Opportunity getrennt gilt, lässt die kriterienbasierte Account-Sharing-Rule den Zugriff auf zugehörige Opportunities auf ‚Private‘, und eine zweite Read/Write-Sharing-Rule auf Opportunity gibt passende Opportunities an die Public Group frei. Wer eine Opportunity sieht, erhält durch Parent Implicit Sharing automatisch Read-Only-Zugriff auf ihren Account – laut Vorgabe akzeptabel. Die Deaktivierung beendet den Zugang am Vertragsende ohne Datenverlust."
           },
           {
             "id": "d",
-            "text": "Adding the consultant directly to the CEO's role.",
+            "text": "Assigning the consultant directly to the CEO's role in the role hierarchy so they automatically inherit Read/Write access to all business unit records.",
             "correct": false,
-            "explanation": "Würde über die Role Hierarchy Zugriff auf weit mehr Daten geben als nötig und wäre schwer sauber wieder zu entfernen."
+            "explanation": "Würde über die Role Hierarchy Zugriff auf weit mehr Daten geben als gefordert (nur Datensätze mit Business Unit ‚Team North‘)."
           }
         ],
         "difficulty": "medium",
@@ -166,22 +167,26 @@
       }
     ],
     "signalWordAnalysis": [
-      "'only for one specific business unit' und 'must not be able to see any other data' verlangen eine restriktive, eng begrenzte Lösung.",
-      "'easy to fully remove' spricht für Permission Set statt tief verschachtelter Rollenänderung."
+      "'Account and Opportunity Organization-Wide Defaults are Private' und 'each record's own Business Unit field is Team North' verlangen zwei getrennte kriterienbasierte Read/Write-Sharing-Rules (mit Opportunity-Zugriff in der Account-Regel auf Private).",
+      "'Read-only access to an Opportunity's parent Account is acceptable' deckt den automatischen Read-Only-Zugriff auf den übergeordneten Account durch Parent Implicit Sharing ab.",
+      "'cleanly revocable without deleting records' wird durch die Benutzerdeaktivierung am Vertragsende erfüllt."
     ],
-    "germanExplanation": "Nur bei restriktivem OWD (Private) und ohne weitere Zugriffswege (z. B. höhere Rolle) greift die Trennung exakt: minimales Profil plus Permission Set für Objektrechte, eine kriterienbasierte Sharing Rule über eine Public Group für den Geschäftsbereich und die Deaktivierung des Benutzerkontos am Vertragsende.",
-    "source": "Eigene Formulierung; Salesforce Help: Sharing Rule Types (platform.security_sharing_rule_types.htm)",
+    "germanExplanation": "Eine Account-Sharing-Rule kann grundsätzlich auch Zugriff auf zugehörige Opportunities geben; weil hier ‚Business Unit‘ pro Datensatz zählt, lässt die Account-Regel den Opportunity-Zugriff auf ‚Private‘, und eine eigene Opportunity-Regel gibt passende Opportunities frei. Durch Parent Implicit Sharing erhält man beim Zugriff auf eine Opportunity automatisch Read-Only-Zugriff auf den übergeordneten Account, was laut Fallbeschreibung zulässig ist. Ergänzt durch minimales Profil, Permission Set, Public Group und Benutzerdeaktivierung am Vertragsende erfüllt die Kombination alle Vorgaben.",
+    "source": "Eigene Formulierung; Salesforce Help: Create Criteria-Based Sharing Rules (sf.security_sharing_rules_criteria.htm) & Implicit Sharing (sharing_across_objects.htm)",
     "topicKey": "sharing-and-offboarding",
-    "scenarioDe": "Bei auf ‚Private‘ gesetzten Organization-Wide Defaults für Account und Opportunity (ohne weitere Freigaben über die Role Hierarchy) soll ein externer Berater sechs Wochen lang mitarbeiten. Er darf nur Opportunities und Accounts eines bestimmten Geschäftsbereichs sehen und bearbeiten; zum Vertragsende soll der Zugriff sauber per Benutzer-Deaktivierung enden.",
+    "scenarioDe": "Die Organization-Wide Defaults für Account und Opportunity stehen auf ‚Private‘, ohne Freigaben in der Role Hierarchy. Ein Berater soll für sechs Wochen Lese- und Schreibzugriff nur auf Accounts und Opportunities erhalten, deren eigenes Feld ‚Business Unit‘ auf ‚Team North‘ steht. Ein reiner Lesezugriff auf den übergeordneten Account einer Opportunity ist in Ordnung, auch wenn dieser Account zu einem anderen Bereich gehört. Am Vertragsende muss sich der Zugriff sauber beenden lassen, ohne Datensätze zu löschen.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rule_types.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23",
+      "url": "https://help.salesforce.com/s/articleView?id=sf.security_sharing_rules_criteria.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rule_types.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=xcloud.perm_sets_overview.htm&language=en_US&type=5",
-        "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=platform.how_to_deactivate_users.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sharing_across_objects.htm&language=en_US&type=0"
       ]
-    }
+    },
+    "keyChangedIn": "2026-12-24.1"
   },
   {
     "id": "read-adm-004",
@@ -200,19 +205,19 @@
         "options": [
           {
             "id": "b",
-            "text": "Clone the entire sales profile for the new employees and then manually review and adjust every single permission and setting in the copy.",
+            "text": "Clone the entire sales profile for the new employees and then manually review and adjust every single permission in the copy.",
             "correct": false,
-            "explanation": "Widerspricht 'avoid duplicating the entire profile'."
+            "explanation": "Widerspricht 'avoiding duplicating the entire profile'."
           },
           {
             "id": "c",
-            "text": "Create a new role in the role hierarchy for the new employees and place it above the existing sales role so they receive the extra access.",
+            "text": "Create a new role in the role hierarchy for the new employees and place it above the existing sales role for extra access.",
             "correct": false,
             "explanation": "Rollen steuern Datensatzsichtbarkeit über Hierarchie, nicht objektbezogene CRUD-Unterschiede."
           },
           {
             "id": "d",
-            "text": "Set a new organization-wide default just for the new employees.",
+            "text": "Set a separate organization-wide default object sharing level exclusively for the newly acquired employees.",
             "correct": false,
             "explanation": "OWD gilt organisationsweit pro Objekt, nicht personenbezogen."
           },
@@ -228,8 +233,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'most of the underlying object and field access should stay identical' schließt eine komplette Profilduplizierung aus.",
-      "'avoid duplicating' ist das zentrale Einschränkungssignal."
+      "'keeping all baseline permissions identical' schließt eine komplette Profilduplizierung aus.",
+      "'avoiding duplicating the entire profile' ist das zentrale Einschränkungssignal."
     ],
     "germanExplanation": "Ein Permission Set kann bestehende Profilrechte ausschließlich erweitern (niemals einschränken). Wenn alle Basisrechte gleich bleiben und nur zusätzliche Rechte nötig sind, ergänzt du das bestehende Profil schlank um ein Permission Set.",
     "source": "Eigene Formulierung; Salesforce Help: Permission Sets (platform.perm_sets_overview.htm)",
@@ -237,8 +242,8 @@
     "scenarioDe": "Universal Containers hat ein kleineres Unternehmen übernommen und muss den neuen Mitarbeitern zusätzlich zum bestehenden Vertriebsprofil einige weitere Objekt- und Feldberechtigungen gewähren, während die Basisrechte identisch bleiben und das gesamte Profil nicht geklont werden soll.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_overview.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, Database.com",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Contact Manager, Professional, Group, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -287,7 +292,7 @@
     ],
     "signalWordAnalysis": [
       "'cannot exist without it' ist das Signal für erzwungene Abhängigkeit (Master-Detail).",
-      "'update automatically ... whenever a claim is added or changed' verweist auf ein Roll-Up Summary Field, das nur bei Master-Detail funktioniert."
+      "'total value of open claims per equipment record to update automatically via a filtered roll-up summary field' verweist auf ein Roll-Up Summary Field, das eine Master-Detail-Beziehung voraussetzt."
     ],
     "germanExplanation": "Auf einem geeigneten Master-Objekt (z. B. einem benutzerdefinierten Objekt wie Covered Equipment) ermöglicht eine Master-Detail-Beziehung die verpflichtende Elternbindung und gefilterte Roll-Up-Summary-Felder für die Summe offener Ansprüche.",
     "source": "Eigene Formulierung; Salesforce Help: Roll-Up Summary Field (platform.fields_about_roll_up_summary_fields.htm)",
@@ -295,8 +300,8 @@
     "scenarioDe": "Universal Containers erfasst Garantieansprüche (Warranty Claims) zu einem Custom Object ‚Covered Equipment‘. Jeder Garantieanspruch muss immer genau zu einem Covered-Equipment-Datensatz gehören, kann ohne ihn nicht existieren, und der Gesamtwert offener Ansprüche soll sich automatisch über ein gefiltertes Roll-Up-Summary-Feld auf dem Gerät aktualisieren.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, Database.com",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -353,8 +358,8 @@
     "scenarioDe": "Universal Containers verkauft sowohl physische Produkte als auch Abonnementdienste über dasselbe Opportunity-Objekt. Verkaufsphasen, Pflichtfelder und Page Layout sollen sich je nach Deal-Typ unterscheiden, doch beide Typen müssen weiterhin in denselben Opportunity-Berichten und Pipeline-Dashboards erscheinen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_recordtype.htm&language=en_US&type=5",
-      "edition": "Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -376,7 +381,7 @@
             "id": "b",
             "text": "Import Wizard, since it supports every object type and creates a backup automatically before each load.",
             "correct": false,
-            "explanation": "Import Wizard unterstützt nur eine begrenzte Anzahl an Standardobjekten und ist für so große Mengen nicht die empfohlene Wahl."
+            "explanation": "Der Import Wizard verarbeitet höchstens 50.000 Datensätze auf einmal und unterstützt nur bestimmte Objekte. Für so große Mengen ist er nicht die empfohlene Wahl."
           },
           {
             "id": "c",
@@ -402,8 +407,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'200,000 historical invoice records' und 'several different custom objects' signalisieren Data Loader statt Import Wizard.",
-      "'reliable way to roll back' verweist auf die Export-/Backup-Funktion."
+      "'200,000 historical invoice records' und 'across several custom objects' signalisieren Data Loader statt Import Wizard.",
+      "'so changes can be undone' verweist auf den vorherigen Export sowie das Sichern von IDs und Objektreihenfolge."
     ],
     "germanExplanation": "Data Loader verarbeitet große Mengen auf beliebigen Custom Objects. Ein reiner Export garantiert für sich genommen noch keinen automatischen Rollback – du musst zusätzlich alte Werte, die neu erzeugten IDs aus den Erfolgsprotokollen sowie die korrekte Abhängigkeitsreihenfolge sichern.",
     "source": "Eigene Formulierung; Salesforce Data Loader Guide: Export Data from Salesforce (exporting-data.html)",
@@ -411,8 +416,8 @@
     "scenarioDe": "Das Finanzteam bei Universal Containers muss am Wochenende 200.000 historische Rechnungsdatensätze über mehrere Custom Objects nach Salesforce migrieren. Vor dem Laden müssen vorhandene Werte exportiert sowie beim Laden die neuen IDs und die Wiederherstellungsreihenfolge gesichert werden, damit Änderungen bei Bedarf rückgängig gemacht werden können.",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/exporting-data.html",
-      "edition": "Salesforce Platform (Data Loader)",
-      "checkedAt": "2026-12-23",
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://developer.salesforce.com/docs/platform/data-loader-impl/guide/inserting-updating-or-deleting-data.html"
       ]
@@ -471,8 +476,8 @@
     "scenarioDe": "Eine regionale Vertriebsleitung erstellt einen Joined Report mit dem Berichtstyp Opportunities und möchte daneben einen Cases-Block hinzufügen, sodass beide Blöcke gemeinsam nach Account Name gruppiert werden können.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -520,7 +525,7 @@
       }
     ],
     "signalWordAnalysis": [
-      "'standard Campaigns with Influenced Opportunities report' + 'influenced by that campaign' fragt nach den Konfigurationswegen für Campaign Influence im Standardbericht."
+      "'Campaigns with Influenced Opportunities' und 'influenced by that campaign' verweisen auf die Konfigurationswege für Campaign Influence im Standardbericht."
     ],
     "germanExplanation": "Voraussetzung für den Standardbericht 'Campaigns with Influenced Opportunities' ist aktiviertes Campaign Influence. Laut Salesforce Help (000382825) werden Kampagnen dort erfasst, wenn ein Contact auf einer Contact Role einer offenen Opportunity als Campaign Member verknüpft ist, oder separat, wenn eine Kampagne im Feld Primary Campaign Source auf der Opportunity gespeichert wurde (auch nach späterem Entfernen/Ersetzen).",
     "source": "Eigene Formulierung; Salesforce Help: Overview of the 'Campaigns with Influenced Opportunities' Report (000382825)",
@@ -528,8 +533,8 @@
     "scenarioDe": "Universal Containers führt eine monatliche Webinar-Kampagne durch, deren Leads später in Opportunities konvertiert werden. Das Marketingteam möchte im Standardbericht ‚Campaigns with Influenced Opportunities‘ sehen, welche Opportunities durch diese Kampagne beeinflusst wurden.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000382825&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic, Agentforce Sales (formerly Sales Cloud) / Campaign Influence",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "keyChangedIn": "2026-12-23.1"
   },
@@ -541,52 +546,55 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers handles two very different kinds of support requests: simple product questions that should follow a short two-step resolution process, and complex technical issues that require a longer, multi-stage process with additional status values. Both request types are still logged as the same object.",
+    "scenario": "Universal Containers handles two very different kinds of support requests: simple product questions that only need basic Status values, and complex technical issues that require additional specialized Status values such as Defect Logged and Defect Fixed. Both request types are still logged on the Case object.",
     "questions": [
       {
         "id": "read-adm-010-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure so each request type follows its own status process on the same object?",
+        "text": "What should the administrator configure so each request type displays only its relevant Status values on the same object?",
         "options": [
           {
             "id": "b",
-            "text": "Two separate case assignment rules.",
+            "text": "Two separate case assignment rules routing each request type.",
             "correct": false,
-            "explanation": "Assignment Rules regeln die Zuweisung, nicht die Statusabfolge."
+            "explanation": "Assignment Rules regeln die Zuweisung, nicht die verfügbaren Statuswerte."
           },
           {
             "id": "a",
             "text": "Two support processes, each linked to a different case record type.",
             "correct": true,
-            "explanation": "Support Processes definieren je Record Type eine eigene Abfolge von Status-Werten für Cases."
+            "explanation": "Support Processes definieren je Record Type die verfügbaren Statuswerte für Cases."
           },
           {
             "id": "c",
-            "text": "A single validation rule requiring the status field to be filled in.",
+            "text": "A single validation rule requiring the status field on save.",
             "correct": false,
-            "explanation": "Erzwingt keine unterschiedlichen Prozessschritte, nur ein ausgefülltes Feld."
+            "explanation": "Erzwingt nur ein ausgefülltes Feld, steuert aber keine unterschiedlichen Statuslisten."
           },
           {
             "id": "d",
-            "text": "A single auto-response rule.",
+            "text": "A single auto-response rule with two different email templates.",
             "correct": false,
-            "explanation": "Betrifft automatische Bestätigungs-E-Mails, nicht die Statusabfolge eines Cases."
+            "explanation": "Betrifft automatische Bestätigungs-E-Mails, nicht die Statuswerte eines Cases."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, damit jede Anfrageart ihren eigenen Statusprozess auf demselben Objekt durchläuft?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, damit jede Anfrageart auf demselben Objekt nur ihre passenden Statuswerte anzeigt?"
       }
     ],
     "signalWordAnalysis": [
-      "'short two-step' vs. 'longer, multi-stage process' auf demselben Objekt verweist auf unterschiedliche Support Processes je Record Type."
+      "'only need basic Status values' und 'additional specialized Status values' auf demselben Objekt verweisen auf unterschiedliche Support Processes je Record Type."
     ],
-    "germanExplanation": "Support Processes sind Salesforces Werkzeug, um je Case-Record-Type eine eigene Statusabfolge zu definieren.",
+    "germanExplanation": "Support Processes bestimmen, welche Case-Statuswerte je Case Record Type verfügbar sind (für eine erzwungene Reihenfolge wären zusätzliche Regeln oder ein Flow nötig).",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "scenarioDe": "Universal Containers bearbeitet zwei sehr unterschiedliche Arten von Support-Anfragen: einfache Produktfragen, die einem kurzen zweistufigen Lösungsprozess folgen sollen, und komplexe technische Probleme, die einen längeren, mehrstufigen Prozess mit zusätzlichen Statuswerten erfordern. Beide Anfragearten werden weiterhin als dasselbe Objekt erfasst.",
+    "scenarioDe": "Universal Containers bearbeitet zwei sehr unterschiedliche Arten von Support-Anfragen: einfache Produktfragen, die nur grundlegende Statuswerte benötigen, und komplexe technische Probleme, die zusätzliche spezielle Statuswerte wie ‚Defect Logged‘ und ‚Defect Fixed‘ erfordern. Beide Anfragearten werden weiterhin auf dem Case-Objekt erfasst.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
-      "checkedAt": "2026-12-23"
+      "url": "https://trailhead.salesforce.com/content/learn/projects/set-up-case-escalation-entitlements/create-support-processes-cases",
+      "furtherUrls": [
+        "https://trailhead.salesforce.com/content/learn/projects/create-a-process-for-managing-support-cases/support-cases-record-types"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "support-process"
   },
@@ -607,36 +615,37 @@
         "options": [
           {
             "id": "b",
-            "text": "Skip testing altogether and activate the agent right away, since Agentforce agents are pre-validated by Salesforce for every possible use case.",
+            "text": "Skip pre-launch testing and activate the agent immediately because standard templates are pre-validated.",
             "correct": false,
             "explanation": "Widerspricht der Anforderung, vor dem Go-Live selbst zu prüfen, ob der Agent korrekt funktioniert."
           },
           {
             "id": "c",
-            "text": "Only check the agent's response time.",
+            "text": "Check only the average response latency of the underlying language model without checking actions.",
             "correct": false,
             "explanation": "Reagiert nicht auf die Anforderung, korrektes Verhalten und Berechtigungen zu prüfen."
           },
           {
             "id": "a",
-            "text": "Use the preview in Agentforce Builder (formerly Agent Builder) to test responses, and review the agent's permissions.",
+            "text": "Test responses in the Agentforce Builder (formerly Agent Builder) Preview and review permissions.",
             "correct": true,
-            "explanation": "Die Preview testet Antworten vor dem Go-Live; die Berechtigungen des Agent-Users bestimmen, welche Daten der Agent lesen oder ändern kann."
+            "explanation": "Die Preview testet Antworten vor dem Go-Live; die Berechtigungen bestimmen, welche Daten der Agent lesen oder ändern kann."
           },
           {
             "id": "d",
-            "text": "Grant the agent full administrator permissions in the production org and check after one week whether any access errors have been reported by users.",
+            "text": "Assign full system administrator permissions in production and review error logs one week after launch.",
             "correct": false,
             "explanation": "Widerspricht dem Sicherheitsprinzip minimaler Berechtigungen und 'cannot take unintended actions'."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Was sollte der Administrator tun, bevor er den Agenten in die Produktion übernimmt?"
       }
     ],
     "signalWordAnalysis": [
-      "'must confirm the agent behaves correctly and cannot take unintended actions' verweist auf Testing (Conversation Preview) und Berechtigungsprüfung."
+      "'must confirm the agent behaves correctly and cannot take unintended actions' verweist auf Tests in der Preview und eine Prüfung der Berechtigungen."
     ],
-    "germanExplanation": "Vor dem produktiven Einsatz eines Agentforce-Agenten gehören Testen über die Conversation Preview und die Prüfung der Agent-Berechtigungen zu den Pflichtaufgaben des Administrators.",
+    "germanExplanation": "Vor dem produktiven Einsatz eines Agentforce-Agenten gehören Tests über die Preview im Agentforce Builder (früher Agent Builder) sowie die Überprüfung der Agent-Berechtigungen zu den Pflichtaufgaben des Administrators.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_builder_tour.htm&language=en_US&type=5",
@@ -644,9 +653,10 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-routing-boundaries-and-testing",
+    "scenarioDe": "Universal Containers möchte, dass ein Agentforce-Agent einfache Kundenfragen zum Bestellstatus direkt auf der Website beantwortet und nur bei zu komplexen Anfragen an einen menschlichen Mitarbeiter eskaliert. Vor dem Produktivgang muss der Administrator sicherstellen, dass sich der Agent korrekt verhält und keine unbeabsichtigten Aktionen ausführen kann."
   },
   {
     "id": "read-fnd-001",
@@ -931,7 +941,7 @@
     ],
     "germanExplanation": "Administratoren konfigurieren Salesforce deklarativ ('clicks not code'), Developer erweitern die Plattform zusätzlich mit Code wie Apex.",
     "source": "Eigene Formulierung nach Muster offizieller Trailhead-Konzepte (trailhead.salesforce.com, Modul 'Salesforce Platform Basics')",
-    "topicKey": "salesforce-roles",
+    "topicKey": "salesforce-admin-role",
     "evidence": {
       "url": "https://trailhead.salesforce.com/career-path",
       "furtherUrls": [
@@ -1007,54 +1017,56 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants support cases from VIP accounts to automatically go to a dedicated senior support queue, while all other cases continue to follow the existing distribution entries configured inside the active Case Assignment Rule. The solution must not require any code.",
+    "scenario": "Universal Containers wants support cases from VIP accounts to automatically go to a dedicated senior support queue. Existing entries in the active Case Assignment Rule evaluate broad criteria such as product or region and therefore also match VIP cases, while all non-VIP cases must continue to follow those existing distribution entries. The solution must not require any code.",
     "questions": [
       {
         "id": "read-adm-012-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure?",
+        "text": "How should the administrator order the VIP entry inside the active Case Assignment Rule?",
         "options": [
           {
             "id": "b",
-            "text": "An Apex trigger written by a developer that checks the account type on every case creation and then changes the case owner in code.",
+            "text": "Place the VIP entry last in order, behind all existing distribution entries.",
             "correct": false,
-            "explanation": "Verstößt gegen 'must not require any code'."
+            "explanation": "Falsch, weil der erste Treffer gewinnt: Steht der VIP-Eintrag hinter den bestehenden Einträgen, die ebenfalls auf VIP-Cases zutreffen, werden VIP-Cases schon vorher abgefangen und falsch zugewiesen."
           },
           {
             "id": "c",
-            "text": "A single validation rule on the Case object that restricts which users are allowed to create new cases for accounts marked as VIP.",
+            "text": "Create a second active Case Assignment Rule with only the VIP entry first.",
             "correct": false,
-            "explanation": "Validation Rules verhindern fehlerhafte Eingaben, weisen aber keine Datensätze zu."
+            "explanation": "Pro Objekt kann immer nur eine einzige Case Assignment Rule gleichzeitig aktiv sein; eine zweite Regel lässt sich nicht parallel aktivieren."
           },
           {
             "id": "d",
-            "text": "A Public Group containing all VIP customers.",
+            "text": "Add the VIP criteria only inside the final catch-all entry at the end of the entry list.",
             "correct": false,
-            "explanation": "Public Groups bündeln Nutzer für Sharing, lösen aber keine Case-Zuweisung nach Kriterien aus."
+            "explanation": "Steht das VIP-Kriterium erst im letzten Eintrag am Ende der Eintragsliste, greifen die darüberliegenden überlappenden Einträge zuerst und übergehen die VIP-Zuordnung."
           },
           {
             "id": "a",
-            "text": "A case assignment rule with a rule entry that matches VIP account criteria before the default entries.",
+            "text": "Place the VIP entry first in order, ahead of the existing distribution entries.",
             "correct": true,
-            "explanation": "Assignment Rules werden der Reihe nach von oben nach unten geprüft; eine VIP-Regel vor den bestehenden Standardregeln fängt VIP-Fälle gezielt ab, ohne die restliche Logik zu verändern."
+            "explanation": "Assignment Rules prüfen alle Einträge von oben nach unten und stoppen beim ersten Treffer; ein VIP-Eintrag an erster Stelle fängt VIP-Cases ab, bevor die überlappenden bestehenden Einträge greifen."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren?"
+        "questionTextDe": "Wie sollte der Administrator den VIP-Eintrag in der Reihenfolge innerhalb der aktiven Case Assignment Rule anordnen?",
+        "signalWordAnalysis": [
+          "'order' und 'active Case Assignment Rule' weisen auf die Auswertungsreihenfolge der Einträge innerhalb der einen aktiven Regel von oben nach unten hin."
+        ]
       }
     ],
     "signalWordAnalysis": [
-      "'must not require any code' schließt die Apex-Option aus.",
-      "'while all other cases continue... existing logic' verlangt, die Reihenfolge/Priorität der Regeln zu beachten."
+      "'dedicated senior support queue', 'also match VIP cases' und 'continue to follow those existing distribution entries' verlangen, VIP-Cases gezielt vor den überlappenden bestehenden Einträgen abzufangen."
     ],
-    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Der VIP-Eintrag steht vor den nachgelagerten Einträgen (die eigentliche Round-Robin-Verteilung muss separat über Kriterien/Nummerierung oder einen Flow abgebildet sein).",
+    "germanExplanation": "Da pro Objekt nur eine Case Assignment Rule aktiv sein kann, werden alle Regeleinträge innerhalb dieser einen Regel von oben nach unten ausgewertet: Weil die bestehenden Einträge durch allgemeine Kriterien auch VIP-Cases treffen (sich also überschneiden), muss der VIP-Eintrag in der Reihenfolge vor den bestehenden Einträgen stehen, damit VIP-Fälle zuerst abgefangen werden und Nicht-VIP-Fälle den nachgelagerten Einträgen folgen.",
     "source": "Eigene Formulierung; Salesforce Help: Set Up Assignment Rules (service.creating_assignment_rules.htm)",
     "topicKey": "case-assignment-rule-order",
-    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen, während alle übrigen Fälle weiterhin den bestehenden Verteilungsregeln innerhalb der aktiven Case Assignment Rule folgen (eine separat eingerichtete Round-Robin-Verteilung greift für den Rest). Die Lösung muss ohne Code auskommen.",
+    "scenarioDe": "Universal Containers möchte, dass Support-Fälle von VIP-Accounts automatisch an eine eigene Senior-Support-Queue gehen. Bestehende Einträge in der aktiven Case Assignment Rule prüfen allgemeine Kriterien wie Produkt oder Region und treffen daher auch auf VIP-Fälle zu, während alle Nicht-VIP-Fälle weiterhin diesen bestehenden Verteilungs-Einträgen folgen müssen. Die Lösung muss ohne Code auskommen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
-      "edition": "Lightning Experience & Salesforce Classic; Service Cloud (Agentforce Service)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1065,55 +1077,57 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Sales reps at Universal Containers spend a lot of time switching between their email inbox and Salesforce to log calls and emails on the correct Opportunity. Management wants reps to log this activity with less manual copy-pasting.",
+    "scenario": "Sales reps at Universal Containers spend a lot of time switching between Microsoft Outlook and Salesforce to log emails and calendar events on the right Opportunity. Management wants reps to relate these emails and events to matching records directly from their inbox with less manual work.",
     "questions": [
       {
         "id": "read-adm-013-q1",
         "type": "single-choice",
-        "text": "Which tool would best address this need?",
+        "text": "Which tool best addresses this requirement?",
         "options": [
           {
             "id": "a",
-            "text": "Outlook Integration (or Gmail Integration), so reps can see and log Salesforce records directly from their inbox.",
+            "text": "Salesforce Outlook Integration to view records and log activity",
             "correct": true,
-            "explanation": "Integriert Salesforce-Datensätze direkt ins E-Mail-Programm und reduziert den Wechsel zwischen den Systemen sowie manuelles Kopieren."
+            "explanation": "Die Salesforce Outlook Integration zeigt passende Datensätze direkt im Seitenpanel in Outlook an und lässt E-Mails sowie Termine direkt dort an Datensätzen protokollieren."
           },
           {
             "id": "b",
-            "text": "A new Chatter Group for the sales team, where reps post a short summary of every important email they receive.",
+            "text": "A sales Chatter group where reps paste summaries of customer emails",
             "correct": false,
-            "explanation": "Chatter Groups dienen der internen Zusammenarbeit, nicht der E-Mail-Integration."
+            "explanation": "Chatter Groups dienen der internen Teamkommunikation, protokollieren aber keine E-Mails oder Kalendertermine aus Outlook."
           },
           {
             "id": "c",
-            "text": "A Managed Package that changes the Opportunity page layout and adds a long text field for pasting email content by hand.",
+            "text": "Email to Salesforce using a BCC address on outgoing Outlook emails",
             "correct": false,
-            "explanation": "Betrifft die Darstellung in Salesforce, nicht das Problem des Wechsels zwischen E-Mail und Salesforce."
+            "explanation": "Email to Salesforce erfasst über die persönliche BCC-Adresse nur E-Mails aus externen E-Mail-Programmen wie Outlook, aber keine Kalendertermine und bietet kein Seitenpanel zur Datensatzansicht im Postfach."
           },
           {
             "id": "d",
-            "text": "Additional Permission Sets for the sales team.",
+            "text": "Email Relay routing Salesforce emails through a company SMTP server",
             "correct": false,
-            "explanation": "Permission Sets steuern Zugriffsrechte, lösen aber kein Effizienzproblem beim E-Mail-Logging."
+            "explanation": "Email Relay leitet von Salesforce erzeugte E-Mails über den SMTP-Server des Unternehmens weiter, bietet aber weder ein Seitenpanel im Postfach noch das Protokollieren von E-Mails oder Terminen an Opportunities."
           }
         ],
         "difficulty": "easy",
-        "questionTextDe": "Welches Werkzeug deckt diesen Bedarf am besten ab?"
+        "questionTextDe": "Welches Werkzeug erfüllt diese Anforderung am besten?"
       }
     ],
     "signalWordAnalysis": [
-      "'switching between their email inbox and Salesforce' und 'less manual copy-pasting' zeigen direkt auf eine E-Mail-Integrationslösung."
+      "'switching between Microsoft Outlook and Salesforce' sowie 'log emails and calendar events' und 'directly from their inbox' verweisen auf die Salesforce Outlook Integration."
     ],
-    "germanExplanation": "Outlook/Gmail Integration verbindet E-Mail-Programm und Salesforce, sodass Aktivitäten ohne Systemwechsel geloggt werden können.",
-    "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4/8",
-    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers verbringen viel Zeit damit, zwischen ihrem E-Mail-Postfach und Salesforce zu wechseln, um Anrufe und E-Mails am richtigen Opportunity zu protokollieren. Das Management möchte, dass sie diese Aktivitäten mit weniger manuellem Kopieren und Einfügen erfassen.",
+    "germanExplanation": "Die Salesforce Outlook Integration verbindet Microsoft Outlook direkt mit Salesforce, sodass Vertriebsmitarbeiter E-Mails und Termine ohne Systemwechsel aus dem Seitenpanel an passenden Datensätzen protokollieren können. Email to Salesforce erfasst per BCC-Adresse nur E-Mails ohne Seitenpanel und Termine, während Email Relay lediglich von Salesforce versendete E-Mails über den Unternehmens-SMTP-Server leitet.",
+    "source": "Salesforce Help: Outlook and Gmail Integration Tour (sales.email_int_user_overview.htm), Email to Salesforce (sales.email_my_email_2_sfdc_using.htm), Set Up Email Relay (sf.email_relay.htm)",
+    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers verbringen viel Zeit damit, zwischen Microsoft Outlook und Salesforce zu wechseln, um E-Mails und Kalendertermine an der richtigen Opportunity zu protokollieren. Das Management möchte, dass sie diese E-Mails und Termine direkt aus ihrem Postfach mit weniger manuellem Aufwand den passenden Datensätzen zuordnen.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.app_for_outlook_setup_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=sales.email_int_user_overview.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=sales.einstein_sales_aac.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=sales.email_my_email_2_sfdc_using.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sales.email_my_email_2_sfdc_considerations.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=sf.email_relay.htm&language=en_US&type=5"
       ],
       "edition": "Salesforce Classic and Lightning Experience; Agentforce Sales (formerly Sales Cloud), Agentforce Service (formerly Service Cloud), and Lightning Platform in Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "outlook-integration"
   },
@@ -1125,56 +1139,55 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers runs both an email newsletter campaign and a trade show campaign in the same quarter. The VP of Marketing wants to know which of these two campaigns actually contributed the most to a specific $50,000 opportunity that involved contacts from both campaigns, without guessing based on gut feeling.",
+    "scenario": "Universal Containers runs a spring product launch event and a partner referral campaign in the same quarter. The VP of Marketing wants to analyze how much revenue share each of those two campaigns contributed to a $50,000 opportunity involving contacts from both campaigns, assuming an active, populated attribution model that distributes credit across multiple campaigns rather than assigning everything to one source.",
     "questions": [
       {
         "id": "read-adm-014-q1",
         "type": "single-choice",
-        "text": "What should the administrator enable to answer this question with data?",
+        "text": "Which feature should the administrator use to display each campaign's attributed share on the opportunity?",
         "options": [
           {
             "id": "b",
-            "text": "A new report type joining Leads and Cases, grouped by the month each record was created.",
+            "text": "A custom report type joining Leads and Cases as an attribution model.",
             "correct": false,
-            "explanation": "Verbindet die falschen Objekte für diese Fragestellung."
+            "explanation": "Verbindet die falschen Objekte für diese Fragestellung und bildet kein Campaign-Influence-Attributionsmodell ab."
           },
           {
             "id": "a",
-            "text": "Campaign Influence, to see each campaign's contribution to the opportunity.",
+            "text": "Customizable Campaign Influence using a multi-touch attribution model.",
             "correct": true,
-            "explanation": "Campaign Influence weist genau nach, wie viel Anteil einzelne Kampagnen an einer Opportunity haben, auch bei mehreren beteiligten Kampagnen."
+            "explanation": "Customizable Campaign Influence zeigt mit einem befüllten Attributionsmodell (Standardmodell per Auto-Association oder benutzerdefiniertes Modell, manuell bzw. per API gepflegt) die jeweiligen im Modell hinterlegten Anteile an einer Opportunity an."
           },
           {
             "id": "c",
-            "text": "Lead Scoring on both campaigns.",
+            "text": "Einstein Lead Scoring configured as a custom attribution model on Campaigns.",
             "correct": false,
-            "explanation": "Bewertet Leads, misst aber keinen Kampagnenbeitrag zu einer bestehenden Opportunity."
+            "explanation": "Bewertet Leads, stellt aber kein Kampagnen-Attributionsmodell für Umsatzanteile an einer bestehenden Opportunity dar."
           },
           {
             "id": "d",
-            "text": "A dashboard filtered by campaign name that shows the number of leads each campaign generated.",
+            "text": "A standard Leads dashboard showing lead counts as an attribution model.",
             "correct": false,
-            "explanation": "Zeigt Kampagnendaten an, berechnet aber keinen Attributions-Anteil zur Opportunity."
+            "explanation": "Zeigt Kampagnendaten und Lead-Anzahlen an, stellt aber keine im Attributionsmodell hinterlegten Anteile an der Opportunity dar."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator aktivieren, um diese Frage mit Daten zu beantworten?"
+        "questionTextDe": "Welche Funktion sollte der Administrator nutzen, um den jeweils zugewiesenen Anteil jeder Kampagne an der Opportunity anzuzeigen?"
       }
     ],
     "signalWordAnalysis": [
-      "'actually contributed the most' und 'without guessing' verweisen auf ein Attributionsfeature, also Campaign Influence.",
-      "'both campaigns' signalisiert Multi-Campaign-Zuordnung."
+      "'revenue share' und 'distributes credit across multiple campaigns' verweisen auf Customizable Campaign Influence."
     ],
-    "germanExplanation": "Campaign Influence macht sichtbar, wie mehrere Kampagnen gemeinsam zu einer Opportunity beigetragen haben, statt nur eine einzelne Quelle zu erfassen.",
+    "germanExplanation": "Customizable Campaign Influence zeigt die im jeweiligen Attributionsmodell hinterlegten Anteile mehrerer Kampagnen an einer Opportunity in Berichten und Related Lists an. Das Standardmodell (Primary Campaign Source Model) ordnet der Primary Campaign Source 100 % zu; für eine Aufteilung auf mehrere Kampagnen ist daher ein geeignetes, befülltes Attributionsmodell erforderlich (bei benutzerdefinierten Modellen werden die Prozentwerte manuell oder per API/Automatisierung gepflegt).",
     "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
-    "scenarioDe": "Universal Containers führt im selben Quartal sowohl eine E-Mail-Newsletter-Kampagne als auch eine Messe-Kampagne durch. Der VP of Marketing möchte wissen, welche dieser beiden Kampagnen tatsächlich am meisten zu einer bestimmten Opportunity über 50.000 $ beigetragen hat, an der Kontakte aus beiden Kampagnen beteiligt waren – ohne auf Bauchgefühl zu raten.",
+    "scenarioDe": "Universal Containers führt im selben Quartal ein Produktlaunch-Event im Frühjahr und eine Partner-Empfehlungskampagne durch. Der VP of Marketing möchte auswerten, wie viel Umsatzanteil jede dieser beiden Kampagnen zu einer Opportunity über 50.000 $ beigetragen hat, an der Kontakte aus beiden Kampagnen beteiligt waren – unter der Voraussetzung eines aktiven, befüllten Attributionsmodells, das Anteile auf mehrere Kampagnen verteilt, statt alles einer einzigen Quelle zuzuschreiben.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=sales.campaign_influence_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable_understanding.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=sales.campaigns_influence_customizable.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=sales.campaign_influence_parent.htm&language=en_US&type=5"
       ],
-      "edition": "Campaign Influence 1.0: Salesforce Classic; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions. Customizable Campaign Influence (v2): Lightning Experience; Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience, Salesforce Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "campaign-influence"
   },
@@ -1264,15 +1277,15 @@
           },
           {
             "id": "d",
-            "text": "Global Action",
+            "text": "A Global Action configured on the home page to create case records",
             "correct": false,
-            "explanation": "Ermöglicht schnelles Anlegen von Datensätzen, löst aber nicht die E-Mail-Integration."
+            "explanation": "Ermöglicht schnelles Anlegen von Datensätzen in Salesforce, löst aber nicht die E-Mail-Integration in Outlook."
           },
           {
             "id": "a",
             "text": "Salesforce Outlook Integration connected to the user's org session.",
             "correct": true,
-            "explanation": "Die Outlook Integration blendet Salesforce-Daten direkt im Postfach ein; ein erneutes manuelles Einloggen entfällt allerdings nur bei bestehender Salesforce-Sitzung bzw. passender Authentifizierung (SSO/OAuth)."
+            "explanation": "Die Outlook Integration blendet Salesforce-Daten direkt im Postfach ein, ohne dass eine separate Browser-Sitzung geöffnet werden muss (sofern SSO oder eine aktive Verbindungssitzung besteht)."
           }
         ],
         "difficulty": "medium",
@@ -1280,16 +1293,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'see relevant Salesforce records ... directly inside their email client' ist das Signal für die E-Mail-Integration."
+      "'see relevant Contacts and Cases directly inside Outlook' und 'without launching a separate browser session' zeigen auf die Salesforce Outlook Integration."
     ],
-    "germanExplanation": "Die Salesforce Outlook Integration bringt Contacts, Cases und weitere CRM-Daten direkt ins E-Mail-Postfach. Ein separater Login entfällt dabei nur, wenn eine passende Authentifizierung (z. B. SSO) oder eine aktive Verbindungssitzung hinterlegt ist.",
+    "germanExplanation": "Die Salesforce Outlook Integration bringt Contacts, Cases und weitere CRM-Daten direkt ins E-Mail-Postfach, ohne eine separate Browser-Sitzung zu starten – vorausgesetzt, eine passende Authentifizierung (z. B. SSO) oder aktive Verbindungssitzung besteht.",
     "source": "Eigene Formulierung; Salesforce Help: Outlook Integration and Outlook Integration with Inbox (000388711)",
     "topicKey": "outlook-integration",
-    "scenarioDe": "Support-Mitarbeiter bei Universal Containers wechseln ständig zwischen Outlook und Salesforce, um vor Antworten den Fallverlauf zu prüfen. Die Leitung möchte, dass Agenten relevante Contacts und Cases direkt in Outlook sehen – ohne separaten Browser-Login, sobald eine Anmeldung per SSO oder aktiver Sitzung besteht.",
+    "scenarioDe": "Support-Mitarbeiter bei Universal Containers wechseln ständig zwischen Outlook und Salesforce, um vor Antworten den Fallverlauf zu prüfen. Die Leitung möchte, dass Agenten relevante Contacts und Cases direkt in Outlook sehen – ohne eine eigene Browser-Sitzung öffnen zu müssen, sobald sie per SSO oder aktiver Verbindung authentifiziert sind.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000388711&language=en_US&type=1",
       "edition": "Lightning Experience; Enterprise, Performance, and Unlimited Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1300,7 +1313,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A cross-functional project team at Universal Containers wants a dedicated space to post updates, share files, and ask each other questions about a product launch, visible only to the eight team members involved.",
+    "scenario": "A regional sales-enablement team of six specialists at Universal Containers needs a dedicated collaboration space to share slide decks and coordinate launch feedback. Other employees may find the workspace by name and request membership, but regular nonmembers must not see its posts and files.",
     "questions": [
       {
         "id": "read-adm-017-q1",
@@ -1309,27 +1322,27 @@
         "options": [
           {
             "id": "a",
-            "text": "A private Chatter Group with only those eight members added.",
+            "text": "A Private Chatter Group restricted to the project team",
             "correct": true,
-            "explanation": "Chatter Groups können privat sein und bieten genau diesen abgegrenzten Kollaborationsraum."
+            "explanation": "Eine Private Chatter Group lässt andere den Gruppennamen finden und eine Aufnahme anfragen, während reguläre Nichtmitglieder weder Beiträge noch Dateien sehen (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
           },
           {
             "id": "b",
-            "text": "A public dashboard shared company-wide with a text component for project notes.",
+            "text": "A Public dashboard shared across the whole organization",
             "correct": false,
-            "explanation": "Wäre für alle sichtbar, widerspricht der Vertraulichkeitsanforderung."
+            "explanation": "Ein öffentliches Dashboard zeigt Berichtsdaten für alle an und bietet keinen abgegrenzten Raum für Beiträge und Dateien."
           },
           {
             "id": "c",
-            "text": "A new role in the role hierarchy.",
+            "text": "An Unlisted Chatter Group hidden from all search results",
             "correct": false,
-            "explanation": "Steuert Datensicht, keine Diskussion oder Dateiaustausch."
+            "explanation": "Eine Unlisted Chatter Group ist in der Suche nicht auffindbar und erlaubt keine Beitrittsanfragen durch Nichtmitglieder."
           },
           {
             "id": "d",
-            "text": "A validation rule on a custom object that only lets those eight members save notes.",
+            "text": "A new custom role placed above the team in the hierarchy",
             "correct": false,
-            "explanation": "Betrifft Dateneingabe, keinen Kollaborationsraum."
+            "explanation": "Eine Rolle in der Role Hierarchy regelt Datensatz-Zugriffsrechte, schafft aber keinen gemeinsamen Bereich für Beiträge und Dateien."
           }
         ],
         "difficulty": "easy",
@@ -1337,20 +1350,20 @@
       }
     ],
     "signalWordAnalysis": [
-      "'visible only to the eight team members' schließt öffentliche Optionen aus."
+      "'find the workspace by name and request membership' und 'regular nonmembers must not see its posts and files' verweisen zusammen auf eine Private Chatter Group."
     ],
-    "germanExplanation": "Eine private Chatter Group grenzt Sichtbarkeit klar auf die gewünschten Mitglieder ein.",
-    "source": "Eigene Formulierung nach Muster des offiziellen Practice Tests (developer.salesforce.com, THI-000393)",
-    "scenarioDe": "Ein funktionsübergreifendes Projektteam bei Universal Containers möchte einen eigenen Raum, um Updates zu posten, Dateien zu teilen und sich gegenseitig Fragen zum Produktlaunch zu stellen – sichtbar nur für die acht beteiligten Teammitglieder.",
+    "germanExplanation": "Bei einer Private Chatter Group bleibt der Gruppenname auffindbar und Nichtmitglieder können um Beitritt bitten, während reguläre Nichtmitglieder weder Beiträge noch Dateien sehen (Ausnahmen: „View All Data“ und „Modify All Data“). Voraussetzung ist ein aktiviertes Chatter – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help: Chatter Groups (experience.collab_group_about.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
+    "scenarioDe": "Ein regionales Sales-Enablement-Team aus sechs Spezialisten bei Universal Containers braucht einen eigenen Arbeitsbereich, um Präsentationen zu teilen und Feedback abzustimmen. Andere Mitarbeitende dürfen den Bereich über den Namen finden und eine Mitgliedschaft anfragen, aber reguläre Nichtmitglieder dürfen Beiträge und Dateien nicht sehen.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_group_access.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "chatter-groups"
   },
   {
     "id": "read-adm-018",
@@ -1405,8 +1418,8 @@
     "topicKey": "report-formats",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.rd_reports_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -1941,58 +1954,55 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants sales reps to log in from the corporate office network without an extra device-activation prompt, while still allowing logins from home or travel locations when verified via Multi-Factor Authentication (MFA). Profile Login IP Ranges must NOT block external logins.",
+    "scenario": "In an active Salesforce production org, sales reps sign in with their username and password from home or while traveling and must bypass unfamiliar-device verification prompts even on a new browser. At the same time, finance staff must be blocked completely from logging in outside the corporate office IPv4 subnet (a small office IP range).",
     "questions": [
       {
         "id": "read-adm-023-q1",
         "type": "multiple-select",
-        "text": "Which two features should the administrator configure to meet this requirement? (Choose two.)",
-        "questionTextDe": "Welche zwei Funktionen sollte der Administrator konfigurieren, um diese Anforderung zu erfüllen? (Wähle zwei.)",
+        "text": "Which two configurations must the administrator implement to meet both requirements? (Choose two.)",
+        "questionTextDe": "Welche zwei Konfigurationen muss der Administrator umsetzen, um beide Anforderungen zu erfüllen? (Wähle zwei.)",
         "options": [
           {
             "id": "a",
-            "text": "Trusted IP Ranges (Network Access) for the corporate office at the org level.",
+            "text": "Require Multi-Factor Authentication (MFA) for sales reps' username-password UI logins.",
             "correct": true,
-            "explanation": "Org-weite Trusted IP Ranges (Network Access) erlauben Zugriffe aus dem Firmennetz ohne Geräteaktivierung, lassen Anmeldungen von außerhalb aber grundsätzlich zu."
+            "explanation": "Bei Anmeldungen mit Benutzername und Passwort überspringt eine starke Authentifizierungsmethode (MFA) die Geräteaktivierung immer – unabhängig von Browser-Cookies und IP-Bereichen."
           },
           {
             "id": "b",
-            "text": "Multi-Factor Authentication (MFA) for user logins.",
+            "text": "Define narrow Profile Login IP Ranges covering the corporate office subnet for finance users.",
             "correct": true,
-            "explanation": "MFA schützt Anmeldungen außerhalb des vertrauenswürdigen Netzwerks durch einen zweiten Faktor (ohne Profil-IP-Sperre)."
+            "explanation": "Profile Login IP Ranges blockieren jeden Login außerhalb des definierten Firmen-IPv4-Bereichs vollständig – unabhängig von anderen Einstellungen; diese externe Sperre genügt für die Anforderung an die Finanzgruppe."
           },
           {
             "id": "c",
-            "text": "Profile Login IP Ranges limited strictly to the office IPs.",
+            "text": "Configure Org-Wide Trusted IP Ranges for the corporate office subnet on Network Access.",
             "correct": false,
-            "explanation": "Profil-Login-IP-Bereiche blockieren jede Anmeldung außerhalb der eingetragenen IPs vollständig – Notfall- oder Homeoffice-Logins wären ausgeschlossen."
+            "explanation": "Org-weite Trusted IP Ranges blockieren keine externen Anmeldungen; Finanznutzer könnten sich außerhalb des Büros nach einer Prüfung weiterhin anmelden."
           },
           {
             "id": "d",
-            "text": "A Validation Rule checking the user IP address.",
+            "text": "Assign the Skip Device Activation at Login permission to sales reps for new browsers.",
             "correct": false,
-            "explanation": "Validation Rules prüfen Datensätze beim Speichern und steuern keinen Login-Zugriff."
+            "explanation": "Die Berechtigung ‚Skip Device Activation at Login‘ gilt nur, wenn sich ein Salesforce-Kundendienstmitarbeiter anmeldet; reguläre Nutzer müssen unbekannte Geräte weiter bestätigen."
           }
         ],
         "difficulty": "medium"
       }
     ],
     "signalWordAnalysis": [
-      "'without an extra device-activation prompt' + 'still allowing logins from home' verlangt org-weite Trusted IP Ranges (Network Access) statt Profil-Login-IP-Bereiche, kombiniert mit MFA."
+      "'username and password' und 'bypass unfamiliar-device verification prompts even on a new browser' verlangen eine starke Authentifizierung (MFA), die Geräteaktivierung unabhängig von Browser-Cookies und IP-Bereichen überspringt.",
+      "'blocked completely from logging in outside the corporate office IPv4 subnet' verlangt Profile Login IP Ranges, da org-weite Trusted IP Ranges externe Logins nicht sperren."
     ],
-    "germanExplanation": "Profil-Login-IP-Bereiche verweigern jeden Login außerhalb der definierten Adressen vollständig. Für vertrauenswürdige Firmen-IPs bei gleichzeitig möglichem externem Login über MFA nutzt man org-weite Trusted IP Ranges (Network Access) und MFA.",
-    "source": "Eigene Formulierung; Salesforce Help: Restrict Login IP Addresses in Profiles (xcloud.login_ip_ranges.htm)",
+    "germanExplanation": "Bei UI-Logins in aktiven Produktions-Orgs überspringt eine starke Authentifizierungsmethode (MFA beim Login mit Benutzername und Passwort) die Geräteaktivierung immer, selbst auf einem neuen Browser. Da MFA aber keine IP-Sperre erzwingt und org-weite Trusted IP Ranges externe Anmeldungen nicht ablehnen, sind für die Finanzgruppe zusätzlich Profile Login IP Ranges nötig, die jeden Login außerhalb des Firmen-Subnetzes vollständig blockieren.",
+    "source": "Eigene Formulierung; Salesforce Help: Device Activation for Salesforce Orgs (xcloud.device_activation_orgs.htm)",
     "topicKey": "ip-ranges-and-mfa",
-    "scenarioDe": "Universal Containers möchte, dass Vertriebsmitarbeiter sich aus dem Firmennetzwerk ohne zusätzliche Geräteaktivierung anmelden können, während Anmeldungen von unterwegs oder im Homeoffice mit Multi-Faktor-Authentifizierung (MFA) weiterhin erlaubt bleiben. Profil-IP-Bereiche dürfen externe Anmeldungen nicht komplett blockieren.",
-    "keyChangedIn": "2026-12-23.1",
+    "scenarioDe": "In einer aktiven Salesforce-Produktions-Org melden sich Vertriebsmitarbeitende mit Benutzername und Passwort von zu Hause oder unterwegs an und sollen auch in einem neuen Browser keine zusätzliche Geräteaktivierung durchlaufen. Gleichzeitig müssen Finanzmitarbeitende außerhalb des Firmen-IPv4-Subnetzes (ein kleiner Büro-IP-Bereich) vollständig an der Anmeldung gehindert werden.",
+    "keyChangedIn": "2026-12-24.1",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=000386441&language=en_US&type=1",
-      "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=000397125&language=en_US&type=1",
-        "https://help.salesforce.com/s/articleView?id=xcloud.login_ip_ranges.htm&language=en_US&type=5"
-      ],
-      "edition": "Lightning Experience & Salesforce Classic, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.device_activation_orgs.htm&language=en_US&type=5",
+      "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2046,10 +2056,14 @@
     "source": "Eigene Formulierung; Salesforce Help: Restriction Rules (platform.security_restriction_rule.htm)",
     "topicKey": "restriction-rules",
     "scenarioDe": "Die Freigabeeinstellungen bei Universal Containers geben HR-Koordinatoren Lese- und Schreibzugriff auf alle Datensätze des benutzerdefinierten Objekts ‚Employee_Review__c‘. Compliance verlangt nun, dass regionale HR-Koordinatoren nur noch Bewertungen sehen, deren Region mit ihrer eigenen zugewiesenen Region übereinstimmt – ohne die Org-Wide Defaults abzusenken oder bestehende Sharing Rules umzubauen.",
+    "keyChangedIn": "2026-12-24.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "furtherUrls": [
+        "https://developer.salesforce.com/docs/platform/restriction-rules/guide/restriction-rules-example-custom-field.html"
+      ],
+      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2163,8 +2177,8 @@
     "scenarioDe": "Universal Containers möchte, dass die Opportunity-Datensatzseite das Feld ‚Discount Approved By‘ nur dann anzeigt, wenn der Rabatt 20 % übersteigt, und es sonst vollständig ausblendet – ohne dafür ein separates Page Layout oder einen eigenen Record Type anzulegen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&language=en_US&type=5",
-      "edition": "Group Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience & Salesforce Mobile App; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2221,8 +2235,8 @@
     "scenarioDe": "Universal Containers führt interne Schulungen durch. Jeder Kurs kann viele Teilnehmende haben, und jede teilnehmende Person kann im Laufe der Zeit viele verschiedene Kurse besuchen. Das Unternehmen möchte diese Beziehung nachverfolgen und außerdem ein Abschlussdatum sowie eine Punktzahl spezifisch für jede einzelne Kurs-Teilnehmenden-Kombination festhalten.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&language=en_US&type=5",
-      "edition": "Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2397,8 +2411,8 @@
     "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers beklagen, dass der Highlights-Bereich oben auf der Opportunity-Datensatzseite veraltete, nicht mehr nützliche Felder zeigt, und möchten dort stattdessen Amount, Stage und Close Date sehen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.compact_layout_overview.htm&language=en_US&type=5",
-      "edition": "all editions except Database.com",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience, all editions except Database.com",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2456,8 +2470,8 @@
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000385174&language=en_US&type=1",
-      "edition": "Lightning Experience & Salesforce Classic; Custom Fields & Data Loader",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2563,8 +2577,8 @@
       }
     ],
     "signalWordAnalysis": [
-      "'three product lines at different prices depending on ... regional market' verweist auf Custom Price Books.",
-      "'only see and use their regional custom Price Book' erfordert OWD 'No Access', 'Use'-Sharing und fehlendes Edit-Recht auf Price Books."
+      "'three product lines at different prices' und 'regional market' verweisen auf Custom Price Books.",
+      "'only see and use their regional custom Price Book' erfordert ein Price-Book-OWD auf No Access, Use-Sharing und fehlendes Edit-Recht."
     ],
     "germanExplanation": "Reines „View Only“ beim OWD lässt Preisbücher weiter sichtbar. Damit Teams nur ihr regionales Preisbuch sehen und nutzen, setzt du OWD auf „No Access“, gibst regionale Preisbücher mit „Use“ frei und entziehst den Nutzern das Edit-Recht auf Price Books.",
     "source": "Eigene Formulierung; Salesforce Help (000386177, sales.products_sharing.htm) & Trailhead (control-access-price-books-products)",
@@ -2574,11 +2588,10 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=000386177&language=en_US&type=1",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.products_sharing.htm&type=5",
-        "https://trailhead.salesforce.com/content/learn/projects/manage-products-prices-quotes-orders/control-access-price-books-products"
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sales.products_sharing.htm&type=5"
       ],
-      "edition": "Lightning Experience & Salesforce Classic, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2646,7 +2659,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Sales leadership at Universal Containers wants the whole team to be automatically and instantly notified in Chatter whenever any Opportunity above $250,000 is marked Closed Won, without anyone having to manually post an update.",
+    "scenario": "Sales leadership at Universal Containers wants an automatic post published in the team's Chatter feed whenever any Opportunity above $250,000 is marked Closed Won, without anyone having to manually post an update.",
     "questions": [
       {
         "id": "read-adm-035-q1",
@@ -2657,7 +2670,7 @@
             "id": "a",
             "text": "A Big Deal Alert configured with a $250,000 amount threshold.",
             "correct": false,
-            "explanation": "Big Deal Alerts versenden reine Text-E-Mails anhand von Betrag und Wahrscheinlichkeit, erstellen aber keine automatischen Chatter-Posts."
+            "explanation": "Big Deal Alerts versenden reine Text-E-Mails anhand von Betrag und Wahrscheinlichkeit, erstellen aber keine automatischen Chatter-Beiträge."
           },
           {
             "id": "b",
@@ -2669,13 +2682,13 @@
             "id": "c",
             "text": "An After-Save Flow on Closed Won deals > $250,000 posting to Chatter.",
             "correct": true,
-            "explanation": "Ein After-Save Record-Triggered Flow beim Wechsel auf ‚Closed Won‘ mit Prüfung auf Betrag > 250.000 $ kann automatisch eine Chatter-Nachricht absetzen."
+            "explanation": "Ein After-Save Record-Triggered Flow mit der Aktion ‚Post to Chatter‘ veröffentlicht beim Wechsel auf ‚Closed Won‘ automatisch einen Beitrag im angegebenen Team-Feed."
           },
           {
             "id": "d",
             "text": "A Dashboard Filter highlighting won deals above $250,000.",
             "correct": false,
-            "explanation": "Ändert nur die Anzeige eines Dashboards, löst keine automatische Benachrichtigung aus."
+            "explanation": "Ändert nur die Anzeige eines Dashboards, veröffentlicht aber keinen Chatter-Beitrag."
           }
         ],
         "difficulty": "medium",
@@ -2683,21 +2696,21 @@
       }
     ],
     "signalWordAnalysis": [
-      "'notified in Chatter whenever ... marked Closed Won' erfordert einen After-Save Flow (Big Deal Alerts senden nur E-Mails nach Betrag und Wahrscheinlichkeit)."
+      "\"automatic post published in the team's Chatter feed\" und \"marked Closed Won\" erfordern einen After-Save Flow mit Post to Chatter (Big Deal Alerts senden nur E-Mails nach Betrag und Wahrscheinlichkeit)."
     ],
-    "germanExplanation": "Big Deal Alerts versenden E-Mails anhand von Betrags- und Wahrscheinlichkeitsschwellen, posten aber nicht in Chatter. Für einen automatischen Chatter-Post beim Wechsel auf ‚Closed Won‘ mit Betragsprüfung nutzt man einen After-Save Record-Triggered Flow.",
+    "germanExplanation": "Big Deal Alerts versenden E-Mails anhand von Betrags- und Wahrscheinlichkeitsschwellen, posten aber nicht in Chatter. Für einen automatischen Beitrag im Chatter-Feed des Teams beim Wechsel auf ‚Closed Won‘ mit Betragsprüfung nutzt man einen After-Save Record-Triggered Flow mit der Aktion ‚Post to Chatter‘.",
     "source": "Eigene Formulierung; Salesforce Help: Set Up Big Deal Alerts for Opportunities (sales.activating_big_deal_alerts.htm)",
     "topicKey": "big-deal-alerts-vs-flow",
-    "scenarioDe": "Die Vertriebsleitung bei Universal Containers möchte, dass das gesamte Team automatisch und sofort in Chatter benachrichtigt wird, sobald eine Opportunity über 250.000 $ auf ‚Closed Won‘ gesetzt wird – ohne manuelle Beiträge.",
+    "scenarioDe": "Die Vertriebsleitung bei Universal Containers möchte, dass automatisch ein Beitrag im Chatter-Feed des Teams veröffentlicht wird, sobald eine Opportunity über 250.000 $ auf ‚Closed Won‘ gesetzt wird – ohne dass jemand manuell ein Update posten muss.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_actions_chatter.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://developer.salesforce.com/docs/platform/api-action/guide/actions-obj-post-to-chatter.html",
+        "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=sales.activating_big_deal_alerts.htm&language=en_US&type=5"
       ],
-      "edition": "Lightning Experience & Salesforce Classic, Group, Professional, Enterprise, Performance, Unlimited, Developer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -2708,24 +2721,24 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers has a premium support contract with certain customers, promising a first response within two hours and full resolution within one business day. The company wants Salesforce to track whether each case meets these promised timeframes and warn agents when a deadline is approaching.",
+    "scenario": "Universal Containers has a premium support contract with certain customers, promising a first response within two hours and full resolution within one business day. The company wants Salesforce to track whether each case meets these promised timeframes and automatically warn agents when a deadline is approaching.",
     "questions": [
       {
         "id": "read-adm-036-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure to track and enforce these promised timeframes?",
+        "text": "What should the administrator configure to track these promised timeframes and warn agents in time?",
         "options": [
           {
             "id": "b",
-            "text": "A Case Assignment Rule that sends each case to a different queue depending on its case priority.",
+            "text": "A Case Assignment Rule sending cases to queues based on priority without tracking SLAs.",
             "correct": false,
-            "explanation": "Steuert nur die Zuweisung, nicht die Verfolgung zugesagter Fristen."
+            "explanation": "Steuert nur die Zuweisung, nicht die Verfolgung zugesagter Fristen oder Warnungen."
           },
           {
             "id": "a",
-            "text": "An Entitlement Process with milestones for first response and resolution.",
+            "text": "An Entitlement Process with milestones and warning actions for both timeframes.",
             "correct": true,
-            "explanation": "Entitlement Processes mit Milestones bilden genau zugesagte Reaktions- und Lösungszeiten aus einem Servicevertrag ab."
+            "explanation": "Entitlement Processes mit Milestones überwachen die zugesagten Reaktions- und Lösungszeiten; für eine Warnung vor Ablauf wird am jeweiligen Milestone eine Warning Action eingerichtet. Voraussetzung ist die Zuordnung des passenden Entitlements zum Case; Fristen wie „one business day“ richten sich nach den maßgeblichen Business Hours (Milestone vor Entitlement Process vor Case)."
           },
           {
             "id": "c",
@@ -2735,26 +2748,30 @@
           },
           {
             "id": "d",
-            "text": "A Case Comment template mentioning the SLA.",
+            "text": "A standard Case Comment template reminding reps of the contractual SLA timeframe.",
             "correct": false,
-            "explanation": "Rein informativer Text, keine technische Fristüberwachung."
+            "explanation": "Rein informativer Text, keine technische Fristüberwachung oder Warnaktion."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zugesagten Fristen zu verfolgen und durchzusetzen?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zugesagten Fristen zu überwachen und Agenten rechtzeitig zu warnen?"
       }
     ],
     "signalWordAnalysis": [
       "'promising a first response within two hours and full resolution within one business day' beschreibt konkrete SLA-Fristen, die über Milestones abgebildet werden.",
-      "'warn agents when a deadline is approaching' verweist auf die Warnfunktion von Milestones innerhalb eines Entitlement Process."
+      "'automatically warn agents when a deadline is approaching' verweist auf konfigurierte Warning Actions an den Milestones innerhalb eines Entitlement Process."
     ],
-    "germanExplanation": "Entitlement Processes mit Milestones sind der Standardmechanismus, um zugesagte Service-Fristen zu verfolgen und zu warnen.",
+    "germanExplanation": "Entitlement Processes mit Milestones überwachen zugesagte Service-Fristen und lösen über konfigurierte Warning Actions rechtzeitige Warnungen aus. Damit der Prozess greift, muss dem Case das passende Entitlement zugeordnet sein; Fristen wie „one business day“ werden anhand der maßgeblichen Business Hours berechnet (Milestone überschreibt Entitlement Process, dieser überschreibt den Case).",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten warnt, wenn eine Frist näher rückt.",
+    "scenarioDe": "Universal Containers hat mit bestimmten Kunden einen Premium-Supportvertrag, der eine Erstantwort innerhalb von zwei Stunden und die vollständige Lösung innerhalb eines Werktags zusagt. Das Unternehmen möchte, dass Salesforce verfolgt, ob jeder Case diese zugesagten Fristen einhält, und Agenten automatisch warnt, wenn eine Frist näher rückt.",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/entitlement-management-for-lightning-experience/set-up-milestones",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=service.entitlements_process_parent.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=entitlements_business_hours.htm&language=en_US&type=5"
+      ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "case-team-and-entitlement-milestone"
   },
@@ -2811,7 +2828,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "auto-response-rules"
   },
@@ -2874,64 +2891,6 @@
     "topicKey": "case-team"
   },
   {
-    "id": "read-adm-039",
-    "certification": "administrator",
-    "examDomainId": "adm-service-support",
-    "cefr": "B2",
-    "format": "scenario-reading",
-    "difficulty": "medium",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers offers two very different support experiences: a lightweight self-service flow for simple product questions with only two statuses, and a detailed multi-stage process for complex technical issues with additional statuses like 'Waiting on Engineering'. Both are still logged as Case records.",
-    "questions": [
-      {
-        "id": "read-adm-039-q1",
-        "type": "single-choice",
-        "text": "What should the administrator configure to offer these two distinct sets of case statuses?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Two different Support Processes, each linked to its own Record Type.",
-            "correct": true,
-            "explanation": "Support Processes legen fest, welche Case-Status für einen bestimmten Record Type verfügbar sind, wie hier verlangt."
-          },
-          {
-            "id": "b",
-            "text": "A single Support Process shared by both case types.",
-            "correct": false,
-            "explanation": "Würde beiden Case-Typen dieselben Status zwingen, statt unterschiedliche Abläufe zu ermöglichen."
-          },
-          {
-            "id": "c",
-            "text": "A Validation Rule restricting which statuses can be selected.",
-            "correct": false,
-            "explanation": "Kann Werte einschränken, definiert aber nicht grundsätzlich unterschiedliche Statuslisten je Record Type."
-          },
-          {
-            "id": "d",
-            "text": "Two separate Queues for the two case types.",
-            "correct": false,
-            "explanation": "Queues betreffen Zuweisung, nicht die verfügbaren Status-Werte eines Case."
-          }
-        ],
-        "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese zwei unterschiedlichen Status-Sets für Cases anzubieten?"
-      }
-    ],
-    "signalWordAnalysis": [
-      "'two very different support experiences', 'with only two statuses' und 'additional statuses' verweisen auf unterschiedliche Support Processes je Record Type.",
-      "'Both are still logged as Case records' bestätigt, dass es sich um dasselbe Objekt mit unterschiedlichen Prozessen handelt."
-    ],
-    "germanExplanation": "Support Processes gekoppelt an Record Types ermöglichen unterschiedliche Status-Sets für verschiedene Case-Typen desselben Objekts.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers bietet zwei sehr unterschiedliche Support-Erfahrungen: einen leichten Self-Service-Ablauf für einfache Produktfragen mit nur zwei Statuswerten und einen detaillierten mehrstufigen Prozess für komplexe technische Probleme mit zusätzlichen Statuswerten wie 'Waiting on Engineering'. Beide werden weiterhin als Case-Datensätze erfasst.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=ind.admin_utilization_management_record_types.htm&language=en_US&type=5",
-      "edition": "Lightning Experience; Enterprise and Unlimited Editions with Health Cloud",
-      "checkedAt": "2026-12-23"
-    },
-    "topicKey": "support-process"
-  },
-  {
     "id": "read-adm-040",
     "certification": "administrator",
     "examDomainId": "adm-productivity-collab",
@@ -2939,7 +2898,7 @@
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants to install a third-party mapping app from AgentExchange (formerly AppExchange) that the vendor can upgrade automatically to newer versions via Push Upgrades without the customer manually reinstalling it each time.",
+    "scenario": "Universal Containers wants to install a third-party mapping app from AgentExchange (formerly AppExchange) that the vendor can upgrade automatically to newer versions without the customer manually reinstalling it each time.",
     "questions": [
       {
         "id": "read-adm-040-q1",
@@ -2976,16 +2935,16 @@
       }
     ],
     "signalWordAnalysis": [
-      "'update automatically... without having to reinstall it each time' verweist direkt auf ein Managed Package."
+      "'upgrade automatically to newer versions' und 'without the customer manually reinstalling it each time' verweisen direkt auf ein Managed Package mit Push Upgrades."
     ],
     "germanExplanation": "Managed Packages ermöglichen geordnete Upgrades und IP-Schutz. Automatische Aktualisierungen ohne Zutun der Kunden-Org setzen jedoch voraus, dass der App-Anbieter Push Upgrades (nach erfolgreichem AgentExchange-/AppExchange-Security-Review) nutzt.",
     "source": "Eigene Formulierung; Salesforce Developers: Push Package Upgrades to Subscribers (push-upgrade-intro.html)",
     "topicKey": "managed-packages-push-upgrades",
-    "scenarioDe": "Universal Containers möchte eine Kartierungs-App eines Drittanbieters von AgentExchange (früher AppExchange) installieren, die der Anbieter bei neuen Versionen automatisch per Push Upgrade aktualisieren kann, ohne dass das Unternehmen jedes Mal neu installieren muss.",
+    "scenarioDe": "Universal Containers möchte eine Kartierungs-App eines Drittanbieters von AgentExchange (früher AppExchange) installieren, die der Anbieter automatisch auf neuere Versionen aktualisieren kann, ohne dass das Unternehmen sie jedes Mal manuell neu installieren muss.",
     "evidence": {
       "url": "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/push-upgrade-intro.html",
       "edition": "Salesforce Platform (1st & 2nd Gen Managed Packages)",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3046,67 +3005,9 @@
         "https://help.salesforce.com/s/articleView?language=en_US&id=sales.aac_guidelines_sync.htm&type=5",
         "https://help.salesforce.com/s/articleView?id=000380739&language=en_US&type=1"
       ],
-      "edition": "Lightning Experience, New Salesforce Orgs since Winter '21 (Einstein Activity Capture)",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
-  },
-  {
-    "id": "read-adm-042",
-    "certification": "administrator",
-    "examDomainId": "adm-productivity-collab",
-    "cefr": "B1",
-    "format": "scenario-reading",
-    "difficulty": "easy",
-    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A cross-functional project team at Universal Containers wants a dedicated space, visible only to its eight members, to post updates, share files, and ask each other questions about an upcoming product launch, separate from any single record.",
-    "questions": [
-      {
-        "id": "read-adm-042-q1",
-        "type": "single-choice",
-        "text": "What should the administrator create for this team?",
-        "options": [
-          {
-            "id": "b",
-            "text": "A Public Group used for sharing rules.",
-            "correct": false,
-            "explanation": "Public Groups dienen der Datensatzsichtbarkeit, nicht der aktiven Zusammenarbeit mit Beiträgen und Dateien."
-          },
-          {
-            "id": "c",
-            "text": "A Queue for the project team.",
-            "correct": false,
-            "explanation": "Queues sind Sammelbereiche für Datensatz-Zuweisung, kein Diskussionsraum."
-          },
-          {
-            "id": "d",
-            "text": "A Case Team.",
-            "correct": false,
-            "explanation": "Case Teams sind an einen einzelnen Case gebunden, nicht an ein allgemeines Projektthema."
-          },
-          {
-            "id": "a",
-            "text": "A Chatter Group with restricted membership.",
-            "correct": true,
-            "explanation": "Chatter Groups ermöglichen genau diese Art gemeinsamer, abgeschotteter Zusammenarbeit außerhalb eines einzelnen Datensatzes."
-          }
-        ],
-        "difficulty": "easy",
-        "questionTextDe": "Was sollte der Administrator für dieses Team erstellen?"
-      }
-    ],
-    "signalWordAnalysis": [
-      "'post updates, share files, and ask each other questions' beschreibt typische Chatter-Group-Funktionen.",
-      "'separate from any single record' schließt reine Case- oder Datensatz-gebundene Lösungen aus."
-    ],
-    "germanExplanation": "Chatter Groups bieten einen abgeschotteten, themenbezogenen Raum für Zusammenarbeit unabhängig von einem einzelnen Datensatz.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Ein funktionsübergreifendes Projektteam bei Universal Containers möchte einen eigenen Raum, sichtbar nur für seine acht Mitglieder, um Updates zu posten, Dateien zu teilen und sich gegenseitig Fragen zu einem bevorstehenden Produktlaunch zu stellen – unabhängig von einem einzelnen Datensatz.",
-    "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
-    },
-    "topicKey": "chatter-groups-and-feed-tracking"
   },
   {
     "id": "read-adm-043",
@@ -3116,55 +3017,58 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants a specific field change on the Opportunity, such as a stage update, to automatically appear as a visible post in that Opportunity's Chatter feed, so team members following the record are notified without checking field history manually.",
+    "scenario": "Universal Containers wants a specific field change on the Opportunity, such as a stage update, to automatically appear as a visible post on the record's collaboration stream, so followers are notified without checking audit logs manually.",
     "questions": [
       {
         "id": "read-adm-043-q1",
         "type": "single-choice",
-        "text": "What should the administrator configure to make this change appear in the Chatter feed?",
+        "text": "What should the administrator configure to post this field change automatically?",
         "options": [
           {
             "id": "a",
-            "text": "Feed Tracking on the Stage field.",
+            "text": "Feed Tracking on the Opportunity Stage field",
             "correct": true,
-            "explanation": "Feed Tracking legt fest, welche Feldänderungen automatisch als Beiträge im Chatter-Feed des Datensatzes erscheinen."
+            "explanation": "Feed Tracking sorgt dafür, dass ausgewählte Feldänderungen automatisch als Beiträge im Chatter-Feed des Datensatzes erscheinen."
           },
           {
             "id": "b",
-            "text": "Field History Tracking on the Stage field.",
+            "text": "Field History Tracking for the Stage field",
             "correct": false,
-            "explanation": "Führt eine reine Änderungshistorie ohne sichtbaren Feed-Beitrag."
+            "explanation": "Field History Tracking führt eine reine Änderungshistorie als Liste ohne sichtbaren Feed-Beitrag."
           },
           {
             "id": "c",
-            "text": "A Validation Rule on the Stage field.",
+            "text": "A Validation Rule on the Opportunity Stage",
             "correct": false,
-            "explanation": "Prüft Eingaben, erzeugt aber keinen Chatter-Feed-Beitrag."
+            "explanation": "Eine Validation Rule prüft Eingaben beim Speichern, erzeugt aber keinen Feed-Beitrag."
           },
           {
             "id": "d",
-            "text": "A Report Subscription for Opportunity changes.",
+            "text": "A scheduled Report Subscription for Opportunity",
             "correct": false,
-            "explanation": "Sendet periodisch Reports per E-Mail, keine Echtzeit-Feed-Einträge."
+            "explanation": "Eine Report Subscription versendet Berichte zeitgesteuert per E-Mail, postet aber keine Echtzeit-Updates in den Datensatz-Feed."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Was sollte der Administrator konfigurieren, damit diese Änderung im Chatter-Feed erscheint?"
+        "questionTextDe": "Was sollte der Administrator konfigurieren, um diese Feldänderung automatisch zu posten?"
       }
     ],
     "signalWordAnalysis": [
-      "'automatically appear as a visible post in that Opportunity's Chatter feed' verweist direkt auf Feed Tracking.",
-      "'without checking field history manually' schließt die reine Field History Tracking-Option aus, da diese keinen sichtbaren Feed-Beitrag erzeugt."
+      "'automatically appear as a visible post on the record's collaboration stream' verweist direkt auf Feed Tracking.",
+      "'without checking audit logs manually' grenzt gegenüber passiven Änderungsprotokollen ohne sichtbaren Beitrag ab."
     ],
-    "germanExplanation": "Feed Tracking sorgt dafür, dass definierte Feldänderungen sichtbar im Chatter-Feed des Datensatzes erscheinen.",
-    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Universal Containers möchte, dass eine bestimmte Feldänderung an der Opportunity, etwa ein Phasenwechsel, automatisch als sichtbarer Beitrag im Chatter-Feed dieser Opportunity erscheint, damit Teammitglieder, die dem Datensatz folgen, benachrichtigt werden, ohne die Feldhistorie manuell prüfen zu müssen.",
+    "germanExplanation": "Feed Tracking sorgt dafür, dass definierte Feldänderungen sichtbar im Chatter-Feed des Datensatzes erscheinen. Voraussetzung ist ein aktiviertes Chatter – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help: Customize Chatter Feed Tracking (experience.collab_feed_tracking.htm) & Chatter Default Off (experience.collab_chatter_default_off.htm)",
+    "scenarioDe": "Universal Containers möchte, dass eine bestimmte Feldänderung an der Opportunity, etwa eine Phasenänderung, automatisch als sichtbarer Beitrag im Zusammenarbeits-Feed des Datensatzes erscheint, damit Follower benachrichtigt werden, ohne manuell Änderungsprotokolle prüfen zu müssen.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
+      ],
       "edition": "both Salesforce Classic and Lightning Experience; Essentials, Group, Professional, Enterprise, Performance, Unlimited, Contact Manager, Developer, and Database.com Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "feed-tracking"
   },
   {
     "id": "read-adm-044",
@@ -3232,7 +3136,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A regional director at Universal Containers wants a single report showing Opportunity data next to completely unrelated Case data for the same accounts, arranged as two separate blocks side by side for a quarterly business review.",
+    "scenario": "A regional director at Universal Containers wants a single report showing Opportunity data alongside separate Case data for the same accounts, arranged as two distinct blocks side by side for a quarterly business review.",
     "questions": [
       {
         "id": "read-adm-045-q1",
@@ -3249,19 +3153,19 @@
             "id": "c",
             "text": "A Matrix Report.",
             "correct": false,
-            "explanation": "Gruppiert eine Datenquelle nach zwei Dimensionen, kombiniert aber keine unabhängigen Report-Typen."
+            "explanation": "Gruppiert einen einzelnen Berichtstyp nach zwei Dimensionen, kombiniert aber keine mehreren Blöcke verschiedener Berichtstypen."
           },
           {
             "id": "a",
             "text": "A Joined Report.",
             "correct": true,
-            "explanation": "Joined Reports kombinieren Daten aus mehreren, sonst unabhängigen Report-Typen als separate Blöcke in einem Report."
+            "explanation": "Joined Reports zeigen Daten aus bis zu fünf verschiedenen Standard- oder Custom-Berichtstypen in getrennten Blöcken nebeneinander an, sofern die Berichtstypen ein gemeinsames Bezugsobjekt bzw. gemeinsame Felder teilen (hier Account)."
           },
           {
             "id": "d",
             "text": "A Summary Report.",
             "correct": false,
-            "explanation": "Gruppiert eine einzelne Datenquelle, bietet keine separaten Blöcke für unabhängige Objekte."
+            "explanation": "Gruppiert einen einzelnen Berichtstyp, bietet aber keine getrennten Blöcke für verschiedene Berichtstypen."
           }
         ],
         "difficulty": "medium",
@@ -3269,16 +3173,19 @@
       }
     ],
     "signalWordAnalysis": [
-      "'completely unrelated Case data' und 'arranged as two separate blocks side by side' ist das zentrale Signal für einen Joined Report."
+      "'arranged as two distinct blocks side by side' und 'for the same accounts' verweisen auf einen Joined Report mit getrennten Blöcken über das gemeinsame Bezugsobjekt Account."
     ],
-    "germanExplanation": "Joined Reports sind speziell dafür gedacht, mehrere unabhängige Datenquellen als eigene Blöcke in einem Report zu kombinieren.",
+    "germanExplanation": "Joined Reports stellen Daten aus mehreren Standard- oder Custom-Berichtstypen in getrennten Blöcken innerhalb eines Berichts nebeneinander dar. Voraussetzung ist, dass die beteiligten Berichtstypen ein gemeinsames Objekt bzw. gemeinsame Felder teilen (hier Account für Opportunities und Cases).",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
-    "scenarioDe": "Ein Regionaldirektor bei Universal Containers möchte einen einzigen Bericht, der Opportunity-Daten neben völlig unabhängigen Case-Daten für dieselben Accounts zeigt, als zwei getrennte Blöcke nebeneinander für einen Quartalsreview.",
+    "scenarioDe": "Ein Regionaldirektor bei Universal Containers möchte einen einzigen Bericht, der Opportunity-Daten neben getrennten Case-Daten für dieselben Accounts zeigt – angeordnet als zwei separate Blöcke nebeneinander für einen Quartalsreview.",
     "topicKey": "joined-reports",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_working_with_joined.htm&language=en_US&type=5",
-      "edition": "both Lightning Experience and Salesforce Classic, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=analytics.reports_joined_format_concepts.htm&language=en_US&type=5"
+      ],
+      "edition": "both Lightning Experience and Salesforce Classic; Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3334,8 +3241,8 @@
     "topicKey": "report-bucketing",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_bucketing_overview.htm&language=en_US&type=5",
-      "edition": "Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3448,8 +3355,8 @@
     "topicKey": "report-cross-filters",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_cross_filters.htm&language=en_US&type=5",
-      "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "Salesforce Classic and Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; Enhanced Folder Sharing",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3483,7 +3390,7 @@
             "id": "a",
             "text": "Mass Delete based on the criteria.",
             "correct": true,
-            "explanation": "Mass Delete löscht Datensätze anhand von Kriterien; laut Salesforce-Hilfe sind bis zu 250 Datensätze je Durchgang möglich, bei 500 Datensätzen also mehrere Durchgänge. Gelöschte Datensätze landen zunächst im Papierkorb."
+            "explanation": "Mass Delete löscht bis zu 250 Datensätze je Durchgang anhand von Kriterien (bei 500 Datensätzen also in zwei Durchgängen). Vor dem Löschen müssen die ausgewählten Datensätze sowie abhängige Datensätze auf Related Lists geprüft werden, da verknüpfte Einträge mitgelöscht werden. Ob gelöschte Datensätze im Papierkorb landen oder sofort endgültig gelöscht werden, hängt von der wählbaren Option ‚Permanently delete the selected records‘ ab."
           },
           {
             "id": "d",
@@ -3497,9 +3404,9 @@
       }
     ],
     "signalWordAnalysis": [
-      "'remove exactly these records based on a shared criterion' verweist auf eine kriterienbasierte Mass Delete."
+      "'remove exactly these records based on a shared criterion' verweist auf kriterienbasiertes Mass Delete; 'without affecting any real customer records' erfordert die Prüfung der Auswahl und abhängiger Datensätze vor dem Löschen."
     ],
-    "germanExplanation": "Mass Delete ist das Werkzeug, um viele Datensätze gezielt anhand von Kriterien zu entfernen; pro Durchgang sind bis zu 250 Datensätze möglich, und gelöschte Datensätze landen zunächst im Papierkorb.",
+    "germanExplanation": "Mass Delete entfernt bis zu 250 Datensätze je Durchgang anhand von Bedingungen. Damit keine echten Kundendaten betroffen sind, müssen vorab die ausgewählten Datensätze und abhängige Datensätze auf Related Lists geprüft werden (diese werden mitgelöscht); zudem ist wählbar, ob gelöschte Einträge in den Papierkorb gehen oder über ‚Permanently delete the selected records‘ endgültig gelöscht werden.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "scenarioDe": "Ein Administrator bei Universal Containers hat versehentlich 500 Test-Contact-Datensätze mit offensichtlich falschen Namen in die Produktion importiert und muss genau diese Datensätze anhand eines gemeinsamen Kriteriums, etwa eines bestimmten Feldwerts 'Test Data', wieder entfernen, ohne echte Kundendatensätze zu beeinflussen.",
     "topicKey": "mass-delete",
@@ -3509,7 +3416,7 @@
         "https://help.salesforce.com/s/articleView?id=xcloud.admin_massdelete_notes.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3577,7 +3484,7 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers needs a new Opportunity approval process to run every night at 1 a.m. and check all Opportunities for a specific overdue condition, independent of whether any individual record was just edited that day.",
+    "scenario": "Universal Containers needs an automated check that runs every night at 1 a.m. and flags all Opportunities that meet a specific overdue condition, independent of whether any individual record was just edited that day.",
     "questions": [
       {
         "id": "read-adm-051-q1",
@@ -3619,11 +3526,11 @@
     "germanExplanation": "Schedule-Triggered Flows sind für zeitgesteuerte, wiederkehrende Prüfungen unabhängig von Datensatzänderungen gedacht.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "topicKey": "schedule-triggered-flow",
-    "scenarioDe": "Universal Containers braucht einen neuen Opportunity-Genehmigungsprozess, der jede Nacht um 1 Uhr läuft und alle Opportunities auf eine bestimmte Überfälligkeitsbedingung prüft, unabhängig davon, ob an diesem Tag ein einzelner Datensatz bearbeitet wurde.",
+    "scenarioDe": "Universal Containers braucht eine automatische Prüfung, die jede Nacht um 1 Uhr läuft und alle Opportunities markiert, die eine bestimmte Überfälligkeitsbedingung erfüllen, unabhängig davon, ob an diesem Tag ein einzelner Datensatz bearbeitet wurde.",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_schedule.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3643,25 +3550,25 @@
         "options": [
           {
             "id": "b",
-            "text": "Rebuild all three flows into a single Screen Flow.",
+            "text": "A single Screen Flow replacing all three flows.",
             "correct": false,
             "explanation": "Screen Flows erfordern Nutzerinteraktion und passen nicht zu automatisch nach Datensatzänderung laufender Logik."
           },
           {
             "id": "a",
-            "text": "Flow Trigger Explorer, then set an explicit Flow Trigger Order.",
+            "text": "Flow Trigger Explorer and the Trigger Order setting.",
             "correct": true,
-            "explanation": "Flow Trigger Explorer zeigt die aktuelle Ausführungsreihenfolge, und Flow Trigger Order erlaubt es, sie explizit über einen Zahlenwert festzulegen."
+            "explanation": "Flow Trigger Explorer zeigt die Ausführungsreihenfolge der Record-Triggered Flows eines Objekts, und die Einstellung ‚Trigger Order‘ erlaubt es, sie explizit über einen Zahlenwert festzulegen."
           },
           {
             "id": "c",
-            "text": "Add a Fault Path to each flow.",
+            "text": "A separate Fault Path on each of the three flows.",
             "correct": false,
             "explanation": "Fault Paths behandeln Fehler, steuern aber nicht die Ausführungsreihenfolge mehrerer Flows."
           },
           {
             "id": "d",
-            "text": "Convert the flows into Approval Processes.",
+            "text": "Classic Approval Processes instead of the flows.",
             "correct": false,
             "explanation": "Approval Processes dienen Genehmigungen, nicht der allgemeinen Ausführungsreihenfolge von Automatisierungen."
           }
@@ -3680,7 +3587,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.flow_trigger_explorer.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.flow_task_trigger_run_order.htm&language=en_US&type=5"
       ]
@@ -3854,7 +3761,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.approvals_creating_approval_steps.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -3918,7 +3825,7 @@
     "id": "read-adm-057",
     "certification": "administrator",
     "examDomainId": "adm-agentforce",
-    "cefr": "B1",
+    "cefr": "B2",
     "format": "scenario-reading",
     "difficulty": "easy",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
@@ -3938,30 +3845,30 @@
           },
           {
             "id": "c",
-            "text": "Attach a static PDF file as the only grounding source.",
+            "text": "Attach a static PDF file to the subagent as the sole grounding data source.",
             "correct": false,
             "explanation": "Grounding liefert Fakten für Antworten, definiert aber nicht die Auswahlkriterien des Subagenten."
           },
           {
             "id": "a",
-            "text": "Refine the subagent's Name and Classification Description for the Agent Router.",
+            "text": "Refine the subagent's Name and Description fields for classification.",
             "correct": true,
-            "explanation": "Die Auswahl des richtigen Subagenten durch den Agent Router basiert ausschließlich auf Name und Classification Description des Subagenten (während Instructions erst das Verhalten danach steuern und Beispieläußerungen als Testfälle dienen)."
+            "explanation": "Die Auswahl des richtigen Subagenten durch den Agent Router basiert auf Name und Description des Subagenten (während Instructions erst das Verhalten danach steuern und Beispieläußerungen als Testfälle dienen)."
           },
           {
             "id": "d",
-            "text": "Retrain the underlying Large Language Model with customer chat logs.",
+            "text": "Retrain the underlying Large Language Model with historical chat transcripts.",
             "correct": false,
-            "explanation": "Die Auswahl erfolgt deklarativ über Beschreibung und Anweisungen des Subagenten, nicht durch eigenes Neutrainieren des LLM."
+            "explanation": "Die Auswahl erfolgt deklarativ über Name und Description des Subagenten, nicht durch eigenes Neutrainieren des LLM."
           }
         ],
         "difficulty": "easy"
       }
     ],
     "signalWordAnalysis": [
-      "'reliably selects this subagent at runtime' verweist auf Name und Classification Description für den Agent Router – klar getrennt von Instructions (Verhalten nach Auswahl)."
+      "'reliably selects this subagent at runtime' verweist auf Name und Description für den Agent Router – klar getrennt von Instructions (Verhalten nach Auswahl)."
     ],
-    "germanExplanation": "Name und Classification Description legen fest, wann der Agent Router einen Subagenten auswählt; die Instructions bestimmen erst danach, wie sich der Subagent im Gespräch verhält und welche Actions er ausführt. Beispieläußerungen sind Testfälle, kein separates Training.",
+    "germanExplanation": "Name und Description (im Legacy Builder: Classification Description) legen fest, wann der Agent Router einen Subagenten auswählt; die Instructions bestimmen erst danach, wie sich der Subagent im Gespräch verhält und welche Actions er ausführt. Beispieläußerungen sind Testfälle.",
     "source": "Eigene Formulierung; Trailhead: Agentforce: Agent Planning – Prototype the Agent (prototype-the-agent)",
     "topicKey": "agentforce-subagent-routing",
     "scenarioDe": "Ein Administrator entwirft einen benutzerdefinierten Subagent (früher Topic) für Sendungsverfolgung in Agentforce. Während Beispielsätze wie ‚Wo ist meine Bestellung?‘ als Testfälle nützlich sind, muss der Administrator sicherstellen, dass der Agent Router zur Laufzeit zuverlässig diesen Subagent auswählt.",
@@ -3972,8 +3879,8 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_topics.htm&language=en_US&type=5",
         "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-planning/prototype-the-agent"
       ],
-      "edition": "Lightning Experience, Enterprise, Performance, Unlimited, Developer (Agentforce)",
-      "checkedAt": "2026-12-23"
+      "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4001,7 +3908,7 @@
             "id": "c",
             "text": "Utterance.",
             "correct": false,
-            "explanation": "Beispielformulierung zur Themenerkennung, betrifft nicht die Datenbasis der Antwort."
+            "explanation": "Beispielformulierung einer Nutzeranfrage, hier nur zum Testen des Agenten. Sie betrifft nicht die Datenbasis der Antwort."
           },
           {
             "id": "d",
@@ -4016,7 +3923,8 @@
             "explanation": "Grounding verbindet die Antworten des Agenten mit echten, aktuellen Salesforce-Daten statt nur allgemeinem KI-Wissen."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welches Konzept stellt sicher, dass die Antworten des Agenten auf echten Salesforce-Daten basieren?"
       }
     ],
     "signalWordAnalysis": [
@@ -4030,9 +3938,10 @@
         "https://help.salesforce.com/s/articleView?id=service.einstein_generative_ai_grounding_setup.htm&language=en_US&type=5"
       ],
       "edition": "Enterprise, Performance, and Unlimited Editions with an Einstein for Sales, Einstein for Platform, Einstein for Service, Einstein 1 Service, or Einstein GPT Service add-on",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-trust-layer"
+    "topicKey": "agentforce-trust-layer",
+    "scenarioDe": "Universal Containers möchte, dass sein Agentforce-Agent Fragen zum Bestellstatus auf Basis echter, aktueller Salesforce-Bestelldaten beantwortet, anstatt eine plausibel klingende, aber möglicherweise ungenaue Antwort allein aus allgemeinem Wissen zu erzeugen."
   },
   {
     "id": "read-adm-059",
@@ -4042,54 +3951,54 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Universal Containers wants to reduce the risk of its customer-facing Agentforce agent discussing competitor pricing or issuing unauthorized refunds, combining clear topic boundaries with strict technical enforcement and verification.",
+    "scenario": "Universal Containers plans to launch a customer-facing Agentforce agent that handles order questions. Leadership is concerned that prompt manipulation could trick the agent into discussing competitor pricing or triggering unauthorized refunds in production, so strict reliability before go-live is essential.",
     "questions": [
       {
         "id": "read-adm-059-q1",
         "type": "single-choice",
-        "text": "Which combination best enforces these boundaries reliably?",
+        "text": "Which approach best prevents these unwanted outcomes reliably?",
         "options": [
           {
             "id": "a",
             "text": "Agentforce Guardrails, technical action limits, and edge-case tests.",
             "correct": true,
-            "explanation": "Guardrails und Anweisungen steuern das Gesprächsverhalten; weil Textanweisungen allein kein ausnahmsloses Verbot garantieren, musst du Aktionen technisch per Berechtigungen/Flow-Logik begrenzen und Grenzfälle testen."
+            "explanation": "Agentforce-Guardrails und Subagent-Instructions steuern das Gesprächsverhalten; technische Aktionsgrenzen (Berechtigungen, Flow-Logik oder Agent-Script-Regeln) und Grenzwerttests sichern die Durchsetzung zuverlässig ab."
           },
           {
             "id": "b",
-            "text": "Extra sample Utterances added to the subagent test suite.",
+            "text": "Extra sample Utterances added to the subagent evaluation test suite.",
             "correct": false,
-            "explanation": "Utterances helfen bei der Themenerkennung, sie verhindern kein unerwünschtes Verhalten."
+            "explanation": "Utterances sind Beispielanfragen zum Testen. Sie zeigen Schwächen, verhindern aber kein unerwünschtes Verhalten."
           },
           {
             "id": "c",
-            "text": "A Grounding data library storing approved competitor tables.",
+            "text": "A Grounding data library storing approved competitor pricing tables.",
             "correct": false,
-            "explanation": "Verbindet Antworten mit echten Daten, verhindert aber nicht gezielt bestimmte Themen oder Aktionen."
+            "explanation": "Verbindet Antworten mit Referenzdaten, verhindert aber nicht gezielt unerwünschte Themen oder Aktionen."
           },
           {
             "id": "d",
-            "text": "A new Agent Action invoking an unrestricted Flow.",
+            "text": "A new Agent Action invoking an unrestricted autolaunched Flow directly.",
             "correct": false,
-            "explanation": "Fügt eine neue Fähigkeit hinzu, verhindert aber nicht gezielt ein bestimmtes Verhalten."
+            "explanation": "Fügt eine neue Fähigkeit ohne Zugriffsbeschränkung hinzu, statt Risiken technisch einzugrenzen."
           }
         ],
         "difficulty": "medium",
-        "questionTextDe": "Welche Kombination setzt diese Grenzen am zuverlässigsten durch?"
+        "questionTextDe": "Welcher Ansatz verhindert diese unerwünschten Ergebnisse am zuverlässigsten?"
       }
     ],
     "signalWordAnalysis": [
-      "'never discusses... or makes promises about... even if a customer directly asks' beschreibt eine harte, ausdrückliche Grenze, also ein Guardrail."
+      "'discussing competitor pricing or triggering unauthorized refunds' und 'strict reliability before go-live' beschreiben Risiko und Ziel; 'prevents these unwanted outcomes reliably' verlangt die Kombination aus Guardrails, technischer Begrenzung und Grenzwerttests."
     ],
-    "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Topic-Anweisungen definieren zulässiges Verhalten. Da eine bloße Textanweisung kein ausnahmsloses Verbot garantiert, müssen sensible Aktionen zusätzlich technisch über Berechtigungen/Logik eingeschränkt und durch Tests auf Grenzfälle abgesichert werden.",
+    "germanExplanation": "Plattform- und Agentforce-Guardrails sowie Subagent-Instructions definieren das zulässige Verhalten. In Kombination mit technischen Aktionsbeschränkungen über Berechtigungen oder deterministische Logik und gezielten Tests auf Grenzfälle lassen sich die Grenzen verlässlich durchsetzen.",
     "source": "Eigene Formulierung; Trailhead: Explore Agentforce Guardrails and Trust Patterns",
     "topicKey": "agentforce-guardrails",
-    "scenarioDe": "Universal Containers möchte das Risiko minimieren, dass ein kundenorientierter Agentforce-Agent über Wettbewerberpreise spricht oder unbefugte Erstattungen auslöst, und dazu klare thematische Grenzen mit technischer Durchsetzung und Tests kombinieren.",
+    "scenarioDe": "Universal Containers plant den Start eines kundenorientierten Agentforce-Agenten für Bestellfragen. Die Leitung befürchtet, dass gezielte Eingaben den Agenten dazu verleiten könnten, über Wettbewerberpreise zu sprechen oder unbefugte Erstattungen auszulösen; vor dem Produktivstart ist daher höchste Verlässlichkeit erforderlich.",
     "keyChangedIn": "2026-12-23.1",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/trusted-agentic-ai/explore-agentforce-guardrails-and-trust-patterns",
-      "edition": "Lightning Experience; Agentforce & Einstein Trust Layer",
-      "checkedAt": "2026-12-23"
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-24"
     }
   },
   {
@@ -4100,52 +4009,54 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Before letting customers interact with a new Agentforce agent, Universal Containers wants to run a structured series of test conversations covering typical and edge-case customer questions, to catch problems before go-live.",
+    "scenario": "Before letting customers interact with a new Agentforce agent in a sandbox, Universal Containers wants to simulate dozens of typical and edge-case conversations at once and automatically evaluate response accuracy and instruction adherence, instead of checking prompts one by one manually.",
     "questions": [
       {
         "id": "read-adm-060-q1",
         "type": "single-choice",
-        "text": "What should the administrator use to run these structured tests?",
+        "text": "Which capability should the administrator use to execute and score these large-scale pre-release checks?",
         "options": [
           {
             "id": "b",
-            "text": "The Conversation Preview inside Agentforce Builder (formerly Agent Builder) only.",
+            "text": "Only the Preview inside Agentforce Builder (formerly Agent Builder) for manual chats.",
             "correct": false,
-            "explanation": "Bietet nur einen einfachen, weniger strukturierten Testdialog, nicht die systematische Testabdeckung des Testing Centers."
+            "explanation": "Die Preview im Agentforce Builder (früher Agent Builder) dient einzelnen manuellen Testgesprächen, führt aber keine automatisierten Batch-Läufe samt Qualitätsauswertung über viele Szenarien hinweg aus."
           },
           {
             "id": "a",
-            "text": "The Agentforce Testing Center.",
+            "text": "The Agentforce Testing Center for batch test runs and automated scoring.",
             "correct": true,
-            "explanation": "Das Agentforce Testing Center ermöglicht strukturierte Testgespräche mit einem Agenten vor dem Go-Live."
+            "explanation": "Das Agentforce Testing Center ermöglicht strukturierte Testgespräche im Batch-Verfahren inklusive automatischer Auswertung vor dem Go-Live."
           },
           {
             "id": "c",
-            "text": "The Setup Audit Trail.",
+            "text": "The Setup Audit Trail log for reviewing recent administrative changes.",
             "correct": false,
             "explanation": "Protokolliert Konfigurationsänderungen, testet keine Agentengespräche."
           },
           {
             "id": "d",
-            "text": "A Report Subscription.",
+            "text": "A scheduled Report Subscription for emailing weekly service summaries.",
             "correct": false,
-            "explanation": "Versendet Reports nach Zeitplan, hat keinen Bezug zu Agentforce-Tests."
+            "explanation": "Versendet Reports nach Zeitplan und hat keinen Bezug zu Agentforce-Tests."
           }
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "questionTextDe": "Welche Funktion sollte der Administrator verwenden, um diese umfangreichen Prüfungen vor der Freigabe auszuführen und auszuwerten?"
       }
     ],
     "signalWordAnalysis": [
-      "'run a structured series of test conversations' und 'to catch problems before go-live' verweisen direkt auf das Agentforce Testing Center."
+      "'simulate dozens of typical and edge-case conversations at once' und 'automatically evaluate response accuracy and instruction adherence' verlangen automatisierte Testläufe im Paket (Batch) mit Auswertung statt manueller Einzelchats in der Preview."
     ],
-    "germanExplanation": "Das Agentforce Testing Center ist für systematische, strukturierte Tests eines Agenten vor dem produktiven Einsatz gedacht.",
+    "germanExplanation": "Während man in der Preview einzelne Gespräche auch strukturiert von Hand testen kann, unterstützt nur das Agentforce Testing Center automatisierte Batch-Testläufe über viele Szenarien hinweg inklusive automatischer Qualitätsauswertung vor dem Produktivstart.",
     "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=ai.agent_testing_center.htm&language=en_US&type=5",
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "agentforce-routing-boundaries-and-testing"
+    "topicKey": "agentforce-routing-boundaries-and-testing",
+    "scenarioDe": "Bevor Kunden mit einem neuen Agentforce-Agenten interagieren, möchte Universal Containers in einer Sandbox Dutzende typischer und grenzwertiger Gespräche auf einmal simulieren und Antwortgenauigkeit sowie Regelbefolgung automatisch bewerten lassen, statt Anfragen einzeln von Hand zu prüfen."
   },
   {
     "id": "read-fnd-036",
@@ -4377,7 +4288,7 @@
     ],
     "germanExplanation": "trust.salesforce.com zeigt in Echtzeit den Systemstatus, aktuelle Störungen und geplante Wartungsfenster und hilft, unternehmensweite Plattformausfälle von individuellen Problemen zu unterscheiden.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "topicKey": "salesforce-trust",
+    "topicKey": "salesforce-trust-status",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.basics_sf_concepts_terms.htm&type=5",
       "furtherUrls": [
@@ -4438,7 +4349,7 @@
     ],
     "germanExplanation": "Salesforce bietet mehrere spezialisierte Clouds innerhalb derselben Plattform; Agentforce Service (früher Service Cloud) ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten.",
     "source": "Eigene Formulierung, Struktur siehe Recherchebasis Kapitel 4.1/8",
-    "topicKey": "salesforce-products",
+    "topicKey": "sales-and-service-products",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -4976,7 +4887,7 @@
       "edition": "Lightning Experience, All Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "list-views",
+    "topicKey": "leads",
     "scenarioDe": "Ein Vertriebsmitarbeiter hat gerade ein Telefonat mit einem ganz neuen Interessenten beendet und möchte schnell einen neuen Lead-Datensatz anlegen, während er sich noch in der Listenansicht des Lead-Objekts befindet, ohne erst durch mehrere andere Bildschirme zu navigieren."
   },
   {
@@ -5572,7 +5483,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "An open-case report uses filters 1 = High priority, 2 = Critical priority, 3 = EMEA. The director needs counts by owner and a weekly email only when at least 40 cases match.",
-    "scenarioDe": "Ein Bericht nutzt Filter 1 = hohe Priorität, 2 = kritisch, 3 = EMEA. Die Leitung braucht Fallzahlen je Bearbeiter und eine wöchentliche E-Mail nur ab 40 Fällen.",
+    "scenarioDe": "Ein Bericht über offene Cases nutzt Filter 1 = hohe Priorität, 2 = kritisch, 3 = EMEA. Die Leitung braucht Fallzahlen je Bearbeiter und eine wöchentliche E-Mail nur ab 40 Fällen.",
     "questions": [
       {
         "id": "read-adm-exp-a1-q1",
@@ -5683,7 +5594,7 @@
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=analytics.filter_logic.htm&language=en_US&type=5",
       "edition": "both Salesforce Classic and Lightning Experience, Essentials, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=analytics.reports_subscribe_lex.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=analytics.reports_show_hide_details.htm&language=en_US&type=5"
@@ -5809,7 +5720,7 @@
     ],
     "germanExplanation": "Sharing gibt Datensätze frei; Feldsicherheit schützt Risk Notes. Zusätzliche Berechtigungszuweisungen entziehen bestehende Rechte nicht. Der Setup Audit Trail erfasst Änderungen der Konfiguration.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_user_setup_mgmt/lex_implementation_user_setup_mgmt_configure_user_access-hoc",
-    "topicKey": "organization-wide-defaults",
+    "topicKey": "criteria-based-sharing-rules",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&language=en_US&type=5",
       "furtherUrls": [
@@ -5941,7 +5852,7 @@
     ],
     "germanExplanation": "Die Formel liest den aktuellen Wert des verknüpften Datensatzes. Sichtbarkeitsfilter steuern die Komponente; die Aktivierung steuert die App-Zuweisung. Ausblenden auf einer Seite ersetzt keine Feldsicherheit.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/lightning_app_builder/lightning_app_builder_recordpage",
-    "topicKey": "lightning-app-builder",
+    "topicKey": "formula-fields",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.customize_cross_object.htm&language=en_US&type=5",
       "edition": "all editions",
@@ -5962,7 +5873,7 @@
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
     "scenario": "When an inspection changes to Failed, Salesforce must set a field before save and create a follow-up task. Editing a comment on an already Failed inspection must not create another task.",
-    "scenarioDe": "Wenn der Status einer Inspektion auf Failed wechselt, muss Salesforce vor dem Speichern ein Feld setzen und eine Folgeaufgabe erstellen. Wird der Kommentar einer bereits auf Failed stehenden Inspektion bearbeitet, darf keine weitere Aufgabe entstehen.",
+    "scenarioDe": "Wenn der Status einer Inspektion auf Failed wechselt, muss Salesforce ein Feld vor dem Speichern setzen und danach eine Folgeaufgabe erstellen. Wird der Kommentar einer bereits auf Failed stehenden Inspektion bearbeitet, darf keine weitere Aufgabe entstehen.",
     "questions": [
       {
         "id": "read-adm-exp-a4-q1",
@@ -6072,11 +5983,11 @@
     ],
     "germanExplanation": "Fast Field Updates aktualisiert das auslösende Objekt im Speichervorgang. After-Save kann andere Datensätze anlegen. Die Startbedingung erkennt den Übergang. Statuswechsel und unveränderter Status sind der Positiv- und Negativfall.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow",
-    "topicKey": "record-triggered-flow",
+    "topicKey": "before-save-flow",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_get_started_record_triggered_before_or_after_save.htm&language=en_US&type=5",
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "furtherUrls": [
         "https://help.salesforce.com/s/articleView?id=platform.automate_flow_build_working_with_conditions_record_triggered_flows.htm&language=en_US&type=5"
       ]
@@ -6185,8 +6096,8 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "Email-to-Case receives hardware requests. New cases must go to the Hardware queue. Open cases must be escalated after a time limit. Customers should get an initial acknowledgment.",
-    "scenarioDe": "Hardwareanfragen kommen per Email-to-Case. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden sollen eine Eingangsbestätigung erhalten.",
+    "scenario": "Email-to-Case receives new hardware requests with the Case Owner field on the Routing Address left blank. New cases must go to the Hardware queue. Open cases must be escalated after a time limit. Customers should get an initial acknowledgment.",
+    "scenarioDe": "Neue Hardwareanfragen kommen per Email-to-Case herein, wobei das Feld Case Owner an der Routing Address leer gelassen wurde. Neue Fälle gehen an die Hardware-Warteschlange. Offene Fälle werden nach einem Zeitlimit eskaliert; Kunden sollen eine Eingangsbestätigung erhalten.",
     "questions": [
       {
         "id": "read-adm-exp-a6-q1",
@@ -6260,16 +6171,17 @@
       "'initial acknowledgment' im Szenario.",
       "'matching template' in Teilfrage 2."
     ],
-    "germanExplanation": "Zuweisung bestimmt den Besitzer; Eskalation reagiert auf das Fallalter. Die Auto-Response Rule sendet die passende Eingangsbestätigung.",
+    "germanExplanation": "Da das Feld Case Owner an der Routing Address leer ist, greift die aktive Case Assignment Rule und bestimmt den Besitzer; Eskalation reagiert auf das Fallalter. Die Auto-Response Rule sendet die passende Eingangsbestätigung.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile/prep-for-service-and-support-applications",
     "evidence": {
       "url": "https://help.salesforce.com/s/articleView?id=service.creating_assignment_rules.htm&language=en_US&type=5",
       "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?id=000381831&language=en_US&type=1",
         "https://help.salesforce.com/s/articleView?id=service.rules_escalation_create.htm&language=en_US&type=5",
         "https://help.salesforce.com/s/articleView?id=service.creating_auto-response_rules.htm&language=en_US&type=5"
       ],
       "edition": "keine Angabe auf der Seite",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "assignment-and-escalation-rules"
   },
@@ -6281,8 +6193,8 @@
     "format": "scenario-reading",
     "difficulty": "medium",
     "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
-    "scenario": "A Chatter support group should be discoverable by nonmembers, but only members may read its posts. Eligible users should see Case Priority changes in the record feed.",
-    "scenarioDe": "Nichtmitglieder sollen die Chatter-Gruppe finden, aber keine Beiträge lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
+    "scenario": "A Chatter support group should be discoverable by nonmembers, but regular nonmembers must not read its posts. Eligible users should see Case Priority changes in the record feed.",
+    "scenarioDe": "Eine Chatter-Support-Gruppe soll für Nichtmitglieder auffindbar sein, aber reguläre Nichtmitglieder dürfen ihre Beiträge nicht lesen. Berechtigte Nutzer sollen Prioritätsänderungen im Case-Feed sehen.",
     "questions": [
       {
         "id": "read-adm-exp-a7-q1",
@@ -6294,7 +6206,7 @@
             "id": "a",
             "text": "Private",
             "correct": true,
-            "explanation": "Die Gruppe ist auffindbar, aber nur Mitglieder lesen die Beiträge."
+            "explanation": "Die Gruppe ist auffindbar, aber reguläre Nichtmitglieder dürfen die Beiträge nicht lesen (Nutzer mit „View All Data“ oder „Modify All Data“ ausgenommen)."
           },
           {
             "id": "b",
@@ -6306,11 +6218,11 @@
             "id": "c",
             "text": "Unlisted",
             "correct": false,
-            "explanation": "Diese Gruppe wäre für andere gar nicht auffindbar."
+            "explanation": "Diese Gruppe wäre für reguläre Nichtmitglieder gar nicht auffindbar."
           },
           {
             "id": "d",
-            "text": "Broadcast-only as a visibility setting",
+            "text": "Broadcast Only",
             "correct": false,
             "explanation": "„Broadcast Only“ regelt das Posten, nicht die Sichtbarkeit."
           }
@@ -6337,7 +6249,7 @@
           },
           {
             "id": "c",
-            "text": "Make the group Public",
+            "text": "Set the support group to Public",
             "correct": false,
             "explanation": "Die Gruppe hat mit dem Feed am Case nichts zu tun."
           },
@@ -6352,21 +6264,22 @@
       }
     ],
     "signalWordAnalysis": [
-      "'discoverable by nonmembers' und 'only members may read its posts' im Szenario.",
+      "'discoverable by nonmembers' und 'regular nonmembers must not read its posts' im Szenario.",
       "'record feed' und 'Case Priority changes' im Szenario.",
       "'Which two' in Teilfrage 2."
     ],
-    "germanExplanation": "Private Gruppen sind auffindbar; Unlisted-Gruppen regulär nicht. Feed Tracking am Objekt aktivieren und Priority als Feld auswählen.",
-    "source": "https://trailhead.salesforce.com/content/learn/modules/administrator-certification-prep-applications-activities-and-mobile",
+    "germanExplanation": "Private Gruppen sind auffindbar; Unlisted-Gruppen für reguläre Nichtmitglieder nicht. Feed Tracking am Objekt aktivieren und Priority als Feld auswählen. Voraussetzung für beides ist, dass Chatter in der Org aktiv ist – in neuen Orgs ist Chatter seit Summer ’26 standardmäßig ausgeschaltet (Setup > Chatter Settings > Edit > Enable).",
+    "source": "Salesforce Help (experience.collab_group_about.htm, experience.collab_feed_tracking.htm, experience.collab_chatter_default_off.htm)",
     "evidence": {
-      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_groups_parent.htm&language=en_US&type=5",
+      "url": "https://help.salesforce.com/s/articleView?id=experience.collab_group_about.htm&language=en_US&type=5",
       "furtherUrls": [
-        "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5"
+        "https://help.salesforce.com/s/articleView?id=experience.collab_feed_tracking.htm&language=en_US&type=5",
+        "https://help.salesforce.com/s/articleView?id=experience.collab_chatter_default_off.htm&language=en_US&type=5"
       ],
-      "edition": "Salesforce Classic and Lightning Experience; Group, Essentials, Professional, Enterprise, Performance, Unlimited, Developer, and Contact Manager Editions",
-      "checkedAt": "2026-12-23"
+      "edition": "both Salesforce Classic and Lightning Experience; Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-24"
     },
-    "topicKey": "chatter-groups-and-feed-tracking"
+    "topicKey": "feed-tracking"
   },
   {
     "id": "read-adm-exp-a8",
@@ -6459,9 +6372,134 @@
         "https://help.salesforce.com/s/articleView?id=ai.agent_builder_explore.htm&language=en_US&type=5"
       ],
       "edition": "Lightning Experience; Enterprise, Performance, Unlimited, and Developer Editions; required add-on licenses vary by agent type",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "topicKey": "agentforce-subagent-routing"
+  },
+  {
+    "id": "read-adm-062",
+    "certification": "administrator",
+    "examDomainId": "adm-productivity-collab",
+    "cefr": "B2",
+    "format": "scenario-reading",
+    "difficulty": "medium",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Sales reps at Universal Containers often meet several people from one account at the same time. Today, each Event can be linked to only one Contact, so reps log a copy of the meeting for every attendee. They want to log one Event, link all attending Contacts to it and see them on the Event record page.",
+    "questions": [
+      {
+        "id": "read-adm-062-q1",
+        "type": "multiple-select",
+        "text": "Which two actions should the administrator take? (Choose two.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Allow users to relate multiple contacts to events and tasks.",
+            "correct": true,
+            "explanation": "Diese Einstellung in den Activity Settings schaltet Shared Activities ein; danach lassen sich mehrere Contacts an ein Event hängen."
+          },
+          {
+            "id": "b",
+            "text": "Set the org-wide default for Activities to Controlled by Parent.",
+            "correct": false,
+            "explanation": "Das Sharing regelt, wer Activities sieht, nicht wie viele Contacts verknüpft werden."
+          },
+          {
+            "id": "c",
+            "text": "Create a Chatter group for the attendees and post the notes there.",
+            "correct": false,
+            "explanation": "Eine Gruppe mit Beiträgen verknüpft das Event nicht mit den Contacts."
+          },
+          {
+            "id": "d",
+            "text": "Add the Name related list to the event page layouts.",
+            "correct": true,
+            "explanation": "Damit die verknüpften Contacts auf der Datensatzseite erscheinen, muss die Related List Name auf dem Layout liegen."
+          }
+        ],
+        "difficulty": "medium",
+        "questionTextDe": "Welche zwei Aktionen sollte der Administrator ergreifen? (Zwei auswählen.)"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'only one Contact' beschreibt die heutige Grenze.",
+      "'link all attending Contacts' verlangt, mehrere Contacts an ein Event zu hängen.",
+      "'see them on the Event record page' verlangt, dass die verknüpften Contacts auf der Seite angezeigt werden."
+    ],
+    "germanExplanation": "Shared Activities wird in den Activity Settings mit Allow users to relate multiple contacts to events and tasks eingeschaltet; danach sind je Event oder Task bis zu 50 Contacts oder ein Lead möglich. Damit die Contacts auf der Datensatzseite erscheinen, gehört die Related List Name auf die Page Layouts von Events und Tasks. Abschalten geht nur über den Salesforce Support und kann Daten löschen. Die Einrichtung kann bis zu 48 Stunden oder länger dauern.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Vertriebsmitarbeiter bei Universal Containers treffen sich oft gleichzeitig mit mehreren Personen eines Accounts. Heute lässt sich jedes Event nur mit einem Contact verknüpfen, deshalb erfassen sie für jede teilnehmende Person eine Kopie des Termins. Sie möchten ein Event erfassen, alle teilnehmenden Contacts damit verknüpfen und diese auf der Event-Datensatzseite sehen.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sales.activities_enable_shared_activities.htm&type=5",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=sf.activities_shared_considerations.htm&type=5",
+        "https://help.salesforce.com/s/articleView?id=000380368&language=en_US&type=1"
+      ],
+      "edition": "Essentials, Professional, Enterprise, Performance, Unlimited, and Developer Editions",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "shared-activities"
+  },
+  {
+    "id": "read-adm-063",
+    "certification": "administrator",
+    "examDomainId": "adm-service-support",
+    "cefr": "B1",
+    "format": "scenario-reading",
+    "difficulty": "easy",
+    "disclaimer": "Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage.",
+    "scenario": "Support agents at Universal Containers add public comments to Cases and have all the permissions they need. The contacts on these Cases have valid email addresses and are not Self-Service portal users. No email about a new or changed public comment reaches them yet, although a suitable email template is already available for use.",
+    "questions": [
+      {
+        "id": "read-adm-063-q1",
+        "type": "single-choice",
+        "text": "Which support setting should the administrator configure to make this email notification possible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Select Notify Case Owner of New Case Comments in Support Settings.",
+            "correct": false,
+            "explanation": "Diese Einstellung informiert die für den Case zuständige Person, nicht den Contact."
+          },
+          {
+            "id": "b",
+            "text": "Set up a case auto-response rule that emails the contact on the Case.",
+            "correct": false,
+            "explanation": "Auto-Response Rules antworten auf neu angelegte Cases, nicht auf spätere Kommentare."
+          },
+          {
+            "id": "c",
+            "text": "Enable Case Comment Notification to Contacts and pick the template.",
+            "correct": true,
+            "explanation": "Diese Support-Einstellung macht die Benachrichtigung der Contacts bei hinzugefügten oder geänderten Kommentaren möglich, mit der gewählten Vorlage."
+          },
+          {
+            "id": "d",
+            "text": "Choose a Case Close Template that includes the latest comments.",
+            "correct": false,
+            "explanation": "Die Vorlage wird beim Schließen eines Case verwendet, nicht bei neuen Kommentaren."
+          }
+        ],
+        "difficulty": "easy",
+        "questionTextDe": "Welche Support-Einstellung sollte der Administrator konfigurieren, damit diese E-Mail-Benachrichtigung möglich wird?"
+      }
+    ],
+    "signalWordAnalysis": [
+      "'add public comments' nennt den Auslöser der gewünschten Benachrichtigung.",
+      "'are not Self-Service portal users' schließt Empfänger aus, an die keine solche E-Mail geht.",
+      "'No email about a new or changed public comment reaches them yet' beschreibt, was fehlt."
+    ],
+    "germanExplanation": "In den Support Settings gibt es Enable Case Comment Notification to Contacts. Sie macht die Benachrichtigung bei hinzugefügten oder geänderten Case-Kommentaren möglich; dazu wählt man eine Vorlage, die zur Verwendung verfügbar ist. Auf der Case-Edit-Seite wählt man für die E-Mail zusätzlich Send Customer Notification; die Option erscheint, wenn der Kommentar öffentlich ist und der Case einen Contact mit gültiger E-Mail-Adresse hat. An Contacts, die Self-Service-Portal-Benutzer sind, werden solche E-Mails nicht verschickt. Notify Case Owner of New Case Comments benachrichtigt dagegen die für den Case zuständige Person.",
+    "source": "Eigene Formulierung nach Muster offizieller Lernformate (Recherchebasis Kapitel 7.1)",
+    "scenarioDe": "Supportmitarbeiter bei Universal Containers fügen Cases öffentliche Kommentare hinzu und haben alle nötigen Berechtigungen. Die Contacts dieser Cases haben gültige E-Mail-Adressen und sind keine Self-Service-Portal-Benutzer. Noch erreicht sie keine E-Mail zu einem neuen oder geänderten öffentlichen Kommentar, obwohl eine passende E-Mail-Vorlage bereits zur Verwendung verfügbar ist.",
+    "evidence": {
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=customize_supportrules.htm",
+      "furtherUrls": [
+        "https://help.salesforce.com/s/articleView?language=en_US&id=service.case_comments_edit.htm&type=5"
+      ],
+      "edition": "keine Angabe auf der Seite",
+      "checkedAt": "2026-12-25"
+    },
+    "topicKey": "case-comment-notification"
   },
   {
     "id": "read-fnd-exp-f1",
@@ -6582,7 +6620,7 @@
     ],
     "germanExplanation": "Agentforce Sales (früher Sales Cloud) deckt Deals ab, Agentforce Service (früher Service Cloud) die Fallbearbeitung. Trailhead bietet Praxisübungen, eine Zertifizierungsprüfung weist die Kenntnisse nach. Der Salesforce-Marktplatz listet installierbare Erweiterungen.",
     "source": "https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate",
-    "topicKey": "salesforce-products",
+    "topicKey": "customer-360",
     "evidence": {
       "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-foundations-quick-look/get-to-know-salesforce-foundations",
       "furtherUrls": [
@@ -6722,7 +6760,7 @@
       "edition": "Lightning Experience, all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "lightning-navigation-and-utility-bar"
+    "topicKey": "app-launcher"
   },
   {
     "id": "read-fnd-exp-f3",
@@ -6854,7 +6892,7 @@
       "edition": "Lightning Experience and Salesforce Classic, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "account-and-contact"
+    "topicKey": "crm-basics"
   },
   {
     "id": "read-fnd-exp-f4",

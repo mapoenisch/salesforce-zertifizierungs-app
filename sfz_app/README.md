@@ -2,6 +2,8 @@
 
 Eine schlanke, lokale Lern-App zur Vorbereitung auf die Zertifizierungen **Salesforce Certified Platform Foundations** und **Salesforce Certified Platform Administrator** — mit Fokus auf Salesforce-Fachwissen und englisches Leseverständnis für die Prüfung.
 
+Aktuelle Fassung: **v2.0** (alle drei Lernpfade wählbar).
+
 Diese App wurde für die Mitlernenden der DBA-Weiterbildung zum Digital Sales Manager gebaut und ist für alle gedacht, die sich im Selbststudium auf eine der beiden Prüfungen vorbereiten.
 
 ---
@@ -101,8 +103,6 @@ Der Trainingsumfang ist bewusst eng gefasst auf das, was für das Bestehen der P
 
 Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüfung vorbereiten — unabhängig vom Vorwissen. Die App kennt drei Lernpfade, die sich in Umfang, Vorkenntnissen und Wochenplanung unterscheiden.
 
-**Zurzeit ist nur der Lernpfad Foundations wählbar.** Die beiden Administrator-Pfade werden überarbeitet und sind in der App als „Under construction“ sichtbar. Lernstände der pausierten Pfade bleiben gespeichert.
-
 **Empfohlen ist Foundations:** Diese Prüfung legst du am Ende der Weiterbildung ab. Die beiden Administrator-Pfade sind für später gedacht und empfohlen, wenn du als Salesforce-Administrator arbeiten möchtest.
 
 | Lernpfad | Für wen geeignet | Inhalt |
@@ -111,7 +111,7 @@ Für alle, die sich selbstständig auf die Foundations- oder Administrator-Prüf
 | **Administrator (mit Foundations-Grundwissen)** | Für später: Foundations-Stoff sicher beherrscht | Nur Administrator-Stoff, keine Wiederholung der Foundations-Grundlagen |
 | **Administrator (inkl. Foundations)** | Für später oder mit direktem Ziel Administrator, aber Foundations-Stoff noch nicht sicher | Woche 1–5 Foundations-Grundlagen, Woche 6–12 Administrator-Schwerpunkte, in einem gemeinsamen Plan |
 
-Sobald wieder mehrere Pfade wählbar sind, lässt sich der Lernpfad in den Einstellungen wechseln, ohne dass bereits erzielter Fortschritt verloren geht.
+Den Lernpfad wählst du beim ersten Start. In den Einstellungen kannst du ihn wechseln, ohne dass bereits erzielter Fortschritt verloren geht.
 
 ---
 
@@ -150,10 +150,10 @@ Eine Einheit läuft in Runden ab: Nach jeder Runde kann man freiwillig weiterler
 Drei Modi für gezieltes Üben abseits der Tageseinheit:
 
 - **Gezielt üben**: beliebig viele Fragen/Übungen nacheinander, mit Filtern (siehe unten) und der Option, einzelne Inhalte mit „Vormerken“ zu markieren.
-- **Mini-Prüfung**: 10 Fragen in 10 Minuten, auf Englisch, mit Auflösung am Ende. Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus allen Themen des Lernpfads ausgewählt; die Filter gelten hier nicht. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Unterbrechen (Zeit läuft weiter)**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
-- **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie bei der Mini-Prüfung. Es kann immer nur eine Prüfung gleichzeitig laufen.
+- **Tempotraining**: 10 Fragen in 10 Minuten, auf Englisch, mit Auflösung am Ende. Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus allen Themen des Lernpfads ausgewählt; die Filter gelten hier nicht. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Unterbrechen (Zeit läuft weiter)**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
+- **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie beim Tempotraining. Es kann immer nur eine Prüfung gleichzeitig laufen.
 
-Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Mini- und Vollprüfungen speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
+Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Tempotraining und Vollprüfung speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
 **Filteroptionen** für „Gezielt üben“. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
 
@@ -166,7 +166,7 @@ Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und fre
 
 ### Glossar
 
-Durchsuchbares Nachschlagewerk aller Salesforce-Fachbegriffe. Zu jedem Begriff:
+Durchsuchbares Nachschlagewerk der Salesforce-Fachbegriffe deines Lernpfads. Zu jedem Begriff:
 
 - Englischer Fachbegriff und deutsche Erklärung.
 - Salesforce-Kontext und Beispielsatz.
@@ -243,14 +243,15 @@ Neue Vokabeln werden beim ersten Kontakt nur als Karteikarte gezeigt (kein Wertu
 
 ## 7. Content-Umfang (aktueller Stand)
 
-| Inhaltstyp | Anzahl |
-|---|---|
-| Fachbegriffe (Vokabular) | 240 (84 Foundations, zurzeit im Glossar sichtbar) |
-| Definitions-Matching-Aufgaben | 110 |
-| Szenariofragen | 444 (260 Foundations, 184 Administrator) |
-| Reading-Passagen mit Verständnisfragen | 107 (127 Teilfragen) |
-| Praktische Übungsaufgaben (Playground/Developer Edition) | 30 |
-| Exam-Domains (Foundations + Administrator) | 12 |
+| Inhaltstyp | Foundations | Administrator | Gesamt |
+|---|---:|---:|---:|
+| Fachbegriffe (Vokabular) | 84 | 156 | 240 |
+| Definitions-Matching-Aufgaben | 42 | 68 | 110 |
+| Szenariofragen | 260 | 244 | 504 |
+| Reading-Passagen | 39 | 68 | 107 |
+| Teilfragen in den Reading-Passagen | 47 | 80 | 127 |
+| Praktische Übungsaufgaben (Playground/Developer Edition) | 8 | 22 | 30 |
+| Exam-Domains | 4 | 8 | 12 |
 
 Alle Inhalte sind selbst erstellt und eindeutig als synthetisch gekennzeichnet — sie orientieren sich in Umfang und Häufigkeit an der jeweiligen offiziellen Themengewichtung der Exam Outlines, sind aber keine Originalprüfungsfragen und keine "Exam Dumps".
 
@@ -351,7 +352,7 @@ Der Trainer ist vermutlich schon im Browser offen, oder ein anderes Programm nut
 Lernstand auf dem ersten Gerät exportieren (Einstellungen → Sicherung → Lernstand exportieren), Datei auf das zweite Gerät übertragen und dort importieren.
 
 **Ich habe aus Versehen einen falschen Lernpfad gewählt.**
-Zurzeit ist nur Foundations wählbar. Sobald die anderen Pfade fertig sind, lässt sich der Lernpfad in den Einstellungen wechseln, ohne dass Fortschritt verloren geht.
+Wechsle den Lernpfad unter **Einstellungen**. Dein Fortschritt bleibt dabei erhalten.
 
 ---
 

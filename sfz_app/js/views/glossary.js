@@ -149,8 +149,9 @@ export async function render(container, ctx) {
 
   // Treffer aus Lernpfaden, die der aktive Pfad nicht enthält: nur bei einer Suche und
   // ohne Themenfilter, weil die Prüfungsthemen an den Pfad gebunden sind.
+  // Wer nur Foundations lernt, sieht auch in der Suche nur Foundations.
   function otherPathMatches() {
-    if (!filters.search || filters.examDomainId !== "all") return [];
+    if (activePath === "foundations" || !filters.search || filters.examDomainId !== "all") return [];
     return indexedVocab
       .filter(({ v, termLower, explanationLower }) =>
         !certifications.includes(v.certification) &&

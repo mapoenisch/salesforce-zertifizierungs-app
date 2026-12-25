@@ -9,42 +9,61 @@ globalThis.localStorage = {
   removeItem: (key) => store.delete(key)
 };
 
-const { isOfferedContent, offeredPaths, supportedPath } = await import("../sfz_app/js/learningScope.js");
+const { isOfferedContent, isPausedPath, offeredPaths, supportedPath } = await import("../sfz_app/js/learningScope.js");
 const { state } = await import("../sfz_app/js/state.js");
 const { validateBackup } = await import("../sfz_app/js/exportImport.js");
 const { tourSteps } = await import("../sfz_app/js/tourSteps.js");
 const sm2 = await import("../sfz_app/js/sm2.js");
 
-test("Nur Foundations wird angeboten", () => {
-  assert.deepEqual(offeredPaths, ["foundations"]);
-  assert.equal(supportedPath("foundations"), "foundations");
-  assert.equal(supportedPath("administrator"), null);
-  assert.equal(supportedPath("administrator-full"), null);
+test("Alle drei Lernpfade sind wählbar", () => {
+  assert.deepEqual(offeredPaths, ["foundations", "administrator", "administrator-full"]);
+  for (const path of offeredPaths) {
+    assert.equal(supportedPath(path), path);
+    assert.equal(isPausedPath(path), false);
+  }
+  assert.equal(supportedPath("unbekannt"), null);
+  assert.equal(isPausedPath("unbekannt"), false);
 });
 
-test("Inhalte abgeschalteter Pfade gelten als nicht angeboten", () => {
+test("Inhalte beider Zertifizierungen werden angeboten", () => {
   assert.equal(isOfferedContent({ certification: "foundations" }), true);
-  assert.equal(isOfferedContent({ certification: "administrator" }), false);
+  assert.equal(isOfferedContent({ certification: "administrator" }), true);
 });
 
-test("Wer einen abgeschalteten Pfad hatte, wählt neu und bekommt einen Hinweis", () => {
-  assert.equal(state.settings.certificationPath, null);
+test("Ein gespeicherter Kombi-Pfad bleibt beim Start erhalten", () => {
+  assert.equal(state.settings.certificationPath, "administrator-full");
   assert.equal(state.settings.theme, "light");
-  assert.equal(state.pathPaused, true);
+  assert.equal(state.pathPaused, false);
 });
 
-test("Sicherung mit abgeschaltetem Pfad behält den Administrator-Lernstand", () => {
+test("Ein Lernpfad lässt sich weiterhin pausieren", () => {
+  const all = offeredPaths.splice(1);
+  try {
+    assert.equal(supportedPath("administrator"), null);
+    assert.equal(isPausedPath("administrator-full"), true);
+  } finally {
+    offeredPaths.push(...all);
+  }
+});
+
+test("Sicherung mit Administrator-Pfad stellt Pfad und Lernstand wieder her", () => {
   const content = { id: "def-adm-001", certification: "administrator", examDomainId: "adm-automation", cefr: "B1" };
   const record = sm2.emptyProgress(content, "definition");
-  const backup = {
+  const items = [{ content, contentType: "definition" }];
+  for (const certificationPath of ["administrator", "administrator-full"]) {
+    const backup = {
+      exportVersion: 1, trainer: "salesforce", learningProgress: [record], activityLog: [],
+      settings: { theme: "dark", certificationPath }
+    };
+    const restored = validateBackup(backup, items);
+    assert.deepEqual(restored.progress, [record]);
+    assert.deepEqual(restored.settings, { theme: "dark", certificationPath });
+  }
+  const unknown = {
     exportVersion: 1, trainer: "salesforce", learningProgress: [record], activityLog: [],
-    settings: { theme: "dark", certificationPath: "administrator" }
+    settings: { certificationPath: "unbekannt" }
   };
-  const restored = validateBackup(backup, [{ content, contentType: "definition" }]);
-  assert.equal(restored.progress.length, 1);
-  assert.deepEqual(restored.settings, { theme: "dark" });
-  assert.throws(() => validateBackup({ ...backup, settings: { certificationPath: "unbekannt" } },
-    [{ content, contentType: "definition" }]), /Einstellungen/);
+  assert.throws(() => validateBackup(unknown, items), /Einstellungen/);
 });
 
 test("Sicherung mit unmöglicher Zertifizierung gilt als beschädigt", () => {
@@ -68,6 +87,7 @@ test("Umsortierte Aufgaben behalten beim Import ihren Lernstand", () => {
   assert.equal(restored.progress[0].examDomainId, "fnd-ecosystem");
 });
 
-test("Tour nennt keine abgeschalteten Pfade", () => {
-  assert.doesNotMatch(JSON.stringify(tourSteps), /Administrator|Lernpfad wechseln/);
+test("Tour nennt die Administrator-Pfade und den Pfadwechsel", () => {
+  assert.match(tourSteps["#/onboarding"].at(-1).text, /Administrator-Pfade.*Wechseln kannst du jederzeit/);
+  assert.ok(tourSteps["#/settings"].some((step) => step.title === "Lernpfad wechseln"));
 });

@@ -2,10 +2,10 @@ const certifications = ["foundations", "administrator"];
 export const paths = ["foundations", "administrator", "administrator-full"];
 
 /**
- * Zurzeit wählbare Lernpfade. "administrator" und "administrator-full" sind vorübergehend
- * abgeschaltet: Inhalte und Lernstand bleiben erhalten. Zum Einschalten hier wieder ergänzen.
+ * Wählbare Lernpfade. Wer einen Pfad hier entfernt, pausiert ihn: Inhalte und Lernstand bleiben
+ * erhalten, der Einstieg erklärt die Pause.
  */
-export const offeredPaths = ["foundations"];
+export const offeredPaths = ["foundations", "administrator", "administrator-full"];
 
 export function belongsToTrainer(record) {
   return certifications.includes(record?.certification);
