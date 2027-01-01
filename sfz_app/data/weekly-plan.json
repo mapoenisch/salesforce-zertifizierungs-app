@@ -49,7 +49,11 @@
     "milestone": "Monat 1: Alle Grundbegriffe eingeführt, mindestens 70 % Trefferquote in Übungsfragen",
     "focusDomains": [
       "fnd-reports-dashboards"
-    ]
+    ],
+    "goal": {
+      "type": "practice",
+      "percent": 70
+    }
   },
   {
     "week": 5,
@@ -69,7 +73,11 @@
     "newVocabTarget": 0,
     "reviewsTarget": 58,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 2: mindestens 80 % im Tempotraining"
+    "milestone": "Monat 2: mindestens 80 % im Tempotraining",
+    "goal": {
+      "type": "mini",
+      "percent": 80
+    }
   },
   {
     "week": 7,
@@ -119,7 +127,11 @@
     "newVocabTarget": 0,
     "reviewsTarget": 58,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: mindestens 85 % in Simulationen, bereit zur Prüfung"
+    "milestone": "Monat 3: mindestens 85 % in Simulationen, bereit zur Prüfung",
+    "goal": {
+      "type": "foundations",
+      "percent": 85
+    }
   },
   {
     "week": 12,
@@ -181,7 +193,11 @@
     "milestone": "Monat 1: Configuration, Object Manager und Data-Grundlagen eingeführt, mindestens 65 % Trefferquote in Übungsfragen",
     "focusDomains": [
       "adm-data-analytics"
-    ]
+    ],
+    "goal": {
+      "type": "practice",
+      "percent": 65
+    }
   },
   {
     "week": 5,
@@ -234,7 +250,11 @@
     "focusDomains": [
       "adm-productivity-collab",
       "adm-agentforce"
-    ]
+    ],
+    "goal": {
+      "type": "mini",
+      "percent": 65
+    }
   },
   {
     "week": 9,
@@ -269,7 +289,11 @@
     "newVocabTarget": 0,
     "reviewsTarget": 83,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: mindestens 75 % im Tempotraining"
+    "milestone": "Monat 3: mindestens 75 % im Tempotraining",
+    "goal": {
+      "type": "mini",
+      "percent": 75
+    }
   },
   {
     "week": 12,
@@ -331,7 +355,11 @@
     "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards), Foundations-Tempotraining mit mindestens 65 % bestehen",
     "focusDomains": [
       "fnd-reports-dashboards"
-    ]
+    ],
+    "goal": {
+      "type": "mini",
+      "percent": 65
+    }
   },
   {
     "week": 5,
@@ -381,7 +409,11 @@
     "milestone": "Monat 2: Foundations abgeschlossen, Administrator-Kernthemen Configuration, Object Manager, Data & Analytics und Automation eingeführt, mindestens 65 % in Admin-Übungsfragen",
     "focusDomains": [
       "adm-automation"
-    ]
+    ],
+    "goal": {
+      "type": "practice",
+      "percent": 65
+    }
   },
   {
     "week": 9,
@@ -429,6 +461,10 @@
     "newVocabTarget": 0,
     "reviewsTarget": 77,
     "readingExercisesTarget": 0,
-    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, mindestens 75 % im Tempotraining, Administrator-Prüfung ablegen"
+    "milestone": "Monat 3: Administrator-Stoff vollständig eingeführt, mindestens 75 % im Tempotraining, Administrator-Prüfung ablegen",
+    "goal": {
+      "type": "mini",
+      "percent": 75
+    }
   }
 ]

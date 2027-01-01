@@ -170,14 +170,14 @@ export function clearExamResults()
 
 `practice` ist die Trefferquote aller beantworteten Prüfungsfragen außerhalb von Prüfungen im Zeitraum. Bei `mini` und den Vollprüfungen zählt das letzte Ergebnis dieses Typs im aktiven Pfad.
 
-- [ ] Tests: speichern und lesen; gleiche `sessionId` zweimal → ein Eintrag; beschädigter Speicher → leere Liste; Import aus v2.0 ohne Feld lässt vorhandene Ergebnisse stehen; „Lernstand löschen“ entfernt sie.
-- [ ] Test `getMonthGoal`: Foundations Monat 3 liefert `foundations 85`.
-- [ ] `examRun.js`: nach der Auswertung speichern. Offene gewertete Fragen zählen als nicht richtig, ungewertete zählen nicht. Genauso rechnet `results.js`, deshalb die Zahlen von dort übernehmen und nicht doppelt berechnen. Abgebrochene Prüfungen werden nicht gespeichert.
-- [ ] Sicherung: Feld `examResults` ergänzen und beim Import prüfen.
-- [ ] Meilensteinkarte: zuerst „Ziel: 80 % im Tempotraining · zuletzt 70 % am 12.01.2027“, darunter die bisherigen Mengen als „Aktivität“. Ohne Ergebnis: „Noch kein Ergebnis“ mit Knopf „Tempotraining öffnen“ → `#/quiz?mode=mini`. Der Knopf setzt den Fokus auf die passende Karte und startet keine Prüfung.
-- [ ] Neue Karte „Deine Prüfungen“ mit den letzten zehn Ergebnissen: Datum, Art, Prozent, bei Vollprüfungen die Bestehensgrenze aus `exams.json`.
-- [ ] E2E-Test: Tempotraining abgeben → Ergebnis steht unter „Fortschritt“, auch nach dem Neuladen.
-- [ ] Commit: `feat(app): Meilensteine zeigen echte Prüfungsergebnisse`
+- [x] Tests: speichern und lesen; gleiche `sessionId` zweimal → ein Eintrag; beschädigter Speicher → leere Liste; Import aus v2.0 ohne Feld lässt vorhandene Ergebnisse stehen; „Lernstand löschen“ entfernt sie.
+- [x] Test `getMonthGoal`: Foundations Monat 3 liefert `foundations 85`.
+- [x] `examRun.js`: nach der Auswertung speichern. Offene gewertete Fragen zählen als nicht richtig, ungewertete zählen nicht. Genauso rechnet `results.js`, deshalb die Zahlen von dort übernehmen und nicht doppelt berechnen. Abgebrochene Prüfungen werden nicht gespeichert.
+- [x] Sicherung: Feld `examResults` ergänzen und beim Import prüfen.
+- [x] Meilensteinkarte: zuerst „Ziel: 80 % im Tempotraining · zuletzt 70 % am 12.01.2027“, darunter die bisherigen Mengen als „Aktivität“. Ohne Ergebnis: „Noch kein Ergebnis“ mit Knopf „Tempotraining öffnen“ → `#/quiz?mode=mini`. Der Knopf setzt den Fokus auf die passende Karte und startet keine Prüfung.
+- [x] Neue Karte „Deine Prüfungen“ mit den letzten zehn Ergebnissen: Datum, Art, Prozent, bei Vollprüfungen die Bestehensgrenze aus `exams.json`.
+- [x] E2E-Test: Tempotraining abgeben → Ergebnis steht unter „Fortschritt“, auch nach dem Neuladen.
+- [x] Commit: `feat(app): Meilensteine zeigen echte Prüfungsergebnisse`
 
 Ältere Prüfungen lassen sich nicht nachtragen, weil ihr Gesamtergebnis nie gespeichert wurde.
 

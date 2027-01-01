@@ -107,7 +107,7 @@ export async function render(container, ctx) {
   dataCard.appendChild(el("h2", { text: "Sicherung" }));
   dataCard.appendChild(el("p", {
     class: "item-hint",
-    text: "Sichert Lernstand, Praxisaufgaben-Status und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
+    text: "Sichert Lernstand, Prüfungsergebnisse, Praxisaufgaben-Status und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
   }));
   dataCard.appendChild(el("p", {
     class: "item-hint",
@@ -180,6 +180,7 @@ export async function render(container, ctx) {
             : "Diese Sicherung enthält nur Einstellungen.") + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
           : `Die Sicherung enthält ${backup.progress.length} Fortschrittsdatensätze und ` +
             `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand, deine Praxisaufgaben und verwirft deine Sitzungsentwürfe.` +
+            (backup.examResults?.length ? " Prüfungsergebnisse aus der Sicherung kommen zu deinen vorhandenen dazu." : "") +
             (backup.skipped && (backup.skipped.progress || backup.skipped.activity)
               ? ` ${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten werden übersprungen.`
               : ""),

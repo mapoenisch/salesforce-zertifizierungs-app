@@ -2,6 +2,8 @@
 
 import { state, activePlan, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath, keyChangesOf, markManyForReview, summarizeActivity } from "../learning.js";
+import { goalResult, readExamResults } from "../examResults.js";
+import { examConfig, examPassed } from "../examSession.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
 
@@ -296,7 +298,14 @@ export async function render(container, ctx) {
   );
   const milestoneCard = el("div", { class: "card" });
   milestoneCard.appendChild(el("h2", { text: `${weeklyPlan.periodLabel(monthNumber, planWeeks)} · kumulierter Stand zum Meilenstein` }));
+  const goal = weeklyPlan.getMonthGoal(plan, monthNumber, certification);
+  const examResults = readExamResults().filter((result) => result.path === certification);
+  if (goal) {
+    const since = weeklyPlan.periodStart(state.settings.startDate, monthNumber, planWeeks);
+    milestoneCard.append(...renderGoal(goal, goalResult(goal, { results: examResults, activity, path: certification, since }), ctx));
+  }
   if (milestone) milestoneCard.appendChild(el("p", { class: "milestone", text: milestone }));
+  milestoneCard.appendChild(el("h3", { text: "Aktivität" }));
   for (const [label, actual, target] of weeklyPlan.GOAL_METRICS) {
     if (monthly.target[target] === 0 && monthly.actual[actual] === 0) {
       milestoneCard.appendChild(el("p", { class: "item-hint soll-empty", text: `${label}: Kein Soll in diesem ${planWeeks < 12 ? "Abschnitt" : "Monat"}` }));
@@ -304,7 +313,52 @@ export async function render(container, ctx) {
       milestoneCard.appendChild(progressBar(targetPercent(monthly.actual[actual], monthly.target[target]), `${label} · ${monthly.actual[actual]}/${monthly.target[target]}`));
     }
   }
-  formatsPanel.appendChild(milestoneCard);
+  formatsPanel.append(milestoneCard, renderExamHistory(examResults));
+}
+
+const GOAL_TEXTS = {
+  practice: { where: "bei Übungsfragen", open: "Gezielt üben öffnen", mode: "practice" },
+  mini: { where: "im Tempotraining", open: "Tempotraining öffnen", mode: "mini" },
+  foundations: { where: "in der Vollprüfung Foundations", open: "Vollprüfung öffnen", mode: "full" },
+  administrator: { where: "in der Vollprüfung Administrator", open: "Vollprüfung öffnen", mode: "full" }
+};
+const resultDate = ({ ts }) => formatDateDE(todayISO(new Date(ts)));
+
+/** Ziel des Meilensteins neben dem letzten Ergebnis. Ohne Ergebnis führt ein Knopf zur passenden Übungsart. */
+function renderGoal({ type, percent }, result, ctx) {
+  const { where, open, mode } = GOAL_TEXTS[type];
+  const target = `Ziel: ${percent} % ${where}`;
+  if (!result) {
+    return [
+      el("p", { class: "milestone-goal", text: `${target} · Noch kein Ergebnis` }),
+      el("button", {
+        class: "secondary-btn", text: open, attrs: { type: "button" },
+        on: { click: () => ctx.navigate(`#/quiz?mode=${mode}`) }
+      })
+    ];
+  }
+  const current = type === "practice"
+    ? `bisher ${result.percent} % aus ${result.answers} ${result.answers === 1 ? "Antwort" : "Antworten"}`
+    : `zuletzt ${result.percent} % am ${resultDate(result)}`;
+  return [el("p", { class: "milestone-goal", text: `${target} · ${current}` })];
+}
+
+/** Die letzten zehn Prüfungen des Lernpfads. */
+function renderExamHistory(results) {
+  const line = (result) => {
+    const { label, passing } = examConfig(result.type, state.content.exams);
+    const score = `${result.percent} % (${result.correct} von ${result.total})`;
+    const limit = passing == null ? ""
+      : `Bestehensgrenze ${passing} % ${examPassed(result.correct, result.total, passing) ? "erreicht" : "nicht erreicht"}`;
+    return el("li", { text: [resultDate(result), label, score, limit].filter(Boolean).join(" · ") });
+  };
+  return el("section", { class: "card", attrs: { "aria-labelledby": "exam-history-title" } }, [
+    el("h2", { text: "Deine Prüfungen", attrs: { id: "exam-history-title" } }),
+    results.length
+      ? el("ul", { class: "exam-history" }, results.slice(0, 10).map(line))
+      : el("p", { class: "item-hint", text: "Noch keine Prüfung abgegeben." }),
+    el("p", { class: "item-hint", text: "Ergebnisse sind ein Lernindikator, keine Bestehensgarantie. Prüfungen vor Version 2.1 fehlen hier, weil nur ihre Antworten gespeichert wurden." })
+  ]);
 }
 
 /** Leistung je Prüfungsthema, das wichtigste Thema zuerst. */

@@ -31,6 +31,7 @@ const FILES = [
   "js/contentLoader.js",
   "js/dailyQueue.js",
   "js/db.js",
+  "js/examResults.js",
   "js/examSession.js",
   "js/exportImport.js",
   "js/itemRenderer.js",

@@ -284,6 +284,10 @@ h2,
 h3,
 .active-path-banner,
 .plan-status-pill,
+.milestone-goal {
+  font-weight: 600;
+}
+
 .milestone {
   text-wrap: balance;
 }

@@ -37,6 +37,7 @@ export function fitPlan(weeklyPlan, path, startDate, examDate) {
 function mergeWeeks(week, group, planWeeks) {
   const sum = (key) => group.reduce((total, entry) => total + entry[key], 0);
   const focusDomains = [...new Set(group.flatMap((entry) => entry.focusDomains ?? []))];
+  const goal = group.findLast((entry) => entry.goal)?.goal;
   const milestone = group.findLast((entry) => entry.milestone)?.milestone ?? null;
   return {
     week,
@@ -47,6 +48,7 @@ function mergeWeeks(week, group, planWeeks) {
     reviewsTarget: Math.round(sum("reviewsTarget") * planWeeks / PLAN_WEEKS),
     readingExercisesTarget: sum("readingExercisesTarget"),
     milestone: milestone && milestone.replace(/^Monat \d/, `Abschnitt ${getMonthForWeek(week, planWeeks)}`),
+    ...(goal && { goal }),
     ...(focusDomains.length && { focusDomains })
   };
 }
@@ -190,6 +192,18 @@ export function getMonthMilestone(weeklyPlan, monthNumber, certification) {
   const weeksInMonth = weeklyPlan.filter((w) => w.certification === certification && getMonthForWeek(w.week, planWeeks) === monthNumber);
   const withMilestone = weeksInMonth.reverse().find((w) => w.milestone);
   return withMilestone ? withMilestone.milestone : null;
+}
+
+/** Messbares Ziel eines Plandrittels (das letzte darin) oder null. */
+export function getMonthGoal(weeklyPlan, monthNumber, path) {
+  const planWeeks = planLength(weeklyPlan, path);
+  return weeklyPlan.findLast((week) => week.certification === path && week.goal &&
+    getMonthForWeek(week.week, planWeeks) === monthNumber)?.goal ?? null;
+}
+
+/** Beginn eines Plandrittels. */
+export function periodStart(startDate, month, planWeeks) {
+  return weekDateRange(startDate, Math.floor((month - 1) * planWeeks / 3) + 1).weekStart;
 }
 
 /**
