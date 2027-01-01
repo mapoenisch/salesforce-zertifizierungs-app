@@ -200,3 +200,35 @@ export function clearExamResults()
 
 - **Weitere Administrator-Inhalte:** Das Audit empfahl, die Administrator-Pfade bis nach der Foundations-Prüfung wegzulassen. Sie sind seit v2.0 fertig und bleiben. Neue kommen vorerst nicht dazu.
 - **Mehr Fragen:** Der Bestand reicht, er muss nur in der Tageseinheit ankommen.
+
+## Umsetzungsprotokoll (1. Januar 2027)
+
+Alle fünf Teilaufträge sind auf dem Branch `umbau/produkt-audit-2027-01` umgesetzt. Push, Pull Request und Veröffentlichung stehen noch aus.
+
+| Teilauftrag | Commit | Ergebnis |
+|---|---|---|
+| 1 | `ebde9dc` | Die Tageseinheit führt neue Prüfungsfragen ein. |
+| 2 | `485222a` | Der Rückstand springt ab Woche 5 nicht mehr auf 84 Tage. |
+| 3 | `450a84f` | Der Lernplan richtet sich nach dem Prüfungstermin. |
+| 4 | `c093bfc` | Meilensteine zeigen echte Prüfungsergebnisse. |
+| 5 | `cf4d4ba` | Version 2.1 mit README, Offline-Dateien und Download-Paket. |
+
+### Prüfstand
+
+- `npm test`: 197 von 197 grün. `npm run test:e2e`: 7 von 7 grün, ausgeführt mit `E2E_CHANNEL=chrome`, weil der passende Playwright-Browser fehlt.
+- Update von v2.0 im Browser geprüft: offene Einheit, offene Vollprüfung, alte Sicherung und Offline-Start.
+- `tabs.mjs` fiel einmal aus („Umzug hat eine laufende Prüfung ersetzt“) und lief danach immer durch. Die Ursache ist nicht untersucht.
+- Die Schlussprüfung war eine Selbstprüfung, keine unabhängige zweite Prüfung.
+
+### Entscheidungen während der Umsetzung
+
+- Die Vorschau nennt nur die Zahl der Prüfungsfragen, der Hinweis auf Ersatzfragen entfällt.
+- Der Tutorialschritt „Neue Vokabel“ entfällt beim ersten Durchlauf, weil die Einheit mit einer Frage beginnt.
+- Der Zeitbedarf pro Tag zählt nur das noch offene Planpensum.
+- Die gemischte Kombi-Woche gibt es erst bei vier statt fünf Wochen.
+- Liegt der Prüfungstermin nach Import oder Löschen vor dem neuen Startdatum, wird er entfernt.
+- Das Übungsziel misst den aktuellen Monat oder Abschnitt, nicht alles seit Planstart.
+- „Deine Prüfungen“ zeigt nur den aktiven Lernpfad.
+- Ein Prüfungsergebnis bleibt auch erhalten, wenn das Speichern der Antworten scheitert. Die Wiederholung ersetzt es.
+- Eine abgelaufene, unbeantwortete Prüfung zählt als 0 %.
+- Bei einem Plan von nur einer Woche ist der Fokustext auf „Heute“ lang.
