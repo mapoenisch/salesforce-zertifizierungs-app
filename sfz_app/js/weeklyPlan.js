@@ -212,6 +212,7 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
   }
 
   const expected = { newVocab: 0, reviews: 0, readingExercises: 0 };
+  const targetDays = { newVocab: 0, reviews: 0, readingExercises: 0 }; // bisherige Tage aus Wochen mit Soll
   for (const w of pathWeeks) {
     let fraction = 0;
     if (w.week < weekNumber) fraction = 1;
@@ -222,6 +223,7 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
     if (!fraction) continue;
     for (const [, actualKey, targetKey] of GOAL_METRICS) {
       expected[actualKey] += w[targetKey] * fraction;
+      if (w[targetKey] > 0) targetDays[actualKey] += fraction * 7;
     }
   }
 
@@ -236,14 +238,11 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
     return { status: "on-track", label: "Plan-Status: Im Plan (alle Teilziele)", daysBehind: 0 };
   }
 
-  const currentTarget = getWeekTarget(weeklyPlan, Math.min(12, weekNumber), path);
+  // Gemessen am bisherigen Tempo des Teilziels: So ist der Rückstand nie größer als die Zeit seit dem Start.
   let daysBehind = 1;
-  for (const [, actualKey, targetKey] of GOAL_METRICS) {
+  for (const [, actualKey] of GOAL_METRICS) {
     const deficit = expected[actualKey] - actuals[actualKey];
-    if (deficit <= 0) continue;
-    const weekSum = currentTarget?.[targetKey] ?? totals[targetKey] / 12;
-    const dailyPace = Math.max(1, weekSum / 7);
-    daysBehind = Math.max(daysBehind, Math.round(deficit / dailyPace));
+    if (deficit > 0) daysBehind = Math.max(daysBehind, Math.round(deficit / expected[actualKey] * targetDays[actualKey]));
   }
   return {
     status: "behind",

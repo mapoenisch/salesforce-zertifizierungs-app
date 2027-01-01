@@ -91,17 +91,17 @@ Stellt man die Fragen einfach vor die anderen Formate, kommen bei 30 Minuten nur
 
 **Regel je Teilziel:** `Rückstand in Tagen = fehlende Menge ÷ bisheriges Soll × bisherige Plantage mit Soll`. Plantage mit Soll sind nur Tage aus Wochen, in denen dieses Teilziel größer als 0 ist. Es zählt das Teilziel mit dem größten Rückstand, mindestens 1 Tag. Damit kann der Wert nie größer sein als die Tage seit dem Start.
 
-- [ ] Tests mit `weekly-plan.json`, Pfad `foundations`, ohne Aktivität:
+- [x] Tests mit `weekly-plan.json`, Pfad `foundations`, ohne Aktivität:
 
 | Tage seit Start | 1 | 3 | 7 | 14 | 28 | 36 | 50 | 84 |
 |---|---|---|---|---|---|---|---|---|
 | heute | 1 | 3 | 7 | 14 | 84 | 84 | 84 | 84 |
 | erwartet | 1 | 3 | 7 | 14 | 28 | 29 | 43 | 77 |
 
-- [ ] Test: Tag 63, 70 von 84 Vokabeln, alle anderen Ziele erfüllt → 5 Tage.
-- [ ] Test für alle drei Pfade und jeden Tag von 1 bis 120: `daysBehind` ist höchstens so groß wie die Tage seit Start.
-- [ ] Umsetzen. Die Zustände „start“, „on-track“ und „completed“ bleiben unverändert.
-- [ ] Commit: `fix(app): Aufholbedarf springt ab Woche 5 nicht mehr auf 84 Tage`
+- [x] Test: Tag 63, 70 von 84 Vokabeln, alle anderen Ziele erfüllt → 5 Tage.
+- [x] Test für alle drei Pfade und jeden Tag von 1 bis 120: `daysBehind` ist höchstens so groß wie die Tage seit Start.
+- [x] Umsetzen. Die Zustände „start“, „on-track“ und „completed“ bleiben unverändert.
+- [x] Commit: `fix(app): Aufholbedarf springt ab Woche 5 nicht mehr auf 84 Tage`
 
 **Fertig, wenn:** Der Rückstand in allen Pfaden nie größer ist als die Tage seit Start.
 
