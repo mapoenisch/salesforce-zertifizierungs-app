@@ -1,14 +1,16 @@
 // views/settings.js — Theme, Tagesziel, Startdatum, JSON-Export/-Import.
 
-import { state, saveSettings } from "../state.js";
+import { state, activePlan, allLearnableContent, pathCertifications, saveSettings, subscribe } from "../state.js";
+import { summarizeActivity } from "../learning.js";
 import {
   chooseBackupFolder, isAutoBackupSupported, isShareSupported, readAutoBackupStatus, shareBackup, stopAutoBackup, writeBackupNow
 } from "../autoBackup.js";
 import { markExported } from "../backupReminder.js";
 import { createBackupFile, downloadBackup, exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
 import { offeredPaths } from "../learningScope.js";
+import { dailyMinutesNeeded, examCountdown, examDateError } from "../weeklyPlan.js";
 import { restartTour } from "../tourSteps.js";
-import { applyTheme, el, clear, confirmDialog, isCalendarDate } from "../utils.js";
+import { applyTheme, el, clear, confirmDialog, formatDateDE, isCalendarDate } from "../utils.js";
 
 export async function render(container, ctx) {
   clear(container);
@@ -59,7 +61,12 @@ export async function render(container, ctx) {
   startLabel.appendChild(el("span", { text: "Startdatum der 12-Wochen-Planung" }));
   const startInput = el("input", { attrs: { type: "date", name: "startDate", autocomplete: "off", value: state.settings.startDate } });
   startInput.addEventListener("change", () => {
-    if (isCalendarDate(startInput.value)) {
+    const { examDate } = state.settings;
+    if (isCalendarDate(startInput.value) && examDate && startInput.value > examDate) {
+      goalStatus.classList.add("status-error");
+      startInput.setAttribute("aria-invalid", "true");
+      goalStatus.textContent = "Das Startdatum liegt nach deinem Prüfungstermin. Ändere zuerst den Termin.";
+    } else if (isCalendarDate(startInput.value)) {
       saveSettings({ startDate: startInput.value });
       goalStatus.classList.remove("status-error");
       startInput.removeAttribute("aria-invalid");
@@ -73,6 +80,7 @@ export async function render(container, ctx) {
   });
   startLabel.appendChild(startInput);
   goalCard.appendChild(startLabel);
+  goalCard.append(...renderExamDate(ctx, goalStatus));
   goalCard.appendChild(goalStatus);
 
   container.appendChild(goalCard);
@@ -257,6 +265,57 @@ export async function render(container, ctx) {
   dangerCard.append(resetBtn, resetStatus);
 
   container.appendChild(dangerCard);
+}
+
+/** Optionaler Prüfungstermin samt Zeitbedarf. Er aktualisiert sich auch, wenn sich Tagesziel, Start oder Lernpfad ändern. */
+function renderExamDate(ctx, goalStatus) {
+  const input = el("input", { attrs: { type: "date", name: "examDate", autocomplete: "off" } });
+  const removeBtn = el("button", { class: "secondary-btn", text: "Termin entfernen", attrs: { type: "button" } });
+  const need = el("p", { class: "item-hint exam-need" });
+
+  function refresh() {
+    input.value = state.settings.examDate ?? "";
+    input.removeAttribute("aria-invalid");
+    removeBtn.hidden = !state.settings.examDate;
+    need.textContent = examNeedText();
+  }
+  function report(text, isError = false) {
+    goalStatus.classList.toggle("status-error", isError);
+    goalStatus.textContent = text;
+  }
+
+  input.addEventListener("change", () => {
+    const error = examDateError(input.value, state.settings.startDate);
+    if (error) {
+      input.setAttribute("aria-invalid", "true");
+      report(error, true);
+      return;
+    }
+    saveSettings({ examDate: input.value });
+    report(`Prüfungstermin auf ${formatDateDE(input.value)} gespeichert.`);
+  });
+  removeBtn.addEventListener("click", () => {
+    saveSettings({ examDate: null });
+    report("Prüfungstermin entfernt. Es gilt wieder der Plan über zwölf Wochen.");
+    input.focus();
+  });
+  ctx.signal.addEventListener("abort", subscribe(refresh), { once: true });
+  refresh();
+  return [el("label", { class: "filter-field" }, [el("span", { text: "Prüfungstermin (optional)" }), input]), removeBtn, need];
+}
+
+function examNeedText() {
+  const { certificationPath: path, startDate, examDate, dailySessionMinutesTarget } = state.settings;
+  const countdown = examCountdown(examDate);
+  if (!countdown) return "Mit einem Termin passt sich der Lernplan an die verbleibende Zeit an.";
+  if (countdown.days <= 0) return `${countdown.text}.`;
+  const certifications = pathCertifications(path);
+  const activity = state.activity.filter(({ certification }) => certifications.includes(certification));
+  const { answered } = summarizeActivity(activity, state.progressByContentId);
+  const openQuestions = allLearnableContent().filter(({ content, contentType }) =>
+    contentType === "question" && certifications.includes(content.certification) && !answered.has(content.id)).length;
+  const minutes = dailyMinutesNeeded(activePlan(), { activity, startDate, examDate, path, certifications, openQuestions });
+  return `Dafür brauchst du etwa ${minutes} Minuten pro Tag. Dein Tagesziel sind ${dailySessionMinutesTarget} Minuten.`;
 }
 
 /** Einmal einen Ordner wählen, danach sichert die App nach jeder Einheit und Prüfung selbst. */

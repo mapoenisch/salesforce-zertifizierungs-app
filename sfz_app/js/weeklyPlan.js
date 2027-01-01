@@ -1,6 +1,6 @@
-// weeklyPlan.js — Soll-Ist-Vergleich gegen den 12-Wochen-Lernplan.
+// weeklyPlan.js — Soll-Ist-Vergleich gegen den Lernplan (12 Wochen oder bis zum Prüfungstermin).
 
-import { addCalendarDays, todayISO } from "./utils.js";
+import { addCalendarDays, formatDateDE, isCalendarDate, todayISO } from "./utils.js";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -14,8 +14,80 @@ function calendarDay(date) {
   return Date.parse(todayISO(date) + "T00:00:00Z") / MS_PER_DAY;
 }
 
+const PLAN_WEEKS = 12;
+
 /** Geschätzte Minuten je Einheit des Wochenplans. */
 const MINUTES_PER_GOAL = { newVocabTarget: 1, reviewsTarget: 2, readingExercisesTarget: 4 };
+const MINUTES_PER_QUESTION = 3;
+
+/**
+ * Passt den Plan eines Lernpfads an den Prüfungstermin an. Ohne Termin oder ab zwölf vollen Wochen
+ * bleibt er unverändert. Sonst rücken Planwochen zusammen: Der neue Stoff wird addiert, die
+ * Wiederholungen behalten ungefähr ihre Last pro Woche.
+ */
+export function fitPlan(weeklyPlan, path, startDate, examDate) {
+  const weeks = weeklyPlan.filter((week) => week.certification === path);
+  if (!examDate) return weeks;
+  const planWeeks = Math.max(1, Math.floor(daysBetween(startDate, examDate) / 7));
+  if (planWeeks >= PLAN_WEEKS) return weeks;
+  return Array.from({ length: planWeeks }, (_, index) => mergeWeeks(index + 1,
+    weeks.filter(({ week }) => Math.floor((week - 1) * planWeeks / PLAN_WEEKS) === index), planWeeks));
+}
+
+function mergeWeeks(week, group, planWeeks) {
+  const sum = (key) => group.reduce((total, entry) => total + entry[key], 0);
+  const focusDomains = [...new Set(group.flatMap((entry) => entry.focusDomains ?? []))];
+  const milestone = group.findLast((entry) => entry.milestone)?.milestone ?? null;
+  return {
+    week,
+    certification: group[0].certification,
+    phase: group.some(({ phase }) => phase === "foundations") ? "foundations" : group[0].phase,
+    focus: [...new Set(group.map(({ focus }) => focus))].join(" + "),
+    newVocabTarget: sum("newVocabTarget"),
+    reviewsTarget: Math.round(sum("reviewsTarget") * planWeeks / PLAN_WEEKS),
+    readingExercisesTarget: sum("readingExercisesTarget"),
+    milestone: milestone && milestone.replace(/^Monat \d/, `Abschnitt ${getMonthForWeek(week, planWeeks)}`),
+    ...(focusDomains.length && { focusDomains })
+  };
+}
+
+/** Anzahl der Planwochen eines Lernpfads. */
+export function planLength(weeklyPlan, path) {
+  return Math.max(0, ...weeklyPlan.filter((week) => week.certification === path).map(({ week }) => week));
+}
+
+/** Kalendertage von einem JJJJ-MM-TT-Datum bis zum anderen. */
+function daysBetween(fromISO, toISO) {
+  return (Date.parse(toISO + "T00:00:00Z") - Date.parse(fromISO + "T00:00:00Z")) / MS_PER_DAY;
+}
+
+/** Meldung zu einem unbrauchbaren Prüfungstermin, sonst null. */
+export function examDateError(examDate, startDate) {
+  if (!isCalendarDate(examDate)) return "Ungültiges Datum. Mit „Termin entfernen“ löschst du den Termin.";
+  return examDate < startDate ? "Der Prüfungstermin liegt vor dem Startdatum." : null;
+}
+
+/** Resttage und Text zum Prüfungstermin oder null ohne Termin. */
+export function examCountdown(examDate, today = new Date()) {
+  if (!examDate) return null;
+  const days = daysBetween(todayISO(today), examDate);
+  if (days === 0) return { days, text: "Heute ist deine Prüfung" };
+  if (days < 0) return { days, text: `Dein Prüfungstermin war am ${formatDateDE(examDate)}` };
+  return { days, text: `noch ${days} ${days === 1 ? "Tag" : "Tage"} bis zur Prüfung` };
+}
+
+/** Minuten pro Tag, um offenes Planpensum und unbeantwortete Fragen bis zur Prüfung zu schaffen. Ab dem Prüfungstag null. */
+export function dailyMinutesNeeded(weeklyPlan, { activity, startDate, examDate, path, certifications, openQuestions, today = new Date() }) {
+  const countdown = examCountdown(examDate, today);
+  if (!countdown || countdown.days <= 0) return null;
+  const actual = computeActual(activity, new Date(startDate + "T00:00:00"), addCalendarDays(today, 1), certifications);
+  const weeks = weeklyPlan.filter((week) => week.certification === path);
+  const planMinutes = GOAL_METRICS.reduce((total, [, actualKey, targetKey]) => {
+    const open = weeks.reduce((sum, week) => sum + week[targetKey], 0) - actual[actualKey];
+    return total + Math.max(0, open) * MINUTES_PER_GOAL[targetKey];
+  }, 0);
+  return Math.ceil((planMinutes + openQuestions * MINUTES_PER_QUESTION) / countdown.days);
+}
 
 /** Zeitbedarf eines Lernpfads in Minuten, getrennt nach Lernplan und Praxisaufgaben. */
 export function estimatePathMinutes(weeklyPlan, practiceTasks, path, certifications) {
@@ -26,7 +98,7 @@ export function estimatePathMinutes(weeklyPlan, practiceTasks, path, certificati
   return { plan, practice };
 }
 
-/** Aktuelle Lernwoche, auch nach dem Ende des zwölfwöchigen Soll-Plans. */
+/** Aktuelle Lernwoche, auch nach dem Ende des Soll-Plans. */
 export function getCurrentWeekNumber(startDateISO, today = new Date()) {
   const start = new Date(startDateISO + "T00:00:00");
   const diffDays = calendarDay(today) - calendarDay(start);
@@ -87,9 +159,9 @@ function computeActual(activity, start, end, certifications) {
   return { newVocab, reviews, readingExercises, totalAnswers: scored.length, accuracy };
 }
 
-/** Summiert bis zum Ende des gewählten Monats, einschließlich früherer Planwochen. */
+/** Summiert bis zum Ende des gewählten Plandrittels (Monat oder Abschnitt), einschließlich früherer Planwochen. */
 export function computeMilestoneProgress(weeklyPlan, activity, startDate, month, path, certifications) {
-  const endWeek = month * 4;
+  const endWeek = Math.floor(month * planLength(weeklyPlan, path) / 3);
   const targets = weeklyPlan.filter((entry) => entry.certification === path && entry.week <= endWeek);
   const target = Object.fromEntries(GOAL_METRICS.map(([, , key]) =>
     [key, targets.reduce((sum, entry) => sum + entry[key], 0)]
@@ -99,9 +171,14 @@ export function computeMilestoneProgress(weeklyPlan, activity, startDate, month,
   return { target, actual: computeActual(activity, start, end, certifications) };
 }
 
-/** Ordnet eine Wochennummer ihrem Monatsmeilenstein zu (Wochen 1-4 = Monat 1, usw.). */
-export function getMonthForWeek(weekNumber) {
-  return Math.min(3, Math.ceil(weekNumber / 4));
+/** Ordnet eine Wochennummer ihrem Plandrittel zu (bei zwölf Wochen: Wochen 1-4 = Monat 1, usw.). */
+export function getMonthForWeek(weekNumber, planWeeks = PLAN_WEEKS) {
+  return Math.min(3, Math.ceil(weekNumber * 3 / planWeeks));
+}
+
+/** Ein gestauchter Plan hat keine Monate mehr, sondern drei Abschnitte. */
+export function periodLabel(month, planWeeks) {
+  return planWeeks < PLAN_WEEKS ? `Abschnitt ${month} von 3` : `Monat ${month}`;
 }
 
 /**
@@ -109,7 +186,8 @@ export function getMonthForWeek(weekNumber) {
  * `certification` ist hier wieder die Lernpfad-ID, wie bei getWeekTarget.
  */
 export function getMonthMilestone(weeklyPlan, monthNumber, certification) {
-  const weeksInMonth = weeklyPlan.filter((w) => w.certification === certification && getMonthForWeek(w.week) === monthNumber);
+  const planWeeks = planLength(weeklyPlan, certification);
+  const weeksInMonth = weeklyPlan.filter((w) => w.certification === certification && getMonthForWeek(w.week, planWeeks) === monthNumber);
   const withMilestone = weeksInMonth.reverse().find((w) => w.milestone);
   return withMilestone ? withMilestone.milestone : null;
 }
@@ -175,15 +253,15 @@ export function buildWeeklyRecommendation({ weekActual, weekTarget, weakDomains 
   }
   return weekTarget
     ? "Alle Wochenziele erreicht. Mit weiteren Einheiten festigst du den Stoff."
-    : "Der zwölfwöchige Plan ist abgeschlossen. Übe gezielt anhand deiner aktuellen Trefferquote.";
+    : "Dein Lernplan ist abgeschlossen. Übe gezielt anhand deiner aktuellen Trefferquote.";
 }
 
 /**
- * Berechnet einen kompakten Plan-Status ("Im Plan" vs. "X Tage Aufholbedarf") gegen das 12-Wochen-Ziel.
+ * Berechnet einen kompakten Plan-Status ("Im Plan" vs. "X Tage Aufholbedarf") gegen den gesamten Lernplan.
  *
  * Der Abschluss setzt die Erfüllung aller drei Teilziele voraus. „Im Plan“ vergleicht jedes
  * Teilziel einzeln mit seinem erwarteten Anteil; eine Summe kann ein fehlendes Teilziel nicht
- * mehr verdecken. Nach Woche 12 zählt der aktuelle Nachholstand bis heute, nicht nur bis zum
+ * mehr verdecken. Nach der letzten Planwoche zählt der aktuelle Nachholstand bis heute, nicht nur bis zum
  * historischen Planende.
  * @returns {{status: "start"|"on-track"|"behind"|"completed", label: string, daysBehind: number}}
  */
@@ -192,11 +270,12 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
   const elapsedDays = Math.max(0, Math.floor(calendarDay(today) - calendarDay(start)));
   const weekNumber = getCurrentWeekNumber(startDateISO, today);
   const pathWeeks = weeklyPlan.filter((w) => w.certification === path);
+  const planWeeks = planLength(weeklyPlan, path);
   const totals = Object.fromEntries(GOAL_METRICS.map(([, actualKey, targetKey]) => [
     actualKey,
     pathWeeks.reduce((sum, w) => sum + w[targetKey], 0)
   ]));
-  // Nachholaktivitäten nach Woche 12 verbessern den Status weiterhin.
+  // Nachholaktivitäten nach dem Planende verbessern den Status weiterhin.
   const actualStats = computeActual(activity, start, addCalendarDays(today, 1), certifications);
   const actuals = {
     newVocab: actualStats.newVocab,
@@ -205,9 +284,9 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
   };
   const allMet = GOAL_METRICS.every(([, actualKey]) => actuals[actualKey] >= totals[actualKey]);
 
-  if (weekNumber > 12) {
+  if (weekNumber > planWeeks) {
     if (allMet) {
-      return { status: "completed", label: "Plan-Status: 12-Wochen-Ziel erreicht (alle Teilziele)", daysBehind: 0 };
+      return { status: "completed", label: `Plan-Status: ${planWeeks}-Wochen-Ziel erreicht (alle Teilziele)`, daysBehind: 0 };
     }
   }
 
@@ -227,14 +306,14 @@ export function computePlanStatus(weeklyPlan, activity, startDateISO, path, cert
     }
   }
 
-  if (weekNumber <= 12 && Object.values(expected).every((value) => value <= 0)) {
+  if (weekNumber <= planWeeks && Object.values(expected).every((value) => value <= 0)) {
     return { status: "start", label: "Plan-Status: Dein Plan startet heute", daysBehind: 0 };
   }
 
   const onTrack = GOAL_METRICS.every(([, actualKey]) =>
     expected[actualKey] <= 0 || actuals[actualKey] >= expected[actualKey] * 0.9
   );
-  if (weekNumber <= 12 && onTrack) {
+  if (weekNumber <= planWeeks && onTrack) {
     return { status: "on-track", label: "Plan-Status: Im Plan (alle Teilziele)", daysBehind: 0 };
   }
 

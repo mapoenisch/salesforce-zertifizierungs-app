@@ -181,7 +181,7 @@ export const tourSteps = {
     {
       target: ".settings-goal-card",
       title: "Lernziel",
-      text: "Lege fest, wie viele Minuten du pro Tag lernen willst und wann dein 12-Wochen-Plan beginnt."
+      text: "Lege fest, wie viele Minuten du pro Tag lernen willst und wann dein Lernplan beginnt. Mit einem Prüfungstermin passt er sich an die verbleibende Zeit an."
     },
     {
       target: '[data-tour="restart"]',

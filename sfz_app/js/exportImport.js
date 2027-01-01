@@ -4,6 +4,7 @@ import { readLearningData, replaceLearningData } from "./db.js";
 import { belongsToTrainer, isPausedPath, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
+import { examDateError } from "./weeklyPlan.js";
 import { clearSessionDrafts, newSessionId } from "./sessionDrafts.js";
 import { markExported } from "./backupReminder.js";
 import {
@@ -199,11 +200,12 @@ function validateSettings(settings, legacy) {
   if (typeof settings !== "object" || Array.isArray(settings)) throw new Error("Die Einstellungen sind ungültig.");
 
   const path = supportedPath(settings.certificationPath);
-  const { theme, startDate, dailySessionMinutesTarget: minutes } = settings;
+  const { theme, startDate, examDate, dailySessionMinutesTarget: minutes } = settings;
   const legacyPath = legacy && [...LEGACY_CERTIFICATIONS, "hubspot-all"].includes(settings.certificationPath);
   if ((settings.certificationPath != null && !path && !legacyPath && !isPausedPath(settings.certificationPath)) ||
       (theme != null && !["dark", "light"].includes(theme)) ||
       (startDate != null && !isCalendarDate(startDate)) ||
+      (examDate != null && examDateError(examDate, startDate ?? "")) ||
       (minutes != null && (!Number.isInteger(minutes) || minutes < 5 || minutes > 120))) {
     throw new Error("Ein oder mehrere Werte in den Einstellungen sind ungültig.");
   }
@@ -211,6 +213,7 @@ function validateSettings(settings, legacy) {
     ...(path && { certificationPath: path }),
     ...(theme != null && { theme }),
     ...(startDate != null && { startDate }),
+    ...(examDate !== undefined && { examDate }),
     ...(minutes != null && { dailySessionMinutesTarget: minutes })
   };
 }

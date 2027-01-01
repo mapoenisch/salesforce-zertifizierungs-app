@@ -1,6 +1,6 @@
 // dailyQueue.js — Zusammenstellung der Tageseinheit, genutzt von Lernmodus und Startseite.
 
-import { state, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
+import { state, activePlan, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
 import { dueForPath } from "./learning.js";
 import { isConfidentError } from "./sm2.js";
 import * as weeklyPlan from "./weeklyPlan.js";
@@ -16,7 +16,7 @@ export function buildQueue(minutesOverride) {
   const certifications = pathCertifications(path);
   const weights = domainWeightMap();
   const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);
-  const target = weeklyPlan.getWeekTarget(state.content.weeklyPlan, weekNumber, path);
+  const target = weeklyPlan.getWeekTarget(activePlan(), weekNumber, path);
   const phaseCertifications = target ? [target.phase] : certifications;
   const focusDomains = target?.focusDomains || [];
   let fresh = allLearnableContent().filter(({ content }) =>
@@ -37,14 +37,18 @@ export function buildQueue(minutesOverride) {
     certifications.includes(content.certification)), state.progressByContentId).slice(0, SESSION_LIMITS.variants);
   const variantIds = new Set(freshItems.map((item) => item.content.id));
   const basicsLeft = fresh.some(({ contentType }) => contentType === "vocabulary" || contentType === "definition");
-  freshItems.push(...mixFresh(fresh.filter((item) => !variantIds.has(item.content.id)), freshLimits(basicsLeft)));
+  freshItems.push(...mixFresh(fresh.filter((item) => !variantIds.has(item.content.id)), freshLimits(basicsLeft, target)));
 
   return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
 }
 
-/** Tagesgrenzen für neue Inhalte. `basicsLeft`: Es gibt noch neue Vokabeln oder Definitionen. */
-export function freshLimits(basicsLeft) {
-  return { question: basicsLeft ? 2 : 6, vocabulary: 5, definition: 3, readingPassage: 1 };
+/**
+ * Tagesgrenzen für neue Inhalte. `basicsLeft`: Es gibt noch neue Vokabeln oder Definitionen.
+ * Ein gestauchter Plan (`weekTarget`) verlangt mehr Vokabeln pro Tag.
+ */
+export function freshLimits(basicsLeft, weekTarget) {
+  const vocabulary = Math.max(5, Math.ceil((weekTarget?.newVocabTarget ?? 0) / 7));
+  return { question: basicsLeft ? 2 : 6, vocabulary, definition: 3, readingPassage: 1 };
 }
 
 /** Mischt neue Inhalte reihum, damit kein Format das Zeitbudget allein verbraucht. */

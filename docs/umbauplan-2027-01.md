@@ -127,15 +127,15 @@ Stellt man die Fragen einfach vor die anderen Formate, kommen bei 30 Minuten nur
 3. Vokabel- und Lesetext-Soll werden addiert. Das Wiederholungs-Soll wird addiert, mit `N ÷ 12` multipliziert und gerundet, damit die Last pro Woche gleich bleibt.
 4. `focusDomains` werden vereinigt, `focus`-Texte mit „ + “ verbunden. `phase`: Kommt in der Gruppe „foundations“ vor, gilt „foundations“. `milestone` ist der letzte vorhandene der Gruppe.
 
-- [ ] Test Foundations, Start 2027-01-04, Prüfung 2027-02-08: 5 Wochen, Vokabel-Soll zusammen 84, Lesetexte zusammen 35, Wiederholungen je Woche 21/40/70/48/48, alle vier Themen spätestens in Woche 2.
-- [ ] Tests: Prüfung in 3 Tagen → 1 Woche mit allen Themen; Prüfung in 100 Tagen → unveränderter Plan; alle drei Pfade behalten ihre Vokabelsumme.
-- [ ] Test Kombi-Pfad mit 5 Wochen: Sind in einer gemischten Woche alle Foundations-Inhalte bekannt, zieht die Tageseinheit Administrator-Inhalte nach.
-- [ ] Test Einstellungen: ungültiger oder vor dem Startdatum liegender Termin wird abgelehnt; Sicherung mit und ohne `examDate` lässt sich importieren.
-- [ ] Einstellungen: Feld „Prüfungstermin (optional)“ und Knopf „Termin entfernen“ neben dem Startdatum. Darunter der Bedarf: „Dafür brauchst du etwa X Minuten pro Tag. Dein Tagesziel sind Y Minuten.“ X = Minuten aus `MINUTES_PER_GOAL` plus 3 Minuten je noch nie beantworteter Prüfungsfrage, geteilt durch die Resttage.
-- [ ] „Heute“: „Woche 2/5 · noch 24 Tage bis zur Prüfung“. Am Prüfungstag „Heute ist deine Prüfung“. Danach „Dein Prüfungstermin war am …“ mit Link zu den Einstellungen.
-- [ ] Fortschritt: Bei gestauchtem Plan „Abschnitt 1 von 3“ statt „Monat 1“, auch im Meilensteintext.
-- [ ] E2E-Test: Termin setzen, neu laden, Anzeige auf „Heute“ und „Fortschritt“ prüfen, bei 390 px ohne seitliches Scrollen.
-- [ ] Commit: `feat(app): Lernplan richtet sich nach dem Prüfungstermin`
+- [x] Test Foundations, Start 2027-01-04, Prüfung 2027-02-08: 5 Wochen, Vokabel-Soll zusammen 84, Lesetexte zusammen 35, Wiederholungen je Woche 21/40/70/48/48, alle vier Themen spätestens in Woche 2.
+- [x] Tests: Prüfung in 3 Tagen → 1 Woche mit allen Themen; Prüfung in 100 Tagen → unveränderter Plan; alle drei Pfade behalten ihre Vokabelsumme.
+- [x] Test Kombi-Pfad mit 5 Wochen: Sind in einer gemischten Woche alle Foundations-Inhalte bekannt, zieht die Tageseinheit Administrator-Inhalte nach.
+- [x] Test Einstellungen: ungültiger oder vor dem Startdatum liegender Termin wird abgelehnt; Sicherung mit und ohne `examDate` lässt sich importieren.
+- [x] Einstellungen: Feld „Prüfungstermin (optional)“ und Knopf „Termin entfernen“ neben dem Startdatum. Darunter der Bedarf: „Dafür brauchst du etwa X Minuten pro Tag. Dein Tagesziel sind Y Minuten.“ X = Minuten aus `MINUTES_PER_GOAL` plus 3 Minuten je noch nie beantworteter Prüfungsfrage, geteilt durch die Resttage.
+- [x] „Heute“: „Woche 2/5 · noch 24 Tage bis zur Prüfung“. Am Prüfungstag „Heute ist deine Prüfung“. Danach „Dein Prüfungstermin war am …“ mit Link zu den Einstellungen.
+- [x] Fortschritt: Bei gestauchtem Plan „Abschnitt 1 von 3“ statt „Monat 1“, auch im Meilensteintext.
+- [x] E2E-Test: Termin setzen, neu laden, Anzeige auf „Heute“ und „Fortschritt“ prüfen, bei 390 px ohne seitliches Scrollen.
+- [x] Commit: `feat(app): Lernplan richtet sich nach dem Prüfungstermin`
 
 **Fertig, wenn:** Bei 5 Wochen Restzeit alle Themen eingeplant sind und ohne Termin alles wie bisher aussieht.
 

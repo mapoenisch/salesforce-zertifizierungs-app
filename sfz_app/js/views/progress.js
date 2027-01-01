@@ -1,6 +1,6 @@
 // views/progress.js — Detaillierte Fortschrittsübersicht.
 
-import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
+import { state, activePlan, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath, keyChangesOf, markManyForReview, summarizeActivity } from "../learning.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
@@ -137,10 +137,12 @@ export async function render(container, ctx) {
 
   // Zielerreichung Woche + Wochenrückblick
   const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);
-  const weekTarget = weeklyPlan.getWeekTarget(state.content.weeklyPlan, weekNumber, certification);
+  const plan = activePlan();
+  const planWeeks = weeklyPlan.planLength(plan, certification);
+  const weekTarget = weeklyPlan.getWeekTarget(plan, weekNumber, certification);
   const weekActual = weeklyPlan.computeWeekActual(activity, state.settings.startDate, weekNumber, certifications);
-  const monthNumber = weeklyPlan.getMonthForWeek(weekNumber);
-  const milestone = weeklyPlan.getMonthMilestone(state.content.weeklyPlan, monthNumber, certification);
+  const monthNumber = weeklyPlan.getMonthForWeek(weekNumber, planWeeks);
+  const milestone = weeklyPlan.getMonthMilestone(plan, monthNumber, certification);
   const weekWeakDomains = weeklyPlan.getWeekWeakDomains(activity, state.settings.startDate, weekNumber, certifications, domains);
   const reviewRatePercent =
     weekTarget && weekTarget.reviewsTarget > 0 ? Math.round((weekActual.reviews / weekTarget.reviewsTarget) * 100) : null;
@@ -290,14 +292,14 @@ export async function render(container, ctx) {
   formatsPanel.appendChild(formats);
 
   const monthly = weeklyPlan.computeMilestoneProgress(
-    state.content.weeklyPlan, activity, state.settings.startDate, monthNumber, certification, certifications
+    plan, activity, state.settings.startDate, monthNumber, certification, certifications
   );
   const milestoneCard = el("div", { class: "card" });
-  milestoneCard.appendChild(el("h2", { text: `Monat ${monthNumber} · kumulierter Stand zum Meilenstein` }));
+  milestoneCard.appendChild(el("h2", { text: `${weeklyPlan.periodLabel(monthNumber, planWeeks)} · kumulierter Stand zum Meilenstein` }));
   if (milestone) milestoneCard.appendChild(el("p", { class: "milestone", text: milestone }));
   for (const [label, actual, target] of weeklyPlan.GOAL_METRICS) {
     if (monthly.target[target] === 0 && monthly.actual[actual] === 0) {
-      milestoneCard.appendChild(el("p", { class: "item-hint soll-empty", text: `${label}: Kein Soll in diesem Monat` }));
+      milestoneCard.appendChild(el("p", { class: "item-hint soll-empty", text: `${label}: Kein Soll in diesem ${planWeeks < 12 ? "Abschnitt" : "Monat"}` }));
     } else {
       milestoneCard.appendChild(progressBar(targetPercent(monthly.actual[actual], monthly.target[target]), `${label} · ${monthly.actual[actual]}/${monthly.target[target]}`));
     }
