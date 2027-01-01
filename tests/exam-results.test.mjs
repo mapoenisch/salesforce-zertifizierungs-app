@@ -130,3 +130,12 @@ test("Übungsziel zählt beantwortete Prüfungsfragen des Zeitraums außerhalb v
   assert.deepEqual(results.goalResult({ type: "practice", percent: 70 }, context), { percent: 67, answers: 3 });
   assert.equal(results.goalResult({ type: "practice", percent: 70 }, { ...context, activity: [] }), null);
 });
+
+test("Administrator-Übungsziel im Kombi-Pfad zählt keine Foundations-Antworten", () => {
+  const goal = plan.getMonthGoal(weeklyPlan, 2, "administrator-full");
+  const answer = (certification, correct) => ({ ts: "2027-02-10T10:00:00Z", contentType: "question", mode: "practice", certification, correct });
+  const context = { results: [], path: "administrator-full", since: new Date(2027, 1, 1) };
+  const foundations = [answer("foundations", true), answer("foundations", true)];
+  assert.equal(results.goalResult(goal, { ...context, activity: foundations }), null);
+  assert.deepEqual(results.goalResult(goal, { ...context, activity: [...foundations, answer("administrator", false)] }), { percent: 0, answers: 1 });
+});

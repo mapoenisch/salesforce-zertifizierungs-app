@@ -5,7 +5,7 @@ import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath,
 import { goalResult, readExamResults } from "../examResults.js";
 import { examConfig, examPassed } from "../examSession.js";
 import * as weeklyPlan from "../weeklyPlan.js";
-import { el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
+import { certLabel, el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
 
 export async function render(container, ctx) {
   clear(container);
@@ -325,9 +325,9 @@ const GOAL_TEXTS = {
 const resultDate = ({ ts }) => formatDateDE(todayISO(new Date(ts)));
 
 /** Ziel des Meilensteins neben dem letzten Ergebnis. Ohne Ergebnis führt ein Knopf zur passenden Übungsart. */
-function renderGoal({ type, percent }, result, ctx) {
+function renderGoal({ type, percent, certification }, result, ctx) {
   const { where, open, mode } = GOAL_TEXTS[type];
-  const target = `Ziel: ${percent} % ${where}`;
+  const target = `Ziel: ${percent} % ${certification ? `bei ${certLabel(certification)}-Übungsfragen` : where}`;
   if (!result) {
     return [
       el("p", { class: "milestone-goal", text: `${target} · Noch kein Ergebnis` }),

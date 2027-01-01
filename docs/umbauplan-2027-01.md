@@ -215,10 +215,10 @@ Alle fünf Teilaufträge sind auf dem Branch `umbau/produkt-audit-2027-01` umges
 
 ### Prüfstand
 
-- `npm test`: 199 von 199 grün. `npm run test:e2e`: 7 von 7 grün, ausgeführt mit `E2E_CHANNEL=chrome`, weil der passende Playwright-Browser fehlt.
+- `npm test`: 200 von 200 grün. `npm run test:e2e`: 7 von 7 grün, ausgeführt mit `E2E_CHANNEL=chrome`, weil der passende Playwright-Browser fehlt.
 - Update von v2.0 im Browser geprüft: offene Einheit, offene Vollprüfung, alte Sicherung und Offline-Start.
 - `tabs.mjs` fällt selten aus („Umzug hat eine laufende Prüfung ersetzt“). Ursache: Chrome gibt LocalStorage-Änderungen leicht verzögert an andere Tabs weiter, in einer Messung las ein Tab trotz Sperre in 9 von 400 Fällen den alten Wert. Der betroffene Code in `sessionDrafts.js` stammt aus v2.0 und ist hier nicht geändert.
-- Nach der Selbstprüfung hat Codex den Pull Request geprüft. Vier Befunde zu Speichern und Sicherung der Prüfungsergebnisse sind behoben, ebenso zwei ähnliche Stellen beim Löschen und in der Import-Vorschau.
+- Nach der Selbstprüfung hat Codex den Pull Request geprüft. Fünf Befunde zu Speicherung, Sicherung und Übungsziel sind behoben, ebenso zwei ähnliche Stellen beim Löschen und in der Import-Vorschau.
 
 ### Entscheidungen während der Umsetzung
 
@@ -228,6 +228,7 @@ Alle fünf Teilaufträge sind auf dem Branch `umbau/produkt-audit-2027-01` umges
 - Die gemischte Kombi-Woche gibt es erst bei vier statt fünf Wochen.
 - Liegt der Prüfungstermin nach Import oder Löschen vor dem neuen Startdatum, wird er entfernt.
 - Das Übungsziel misst den aktuellen Monat oder Abschnitt, nicht alles seit Planstart.
+- Das Übungsziel in Monat 2 des Kombi-Pfads zählt nur Administrator-Fragen (`goal.certification`).
 - „Deine Prüfungen“ zeigt nur den aktiven Lernpfad.
 - Ein Prüfungsergebnis bleibt auch erhalten, wenn das Speichern der Antworten scheitert. Die Wiederholung ersetzt es.
 - Eine abgelaufene, unbeantwortete Prüfung zählt als 0 %.

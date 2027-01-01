@@ -89,6 +89,12 @@ try {
   await show(examDay, "dashboard", "heute-pruefungstag");
   assert.equal(await week(examDay), "Heute ist deine Prüfung");
   await examDay.context().close();
+  // Im Kombi-Pfad nennt das Übungsziel in Monat 2 die Zertifizierung, für die es gilt.
+  const combined = await open({ certificationPath: "administrator-full", startDate: inDays(-35) });
+  await combined.goto(BASE + "/#/progress");
+  await combined.locator("#progress-tab-formats").click();
+  assert.match(await combined.locator("#progress-panel-formats").textContent(), /Ziel: 65 % bei Administrator-Übungsfragen · Noch kein Ergebnis/);
+
   const over = await open({ startDate: inDays(-20), examDate: inDays(-2) });
   await show(over, "dashboard", "heute-danach");
   assert.match(await week(over), new RegExp(`Dein Prüfungstermin war am ${formatDateDE(inDays(-2))}`));

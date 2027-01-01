@@ -53,13 +53,14 @@ export function clearExamResults() {
 
 /**
  * Aktueller Stand zu einem Meilensteinziel oder null ohne Ergebnis. „practice“ misst die Übungsfragen
- * seit `since`, sonst zählt das letzte Ergebnis dieser Prüfungsart im Lernpfad.
+ * seit `since`, mit `goal.certification` nur die dieser Zertifizierung, sonst zählt das letzte Ergebnis dieser Prüfungsart im Lernpfad.
  */
 export function goalResult(goal, { results, activity, path, since }) {
   if (goal.type !== "practice") {
     return results.filter((entry) => entry.type === goal.type && entry.path === path).sort(newestFirst)[0] ?? null;
   }
-  const answers = activity.filter(({ contentType, correct, mode, ts }) => contentType === "question" &&
+  const answers = activity.filter(({ contentType, correct, mode, ts, certification }) => contentType === "question" &&
+    (!goal.certification || certification === goal.certification) &&
     typeof correct === "boolean" && ["daily", "practice"].includes(mode) && new Date(ts) >= since);
   if (!answers.length) return null;
   return { percent: Math.round(answers.filter(({ correct }) => correct).length / answers.length * 100), answers: answers.length };
