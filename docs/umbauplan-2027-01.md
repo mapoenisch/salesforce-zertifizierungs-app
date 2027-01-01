@@ -189,11 +189,11 @@ export function clearExamResults()
 
 **Dateien:** `sfz_app/sw.js`, `sfz_app/data/manifest.json`, `package.json`, `README.md`, `sfz_app/README.md`, `sfz_app.zip`
 
-- [ ] `examResults.js` in die Offline-Dateiliste von `sw.js` aufnehmen, Inhaltsversion in `manifest.json` und `sw.js` gleich anheben.
-- [ ] README: Tageseinheit, Prüfungstermin und Meilensteine beschreiben.
-- [ ] Update prüfen: Lernstand, offene Prüfung und Sicherung aus v2.0 in der neuen Version fortsetzen, danach offline laden.
-- [ ] `npm test` und `npm run test:e2e` grün, dann Download-Paket neu bauen.
-- [ ] Commit: `chore(release): v2.1`
+- [x] `examResults.js` in die Offline-Dateiliste von `sw.js` aufnehmen, Inhaltsversion in `manifest.json` und `sw.js` gleich anheben.
+- [x] README: Tageseinheit, Prüfungstermin und Meilensteine beschreiben.
+- [x] Update prüfen: Lernstand, offene Prüfung und Sicherung aus v2.0 in der neuen Version fortsetzen, danach offline laden.
+- [x] `npm test` und `npm run test:e2e` grün, dann Download-Paket neu bauen.
+- [x] Commit: `chore(release): v2.1`
 - [ ] Push, Pull Request und Veröffentlichung entscheidet Marc. Ein Merge nach `main` aktualisiert die öffentliche Seite.
 
 ## Bewusst nicht enthalten
