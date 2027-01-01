@@ -173,19 +173,22 @@ export async function render(container, ctx) {
       if (ctx.signal.aborted) return;
       importBtn.removeAttribute("aria-disabled");
       importBtn.focus();
+      const hasResults = Boolean(backup.examResults?.length);
+      const resultsNote = hasResults ? " Prüfungsergebnisse aus der Sicherung kommen zu deinen vorhandenen dazu." : "";
       const confirmed = await confirmDialog(
         backup.settingsOnly
           ? (backup.skipped.progress || backup.skipped.activity
             ? "Der Lernstand in dieser Sicherung gehört nur zu nicht mehr vorhandenen Inhalten. Übernommen werden nur Einstellungen und erledigte Praxisaufgaben."
-            : "Diese Sicherung enthält nur Einstellungen.") + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
+            : hasResults ? "Diese Sicherung enthält Einstellungen und Prüfungsergebnisse, aber keinen weiteren Lernstand." : "Diese Sicherung enthält nur Einstellungen.") +
+            resultsNote + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
           : `Die Sicherung enthält ${backup.progress.length} Fortschrittsdatensätze und ` +
             `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand, deine Praxisaufgaben und verwirft deine Sitzungsentwürfe.` +
-            (backup.examResults?.length ? " Prüfungsergebnisse aus der Sicherung kommen zu deinen vorhandenen dazu." : "") +
+            resultsNote +
             (backup.skipped && (backup.skipped.progress || backup.skipped.activity)
               ? ` ${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten werden übersprungen.`
               : ""),
         {
-          confirmText: backup.settingsOnly ? "Einstellungen übernehmen" : "Lernstand ersetzen",
+          confirmText: backup.settingsOnly ? (hasResults ? "Sicherung übernehmen" : "Einstellungen übernehmen") : "Lernstand ersetzen",
           cancelText: "Abbrechen",
           danger: !backup.settingsOnly,
           signal: ctx.signal
@@ -204,6 +207,7 @@ export async function render(container, ctx) {
       if (backup.settingsOnly) {
         status.textContent = [
           settingsSaved ? "Einstellungen übernommen." : "Die Einstellungen konnten nicht übernommen werden.",
+          hasResults && resultsSaved && "Prüfungsergebnisse übernommen.",
           resultsWarning
         ].filter(Boolean).join(" ");
       } else {

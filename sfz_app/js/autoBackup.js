@@ -166,14 +166,20 @@ function parse(text) {
 
 /**
  * Steckt alles aus der vorhandenen Datei auch in der neuen Sicherung? Bei der eigenen Sicherung zählen
- * nur die Antworten: Vormerkungen und Häkchen kann man selbst wieder entfernen.
+ * nur Antworten und Prüfungsergebnisse: Vormerkungen und Häkchen kann man selbst wieder entfernen.
  */
 function isOlderCopy(text, backup) {
   const old = parse(text);
   if (!Array.isArray(old?.activityLog) || !Array.isArray(old.learningProgress)) return false;
   if (!containsAll(backup.activityLog.map(withoutId), old.activityLog.map(withoutId))) return false;
+  if (!containsAll(sessionIds(backup.examResults), sessionIds(old.examResults))) return false;
   return (Boolean(old.backupSource) && old.backupSource === backup.backupSource) ||
     (containsAll(backup.learningProgress ?? [], old.learningProgress) && containsAll(backup.practiceTaskState ?? [], old.practiceTaskState));
+}
+
+/** Eine nachgeholte Auswertung ersetzt ihr Ergebnis, deshalb zählt nur, welche Prüfungen enthalten sind. */
+function sessionIds(results) {
+  return (Array.isArray(results) ? results : []).map((entry) => entry?.sessionId ?? null);
 }
 
 /** Die laufende Nummer vergibt jede Datenbank selbst. */

@@ -73,6 +73,16 @@ async function emptyExam() {
   await tempotraining(page, { answer: false });
   const saved = await savedEntries(page, 0, exportedAt);
   assert.deepEqual(saved?.examResults.map(({ percent }) => percent), [0], "Leere Prüfung fehlt in der Sicherung");
+
+  // Die Vorschau beim Import nennt die Ergebnisse auch ohne Antworten in der Sicherung.
+  await page.goto(BASE + "/#/settings");
+  await page.locator("input[type='file']").setInputFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(saved)) });
+  const dialog = await page.locator("dialog[open]").innerText();
+  assert.match(dialog, /Prüfungsergebnisse aus der Sicherung kommen zu deinen vorhandenen dazu/);
+  assert.doesNotMatch(dialog, /nur Einstellungen/);
+  await page.locator("dialog[open] button", { hasText: "Sicherung übernehmen" }).click();
+  await page.waitForSelector("text=Prüfungsergebnisse übernommen.");
+  assert.equal((await examState(page)).results, 1, "dieselbe Prüfung zählt nach dem Import nur einmal");
 }
 
 /** Der Browser lehnt jede Änderung an den Prüfungsergebnissen ab. */

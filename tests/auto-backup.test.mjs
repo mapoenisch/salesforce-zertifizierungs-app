@@ -75,6 +75,25 @@ test("eine leere vorhandene Datei braucht keine Kopie", async () => {
   assert.equal((await writeToFolder(target, backup(activity(1)))).keptAs, null);
 });
 
+test("Prüfungsergebnisse ohne Antworten gehen nicht verloren", async () => {
+  const result = (sessionId) => ({
+    sessionId, type: "mini", path: "foundations", ts: "2027-01-12T10:00:00.000Z", correct: 0, total: 10, percent: 0
+  });
+  const mine = (ids, backupSource = "a") => ({ ...backup([]), backupSource, examResults: ids.map(result) });
+  const target = folder();
+  await writeToFolder(target, mine(["a1"]));
+  assert.equal((await writeToFolder(target, mine(["a1", "a2"]))).keptAs, null, "eigener neuerer Stand braucht keine Kopie");
+
+  const { keptAs } = await writeToFolder(target, mine(["b1"], "b"));
+  assert.deepEqual(read(target, keptAs).examResults.map(({ sessionId }) => sessionId), ["a1", "a2"]);
+
+  // Auch eine schon vorhandene Kopie wird nur ersetzt, wenn der neuere Stand ihre Ergebnisse enthält.
+  await writeToFolder(target, mine(["a3"]));
+  const second = await writeToFolder(target, mine(["b1"], "b"));
+  assert.notEqual(second.keptAs, keptAs);
+  assert.equal(read(target, keptAs).examResults.length, 2);
+});
+
 test("Vormerkungen und Praxis-Häkchen ohne Antworten gehen nicht verloren", async () => {
   const other = { ...backup([]), backupSource: "anderes-geraet" };
   const empty = { ...backup([]), learningProgress: [], practiceTaskState: [], backupSource: "dieses-geraet" };

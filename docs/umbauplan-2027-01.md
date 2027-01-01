@@ -215,10 +215,10 @@ Alle fünf Teilaufträge sind auf dem Branch `umbau/produkt-audit-2027-01` umges
 
 ### Prüfstand
 
-- `npm test`: 197 von 197 grün. `npm run test:e2e`: 7 von 7 grün, ausgeführt mit `E2E_CHANNEL=chrome`, weil der passende Playwright-Browser fehlt.
+- `npm test`: 199 von 199 grün. `npm run test:e2e`: 7 von 7 grün, ausgeführt mit `E2E_CHANNEL=chrome`, weil der passende Playwright-Browser fehlt.
 - Update von v2.0 im Browser geprüft: offene Einheit, offene Vollprüfung, alte Sicherung und Offline-Start.
-- `tabs.mjs` fiel einmal aus („Umzug hat eine laufende Prüfung ersetzt“) und lief danach immer durch. Die Ursache ist nicht untersucht.
-- Die Schlussprüfung war eine Selbstprüfung, keine unabhängige zweite Prüfung.
+- `tabs.mjs` fällt selten aus („Umzug hat eine laufende Prüfung ersetzt“). Ursache: Chrome gibt LocalStorage-Änderungen leicht verzögert an andere Tabs weiter, in einer Messung las ein Tab trotz Sperre in 9 von 400 Fällen den alten Wert. Der betroffene Code in `sessionDrafts.js` stammt aus v2.0 und ist hier nicht geändert.
+- Nach der Selbstprüfung hat Codex den Pull Request geprüft. Vier Befunde zu Speichern und Sicherung der Prüfungsergebnisse sind behoben, ebenso zwei ähnliche Stellen beim Löschen und in der Import-Vorschau.
 
 ### Entscheidungen während der Umsetzung
 
