@@ -95,7 +95,7 @@ test("Meilensteine haben das im Plan festgelegte Ziel", () => {
     .map(({ week, goal }) => `${week} ${goal.type} ${goal.percent}`);
   assert.deepEqual(goals("foundations"), ["4 practice 70", "6 mini 80", "11 foundations 85"]);
   assert.deepEqual(goals("administrator"), ["4 practice 65", "8 mini 65", "11 mini 75"]);
-  assert.deepEqual(goals("administrator-full"), ["4 mini 65", "8 practice 65", "12 mini 75"]);
+  assert.deepEqual(goals("administrator-full"), ["4 practice 65", "8 practice 65", "12 mini 75"]);
   assert.deepEqual(plan.getMonthGoal(weeklyPlan, 3, "foundations"), { type: "foundations", percent: 85 });
 });
 
@@ -129,6 +129,13 @@ test("Übungsziel zählt beantwortete Prüfungsfragen des Zeitraums außerhalb v
   };
   assert.deepEqual(results.goalResult({ type: "practice", percent: 70 }, context), { percent: 67, answers: 3 });
   assert.equal(results.goalResult({ type: "practice", percent: 70 }, { ...context, activity: [] }), null);
+});
+
+test("Kombi-Pfad misst Monat 1 an Foundations- und Monat 2 an Administrator-Fragen", () => {
+  assert.deepEqual([1, 2].map((month) => plan.getMonthGoal(weeklyPlan, month, "administrator-full").certification), ["foundations", "administrator"]);
+  const first = weeklyPlan.find(({ certification, week }) => certification === "administrator-full" && week === 4);
+  assert.match(first.milestone, /mindestens 65 % in Foundations-Übungsfragen/);
+  assert.doesNotMatch(first.milestone, /Tempotraining/);
 });
 
 test("Administrator-Übungsziel im Kombi-Pfad zählt keine Foundations-Antworten", () => {

@@ -348,16 +348,17 @@
     "week": 4,
     "certification": "administrator-full",
     "phase": "foundations",
-    "focus": "Reports & Dashboards + Foundations-Tempotraining",
+    "focus": "Reports & Dashboards + Foundations-Übungsfragen",
     "newVocabTarget": 21,
     "reviewsTarget": 45,
     "readingExercisesTarget": 8,
-    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards), Foundations-Tempotraining mit mindestens 65 % bestehen",
+    "milestone": "Monat 1: Foundations-Grundwissen vollständig eingeführt (Ecosystem, Navigation, Data Model, Reports & Dashboards), mindestens 65 % in Foundations-Übungsfragen",
     "focusDomains": [
       "fnd-reports-dashboards"
     ],
     "goal": {
-      "type": "mini",
+      "type": "practice",
+      "certification": "foundations",
       "percent": 65
     }
   },
