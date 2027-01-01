@@ -397,9 +397,10 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
     } catch {
       saveError = true;
     }
-    if (score.total) recordExamResult({ sessionId, type: exam.type, path, ts: new Date().toISOString(), ...score });
+    // Ohne gespeichertes Ergebnis bleibt der Entwurf für einen zweiten Versuch erhalten.
+    if (score.total && !recordExamResult({ sessionId, type: exam.type, path, ts: new Date().toISOString(), ...score })) saveError = true;
     if (!saveError && readDraft(draftKey)?.sessionId === sessionId) writeDraft(draftKey, null);
-    if (!saveError && aggregated.length) writeBackupNow();
+    if (!saveError && score.total) writeBackupNow();
     if (!host.isConnected) return;
 
     renderExamResults({ runHost, host, exam, graded, score, optionOrderByKey, expired, stored, saveError, showSetup, navigate });

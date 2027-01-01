@@ -48,13 +48,55 @@ async function savedEntries(page, count, after = null) {
   assert.equal(found, count, "Zahl der gesicherten Antworten");
 }
 
-async function tempotraining(page) {
+async function tempotraining(page, { answer = true } = {}) {
   await page.goto(BASE + "/#/quiz");
   await page.locator("button:has-text('Tempotraining starten')").click();
-  await page.locator(".exam-question .fall-option").first().click();
+  await page.waitForSelector(".exam-question .fall-option");
+  if (answer) await page.locator(".exam-question .fall-option").first().click();
   await page.locator(".exam-actions button:has-text('Abgeben')").click();
   await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
   await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')");
+}
+
+const examState = (page) => page.evaluate(() => ({
+  results: JSON.parse(localStorage.getItem("salesforce-trainer-exam-results") || "[]").length,
+  drafts: Object.keys(localStorage).filter((key) => key.startsWith("sfz_mini_exam_v1") && localStorage.getItem(key)).length
+}));
+
+/** Eine Prüfung ganz ohne Antworten wird trotzdem gesichert. */
+async function emptyExam() {
+  const page = await open(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory(); });
+  await page.goto(BASE + "/#/settings");
+  await page.locator("button:has-text('Ordner auswählen')").click();
+  await page.waitForSelector("text=/Zuletzt gesichert/");
+  const { exportedAt } = JSON.parse(await readFile(page));
+  await tempotraining(page, { answer: false });
+  const saved = await savedEntries(page, 0, exportedAt);
+  assert.deepEqual(saved?.examResults.map(({ percent }) => percent), [0], "Leere Prüfung fehlt in der Sicherung");
+}
+
+/** Lässt sich das Ergebnis nicht speichern, bleibt die Prüfung für einen zweiten Versuch erhalten. */
+async function fullStorage() {
+  const page = await open(() => {});
+  await page.evaluate(() => {
+    const { setItem } = Storage.prototype;
+    Storage.prototype.setItem = function limited(key, value) {
+      if (key === "salesforce-trainer-exam-results") throw new DOMException("voll", "QuotaExceededError");
+      return setItem.call(this, key, value);
+    };
+  });
+  await tempotraining(page);
+  assert.equal(await page.locator("[role=alert]", { hasText: "Speichern zu wiederholen" }).count(), 1, "Hinweis auf fehlgeschlagenes Speichern fehlt");
+  assert.deepEqual(await examState(page), { results: 0, drafts: 1 });
+
+  // Nach dem Neuladen ist wieder Platz: Ergebnis nachgetragen, Antwort nicht doppelt gezählt.
+  await page.reload();
+  await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')");
+  assert.deepEqual(await examState(page), { results: 1, drafts: 0 });
+  assert.equal(await page.evaluate(async () => {
+    const { createBackup } = await import("./js/exportImport.js");
+    return (await createBackup()).activityLog.length;
+  }), 1);
 }
 
 async function withFolder() {
@@ -168,7 +210,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
-  await Promise.all([withFolder(), withoutFolder(), plain()]);
+  await Promise.all([withFolder(), withoutFolder(), plain(), emptyExam(), fullStorage()]);
   assert.deepEqual(errors, [], `Browser-Fehler: ${errors.join(" | ")}`);
   console.log("Sicherung geprüft: Ordner, Teilen und Download.");
 } finally {
