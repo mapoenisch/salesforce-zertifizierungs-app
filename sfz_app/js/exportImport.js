@@ -250,20 +250,20 @@ export async function restoreBackup({ progress, activity, settings, settingsOnly
     // Der vorhandene Lernstand bleibt, deshalb kommen die Häkchen nur hinzu.
     importPracticeTaskState([...readDonePracticeTaskIds(), ...practiceTaskState]);
   }
-  if (examResults.length) importExamResults(examResults);
-  return { settingsSaved: restoreSettings(settings), draftsCleared };
+  const resultsSaved = !examResults.length || importExamResults(examResults);
+  return { settingsSaved: restoreSettings(settings), draftsCleared, resultsSaved };
 }
 
 export async function resetAllProgress() {
   const afterCommit = await replaceLearningData([], [], () => {
     const cleared = clearSessionDrafts();
     clearPracticeTaskState();
-    clearExamResults();
+    const resultsCleared = clearExamResults();
     forgetBackupSource();
-    return { draftsCleared: cleared };
+    return { draftsCleared: cleared, resultsCleared };
   });
   await refreshLearningData();
-  return { settingsSaved: restoreSettings({ startDate: todayISO() }), draftsCleared: afterCommit.draftsCleared };
+  return { settingsSaved: restoreSettings({ startDate: todayISO() }), ...afterCommit };
 }
 
 function restoreSettings(settings) {

@@ -193,7 +193,8 @@ export async function render(container, ctx) {
       );
       if (!confirmed || ctx.signal.aborted) return;
       importBtn.setAttribute("aria-disabled", "true");
-      const { settingsSaved, draftsCleared } = await restoreBackup(backup);
+      const { settingsSaved, draftsCleared, resultsSaved } = await restoreBackup(backup);
+      const resultsWarning = !resultsSaved && "Die Prüfungsergebnisse konnten nicht übernommen werden. Gib Speicherplatz frei und importiere die Sicherung noch einmal.";
       applyTheme(state.settings.theme);
       themeToggle.textContent = state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln";
       const pathSelect = container.querySelector('select[name="certificationPath"]');
@@ -201,7 +202,10 @@ export async function render(container, ctx) {
       minutesInput.value = state.settings.dailySessionMinutesTarget;
       startInput.value = state.settings.startDate;
       if (backup.settingsOnly) {
-        status.textContent = settingsSaved ? "Einstellungen übernommen." : "Die Einstellungen konnten nicht übernommen werden.";
+        status.textContent = [
+          settingsSaved ? "Einstellungen übernommen." : "Die Einstellungen konnten nicht übernommen werden.",
+          resultsWarning
+        ].filter(Boolean).join(" ");
       } else {
         status.textContent = [
           "Lernstand importiert.",
@@ -209,6 +213,7 @@ export async function render(container, ctx) {
             ? `${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten wurden übersprungen.`
             : "",
           !settingsSaved && "Die Einstellungen konnten nicht übernommen werden.",
+          resultsWarning,
           !draftsCleared && "Die Sitzungsentwürfe konnten nicht gelöscht werden."
         ].filter(Boolean).join(" ");
       }
@@ -246,11 +251,12 @@ export async function render(container, ctx) {
       });
       if (!confirmed || ctx.signal.aborted) return;
       resetBtn.setAttribute("aria-disabled", "true");
-      const { settingsSaved, draftsCleared } = await resetAllProgress();
-      if (!settingsSaved || !draftsCleared) {
+      const { settingsSaved, draftsCleared, resultsCleared } = await resetAllProgress();
+      if (!settingsSaved || !draftsCleared || !resultsCleared) {
         resetStatus.textContent = [
           "Lernstand gelöscht.",
           !settingsSaved && "Das Startdatum konnte nicht gespeichert werden.",
+          !resultsCleared && "Die Prüfungsergebnisse konnten nicht gelöscht werden.",
           !draftsCleared && "Die Sitzungsentwürfe konnten nicht gelöscht werden."
         ].filter(Boolean).join(" ");
         return;

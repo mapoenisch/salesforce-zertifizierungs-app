@@ -65,6 +65,24 @@ test("Sicherung nimmt Ergebnisse mit, eine aus v2.0 lässt vorhandene stehen", a
   }
 });
 
+test("Import meldet, wenn die Prüfungsergebnisse keinen Platz finden", async () => {
+  const saved = validateBackup(JSON.parse(JSON.stringify(buildBackup({
+    progress: [], activity: [], settings: { theme: "light" }, practiceTaskIds: [], examResults: [entry("a")]
+  }))), []);
+  assert.equal((await restoreBackup(saved)).resultsSaved, true);
+  const { setItem } = localStorage;
+  localStorage.setItem = (key, value) => {
+    if (key === KEY) throw new Error("voll");
+    setItem(key, value);
+  };
+  try {
+    const { resultsSaved, settingsSaved } = await restoreBackup(saved);
+    assert.deepEqual({ resultsSaved, settingsSaved }, { resultsSaved: false, settingsSaved: true });
+  } finally {
+    localStorage.setItem = setItem;
+  }
+});
+
 test("Ergebnis zählt offene gewertete Fragen als nicht richtig, ungewertete gar nicht", () => {
   const graded = (correct, selected, scored = true) => ({ correct, selected: new Set(selected ? ["x"] : []), scored });
   assert.deepEqual(examScore([graded(true, true), graded(false, true), graded(false, false), graded(true, true, false)]),

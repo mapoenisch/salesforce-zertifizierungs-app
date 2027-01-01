@@ -75,16 +75,21 @@ async function emptyExam() {
   assert.deepEqual(saved?.examResults.map(({ percent }) => percent), [0], "Leere Prüfung fehlt in der Sicherung");
 }
 
+/** Der Browser lehnt jede Änderung an den Prüfungsergebnissen ab. */
+const blockResults = (page) => page.evaluate(() => {
+  for (const method of ["setItem", "removeItem"]) {
+    const original = Storage.prototype[method];
+    Storage.prototype[method] = function limited(key, ...rest) {
+      if (key === "salesforce-trainer-exam-results") throw new DOMException("voll", "QuotaExceededError");
+      return original.call(this, key, ...rest);
+    };
+  }
+});
+
 /** Lässt sich das Ergebnis nicht speichern, bleibt die Prüfung für einen zweiten Versuch erhalten. */
 async function fullStorage() {
   const page = await open(() => {});
-  await page.evaluate(() => {
-    const { setItem } = Storage.prototype;
-    Storage.prototype.setItem = function limited(key, value) {
-      if (key === "salesforce-trainer-exam-results") throw new DOMException("voll", "QuotaExceededError");
-      return setItem.call(this, key, value);
-    };
-  });
+  await blockResults(page);
   await tempotraining(page);
   assert.equal(await page.locator("[role=alert]", { hasText: "Speichern zu wiederholen" }).count(), 1, "Hinweis auf fehlgeschlagenes Speichern fehlt");
   assert.deepEqual(await examState(page), { results: 0, drafts: 1 });
@@ -97,6 +102,17 @@ async function fullStorage() {
     const { createBackup } = await import("./js/exportImport.js");
     return (await createBackup()).activityLog.length;
   }), 1);
+
+  // Import und Löschen sagen es ebenfalls, wenn die Prüfungsergebnisse nicht mitkommen.
+  const text = await page.evaluate(async () => JSON.stringify(await (await import("./js/exportImport.js")).createBackup()));
+  await page.goto(BASE + "/#/settings");
+  await blockResults(page);
+  await page.locator("input[type='file']").setInputFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(text) });
+  await page.locator("dialog[open] button", { hasText: "Lernstand ersetzen" }).click();
+  await page.waitForSelector("text=/Lernstand importiert.*Prüfungsergebnisse konnten nicht übernommen werden/");
+  await page.locator("button:has-text('Lernfortschritt löschen')").click();
+  await page.locator("dialog[open] button", { hasText: "Fortschritt löschen" }).click();
+  await page.waitForSelector("text=/Lernstand gelöscht.*Prüfungsergebnisse konnten nicht gelöscht werden/");
 }
 
 async function withFolder() {
