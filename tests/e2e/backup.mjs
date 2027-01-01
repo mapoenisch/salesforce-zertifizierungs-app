@@ -6,6 +6,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { answerFirstQuestion } from "./helpers.mjs";
 
 const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "sfz_app");
 const PORT = 8125;
@@ -70,13 +71,14 @@ async function withFolder() {
 
   // Eine beendete Lerneinheit ebenso.
   await page.goto(BASE + "/#/learn");
+  await answerFirstQuestion(page);
   await page.locator("button", { hasText: "direkt abfragen" }).click();
   await page.locator(".item-options .option-btn").first().click();
   await page.locator(".item-card button", { hasText: "Prüfen" }).click();
   await page.locator(".confidence-wrap .primary-btn").click();
-  await page.waitForSelector("text=/2 von \\d+/");
+  await page.waitForSelector("text=/3 von \\d+/");
   await page.locator("button:has-text('Einheit beenden')").click();
-  await savedEntries(page, 2);
+  await savedEntries(page, 3);
 
   // Ausschalten während einer laufenden Sicherung bleibt ausgeschaltet.
   assert.equal(await page.evaluate(async () => {

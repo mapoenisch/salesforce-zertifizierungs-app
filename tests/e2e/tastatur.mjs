@@ -93,7 +93,7 @@ async function playPassage(page, passage, position) {
 let browser;
 try {
   await waitForServer();
-  browser = await chromium.launch();
+  browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
   const errors = [];
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   page.setDefaultTimeout(15000);

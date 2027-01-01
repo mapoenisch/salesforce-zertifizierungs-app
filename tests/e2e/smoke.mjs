@@ -12,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { answerFirstQuestion } from "./helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const APP_DIR = path.join(ROOT, "sfz_app");
@@ -109,7 +110,7 @@ async function checkFirstStarts() {
     assert.equal(await page.locator(".active-path-banner").textContent(), `Aktiver Lernpfad: ${label}`);
     // Lernmodus und Fortschritt laufen in jedem Pfad.
     await page.locator(".hero-btn").click();
-    await page.waitForSelector(".item-card");
+    await page.waitForSelector(".fallakte");
     await assertNoPauseTexts(page);
     await page.goto(BASE + "/#/progress");
     await page.waitForSelector("#progress-tab-overview");
@@ -239,11 +240,20 @@ try {
 
   // 3) Lerneinheit startet und zeigt ein Item
   await page.locator(".hero-btn").click();
-  await page.waitForSelector(".item-card, .card", { timeout: 15000 });
-  await clickThroughTour(page);
+  await page.waitForSelector(".fallakte", { timeout: 15000 });
+  assert.deepEqual(await clickThroughTour(page), ["1/3 Weiter", "2/3 Weiter", "3/3 Fertig"],
+    "Das Tutorial erklärt die Prüfungsfrage am Anfang der Einheit nicht");
   const learnText = await page.locator("#app").textContent();
   assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
   assert.match(await page.title(), /^Heutige Einheit · /, "Der Tab-Titel nennt die geöffnete Ansicht nicht");
+
+  // Die Einheit beginnt mit einer neuen Prüfungsfrage und läuft nach dem Neuladen an derselben Stelle weiter.
+  const firstQuestion = await page.locator(".fallakte-question").textContent();
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator(".fallakte-question").textContent(), firstQuestion, "Neuladen wechselt die Aufgabe");
+  await answerFirstQuestion(page);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForSelector("text=/· 2 von \\d+/");
 
   assert.match(await page.locator(".confusable li").first().textContent(), /^.+: .{10,}/,
     "Verwechslungsgefahr nennt den Unterschied nicht");
@@ -254,7 +264,7 @@ try {
   await page.locator(".item-options .option-btn").first().click();
   await page.locator(".item-card button", { hasText: "Prüfen" }).click();
   await page.locator(".confidence-wrap .primary-btn").click({ timeout: 5000 });
-  await page.waitForSelector("text=/2 von \\d+/", { timeout: 5000 });
+  await page.waitForSelector("text=/· 3 von \\d+/", { timeout: 5000 });
 
   // 3b) Beim Laden springt das Layout nicht
   await page.reload({ waitUntil: "networkidle" });

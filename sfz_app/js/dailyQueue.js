@@ -5,7 +5,8 @@ import { dueForPath } from "./learning.js";
 import { isConfidentError } from "./sm2.js";
 import * as weeklyPlan from "./weeklyPlan.js";
 
-const SESSION_LIMITS = { due: 10, vocabulary: 5, definition: 3, readingPassage: 2, variants: 2 };
+const SESSION_LIMITS = { due: 10, variants: 2 };
+const FRESH_ROUND = ["question", "vocabulary", "vocabulary", "readingPassage", "vocabulary", "definition"];
 const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
 
 const estimatedMinutes = (item) => ESTIMATED_MINUTES[item.contentType] || 1;
@@ -35,13 +36,29 @@ export function buildQueue(minutesOverride) {
   const freshItems = findVariants(due, allLearnableContent().filter(({ content }) =>
     certifications.includes(content.certification)), state.progressByContentId).slice(0, SESSION_LIMITS.variants);
   const variantIds = new Set(freshItems.map((item) => item.content.id));
-  for (const type of ["vocabulary", "definition", "readingPassage"]) {
-    freshItems.push(...fresh.filter((item) => item.contentType === type && !variantIds.has(item.content.id))
-      .slice(0, SESSION_LIMITS[type])
-      .map((item) => ({ ...item, introMode: type === "vocabulary" })));
-  }
+  const basicsLeft = fresh.some(({ contentType }) => contentType === "vocabulary" || contentType === "definition");
+  freshItems.push(...mixFresh(fresh.filter((item) => !variantIds.has(item.content.id)), freshLimits(basicsLeft)));
 
   return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
+}
+
+/** Tagesgrenzen für neue Inhalte. `basicsLeft`: Es gibt noch neue Vokabeln oder Definitionen. */
+export function freshLimits(basicsLeft) {
+  return { question: basicsLeft ? 2 : 6, vocabulary: 5, definition: 3, readingPassage: 1 };
+}
+
+/** Mischt neue Inhalte reihum, damit kein Format das Zeitbudget allein verbraucht. */
+export function mixFresh(fresh, limits) {
+  const pools = new Map(Object.entries(limits).map(([type, limit]) =>
+    [type, fresh.filter((item) => item.contentType === type).slice(0, limit)]));
+  const mixed = [];
+  while ([...pools.values()].some((pool) => pool.length > 0)) {
+    for (const type of FRESH_ROUND) {
+      const item = pools.get(type).shift();
+      if (item) mixed.push({ ...item, introMode: type === "vocabulary" });
+    }
+  }
+  return mixed;
 }
 
 /**

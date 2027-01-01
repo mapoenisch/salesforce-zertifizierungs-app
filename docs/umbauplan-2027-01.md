@@ -70,12 +70,12 @@ export function mixFresh(fresh, limits) // → Liste im Format { content, conten
 
 Stellt man die Fragen einfach vor die anderen Formate, kommen bei 30 Minuten nur noch 5 von 39 Lesetexten dran. Deshalb reihum.
 
-- [ ] Test `mixFresh`: je 10 Inhalte pro Format, Grenzen `freshLimits(true)` → 11 Inhalte, die ersten sechs Formate sind `question, vocabulary, vocabulary, readingPassage, vocabulary, definition`; nur Vokabeln haben `introMode: true`.
-- [ ] Test: ohne neue Vokabeln und Definitionen bis zu 6 Fragen; leere Töpfe führen nicht zu einer Endlosschleife.
-- [ ] Simulationstest `daily-intake.test.mjs` mit echten Daten, fester Zufallsfolge, 84 Tagen und 80 % richtig: bei 30 Minuten mindestens 200 Fragen und alle Vokabeln, Definitionen und Lesetexte; bei 45 Minuten alle 260 Fragen; bei 20 Minuten alle Vokabeln, Definitionen und Lesetexte und mindestens 80 Fragen.
-- [ ] Umsetzen. `selectSessionItems` bleibt unverändert.
-- [ ] Im Browser: neuer Lernstand, erste Einheit enthält eine Prüfungsfrage, die Vorschau nennt sie, Neuladen setzt an derselben Stelle fort.
-- [ ] Commit: `feat(app): Tageseinheit führt neue Prüfungsfragen ein`
+- [x] Test `mixFresh`: je 10 Inhalte pro Format, Grenzen `freshLimits(true)` → 11 Inhalte, die ersten sechs Formate sind `question, vocabulary, vocabulary, readingPassage, vocabulary, definition`; nur Vokabeln haben `introMode: true`.
+- [x] Test: ohne neue Vokabeln und Definitionen bis zu 6 Fragen; leere Töpfe führen nicht zu einer Endlosschleife.
+- [x] Simulationstest `daily-intake.test.mjs` mit echten Daten, fester Zufallsfolge, 84 Tagen und 80 % richtig: bei 30 Minuten mindestens 200 Fragen und alle Vokabeln, Definitionen und Lesetexte; bei 45 Minuten alle 260 Fragen; bei 20 Minuten alle Vokabeln, Definitionen und Lesetexte und mindestens 80 Fragen.
+- [x] Umsetzen. `selectSessionItems` bleibt unverändert.
+- [x] Im Browser: neuer Lernstand, erste Einheit enthält eine Prüfungsfrage, die Vorschau nennt sie, Neuladen setzt an derselben Stelle fort.
+- [x] Commit: `feat(app): Tageseinheit führt neue Prüfungsfragen ein`
 
 **Fertig, wenn:** „Heute“ laut Simulationstest nach und nach alle 260 Foundations-Fragen bringt und kein anderes Format zurückfällt.
 
