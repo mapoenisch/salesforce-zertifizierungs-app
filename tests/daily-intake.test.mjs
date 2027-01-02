@@ -1,8 +1,10 @@
-// Simuliert 84 Lerntage mit den echten Inhalten: Kommt in der Tageseinheit jedes Format an?
+// Simuliert 84 Lerntage mit den echten Inhalten: Bleibt der Rückstand klein, kommen Fehler schnell
+// zurück, und gibt es trotzdem genug neue Aufgaben im Prüfungsstil?
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { buildQueue } from "../sfz_app/js/dailyQueue.js";
+import { buildQueue, minutesFor } from "../sfz_app/js/dailyQueue.js";
+import { dueForPath } from "../sfz_app/js/learning.js";
 import { computeNextProgress, emptyProgress, introProgress } from "../sfz_app/js/sm2.js";
 import { allLearnableContent, pathCertifications, state } from "../sfz_app/js/state.js";
 
@@ -21,48 +23,56 @@ function seededRandom(seed) {
   };
 }
 
-function simulate(t, path, minutes, days = 84) {
+function simulate(t, path, minutes, { days = 84, accuracy = 0.8 } = {}) {
   const random = seededRandom(1);
-  const start = new Date(2027, 0, 4, 10);
-  t.mock.timers.enable({ apis: ["Date"], now: start });
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(2027, 0, 4, 10) });
   state.content = content;
   state.settings = { ...state.settings, certificationPath: path, startDate: "2027-01-04", dailySessionMinutesTarget: minutes };
   state.progressByContentId = new Map();
+  const openErrors = new Map();
+  const errorDelays = [];
+  let maxLoad = 0;
   for (let day = 0; day < days; day++) {
     const now = new Date(2027, 0, 4 + day, 10);
     t.mock.timers.setTime(now.getTime());
+    maxLoad = Math.max(maxLoad, minutesFor(dueForPath(pathCertifications(path))) / minutes);
     for (const { content: entry, contentType, introMode } of buildQueue()) {
+      if (openErrors.has(entry.id)) {
+        errorDelays.push(day - openErrors.get(entry.id));
+        openErrors.delete(entry.id);
+      }
       const existing = state.progressByContentId.get(entry.id) ?? emptyProgress(entry, contentType);
+      const correct = random() < accuracy;
+      if (!introMode && !correct) openErrors.set(entry.id, day);
       state.progressByContentId.set(entry.id, introMode
         ? introProgress(entry, contentType, now)
-        : { ...existing, ...computeNextProgress(existing, { correct: random() < 0.8, confidence: 3 }, now) });
+        : { ...existing, ...computeNextProgress(existing, { correct, confidence: 3 }, now) });
     }
   }
   t.mock.timers.reset();
-  return count(path, ({ content: { id } }) => state.progressByContentId.has(id));
+  const seen = allLearnableContent().filter(({ content: { id } }) => state.progressByContentId.has(id));
+  const medianErrorDelay = errorDelays.sort((a, b) => a - b)[Math.floor(errorDelays.length / 2)];
+  return { seen, maxLoad, medianErrorDelay };
 }
 
-function count(path, include = () => true) {
-  const totals = { question: 0, vocabulary: 0, definition: 0, readingPassage: 0 };
-  for (const item of allLearnableContent()) {
-    if (pathCertifications(path).includes(item.content.certification) && include(item)) totals[item.contentType] += 1;
-  }
-  return totals;
-}
+const ofType = (items, ...types) => items.filter(({ contentType }) => types.includes(contentType));
 
-for (const [minutes, minQuestions] of [[20, 80], [30, 200], [45, 260]]) {
-  test(`Foundations mit ${minutes} Minuten: mindestens ${minQuestions} Fragen, alle übrigen Inhalte`, (t) => {
-    const { question, ...others } = simulate(t, "foundations", minutes);
-    const { question: available, ...expected } = count("foundations");
-    assert.equal(available, 260);
-    assert.ok(question >= minQuestions, `nur ${question} Fragen`);
-    assert.deepEqual(others, expected);
-  });
-}
-
-for (const path of ["administrator", "administrator-full"]) {
-  test(`${path}: neue Prüfungsfragen kommen in der Tageseinheit an`, (t) => {
-    const seen = simulate(t, path, 30);
-    assert.ok(seen.question >= 80, JSON.stringify(seen));
+for (const [path, minutes, accuracy, loadLimit, minExamStyle] of [
+  ["foundations", 20, 0.8, 5, 30],
+  ["foundations", 30, 0.8, 4, 45],
+  ["foundations", 45, 0.8, 2.5, 80],
+  ["foundations", 30, 0.65, 5, 30],
+  ["administrator", 30, 0.8, 4.5, 40],
+  ["administrator-full", 45, 0.8, 4, 50]
+]) {
+  test(`${path}, ${minutes} Minuten, ${accuracy * 100} % richtig: kleiner Rückstand, Fehler am nächsten Tag`, (t) => {
+    const { seen, maxLoad, medianErrorDelay } = simulate(t, path, minutes, { accuracy });
+    const vocabulary = ofType(allLearnableContent(), "vocabulary")
+      .filter(({ content: { certification } }) => pathCertifications(path).includes(certification));
+    assert.ok(maxLoad <= loadLimit, `Rückstand von ${maxLoad.toFixed(1)} Tageseinheiten`);
+    assert.equal(medianErrorDelay, 1);
+    assert.equal(ofType(seen, "vocabulary").length, vocabulary.length);
+    const examStyle = ofType(seen, "question", "readingPassage").length;
+    assert.ok(examStyle >= minExamStyle, `nur ${examStyle} Aufgaben im Prüfungsstil`);
   });
 }

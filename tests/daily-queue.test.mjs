@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { describeQueue, freshLimits, mixFresh } from "../sfz_app/js/dailyQueue.js";
+import { describeQueue, freshLimits, minutesFor, mixFresh } from "../sfz_app/js/dailyQueue.js";
 
 const item = (contentType, id, term) => ({ contentType, content: { id, term } });
 
@@ -25,7 +25,7 @@ const pools = (count, types = ["vocabulary", "definition", "readingPassage", "qu
 
 test("neue Inhalte werden reihum gemischt, damit kein Format die Zeit allein verbraucht", () => {
   const mixed = mixFresh(pools(10), freshLimits(true));
-  assert.equal(mixed.length, 11);
+  assert.equal(mixed.length, 10);
   assert.deepEqual(mixed.slice(0, 6).map(({ contentType }) => contentType),
     ["question", "vocabulary", "vocabulary", "readingPassage", "vocabulary", "definition"]);
   for (const entry of mixed) assert.equal(entry.introMode, entry.contentType === "vocabulary");
@@ -37,10 +37,26 @@ test("innerhalb eines Formats bleibt die Reihenfolge erhalten", () => {
   assert.deepEqual(ids, [0, 1, 2, 3, 4].map((i) => `vocabulary-${i}`));
 });
 
-test("ohne neue Vokabeln und Definitionen kommen bis zu sechs Fragen", () => {
+test("ohne neue Vokabeln und Definitionen kommen bis zu vier Fragen", () => {
   const mixed = mixFresh(pools(10, ["question", "readingPassage"]), freshLimits(false));
-  assert.equal(mixed.filter(({ contentType }) => contentType === "question").length, 6);
-  assert.equal(mixed.length, 7);
+  assert.equal(mixed.filter(({ contentType }) => contentType === "question").length, 4);
+  assert.equal(mixed.length, 5);
+});
+
+test("je größer der Rückstand, desto weniger Neues", () => {
+  const limits = (load, extra) => freshLimits(true, { newVocabTarget: 21 }, { load, day: 1, ...extra });
+  assert.deepEqual(limits(0.65), { question: 2, vocabulary: 5, definition: 2, readingPassage: 1 });
+  assert.deepEqual(limits(0.66), { question: 1, vocabulary: 3, definition: 1, readingPassage: 0 });
+  assert.deepEqual(limits(1.5, { readingNext: true }), { question: 0, vocabulary: 3, definition: 1, readingPassage: 1 });
+  assert.deepEqual(limits(1.51), { question: 0, vocabulary: 3, definition: 0, readingPassage: 0 });
+  assert.deepEqual(limits(1.51, { day: 3 }), { question: 1, vocabulary: 3, definition: 0, readingPassage: 0 });
+  assert.equal(freshLimits(false, null).question, 4);
+  assert.equal(freshLimits(true, null, { load: 2, day: 1 }).vocabulary, 0);
+});
+
+test("geschätzte Minuten zählen alle Aufgaben zusammen", () => {
+  assert.equal(minutesFor([item("question", "q"), item("readingPassage", "r"), item("vocabulary", "v"), item("definition", "d")]), 10);
+  assert.equal(minutesFor([]), 0);
 });
 
 test("leere Töpfe beenden die Mischung", () => {

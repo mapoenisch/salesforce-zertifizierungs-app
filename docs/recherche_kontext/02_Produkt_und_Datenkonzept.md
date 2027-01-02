@@ -329,7 +329,7 @@ Gleiche Grundstruktur wie eine einzelne Reading-Frage, aber ohne längere Passag
 
 ### 4.9 `reviewSchedule` — abgeleitete Sicht, kein Extra-Store
 
-Wird zur Laufzeit aus `learningProgress` berechnet (Filter `nextReviewDate <= heute`, sortiert nach Überfälligkeit). Kein doppelter Datenbestand nötig — vermeidet Inkonsistenzen zwischen Store und Sicht.
+Wird zur Laufzeit aus `learningProgress` berechnet (Filter `nextReviewDate <= heute`, Fehler zuerst, dann nach Überfälligkeit). Kein doppelter Datenbestand nötig — vermeidet Inkonsistenzen zwischen Store und Sicht.
 
 ### 4.10 `settings` — LocalStorage, kein IndexedDB
 
@@ -374,10 +374,10 @@ Wird zur Laufzeit aus `learningProgress` berechnet (Filter `nextReviewDate <= he
 
 `nextReviewDate = heute + intervalDays`.
 
-**Priorisierung der täglichen Einheit** (unverändert aus Projektanweisung, hier operationalisiert):
+**Priorisierung der täglichen Einheit** (aus der Projektanweisung, seit v2.2 Fehler zuerst):
 
-1. `nextReviewDate <= heute` (überfällig), sortiert nach Überfälligkeitsdauer.
-2. Inhalte mit `flag === "relearn"`.
+1. Fällige Inhalte mit `flag === "relearn"` oder letzter Antwort falsch.
+2. Übrige Inhalte mit `nextReviewDate <= heute`, sortiert nach Überfälligkeitsdauer.
 3. Inhalte mit `flag === "later"` bzw. `confidence <= 2` bei letzter richtiger Antwort.
 4. Neue Inhalte aus hoch gewichteten Domains zuerst (Sortierung nach `examDomains.weightPercent` absteigend).
 5. Restliche neue Inhalte gemäß `weekly-plan.json`-Sollwert der aktuellen Woche.

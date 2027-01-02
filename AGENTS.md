@@ -182,8 +182,8 @@ Speichere mindestens:
 
 Priorisiere in der täglichen Einheit:
 
-1. Überfällige Wiederholungen.
-2. Falsch beantwortete Inhalte.
+1. Falsch beantwortete Inhalte.
+2. Überfällige Wiederholungen.
 3. Unsicher beantwortete Inhalte.
 4. Inhalte aus hoch gewichteten Exam-Domains.
 5. Neue Inhalte entsprechend dem Wochenplan.

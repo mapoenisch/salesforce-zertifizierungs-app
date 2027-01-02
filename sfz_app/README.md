@@ -138,8 +138,8 @@ Startseite mit direktem Zugriff auf die wichtigste Aktion. Zeigt:
 
 Die tägliche Einheit (ca. 20–40 Minuten) kombiniert automatisch:
 
-- Fällige Spaced-Repetition-Wiederholungen (siehe Abschnitt 6), priorisiert nach Überfälligkeit.
-- Neue Prüfungsfragen: zwei pro Einheit, bis zu sechs, sobald alle Vokabeln und Definitionen eingeführt sind. Neue Inhalte wechseln sich ab, damit kein Format die Zeit allein verbraucht.
+- Fällige Spaced-Repetition-Wiederholungen (siehe Abschnitt 6), Fehler zuerst, danach nach Überfälligkeit. Sie füllen das Tagesziel bis zu etwa zwei Dritteln, ohne neue Inhalte ganz.
+- Neue Prüfungsfragen: zwei pro Einheit, bis zu vier, sobald alle Vokabeln und Definitionen eingeführt sind. Stauen sich Wiederholungen, kommt weniger Neues dazu, mindestens aber jeden dritten Tag eine Aufgabe im Prüfungsstil. Neue Inhalte wechseln sich ab, damit kein Format die Zeit allein verbraucht.
 - Neue Vokabeln — werden zunächst als Karteikarte vorgestellt (Begriff, Beispielsatz, deutsche Erklärung, Salesforce-Kontext, Merksatz, mögliche Verwechslungsbegriffe) und erst in einer der nächsten Einheiten aktiv abgefragt.
 - Definitions-Matching-Aufgaben.
 - Kurze englische Reading-Passagen mit Verständnisfragen.
@@ -235,8 +235,8 @@ Die App nutzt ein transparentes Wiederholungssystem nach dem SM-2-Prinzip, angep
 
 Priorisierung der täglichen Einheit, in dieser Reihenfolge:
 
-1. Überfällige Wiederholungen.
-2. Als "erneut lernen" markierte Inhalte (zuletzt falsch beantwortet).
+1. Fällige Fehler: als "erneut lernen" markierte Inhalte (zuletzt falsch beantwortet). So kommen sie am nächsten Tag wieder.
+2. Überfällige Wiederholungen, die ältesten zuerst.
 3. Als "später wiederholen" markierte Inhalte (richtig, aber unsicher beantwortet).
 4. Neue Inhalte aus hoch gewichteten Exam-Domains.
 5. Restliche neue Inhalte gemäß Wochenplan.

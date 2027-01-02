@@ -3,13 +3,20 @@
 import { state, activePlan, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
 import { dueForPath } from "./learning.js";
 import { isConfidentError } from "./sm2.js";
+import { todayISO } from "./utils.js";
 import * as weeklyPlan from "./weeklyPlan.js";
 
-const SESSION_LIMITS = { due: 10, variants: 2 };
+const MAX_VARIANTS = 2;
+// Ab diesem Rückstand (in Tageseinheiten) kommt weniger Neues dazu.
+const LOAD_LIMITS = { normal: 0.65, high: 1.5 };
+const EXAM_STYLE_EVERY_DAYS = 3;
 const FRESH_ROUND = ["question", "vocabulary", "vocabulary", "readingPassage", "vocabulary", "definition"];
 const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
 
 const estimatedMinutes = (item) => ESTIMATED_MINUTES[item.contentType] || 1;
+
+/** Geschätzte Dauer mehrerer Aufgaben in Minuten. */
+export const minutesFor = (items) => items.reduce((total, item) => total + estimatedMinutes(item), 0);
 
 export function buildQueue(minutesOverride) {
   const path = state.settings.certificationPath;
@@ -21,7 +28,8 @@ export function buildQueue(minutesOverride) {
   const focusDomains = target?.focusDomains || [];
   let fresh = allLearnableContent().filter(({ content }) =>
     phaseCertifications.includes(content.certification) && !state.progressByContentId.has(content.id));
-  if (fresh.length === 0 && phaseCertifications.length < certifications.length) {
+  // Kombi-Pfad: Sind die Vokabeln der Phase bekannt, rücken die übrigen Inhalte nach.
+  if (!fresh.some(({ contentType }) => contentType === "vocabulary") && phaseCertifications.length < certifications.length) {
     fresh = allLearnableContent().filter(({ content }) =>
       certifications.includes(content.certification) && !state.progressByContentId.has(content.id));
   }
@@ -32,12 +40,16 @@ export function buildQueue(minutesOverride) {
       (weights.get(b.content.examDomainId) || 0) - (weights.get(a.content.examDomainId) || 0);
   });
 
-  const due = dueForPath(certifications).slice(0, SESSION_LIMITS.due);
+  const due = dueForPath(certifications);
   const freshItems = findVariants(due, allLearnableContent().filter(({ content }) =>
-    certifications.includes(content.certification)), state.progressByContentId).slice(0, SESSION_LIMITS.variants);
+    certifications.includes(content.certification)), state.progressByContentId).slice(0, MAX_VARIANTS);
   const variantIds = new Set(freshItems.map((item) => item.content.id));
   const basicsLeft = fresh.some(({ contentType }) => contentType === "vocabulary" || contentType === "definition");
-  freshItems.push(...mixFresh(fresh.filter((item) => !variantIds.has(item.content.id)), freshLimits(basicsLeft, target)));
+  freshItems.push(...mixFresh(fresh.filter((item) => !variantIds.has(item.content.id)), freshLimits(basicsLeft, target, {
+    load: minutesFor(due) / state.settings.dailySessionMinutesTarget,
+    day: weeklyPlan.daysBetween(state.settings.startDate, todayISO()),
+    readingNext: isReadingNext(fresh)
+  })));
 
   return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
 }
@@ -45,10 +57,30 @@ export function buildQueue(minutesOverride) {
 /**
  * Tagesgrenzen für neue Inhalte. `basicsLeft`: Es gibt noch neue Vokabeln oder Definitionen.
  * Ein gestauchter Plan (`weekTarget`) verlangt mehr Vokabeln pro Tag.
+ * `load`: fällige Wiederholungen in Tageseinheiten. Je größer, desto weniger Neues. Eine Aufgabe im
+ * Prüfungsstil kommt auch bei hohem Rückstand jeden dritten Tag (`day`), abwechselnd Lesetext und Frage.
  */
-export function freshLimits(basicsLeft, weekTarget) {
-  const vocabulary = Math.max(5, Math.ceil((weekTarget?.newVocabTarget ?? 0) / 7));
-  return { question: basicsLeft ? 2 : 6, vocabulary, definition: 3, readingPassage: 1 };
+export function freshLimits(basicsLeft, weekTarget, { load = 0, day = 0, readingNext = false } = {}) {
+  const planned = Math.ceil((weekTarget?.newVocabTarget ?? 0) / 7);
+  if (load <= LOAD_LIMITS.normal) {
+    return { question: basicsLeft ? 2 : 4, vocabulary: Math.max(5, planned), definition: 2, readingPassage: 1 };
+  }
+  const high = load > LOAD_LIMITS.high;
+  const examStyle = !high || day % EXAM_STYLE_EVERY_DAYS === 0 ? 1 : 0;
+  return {
+    question: readingNext ? 0 : examStyle,
+    vocabulary: high ? planned : Math.max(2, planned),
+    definition: high ? 0 : 1,
+    readingPassage: readingNext ? examStyle : 0
+  };
+}
+
+/** Lesetexte sind an der Reihe, solange welche offen sind und nicht mehr davon bekannt sind als Fragen. */
+function isReadingNext(fresh) {
+  if (!fresh.some(({ contentType }) => contentType === "readingPassage")) return false;
+  const known = allLearnableContent().filter(({ content }) => state.progressByContentId.has(content.id));
+  const count = (type) => known.filter(({ contentType }) => contentType === type).length;
+  return count("readingPassage") <= count("question");
 }
 
 /** Mischt neue Inhalte reihum, damit kein Format das Zeitbudget allein verbraucht. */

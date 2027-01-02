@@ -142,13 +142,10 @@ export function emptyProgress(content, contentType) {
   };
 }
 
-/** Älteste überfällige Termine zuerst, danach fällige Fehler und unsichere Antworten. */
+/** Fehler zuerst, damit sie am nächsten Tag wiederkommen. Danach die ältesten Termine, bei gleichem Datum unsichere Antworten. */
 export function prioritizeDue(items, today) {
-  const rank = (progress) => {
-    if (progress.flag === "relearn" || progress.lastResult === "incorrect") return 0;
-    if (progress.flag === "later") return 1;
-    return 2;
-  };
-  return [...items].sort((a, b) => (a.progress.nextReviewDate || today)
-    .localeCompare(b.progress.nextReviewDate || today) || rank(a.progress) - rank(b.progress));
+  const noError = ({ flag, lastResult }) => Number(flag !== "relearn" && lastResult !== "incorrect");
+  const noDoubt = ({ flag }) => Number(flag !== "later");
+  return [...items].sort(({ progress: a }, { progress: b }) => noError(a) - noError(b) ||
+    (a.nextReviewDate || today).localeCompare(b.nextReviewDate || today) || noDoubt(a) - noDoubt(b));
 }

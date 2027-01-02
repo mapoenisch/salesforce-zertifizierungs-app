@@ -122,6 +122,16 @@ test("Kombi-Pfad: Sind die Foundations-Inhalte bekannt, kommen Administrator-Inh
   }
 });
 
+test("Kombi-Pfad: Sind nur die Foundations-Vokabeln bekannt, rücken Administrator-Vokabeln nach", (t) => {
+  state.content = { vocabulary, definitions, readingPassages, questions, examDomains, weeklyPlan };
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(2027, 0, 12, 10) });
+  state.settings = { ...state.settings, certificationPath: "administrator-full", startDate: START, examDate: null, dailySessionMinutesTarget: 45 };
+  state.progressByContentId = new Map(vocabulary.filter(({ certification }) => certification === "foundations")
+    .map(({ id }) => [id, { contentId: id, nextReviewDate: "2027-12-01" }]));
+  const fresh = buildQueue().filter(({ contentType }) => contentType === "vocabulary");
+  assert.ok(fresh.length > 0 && fresh.every(({ content }) => content.certification === "administrator"));
+});
+
 test("Termin vor dem Startdatum oder ohne gültiges Datum wird abgelehnt", () => {
   assert.equal(plan.examDateError("2027-02-08", START), null);
   assert.equal(plan.examDateError(START, START), null);

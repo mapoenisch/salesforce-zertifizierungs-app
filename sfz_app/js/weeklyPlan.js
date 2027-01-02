@@ -59,7 +59,7 @@ export function planLength(weeklyPlan, path) {
 }
 
 /** Kalendertage von einem JJJJ-MM-TT-Datum bis zum anderen. */
-function daysBetween(fromISO, toISO) {
+export function daysBetween(fromISO, toISO) {
   return (Date.parse(toISO + "T00:00:00Z") - Date.parse(fromISO + "T00:00:00Z")) / MS_PER_DAY;
 }
 

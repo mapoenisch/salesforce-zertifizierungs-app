@@ -89,6 +89,16 @@ test("Fälligkeit berücksichtigt Fehler, eingeplante Fragen und ältere Markier
   assert.deepEqual(dueItems(items, records, "2026-11-26").map(({ content }) => content.id), ["wrong", "manual", "intro"]);
 });
 
+test("Fehler von gestern kommen vor älteren Wiederholungen", () => {
+  const due = [
+    ["rest", { lastResult: "correct", nextReviewDate: "2027-01-05" }],
+    ["spaeter", { lastResult: "correct", flag: "later", nextReviewDate: "2027-01-05" }],
+    ["alt", { lastResult: "correct", nextReviewDate: "2027-01-01" }],
+    ["fehler", { lastResult: "incorrect", flag: "relearn", nextReviewDate: "2027-01-09" }]
+  ].map(([id, progress]) => ({ id, progress }));
+  assert.deepEqual(sm2.prioritizeDue(due, "2027-01-10").map(({ id }) => id), ["fehler", "alt", "spaeter", "rest"]);
+});
+
 test("eine falsche Antwort zählt als bearbeitet, für Festigung zählen verschiedene Tage", () => {
   const event = (id, day, correct) => ({ contentId: id, ts: `2026-11-${String(day).padStart(2, "0")}T11:00:00Z`, correct });
   const { answered, consolidated } = summarizeActivity([
