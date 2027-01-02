@@ -967,6 +967,14 @@ li,
   font-weight: 600;
 }
 
+.plan-status-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.plan-status-backlog,
 .plan-status-behind {
   color: var(--attention);
   font-weight: 600;

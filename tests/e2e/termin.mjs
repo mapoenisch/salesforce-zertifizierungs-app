@@ -59,7 +59,7 @@ try {
   await page.waitForSelector("text=Der Prüfungstermin liegt vor dem Startdatum.");
   await input.fill(inDays(35));
   await page.waitForSelector(`text=Prüfungstermin auf ${formatDateDE(inDays(35))} gespeichert.`);
-  assert.match(await page.locator(".exam-need").textContent(), /^Dafür brauchst du etwa \d+ Minuten pro Tag\. Dein Tagesziel sind 30 Minuten\.$/);
+  assert.match(await page.locator(".exam-need").textContent(), /^Dafür brauchst du etwa 40 Minuten pro Tag: für alle Vokabeln, deine Wiederholungen und jede Frageart mindestens sechsmal\. Alle Fragen musst du nicht sehen\. Dein Tagesziel sind 30 Minuten\.$/);
   await page.locator("input[name='startDate']").fill(inDays(40));
   await page.waitForSelector("text=Das Startdatum liegt nach deinem Prüfungstermin.");
 
@@ -84,6 +84,8 @@ try {
   const soon = await open({ examDate: inDays(3) });
   await show(soon, "dashboard", "heute-drei-tage");
   assert.equal(await week(soon), "Woche 1/1 · noch 3 Tage bis zur Prüfung");
+  await show(soon, "settings", "einstellungen-drei-tage");
+  assert.match(await soon.locator(".exam-need").textContent(), /Aufgaben im Prüfungsstil\. So kurz vor der Prüfung schaffst du nicht jede Frageart sechsmal\./);
   await soon.context().close();
   const examDay = await open({ startDate: inDays(-20), examDate: inDays(0) });
   await show(examDay, "dashboard", "heute-pruefungstag");
