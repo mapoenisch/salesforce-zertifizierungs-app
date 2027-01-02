@@ -164,8 +164,10 @@ try {
   assert.equal(await draft(locker), null, "Umzug wartet nicht auf die Sperre");
   await locker.evaluate(([key, saved]) => {
     localStorage.setItem(key, JSON.stringify({ ...saved, sessionId: "neu" }));
-    window.releaseLock();
   }, [KEY, running]);
+  // Chrome gleicht localStorage zwischen Tabs leicht verzögert ab. Erst danach die Sperre freigeben.
+  await locker.waitForTimeout(300);
+  await locker.evaluate(() => window.releaseLock());
   await (await migrated).close();
   assert.equal((await draft(locker)).sessionId, "neu", "Umzug hat eine laufende Prüfung ersetzt");
 
