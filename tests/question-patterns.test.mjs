@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { filterPool } from "../sfz_app/js/quizPools.js";
 import { PATTERNS, itemPatterns, patternCounts, patternGap, patternOf } from "../sfz_app/js/questionPatterns.js";
 
 const load = async (name) => JSON.parse(await readFile(new URL(`../sfz_app/data/${name}.json`, import.meta.url), "utf8"));
@@ -56,4 +57,13 @@ test("jede Frageart kommt je Zertifizierung mindestens zehnmal vor", async () =>
     }
   }
   assert.equal(PATTERNS.length, 5);
+});
+
+test("Üben lässt sich nach Frageart filtern", () => {
+  const items = [question("a", "Which two apply?", "multiple-select"), question("b", "Which tool is best?"), { contentType: "vocabulary", content: { id: "v" } }];
+  const filters = { certification: "both", examDomainId: "all", cefr: "both", format: "all", difficulty: "all", errorStatus: "all" };
+  const ids = (extra) => filterPool(items, { ...filters, ...extra }, new Map()).map(({ content }) => content.id);
+  assert.deepEqual(ids({ pattern: "multi" }), ["a"]);
+  assert.deepEqual(ids({ pattern: "all" }), ["a", "b", "v"]);
+  assert.deepEqual(ids({}), ["a", "b", "v"]);
 });

@@ -1,5 +1,6 @@
 import { state, allLearnableContent, refreshLearningData } from "./state.js";
 import { updateLearningData } from "./db.js";
+import { PATTERNS, itemPatterns } from "./questionPatterns.js";
 import { computeNextProgress, emptyProgress, introProgress, isConfidentError, prioritizeDue } from "./sm2.js";
 import { addCalendarDays, isOlderVersion, todayISO } from "./utils.js";
 
@@ -251,4 +252,28 @@ export function computePerformance(activity, domains, keyChanges = new Map()) {
     if (!event.correct) domain.errors[event.languageSlip ? "language" : isConfidentError(event) ? "confident" : "other"] += 1;
   }
   return [...byDomain.values()];
+}
+
+/**
+ * Leistung je Frageart. `rated`, `firstCorrect` und `languageSlips` gelten nur für Aufgaben mit genau
+ * einer Frage: Bei Lesetexten mit mehreren Fragen ist nur das Gesamtergebnis gespeichert.
+ */
+export function computePatternStats(activity, items, keyChanges = new Map()) {
+  const patternsById = new Map(items.map((item) => [item.content.id, itemPatterns(item)]));
+  const stats = new Map(PATTERNS.map(({ id }) => [id, { id, practised: 0, rated: 0, firstCorrect: 0, languageSlips: 0 }]));
+  const seen = new Set();
+  const answers = activity.filter(({ contentId, contentVersion, correct, partial }) => patternsById.has(contentId) &&
+    typeof correct === "boolean" && !partial && !isOutdated(contentId, contentVersion, keyChanges));
+  for (const { contentId, correct, languageSlip } of answers.sort(byTime)) {
+    const patterns = patternsById.get(contentId);
+    const single = patterns.length === 1 ? stats.get(patterns[0]) : null;
+    if (single && !correct && languageSlip) single.languageSlips += 1;
+    if (seen.has(contentId)) continue;
+    seen.add(contentId);
+    for (const id of new Set(patterns)) stats.get(id).practised += 1;
+    if (!single) continue;
+    single.rated += 1;
+    if (correct) single.firstCorrect += 1;
+  }
+  return [...stats.values()];
 }

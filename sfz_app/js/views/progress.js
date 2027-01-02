@@ -1,9 +1,10 @@
 // views/progress.js — Detaillierte Fortschrittsübersicht.
 
 import { state, activePlan, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
-import { changedSinceAnswer, computePerformance, computeWeakDomains, dueForPath, keyChangesOf, markManyForReview, summarizeActivity } from "../learning.js";
+import { changedSinceAnswer, computePatternStats, computePerformance, computeWeakDomains, dueForPath, keyChangesOf, markManyForReview, summarizeActivity } from "../learning.js";
 import { goalResult, readExamResults } from "../examResults.js";
 import { examConfig, examPassed } from "../examSession.js";
+import { PATTERNS } from "../questionPatterns.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { certLabel, el, clear, progressBar, formatDateDE, formatDuration, todayISO, pathLabel, termHelp } from "../utils.js";
 
@@ -251,6 +252,7 @@ export async function render(container, ctx) {
   }
   domainsPanel.appendChild(domainCard);
 
+  domainsPanel.appendChild(renderPatterns(computePatternStats(activity, pathItems, keyChanges), ctx));
   if (performance.length) domainsPanel.appendChild(renderPerformance(performance, domains));
 
   // Schwachpunktanalyse (direkt anklickbar zum gezielten Üben)
@@ -362,6 +364,31 @@ function renderExamHistory(results) {
 }
 
 /** Leistung je Prüfungsthema, das wichtigste Thema zuerst. */
+/** Wie gut klappt es je Frageart, und wo scheitert es am Englisch? */
+function renderPatterns(stats, ctx) {
+  const statsText = ({ practised, rated, firstCorrect, languageSlips }) => !practised ? "Noch nicht geübt" : [
+    `${practised} geübt`,
+    rated && `${firstCorrect} von ${rated} beim ersten Mal richtig`,
+    languageSlips && `${languageSlips}-mal am Englisch gescheitert`
+  ].filter(Boolean).join(", ");
+  return el("div", { class: "card" }, [
+    el("h2", { text: "Fragearten" }),
+    el("p", { class: "item-hint", text: "Prüfungsfragen sind nach wenigen Mustern gebaut. Wer das Muster erkennt, liest die Frage schneller und sicherer." }),
+    el("ul", { class: "pattern-list" }, stats.map((entry) => {
+      const { label } = PATTERNS.find(({ id }) => id === entry.id);
+      return el("li", {}, [
+        el("div", {}, [el("strong", { text: label }), el("p", { text: statsText(entry) })]),
+        el("button", {
+          class: "secondary-btn",
+          text: "Gezielt üben",
+          attrs: { type: "button", "aria-label": `Gezielt üben: ${label}` },
+          on: { click: () => ctx.navigate(`#/quiz?pattern=${entry.id}`) }
+        })
+      ]);
+    }))
+  ]);
+}
+
 function renderPerformance(performance, domains) {
   const weight = ({ id }) => domains.get(id)?.weightPercent ?? 0;
   const errorText = ({ confident, language, other }) => [

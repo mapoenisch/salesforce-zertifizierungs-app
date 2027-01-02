@@ -6,6 +6,7 @@ import { state, domainMap } from "./state.js";
 import { computeNextProgress, emptyProgress } from "./sm2.js";
 import { el, clear, shuffle, disclaimerNote, focusContent, icon, withIcon, visuallyHidden } from "./utils.js";
 import { explainConfusables } from "./confusables.js";
+import { readingHelp } from "./readingHelp.js";
 
 /** Liste der leicht verwechselbaren Begriffe mit je einem Satz zur Unterscheidung. */
 export function renderConfusables(content) {
@@ -619,6 +620,9 @@ function renderQuestion(container, questionContent, opts, elapsed, onAnswered, d
     });
     brief.append(deToggle, deText);
   }
+  brief.appendChild(readingHelp({
+    type: questionContent.type, text: questionText, scenario: opts.scenario ?? questionContent.scenario
+  }));
 
   if (isMulti) {
     response.appendChild(el("p", { class: "item-hint", text: "Mehrfachauswahl: Wähle alle zutreffenden Antworten." }));
@@ -908,6 +912,7 @@ function renderReadingPassage(container, content, item, elapsed, onAnswered, dra
       disclaimerAlreadyShown: true,
       skipConfidence: true,
       embedded: true,
+      scenario: content.scenario,
       revealScenarioSignals: revealSignals,
       subIndex: index,
       subTotal: questions.length

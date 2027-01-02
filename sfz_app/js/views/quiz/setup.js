@@ -5,6 +5,7 @@ import { examDraftKey, readDraft, withDraftLock, writeDraft } from "../../sessio
 import { openExamEnglishModal } from "../examEnglish.js";
 import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
 import { MINI_EXAM_COUNT, MINI_EXAM_SECONDS, examConfig, fullExamPool, isExamEligible, selectExamEntries } from "../../examSession.js";
+import { PATTERNS } from "../../questionPatterns.js";
 import { allQuizItems, filterPool } from "../../quizPools.js";
 import { startExam } from "./examRun.js";
 import { startFreePractice } from "./practiceRun.js";
@@ -14,6 +15,7 @@ const FILTER_KEY_LABELS = {
   examDomainId: "Prüfungsthema",
   cefr: "Englisch-Niveau",
   format: "Übungsformat",
+  pattern: "Frageart",
   difficulty: "Schwierigkeit",
   errorStatus: "Lernstatus"
 };
@@ -29,6 +31,7 @@ const FILTER_VALUE_LABELS = {
     question: "Szenario-Frage", "readingPassage": "Reading-Passage (alle)",
     "readingPassage-single": "Reading-Passage (einteilig)", "readingPassage-multi": "Reading-Passage (mehrteilig)"
   },
+  pattern: { all: "Alle", ...Object.fromEntries(PATTERNS.map(({ id, label }) => [id, label])) },
   difficulty: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
   errorStatus: { all: "Alle", wrong: "Zuletzt falsch beantwortet", later: "Mit „Vormerken“ markiert", new: "Noch nicht geübt" }
 };
@@ -68,9 +71,11 @@ export async function render(container, ctx) {
   const validDomain = certifications.includes(domainMap().get(requestedDomain)?.certification) ? requestedDomain : "all";
   const defaultFilters = {
     certification: activePath === "administrator-full" ? "both" : activePath,
-    examDomainId: "all", cefr: "both", format: "all", difficulty: "all", errorStatus: "all"
+    examDomainId: "all", cefr: "both", format: "all", pattern: "all", difficulty: "all", errorStatus: "all"
   };
-  const filters = { ...defaultFilters, examDomainId: validDomain };
+  const requestedPattern = queryParams.get("pattern");
+  const validPattern = PATTERNS.some(({ id }) => id === requestedPattern) ? requestedPattern : "all";
+  const filters = { ...defaultFilters, examDomainId: validDomain, pattern: validPattern };
 
   const status = el("p", { class: "quiz-setup-status", attrs: { role: "status" } });
   setup.appendChild(status);
@@ -400,6 +405,10 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   const fmtField = selectField("Übungsformat", filters, "format", formatOptions);
   selects.push({ key: "format", el: fmtField.querySelector("select") });
   row1.appendChild(fmtField);
+
+  const patternField = selectField(FILTER_KEY_LABELS.pattern, filters, "pattern", Object.entries(FILTER_VALUE_LABELS.pattern));
+  selects.push({ key: "pattern", el: patternField.querySelector("select") });
+  row1.appendChild(patternField);
 
   const errField = selectField(FILTER_KEY_LABELS.errorStatus, filters, "errorStatus", Object.entries(FILTER_VALUE_LABELS.errorStatus));
   selects.push({ key: "errorStatus", el: errField.querySelector("select") });

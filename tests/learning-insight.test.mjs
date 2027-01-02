@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { changedSinceAnswer, computePerformance, keyChangesOf, summarizeActivity } from "../sfz_app/js/learning.js";
+import { changedSinceAnswer, computePatternStats, computePerformance, keyChangesOf, summarizeActivity } from "../sfz_app/js/learning.js";
 import { findVariants } from "../sfz_app/js/dailyQueue.js";
 import { computeNextProgress } from "../sfz_app/js/sm2.js";
 import { estimatePathMinutes } from "../sfz_app/js/weeklyPlan.js";
@@ -114,4 +114,33 @@ test("Zeitbedarf rechnet Lernplan und Praxisaufgaben je Lernpfad", () => {
   assert.deepEqual(estimatePathMinutes(plan, tasks, "foundations", ["foundations"]), { plan: 10 + 5 * 2 + 2 * 4, practice: 20 });
   const real = estimatePathMinutes(load("weekly-plan"), load("practice-tasks"), "administrator-full", ["foundations", "administrator"]);
   assert.ok(real.plan > 600 && real.practice > 300);
+});
+
+test("Leistung je Frageart zählt erste Versuche, Sprachfehler und geübte Aufgaben", () => {
+  const items = [
+    { contentType: "question", content: { id: "best", type: "single-choice", questionText: "Which tool is best?" } },
+    { contentType: "question", content: { id: "alt", type: "single-choice", questionText: "Which tool is best?" } },
+    {
+      contentType: "readingPassage",
+      content: {
+        id: "text", scenario: "A team tracks visits.",
+        questions: [{ type: "single-choice", text: "Which feature supports this?" }, { type: "multiple-select", text: "Which two apply?" }]
+      }
+    }
+  ];
+  const at = (day) => `2026-12-${day}T10:00:00Z`;
+  const stats = computePatternStats([
+    { contentId: "best", ts: at(12), correct: true },
+    { contentId: "best", ts: at(10), correct: false, languageSlip: true },
+    { contentId: "text", ts: at(11), correct: true },
+    { contentId: "text", ts: at(10), correct: false, partial: true },
+    { contentId: "alt", ts: at(10), correct: true, contentVersion: "2026-12-01.1" },
+    { contentId: "unbekannt", ts: at(10), correct: true }
+  ], items, new Map([["alt", "2026-12-23.1"]]));
+  assert.deepEqual(stats.map(({ id }) => id), ["multi", "negation", "constraint", "best", "plain"]);
+  const of = (id) => stats.find((entry) => entry.id === id);
+  assert.deepEqual(of("best"), { id: "best", practised: 1, rated: 1, firstCorrect: 0, languageSlips: 1 });
+  assert.deepEqual(of("multi"), { id: "multi", practised: 1, rated: 0, firstCorrect: 0, languageSlips: 0 });
+  assert.equal(of("plain").practised, 1);
+  assert.equal(of("negation").practised, 0);
 });

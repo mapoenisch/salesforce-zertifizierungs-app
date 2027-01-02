@@ -503,6 +503,33 @@ li,
   margin: 0.65rem 0 0;
 }
 
+.pattern-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+}
+
+.pattern-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.pattern-list li > div {
+  flex: 1 1 10rem;
+}
+
+.pattern-list p {
+  margin: 0;
+}
+
 .domain-performance + .domain-performance {
   margin-top: 1.5rem;
 }

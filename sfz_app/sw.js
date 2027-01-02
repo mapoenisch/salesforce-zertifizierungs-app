@@ -40,6 +40,7 @@ const FILES = [
   "js/practiceTasks.js",
   "js/questionPatterns.js",
   "js/quizPools.js",
+  "js/readingHelp.js",
   "js/sessionDrafts.js",
   "js/sm2.js",
   "js/state.js",
