@@ -51,6 +51,10 @@ test("je größer der Rückstand, desto weniger Neues", () => {
   assert.deepEqual(limits(1.51), { question: 0, vocabulary: 3, definition: 0, readingPassage: 0 });
   assert.deepEqual(limits(1.51, { day: 3 }), { question: 1, vocabulary: 3, definition: 0, readingPassage: 0 });
   assert.equal(freshLimits(false, null).question, 4);
+  // Verdrängt eine neue Aufgabe den dringendsten Fehler, kommt sie auch bei kleinem Rückstand nur jeden dritten Tag.
+  assert.deepEqual(limits(0.5, { crowded: true }), { question: 0, vocabulary: 5, definition: 2, readingPassage: 0 });
+  assert.deepEqual(limits(0.5, { crowded: true, day: 3 }), limits(0.5));
+  assert.equal(limits(1, { crowded: true }).question, 0);
   assert.equal(freshLimits(true, null, { load: 2, day: 1 }).vocabulary, 1);
 });
 

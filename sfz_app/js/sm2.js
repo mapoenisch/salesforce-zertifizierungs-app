@@ -142,9 +142,12 @@ export function emptyProgress(content, contentType) {
   };
 }
 
+/** Zuletzt falsch beantwortet oder zum erneuten Lernen markiert. */
+export const isOpenError = ({ flag, lastResult }) => flag === "relearn" || lastResult === "incorrect";
+
 /** Fehler zuerst, damit sie am nächsten Tag wiederkommen. Danach die ältesten Termine, bei gleichem Datum unsichere Antworten. */
 export function prioritizeDue(items, today) {
-  const noError = ({ flag, lastResult }) => Number(flag !== "relearn" && lastResult !== "incorrect");
+  const noError = (progress) => Number(!isOpenError(progress));
   const noDoubt = ({ flag }) => Number(flag !== "later");
   return [...items].sort(({ progress: a }, { progress: b }) => noError(a) - noError(b) ||
     (a.nextReviewDate || today).localeCompare(b.nextReviewDate || today) || noDoubt(a) - noDoubt(b));

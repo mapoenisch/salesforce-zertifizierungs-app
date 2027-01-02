@@ -3,7 +3,7 @@
 import { state, activePlan, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
 import { dueForPath } from "./learning.js";
 import { itemPatterns, patternCounts } from "./questionPatterns.js";
-import { isConfidentError } from "./sm2.js";
+import { isConfidentError, isOpenError } from "./sm2.js";
 import { todayISO } from "./utils.js";
 import * as weeklyPlan from "./weeklyPlan.js";
 
@@ -52,10 +52,12 @@ export function buildQueue(minutesOverride) {
     certifications.includes(content.certification)), state.progressByContentId).slice(0, MAX_VARIANTS);
   const variantIds = new Set(freshItems.map((item) => item.content.id));
   const basicsLeft = fresh.some(({ contentType }) => contentType === "vocabulary" || contentType === "definition");
+  const readingNext = isReadingNext(fresh);
   freshItems.push(...mixFresh(fresh.filter((item) => !variantIds.has(item.content.id)), freshLimits(basicsLeft, target, {
     load: minutesFor(due) / state.settings.dailySessionMinutesTarget,
     day: weeklyPlan.daysBetween(state.settings.startDate, todayISO()),
-    readingNext: isReadingNext(fresh)
+    readingNext,
+    crowded: isCrowded(due[0], readingNext, minutesOverride ?? state.settings.dailySessionMinutesTarget)
   })));
 
   return selectSessionItems(due, freshItems, minutesOverride ?? state.settings.dailySessionMinutesTarget);
@@ -66,14 +68,15 @@ export function buildQueue(minutesOverride) {
  * Ein gestauchter Plan (`weekTarget`) verlangt mehr Vokabeln pro Tag.
  * `load`: fällige Wiederholungen in Tageseinheiten. Je größer, desto weniger Neues. Eine Aufgabe im
  * Prüfungsstil kommt auch bei hohem Rückstand jeden dritten Tag (`day`), abwechselnd Lesetext und Frage.
+ * Dasselbe gilt, wenn sie den dringendsten Fehler verdrängen würde (`crowded`): An den anderen Tagen geht er vor.
  */
-export function freshLimits(basicsLeft, weekTarget, { load = 0, day = 0, readingNext = false } = {}) {
+export function freshLimits(basicsLeft, weekTarget, { load = 0, day = 0, readingNext = false, crowded = false } = {}) {
   const planned = Math.ceil((weekTarget?.newVocabTarget ?? 0) / 7);
-  if (load <= LOAD_LIMITS.normal) {
-    return { question: basicsLeft ? 2 : 4, vocabulary: Math.max(5, planned), definition: 2, readingPassage: 1 };
-  }
   const high = load > LOAD_LIMITS.high;
-  const examStyle = !high || day % EXAM_STYLE_EVERY_DAYS === 0 ? 1 : 0;
+  const examStyle = !(high || crowded) || day % EXAM_STYLE_EVERY_DAYS === 0 ? 1 : 0;
+  if (load <= LOAD_LIMITS.normal) {
+    return { question: examStyle * (basicsLeft ? 2 : 4), vocabulary: Math.max(5, planned), definition: 2, readingPassage: examStyle };
+  }
   return {
     question: readingNext ? 0 : examStyle,
     // Auch ohne Wochenziel geht es weiter, sonst blieben nach einer Pause Vokabeln für immer offen.
@@ -81,6 +84,12 @@ export function freshLimits(basicsLeft, weekTarget, { load = 0, day = 0, reading
     definition: high ? 0 : 1,
     readingPassage: readingNext ? examStyle : 0
   };
+}
+
+/** Passen der dringendste Fehler und die nächste neue Aufgabe im Prüfungsstil nicht in dieselbe Einheit? */
+function isCrowded(firstDue, readingNext, minutesTarget) {
+  return Boolean(firstDue && isOpenError(firstDue.progress)) &&
+    estimatedMinutes(firstDue) + ESTIMATED_MINUTES[readingNext ? "readingPassage" : "question"] > minutesTarget;
 }
 
 /** Lesetexte sind an der Reihe, solange welche offen sind und nicht mehr davon bekannt sind als Fragen. */

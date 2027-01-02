@@ -35,6 +35,7 @@ function simulate(t, path, minutes, { days = 84, accuracy = 0.8, learnsOn = () =
   let maxLoad = 0;
   let longestGap = 0;
   let gap = 0;
+  let longestErrorWait = 0;
   for (let day = 0; day < days; day++) {
     if (!learnsOn(day)) continue;
     const now = new Date(2027, 0, 4 + day, 10);
@@ -42,6 +43,7 @@ function simulate(t, path, minutes, { days = 84, accuracy = 0.8, learnsOn = () =
     maxLoad = Math.max(maxLoad, minutesFor(dueForPath(pathCertifications(path))) / minutes);
     const queue = buildQueue();
     const hasNewExamTask = ofType(queue, "question", "readingPassage").some(({ content: { id } }) => !state.progressByContentId.has(id));
+    for (const since of openErrors.values()) longestErrorWait = Math.max(longestErrorWait, day - since);
     gap = hasNewExamTask ? 0 : gap + 1;
     longestGap = Math.max(longestGap, gap);
     for (const { content: entry, contentType, introMode } of queue) {
@@ -60,7 +62,7 @@ function simulate(t, path, minutes, { days = 84, accuracy = 0.8, learnsOn = () =
   t.mock.timers.reset();
   const seen = allLearnableContent().filter(({ content: { id } }) => state.progressByContentId.has(id));
   const medianErrorDelay = errorDelays.sort((a, b) => a - b)[Math.floor(errorDelays.length / 2)];
-  return { seen, maxLoad, medianErrorDelay, longestGap };
+  return { seen, maxLoad, medianErrorDelay, longestGap, longestErrorWait };
 }
 
 const ofType = (items, ...types) => items.filter(({ contentType }) => types.includes(contentType));
@@ -89,10 +91,28 @@ for (const [path, minutes, accuracy, loadLimit, minExamStyle] of [
 
 for (const [path, minutes] of [["foundations", 5], ["foundations", 8], ["foundations", 10], ["foundations", 15], ["administrator", 10]]) {
   test(`${path}, nur ${minutes} Minuten: trotzdem regelmäßig neue Aufgaben im Prüfungsstil`, (t) => {
-    const { longestGap } = simulate(t, path, minutes);
+    const { longestGap, longestErrorWait } = simulate(t, path, minutes);
     assert.ok(longestGap <= 3, `${longestGap} Lerntage ohne neue Aufgabe`);
+    assert.ok(longestErrorWait <= 4, `Fehler erst nach ${longestErrorWait} Tagen wiederholt`);
   });
 }
+
+test("5 Minuten: Ein falsch beantworteter Lesetext kommt am nächsten Tag wieder, am dritten Tag etwas Neues", (t) => {
+  const failed = readingPassages.find(({ certification }) => certification === "foundations");
+  const queueOn = (day, lastResult) => {
+    t.mock.timers.reset();
+    t.mock.timers.enable({ apis: ["Date"], now: new Date(2027, 0, 4 + day, 10) });
+    state.content = content;
+    state.settings = { ...state.settings, certificationPath: "foundations", startDate: "2027-01-04", dailySessionMinutesTarget: 5 };
+    state.progressByContentId = new Map([[failed.id, { ...emptyProgress(failed, "readingPassage"), lastResult, nextReviewDate: "2027-01-04" }]]);
+    return buildQueue();
+  };
+  const ids = (queue) => queue.map(({ content: { id } }) => id);
+  assert.equal(ids(queueOn(1, "incorrect"))[0], failed.id);
+  const third = queueOn(3, "incorrect");
+  assert.ok(!ids(third).includes(failed.id) && ofType(third, "question", "readingPassage").length === 1);
+  assert.ok(!ids(queueOn(1, "correct")).includes(failed.id), "Ohne Fehler behält die neue Aufgabe ihren Platz");
+});
 
 for (const [name, minutes, options] of [
   ["Montag bis Freitag, 20 Minuten", 20, { learnsOn: (day) => day % 7 < 5 }],
