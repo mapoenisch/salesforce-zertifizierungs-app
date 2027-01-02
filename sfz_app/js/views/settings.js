@@ -41,7 +41,7 @@ export async function render(container, ctx) {
 
   const minutesLabel = el("label", { class: "filter-field" });
   minutesLabel.appendChild(el("span", { text: "Tagesziel (Minuten)" }));
-  const minutesInput = el("input", { attrs: { type: "number", name: "dailyMinutes", autocomplete: "off", inputmode: "numeric", min: "5", max: "120", value: String(state.settings.dailySessionMinutesTarget) } });
+  const minutesInput = el("input", { attrs: { type: "number", name: "dailyMinutes", autocomplete: "off", inputmode: "numeric", min: "5", max: String(MAX_DAILY_MINUTES), value: String(state.settings.dailySessionMinutesTarget) } });
   minutesInput.addEventListener("change", () => {
     const minutes = minutesInput.valueAsNumber;
     if (Number.isInteger(minutes) && minutes >= 5 && minutes <= 120) {
@@ -320,6 +320,9 @@ function renderExamDate(ctx, goalStatus) {
 /** Darunter reicht die Zeit nicht, um jede Frageart sechsmal zu üben: Pro Tag kommen nur wenige neue Aufgaben. */
 const PATTERN_GOAL_MIN_DAYS = 14;
 
+/** Das höchste einstellbare Tagesziel. Darüber wäre eine Minutenangabe nicht mehr zu schaffen. */
+const MAX_DAILY_MINUTES = 120;
+
 function examNeedText() {
   const { certificationPath: path, examDate, dailySessionMinutesTarget } = state.settings;
   const countdown = examCountdown(examDate);
@@ -335,12 +338,16 @@ function examNeedText() {
     openPatternTasks,
     dueMinutes: minutesFor(dueForPath(certifications))
   });
+  const goal = `Dein Tagesziel sind ${dailySessionMinutesTarget} Minuten.`;
+  if (minutes > MAX_DAILY_MINUTES) {
+    return `Die Zeit reicht nicht mehr für alle Vokabeln und Fragearten. Übe gezielt, was dir schwerfällt. ${goal}`;
+  }
   const need = (purpose) => `Dafür brauchst du etwa ${minutes} Minuten pro Tag: für alle Vokabeln, deine Wiederholungen und ${purpose}.`;
   return [
     ...(openPatternTasks && countdown.days < PATTERN_GOAL_MIN_DAYS
       ? [need("Aufgaben im Prüfungsstil"), "So kurz vor der Prüfung schaffst du nicht jede Frageart sechsmal. Übe gezielt die, die dir schwerfällt."]
       : [need("jede Frageart mindestens sechsmal"), "Alle Fragen musst du nicht sehen."]),
-    `Dein Tagesziel sind ${dailySessionMinutesTarget} Minuten.`
+    goal
   ].join(" ");
 }
 

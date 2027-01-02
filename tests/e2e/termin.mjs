@@ -85,8 +85,12 @@ try {
   await show(soon, "dashboard", "heute-drei-tage");
   assert.equal(await week(soon), "Woche 1/1 · noch 3 Tage bis zur Prüfung");
   await show(soon, "settings", "einstellungen-drei-tage");
-  assert.match(await soon.locator(".exam-need").textContent(), /Aufgaben im Prüfungsstil\. So kurz vor der Prüfung schaffst du nicht jede Frageart sechsmal\./);
+  assert.match(await soon.locator(".exam-need").textContent(), /^Die Zeit reicht nicht mehr für alle Vokabeln und Fragearten\. Übe gezielt, was dir schwerfällt\. Dein Tagesziel sind 30 Minuten\.$/);
   await soon.context().close();
+  const tenDays = await open({ examDate: inDays(10) });
+  await show(tenDays, "settings", "einstellungen-zehn-tage");
+  assert.match(await tenDays.locator(".exam-need").textContent(), /^Dafür brauchst du etwa \d{2,3} Minuten .* Aufgaben im Prüfungsstil\. So kurz vor der Prüfung schaffst du nicht jede Frageart sechsmal\./);
+  await tenDays.context().close();
   const examDay = await open({ startDate: inDays(-20), examDate: inDays(0) });
   await show(examDay, "dashboard", "heute-pruefungstag");
   assert.equal(await week(examDay), "Heute ist deine Prüfung");

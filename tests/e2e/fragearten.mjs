@@ -95,6 +95,7 @@ try {
   }
   await search.fill("Permission Set");
   await page.waitForSelector("text=/^0 Treffer im Glossar, \\d+ aus deinen Übungsfragen$/");
+  assert.equal(await extra.locator(".glossary-review-btn").count(), 0, "Vormerken hätte im Foundations-Pfad keine Wirkung");
   await search.fill("Datensatz");
   await page.locator(".glossary-list > .glossary-card").first().waitFor();
 

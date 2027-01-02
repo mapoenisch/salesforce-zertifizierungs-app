@@ -51,7 +51,7 @@ test("je größer der Rückstand, desto weniger Neues", () => {
   assert.deepEqual(limits(1.51), { question: 0, vocabulary: 3, definition: 0, readingPassage: 0 });
   assert.deepEqual(limits(1.51, { day: 3 }), { question: 1, vocabulary: 3, definition: 0, readingPassage: 0 });
   assert.equal(freshLimits(false, null).question, 4);
-  assert.equal(freshLimits(true, null, { load: 2, day: 1 }).vocabulary, 0);
+  assert.equal(freshLimits(true, null, { load: 2, day: 1 }).vocabulary, 1);
 });
 
 test("geschätzte Minuten zählen alle Aufgaben zusammen", () => {

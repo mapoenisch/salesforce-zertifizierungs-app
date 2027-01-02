@@ -11,6 +11,7 @@ const MAX_VARIANTS = 2;
 // Ab diesem Rückstand (in Tageseinheiten) kommt weniger Neues dazu.
 const LOAD_LIMITS = { normal: 0.65, high: 1.5 };
 const EXAM_STYLE_EVERY_DAYS = 3;
+const EXAM_STYLE_TYPES = ["question", "readingPassage"];
 const FRESH_ROUND = ["question", "vocabulary", "vocabulary", "readingPassage", "vocabulary", "definition"];
 const ESTIMATED_MINUTES = { vocabulary: 1, definition: 2, readingPassage: 4, question: 3 };
 
@@ -75,7 +76,8 @@ export function freshLimits(basicsLeft, weekTarget, { load = 0, day = 0, reading
   const examStyle = !high || day % EXAM_STYLE_EVERY_DAYS === 0 ? 1 : 0;
   return {
     question: readingNext ? 0 : examStyle,
-    vocabulary: high ? planned : Math.max(2, planned),
+    // Auch ohne Wochenziel geht es weiter, sonst blieben nach einer Pause Vokabeln für immer offen.
+    vocabulary: Math.max(high ? 1 : 2, planned),
     definition: high ? 0 : 1,
     readingPassage: readingNext ? examStyle : 0
   };
@@ -106,10 +108,13 @@ export function mixFresh(fresh, limits) {
 /**
  * Balanciert fällige Wiederholungen und neue Inhalte innerhalb des Tagesbudgets (Minuten),
  * damit lange Wiederholungs-Warteschlangen neue Inhalte in Runde 1 nicht vollständig verdrängen.
+ * Steht eine neue Aufgabe im Prüfungsstil an, bleibt für sie auch bei kleinem Tagesziel Platz.
  */
 export function selectSessionItems(dueCandidates, freshCandidates, minutesTarget) {
   const cost = estimatedMinutes;
-  const dueBudget = freshCandidates.length > 0 ? Math.floor(minutesTarget * 0.65) : minutesTarget;
+  const examStyle = freshCandidates.find(({ contentType }) => EXAM_STYLE_TYPES.includes(contentType));
+  const dueLimit = examStyle ? minutesTarget - cost(examStyle) : minutesTarget;
+  const dueBudget = freshCandidates.length > 0 ? Math.min(Math.floor(minutesTarget * 0.65), dueLimit) : minutesTarget;
 
   const selectedDue = [];
   const remainingDue = [];
@@ -117,8 +122,8 @@ export function selectSessionItems(dueCandidates, freshCandidates, minutesTarget
 
   for (const item of dueCandidates) {
     const c = cost(item);
-    const fitsDueBudget = minutes + c <= dueBudget || (selectedDue.length === 0 && minutes + c <= minutesTarget);
-    if (fitsDueBudget && minutes + c <= minutesTarget) {
+    const fitsDueBudget = minutes + c <= dueBudget || (selectedDue.length === 0 && c <= dueLimit);
+    if (fitsDueBudget) {
       selectedDue.push(item);
       minutes += c;
     } else {
@@ -127,9 +132,11 @@ export function selectSessionItems(dueCandidates, freshCandidates, minutesTarget
   }
 
   const selectedFresh = [];
+  let reserved = minutesTarget - dueLimit;
   for (const item of freshCandidates) {
     const c = cost(item);
-    if (minutes + c <= minutesTarget) {
+    if (item === examStyle) reserved = 0;
+    if (minutes + c + reserved <= minutesTarget) {
       selectedFresh.push(item);
       minutes += c;
     }

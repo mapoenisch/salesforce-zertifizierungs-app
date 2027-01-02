@@ -187,7 +187,8 @@ export async function render(container, ctx) {
           : "Diese Begriffe gehören nicht zu deinem aktiven Lernpfad."
       })
     ]);
-    others.slice(0, PAGE_SIZE).forEach((v) => section.appendChild(renderCard(v, domainsById.get(v.examDomainId))));
+    // Ohne „Vormerken“: Die Tageseinheit bringt nur Begriffe aus dem aktiven Lernpfad.
+    others.slice(0, PAGE_SIZE).forEach((v) => section.appendChild(renderCard(v, domainsById.get(v.examDomainId), { canMark: false })));
     return section;
   }
 
@@ -291,7 +292,7 @@ function formatStatusInfo(progress) {
   return { statusText, statusPillClass };
 }
 
-function renderCard(v, domain) {
+function renderCard(v, domain, { canMark = true } = {}) {
   const progress = state.progressByContentId.get(v.id);
   const { statusText, statusPillClass } = formatStatusInfo(progress);
 
@@ -352,7 +353,7 @@ function renderCard(v, domain) {
 
   card.appendChild(el("div", { class: "glossary-status-row" }, [
     el("p", { class: "review-status" }, [el("strong", { text: "Status: " }), statusPill]),
-    reviewBtn
+    canMark ? reviewBtn : null
   ]));
   card.appendChild(errorMsg);
   return card;

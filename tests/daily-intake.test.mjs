@@ -24,7 +24,7 @@ function seededRandom(seed) {
   };
 }
 
-function simulate(t, path, minutes, { days = 84, accuracy = 0.8 } = {}) {
+function simulate(t, path, minutes, { days = 84, accuracy = 0.8, learnsOn = () => true } = {}) {
   const random = seededRandom(1);
   t.mock.timers.enable({ apis: ["Date"], now: new Date(2027, 0, 4, 10) });
   state.content = content;
@@ -33,11 +33,18 @@ function simulate(t, path, minutes, { days = 84, accuracy = 0.8 } = {}) {
   const openErrors = new Map();
   const errorDelays = [];
   let maxLoad = 0;
+  let longestGap = 0;
+  let gap = 0;
   for (let day = 0; day < days; day++) {
+    if (!learnsOn(day)) continue;
     const now = new Date(2027, 0, 4 + day, 10);
     t.mock.timers.setTime(now.getTime());
     maxLoad = Math.max(maxLoad, minutesFor(dueForPath(pathCertifications(path))) / minutes);
-    for (const { content: entry, contentType, introMode } of buildQueue()) {
+    const queue = buildQueue();
+    const hasNewExamTask = ofType(queue, "question", "readingPassage").some(({ content: { id } }) => !state.progressByContentId.has(id));
+    gap = hasNewExamTask ? 0 : gap + 1;
+    longestGap = Math.max(longestGap, gap);
+    for (const { content: entry, contentType, introMode } of queue) {
       if (openErrors.has(entry.id)) {
         errorDelays.push(day - openErrors.get(entry.id));
         openErrors.delete(entry.id);
@@ -53,7 +60,7 @@ function simulate(t, path, minutes, { days = 84, accuracy = 0.8 } = {}) {
   t.mock.timers.reset();
   const seen = allLearnableContent().filter(({ content: { id } }) => state.progressByContentId.has(id));
   const medianErrorDelay = errorDelays.sort((a, b) => a - b)[Math.floor(errorDelays.length / 2)];
-  return { seen, maxLoad, medianErrorDelay };
+  return { seen, maxLoad, medianErrorDelay, longestGap };
 }
 
 const ofType = (items, ...types) => items.filter(({ contentType }) => types.includes(contentType));
@@ -77,5 +84,23 @@ for (const [path, minutes, accuracy, loadLimit, minExamStyle] of [
     assert.ok(examStyle >= minExamStyle, `nur ${examStyle} Aufgaben im Prüfungsstil`);
     const counts = patternCounts(seen, () => true);
     for (const { id, label } of PATTERNS) assert.ok(counts.get(id) >= PATTERN_GOAL, `${label} nur ${counts.get(id)}-mal`);
+  });
+}
+
+for (const [path, minutes] of [["foundations", 5], ["foundations", 8], ["foundations", 10], ["foundations", 15], ["administrator", 10]]) {
+  test(`${path}, nur ${minutes} Minuten: trotzdem regelmäßig neue Aufgaben im Prüfungsstil`, (t) => {
+    const { longestGap } = simulate(t, path, minutes);
+    assert.ok(longestGap <= 3, `${longestGap} Lerntage ohne neue Aufgabe`);
+  });
+}
+
+for (const [name, minutes, options] of [
+  ["Montag bis Freitag, 20 Minuten", 20, { learnsOn: (day) => day % 7 < 5 }],
+  ["täglich 15 Minuten", 15, {}],
+  ["sechs Wochen Pause, 20 Minuten", 20, { days: 126, learnsOn: (day) => day < 21 || day >= 63 }]
+]) {
+  test(`${name}: alle Vokabeln kommen dran`, (t) => {
+    const { seen } = simulate(t, "foundations", minutes, options);
+    assert.equal(ofType(seen, "vocabulary").length, vocabulary.filter(({ certification }) => certification === "foundations").length);
   });
 }

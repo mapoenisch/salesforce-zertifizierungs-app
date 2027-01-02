@@ -85,10 +85,12 @@ export function freshLimits(basicsLeft, weekTarget, { load = 0, day = 0, reading
 |---|---|---|---|---|
 | `load` ≤ 0,65 | 2, ohne offene Grundlagen 4 | 1 | max(5, soll) | 2 |
 | `load` ≤ 1,5 | zusammen 1 | | max(2, soll) | 1 |
-| `load` > 1,5, `day` durch 3 teilbar | zusammen 1 | | soll | 0 |
-| `load` > 1,5, sonst | 0 | 0 | soll | 0 |
+| `load` > 1,5, `day` durch 3 teilbar | zusammen 1 | | max(1, soll) | 0 |
+| `load` > 1,5, sonst | 0 | 0 | max(1, soll) | 0 |
 
 Bei „zusammen 1“ entscheidet `readingNext`: Lesetext, wenn noch einer offen ist und bisher höchstens so viele Lesetexte wie Fragen bekannt sind, sonst Frage. Die Grenze von zehn Wiederholungen entfällt. Der Anteil von 65 % für Wiederholungen in `selectSessionItems` und die zwei Ersatzaufgaben nach „sicher, aber falsch“ bleiben.
+
+**Nach der Gesamtprüfung geändert:** Mindestens eine neue Vokabel pro Tag, sonst blieben nach Pausen oder bei 15 Minuten am Tag Vokabeln für immer offen. Für die Aufgabe im Prüfungsstil bleibt in der Einheit außerdem immer Platz. Sonst kamen bei Tageszielen bis 14 Minuten wochenlang keine neuen Aufgaben.
 
 **Warum jeden dritten Tag:** Ohne Mindestmenge bekämen Lernende mit 65 % richtigen Antworten in zwölf Wochen nur 18 neue Aufgaben im Prüfungsstil. Mit ihr sind es 37, der Stau bleibt unter vier Tageseinheiten.
 
