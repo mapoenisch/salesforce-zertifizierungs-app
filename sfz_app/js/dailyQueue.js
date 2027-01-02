@@ -2,6 +2,7 @@
 
 import { state, activePlan, allLearnableContent, domainWeightMap, pathCertifications } from "./state.js";
 import { dueForPath } from "./learning.js";
+import { itemPatterns, patternCounts } from "./questionPatterns.js";
 import { isConfidentError } from "./sm2.js";
 import { todayISO } from "./utils.js";
 import * as weeklyPlan from "./weeklyPlan.js";
@@ -33,10 +34,15 @@ export function buildQueue(minutesOverride) {
     fresh = allLearnableContent().filter(({ content }) =>
       certifications.includes(content.certification) && !state.progressByContentId.has(content.id));
   }
+  // Reihenfolge: Wochenthema, dann die bisher am wenigsten geübte Frageart, dann Prüfungsgewicht.
+  const practised = patternCounts(allLearnableContent(), (id) => state.progressByContentId.has(id));
+  const rarest = new Map(fresh.map((item) => [item, Math.min(...itemPatterns(item).map((id) => practised.get(id)))]));
   fresh.sort((a, b) => {
     const aFocused = focusDomains.includes(a.content.examDomainId);
     const bFocused = focusDomains.includes(b.content.examDomainId);
-    return Number(bFocused) - Number(aFocused) ||
+    // Vokabeln und Definitionen haben keine Frageart (Infinity); nur ihre Reihenfolge untereinander zählt.
+    const byPattern = rarest.get(a) === rarest.get(b) ? 0 : rarest.get(a) - rarest.get(b);
+    return Number(bFocused) - Number(aFocused) || byPattern ||
       (weights.get(b.content.examDomainId) || 0) - (weights.get(a.content.examDomainId) || 0);
   });
 

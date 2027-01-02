@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { buildQueue, minutesFor } from "../sfz_app/js/dailyQueue.js";
 import { dueForPath } from "../sfz_app/js/learning.js";
+import { PATTERN_GOAL, PATTERNS, patternCounts } from "../sfz_app/js/questionPatterns.js";
 import { computeNextProgress, emptyProgress, introProgress } from "../sfz_app/js/sm2.js";
 import { allLearnableContent, pathCertifications, state } from "../sfz_app/js/state.js";
 
@@ -74,5 +75,7 @@ for (const [path, minutes, accuracy, loadLimit, minExamStyle] of [
     assert.equal(ofType(seen, "vocabulary").length, vocabulary.length);
     const examStyle = ofType(seen, "question", "readingPassage").length;
     assert.ok(examStyle >= minExamStyle, `nur ${examStyle} Aufgaben im Prüfungsstil`);
+    const counts = patternCounts(seen, () => true);
+    for (const { id, label } of PATTERNS) assert.ok(counts.get(id) >= PATTERN_GOAL, `${label} nur ${counts.get(id)}-mal`);
   });
 }

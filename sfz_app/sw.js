@@ -38,6 +38,7 @@ const FILES = [
   "js/learning.js",
   "js/learningScope.js",
   "js/practiceTasks.js",
+  "js/questionPatterns.js",
   "js/quizPools.js",
   "js/sessionDrafts.js",
   "js/sm2.js",
