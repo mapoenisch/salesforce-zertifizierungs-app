@@ -34,6 +34,7 @@ const FILES = [
   "js/examResults.js",
   "js/examSession.js",
   "js/exportImport.js",
+  "js/glossaryTerms.js",
   "js/itemRenderer.js",
   "js/learning.js",
   "js/learningScope.js",

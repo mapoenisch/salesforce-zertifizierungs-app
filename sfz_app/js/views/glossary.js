@@ -4,6 +4,7 @@ import { state, domainMap, pathCertifications, refreshLearningData } from "../st
 import { markForReview, markManyForReview, unmarkForReview } from "../learning.js";
 import { openExamEnglishModal } from "./examEnglish.js";
 import { el, clear, certLabel, formatDateDE, setMarkLabel } from "../utils.js";
+import { termsUsedIn } from "../glossaryTerms.js";
 import { isOfferedContent } from "../learningScope.js";
 import { renderConfusables } from "../itemRenderer.js";
 
@@ -39,7 +40,7 @@ export async function render(container, ctx) {
   }));
 
   const formCard = el("div", { class: "card glossary-filter-card" });
-  const searchInput = el("input", { attrs: { type: "search", name: "search", autocomplete: "off", placeholder: "z. B. Permission Set…" } });
+  const searchInput = el("input", { attrs: { type: "search", name: "search", autocomplete: "off", placeholder: "z. B. Datensatz…" } });
   let searchTimer = null;
   ctx?.signal?.addEventListener("abort", () => clearTimeout(searchTimer), { once: true });
   searchInput.addEventListener("input", () => {
@@ -149,15 +150,23 @@ export async function render(container, ctx) {
 
   // Treffer aus Lernpfaden, die der aktive Pfad nicht enthält: nur bei einer Suche und
   // ohne Themenfilter, weil die Prüfungsthemen an den Pfad gebunden sind.
-  // Wer nur Foundations lernt, sieht auch in der Suche nur Foundations.
+  // Wer nur Foundations lernt, sieht von den übrigen Begriffen nur die aus seinen Übungsfragen.
+  const onlyUsedTerms = activePath === "foundations";
+  let usedTerms = null;
+  function isInOwnQuestions(v) {
+    usedTerms ??= termsUsedIn(state.content.vocabulary, [...state.content.questions, ...state.content.readingPassages]
+      .filter(({ certification }) => certifications.includes(certification)).map((content) => ({ content })));
+    return usedTerms.has(v.id);
+  }
   function otherPathMatches() {
-    if (activePath === "foundations" || !filters.search || filters.examDomainId !== "all") return [];
+    if (!filters.search || filters.examDomainId !== "all") return [];
     return indexedVocab
       .filter(({ v, termLower, explanationLower }) =>
         !certifications.includes(v.certification) &&
         (termLower.includes(filters.search) || explanationLower.includes(filters.search)) &&
         (filters.cefr === "both" || v.cefr === filters.cefr) &&
-        matchesStatus(v))
+        matchesStatus(v) &&
+        (!onlyUsedTerms || isInOwnQuestions(v)))
       .map(({ v }) => v);
   }
   function matchesStatus(v) {
@@ -170,8 +179,13 @@ export async function render(container, ctx) {
   }
   function otherPathSection(others) {
     const section = el("section", { class: "glossary-other-paths" }, [
-      el("h2", { text: `In anderen Lernpfaden (${others.length})` }),
-      el("p", { class: "item-hint", text: "Diese Begriffe gehören nicht zu deinem aktiven Lernpfad." })
+      el("h2", { text: `${onlyUsedTerms ? "Kommt in deinen Übungsfragen vor" : "In anderen Lernpfaden"} (${others.length})` }),
+      el("p", {
+        class: "item-hint",
+        text: onlyUsedTerms
+          ? "Diese Begriffe gehören zum Administrator-Lernpfad, stehen aber auch in Foundations-Aufgaben."
+          : "Diese Begriffe gehören nicht zu deinem aktiven Lernpfad."
+      })
     ]);
     others.slice(0, PAGE_SIZE).forEach((v) => section.appendChild(renderCard(v, domainsById.get(v.examDomainId))));
     return section;
@@ -197,7 +211,10 @@ export async function render(container, ctx) {
 
     if (matches.length === 0) {
       bulkMarkBtn.hidden = true;
-      countStatus.textContent = others.length ? `0 Treffer in deinem Lernpfad, ${others.length} in anderen` : "0 Treffer";
+      const elsewhere = onlyUsedTerms
+        ? `0 Treffer im Glossar, ${others.length} aus deinen Übungsfragen`
+        : `0 Treffer in deinem Lernpfad, ${others.length} in anderen`;
+      countStatus.textContent = others.length ? elsewhere : "0 Treffer";
       if (others.length) {
         listHost.appendChild(otherPathSection(others));
         return;

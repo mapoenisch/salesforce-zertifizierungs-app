@@ -82,6 +82,22 @@ try {
   await page.waitForSelector(".exam-question");
   assert.equal(await page.locator(".reading-help").count(), 0);
 
+  // Glossar: Begriffe aus den eigenen Übungsfragen sind auffindbar, aber nur bei einer Suche.
+  await show(page, "glossary", "glossar");
+  const search = page.locator("input[type=search]");
+  const extra = page.locator(".glossary-other-paths");
+  assert.equal(await extra.count(), 0);
+  assert.equal(await search.getAttribute("placeholder"), "z. B. Datensatz…");
+  for (const term of ["Permission Set", "Berechtigung", "Bericht"]) {
+    await search.fill(term);
+    await extra.locator("h2", { hasText: /^Kommt in deinen Übungsfragen vor \([1-9]/ }).waitFor();
+    assert.match(await page.locator(".glossary-count").textContent(), /aus deinen Übungsfragen|Begriff/);
+  }
+  await search.fill("Permission Set");
+  await page.waitForSelector("text=/^0 Treffer im Glossar, \\d+ aus deinen Übungsfragen$/");
+  await search.fill("Datensatz");
+  await page.locator(".glossary-list > .glossary-card").first().waitFor();
+
   assert.deepEqual(errors, []);
   console.log("Fragearten: Lesehilfe, Auswertung, Filter und Prüfung ohne Hilfe in Ordnung.");
 } finally {
