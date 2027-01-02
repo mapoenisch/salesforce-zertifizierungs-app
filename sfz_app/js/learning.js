@@ -277,3 +277,8 @@ export function computePatternStats(activity, items, keyChanges = new Map()) {
   }
   return [...stats.values()];
 }
+
+/** Inhalte, die schon einmal dran waren. Teilweise beantwortete Lesetexte haben keinen Lernstand, nur eine Aktivität. */
+export function knownContentIds(activity, progressById) {
+  return new Set([...progressById.keys(), ...activity.map(({ contentId }) => contentId)]);
+}

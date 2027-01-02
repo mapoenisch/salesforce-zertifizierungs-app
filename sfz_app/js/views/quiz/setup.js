@@ -2,6 +2,7 @@
 
 import { state, refreshLearningData, domainMap, pathCertifications } from "../../state.js";
 import { examDraftKey, readDraft, withDraftLock, writeDraft } from "../../sessionDrafts.js";
+import { knownContentIds } from "../../learning.js";
 import { openExamEnglishModal } from "../examEnglish.js";
 import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
 import { MINI_EXAM_COUNT, MINI_EXAM_SECONDS, examConfig, fullExamPool, isExamEligible, selectExamEntries } from "../../examSession.js";
@@ -349,7 +350,8 @@ export async function render(container, ctx) {
   function startFullExam(certification) {
     return startNew(certification, () => {
       const { count, unscored } = examConfig(certification, state.content.exams);
-      return selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored);
+      return selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored,
+        knownContentIds(state.activity, state.progressByContentId));
     });
   }
 

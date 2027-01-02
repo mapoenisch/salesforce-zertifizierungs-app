@@ -133,6 +133,9 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
       current,
       examKeys: examQuestions.map((entry) => entry.key),
       unscoredKeys: examQuestions.filter((entry) => entry.scored === false).map((entry) => entry.key),
+      ...(examQuestions.every(({ known }) => typeof known === "boolean") && {
+        knownKeys: examQuestions.filter(({ known }) => known).map(({ key }) => key)
+      }),
       optionOrders: Object.fromEntries(optionOrderByKey),
       answers: [...answers.entries()].map(([k, set]) => [k, [...set]]),
       timeByKey: [...timeByKey.entries()]

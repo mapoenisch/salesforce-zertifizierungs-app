@@ -380,6 +380,7 @@ try {
   assert.match(fullText, /[01] von 40/, "Vollprüfung zeigt kein Ergebnis");
   assert.equal(await page.locator(".exam-review > summary", { hasText: "ohne Wertung" }).count(), 5,
     "Das Ergebnis kennzeichnet die ungewerteten Fragen nicht");
+  assert.match(fullText, /Alle 40 gewerteten Fragen waren neu für dich\./, "Vollprüfung nennt neue Fragen nicht");
   assert.match(fullText, /Bestehensgrenze nicht erreicht: 25 von 40/, "Vollprüfung nennt die Bestehensgrenze nicht");
   assert.match(fullText, /Reports & Dashboards \(15 %\): \d+ von 6 richtig/, "Vollprüfung zeigt kein Ergebnis je Thema");
 
