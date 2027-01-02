@@ -5,7 +5,7 @@
 <h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
 <p align="center">
-  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Platform Administrator</strong>. Aktuell: <strong>v2.1</strong>.
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Platform Administrator</strong>. Aktuell: <strong>v2.2</strong>.
 </p>
 
 <p align="center">
@@ -29,7 +29,8 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 | v1.0 | Erste feste Fassung mit Foundations und Administrator | abgeschlossen |
 | v1.1 | Fehlerbehebung und Umbau des Lernpfads **Foundations** | abgeschlossen |
 | v2.0 | Überarbeitete Administrator-Inhalte, alle drei Lernpfade wählbar | abgeschlossen |
-| **v2.1** | Prüfungsfragen in der Tageseinheit, Lernplan nach Prüfungstermin, Meilensteine mit echten Prüfungsergebnissen | aktuell |
+| v2.1 | Prüfungsfragen in der Tageseinheit, Lernplan nach Prüfungstermin, Meilensteine mit echten Prüfungsergebnissen | abgeschlossen |
+| **v2.2** | Prüfungsfragen lesen lernen: fünf Fragearten, Lesehilfe auf Deutsch, Fehler zuerst, Vollprüfung mit neuen Fragen | aktuell |
 
 Die drei Lernpfade:
 
@@ -62,14 +63,19 @@ Alle anderen Inhalte wurden nicht in Salesforce nachgesehen.
 
 ## Was die App kann
 
+Das Ziel ist nicht, alle Fragen gesehen zu haben. Sie sind selbst formuliert und kommen so in der echten Prüfung nicht vor. Du sollst erkennen, wie eine englische Prüfungsfrage aufgebaut ist und was sie von dir verlangt, auch wenn dein Englisch nicht stark ist.
+
 - **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
 - **Heute:** zeigt, was in der nächsten Einheit steckt und ob du im Lernplan liegst. Mit Prüfungstermin siehst du auch, wie viele Tage noch bleiben.
-- **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Prüfungsfragen, Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
-- **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
-- **Glossar:** die Fachbegriffe deines Lernpfads (84 Foundations, 156 Administrator) mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
+- **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Prüfungsfragen, Vokabeln, Definitionen und Lesetexten. Zuletzt falsch beantwortete Aufgaben kommen zuerst. Stauen sich Wiederholungen, bringt die App weniger Neues. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
+- **Format wie in der Prüfung:** Foundations-Fragen haben drei Antworten und eine richtige, Administrator-Fragen vier Antworten und manchmal zwei richtige.
+- **Fünf Fragearten:** Mehrere Antworten (nur Administrator), Verneinung, Vorgabe oder Einschränkung, Beste Lösung sowie Situation und Funktion. Die Tageseinheit mischt sie gleichmäßig, „Fortschritt“ zeigt deine Trefferquote je Art, und du kannst jede Art gezielt üben.
+- **Lesehilfe:** Beim Lernen und gezielten Üben kannst du unter der Frage aufklappen, was sie verlangt und auf welche Wörter du achten musst. In Prüfungen gibt es sie nicht.
+- **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang. Die Vollprüfung nimmt zuerst Fragen, die du noch nicht kennst, und sagt am Ende, wie viele neu waren.
+- **Glossar:** die Fachbegriffe deines Lernpfads (84 Foundations, 156 Administrator) mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren. Im Foundations-Pfad findet die Suche auch Administrator-Begriffe, die in deinen Übungsfragen vorkommen.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
-- **Prüfungstermin (optional):** In den Einstellungen eintragen. Sind es weniger als zwölf Wochen, rückt der Plan zusammen, und du siehst, wie viele Minuten du pro Tag brauchst.
+- **Prüfungstermin (optional):** In den Einstellungen eintragen. Sind es weniger als zwölf Wochen, rückt der Plan zusammen, und du siehst, wie viele Minuten du pro Tag brauchst: für alle Vokabeln, deine Wiederholungen und jede Frageart mindestens sechsmal.
 - **Fortschritt:** Trefferquote, Schwachpunkte, Abdeckung nach Prüfungsthema, deine letzten Prüfungen und das Meilensteinziel neben deinem letzten Ergebnis.
 - **Sicher unterbrechen:** Angefangene Prüfungen und Tageseinheiten werden je Lernpfad gespeichert, auch wenn mehrere Tabs offen sind.
 

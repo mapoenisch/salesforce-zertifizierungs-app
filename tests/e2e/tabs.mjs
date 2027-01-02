@@ -88,7 +88,7 @@ try {
   await holdLock(helper);
   await second.locator("button:has-text('Verwerfen')").click();
   await second.locator("dialog[open] button:has-text('Versuch verwerfen')").click();
-  await second.waitForTimeout(300);
+  await helper.waitForFunction(async (key) => (await navigator.locks.query()).pending.some(({ name }) => name === key), KEY);
   await helper.evaluate((key) => {
     const saved = JSON.parse(localStorage.getItem(key));
     localStorage.setItem(key, JSON.stringify({ ...saved, revision: saved.revision + 1 }));
@@ -139,7 +139,7 @@ try {
 
   // Wer nur Foundations gewählt hat, sieht Administrator-Inhalte weder im Glossar noch über die Adresse.
   await helper.goto(BASE + "/#/glossary");
-  await helper.locator("input[type=search]").fill("Case Escalation Rule");
+  await helper.locator("input[type=search]").fill("Territory Management");
   await helper.waitForTimeout(400);
   assert.equal(await helper.locator(".glossary-other-paths").count(), 0);
   await helper.goto(BASE + "/#/quiz?domain=adm-automation");
@@ -164,8 +164,10 @@ try {
   assert.equal(await draft(locker), null, "Umzug wartet nicht auf die Sperre");
   await locker.evaluate(([key, saved]) => {
     localStorage.setItem(key, JSON.stringify({ ...saved, sessionId: "neu" }));
-    window.releaseLock();
   }, [KEY, running]);
+  // Chrome gleicht localStorage zwischen Tabs leicht verzögert ab. Erst danach die Sperre freigeben.
+  await locker.waitForTimeout(300);
+  await locker.evaluate(() => window.releaseLock());
   await (await migrated).close();
   assert.equal((await draft(locker)).sessionId, "neu", "Umzug hat eine laufende Prüfung ersetzt");
 

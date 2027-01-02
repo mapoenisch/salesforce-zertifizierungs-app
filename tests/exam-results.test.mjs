@@ -39,6 +39,15 @@ test("beschädigter Speicher ergibt eine leere Liste, beschädigte Einträge fal
   assert.deepEqual(results.readExamResults(), [entry("ok")]);
 });
 
+test("offen gelassene Fragen stehen im Ergebnis und überstehen die Sicherung", () => {
+  const withOpen = entry("a", { openIds: ["q-1"] });
+  results.recordExamResult(withOpen);
+  const backup = buildBackup({
+    progress: [], activity: [], settings: { theme: "light" }, practiceTaskIds: [], examResults: results.readExamResults()
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(backup)).examResults, [withOpen]);
+});
+
 test("Import führt Ergebnisse zusammen, Löschen entfernt sie", () => {
   results.recordExamResult(entry("a"));
   results.importExamResults([entry("a"), entry("b")]);

@@ -88,11 +88,17 @@ export function restoreExamEntries(saved, items) {
     if (entry.legacyKey !== entry.key) byKey.set(entry.legacyKey, entry);
   }
   const unscoredKeys = new Set(Array.isArray(saved.unscoredKeys) ? saved.unscoredKeys : []);
+  // Entwürfe aus v2.1 kennen die Angabe nicht.
+  const knownKeys = Array.isArray(saved.knownKeys) ? new Set(saved.knownKeys) : null;
   const restored = saved.examKeys.map((key) => {
     const entry = byKey.get(key);
     const changedIn = entry?.item.content.keyChangedIn;
     if (!entry || (changedIn && isOlderVersion(saved.contentVersion, changedIn))) return undefined;
-    return unscoredKeys.has(key) ? { ...entry, scored: false } : entry;
+    return {
+      ...entry,
+      ...(unscoredKeys.has(key) && { scored: false }),
+      ...(knownKeys && { known: knownKeys.has(key) })
+    };
   });
   const entries = restored.filter(Boolean);
   const position = Number.isInteger(saved.current) ? Math.max(0, saved.current) : 0;
@@ -106,10 +112,16 @@ export function restoreExamEntries(saved, items) {
  * genau `limit` ausgewählt werden. `unscored` weitere Fragen kommen wie in der echten Prüfung
  * ohne Wertung dazu (`scored: false`) und stehen verstreut zwischen den gewerteten.
  * Lesetexte und Unterthemen wiederholen sich nur, wenn die Domain sonst nicht voll würde.
+ * Mit `knownIds` kommen in jeder Domain ungesehene Inhalte zuerst, jeder Eintrag trägt dann `known`.
  */
-export function selectExamEntries(pool, domains, limit, unscored = 0) {
+export function selectExamEntries(pool, domains, limit, unscored = 0, knownIds = null) {
   const groups = new Map();
-  for (const entry of shuffle(expandExamItems(pool))) {
+  let entries = shuffle(expandExamItems(pool));
+  if (knownIds) {
+    entries = entries.map((entry) => ({ ...entry, known: knownIds.has(entry.item.content.id) }))
+      .sort((a, b) => Number(a.known) - Number(b.known));
+  }
+  for (const entry of entries) {
     const id = entry.item.content.examDomainId;
     if (!groups.has(id)) groups.set(id, { items: [], weight: domains.get(id)?.weightPercent || 1 });
     groups.get(id).items.push(entry);
@@ -183,11 +195,11 @@ export function reviewPracticeItems(entries) {
 
 /** Bewertet jede sichtbare Frage. Unbeantwortete Fragen gelten als nicht richtig. */
 export function gradeExamEntries(entries, answers) {
-  return entries.map(({ item, key, q, subIndex, subTotal, scored }, index) => {
+  return entries.map(({ item, key, q, subIndex, subTotal, scored, known }, index) => {
     const selected = answers.get(key) || new Set();
     const correctIds = q.options.filter((option) => option.correct).map((option) => option.id);
     const correct = correctIds.length === selected.size && correctIds.every((id) => selected.has(id));
-    return { item, key, q, index, selected, correct, subIndex, subTotal, scored: scored !== false };
+    return { item, key, q, index, selected, correct, subIndex, subTotal, scored: scored !== false, known };
   });
 }
 
@@ -262,4 +274,33 @@ export function aggregateExamAnswers(graded, timeByKey = new Map()) {
     });
   }
   return answers;
+}
+
+/** Gewertete Fragen getrennt nach neu und schon bekannt. Ohne Angabe (Entwurf aus v2.1, Tempotraining) null. */
+export function summarizeNewQuestions(graded) {
+  const scored = scoredResults(graded);
+  if (!scored.length || scored.some(({ known }) => typeof known !== "boolean")) return null;
+  const fresh = scored.filter(({ known }) => !known);
+  return {
+    known: scored.length - fresh.length,
+    total: scored.length,
+    newCorrect: fresh.filter(({ correct, selected }) => correct && selected.size).length,
+    newTotal: fresh.length
+  };
+}
+
+/** Ein Satz zur Aussagekraft des Ergebnisses. */
+export function newQuestionsText(summary) {
+  if (!summary) return "";
+  const { known, total, newCorrect, newTotal } = summary;
+  if (!known) return `Alle ${total} gewerteten Fragen waren neu für dich.`;
+  if (!newTotal) return `Alle ${total} gewerteten Fragen kanntest du schon. Das Ergebnis misst deshalb auch dein Gedächtnis.`;
+  if (newTotal === 1) return `${known} von ${total} gewerteten Fragen kanntest du schon. Die eine neue hast du ${newCorrect ? "" : "nicht "}richtig.`;
+  const percent = Math.round(newCorrect / newTotal * 100);
+  return `${known} von ${total} gewerteten Fragen kanntest du schon. Von den ${newTotal} neuen hast du ${newCorrect} richtig (${percent} %).`;
+}
+
+/** Inhalte mit offen gelassenen Fragen. Die Auswertung zeigt ihre Lösung, beim nächsten Mal sind sie also nicht mehr neu. */
+export function openContentIds(graded) {
+  return [...new Set(graded.filter(({ selected }) => !selected.size).map(({ item }) => item.content.id))];
 }

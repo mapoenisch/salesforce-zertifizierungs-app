@@ -686,12 +686,6 @@
             "explanation": "Setup ist der Konfigurationsbereich, keine strukturierte Lernressource für Einsteiger."
           },
           {
-            "id": "d",
-            "text": "The Trailblazer Community job board only.",
-            "correct": false,
-            "explanation": "Hilft bei der Jobsuche, ersetzt aber nicht den strukturierten Kompetenzaufbau."
-          },
-          {
             "id": "a",
             "text": "Trailhead, including trails and modules aimed at future administrators.",
             "correct": true,
@@ -750,12 +744,6 @@
             "text": "Global Search for both needs.",
             "correct": false,
             "explanation": "Global Search findet Datensätze, ändert aber keine persönlichen Spracheinstellungen."
-          },
-          {
-            "id": "d",
-            "text": "A dashboard for the opportunities, and a report for the language change.",
-            "correct": false,
-            "explanation": "Weder Dashboard noch Report sind für diese beiden Aufgaben zuständig."
           }
         ],
         "difficulty": "easy",
@@ -810,12 +798,6 @@
             "text": "A custom Apex trigger is always required before any Case can reference a Contact.",
             "correct": false,
             "explanation": "Die Verknüpfungsfelder und der Standardabgleich von Email-to-Case sind eingebaut und erfordern nicht zwingend Apex."
-          },
-          {
-            "id": "d",
-            "text": "Cases cannot be related to Accounts or Contacts by default.",
-            "correct": false,
-            "explanation": "Das widerspricht dem Standarddatenmodell von Salesforce Service."
           }
         ],
         "difficulty": "easy",
@@ -867,12 +849,6 @@
             "text": "A dashboard showing a chart of opportunities by stage.",
             "correct": true,
             "explanation": "Dashboards liefern genau die gewünschte grafische Zusammenfassung statt langer Datensatzlisten."
-          },
-          {
-            "id": "d",
-            "text": "The App Launcher.",
-            "correct": false,
-            "explanation": "Wechselt zwischen Apps, zeigt keine Datenübersicht."
           }
         ],
         "difficulty": "easy",
@@ -912,12 +888,6 @@
             "text": "Salesforce Developer",
             "correct": false,
             "explanation": "Developer schreiben Code wie Apex oder Lightning Web Components, arbeiten also nicht rein deklarativ."
-          },
-          {
-            "id": "c",
-            "text": "Trailhead",
-            "correct": false,
-            "explanation": "Trailhead ist die Lernplattform, keine Rollenbezeichnung."
           },
           {
             "id": "d",
@@ -984,12 +954,6 @@
             "text": "Ask an administrator to look it up in Setup.",
             "correct": false,
             "explanation": "Setup dient der Konfiguration, nicht der Suche nach einzelnen Datensätzen, und ist unnötig aufwändig."
-          },
-          {
-            "id": "d",
-            "text": "Create a new Report to find the Contact.",
-            "correct": false,
-            "explanation": "Für die Suche nach einem einzelnen bekannten Datensatz ist ein Report unnötig komplex."
           }
         ],
         "difficulty": "easy",
@@ -1511,12 +1475,6 @@
             "text": "Many-to-Many Relationship",
             "correct": false,
             "explanation": "Hier gehört jeder Milestone fest zu genau einem Project, nicht über ein Junction Object zu mehreren."
-          },
-          {
-            "id": "d",
-            "text": "Self-Relationship",
-            "correct": false,
-            "explanation": "Würde bedeuten, dass ein Objekt mit sich selbst verknüpft ist, nicht mit einem anderen Objekt."
           }
         ],
         "difficulty": "medium",
@@ -1554,12 +1512,6 @@
         "text": "What should the manager add to the report to achieve this?",
         "questionTextDe": "Was sollte der Manager dem Bericht hinzufügen, um dies zu erreichen?",
         "options": [
-          {
-            "id": "b",
-            "text": "A custom object where sales reps manually copy every large open Opportunity.",
-            "correct": false,
-            "explanation": "Unnötig, denn die Einschränkung lässt sich direkt über Filter auf dem bestehenden Opportunity-Bericht lösen."
-          },
           {
             "id": "c",
             "text": "A standalone Dashboard widget created without any underlying source report.",
@@ -1621,12 +1573,6 @@
             "explanation": "Eine Diskussions-Community, kein strukturiertes Kursangebot mit Badges."
           },
           {
-            "id": "d",
-            "text": "Salesforce Certification",
-            "correct": false,
-            "explanation": "Ist das Ergebnis einer Prüfung, nicht die Lernplattform selbst."
-          },
-          {
             "id": "a",
             "text": "Trailhead",
             "correct": true,
@@ -1679,12 +1625,6 @@
             "text": "Global Search for both needs, typing the app name first and then the record name into the search bar.",
             "correct": false,
             "explanation": "Global Search findet Datensätze, wechselt aber keine Apps."
-          },
-          {
-            "id": "c",
-            "text": "Setup for both needs, since apps and recently opened records are both managed by users there.",
-            "correct": false,
-            "explanation": "Setup ist der Admin-Konfigurationsbereich, kein Endnutzer-Werkzeug für App-Wechsel oder Verlauf."
           },
           {
             "id": "d",
@@ -1746,12 +1686,6 @@
             "text": "Opportunity",
             "correct": false,
             "explanation": "Setzt eine bereits qualifizierte Verkaufschance voraus."
-          },
-          {
-            "id": "d",
-            "text": "Case",
-            "correct": false,
-            "explanation": "Ist für Support-Anfragen bestehender Kunden gedacht, nicht für neue Interessenten."
           }
         ],
         "difficulty": "easy",
@@ -4091,12 +4025,6 @@
             "text": "Some features require administrator setup before users can benefit from them",
             "correct": true,
             "explanation": "Saisonale Releases werden zwar automatisch eingespielt, doch viele Funktionen erfordern laut „How and When Do Features Become Available?“ zunächst eine direkte Einrichtung oder Aktivierung durch den Administrator."
-          },
-          {
-            "id": "d",
-            "text": "Users must manually download a desktop installer after every release",
-            "correct": false,
-            "explanation": "Es gibt keinen Desktop-Installer für Salesforce-Plattformupdates."
           }
         ],
         "difficulty": "easy"
@@ -4138,12 +4066,6 @@
             "text": "Trailhead, the free online learning platform",
             "correct": false,
             "explanation": "Trailhead ist die Lernplattform, kein App-Marktplatz."
-          },
-          {
-            "id": "c",
-            "text": "Setup",
-            "correct": false,
-            "explanation": "Setup ist der Konfigurationsbereich, dort werden keine externen Apps gesucht oder verglichen."
           },
           {
             "id": "d",
@@ -4202,12 +4124,6 @@
             "text": "Wait for employees to report any problems after the new release is already live and then adjust the affected settings one by one.",
             "correct": false,
             "explanation": "Widerspricht 'before these updates reach the live environment', denn das wäre reaktiv statt präventiv."
-          },
-          {
-            "id": "c",
-            "text": "Permanently disable all future releases for the organization.",
-            "correct": false,
-            "explanation": "Releases lassen sich nicht dauerhaft verhindern; sie betreffen alle Salesforce-Orgs nach Zeitplan."
           },
           {
             "id": "d",
@@ -4270,12 +4186,6 @@
             "text": "Trailhead",
             "correct": false,
             "explanation": "Trailhead ist die Lernplattform und zeigt keine Live-Statusinformationen."
-          },
-          {
-            "id": "d",
-            "text": "A newly created custom report",
-            "correct": false,
-            "explanation": "Ein Report zeigt Org-eigene Daten, keinen plattformweiten Systemstatus."
           }
         ],
         "difficulty": "medium",
@@ -4331,12 +4241,6 @@
             "text": "Agentforce Service (formerly Service Cloud), built for case management and customer support",
             "correct": true,
             "explanation": "Agentforce Service (früher Service Cloud) ist speziell auf Case-Management, Chat und Wissensdatenbank für den Kundenservice zugeschnitten."
-          },
-          {
-            "id": "d",
-            "text": "Agentforce Commerce (formerly Commerce Cloud), built for online shopping experiences",
-            "correct": false,
-            "explanation": "Agentforce Commerce (früher Commerce Cloud) betrifft E-Commerce-Erlebnisse, nicht Case-Management im Support."
           }
         ],
         "difficulty": "medium",
@@ -4376,6 +4280,12 @@
         "text": "What should the administrator join to meet all of these goals?",
         "options": [
           {
+            "id": "a",
+            "text": "The Trailblazer Community, including local user groups",
+            "correct": true,
+            "explanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über den Austausch in Slack, Events und lokale Community Groups (frühere Webforen sind seit 30.10.2026 nur noch ein lesbares Archiv)."
+          },
+          {
             "id": "b",
             "text": "AgentExchange (formerly AppExchange) only",
             "correct": false,
@@ -4386,18 +4296,6 @@
             "text": "A private Chatter Group inside their own company's org",
             "correct": false,
             "explanation": "Eine interne Chatter Group verbindet nur die eigenen Kolleg:innen, nicht externe Trailblazer aus der Community."
-          },
-          {
-            "id": "d",
-            "text": "The Setup menu",
-            "correct": false,
-            "explanation": "Setup ist der Konfigurationsbereich, kein Ort für Networking oder Austausch."
-          },
-          {
-            "id": "a",
-            "text": "The Trailblazer Community, including local user groups",
-            "correct": true,
-            "explanation": "Die Trailblazer Community verbindet Salesforce-Nutzer weltweit über den Austausch in Slack, Events und lokale Community Groups (frühere Webforen sind seit 30.10.2026 nur noch ein lesbares Archiv)."
           }
         ],
         "difficulty": "easy",
@@ -4446,12 +4344,6 @@
             "text": "Salesforce always requires a professional developer to write custom code whenever a company wants to automate any new business process of its own.",
             "correct": false,
             "explanation": "Widerspricht 'has never written a line of code' und 'entirely by using point-and-click tools'."
-          },
-          {
-            "id": "c",
-            "text": "Approval processes can only be created by Salesforce itself, not by customers.",
-            "correct": false,
-            "explanation": "Widerspricht der Beschreibung, dass die Koordinatorin den Prozess selbst erstellt."
           },
           {
             "id": "d",
@@ -4509,12 +4401,6 @@
             "text": "Membership in as many Chatter groups and Trailblazer Community groups about administration as possible",
             "correct": false,
             "explanation": "Chatter Groups dienen dem internen Austausch, nicht dem Nachweis geprüfter Fähigkeiten."
-          },
-          {
-            "id": "d",
-            "text": "Installing more apps from AgentExchange (formerly AppExchange)",
-            "correct": false,
-            "explanation": "Das Installieren von Apps hat keinen Bezug zum formalen Kompetenznachweis."
           }
         ],
         "difficulty": "easy",
@@ -4569,12 +4455,6 @@
             "text": "Adding the page to Favorites using the star icon",
             "correct": true,
             "explanation": "Mit dem Stern-Symbol lassen sich häufig genutzte Seiten als Favoriten speichern und danach mit einem Klick erneut aufrufen."
-          },
-          {
-            "id": "d",
-            "text": "Creating a new user profile",
-            "correct": false,
-            "explanation": "Profile steuern Berechtigungen, nicht den persönlichen Schnellzugriff auf Seiten."
           }
         ],
         "difficulty": "easy",
@@ -4620,12 +4500,6 @@
             "text": "The Recycle Bin, where recently deleted records are kept for a while",
             "correct": false,
             "explanation": "Der Papierkorb zeigt gelöschte Datensätze, keine Benachrichtigungen."
-          },
-          {
-            "id": "d",
-            "text": "Global Search",
-            "correct": false,
-            "explanation": "Global Search dient der Datensatzsuche, nicht der Anzeige von In-App-Benachrichtigungen."
           },
           {
             "id": "a",
@@ -4688,12 +4562,6 @@
             "text": "A dashboard",
             "correct": false,
             "explanation": "Dashboards dienen der Analyse und Visualisierung, nicht der direkten Bearbeitung einzelner Datensätze."
-          },
-          {
-            "id": "d",
-            "text": "Global Search results",
-            "correct": false,
-            "explanation": "Suchergebnisse sind keine gruppierte, bearbeitbare Ansicht nach Stage."
           }
         ],
         "difficulty": "easy",
@@ -4745,12 +4613,6 @@
             "text": "Dashboards",
             "correct": false,
             "explanation": "Dashboards visualisieren aggregierte Daten, keine direkten Verknüpfungen eines einzelnen Datensatzes."
-          },
-          {
-            "id": "d",
-            "text": "Reports",
-            "correct": false,
-            "explanation": "Reports sind eigenständige, konfigurierbare Datenzusammenfassungen, keine automatischen Abschnitte auf einer Detailseite."
           }
         ],
         "difficulty": "easy",
@@ -4805,12 +4667,6 @@
             "text": "The gear icon (Setup)",
             "correct": true,
             "explanation": "Das Zahnrad-Symbol führt zu Setup, dem Konfigurationsbereich für Administratoren, getrennt vom täglichen Arbeitsbereich der Endnutzer."
-          },
-          {
-            "id": "d",
-            "text": "The star (Favorites) icon",
-            "correct": false,
-            "explanation": "Der Stern speichert nur persönliche Lesezeichen, keine Systemkonfiguration."
           }
         ],
         "difficulty": "easy",
@@ -4849,6 +4705,12 @@
         "text": "What should the rep click to create the record directly from there?",
         "options": [
           {
+            "id": "a",
+            "text": "The 'New' button on the Lead list view",
+            "correct": true,
+            "explanation": "Der 'New'-Button auf einer Objekt-Listenansicht öffnet direkt eine leere Eingabemaske zum Anlegen eines neuen Datensatzes des jeweiligen Objekts."
+          },
+          {
             "id": "b",
             "text": "The Recycle Bin",
             "correct": false,
@@ -4859,18 +4721,6 @@
             "text": "The Setup gear icon in the header at the top right",
             "correct": false,
             "explanation": "Setup ist der Konfigurationsbereich und nicht für das schnelle Anlegen eines einzelnen Datensatzes gedacht."
-          },
-          {
-            "id": "d",
-            "text": "A dashboard chart that visualizes all open leads",
-            "correct": false,
-            "explanation": "Dashboard-Diagramme dienen der Analyse, nicht dem Anlegen neuer Datensätze."
-          },
-          {
-            "id": "a",
-            "text": "The 'New' button on the Lead list view",
-            "correct": true,
-            "explanation": "Der 'New'-Button auf einer Objekt-Listenansicht öffnet direkt eine leere Eingabemaske zum Anlegen eines neuen Datensatzes des jeweiligen Objekts."
           }
         ],
         "difficulty": "easy",
@@ -4916,12 +4766,6 @@
             "text": "Setup, which gives the representatives full access to their records but can only be opened from a desktop browser",
             "correct": false,
             "explanation": "Setup ist ohnehin nicht das passende Werkzeug für tägliche Vertriebsarbeit wie Notizen und Terminübersicht."
-          },
-          {
-            "id": "c",
-            "text": "The Recycle Bin",
-            "correct": false,
-            "explanation": "Der Papierkorb enthält gelöschte Datensätze und hat keinen Bezug zu mobiler Arbeit."
           },
           {
             "id": "d",
@@ -4982,12 +4826,6 @@
             "text": "A many-to-many relationship, where Opportunities are shared between several Accounts",
             "correct": false,
             "explanation": "Jede Opportunity gehört laut Szenario zu genau einem Account, nicht zu mehreren gleichzeitig."
-          },
-          {
-            "id": "d",
-            "text": "No relationship at all",
-            "correct": false,
-            "explanation": "Widerspricht dem beschriebenen klaren Zusammenhang zwischen Account und Opportunity."
           }
         ],
         "difficulty": "easy",
@@ -5042,12 +4880,6 @@
             "text": "A custom object built specifically for equipment rentals",
             "correct": true,
             "explanation": "Wenn Standardobjekte nicht zum Geschäftsprozess passen, lassen sich Custom Objects anlegen, um genau zugeschnittene Daten wie Verleihvorgänge zu speichern."
-          },
-          {
-            "id": "d",
-            "text": "A new user profile",
-            "correct": false,
-            "explanation": "Profile steuern Berechtigungen, keine Geschäftsdaten wie Verleihvorgänge."
           }
         ],
         "difficulty": "easy",
@@ -5089,22 +4921,16 @@
             "explanation": "Ein Textfeld erlaubt beliebige Eingaben und widerspricht 'so users cannot type in anything else'."
           },
           {
-            "id": "c",
-            "text": "Checkbox",
-            "correct": false,
-            "explanation": "Eine Checkbox kennt nur wahr/falsch, nicht mehrere feste Statuswerte."
-          },
-          {
-            "id": "d",
-            "text": "Currency",
-            "correct": false,
-            "explanation": "Ein Currency-Feld ist für Geldbeträge gedacht, nicht für Statuswerte."
-          },
-          {
             "id": "a",
             "text": "Picklist",
             "correct": true,
             "explanation": "Picklist-Felder bieten eine feste, vordefinierte Auswahl an Werten und verhindern freie Texteingabe. Das passt zu Statuswerten wie Sales Stages."
+          },
+          {
+            "id": "c",
+            "text": "Checkbox",
+            "correct": false,
+            "explanation": "Eine Checkbox kennt nur wahr/falsch, nicht mehrere feste Statuswerte."
           }
         ],
         "difficulty": "easy",
@@ -5156,12 +4982,6 @@
             "text": "A single picklist field on the Contact listing session names as text",
             "correct": false,
             "explanation": "Unstrukturierte Texteinträge bilden keine echte, auswertbare Beziehung zwischen Contact und Session ab."
-          },
-          {
-            "id": "d",
-            "text": "A Master-Detail relationship directly from Session to Contact only",
-            "correct": false,
-            "explanation": "Eine einzelne Master-Detail-Beziehung bildet nur eine Richtung ab und kann keine Viele-zu-viele-Beziehung darstellen."
           }
         ],
         "difficulty": "medium",
@@ -5196,12 +5016,6 @@
         "type": "single-choice",
         "text": "What should the administrator set on the Case Page Layout to enforce this for UI agents?",
         "options": [
-          {
-            "id": "b",
-            "text": "Remove Support Category from the Case Page Layout entirely",
-            "correct": false,
-            "explanation": "Würde das Feld für Agenten unsichtbar machen, statt eine Eingabe zu erzwingen."
-          },
           {
             "id": "a",
             "text": "Mark Support Category as Required on the Case Page Layout",
@@ -5263,12 +5077,6 @@
             "explanation": "Der App Launcher wechselt nur zwischen Apps und zeigt keine Objektstruktur."
           },
           {
-            "id": "c",
-            "text": "A dashboard",
-            "correct": false,
-            "explanation": "Dashboards visualisieren Datensatzinhalte, nicht die Struktur von Objekten und Feldern."
-          },
-          {
             "id": "a",
             "text": "Object Manager in Setup",
             "correct": true,
@@ -5326,12 +5134,6 @@
             "explanation": "Eine List View zeigt Datensätze, aber keine Zwischensummen je Gruppe."
           },
           {
-            "id": "d",
-            "text": "Global Search results",
-            "correct": false,
-            "explanation": "Suchergebnisse sind keine gruppierte, ausgewertete Report-Ansicht."
-          },
-          {
             "id": "a",
             "text": "A summary report, grouped by Stage",
             "correct": true,
@@ -5375,12 +5177,6 @@
             "text": "Subscribe to the dashboard without email notifications",
             "correct": true,
             "explanation": "In Lightning Experience steuert ein Dashboard-Abonnement (Subscribe) die geplante Aktualisierung; deaktivierst du den E-Mail-Versand, wird nur aktualisiert (mit Vorlauf planen, keine minutengenaue Garantie). Dynamische Dashboards lassen sich nicht abonnieren; Classic nutzt „Schedule Refresh“."
-          },
-          {
-            "id": "b",
-            "text": "Create a public Chatter group for the regional sales team",
-            "correct": false,
-            "explanation": "Chatter Groups dienen der Zusammenarbeit, nicht der automatischen Dashboard-Aktualisierung."
           },
           {
             "id": "c",
@@ -5449,12 +5245,6 @@
             "text": "The report contains too many columns, and report charts only work when a report shows no more than two columns in total.",
             "correct": false,
             "explanation": "Die Spaltenanzahl ist hier nicht der beschriebene Grund für die fehlenden Diagrammoptionen."
-          },
-          {
-            "id": "d",
-            "text": "Tabular reports cannot be saved in Salesforce.",
-            "correct": false,
-            "explanation": "Tabular Reports lassen sich problemlos speichern; das ist nicht das beschriebene Problem."
           }
         ],
         "difficulty": "medium",
@@ -6514,31 +6304,25 @@
     "questions": [
       {
         "id": "read-fnd-exp-f1-q1",
-        "type": "multiple-select",
-        "text": "Which two products fit deal tracking and case management? (Choose two.)",
-        "questionTextDe": "Welche zwei Produkte passen zu Verkaufschancen und Fallbearbeitung? (Wähle zwei.)",
+        "type": "single-choice",
+        "text": "Which product should the distributor use for case management?",
+        "questionTextDe": "Welches Produkt sollte der Händler für die Fallbearbeitung nutzen?",
         "options": [
           {
-            "id": "a",
-            "text": "Tableau for case ownership",
-            "correct": false,
-            "explanation": "Tableau wertet Daten aus und bearbeitet keine Fälle."
-          },
-          {
             "id": "b",
-            "text": "Agentforce Service (formerly Service Cloud) for cases",
+            "text": "Agentforce Service (formerly Service Cloud)",
             "correct": true,
             "explanation": "Dieses Produkt ist für Kundenanfragen und Fälle gemacht."
           },
           {
             "id": "c",
-            "text": "Agentforce Sales (formerly Sales Cloud) for deals",
-            "correct": true,
-            "explanation": "Dieses Produkt ist für Verkaufschancen und Deals gemacht."
+            "text": "Agentforce Sales (formerly Sales Cloud)",
+            "correct": false,
+            "explanation": "Dieses Produkt ist für Verkaufschancen gemacht, nicht für Fälle."
           },
           {
             "id": "d",
-            "text": "Agentforce Marketing (formerly Marketing Cloud) for cases",
+            "text": "Agentforce Marketing (formerly Marketing Cloud)",
             "correct": false,
             "explanation": "Dieses Produkt plant Marketingkampagnen, keine Fallbearbeitung."
           }
@@ -6562,12 +6346,6 @@
             "text": "Salesforce Trust",
             "correct": false,
             "explanation": "Trust zeigt Verfügbarkeit und Wartungen."
-          },
-          {
-            "id": "c",
-            "text": "Setup Audit Trail",
-            "correct": false,
-            "explanation": "Der Audit Trail protokolliert Änderungen im Setup."
           },
           {
             "id": "d",
@@ -6601,12 +6379,6 @@
             "text": "Salesforce marketplace listings",
             "correct": true,
             "explanation": "Im Marktplatz findest du fertige Pakete zum Installieren."
-          },
-          {
-            "id": "d",
-            "text": "Recycle Bin",
-            "correct": false,
-            "explanation": "Der Papierkorb enthält gelöschte Datensätze."
           }
         ],
         "difficulty": "medium"
@@ -6629,7 +6401,8 @@
       ],
       "edition": "keine Angabe auf der Seite",
       "checkedAt": "2026-12-23"
-    }
+    },
+    "keyChangedIn": "2027-01-02.2"
   },
   {
     "id": "read-fnd-exp-f2",
@@ -6665,43 +6438,31 @@
             "text": "Use the App Launcher",
             "correct": true,
             "explanation": "Über den App Launcher wechselst du zu jeder verfügbaren App."
-          },
-          {
-            "id": "d",
-            "text": "Change her language",
-            "correct": false,
-            "explanation": "Die Sprache ändert nur Beschriftungen."
           }
         ],
         "difficulty": "medium"
       },
       {
         "id": "read-fnd-exp-f2-q2",
-        "type": "multiple-select",
-        "text": "Which two steps find the account and its linked contacts? (Choose two.)",
-        "questionTextDe": "Welche zwei Schritte finden Account und Kontakte? (Wähle zwei.)",
+        "type": "single-choice",
+        "text": "What should Lina use to find the account by its name?",
+        "questionTextDe": "Was sollte Lina nutzen, um den Account über seinen Namen zu finden?",
         "options": [
           {
-            "id": "a",
-            "text": "Open the account’s Contacts related list",
-            "correct": true,
-            "explanation": "Die Kontaktliste am Account zeigt alle verknüpften Personen."
-          },
-          {
-            "id": "b",
-            "text": "Search the account name using Global Search",
-            "correct": true,
-            "explanation": "Die globale Suche findet den Account über seinen Namen."
-          },
-          {
             "id": "c",
-            "text": "Search Setup Quick Find for the customer",
+            "text": "Quick Find in Setup",
             "correct": false,
             "explanation": "Quick Find sucht nur Menüpunkte im Setup, keine Kunden."
           },
           {
+            "id": "b",
+            "text": "Global Search",
+            "correct": true,
+            "explanation": "Die globale Suche findet den Account über seinen Namen."
+          },
+          {
             "id": "d",
-            "text": "Change the navigation language",
+            "text": "The language settings",
             "correct": false,
             "explanation": "Die Sprache hilft nicht beim Finden von Datensätzen."
           }
@@ -6714,12 +6475,6 @@
         "text": "Where should Lina change only her own time zone?",
         "questionTextDe": "Wo ändert Lina nur ihre eigene Zeitzone?",
         "options": [
-          {
-            "id": "a",
-            "text": "The Related tab on the user’s own Account record",
-            "correct": false,
-            "explanation": "Ein Account ist ein Kundenunternehmen, kein Benutzerprofil."
-          },
           {
             "id": "b",
             "text": "Personal Settings from the profile menu",
@@ -6745,7 +6500,7 @@
     "signalWordAnalysis": [
       "both are available to her",
       "an account",
-      "linked contacts",
+      "its contacts",
       "only her own"
     ],
     "germanExplanation": "Der App Launcher öffnet eine verfügbare App. Global Search findet den Account; die Kontaktliste zeigt die Verknüpfungen. Persönliche Einstellungen ändern keine Vorgaben der Organisation.",
@@ -6760,7 +6515,8 @@
       "edition": "Lightning Experience, all editions except Database.com",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "app-launcher"
+    "topicKey": "app-launcher",
+    "keyChangedIn": "2027-01-02.2"
   },
   {
     "id": "read-fnd-exp-f3",
@@ -6775,19 +6531,13 @@
     "questions": [
       {
         "id": "read-fnd-exp-f3-q1",
-        "type": "multiple-select",
-        "text": "Which two records represent the company and named coordinator? (Choose two.)",
-        "questionTextDe": "Welche zwei Datensätze bilden Unternehmen und Ansprechperson ab? (Wähle zwei.)",
+        "type": "single-choice",
+        "text": "Which record should represent the named coordinator of a company?",
+        "questionTextDe": "Welcher Datensatz sollte für die namentlich bekannte Ansprechperson eines Unternehmens stehen?",
         "options": [
           {
-            "id": "a",
-            "text": "A Case for the company",
-            "correct": false,
-            "explanation": "Ein Case steht für eine Anfrage, nicht für ein Unternehmen."
-          },
-          {
             "id": "b",
-            "text": "An Opportunity instead of a Contact",
+            "text": "An Opportunity linked to the Account",
             "correct": false,
             "explanation": "Eine Opportunity steht für einen möglichen Verkauf, nicht für eine Person."
           },
@@ -6799,9 +6549,9 @@
           },
           {
             "id": "d",
-            "text": "An Account for the company",
-            "correct": true,
-            "explanation": "Der Account steht für das Unternehmen."
+            "text": "A second Account for the person",
+            "correct": false,
+            "explanation": "Der Account steht für das Unternehmen, nicht für die Ansprechperson."
           }
         ],
         "difficulty": "medium"
@@ -6812,12 +6562,6 @@
         "text": "Where should separate potential sales and renewals be tracked?",
         "questionTextDe": "Wo werden separate Verkaufschancen und Verlängerungen erfasst?",
         "options": [
-          {
-            "id": "a",
-            "text": "Case comments",
-            "correct": false,
-            "explanation": "Kommentare gehören zu Kundenanfragen, nicht zu Verkäufen."
-          },
           {
             "id": "b",
             "text": "A separate duplicate Contact record created for every sale",
@@ -6862,12 +6606,6 @@
             "text": "A report filter",
             "correct": false,
             "explanation": "Ein Filter blendet Daten im Bericht aus, verhindert aber keine Eingabe."
-          },
-          {
-            "id": "d",
-            "text": "A dashboard refresh",
-            "correct": false,
-            "explanation": "Eine Aktualisierung zeigt neue Werte, prüft aber keine Eingaben."
           }
         ],
         "difficulty": "hard"
@@ -6892,7 +6630,8 @@
       "edition": "Lightning Experience and Salesforce Classic, Essentials, Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, Developer, and Database.com Editions",
       "checkedAt": "2026-12-23"
     },
-    "topicKey": "crm-basics"
+    "topicKey": "crm-basics",
+    "keyChangedIn": "2027-01-02.2"
   },
   {
     "id": "read-fnd-exp-f4",
@@ -6907,9 +6646,9 @@
     "questions": [
       {
         "id": "read-fnd-exp-f4-q1",
-        "type": "multiple-select",
-        "text": "Which two report changes produce the requested breakdown? (Choose two.)",
-        "questionTextDe": "Welche zwei Berichtsänderungen liefern die Aufschlüsselung? (Wähle zwei.)",
+        "type": "single-choice",
+        "text": "Which report change should the manager make to get one total for each owner?",
+        "questionTextDe": "Welche Änderung am Bericht sollte die Leitung vornehmen, um eine Summe je Bearbeiter zu erhalten?",
         "options": [
           {
             "id": "a",
@@ -6919,21 +6658,15 @@
           },
           {
             "id": "b",
-            "text": "Sort by Opportunity Name only",
+            "text": "Sort rows by Opportunity Name",
             "correct": false,
             "explanation": "Sortieren ändert nur die Reihenfolge und bildet keine Summen."
           },
           {
             "id": "c",
             "text": "Filter Close Date to the current quarter",
-            "correct": true,
-            "explanation": "Der Filter begrenzt den Bericht auf das laufende Quartal."
-          },
-          {
-            "id": "d",
-            "text": "Duplicate the dashboard component",
             "correct": false,
-            "explanation": "Eine Kopie der Komponente ändert den Bericht nicht."
+            "explanation": "Der Filter begrenzt den Zeitraum, bildet aber keine Summen je Bearbeiter."
           }
         ],
         "difficulty": "hard"
@@ -6957,12 +6690,6 @@
             "explanation": "Der Bericht funktioniert. Nur das Dashboard zeigt einen älteren Stand."
           },
           {
-            "id": "c",
-            "text": "Export the dashboard as an image",
-            "correct": false,
-            "explanation": "Ein Bild hält nur den alten Stand fest."
-          },
-          {
             "id": "d",
             "text": "Use Dashboard Refresh",
             "correct": true,
@@ -6978,28 +6705,22 @@
         "questionTextDe": "Wo kann der Mitarbeiter die Datensätze hinter der Kennzahl prüfen?",
         "options": [
           {
-            "id": "a",
-            "text": "The underlying report, if accessible",
-            "correct": true,
-            "explanation": "Der Quellbericht listet die einzelnen Datensätze auf, sofern Zugriff besteht."
-          },
-          {
             "id": "b",
             "text": "The sharing settings of the dashboard folder",
             "correct": false,
             "explanation": "Dort steht nur, wer das Dashboard öffnen darf."
           },
           {
+            "id": "a",
+            "text": "The underlying report, if accessible",
+            "correct": true,
+            "explanation": "Der Quellbericht listet die einzelnen Datensätze auf, sofern Zugriff besteht."
+          },
+          {
             "id": "c",
             "text": "App Launcher",
             "correct": false,
             "explanation": "Der App Launcher öffnet Apps, zeigt aber nicht die Daten hinter einer Kennzahl."
-          },
-          {
-            "id": "d",
-            "text": "Dashboard Properties",
-            "correct": false,
-            "explanation": "Dort änderst du Einstellungen des Dashboards, siehst aber keine Datensätze."
           }
         ],
         "difficulty": "medium"
@@ -7022,6 +6743,7 @@
         "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.rd_reports_overview.htm&type=5",
         "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.faq_dashboards_how_control_where_users_go.htm&type=5"
       ]
-    }
+    },
+    "keyChangedIn": "2027-01-02.2"
   }
 ]

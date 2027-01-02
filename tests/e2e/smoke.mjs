@@ -236,7 +236,10 @@ async function checkCombinedPathAndSwitch() {
   await openGlossary();
   await page.locator("input[type=search]").fill(marked.administrator);
   await page.waitForTimeout(400);
-  assert.equal(await card(marked.administrator).count(), 0, "Foundations-Pfad zeigt einen Administrator-Begriff");
+  // Begriffe aus den eigenen Übungsfragen stehen seit v2.2 in einem eigenen Abschnitt, nie in der Liste des Lernpfads.
+  assert.equal(await page.locator(".glossary-list > .glossary-card", { hasText: "Administrator" }).count(), 0,
+    "Foundations-Pfad zeigt einen Administrator-Begriff in der eigenen Liste");
+  assert.equal(await page.locator(".glossary-other-paths").locator(card(marked.administrator)).count(), await card(marked.administrator).count());
   await page.locator("input[type=search]").fill(marked.foundations);
   await card(marked.foundations).locator(".glossary-review-btn[aria-pressed='true']").waitFor();
 
@@ -380,6 +383,7 @@ try {
   assert.match(fullText, /[01] von 40/, "Vollprüfung zeigt kein Ergebnis");
   assert.equal(await page.locator(".exam-review > summary", { hasText: "ohne Wertung" }).count(), 5,
     "Das Ergebnis kennzeichnet die ungewerteten Fragen nicht");
+  assert.match(fullText, /Alle 40 gewerteten Fragen waren neu für dich\./, "Vollprüfung nennt neue Fragen nicht");
   assert.match(fullText, /Bestehensgrenze nicht erreicht: 25 von 40/, "Vollprüfung nennt die Bestehensgrenze nicht");
   assert.match(fullText, /Reports & Dashboards \(15 %\): \d+ von 6 richtig/, "Vollprüfung zeigt kein Ergebnis je Thema");
 
@@ -387,6 +391,15 @@ try {
   await page.locator("button:has-text('Zur Übungsauswahl')").click();
   await page.locator("button:has-text('Foundations starten')").click();
   await page.locator(".exam-question .fall-option").first().click();
+  // Die offenen Fragen der ersten Prüfung gelten jetzt als bekannt, denn ihre Lösung war zu sehen.
+  const seen = await page.evaluate(() => {
+    const results = JSON.parse(localStorage.getItem("salesforce-trainer-exam-results"));
+    const { openIds } = results.find(({ type }) => type === "foundations");
+    const draft = JSON.parse(localStorage.getItem("sfz_full_exam_v1:foundations"));
+    return { open: openIds.length, wronglyNew: draft.examKeys.filter((key) => openIds.includes(key.split("#")[0]) && !draft.knownKeys.includes(key)) };
+  });
+  assert.ok(seen.open >= 40, `nur ${seen.open} offene Fragen gespeichert`);
+  assert.deepEqual(seen.wronglyNew, [], "Offen gelassene Fragen gelten noch als neu");
   await page.locator("button:has-text('Unterbrechen')").click();
   await page.locator("dialog[open] button", { hasText: "Unterbrechen" }).click();
   await page.waitForSelector("button:has-text('Vollprüfung Foundations fortsetzen')");

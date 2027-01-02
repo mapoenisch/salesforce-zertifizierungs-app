@@ -3,7 +3,7 @@
 import { domainMap, pathCertifications, state } from "../../state.js";
 import { scenarioTranslation } from "../../itemRenderer.js";
 import { el, focusContent } from "../../utils.js";
-import { examPassed, reviewPracticeItems, scoredResults, summarizeExamDomains } from "../../examSession.js";
+import { examPassed, newQuestionsText, reviewPracticeItems, scoredResults, summarizeExamDomains, summarizeNewQuestions } from "../../examSession.js";
 import { startFreePractice } from "./practiceRun.js";
 
 const THRESHOLDS = {
@@ -27,6 +27,7 @@ export function renderExamResults({ runHost, host, exam, graded, score, optionOr
   const scoredWrong = scoredResults(wrong);
   const scoredOpen = scoredResults(open);
   const { correct: correctCount, percent: pct } = score;
+  const newQuestions = newQuestionsText(summarizeNewQuestions(graded));
   const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen: Ergebnisse" : `${exam.label} ausgewertet` });
 
   // 1) Ergebnis
@@ -38,6 +39,7 @@ export function renderExamResults({ runHost, host, exam, graded, score, optionOr
     }),
     el("p", { text: `Prüfungsergebnis · alle ${extra.length ? "gewerteten " : ""}Fragen: ${pct} %` }),
     ...(exam.passing == null ? [] : [el("p", { class: "exam-score", text: passingText(exam, correctCount, scored.length) })]),
+    ...(newQuestions ? [el("p", { text: newQuestions })] : []),
     el("p", {
       class: "item-hint",
       text: exam.passing != null

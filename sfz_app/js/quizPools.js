@@ -1,5 +1,6 @@
 // quizPools.js — DOM-freie Auswahl und Filter der Aufgaben für Üben und Prüfungen.
 
+import { itemPatterns } from "./questionPatterns.js";
 import { state } from "./state.js";
 
 export function allQuizItems() {
@@ -28,6 +29,7 @@ export function filterPool(items, filters, progressById = state.progressByConten
       }
     }
     if (filters.difficulty !== "all" && c.difficulty !== filters.difficulty) return false;
+    if (filters.pattern && filters.pattern !== "all" && !itemPatterns(i).includes(filters.pattern)) return false;
     const progress = progressById.get(c.id);
     if (filters.errorStatus === "wrong" && progress?.lastResult !== "incorrect") return false;
     if (filters.errorStatus === "later" && progress?.flag !== "later") return false;

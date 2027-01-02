@@ -2,9 +2,12 @@
 
 import { state, refreshLearningData, domainMap, pathCertifications } from "../../state.js";
 import { examDraftKey, readDraft, withDraftLock, writeDraft } from "../../sessionDrafts.js";
+import { readExamResults } from "../../examResults.js";
+import { knownContentIds } from "../../learning.js";
 import { openExamEnglishModal } from "../examEnglish.js";
 import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
 import { MINI_EXAM_COUNT, MINI_EXAM_SECONDS, examConfig, fullExamPool, isExamEligible, selectExamEntries } from "../../examSession.js";
+import { PATTERNS, patternsIn } from "../../questionPatterns.js";
 import { allQuizItems, filterPool } from "../../quizPools.js";
 import { startExam } from "./examRun.js";
 import { startFreePractice } from "./practiceRun.js";
@@ -14,6 +17,7 @@ const FILTER_KEY_LABELS = {
   examDomainId: "Prüfungsthema",
   cefr: "Englisch-Niveau",
   format: "Übungsformat",
+  pattern: "Frageart",
   difficulty: "Schwierigkeit",
   errorStatus: "Lernstatus"
 };
@@ -29,6 +33,7 @@ const FILTER_VALUE_LABELS = {
     question: "Szenario-Frage", "readingPassage": "Reading-Passage (alle)",
     "readingPassage-single": "Reading-Passage (einteilig)", "readingPassage-multi": "Reading-Passage (mehrteilig)"
   },
+  pattern: { all: "Alle", ...Object.fromEntries(PATTERNS.map(({ id, label }) => [id, label])) },
   difficulty: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
   errorStatus: { all: "Alle", wrong: "Zuletzt falsch beantwortet", later: "Mit „Vormerken“ markiert", new: "Noch nicht geübt" }
 };
@@ -37,6 +42,10 @@ function filterValueLabel(key, value) {
   if (key === "examDomainId") return domainMap().get(value)?.name || value;
   return FILTER_VALUE_LABELS[key]?.[value] || value;
 }
+
+/** Fragearten, zu denen es im Lernpfad Aufgaben gibt. */
+const offeredPatterns = (certifications) =>
+  patternsIn(allQuizItems().filter(({ content }) => certifications.includes(content.certification)));
 
 function loadExamDraft(draftKey, path) {
   const saved = readDraft(draftKey);
@@ -68,9 +77,11 @@ export async function render(container, ctx) {
   const validDomain = certifications.includes(domainMap().get(requestedDomain)?.certification) ? requestedDomain : "all";
   const defaultFilters = {
     certification: activePath === "administrator-full" ? "both" : activePath,
-    examDomainId: "all", cefr: "both", format: "all", difficulty: "all", errorStatus: "all"
+    examDomainId: "all", cefr: "both", format: "all", pattern: "all", difficulty: "all", errorStatus: "all"
   };
-  const filters = { ...defaultFilters, examDomainId: validDomain };
+  const requestedPattern = queryParams.get("pattern");
+  const validPattern = offeredPatterns(certifications).some(({ id }) => id === requestedPattern) ? requestedPattern : "all";
+  const filters = { ...defaultFilters, examDomainId: validDomain, pattern: validPattern };
 
   const status = el("p", { class: "quiz-setup-status", attrs: { role: "status" } });
   setup.appendChild(status);
@@ -99,7 +110,7 @@ export async function render(container, ctx) {
   const filterCount = el("p", { class: "active-filter-count" });
   const activeChips = el("div", { class: "active-filter-chips" });
   const formHost = el("details", { class: "quiz-filters" });
-  if (validDomain !== "all") formHost.open = true;
+  if (validDomain !== "all" || validPattern !== "all") formHost.open = true;
   formHost.appendChild(el("summary", { text: "Filter anpassen" }));
   const fields = el("div");
   formHost.appendChild(fields);
@@ -344,7 +355,8 @@ export async function render(container, ctx) {
   function startFullExam(certification) {
     return startNew(certification, () => {
       const { count, unscored } = examConfig(certification, state.content.exams);
-      return selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored);
+      return selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored,
+        knownContentIds(state.activity, state.progressByContentId, readExamResults()));
     });
   }
 
@@ -400,6 +412,12 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   const fmtField = selectField("Übungsformat", filters, "format", formatOptions);
   selects.push({ key: "format", el: fmtField.querySelector("select") });
   row1.appendChild(fmtField);
+
+  const patternField = selectField(FILTER_KEY_LABELS.pattern, filters, "pattern", [
+    ["all", FILTER_VALUE_LABELS.pattern.all], ...offeredPatterns(certifications).map(({ id, label }) => [id, label])
+  ]);
+  selects.push({ key: "pattern", el: patternField.querySelector("select") });
+  row1.appendChild(patternField);
 
   const errField = selectField(FILTER_KEY_LABELS.errorStatus, filters, "errorStatus", Object.entries(FILTER_VALUE_LABELS.errorStatus));
   selects.push({ key: "errorStatus", el: errField.querySelector("select") });

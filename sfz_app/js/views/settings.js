@@ -1,7 +1,9 @@
 // views/settings.js — Theme, Tagesziel, Startdatum, JSON-Export/-Import.
 
-import { state, activePlan, allLearnableContent, pathCertifications, saveSettings, subscribe } from "../state.js";
-import { summarizeActivity } from "../learning.js";
+import { state, allLearnableContent, pathCertifications, saveSettings, subscribe } from "../state.js";
+import { minutesFor } from "../dailyQueue.js";
+import { dueForPath } from "../learning.js";
+import { patternCounts, patternGap } from "../questionPatterns.js";
 import {
   chooseBackupFolder, isAutoBackupSupported, isShareSupported, readAutoBackupStatus, shareBackup, stopAutoBackup, writeBackupNow
 } from "../autoBackup.js";
@@ -39,7 +41,7 @@ export async function render(container, ctx) {
 
   const minutesLabel = el("label", { class: "filter-field" });
   minutesLabel.appendChild(el("span", { text: "Tagesziel (Minuten)" }));
-  const minutesInput = el("input", { attrs: { type: "number", name: "dailyMinutes", autocomplete: "off", inputmode: "numeric", min: "5", max: "120", value: String(state.settings.dailySessionMinutesTarget) } });
+  const minutesInput = el("input", { attrs: { type: "number", name: "dailyMinutes", autocomplete: "off", inputmode: "numeric", min: "5", max: String(MAX_DAILY_MINUTES), value: String(state.settings.dailySessionMinutesTarget) } });
   minutesInput.addEventListener("change", () => {
     const minutes = minutesInput.valueAsNumber;
     if (Number.isInteger(minutes) && minutes >= 5 && minutes <= 120) {
@@ -315,18 +317,38 @@ function renderExamDate(ctx, goalStatus) {
   return [el("label", { class: "filter-field" }, [el("span", { text: "Prüfungstermin (optional)" }), input]), removeBtn, need];
 }
 
+/** Darunter reicht die Zeit nicht, um jede Frageart sechsmal zu üben: Pro Tag kommen nur wenige neue Aufgaben. */
+const PATTERN_GOAL_MIN_DAYS = 14;
+
+/** Das höchste einstellbare Tagesziel. Darüber wäre eine Minutenangabe nicht mehr zu schaffen. */
+const MAX_DAILY_MINUTES = 120;
+
 function examNeedText() {
-  const { certificationPath: path, startDate, examDate, dailySessionMinutesTarget } = state.settings;
+  const { certificationPath: path, examDate, dailySessionMinutesTarget } = state.settings;
   const countdown = examCountdown(examDate);
   if (!countdown) return "Mit einem Termin passt sich der Lernplan an die verbleibende Zeit an.";
   if (countdown.days <= 0) return `${countdown.text}.`;
   const certifications = pathCertifications(path);
-  const activity = state.activity.filter(({ certification }) => certifications.includes(certification));
-  const { answered } = summarizeActivity(activity, state.progressByContentId);
-  const openQuestions = allLearnableContent().filter(({ content, contentType }) =>
-    contentType === "question" && certifications.includes(content.certification) && !answered.has(content.id)).length;
-  const minutes = dailyMinutesNeeded(activePlan(), { activity, startDate, examDate, path, certifications, openQuestions });
-  return `Dafür brauchst du etwa ${minutes} Minuten pro Tag. Dein Tagesziel sind ${dailySessionMinutesTarget} Minuten.`;
+  const items = allLearnableContent().filter(({ content }) => certifications.includes(content.certification));
+  const isKnown = (id) => state.progressByContentId.has(id);
+  const openPatternTasks = patternGap(patternCounts(items, isKnown));
+  const minutes = dailyMinutesNeeded({
+    examDate,
+    openVocabulary: items.filter(({ content, contentType }) => contentType === "vocabulary" && !isKnown(content.id)).length,
+    openPatternTasks,
+    dueMinutes: minutesFor(dueForPath(certifications))
+  });
+  const goal = `Dein Tagesziel sind ${dailySessionMinutesTarget} Minuten.`;
+  if (minutes > MAX_DAILY_MINUTES) {
+    return `Die Zeit reicht nicht mehr für alle Vokabeln und Fragearten. Übe gezielt, was dir schwerfällt. ${goal}`;
+  }
+  const need = (purpose) => `Dafür brauchst du etwa ${minutes} Minuten pro Tag: für alle Vokabeln, deine Wiederholungen und ${purpose}.`;
+  return [
+    ...(openPatternTasks && countdown.days < PATTERN_GOAL_MIN_DAYS
+      ? [need("Aufgaben im Prüfungsstil"), "So kurz vor der Prüfung schaffst du nicht jede Frageart sechsmal. Übe gezielt die, die dir schwerfällt."]
+      : [need("jede Frageart mindestens sechsmal"), "Alle Fragen musst du nicht sehen."]),
+    goal
+  ].join(" ");
 }
 
 /** Einmal einen Ordner wählen, danach sichert die App nach jeder Einheit und Prüfung selbst. */

@@ -24,7 +24,8 @@ test("fünf Wochen bis zur Prüfung: gleicher Stoff, gleiche Wochenlast bei Wied
   const weeks = plan.fitPlan(weeklyPlan, "foundations", START, "2027-02-08");
   assert.deepEqual(weeks.map(({ week }) => week), [1, 2, 3, 4, 5]);
   assert.equal(sum(weeks, "newVocabTarget"), 84);
-  assert.equal(sum(weeks, "readingExercisesTarget"), 35);
+  // Höchstens ein Lesetext pro Tag: Weniger Wochen bedeuten weniger Lesetexte.
+  assert.deepEqual(weeks.map(({ readingExercisesTarget }) => readingExercisesTarget), [11, 3, 0, 0, 0]);
   assert.deepEqual(weeks.map(({ reviewsTarget }) => reviewsTarget), [21, 40, 70, 48, 48]);
   assert.equal(domainsOf(weeks.slice(0, 2)).size, 4);
   assert.match(weeks[0].focus, / \+ Navigation \+ Data Model$/);
@@ -67,7 +68,7 @@ test("Abschnitte und Meilensteine richten sich nach der Planlänge", () => {
   assert.equal(plan.getMonthMilestone(weeks, 2, "foundations"), "Abschnitt 2: mindestens 80 % im Tempotraining");
   assert.equal(plan.getMonthMilestone(weeklyPlan, 2, "foundations"), "Monat 2: mindestens 80 % im Tempotraining");
   const { target } = plan.computeMilestoneProgress(weeks, [], START, 2, "foundations", ["foundations"]);
-  assert.deepEqual(target, { newVocabTarget: 84, reviewsTarget: 131, readingExercisesTarget: 35 });
+  assert.deepEqual(target, { newVocabTarget: 84, reviewsTarget: 131, readingExercisesTarget: 14 });
   assert.equal(plan.periodLabel(1, 5), "Abschnitt 1 von 3");
   assert.equal(plan.periodLabel(1, 12), "Monat 1");
 });
@@ -89,15 +90,28 @@ test("Anzeige bis zur Prüfung, am Prüfungstag und danach", () => {
   assert.equal(plan.examCountdown(null), null);
 });
 
-test("Zeitbedarf pro Tag zählt offenes Planpensum und unbeantwortete Fragen", () => {
-  const weeks = [{ week: 1, certification: "foundations", newVocabTarget: 10, reviewsTarget: 5, readingExercisesTarget: 2 }];
-  const needed = (activity, openQuestions, today) => plan.dailyMinutesNeeded(weeks, {
-    activity, startDate: START, examDate: "2027-01-11", path: "foundations", certifications: ["foundations"], openQuestions, today
+test("Zeitbedarf pro Tag folgt Vokabeln, Fragearten und Wiederholungen", () => {
+  const needed = (today, open = {}) => plan.dailyMinutesNeeded({
+    examDate: "2027-01-11", openVocabulary: 0, openPatternTasks: 0, dueMinutes: 0, today, ...open
   });
-  assert.equal(needed([], 20, new Date(2027, 0, 4)), Math.ceil((10 + 10 + 8 + 60) / 7));
-  const done = Array.from({ length: 30 }, () => ({ ts: "2027-01-04T10:00:00Z", certification: "foundations", contentType: "vocabulary", isNew: true }));
-  assert.equal(needed(done, 0, new Date(2027, 0, 9)), 9);
-  assert.equal(needed([], 20, new Date(2027, 0, 11)), null);
+  const start = new Date(2027, 0, 4);
+  assert.equal(needed(start, { openVocabulary: 84, openPatternTasks: 30 }), 125);
+  assert.equal(needed(start, { dueMinutes: 70 }), 25);
+  assert.equal(needed(start), 15);
+  assert.equal(needed(new Date(2027, 0, 11)), null);
+  assert.equal(plan.dailyMinutesNeeded({ examDate: null, openVocabulary: 9, openPatternTasks: 9, dueMinutes: 9 }), null);
+});
+
+test("Plan-Status nennt einen großen Wiederholungsrückstand", () => {
+  const onTrack = { status: "on-track", label: "Plan-Status: Im Plan (alle Teilziele)", daysBehind: 0 };
+  assert.equal(plan.withBacklog(onTrack, 90, 30), onTrack);
+  assert.deepEqual(plan.withBacklog(onTrack, 150, 30), {
+    status: "backlog", label: "Plan-Status: Im Plan, aber Wiederholungen für 5 Tage offen", daysBehind: 0
+  });
+  for (const status of ["behind", "start", "completed"]) {
+    const other = { status, label: status, daysBehind: 0 };
+    assert.equal(plan.withBacklog(other, 900, 30), other);
+  }
 });
 
 test("Vokabelgrenze steigt mit dem gestauchten Wochenziel", () => {
@@ -120,6 +134,16 @@ test("Kombi-Pfad: Sind die Foundations-Inhalte bekannt, kommen Administrator-Inh
     const queue = buildQueue();
     assert.ok(queue.length > 0 && queue.every(({ content }) => content.certification === "administrator"));
   }
+});
+
+test("Kombi-Pfad: Sind nur die Foundations-Vokabeln bekannt, rücken Administrator-Vokabeln nach", (t) => {
+  state.content = { vocabulary, definitions, readingPassages, questions, examDomains, weeklyPlan };
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(2027, 0, 12, 10) });
+  state.settings = { ...state.settings, certificationPath: "administrator-full", startDate: START, examDate: null, dailySessionMinutesTarget: 45 };
+  state.progressByContentId = new Map(vocabulary.filter(({ certification }) => certification === "foundations")
+    .map(({ id }) => [id, { contentId: id, nextReviewDate: "2027-12-01" }]));
+  const fresh = buildQueue().filter(({ contentType }) => contentType === "vocabulary");
+  assert.ok(fresh.length > 0 && fresh.every(({ content }) => content.certification === "administrator"));
 });
 
 test("Termin vor dem Startdatum oder ohne gültiges Datum wird abgelehnt", () => {

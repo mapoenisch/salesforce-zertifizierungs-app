@@ -21,8 +21,8 @@ test("Ergänzte Foundations-Fragen sind vollständig erklärt und übersetzt", (
   for (const q of added) {
     assert.ok(q.questionText && q.questionTextDe && q.germanExplanation && q.source, `Text fehlt bei ${q.id}`);
     assert.ok(q.signalWordAnalysis.length > 0, `Signalwörter fehlen bei ${q.id}`);
-    assert.equal(q.options.length, 4, `Nicht vier Optionen bei ${q.id}`);
-    assert.equal(new Set(q.options.map((o) => o.text)).size, 4, `Doppelte Option bei ${q.id}`);
+    assert.equal(q.options.length, 3, `Nicht drei Optionen bei ${q.id}`);
+    assert.equal(new Set(q.options.map((o) => o.text)).size, 3, `Doppelte Option bei ${q.id}`);
     for (const o of q.options) assert.ok(o.explanation, `Erklärung fehlt bei ${q.id}/${o.id}`);
   }
   assert.equal(new Set(questions.map((q) => q.questionText)).size, questions.length, "Doppelte Frage");
@@ -34,9 +34,9 @@ test("Ergänzte Fragen verraten die Lösung nicht über Länge oder Position", (
     const correct = q.options.find((o) => o.correct).text.length;
     return q.options.every((o) => o.correct || o.text.length < correct);
   });
-  assert.ok(longest.length / single.length <= 0.35, `${longest.length} von ${single.length} richtigen Antworten sind die längste`);
-  for (let i = 0; i < 4; i++) {
+  assert.ok(longest.length / single.length <= 0.43, `${longest.length} von ${single.length} richtigen Antworten sind die längste`);
+  for (let i = 0; i < 3; i++) {
     const share = single.filter((q) => q.options[i].correct).length / single.length;
-    assert.ok(share >= 0.15 && share <= 0.35, `Position ${i}: ${share.toFixed(2)}`);
+    assert.ok(share >= 0.25 && share <= 0.42, `Position ${i}: ${share.toFixed(2)}`);
   }
 });

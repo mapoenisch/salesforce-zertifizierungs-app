@@ -18,12 +18,15 @@ const PLAN_WEEKS = 12;
 
 /** Geschätzte Minuten je Einheit des Wochenplans. */
 const MINUTES_PER_GOAL = { newVocabTarget: 1, reviewsTarget: 2, readingExercisesTarget: 4 };
-const MINUTES_PER_QUESTION = 3;
+/** Richtwerte aus einer Simulation der Tageseinheit (docs/umbauplan-2027-01-v2.2.md, Teilauftrag 4). */
+const NEED_MINUTES = { dailyReview: 15, vocabulary: 7, patternTask: 6 };
+/** Ab so vielen offenen Tageseinheiten an Wiederholungen gilt der Rückstand als groß. */
+const BACKLOG_DAYS = 3;
 
 /**
  * Passt den Plan eines Lernpfads an den Prüfungstermin an. Ohne Termin oder ab zwölf vollen Wochen
- * bleibt er unverändert. Sonst rücken Planwochen zusammen: Der neue Stoff wird addiert, die
- * Wiederholungen behalten ungefähr ihre Last pro Woche.
+ * bleibt er unverändert. Sonst rücken Planwochen zusammen: Neue Vokabeln werden addiert,
+ * Lesetexte und Wiederholungen behalten ungefähr ihre Last pro Woche.
  */
 export function fitPlan(weeklyPlan, path, startDate, examDate) {
   const weeks = weeklyPlan.filter((week) => week.certification === path);
@@ -46,7 +49,8 @@ function mergeWeeks(week, group, planWeeks) {
     focus: [...new Set(group.map(({ focus }) => focus))].join(" + "),
     newVocabTarget: sum("newVocabTarget"),
     reviewsTarget: Math.round(sum("reviewsTarget") * planWeeks / PLAN_WEEKS),
-    readingExercisesTarget: sum("readingExercisesTarget"),
+    // Pro Tag kommt höchstens ein Lesetext. Weniger Wochen bedeuten deshalb weniger Lesetexte.
+    readingExercisesTarget: Math.round(sum("readingExercisesTarget") * planWeeks / PLAN_WEEKS),
     milestone: milestone && milestone.replace(/^Monat \d/, `Abschnitt ${getMonthForWeek(week, planWeeks)}`),
     ...(goal && { goal }),
     ...(focusDomains.length && { focusDomains })
@@ -59,7 +63,7 @@ export function planLength(weeklyPlan, path) {
 }
 
 /** Kalendertage von einem JJJJ-MM-TT-Datum bis zum anderen. */
-function daysBetween(fromISO, toISO) {
+export function daysBetween(fromISO, toISO) {
   return (Date.parse(toISO + "T00:00:00Z") - Date.parse(fromISO + "T00:00:00Z")) / MS_PER_DAY;
 }
 
@@ -78,17 +82,27 @@ export function examCountdown(examDate, today = new Date()) {
   return { days, text: `noch ${days} ${days === 1 ? "Tag" : "Tage"} bis zur Prüfung` };
 }
 
-/** Minuten pro Tag, um offenes Planpensum und unbeantwortete Fragen bis zur Prüfung zu schaffen. Ab dem Prüfungstag null. */
-export function dailyMinutesNeeded(weeklyPlan, { activity, startDate, examDate, path, certifications, openQuestions, today = new Date() }) {
+/**
+ * Minuten pro Tag bis zur Prüfung, auf fünf aufgerundet. Alle Vokabeln und jede Frageart sollen
+ * drankommen, nicht alle Fragen. Die Minuten je Aufgabe enthalten ihre späteren Wiederholungen.
+ * Ab dem Prüfungstag null.
+ */
+export function dailyMinutesNeeded({ examDate, openVocabulary, openPatternTasks, dueMinutes, today = new Date() }) {
   const countdown = examCountdown(examDate, today);
   if (!countdown || countdown.days <= 0) return null;
-  const actual = computeActual(activity, new Date(startDate + "T00:00:00"), addCalendarDays(today, 1), certifications);
-  const weeks = weeklyPlan.filter((week) => week.certification === path);
-  const planMinutes = GOAL_METRICS.reduce((total, [, actualKey, targetKey]) => {
-    const open = weeks.reduce((sum, week) => sum + week[targetKey], 0) - actual[actualKey];
-    return total + Math.max(0, open) * MINUTES_PER_GOAL[targetKey];
-  }, 0);
-  return Math.ceil((planMinutes + openQuestions * MINUTES_PER_QUESTION) / countdown.days);
+  const openMinutes = openVocabulary * NEED_MINUTES.vocabulary + openPatternTasks * NEED_MINUTES.patternTask + dueMinutes;
+  return Math.ceil((NEED_MINUTES.dailyReview + openMinutes / countdown.days) / 5) * 5;
+}
+
+/** Ergänzt „Im Plan“ um einen großen Rückstand bei fälligen Wiederholungen. */
+export function withBacklog(planStatus, dueMinutes, dailyMinutes) {
+  const days = dueMinutes / dailyMinutes;
+  if (planStatus.status !== "on-track" || days <= BACKLOG_DAYS) return planStatus;
+  return {
+    status: "backlog",
+    label: `Plan-Status: Im Plan, aber Wiederholungen für ${Math.round(days)} Tage offen`,
+    daysBehind: 0
+  };
 }
 
 /** Zeitbedarf eines Lernpfads in Minuten, getrennt nach Lernplan und Praxisaufgaben. */

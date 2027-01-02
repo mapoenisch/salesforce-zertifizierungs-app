@@ -6,7 +6,7 @@ import { writeBackupNow } from "../../autoBackup.js";
 import { saveAnswers } from "../../learning.js";
 import { collapsibleCase } from "../../itemRenderer.js";
 import { el, shuffle, disclaimerNote, focusContent, confirmDialog } from "../../utils.js";
-import { aggregateExamAnswers, examConfig, examScore, gradeExamEntries, restoreExamEntries } from "../../examSession.js";
+import { aggregateExamAnswers, examConfig, examScore, gradeExamEntries, openContentIds, restoreExamEntries } from "../../examSession.js";
 import { recordExamResult } from "../../examResults.js";
 import { allQuizItems } from "../../quizPools.js";
 import { createExamNavigation, createQuestionPeek } from "./navigation.js";
@@ -133,6 +133,9 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
       current,
       examKeys: examQuestions.map((entry) => entry.key),
       unscoredKeys: examQuestions.filter((entry) => entry.scored === false).map((entry) => entry.key),
+      ...(examQuestions.every(({ known }) => typeof known === "boolean") && {
+        knownKeys: examQuestions.filter(({ known }) => known).map(({ key }) => key)
+      }),
       optionOrders: Object.fromEntries(optionOrderByKey),
       answers: [...answers.entries()].map(([k, set]) => [k, [...set]]),
       timeByKey: [...timeByKey.entries()]
@@ -398,7 +401,7 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
       saveError = true;
     }
     // Ohne gespeichertes Ergebnis bleibt der Entwurf für einen zweiten Versuch erhalten.
-    if (score.total && !recordExamResult({ sessionId, type: exam.type, path, ts: new Date().toISOString(), ...score })) saveError = true;
+    if (score.total && !recordExamResult({ sessionId, type: exam.type, path, ts: new Date().toISOString(), ...score, openIds: openContentIds(graded) })) saveError = true;
     if (!saveError && readDraft(draftKey)?.sessionId === sessionId) writeDraft(draftKey, null);
     if (!saveError && score.total) writeBackupNow();
     if (!host.isConnected) return;

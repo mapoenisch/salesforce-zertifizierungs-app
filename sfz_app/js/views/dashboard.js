@@ -2,7 +2,7 @@
 
 import { state, activePlan, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { dueForPath, summarizeActivity, computeWeakDomains } from "../learning.js";
-import { buildQueue, describeQueue } from "../dailyQueue.js";
+import { buildQueue, describeQueue, minutesFor } from "../dailyQueue.js";
 import * as weeklyPlan from "../weeklyPlan.js";
 import { el, clear, progressBar, pathLabel, certLabel, termHelp, todayISO, formatDateDE, startLogo } from "../utils.js";
 
@@ -19,17 +19,16 @@ export async function render(container, ctx) {
   const certification = state.settings.certificationPath;
   const certifications = pathCertifications(certification);
   const dailyDraft = readDailyDraft(todayISO(), certification, allLearnableContent());
-  const dueCount = dueForPath(certifications).length;
+  const due = dueForPath(certifications);
+  const dueCount = due.length;
 
   const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);
   const plan = activePlan();
   const weekTarget = weeklyPlan.getWeekTarget(plan, weekNumber, certification);
-  const planStatus = weeklyPlan.computePlanStatus(
-    plan,
-    state.activity,
-    state.settings.startDate,
-    certification,
-    certifications
+  const planStatus = weeklyPlan.withBacklog(
+    weeklyPlan.computePlanStatus(plan, state.activity, state.settings.startDate, certification, certifications),
+    minutesFor(due),
+    state.settings.dailySessionMinutesTarget
   );
 
   const all = allLearnableContent().filter((i) => certifications.includes(i.content.certification));
@@ -65,7 +64,10 @@ export async function render(container, ctx) {
   // Pfad und Planstatus sind Kontext, nicht die Hauptaktion: unter der Tageseinheit.
   container.appendChild(el("div", { class: "dashboard-banner-row dashboard-meta-row" }, [
     el("p", { class: "active-path-banner", text: `Aktiver Lernpfad: ${pathLabel(certification)}` }),
-    el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label })
+    el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label }),
+    planStatus.status === "backlog"
+      ? el("p", { class: "plan-status-hint", text: "Die App bringt gerade weniger Neues, bis du aufgeholt hast. Eine zweite Runde am Tag hilft." })
+      : null
   ]));
   container.appendChild(footerLinks(ctx));
 }
