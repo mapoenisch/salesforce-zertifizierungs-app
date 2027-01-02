@@ -236,7 +236,10 @@ async function checkCombinedPathAndSwitch() {
   await openGlossary();
   await page.locator("input[type=search]").fill(marked.administrator);
   await page.waitForTimeout(400);
-  assert.equal(await card(marked.administrator).count(), 0, "Foundations-Pfad zeigt einen Administrator-Begriff");
+  // Begriffe aus den eigenen Übungsfragen stehen seit v2.2 in einem eigenen Abschnitt, nie in der Liste des Lernpfads.
+  assert.equal(await page.locator(".glossary-list > .glossary-card", { hasText: "Administrator" }).count(), 0,
+    "Foundations-Pfad zeigt einen Administrator-Begriff in der eigenen Liste");
+  assert.equal(await page.locator(".glossary-other-paths").locator(card(marked.administrator)).count(), await card(marked.administrator).count());
   await page.locator("input[type=search]").fill(marked.foundations);
   await card(marked.foundations).locator(".glossary-review-btn[aria-pressed='true']").waitFor();
 

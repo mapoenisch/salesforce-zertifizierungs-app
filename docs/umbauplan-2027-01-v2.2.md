@@ -92,8 +92,8 @@ Bei „zusammen 1“ entscheidet `readingNext`: Lesetext, wenn noch einer offen 
 
 **Warum jeden dritten Tag:** Ohne Mindestmenge bekämen Lernende mit 65 % richtigen Antworten in zwölf Wochen nur 18 neue Aufgaben im Prüfungsstil. Mit ihr sind es 37, der Stau bleibt unter vier Tageseinheiten.
 
-- [ ] Test in `trainer.test.mjs`: „Fehler von gestern kommen vor älteren Wiederholungen“. Einträge `alt` (fällig 2027-01-01, richtig), `fehler` (2027-01-09, `lastResult: "incorrect"`), `spaeter` und `rest` (beide 2027-01-05, `spaeter` mit `flag: "later"`), heute 2027-01-10. Erwartet: `["fehler", "alt", "spaeter", "rest"]`.
-- [ ] Tests in `daily-queue.test.mjs` für `freshLimits`:
+- [x] Test in `trainer.test.mjs`: „Fehler von gestern kommen vor älteren Wiederholungen“. Einträge `alt` (fällig 2027-01-01, richtig), `fehler` (2027-01-09, `lastResult: "incorrect"`), `spaeter` und `rest` (beide 2027-01-05, `spaeter` mit `flag: "later"`), heute 2027-01-10. Erwartet: `["fehler", "alt", "spaeter", "rest"]`.
+- [x] Tests in `daily-queue.test.mjs` für `freshLimits`:
 
 ```js
 const limits = (load, extra) => freshLimits(true, { newVocabTarget: 21 }, { load, day: 1, ...extra });
@@ -106,7 +106,7 @@ assert.equal(freshLimits(false, null).question, 4);
 assert.equal(freshLimits(true, null, { load: 2, day: 1 }).vocabulary, 0);
 ```
 
-- [ ] `daily-intake.test.mjs` umbauen. Die Erwartung „80/200/260 Fragen“ entfällt, sie stand für das alte Ziel. `simulate(t, path, minutes, { days = 84, accuracy = 0.8 })` liefert `{ seen, maxLoad, medianErrorDelay }`. Geprüft wird:
+- [x] `daily-intake.test.mjs` umbauen. Die Erwartung „80/200/260 Fragen“ entfällt, sie stand für das alte Ziel. `simulate(t, path, minutes, { days = 84, accuracy = 0.8 })` liefert `{ seen, maxLoad, medianErrorDelay }`. Geprüft wird:
 
 | Pfad, Minuten, Trefferquote | `maxLoad` höchstens | Fragen + Lesetexte mindestens |
 |---|---|---|
@@ -118,12 +118,12 @@ assert.equal(freshLimits(true, null, { load: 2, day: 1 }).vocabulary, 0);
 | administrator-full, 45, 0,8 | 4 | 50 |
 
   In jeder Zeile zusätzlich: alle Vokabeln des Pfads gesehen und `medianErrorDelay === 1`.
-- [ ] Test für den Kombi-Pfad in `exam-date.test.mjs`: Alle Foundations-Vokabeln sind bekannt, Foundations-Fragen offen. In der Foundations-Phase enthält `buildQueue()` Administrator-Vokabeln.
-- [ ] `npm test`: Die neuen Tests schlagen fehl.
-- [ ] `prioritizeDue`, `minutesFor`, `freshLimits` und `buildQueue` anpassen. Im Kombi-Pfad kommen die übrigen Inhalte dazu, sobald in der Phase keine neue **Vokabel** mehr offen ist (bisher: gar kein neuer Inhalt).
-- [ ] Die Tests „bis zu sechs Fragen“ und „reihum gemischt“ in `daily-queue.test.mjs` auf 4 Fragen und 2 Definitionen umstellen.
-- [ ] Regeltext in den drei Dokumenten ändern: „1. Fehler, 2. überfällige Wiederholungen, 3. unsichere Antworten, 4. Neues nach Gewicht und Wochenplan“.
-- [ ] `npm test` grün, Commit: `feat(app): Fehler zuerst, neue Inhalte nach Rückstand dosieren`
+- [x] Test für den Kombi-Pfad in `exam-date.test.mjs`: Alle Foundations-Vokabeln sind bekannt, Foundations-Fragen offen. In der Foundations-Phase enthält `buildQueue()` Administrator-Vokabeln.
+- [x] `npm test`: Die neuen Tests schlagen fehl.
+- [x] `prioritizeDue`, `minutesFor`, `freshLimits` und `buildQueue` anpassen. Im Kombi-Pfad kommen die übrigen Inhalte dazu, sobald in der Phase keine neue **Vokabel** mehr offen ist (bisher: gar kein neuer Inhalt).
+- [x] Die Tests „bis zu sechs Fragen“ und „reihum gemischt“ in `daily-queue.test.mjs` auf 4 Fragen und 2 Definitionen umstellen.
+- [x] Regeltext in den drei Dokumenten ändern: „1. Fehler, 2. überfällige Wiederholungen, 3. unsichere Antworten, 4. Neues nach Gewicht und Wochenplan“.
+- [x] `npm test` grün, Commit: `feat(app): Fehler zuerst, neue Inhalte nach Rückstand dosieren`
 
 **Fertig, wenn:** Ein Fehler von gestern steht heute vorn, auch bei 190 überfälligen Aufgaben.
 
@@ -160,7 +160,7 @@ Aufgaben je Art heute, Foundations / Administrator: `multi` 61/62, `negation` 30
 
 **Auswahl:** `buildQueue` sortiert neue Fragen und Lesetexte nach 1. Wochenthema, 2. Anzahl der bisher geübten Aufgaben ihrer seltensten Frageart (wenigste zuerst), 3. Prüfungsgewicht wie bisher. Vokabeln und Definitionen behalten ihre Reihenfolge.
 
-- [ ] Tests für `patternOf`:
+- [x] Tests für `patternOf`:
 
 ```js
 const one = (text, type = "single-choice") => patternOf({ type, text });
@@ -174,12 +174,12 @@ assert.equal(one("Where can they add a note?"), "plain"); // „note“ ist kein
 assert.equal(patternOf({ type: "single-choice", scenario: "Users cannot log in.", text: "What is the cause?" }), "negation");
 ```
 
-- [ ] Test mit echten Inhalten: Jede Art hat je Zertifizierung mindestens zehn Aufgaben, jede Frage genau eine Art.
-- [ ] Test für `patternGap`: leere Zählung ergibt 30; je sechs oder mehr ergibt 0.
-- [ ] `daily-intake.test.mjs` erweitern: In jeder Zeile aus Teilauftrag 1 kommt jede Frageart mindestens sechsmal vor.
-- [ ] Modul und Sortierung schreiben, `npm test` grün.
-- [ ] Stichprobe: je Art 20 zufällige Aufgaben lesen. Sind mehr als drei falsch zugeordnet, Wortliste anpassen und das Beispiel als Test aufnehmen.
-- [ ] Commit: `feat(app): Fragearten erkennen und gleichmäßig üben`
+- [x] Test mit echten Inhalten: Jede Art hat je Zertifizierung mindestens zehn Aufgaben, jede Frage genau eine Art.
+- [x] Test für `patternGap`: leere Zählung ergibt 30; je sechs oder mehr ergibt 0.
+- [x] `daily-intake.test.mjs` erweitern: In jeder Zeile aus Teilauftrag 1 kommt jede Frageart mindestens sechsmal vor.
+- [x] Modul und Sortierung schreiben, `npm test` grün.
+- [x] Stichprobe: je Art 20 zufällige Aufgaben lesen. Sind mehr als drei falsch zugeordnet, Wortliste anpassen und das Beispiel als Test aufnehmen.
+- [x] Commit: `feat(app): Fragearten erkennen und gleichmäßig üben`
 
 ---
 
@@ -213,11 +213,11 @@ export function computePatternStats(activity, items, keyChanges = new Map())
 
 **Zählweise:** `practised` zählt verschiedene Aufgaben mit mindestens einer vollständigen Antwort. `rated` und `firstCorrect` zählen nur Aufgaben mit genau einer Frage, weil die App bei Lesetexten mit mehreren Fragen nur das Gesamtergebnis speichert. Antworten von vor einer Korrektur zählen wie bei `computePerformance` nicht.
 
-- [ ] Tests für `askSentence`: Szenario plus Frage ergibt nur die Frage; `He asks, "What is an org?" Which answer is correct?` ergibt `Which answer is correct?`; `It is slow. Which fixes help? (Choose two.)` ergibt `Which fixes help? (Choose two.)`; Text ohne Fragezeichen ergibt den letzten Satz; `Version 2.0 is live. What changed?` ergibt `What changed?`.
-- [ ] Tests für `computePatternStats`: erste Antwort falsch mit `languageSlip`, zweite richtig → `practised 1, rated 1, firstCorrect 0, languageSlips 1`; `partial: true` zählt nicht; ein Lesetext mit zwei Fragen zählt bei `practised`, nicht bei `rated`.
-- [ ] Test für `filterPool`: `pattern: "multi"` liefert nur Aufgaben mit Mehrfachauswahl; gespeicherte Filter ohne `pattern` ändern nichts.
-- [ ] Browser-Test: In der Tageseinheit lässt sich die Lesehilfe per Tastatur öffnen und zeigt den Fragesatz. In der laufenden Vollprüfung gibt es sie nicht. „Gezielt üben“ öffnet das Üben mit gesetztem Filter. 390 px Breite ohne Überlauf.
-- [ ] Umsetzen, beide Testläufe grün, Commit: `feat(app): Lesehilfe und Auswertung je Frageart`
+- [x] Tests für `askSentence`: Szenario plus Frage ergibt nur die Frage; `He asks, "What is an org?" Which answer is correct?` ergibt `Which answer is correct?`; `It is slow. Which fixes help? (Choose two.)` ergibt `Which fixes help? (Choose two.)`; Text ohne Fragezeichen ergibt den letzten Satz; `Version 2.0 is live. What changed?` ergibt `What changed?`.
+- [x] Tests für `computePatternStats`: erste Antwort falsch mit `languageSlip`, zweite richtig → `practised 1, rated 1, firstCorrect 0, languageSlips 1`; `partial: true` zählt nicht; ein Lesetext mit zwei Fragen zählt bei `practised`, nicht bei `rated`.
+- [x] Test für `filterPool`: `pattern: "multi"` liefert nur Aufgaben mit Mehrfachauswahl; gespeicherte Filter ohne `pattern` ändern nichts.
+- [x] Browser-Test: In der Tageseinheit lässt sich die Lesehilfe per Tastatur öffnen und zeigt den Fragesatz. In der laufenden Vollprüfung gibt es sie nicht. „Gezielt üben“ öffnet das Üben mit gesetztem Filter. 390 px Breite ohne Überlauf.
+- [x] Umsetzen, beide Testläufe grün, Commit: `feat(app): Lesehilfe und Auswertung je Frageart`
 
 ---
 
@@ -253,11 +253,11 @@ export function dailyMinutesNeeded({ examDate, openVocabulary, openPatternTasks,
 - Unter 14 Resttagen zusätzlich: „So kurz vor der Prüfung schaffst du nicht jede Frageart sechsmal. Übe gezielt die, die dir schwerfällt.“
 - Startseite bei `backlog`: „Die App bringt gerade weniger Neues, bis du aufgeholt hast. Eine zweite Runde am Tag hilft.“
 
-- [ ] Tests für `withBacklog`: 90 Minuten bei Tagesziel 30 bleibt „Im Plan“; 150 Minuten ergibt `backlog` mit „5 Tage“; `behind`, `start` und `completed` bleiben unverändert.
-- [ ] Tests für `dailyMinutesNeeded` mit Termin 2027-01-11: am 04.01. mit 84 Vokabeln, 30 Aufgaben, 0 Minuten → 125; ohne offenen Stoff → 15; am 11.01. → `null`.
-- [ ] `fitPlan`-Tests anpassen: Das Lesetext-Soll wird mit `Planwochen ÷ 12` gekürzt und je Woche gerundet. Bei fünf Wochen `[11, 3, 0, 0, 0]`, Summe 14 statt 35, auch im ersten Meilenstein. Ohne Termin bleibt der Plan unverändert.
-- [ ] Umsetzen. Der alte Aufruf mit `openQuestions` in `settings.js` entfällt. `backlog` bekommt die Farben von `behind`.
-- [ ] `termin.mjs` auf den neuen Text umstellen, beide Testläufe grün, Commit: `fix(app): Plan-Status zeigt Rückstau, Zeitbedarf folgt dem Lernziel`
+- [x] Tests für `withBacklog`: 90 Minuten bei Tagesziel 30 bleibt „Im Plan“; 150 Minuten ergibt `backlog` mit „5 Tage“; `behind`, `start` und `completed` bleiben unverändert.
+- [x] Tests für `dailyMinutesNeeded` mit Termin 2027-01-11: am 04.01. mit 84 Vokabeln, 30 Aufgaben, 0 Minuten → 125; ohne offenen Stoff → 15; am 11.01. → `null`.
+- [x] `fitPlan`-Tests anpassen: Das Lesetext-Soll wird mit `Planwochen ÷ 12` gekürzt und je Woche gerundet. Bei fünf Wochen `[11, 3, 0, 0, 0]`, Summe 14 statt 35, auch im ersten Meilenstein. Ohne Termin bleibt der Plan unverändert.
+- [x] Umsetzen. Der alte Aufruf mit `openQuestions` in `settings.js` entfällt. `backlog` bekommt die Farben von `behind`.
+- [x] `termin.mjs` auf den neuen Text umstellen, beide Testläufe grün, Commit: `fix(app): Plan-Status zeigt Rückstau, Zeitbedarf folgt dem Lernziel`
 
 ---
 
@@ -286,11 +286,11 @@ Innerhalb jedes Themas kommen ungesehene Fragen zuerst. Themengewichte, „kein 
 
 **Entwurf:** `knownKeys` neben `unscoredKeys` speichern. So zählt der Stand beim Start, auch wenn du zwischendurch lernst. Fehlt `knownKeys` (Entwurf aus v2.1), entfällt der Satz.
 
-- [ ] Tests: 100 zufällige der 299 Foundations-Aufgaben sind bekannt → keine bekannte Frage in der Prüfung (300 Ziehungen im Prototyp: 0); Themenverteilung wie im vorhandenen Gewichtstest; alles bekannt → trotzdem volle Fragenzahl.
-- [ ] Test für `knownContentIds`: Ein Lesetext, der nur eine Aktivität mit `partial: true` hat, ist enthalten.
-- [ ] Tests für den Entwurf: `known` übersteht Speichern und Laden; ein Entwurf ohne `knownKeys` lädt vollständig, und `summarizeNewQuestions` ergibt `null`.
-- [ ] Browser-Test: Die Auswertung zeigt den Satz auch nach dem Neuladen mitten in der Prüfung.
-- [ ] Umsetzen, beide Testläufe grün, Commit: `feat(app): Vollprüfung zieht ungesehene Fragen zuerst`
+- [x] Tests: 100 zufällige der 299 Foundations-Aufgaben sind bekannt → keine bekannte Frage in der Prüfung (300 Ziehungen im Prototyp: 0); Themenverteilung wie im vorhandenen Gewichtstest; alles bekannt → trotzdem volle Fragenzahl.
+- [x] Test für `knownContentIds`: Ein Lesetext, der nur eine Aktivität mit `partial: true` hat, ist enthalten.
+- [x] Tests für den Entwurf: `known` übersteht Speichern und Laden; ein Entwurf ohne `knownKeys` lädt vollständig, und `summarizeNewQuestions` ergibt `null`.
+- [x] Browser-Test: Die Auswertung zeigt den Satz auch nach dem Neuladen mitten in der Prüfung.
+- [x] Umsetzen, beide Testläufe grün, Commit: `feat(app): Vollprüfung zieht ungesehene Fragen zuerst`
 
 ---
 
@@ -310,10 +310,10 @@ export function termsUsedIn(vocabulary, items) // → Set der Vokabel-IDs, deren
 
 Verglichen wird der Begriff ohne Klammerzusatz, als ganzes Wort, ohne Groß- und Kleinschreibung, mit optionalem „s“ am Ende. Berechnet wird einmal, bei der ersten Suche.
 
-- [ ] Tests: „Permission Sets“ im Text findet „Permission Set“; „Workflow“ findet nicht „Flow“; ein Begriff mit Klammerzusatz wird gefunden; mit echten Inhalten sind „Permission Set“, „Validation Rule“ und „Agentforce“ für Foundations enthalten.
-- [ ] Browser-Test im Foundations-Pfad: „Permission Set“, „Berechtigung“ und „Bericht“ haben Treffer unter der Überschrift „Kommt in deinen Übungsfragen vor“. Ohne Suche erscheint dieser Abschnitt nicht.
-- [ ] Umsetzen. Platzhalter in allen Pfaden: „z. B. Datensatz…“ (11 Treffer in Foundations, 29 in Administrator). Statuszeile im Foundations-Pfad: „0 Treffer im Glossar, 2 aus deinen Übungsfragen“.
-- [ ] Beide Testläufe grün, Commit: `fix(app): Glossar findet Begriffe aus den Übungsfragen`
+- [x] Tests: „Permission Sets“ im Text findet „Permission Set“; „Workflow“ findet nicht „Flow“; ein Begriff mit Klammerzusatz wird gefunden; mit echten Inhalten sind „Permission Set“, „Validation Rule“ und „Agentforce“ für Foundations enthalten.
+- [x] Browser-Test im Foundations-Pfad: „Permission Set“, „Berechtigung“ und „Bericht“ haben Treffer unter der Überschrift „Kommt in deinen Übungsfragen vor“. Ohne Suche erscheint dieser Abschnitt nicht.
+- [x] Umsetzen. Platzhalter in allen Pfaden: „z. B. Datensatz…“ (11 Treffer in Foundations, 29 in Administrator). Statuszeile im Foundations-Pfad: „0 Treffer im Glossar, 2 aus deinen Übungsfragen“.
+- [x] Beide Testläufe grün, Commit: `fix(app): Glossar findet Begriffe aus den Übungsfragen`
 
 ---
 
@@ -321,10 +321,10 @@ Verglichen wird der Begriff ohne Klammerzusatz, als ganzes Wort, ohne Groß- und
 
 **Dateien:** `sfz_app/sw.js`, `sfz_app/data/manifest.json`, `package.json`, `README.md`, `sfz_app/README.md`, `sfz_app.zip`
 
-- [ ] `questionPatterns.js`, `readingHelp.js` und `glossaryTerms.js` in die Offline-Dateiliste von `sw.js` aufnehmen. Inhaltsversion in `manifest.json` und `sw.js` gleich anheben, App-Version auf v2.2.
-- [ ] README: Lernziel „Fragen lesen lernen“, Fragearten, Lesehilfe, neue Reihenfolge und neuer Zeitbedarf.
-- [ ] Update prüfen: Lernstand, offene Vollprüfung und Sicherung aus v2.1 in v2.2 fortsetzen, danach offline laden.
-- [ ] Beide Testläufe grün, Download-Paket neu bauen, Commit: `chore(release): v2.2`
+- [x] `questionPatterns.js`, `readingHelp.js` und `glossaryTerms.js` in die Offline-Dateiliste von `sw.js` aufnehmen. Inhaltsversion in `manifest.json` und `sw.js` gleich anheben, App-Version auf v2.2.
+- [x] README: Lernziel „Fragen lesen lernen“, Fragearten, Lesehilfe, neue Reihenfolge und neuer Zeitbedarf.
+- [x] Update prüfen: Lernstand, offene Vollprüfung und Sicherung aus v2.1 in v2.2 fortsetzen, danach offline laden.
+- [x] Beide Testläufe grün, Download-Paket neu bauen, Commit: `chore(release): v2.2`
 - [ ] Push, Pull Request und Veröffentlichung entscheidet Marc. Ein Merge nach `main` aktualisiert die öffentliche Seite.
 
 ## Bewusst nicht enthalten

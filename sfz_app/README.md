@@ -2,7 +2,7 @@
 
 Eine schlanke, lokale Lern-App zur Vorbereitung auf die Zertifizierungen **Salesforce Certified Platform Foundations** und **Salesforce Certified Platform Administrator** — mit Fokus auf Salesforce-Fachwissen und englisches Leseverständnis für die Prüfung.
 
-Aktuelle Fassung: **v2.1** (Lernplan nach Prüfungstermin, Meilensteine mit echten Prüfungsergebnissen).
+Aktuelle Fassung: **v2.2** (Prüfungsfragen lesen lernen: fünf Fragearten, Lesehilfe, Fehler zuerst, Vollprüfung mit neuen Fragen).
 
 Diese App wurde für die Mitlernenden der DBA-Weiterbildung zum Digital Sales Manager gebaut und ist für alle gedacht, die sich im Selbststudium auf eine der beiden Prüfungen vorbereiten.
 
@@ -143,6 +143,7 @@ Die tägliche Einheit (ca. 20–40 Minuten) kombiniert automatisch:
 - Neue Vokabeln — werden zunächst als Karteikarte vorgestellt (Begriff, Beispielsatz, deutsche Erklärung, Salesforce-Kontext, Merksatz, mögliche Verwechslungsbegriffe) und erst in einer der nächsten Einheiten aktiv abgefragt.
 - Definitions-Matching-Aufgaben.
 - Kurze englische Reading-Passagen mit Verständnisfragen.
+- Lesehilfe zum Aufklappen unter jeder Prüfungsfrage: nennt die Frageart, den Fragesatz und die Wörter, auf die es ankommt. In Tempotraining und Vollprüfung gibt es sie nicht.
 - Am Ende jeder Einheit optional eine praktische Übungsaufgabe für den Trailhead Playground oder eine Developer Edition.
 
 Eine Einheit läuft in Runden ab: Nach jeder Runde kann man freiwillig weiterlernen (wenn noch fälliges oder neues Material vorhanden ist) oder für den Tag abschließen. Am Ende gibt es eine Zusammenfassung (Trefferquote, Anzahl neu kennengelernter Vokabeln).
@@ -153,7 +154,7 @@ Drei Modi für gezieltes Üben abseits der Tageseinheit:
 
 - **Gezielt üben**: beliebig viele Fragen/Übungen nacheinander, mit Filtern (siehe unten) und der Option, einzelne Inhalte mit „Vormerken“ zu markieren.
 - **Tempotraining**: 10 Fragen in 10 Minuten, auf Englisch, mit Auflösung am Ende. Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus allen Themen des Lernpfads ausgewählt; die Filter gelten hier nicht. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Unterbrechen (Zeit läuft weiter)**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
-- **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie beim Tempotraining. Es kann immer nur eine Prüfung gleichzeitig laufen.
+- **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Ungesehene Fragen kommen zuerst, und die Auswertung nennt, wie viele du schon kanntest. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie beim Tempotraining. Es kann immer nur eine Prüfung gleichzeitig laufen.
 
 Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Tempotraining und Vollprüfung speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
@@ -163,6 +164,7 @@ Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und fre
 - Prüfungsthema
 - Englisch-Niveau (B1 / B2 / beide)
 - Übungsformat (Vokabel im Kontext / Definitions-Matching / Szenario-Frage / Reading-Passage)
+- Frageart (Mehrere Antworten / Verneinung / Vorgabe oder Einschränkung / Beste Lösung / Situation und Funktion)
 - Schwierigkeitsgrad (leicht / mittel / schwer)
 - Lernstatus (zuletzt falsch beantwortet / mit „Vormerken“ markiert / noch nicht geübt)
 
@@ -176,7 +178,7 @@ Durchsuchbares Nachschlagewerk der Salesforce-Fachbegriffe deines Lernpfads. Zu 
 - Häufige Verwechslungsbegriffe, sofern relevant.
 - Persönlicher Wiederholungsstatus (noch nicht gelernt / kennengelernt / muss erneut gelernt werden / später wiederholen / nächste Wiederholung am …).
 
-Filterbar nach Zertifizierung, Prüfungsthema, Englisch-Niveau und per Freitextsuche.
+Filterbar nach Zertifizierung, Prüfungsthema, Englisch-Niveau und per Freitextsuche. Im Foundations-Pfad zeigt die Suche zusätzlich Administrator-Begriffe, die in Foundations-Aufgaben vorkommen, unter „Kommt in deinen Übungsfragen vor“.
 
 ### Prüfungsenglisch
 
@@ -199,6 +201,7 @@ Detaillierte Auswertung des eigenen Lernstands:
 - Fällige und überfällige Wiederholungen.
 - Zielerreichung der aktuellen Woche und des aktuellen Meilensteins als Soll-Ist-Vergleich. Der Meilenstein nennt ein Ziel, zum Beispiel 80 % im Tempotraining, und daneben dein letztes Ergebnis.
 - Deine Prüfungen: die letzten zehn Ergebnisse im aktiven Lernpfad, bei Vollprüfungen mit Bestehensgrenze. Ältere Prüfungen aus der Zeit vor v2.1 fehlen.
+- Fragearten: Trefferquote je Art und wie viele Aufgaben du davon kennst. Ziel sind mindestens sechs je Art.
 - Wochenrückblick: Trefferquote und Wiederholungsquote der laufenden Woche, die drei schwächsten Themen dieser Woche und eine konkrete, regelbasierte Empfehlung für die nächsten Tage.
 - Domain-Abdeckung entsprechend der offiziellen Prüfungsgewichtung (welcher Anteil der Inhalte je Domain bereits gefestigt ist).
 - Schwachpunktanalyse über den gesamten bisherigen Lernverlauf (ab mindestens 3 Antworten pro Domain).
@@ -209,7 +212,7 @@ Ein Hinweistext macht an mehreren Stellen deutlich: Die Fortschrittsanzeige ist 
 
 - Darstellung: helles oder dunkles Design; beim ersten Start gilt die Einstellung deines Geräts.
 - Lernpfad wechseln (Foundations / Administrator / Administrator inkl. Foundations) — Fortschritt bleibt erhalten.
-- Prüfungstermin eintragen (optional): Bei weniger als zwölf vollen Wochen wird der Plan gestaucht. Darunter steht, wie viele Minuten du pro Tag brauchst.
+- Prüfungstermin eintragen (optional): Bei weniger als zwölf vollen Wochen wird der Plan gestaucht. Darunter steht, wie viele Minuten du pro Tag brauchst: für alle Vokabeln, deine Wiederholungen und jede Frageart mindestens sechsmal. Alle Fragen musst du nicht sehen.
 - Tagesziel und Startdatum anpassen. Die App schätzt die Dauer einer Lernrunde anhand der ausgewählten Aufgaben. Du kannst danach freiwillig weiterlernen.
 - Lernstand als JSON exportieren oder importieren (siehe Abschnitt 1, "Lernstand sichern").
 - Tutorial erneut starten: zeigt die Sprechblasen mit den Erklärungen zu allen Schaltflächen noch einmal.
@@ -312,6 +315,9 @@ salesforce_zertifizierungs_app/
 │   ├── itemRenderer.js        Rendering der Übungsformate
 │   ├── weeklyPlan.js           Lernplan, Prüfungstermin und Soll/Ist-Berechnung
 │   ├── examResults.js          Gespeicherte Prüfungsergebnisse
+│   ├── questionPatterns.js     Erkennt die fünf Fragearten
+│   ├── readingHelp.js          Lesehilfe unter der Frage
+│   ├── glossaryTerms.js        Glossarbegriffe in Übungsaufgaben
 │   ├── exportImport.js         JSON-Export/-Import, Reset
 │   ├── tour.js                 Sprechblasen des Tutorials
 │   ├── tourSteps.js            Texte und Ablauf des Tutorials
