@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { answerFirstQuestion } from "./helpers.mjs";
 
 const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "sfz_app");
 const PORT = 8124;
@@ -160,7 +161,9 @@ async function checkDesktop() {
   const [firstTerm] = (await plan.locator("dd[lang=en]").first().textContent()).split(", ");
   await page.locator(".hero-btn").click();
   await page.waitForSelector(`text=/1 von ${total}\\b/`);
-  assert.ok((await page.locator("#app").textContent()).includes(firstTerm), "Einheit beginnt nicht mit dem angekündigten Begriff");
+  assert.match(text, /Neue Fragen\s*\d+ Prüfungsfrage/, "Startseite nennt die neuen Prüfungsfragen nicht");
+  await answerFirstQuestion(page);
+  assert.ok((await page.locator("#app").textContent()).includes(firstTerm), "Nach der Prüfungsfrage folgt nicht der angekündigte Begriff");
   await openLongCase(page);
   assert.equal(await page.locator(".exam-peek").isVisible(), false, "Kurzansicht erscheint am Desktop");
   assert.equal(await page.locator(".case-text > summary").isVisible(), false, "Einklappen erscheint am Desktop");

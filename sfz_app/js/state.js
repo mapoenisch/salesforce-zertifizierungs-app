@@ -5,6 +5,7 @@ import * as db from "./db.js";
 import { isPausedPath, supportedPath } from "./learningScope.js";
 import { adoptLegacyDrafts } from "./sessionDrafts.js";
 import { isCalendarDate, todayISO } from "./utils.js";
+import { examDateError, fitPlan } from "./weeklyPlan.js";
 
 const SETTINGS_KEY = "salesforce-trainer-settings";
 
@@ -12,6 +13,7 @@ const defaultSettings = {
   theme: globalThis.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark",
   dailySessionMinutesTarget: 30,
   startDate: todayISO(),
+  examDate: null, // JJJJ-MM-TT oder null. Mit Termin richtet sich der Lernplan danach.
   // certificationPath: null bedeutet "noch nicht gewählt" -> erzwingt das Onboarding.
   // Drei mögliche Werte nach Onboarding: "foundations" | "administrator" | "administrator-full"
   // (siehe Produktkonzept, Kapitel 7 Nachtrag 2 — Salesforce verlangt keine formale Prüfungsvoraussetzung,
@@ -33,17 +35,24 @@ export const state = {
 };
 state.settings = loadSettings();
 
+/** Ein Termin vor dem Startdatum ist überholt, zum Beispiel nach „Lernfortschritt löschen“. */
+function usableExamDate({ examDate, startDate }) {
+  return examDateError(examDate, startDate) ? null : examDate;
+}
+
 function loadSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY) ?? localStorage.getItem("sfz-app-settings");
     const settings = { ...defaultSettings, ...JSON.parse(raw) };
     state.pathPaused = isPausedPath(settings.certificationPath);
+    const startDate = isCalendarDate(settings.startDate) ? settings.startDate : defaultSettings.startDate;
     return {
       theme: ["dark", "light"].includes(settings.theme) ? settings.theme : defaultSettings.theme,
       dailySessionMinutesTarget: Number.isInteger(settings.dailySessionMinutesTarget)
         && settings.dailySessionMinutesTarget >= 5 && settings.dailySessionMinutesTarget <= 120
         ? settings.dailySessionMinutesTarget : defaultSettings.dailySessionMinutesTarget,
-      startDate: isCalendarDate(settings.startDate) ? settings.startDate : defaultSettings.startDate,
+      startDate,
+      examDate: usableExamDate({ examDate: settings.examDate, startDate }),
       certificationPath: supportedPath(settings.certificationPath)
     };
   } catch {
@@ -53,6 +62,7 @@ function loadSettings() {
 
 export function saveSettings(partial) {
   const settings = { ...state.settings, ...partial };
+  settings.examDate = usableExamDate(settings);
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   state.settings = settings;
   notify();
@@ -117,6 +127,12 @@ export function allLearnableContent() {
 
 export function getProgress(contentId) {
   return state.progressByContentId.get(contentId) || null;
+}
+
+/** Der Lernplan des aktiven Pfads, angepasst an den Prüfungstermin. */
+export function activePlan() {
+  const { certificationPath, startDate, examDate } = state.settings;
+  return fitPlan(state.content.weeklyPlan, certificationPath, startDate, examDate);
 }
 
 export function domainMap() {

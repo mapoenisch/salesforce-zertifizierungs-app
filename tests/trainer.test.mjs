@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import * as sm2 from "../sfz_app/js/sm2.js";
 import * as plan from "../sfz_app/js/weeklyPlan.js";
@@ -206,6 +207,38 @@ test("Am Starttag ohne Soll meldet der Plan seinen Start statt einen erfüllten 
   const first = plan.computePlanStatus(week, [], "2026-12-22", "foundations", ["foundations"], new Date(2026, 11, 22));
   assert.equal(first.status, "start");
   assert.match(first.label, /startet heute/);
+});
+
+const realPlan = JSON.parse(await readFile(new URL("../sfz_app/data/weekly-plan.json", import.meta.url), "utf8"));
+const PLAN_START = "2027-01-04";
+const pathCerts = { foundations: ["foundations"], administrator: ["administrator"], "administrator-full": ["foundations", "administrator"] };
+const statusAfter = (days, path, activity = []) =>
+  plan.computePlanStatus(realPlan, activity, PLAN_START, path, pathCerts[path], new Date(2027, 0, 4 + days, 12));
+
+test("Rückstand ohne Lernen wächst mit der Zeit und springt ab Woche 5 nicht", () => {
+  const expected = { 1: 1, 3: 3, 7: 7, 14: 14, 28: 28, 36: 29, 50: 43, 84: 77 };
+  const actual = Object.fromEntries(Object.keys(expected).map((day) => [day, statusAfter(Number(day), "foundations").daysBehind]));
+  assert.deepEqual(actual, expected);
+});
+
+test("Rückstand misst fehlende Vokabeln am bisherigen Vokabeltempo", () => {
+  const event = (contentType, isNew) => ({
+    ts: "2027-01-05T10:00:00Z", certification: "foundations", contentType, isNew, correct: isNew ? null : true
+  });
+  const activity = [
+    ...Array.from({ length: 70 }, () => event("vocabulary", true)),
+    ...Array.from({ length: 700 }, () => event("readingPassage", false))
+  ];
+  assert.equal(statusAfter(63, "foundations", activity).daysBehind, 5);
+});
+
+test("Rückstand ist in keinem Lernpfad größer als die Zeit seit dem Start", () => {
+  for (const path of Object.keys(pathCerts)) {
+    for (let day = 1; day <= 120; day++) {
+      const { daysBehind } = statusAfter(day, path);
+      assert.ok(daysBehind <= day, `${path}, Tag ${day}: ${daysBehind} Tage`);
+    }
+  }
 });
 
 test("Vormerkung stellt den vorherigen Termin oder Datensatz wieder her", () => {

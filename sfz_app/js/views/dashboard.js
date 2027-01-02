@@ -1,6 +1,6 @@
 // views/dashboard.js — Startseite mit Tagesaktion, Wochen-Soll/Ist, Fortschritt und Schwachpunkten.
 
-import { state, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
+import { state, activePlan, allLearnableContent, domainMap, pathCertifications, refreshLearningData } from "../state.js";
 import { dueForPath, summarizeActivity, computeWeakDomains } from "../learning.js";
 import { buildQueue, describeQueue } from "../dailyQueue.js";
 import * as weeklyPlan from "../weeklyPlan.js";
@@ -22,9 +22,10 @@ export async function render(container, ctx) {
   const dueCount = dueForPath(certifications).length;
 
   const weekNumber = weeklyPlan.getCurrentWeekNumber(state.settings.startDate);
-  const weekTarget = weeklyPlan.getWeekTarget(state.content.weeklyPlan, weekNumber, certification);
+  const plan = activePlan();
+  const weekTarget = weeklyPlan.getWeekTarget(plan, weekNumber, certification);
   const planStatus = weeklyPlan.computePlanStatus(
-    state.content.weeklyPlan,
+    plan,
     state.activity,
     state.settings.startDate,
     certification,
@@ -39,7 +40,7 @@ export async function render(container, ctx) {
 
   container.appendChild(el("div", { class: "view-header-row" }, [
     el("h1", { text: "Heute" }),
-    el("p", { class: "dashboard-week", text: weekTarget ? `Woche ${weekNumber}/12` : `Woche ${weekNumber}` })
+    weekLine(weekTarget ? `Woche ${weekNumber}/${weeklyPlan.planLength(plan, certification)}` : `Woche ${weekNumber}`)
   ]));
 
   if (coldStart) {
@@ -67,6 +68,19 @@ export async function render(container, ctx) {
     el("p", { class: `plan-status-pill plan-status-${planStatus.status}`, text: planStatus.label })
   ]));
   container.appendChild(footerLinks(ctx));
+}
+
+/** Planwoche und, falls eingetragen, die Zeit bis zur Prüfung. */
+function weekLine(weekText) {
+  const countdown = weeklyPlan.examCountdown(state.settings.examDate);
+  if (!countdown || countdown.days > 0) {
+    return el("p", { class: "dashboard-week", text: [weekText, countdown?.text].filter(Boolean).join(" · ") });
+  }
+  if (countdown.days === 0) return el("p", { class: "dashboard-week", text: countdown.text });
+  return el("p", { class: "dashboard-week" }, [
+    document.createTextNode(`${countdown.text}. `),
+    el("a", { text: "Termin ändern", attrs: { href: "#/settings" } })
+  ]);
 }
 
 function renderBackupReminder(ctx) {
@@ -239,7 +253,7 @@ function renderSessionPlan(dailyDraft, dueCount) {
     ["Wiederholungen", repeats],
     ["Neue Vokabeln", plan.vocabulary.join(", "), "en"],
     ["Neue Definitionen", plan.definitions.join(", "), "en"],
-    ["Neue Fragen", plan.questions ? `${plan.questions} zu Themen, bei denen du sicher warst und trotzdem falsch lagst` : ""],
+    ["Neue Fragen", plan.questions ? `${plan.questions} ${plan.questions === 1 ? "Prüfungsfrage" : "Prüfungsfragen"}` : ""],
     ["Neue Lesetexte", plan.readings ? `${plan.readings} mit Fragen` : ""]
   ].filter(([, text]) => text);
   return [el("section", { class: "card session-plan", attrs: { "aria-labelledby": "session-plan-title" } }, [

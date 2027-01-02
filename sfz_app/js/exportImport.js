@@ -4,6 +4,8 @@ import { readLearningData, replaceLearningData } from "./db.js";
 import { belongsToTrainer, isPausedPath, supportedPath } from "./learningScope.js";
 import { state, allLearnableContent, saveSettings, refreshLearningData } from "./state.js";
 import { isCalendarDate, todayISO } from "./utils.js";
+import { clearExamResults, importExamResults, isExamResult, readExamResults } from "./examResults.js";
+import { examDateError } from "./weeklyPlan.js";
 import { clearSessionDrafts, newSessionId } from "./sessionDrafts.js";
 import { markExported } from "./backupReminder.js";
 import {
@@ -18,7 +20,7 @@ const SOURCE_KEY = "sfz-backup-source";
 const LEGACY_CERTIFICATIONS = ["hubspot-sales-software", "hubspot-inbound-sales", "hubspot-frictionless-sales"];
 
 /** Inhalt einer Sicherung. Entwürfe laufender Prüfungen und Einheiten gehören nicht dazu. */
-export function buildBackup({ progress, activity, settings, practiceTaskIds, backupSource }) {
+export function buildBackup({ progress, activity, settings, practiceTaskIds, examResults, backupSource }) {
   return {
     exportVersion: EXPORT_VERSION,
     trainer: TRAINER,
@@ -26,6 +28,7 @@ export function buildBackup({ progress, activity, settings, practiceTaskIds, bac
     backupSource,
     settings,
     practiceTaskState: [...practiceTaskIds],
+    examResults,
     learningProgress: progress,
     activityLog: activity
   };
@@ -52,7 +55,10 @@ function forgetBackupSource() {
 
 export async function createBackup() {
   const [progress, activity] = await readLearningData();
-  return buildBackup({ progress, activity, settings: state.settings, practiceTaskIds: readDonePracticeTaskIds(), backupSource: backupSource() });
+  return buildBackup({
+    progress, activity, settings: state.settings, practiceTaskIds: readDonePracticeTaskIds(),
+    examResults: readExamResults(), backupSource: backupSource()
+  });
 }
 
 export async function createBackupFile() {
@@ -105,16 +111,17 @@ export function validateBackup(payload, items) {
   const { activity, skipped: skippedActivity } = activityResult;
   const skipped = { progress: skippedProgress, activity: skippedActivity };
   const practiceTaskState = validatePracticeTaskState(payload.practiceTaskState);
+  const exams = validateExamResults(payload.examResults);
 
   if (!progress.length && !activity.length) {
     if (payload.trainer === TRAINER) {
       const settings = validateSettings(payload.settings, false);
       if (skipped.progress || skipped.activity) {
         // Ohne einen einzigen passenden Eintrag darf die Sicherung den vorhandenen Lernstand nicht leeren.
-        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
+        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState, ...exams };
       }
       if (Object.keys(settings).length) {
-        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState };
+        return { progress, activity, settings, settingsOnly: true, skipped, practiceTaskState, ...exams };
       }
     }
     throw new Error("Die Sicherung enthält keinen Salesforce-Lernstand. Dein vorhandener Lernstand bleibt erhalten.");
@@ -124,7 +131,8 @@ export function validateBackup(payload, items) {
     activity,
     settings: validateSettings(payload.settings, payload.trainer == null),
     skipped,
-    practiceTaskState
+    practiceTaskState,
+    ...exams
   };
 }
 
@@ -134,6 +142,15 @@ function validatePracticeTaskState(state) {
     throw new Error("Der Praxisaufgaben-Status in der Sicherung ist ungültig.");
   }
   return state;
+}
+
+/** Sicherungen bis v2.0 kennen das Feld nicht: Dann fehlt es auch im Ergebnis. */
+function validateExamResults(examResults) {
+  if (examResults == null) return {};
+  if (!Array.isArray(examResults) || !examResults.every(isExamResult)) {
+    throw new Error("Die Prüfungsergebnisse in der Sicherung sind ungültig.");
+  }
+  return { examResults };
 }
 
 /**
@@ -199,11 +216,12 @@ function validateSettings(settings, legacy) {
   if (typeof settings !== "object" || Array.isArray(settings)) throw new Error("Die Einstellungen sind ungültig.");
 
   const path = supportedPath(settings.certificationPath);
-  const { theme, startDate, dailySessionMinutesTarget: minutes } = settings;
+  const { theme, startDate, examDate, dailySessionMinutesTarget: minutes } = settings;
   const legacyPath = legacy && [...LEGACY_CERTIFICATIONS, "hubspot-all"].includes(settings.certificationPath);
   if ((settings.certificationPath != null && !path && !legacyPath && !isPausedPath(settings.certificationPath)) ||
       (theme != null && !["dark", "light"].includes(theme)) ||
       (startDate != null && !isCalendarDate(startDate)) ||
+      (examDate != null && examDateError(examDate, startDate ?? "")) ||
       (minutes != null && (!Number.isInteger(minutes) || minutes < 5 || minutes > 120))) {
     throw new Error("Ein oder mehrere Werte in den Einstellungen sind ungültig.");
   }
@@ -211,12 +229,13 @@ function validateSettings(settings, legacy) {
     ...(path && { certificationPath: path }),
     ...(theme != null && { theme }),
     ...(startDate != null && { startDate }),
+    ...(examDate !== undefined && { examDate }),
     ...(minutes != null && { dailySessionMinutesTarget: minutes })
   };
 }
 
 /** Aufruf erst nach der angezeigten Vorschau und Bestätigung. */
-export async function restoreBackup({ progress, activity, settings, settingsOnly, practiceTaskState = [] }) {
+export async function restoreBackup({ progress, activity, settings, settingsOnly, practiceTaskState = [], examResults = [] }) {
   let draftsCleared = true;
   if (!settingsOnly) {
     const afterCommit = await replaceLearningData(progress, activity, () => {
@@ -231,18 +250,20 @@ export async function restoreBackup({ progress, activity, settings, settingsOnly
     // Der vorhandene Lernstand bleibt, deshalb kommen die Häkchen nur hinzu.
     importPracticeTaskState([...readDonePracticeTaskIds(), ...practiceTaskState]);
   }
-  return { settingsSaved: restoreSettings(settings), draftsCleared };
+  const resultsSaved = !examResults.length || importExamResults(examResults);
+  return { settingsSaved: restoreSettings(settings), draftsCleared, resultsSaved };
 }
 
 export async function resetAllProgress() {
   const afterCommit = await replaceLearningData([], [], () => {
     const cleared = clearSessionDrafts();
     clearPracticeTaskState();
+    const resultsCleared = clearExamResults();
     forgetBackupSource();
-    return { draftsCleared: cleared };
+    return { draftsCleared: cleared, resultsCleared };
   });
   await refreshLearningData();
-  return { settingsSaved: restoreSettings({ startDate: todayISO() }), draftsCleared: afterCommit.draftsCleared };
+  return { settingsSaved: restoreSettings({ startDate: todayISO() }), ...afterCommit };
 }
 
 function restoreSettings(settings) {

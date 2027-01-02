@@ -196,6 +196,13 @@ export function scoredResults(graded) {
   return graded.filter(({ scored }) => scored !== false);
 }
 
+/** Prüfungsergebnis: Offene Fragen zählen als nicht richtig, ungewertete gar nicht. */
+export function examScore(graded) {
+  const scored = scoredResults(graded);
+  const correct = scored.filter((entry) => entry.correct && entry.selected.size).length;
+  return { correct, total: scored.length, percent: scored.length ? Math.round(correct / scored.length * 100) : 0 };
+}
+
 /** Zählt richtige und gestellte gewertete Fragen je Exam-Domain, das schwächste Thema zuerst. */
 export function summarizeExamDomains(graded) {
   const byDomain = new Map();

@@ -2,7 +2,7 @@
 
 Eine schlanke, lokale Lern-App zur Vorbereitung auf die Zertifizierungen **Salesforce Certified Platform Foundations** und **Salesforce Certified Platform Administrator** — mit Fokus auf Salesforce-Fachwissen und englisches Leseverständnis für die Prüfung.
 
-Aktuelle Fassung: **v2.0** (alle drei Lernpfade wählbar).
+Aktuelle Fassung: **v2.1** (Lernplan nach Prüfungstermin, Meilensteine mit echten Prüfungsergebnissen).
 
 Diese App wurde für die Mitlernenden der DBA-Weiterbildung zum Digital Sales Manager gebaut und ist für alle gedacht, die sich im Selbststudium auf eine der beiden Prüfungen vorbereiten.
 
@@ -127,7 +127,8 @@ Startseite mit direktem Zugriff auf die wichtigste Aktion. Zeigt:
 
 - Eine zustandsabhängige Hauptaktion: „Einheit fortsetzen“, „Erste Einheit starten“, „Neue Inhalte üben“ oder „Heutige Einheit starten (N fällig)“.
 - Fällige Wiederholungen im Überblick.
-- Wochen-Soll vs. Wochen-Ist (neue Vokabeln, Wiederholungen, Reading-Übungen) für die laufende der 12 Wochen.
+- Wochen-Soll vs. Wochen-Ist (neue Vokabeln, Wiederholungen, Reading-Übungen) für die laufende Planwoche.
+- Mit Prüfungstermin: die Tage bis zur Prüfung.
 - Aktuellen Monatsmeilenstein (Monat 1–3).
 - Fortschritt je Exam-Domain, gewichtet nach offizieller Prüfungsrelevanz.
 - Fortschritt B1 vs. B2.
@@ -138,6 +139,7 @@ Startseite mit direktem Zugriff auf die wichtigste Aktion. Zeigt:
 Die tägliche Einheit (ca. 20–40 Minuten) kombiniert automatisch:
 
 - Fällige Spaced-Repetition-Wiederholungen (siehe Abschnitt 6), priorisiert nach Überfälligkeit.
+- Neue Prüfungsfragen: zwei pro Einheit, bis zu sechs, sobald alle Vokabeln und Definitionen eingeführt sind. Neue Inhalte wechseln sich ab, damit kein Format die Zeit allein verbraucht.
 - Neue Vokabeln — werden zunächst als Karteikarte vorgestellt (Begriff, Beispielsatz, deutsche Erklärung, Salesforce-Kontext, Merksatz, mögliche Verwechslungsbegriffe) und erst in einer der nächsten Einheiten aktiv abgefragt.
 - Definitions-Matching-Aufgaben.
 - Kurze englische Reading-Passagen mit Verständnisfragen.
@@ -195,7 +197,8 @@ Detaillierte Auswertung des eigenen Lernstands:
 
 - Gesamtstatistik: Trefferquote, durchschnittliche Antwortsicherheit, durchschnittliche Bearbeitungszeit, Anzahl kennengelernter (aber noch nicht abgefragter) Vokabeln.
 - Fällige und überfällige Wiederholungen.
-- Zielerreichung der aktuellen Woche und des aktuellen Monatsmeilensteins als Soll-Ist-Vergleich.
+- Zielerreichung der aktuellen Woche und des aktuellen Meilensteins als Soll-Ist-Vergleich. Der Meilenstein nennt ein Ziel, zum Beispiel 80 % im Tempotraining, und daneben dein letztes Ergebnis.
+- Deine Prüfungen: die letzten zehn Ergebnisse im aktiven Lernpfad, bei Vollprüfungen mit Bestehensgrenze. Ältere Prüfungen aus der Zeit vor v2.1 fehlen.
 - Wochenrückblick: Trefferquote und Wiederholungsquote der laufenden Woche, die drei schwächsten Themen dieser Woche und eine konkrete, regelbasierte Empfehlung für die nächsten Tage.
 - Domain-Abdeckung entsprechend der offiziellen Prüfungsgewichtung (welcher Anteil der Inhalte je Domain bereits gefestigt ist).
 - Schwachpunktanalyse über den gesamten bisherigen Lernverlauf (ab mindestens 3 Antworten pro Domain).
@@ -206,6 +209,7 @@ Ein Hinweistext macht an mehreren Stellen deutlich: Die Fortschrittsanzeige ist 
 
 - Darstellung: helles oder dunkles Design; beim ersten Start gilt die Einstellung deines Geräts.
 - Lernpfad wechseln (Foundations / Administrator / Administrator inkl. Foundations) — Fortschritt bleibt erhalten.
+- Prüfungstermin eintragen (optional): Bei weniger als zwölf vollen Wochen wird der Plan gestaucht. Darunter steht, wie viele Minuten du pro Tag brauchst.
 - Tagesziel und Startdatum anpassen. Die App schätzt die Dauer einer Lernrunde anhand der ausgewählten Aufgaben. Du kannst danach freiwillig weiterlernen.
 - Lernstand als JSON exportieren oder importieren (siehe Abschnitt 1, "Lernstand sichern").
 - Tutorial erneut starten: zeigt die Sprechblasen mit den Erklärungen zu allen Schaltflächen noch einmal.
@@ -306,7 +310,8 @@ salesforce_zertifizierungs_app/
 │   ├── sm2.js                 Spaced-Repetition-Logik
 │   ├── contentLoader.js       Laden der JSON-Inhalte
 │   ├── itemRenderer.js        Rendering der Übungsformate
-│   ├── weeklyPlan.js           12-Wochen-Soll/Ist-Berechnung
+│   ├── weeklyPlan.js           Lernplan, Prüfungstermin und Soll/Ist-Berechnung
+│   ├── examResults.js          Gespeicherte Prüfungsergebnisse
 │   ├── exportImport.js         JSON-Export/-Import, Reset
 │   ├── tour.js                 Sprechblasen des Tutorials
 │   ├── tourSteps.js            Texte und Ablauf des Tutorials

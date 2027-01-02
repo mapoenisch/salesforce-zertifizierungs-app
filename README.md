@@ -5,7 +5,7 @@
 <h1 align="center">Salesforce-Zertifizierungs-Trainer</h1>
 
 <p align="center">
-  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Platform Administrator</strong>. Aktuell: <strong>v2.0</strong>.
+  Lern-App für <strong>Salesforce Certified Platform Foundations</strong> und <strong>Platform Administrator</strong>. Aktuell: <strong>v2.1</strong>.
 </p>
 
 <p align="center">
@@ -28,7 +28,8 @@ Entstanden ist sie als privates Lernprojekt während der DBA-Weiterbildung zum D
 |---|---|---|
 | v1.0 | Erste feste Fassung mit Foundations und Administrator | abgeschlossen |
 | v1.1 | Fehlerbehebung und Umbau des Lernpfads **Foundations** | abgeschlossen |
-| **v2.0** | Überarbeitete Administrator-Inhalte, alle drei Lernpfade wählbar | aktuell |
+| v2.0 | Überarbeitete Administrator-Inhalte, alle drei Lernpfade wählbar | abgeschlossen |
+| **v2.1** | Prüfungsfragen in der Tageseinheit, Lernplan nach Prüfungstermin, Meilensteine mit echten Prüfungsergebnissen | aktuell |
 
 Die drei Lernpfade:
 
@@ -62,13 +63,14 @@ Alle anderen Inhalte wurden nicht in Salesforce nachgesehen.
 ## Was die App kann
 
 - **Tutorial:** Beim ersten Start erklären Sprechblasen die Schaltflächen Schritt für Schritt. In den Einstellungen kannst du es erneut starten.
-- **Heute:** zeigt, was in der nächsten Einheit steckt und ob du im Zwölf-Wochen-Plan liegst.
-- **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
+- **Heute:** zeigt, was in der nächsten Einheit steckt und ob du im Lernplan liegst. Mit Prüfungstermin siehst du auch, wie viele Tage noch bleiben.
+- **Tageseinheit (Start über „Heute“):** Etwa 20 bis 40 Minuten mit fälligen Wiederholungen, neuen Prüfungsfragen, Vokabeln, Definitionen und Lesetexten. Wann etwas wiederkommt, richtet sich nach deinen Antworten (SM-2-Verfahren).
 - **Üben & Testen:** freies Üben mit Filtern, Tempotraining (10 Fragen in 10 Minuten) und Vollprüfung im offiziellen Umfang.
 - **Glossar:** die Fachbegriffe deines Lernpfads (84 Foundations, 156 Administrator) mit deutscher Erklärung, Beispielsatz und Verwechslungsgefahren.
 - **Prüfungsenglisch:** typische Formulierungen, Negationen und eine Lesestrategie für Szenariofragen.
 - **Praxis:** Aufgaben für den Trailhead Playground oder eine Developer Edition.
-- **Fortschritt:** Trefferquote, Schwachpunkte und Abdeckung nach Prüfungsthema.
+- **Prüfungstermin (optional):** In den Einstellungen eintragen. Sind es weniger als zwölf Wochen, rückt der Plan zusammen, und du siehst, wie viele Minuten du pro Tag brauchst.
+- **Fortschritt:** Trefferquote, Schwachpunkte, Abdeckung nach Prüfungsthema, deine letzten Prüfungen und das Meilensteinziel neben deinem letzten Ergebnis.
 - **Sicher unterbrechen:** Angefangene Prüfungen und Tageseinheiten werden je Lernpfad gespeichert, auch wenn mehrere Tabs offen sind.
 
 Ändert sich eine Lösung durch eine Korrektur, weist die App darauf hin. Die App hat einen Hell- und einen Dunkelmodus, funktioniert auf Computer, Tablet und Handy und lässt sich mit der Tastatur bedienen.

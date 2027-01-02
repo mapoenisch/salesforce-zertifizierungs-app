@@ -74,7 +74,7 @@ export const tourSteps = {
       text: "„Verstanden, weiter“ bringt dich zur nächsten Karte. „Kenne ich, direkt abfragen“ stellt dir sofort eine Aufgabe dazu."
     },
     {
-      target: ".item-card .meta-pills",
+      target: ".item-card .meta-pills, .fallakte-head",
       title: "Antworten und einschätzen",
       text: "Bei Aufgaben wählst du eine Antwort und klickst auf „Prüfen“. Danach gibst du von 1 bis 5 an, wie sicher du warst. Daraus ergibt sich, wann die Aufgabe wiederkommt."
     },
@@ -181,7 +181,7 @@ export const tourSteps = {
     {
       target: ".settings-goal-card",
       title: "Lernziel",
-      text: "Lege fest, wie viele Minuten du pro Tag lernen willst und wann dein 12-Wochen-Plan beginnt."
+      text: "Lege fest, wie viele Minuten du pro Tag lernen willst und wann dein Lernplan beginnt. Mit einem Prüfungstermin passt er sich an die verbleibende Zeit an."
     },
     {
       target: '[data-tour="restart"]',

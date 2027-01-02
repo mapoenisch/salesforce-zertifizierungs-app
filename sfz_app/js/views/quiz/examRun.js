@@ -6,7 +6,8 @@ import { writeBackupNow } from "../../autoBackup.js";
 import { saveAnswers } from "../../learning.js";
 import { collapsibleCase } from "../../itemRenderer.js";
 import { el, shuffle, disclaimerNote, focusContent, confirmDialog } from "../../utils.js";
-import { aggregateExamAnswers, examConfig, gradeExamEntries, restoreExamEntries } from "../../examSession.js";
+import { aggregateExamAnswers, examConfig, examScore, gradeExamEntries, restoreExamEntries } from "../../examSession.js";
+import { recordExamResult } from "../../examResults.js";
 import { allQuizItems } from "../../quizPools.js";
 import { createExamNavigation, createQuestionPeek } from "./navigation.js";
 import { renderExamResults } from "./results.js";
@@ -381,6 +382,7 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
     focusContent(calculating, { page: true });
 
     const graded = gradeExamEntries(examQuestions, answers);
+    const score = examScore(graded);
     let saveError = false;
 
     const aggregated = aggregateExamAnswers(graded, timeByKey);
@@ -395,11 +397,13 @@ export function startExam(runHost, entries, showSetup, pauseToSetup, savedExam =
     } catch {
       saveError = true;
     }
+    // Ohne gespeichertes Ergebnis bleibt der Entwurf für einen zweiten Versuch erhalten.
+    if (score.total && !recordExamResult({ sessionId, type: exam.type, path, ts: new Date().toISOString(), ...score })) saveError = true;
     if (!saveError && readDraft(draftKey)?.sessionId === sessionId) writeDraft(draftKey, null);
-    if (!saveError && aggregated.length) writeBackupNow();
+    if (!saveError && score.total) writeBackupNow();
     if (!host.isConnected) return;
 
-    renderExamResults({ runHost, host, exam, graded, optionOrderByKey, expired, stored, saveError, showSetup, navigate });
+    renderExamResults({ runHost, host, exam, graded, score, optionOrderByKey, expired, stored, saveError, showSetup, navigate });
   }
 
   prev.addEventListener("click", () => goTo(current - 1));

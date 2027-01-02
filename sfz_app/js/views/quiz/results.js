@@ -17,7 +17,7 @@ function pathThresholds() {
 }
 
 /** Zeigt das Ergebnis in `host`. `stored`: Entwurf gesichert, `saveError`: Lernstand nicht gespeichert. */
-export function renderExamResults({ runHost, host, exam, graded, optionOrderByKey, expired, stored, saveError, showSetup, navigate }) {
+export function renderExamResults({ runHost, host, exam, graded, score, optionOrderByKey, expired, stored, saveError, showSetup, navigate }) {
   const answered = graded.filter(({ selected }) => selected.size);
   const wrong = answered.filter(({ correct }) => !correct);
   const open = graded.filter(({ selected }) => !selected.size);
@@ -26,9 +26,7 @@ export function renderExamResults({ runHost, host, exam, graded, optionOrderByKe
   const extra = graded.filter((entry) => !entry.scored);
   const scoredWrong = scoredResults(wrong);
   const scoredOpen = scoredResults(open);
-  const correctCount = scored.length - scoredWrong.length - scoredOpen.length;
-
-  const pct = scored.length ? Math.round((correctCount / scored.length) * 100) : 0;
+  const { correct: correctCount, percent: pct } = score;
   const resultTitle = el("h1", { text: expired ? "Zeit abgelaufen: Ergebnisse" : `${exam.label} ausgewertet` });
 
   // 1) Ergebnis

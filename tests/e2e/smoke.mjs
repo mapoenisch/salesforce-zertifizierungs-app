@@ -12,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { answerFirstQuestion } from "./helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const APP_DIR = path.join(ROOT, "sfz_app");
@@ -109,7 +110,7 @@ async function checkFirstStarts() {
     assert.equal(await page.locator(".active-path-banner").textContent(), `Aktiver Lernpfad: ${label}`);
     // Lernmodus und Fortschritt laufen in jedem Pfad.
     await page.locator(".hero-btn").click();
-    await page.waitForSelector(".item-card");
+    await page.waitForSelector(".fallakte");
     await assertNoPauseTexts(page);
     await page.goto(BASE + "/#/progress");
     await page.waitForSelector("#progress-tab-overview");
@@ -159,6 +160,50 @@ async function checkAdministratorExam() {
   const mini = await page.locator("#app").textContent();
   assert.match(mini, /68 % \(Administrator, 60 Fragen\)/);
   assert.doesNotMatch(mini, /62 %/);
+  await page.context().close();
+}
+
+/** Meilensteinziel und Prüfungsliste: ohne Ergebnis, nach der Abgabe, nach dem Neuladen und nach dem Löschen. */
+async function checkExamResults() {
+  const page = await startWith("foundations");
+  // Plan in Monat 2: Dort ist das Tempotraining das Ziel.
+  await page.evaluate(() => {
+    const settings = JSON.parse(localStorage.getItem("salesforce-trainer-settings"));
+    const start = new Date();
+    start.setDate(start.getDate() - 35);
+    const day = [start.getFullYear(), start.getMonth() + 1, start.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+    localStorage.setItem("salesforce-trainer-settings", JSON.stringify({ ...settings, startDate: day }));
+  });
+  const openMilestone = async () => {
+    await page.goto(BASE + "/#/progress");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator("#progress-tab-formats").click();
+    return page.locator("#progress-panel-formats").textContent();
+  };
+  assert.match(await openMilestone(), /Ziel: 80 % im Tempotraining · Noch kein Ergebnis.*Noch keine Prüfung abgegeben/s);
+  await page.getByRole("button", { name: "Tempotraining öffnen" }).click();
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-labelledby") === "mode-exam-title");
+  assert.equal(await page.locator(".exam-question").count(), 0, "Der Knopf startet eine Prüfung");
+
+  // Abbrechen speichert nichts, Abgeben schon.
+  await page.locator("button:has-text('Tempotraining starten')").click();
+  await page.locator("button:has-text('Prüfung abbrechen')").click();
+  await page.locator("dialog[open] button", { hasText: "Versuch verwerfen" }).click();
+  await page.waitForSelector("text=Tempotraining abgebrochen.");
+  assert.match(await openMilestone(), /Noch kein Ergebnis/);
+  await openQuiz(page);
+  await page.locator("button:has-text('Tempotraining starten')").click();
+  await page.locator(".exam-question .fall-option").first().click();
+  await submitExam(page);
+  const shown = (await page.locator("#app").textContent()).match(/Fragen: (\d+) %/)[1];
+  assert.match(await openMilestone(), new RegExp(`Ziel: 80 % im Tempotraining · zuletzt ${shown} % am \\d\\d\\.\\d\\d\\.\\d{4}`));
+  assert.equal(await page.locator(".exam-history li").count(), 1);
+
+  await openSettings(page);
+  await page.locator("button:has-text('Lernfortschritt löschen')").click();
+  await page.locator("dialog[open] button", { hasText: "Fortschritt löschen" }).click();
+  await page.waitForSelector(".dashboard-week");
+  assert.match(await openMilestone(), /Noch keine Prüfung abgegeben/);
   await page.context().close();
 }
 
@@ -239,11 +284,20 @@ try {
 
   // 3) Lerneinheit startet und zeigt ein Item
   await page.locator(".hero-btn").click();
-  await page.waitForSelector(".item-card, .card", { timeout: 15000 });
-  await clickThroughTour(page);
+  await page.waitForSelector(".fallakte", { timeout: 15000 });
+  assert.deepEqual(await clickThroughTour(page), ["1/3 Weiter", "2/3 Weiter", "3/3 Fertig"],
+    "Das Tutorial erklärt die Prüfungsfrage am Anfang der Einheit nicht");
   const learnText = await page.locator("#app").textContent();
   assert.ok(/Einheit|Vokabel|Definition|Szenario|Runde/i.test(learnText), "Lerneinheit zeigt keinen erwarteten Inhalt");
   assert.match(await page.title(), /^Heutige Einheit · /, "Der Tab-Titel nennt die geöffnete Ansicht nicht");
+
+  // Die Einheit beginnt mit einer neuen Prüfungsfrage und läuft nach dem Neuladen an derselben Stelle weiter.
+  const firstQuestion = await page.locator(".fallakte-question").textContent();
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator(".fallakte-question").textContent(), firstQuestion, "Neuladen wechselt die Aufgabe");
+  await answerFirstQuestion(page);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForSelector("text=/· 2 von \\d+/");
 
   assert.match(await page.locator(".confusable li").first().textContent(), /^.+: .{10,}/,
     "Verwechslungsgefahr nennt den Unterschied nicht");
@@ -254,7 +308,7 @@ try {
   await page.locator(".item-options .option-btn").first().click();
   await page.locator(".item-card button", { hasText: "Prüfen" }).click();
   await page.locator(".confidence-wrap .primary-btn").click({ timeout: 5000 });
-  await page.waitForSelector("text=/2 von \\d+/", { timeout: 5000 });
+  await page.waitForSelector("text=/· 3 von \\d+/", { timeout: 5000 });
 
   // 3b) Beim Laden springt das Layout nicht
   await page.reload({ waitUntil: "networkidle" });
@@ -365,6 +419,7 @@ try {
   const backup = JSON.parse(fs.readFileSync(backupPath, "utf8"));
   assert.equal(backup.exportVersion, 1, "Sicherung hat unerwartete Version");
   assert.ok(Array.isArray(backup.learningProgress), "Sicherung enthält keinen Fortschritt");
+  assert.equal(backup.examResults.length, 4, "Sicherung enthält nicht alle vier Prüfungsergebnisse");
 
   // 6) Import der eben erstellten Sicherung läuft mit Vorschau und Bestätigung
   await page.locator("input[type='file'][accept*='json']").setInputFiles(backupPath);
@@ -380,9 +435,15 @@ try {
   assert.match(progressText, /\(\d+ von [1-9]\d* Antworten richtig\)/,
     "Fortschritt zeigt nach Import und Reload keine beantworteten Aufgaben");
 
+  await page.locator("#progress-tab-formats").click();
+  const history = await page.locator(".exam-history").textContent();
+  assert.match(history, /Tempotraining · \d+ % \(\d+ von 10\)/);
+  assert.match(history, /Vollprüfung Foundations · \d+ % \([01] von 39\) · Bestehensgrenze 62 % nicht erreicht/);
+
   // 8) Alle drei Lernpfade: Erststart, Vollprüfung Administrator, Kombi-Pfad und Pfadwechsel
   await checkFirstStarts();
   await checkAdministratorExam();
+  await checkExamResults();
   await checkCombinedPathAndSwitch();
 
   assert.deepEqual(errors, [], `Browser-Fehler während des Laufs: ${errors.join(" | ")}`);

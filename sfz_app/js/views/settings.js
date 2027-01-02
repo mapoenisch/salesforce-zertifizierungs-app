@@ -1,14 +1,16 @@
 // views/settings.js — Theme, Tagesziel, Startdatum, JSON-Export/-Import.
 
-import { state, saveSettings } from "../state.js";
+import { state, activePlan, allLearnableContent, pathCertifications, saveSettings, subscribe } from "../state.js";
+import { summarizeActivity } from "../learning.js";
 import {
   chooseBackupFolder, isAutoBackupSupported, isShareSupported, readAutoBackupStatus, shareBackup, stopAutoBackup, writeBackupNow
 } from "../autoBackup.js";
 import { markExported } from "../backupReminder.js";
 import { createBackupFile, downloadBackup, exportData, readBackup, restoreBackup, resetAllProgress } from "../exportImport.js";
 import { offeredPaths } from "../learningScope.js";
+import { dailyMinutesNeeded, examCountdown, examDateError } from "../weeklyPlan.js";
 import { restartTour } from "../tourSteps.js";
-import { applyTheme, el, clear, confirmDialog, isCalendarDate } from "../utils.js";
+import { applyTheme, el, clear, confirmDialog, formatDateDE, isCalendarDate } from "../utils.js";
 
 export async function render(container, ctx) {
   clear(container);
@@ -59,7 +61,12 @@ export async function render(container, ctx) {
   startLabel.appendChild(el("span", { text: "Startdatum der 12-Wochen-Planung" }));
   const startInput = el("input", { attrs: { type: "date", name: "startDate", autocomplete: "off", value: state.settings.startDate } });
   startInput.addEventListener("change", () => {
-    if (isCalendarDate(startInput.value)) {
+    const { examDate } = state.settings;
+    if (isCalendarDate(startInput.value) && examDate && startInput.value > examDate) {
+      goalStatus.classList.add("status-error");
+      startInput.setAttribute("aria-invalid", "true");
+      goalStatus.textContent = "Das Startdatum liegt nach deinem Prüfungstermin. Ändere zuerst den Termin.";
+    } else if (isCalendarDate(startInput.value)) {
       saveSettings({ startDate: startInput.value });
       goalStatus.classList.remove("status-error");
       startInput.removeAttribute("aria-invalid");
@@ -73,6 +80,7 @@ export async function render(container, ctx) {
   });
   startLabel.appendChild(startInput);
   goalCard.appendChild(startLabel);
+  goalCard.append(...renderExamDate(ctx, goalStatus));
   goalCard.appendChild(goalStatus);
 
   container.appendChild(goalCard);
@@ -99,7 +107,7 @@ export async function render(container, ctx) {
   dataCard.appendChild(el("h2", { text: "Sicherung" }));
   dataCard.appendChild(el("p", {
     class: "item-hint",
-    text: "Sichert Lernstand, Praxisaufgaben-Status und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
+    text: "Sichert Lernstand, Prüfungsergebnisse, Praxisaufgaben-Status und Einstellungen als JSON-Datei. Beim Einspielen eines Lernstands werden bestehende Sitzungsentwürfe verworfen. Eine Sicherung ohne Lernaktivität stellt nur Einstellungen wieder her."
   }));
   dataCard.appendChild(el("p", {
     class: "item-hint",
@@ -165,18 +173,22 @@ export async function render(container, ctx) {
       if (ctx.signal.aborted) return;
       importBtn.removeAttribute("aria-disabled");
       importBtn.focus();
+      const hasResults = Boolean(backup.examResults?.length);
+      const resultsNote = hasResults ? " Prüfungsergebnisse aus der Sicherung kommen zu deinen vorhandenen dazu." : "";
       const confirmed = await confirmDialog(
         backup.settingsOnly
           ? (backup.skipped.progress || backup.skipped.activity
             ? "Der Lernstand in dieser Sicherung gehört nur zu nicht mehr vorhandenen Inhalten. Übernommen werden nur Einstellungen und erledigte Praxisaufgaben."
-            : "Diese Sicherung enthält nur Einstellungen.") + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
+            : hasResults ? "Diese Sicherung enthält Einstellungen und Prüfungsergebnisse, aber keinen weiteren Lernstand." : "Diese Sicherung enthält nur Einstellungen.") +
+            resultsNote + " Dein Lernstand und deine Sitzungsentwürfe bleiben erhalten."
           : `Die Sicherung enthält ${backup.progress.length} Fortschrittsdatensätze und ` +
             `${backup.activity.length} Aktivitäten. Sie ersetzt deinen Lernstand, deine Praxisaufgaben und verwirft deine Sitzungsentwürfe.` +
+            resultsNote +
             (backup.skipped && (backup.skipped.progress || backup.skipped.activity)
               ? ` ${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten werden übersprungen.`
               : ""),
         {
-          confirmText: backup.settingsOnly ? "Einstellungen übernehmen" : "Lernstand ersetzen",
+          confirmText: backup.settingsOnly ? (hasResults ? "Sicherung übernehmen" : "Einstellungen übernehmen") : "Lernstand ersetzen",
           cancelText: "Abbrechen",
           danger: !backup.settingsOnly,
           signal: ctx.signal
@@ -184,7 +196,8 @@ export async function render(container, ctx) {
       );
       if (!confirmed || ctx.signal.aborted) return;
       importBtn.setAttribute("aria-disabled", "true");
-      const { settingsSaved, draftsCleared } = await restoreBackup(backup);
+      const { settingsSaved, draftsCleared, resultsSaved } = await restoreBackup(backup);
+      const resultsWarning = !resultsSaved && "Die Prüfungsergebnisse konnten nicht übernommen werden. Gib Speicherplatz frei und importiere die Sicherung noch einmal.";
       applyTheme(state.settings.theme);
       themeToggle.textContent = state.settings.theme === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln";
       const pathSelect = container.querySelector('select[name="certificationPath"]');
@@ -192,7 +205,11 @@ export async function render(container, ctx) {
       minutesInput.value = state.settings.dailySessionMinutesTarget;
       startInput.value = state.settings.startDate;
       if (backup.settingsOnly) {
-        status.textContent = settingsSaved ? "Einstellungen übernommen." : "Die Einstellungen konnten nicht übernommen werden.";
+        status.textContent = [
+          settingsSaved ? "Einstellungen übernommen." : "Die Einstellungen konnten nicht übernommen werden.",
+          hasResults && resultsSaved && "Prüfungsergebnisse übernommen.",
+          resultsWarning
+        ].filter(Boolean).join(" ");
       } else {
         status.textContent = [
           "Lernstand importiert.",
@@ -200,6 +217,7 @@ export async function render(container, ctx) {
             ? `${backup.skipped.progress + backup.skipped.activity} Einträge zu nicht mehr vorhandenen Inhalten wurden übersprungen.`
             : "",
           !settingsSaved && "Die Einstellungen konnten nicht übernommen werden.",
+          resultsWarning,
           !draftsCleared && "Die Sitzungsentwürfe konnten nicht gelöscht werden."
         ].filter(Boolean).join(" ");
       }
@@ -237,11 +255,12 @@ export async function render(container, ctx) {
       });
       if (!confirmed || ctx.signal.aborted) return;
       resetBtn.setAttribute("aria-disabled", "true");
-      const { settingsSaved, draftsCleared } = await resetAllProgress();
-      if (!settingsSaved || !draftsCleared) {
+      const { settingsSaved, draftsCleared, resultsCleared } = await resetAllProgress();
+      if (!settingsSaved || !draftsCleared || !resultsCleared) {
         resetStatus.textContent = [
           "Lernstand gelöscht.",
           !settingsSaved && "Das Startdatum konnte nicht gespeichert werden.",
+          !resultsCleared && "Die Prüfungsergebnisse konnten nicht gelöscht werden.",
           !draftsCleared && "Die Sitzungsentwürfe konnten nicht gelöscht werden."
         ].filter(Boolean).join(" ");
         return;
@@ -257,6 +276,57 @@ export async function render(container, ctx) {
   dangerCard.append(resetBtn, resetStatus);
 
   container.appendChild(dangerCard);
+}
+
+/** Optionaler Prüfungstermin samt Zeitbedarf. Er aktualisiert sich auch, wenn sich Tagesziel, Start oder Lernpfad ändern. */
+function renderExamDate(ctx, goalStatus) {
+  const input = el("input", { attrs: { type: "date", name: "examDate", autocomplete: "off" } });
+  const removeBtn = el("button", { class: "secondary-btn", text: "Termin entfernen", attrs: { type: "button" } });
+  const need = el("p", { class: "item-hint exam-need" });
+
+  function refresh() {
+    input.value = state.settings.examDate ?? "";
+    input.removeAttribute("aria-invalid");
+    removeBtn.hidden = !state.settings.examDate;
+    need.textContent = examNeedText();
+  }
+  function report(text, isError = false) {
+    goalStatus.classList.toggle("status-error", isError);
+    goalStatus.textContent = text;
+  }
+
+  input.addEventListener("change", () => {
+    const error = examDateError(input.value, state.settings.startDate);
+    if (error) {
+      input.setAttribute("aria-invalid", "true");
+      report(error, true);
+      return;
+    }
+    saveSettings({ examDate: input.value });
+    report(`Prüfungstermin auf ${formatDateDE(input.value)} gespeichert.`);
+  });
+  removeBtn.addEventListener("click", () => {
+    saveSettings({ examDate: null });
+    report("Prüfungstermin entfernt. Es gilt wieder der Plan über zwölf Wochen.");
+    input.focus();
+  });
+  ctx.signal.addEventListener("abort", subscribe(refresh), { once: true });
+  refresh();
+  return [el("label", { class: "filter-field" }, [el("span", { text: "Prüfungstermin (optional)" }), input]), removeBtn, need];
+}
+
+function examNeedText() {
+  const { certificationPath: path, startDate, examDate, dailySessionMinutesTarget } = state.settings;
+  const countdown = examCountdown(examDate);
+  if (!countdown) return "Mit einem Termin passt sich der Lernplan an die verbleibende Zeit an.";
+  if (countdown.days <= 0) return `${countdown.text}.`;
+  const certifications = pathCertifications(path);
+  const activity = state.activity.filter(({ certification }) => certifications.includes(certification));
+  const { answered } = summarizeActivity(activity, state.progressByContentId);
+  const openQuestions = allLearnableContent().filter(({ content, contentType }) =>
+    contentType === "question" && certifications.includes(content.certification) && !answered.has(content.id)).length;
+  const minutes = dailyMinutesNeeded(activePlan(), { activity, startDate, examDate, path, certifications, openQuestions });
+  return `Dafür brauchst du etwa ${minutes} Minuten pro Tag. Dein Tagesziel sind ${dailySessionMinutesTarget} Minuten.`;
 }
 
 /** Einmal einen Ordner wählen, danach sichert die App nach jeder Einheit und Prüfung selbst. */

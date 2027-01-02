@@ -18,6 +18,9 @@ const FILTER_KEY_LABELS = {
   errorStatus: "Lernstatus"
 };
 
+/** `#/quiz?mode=…` hebt eine Karte hervor, ohne etwas zu starten. */
+const MODE_CARDS = { practice: "mode-practice-title", mini: "mode-exam-title", full: "mode-full-title" };
+
 const FILTER_VALUE_LABELS = {
   certification: { both: "Beide Pfade", foundations: "Foundations", administrator: "Administrator" },
   cefr: { both: "Beide", B1: "B1 Grundlagen", B2: "B2 komplexer" },
@@ -345,7 +348,9 @@ export async function render(container, ctx) {
     });
   }
 
-  evaluateDueExam();
+  if (evaluateDueExam()) return;
+  const modeTitle = MODE_CARDS[queryParams.get("mode")];
+  if (modeTitle) focusContent(setup.querySelector(`[aria-labelledby="${modeTitle}"]`));
 }
 
 /** Eine Zeile der Auswahl: links Beschreibung, rechts Start, darunter optional Zusatzinhalt. */

@@ -6,6 +6,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { answerFirstQuestion } from "./helpers.mjs";
 
 const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "sfz_app");
 const PORT = 8125;
@@ -47,13 +48,81 @@ async function savedEntries(page, count, after = null) {
   assert.equal(found, count, "Zahl der gesicherten Antworten");
 }
 
-async function tempotraining(page) {
+async function tempotraining(page, { answer = true } = {}) {
   await page.goto(BASE + "/#/quiz");
   await page.locator("button:has-text('Tempotraining starten')").click();
-  await page.locator(".exam-question .fall-option").first().click();
+  await page.waitForSelector(".exam-question .fall-option");
+  if (answer) await page.locator(".exam-question .fall-option").first().click();
   await page.locator(".exam-actions button:has-text('Abgeben')").click();
   await page.locator("dialog[open] button", { hasText: "Jetzt abgeben" }).click();
   await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')");
+}
+
+const examState = (page) => page.evaluate(() => ({
+  results: JSON.parse(localStorage.getItem("salesforce-trainer-exam-results") || "[]").length,
+  drafts: Object.keys(localStorage).filter((key) => key.startsWith("sfz_mini_exam_v1") && localStorage.getItem(key)).length
+}));
+
+/** Eine Prüfung ganz ohne Antworten wird trotzdem gesichert. */
+async function emptyExam() {
+  const page = await open(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory(); });
+  await page.goto(BASE + "/#/settings");
+  await page.locator("button:has-text('Ordner auswählen')").click();
+  await page.waitForSelector("text=/Zuletzt gesichert/");
+  const { exportedAt } = JSON.parse(await readFile(page));
+  await tempotraining(page, { answer: false });
+  const saved = await savedEntries(page, 0, exportedAt);
+  assert.deepEqual(saved?.examResults.map(({ percent }) => percent), [0], "Leere Prüfung fehlt in der Sicherung");
+
+  // Die Vorschau beim Import nennt die Ergebnisse auch ohne Antworten in der Sicherung.
+  await page.goto(BASE + "/#/settings");
+  await page.locator("input[type='file']").setInputFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(saved)) });
+  const dialog = await page.locator("dialog[open]").innerText();
+  assert.match(dialog, /Prüfungsergebnisse aus der Sicherung kommen zu deinen vorhandenen dazu/);
+  assert.doesNotMatch(dialog, /nur Einstellungen/);
+  await page.locator("dialog[open] button", { hasText: "Sicherung übernehmen" }).click();
+  await page.waitForSelector("text=Prüfungsergebnisse übernommen.");
+  assert.equal((await examState(page)).results, 1, "dieselbe Prüfung zählt nach dem Import nur einmal");
+}
+
+/** Der Browser lehnt jede Änderung an den Prüfungsergebnissen ab. */
+const blockResults = (page) => page.evaluate(() => {
+  for (const method of ["setItem", "removeItem"]) {
+    const original = Storage.prototype[method];
+    Storage.prototype[method] = function limited(key, ...rest) {
+      if (key === "salesforce-trainer-exam-results") throw new DOMException("voll", "QuotaExceededError");
+      return original.call(this, key, ...rest);
+    };
+  }
+});
+
+/** Lässt sich das Ergebnis nicht speichern, bleibt die Prüfung für einen zweiten Versuch erhalten. */
+async function fullStorage() {
+  const page = await open(() => {});
+  await blockResults(page);
+  await tempotraining(page);
+  assert.equal(await page.locator("[role=alert]", { hasText: "Speichern zu wiederholen" }).count(), 1, "Hinweis auf fehlgeschlagenes Speichern fehlt");
+  assert.deepEqual(await examState(page), { results: 0, drafts: 1 });
+
+  // Nach dem Neuladen ist wieder Platz: Ergebnis nachgetragen, Antwort nicht doppelt gezählt.
+  await page.reload();
+  await page.waitForSelector("h1:has-text('Tempotraining ausgewertet')");
+  assert.deepEqual(await examState(page), { results: 1, drafts: 0 });
+  assert.equal(await page.evaluate(async () => {
+    const { createBackup } = await import("./js/exportImport.js");
+    return (await createBackup()).activityLog.length;
+  }), 1);
+
+  // Import und Löschen sagen es ebenfalls, wenn die Prüfungsergebnisse nicht mitkommen.
+  const text = await page.evaluate(async () => JSON.stringify(await (await import("./js/exportImport.js")).createBackup()));
+  await page.goto(BASE + "/#/settings");
+  await blockResults(page);
+  await page.locator("input[type='file']").setInputFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(text) });
+  await page.locator("dialog[open] button", { hasText: "Lernstand ersetzen" }).click();
+  await page.waitForSelector("text=/Lernstand importiert.*Prüfungsergebnisse konnten nicht übernommen werden/");
+  await page.locator("button:has-text('Lernfortschritt löschen')").click();
+  await page.locator("dialog[open] button", { hasText: "Fortschritt löschen" }).click();
+  await page.waitForSelector("text=/Lernstand gelöscht.*Prüfungsergebnisse konnten nicht gelöscht werden/");
 }
 
 async function withFolder() {
@@ -70,13 +139,14 @@ async function withFolder() {
 
   // Eine beendete Lerneinheit ebenso.
   await page.goto(BASE + "/#/learn");
+  await answerFirstQuestion(page);
   await page.locator("button", { hasText: "direkt abfragen" }).click();
   await page.locator(".item-options .option-btn").first().click();
   await page.locator(".item-card button", { hasText: "Prüfen" }).click();
   await page.locator(".confidence-wrap .primary-btn").click();
-  await page.waitForSelector("text=/2 von \\d+/");
+  await page.waitForSelector("text=/3 von \\d+/");
   await page.locator("button:has-text('Einheit beenden')").click();
-  await savedEntries(page, 2);
+  await savedEntries(page, 3);
 
   // Ausschalten während einer laufenden Sicherung bleibt ausgeschaltet.
   assert.equal(await page.evaluate(async () => {
@@ -166,7 +236,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   browser = await chromium.launch({ channel: process.env.E2E_CHANNEL });
-  await Promise.all([withFolder(), withoutFolder(), plain()]);
+  await Promise.all([withFolder(), withoutFolder(), plain(), emptyExam(), fullStorage()]);
   assert.deepEqual(errors, [], `Browser-Fehler: ${errors.join(" | ")}`);
   console.log("Sicherung geprüft: Ordner, Teilen und Download.");
 } finally {
