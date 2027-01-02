@@ -2,6 +2,7 @@
 
 import { state, refreshLearningData, domainMap, pathCertifications } from "../../state.js";
 import { examDraftKey, readDraft, withDraftLock, writeDraft } from "../../sessionDrafts.js";
+import { readExamResults } from "../../examResults.js";
 import { knownContentIds } from "../../learning.js";
 import { openExamEnglishModal } from "../examEnglish.js";
 import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
@@ -105,7 +106,7 @@ export async function render(container, ctx) {
   const filterCount = el("p", { class: "active-filter-count" });
   const activeChips = el("div", { class: "active-filter-chips" });
   const formHost = el("details", { class: "quiz-filters" });
-  if (validDomain !== "all") formHost.open = true;
+  if (validDomain !== "all" || validPattern !== "all") formHost.open = true;
   formHost.appendChild(el("summary", { text: "Filter anpassen" }));
   const fields = el("div");
   formHost.appendChild(fields);
@@ -351,7 +352,7 @@ export async function render(container, ctx) {
     return startNew(certification, () => {
       const { count, unscored } = examConfig(certification, state.content.exams);
       return selectExamEntries(fullExamPool(allQuizItems(), certification), domainMap(), count, unscored,
-        knownContentIds(state.activity, state.progressByContentId));
+        knownContentIds(state.activity, state.progressByContentId, readExamResults()));
     });
   }
 

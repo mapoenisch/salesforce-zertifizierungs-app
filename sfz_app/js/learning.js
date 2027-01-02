@@ -278,7 +278,11 @@ export function computePatternStats(activity, items, keyChanges = new Map()) {
   return [...stats.values()];
 }
 
-/** Inhalte, die schon einmal dran waren. Teilweise beantwortete Lesetexte haben keinen Lernstand, nur eine Aktivität. */
-export function knownContentIds(activity, progressById) {
-  return new Set([...progressById.keys(), ...activity.map(({ contentId }) => contentId)]);
+/**
+ * Inhalte, die schon einmal dran waren. Teilweise beantwortete Lesetexte haben keinen Lernstand, nur eine
+ * Aktivität. In Prüfungen offen gelassene Fragen stehen nur im Prüfungsergebnis (`openIds`, ab v2.2).
+ */
+export function knownContentIds(activity, progressById, examResults = []) {
+  const openIds = examResults.flatMap((result) => Array.isArray(result.openIds) ? result.openIds : []);
+  return new Set([...progressById.keys(), ...activity.map(({ contentId }) => contentId), ...openIds]);
 }

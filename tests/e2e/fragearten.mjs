@@ -76,6 +76,7 @@ try {
   await page.waitForSelector(".mode-list");
   assert.match(await page.locator("#app").textContent(), /Frageart: Verneinung/);
   assert.equal(await page.locator("select[name='pattern']").inputValue(), "negation");
+  assert.ok(await page.locator("select[name='pattern']").isVisible(), "Der gesetzte Filter ist zugeklappt");
 
   // In der Prüfung gibt es keine Hilfe.
   await page.locator("button:has-text('Foundations starten')").click();

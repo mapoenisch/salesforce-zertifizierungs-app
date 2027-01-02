@@ -363,7 +363,6 @@ function renderExamHistory(results) {
   ]);
 }
 
-/** Leistung je Prüfungsthema, das wichtigste Thema zuerst. */
 /** Wie gut klappt es je Frageart, und wo scheitert es am Englisch? */
 function renderPatterns(stats, ctx) {
   const statsText = ({ practised, rated, firstCorrect, languageSlips }) => !practised ? "Noch nicht geübt" : [
@@ -389,6 +388,7 @@ function renderPatterns(stats, ctx) {
   ]);
 }
 
+/** Leistung je Prüfungsthema, das wichtigste Thema zuerst. */
 function renderPerformance(performance, domains) {
   const weight = ({ id }) => domains.get(id)?.weightPercent ?? 0;
   const errorText = ({ confident, language, other }) => [

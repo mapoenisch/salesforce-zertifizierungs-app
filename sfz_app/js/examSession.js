@@ -295,6 +295,12 @@ export function newQuestionsText(summary) {
   const { known, total, newCorrect, newTotal } = summary;
   if (!known) return `Alle ${total} gewerteten Fragen waren neu für dich.`;
   if (!newTotal) return `Alle ${total} gewerteten Fragen kanntest du schon. Das Ergebnis misst deshalb auch dein Gedächtnis.`;
+  if (newTotal === 1) return `${known} von ${total} gewerteten Fragen kanntest du schon. Die eine neue hast du ${newCorrect ? "" : "nicht "}richtig.`;
   const percent = Math.round(newCorrect / newTotal * 100);
   return `${known} von ${total} gewerteten Fragen kanntest du schon. Von den ${newTotal} neuen hast du ${newCorrect} richtig (${percent} %).`;
+}
+
+/** Inhalte mit offen gelassenen Fragen. Die Auswertung zeigt ihre Lösung, beim nächsten Mal sind sie also nicht mehr neu. */
+export function openContentIds(graded) {
+  return [...new Set(graded.filter(({ selected }) => !selected.size).map(({ item }) => item.content.id))];
 }

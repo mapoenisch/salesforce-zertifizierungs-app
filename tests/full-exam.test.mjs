@@ -9,6 +9,7 @@ import {
   fullExamPool,
   gradeExamEntries,
   newQuestionsText,
+  openContentIds,
   restoreExamEntries,
   scoredResults,
   selectExamEntries,
@@ -251,6 +252,13 @@ test("bekannt ist auch ein Lesetext, der nur teilweise beantwortet wurde", () =>
   assert.deepEqual([...known].sort(), ["frage", "text", "vokabel"]);
 });
 
+test("bekannt ist auch eine offen gelassene Prüfungsfrage, weil die Auswertung ihre Lösung zeigt", () => {
+  const graded = gradeExamEntries([question("1"), question("2")].map((item) => ({ item, key: item.content.id, q: item.content })), new Map([["1", new Set(["a"])]]));
+  assert.deepEqual(openContentIds(graded), ["2"]);
+  const results = [{ openIds: ["2"] }, {}, { openIds: "defekt" }];
+  assert.deepEqual([...knownContentIds([], new Map(), results)], ["2"]);
+});
+
 test("ein Entwurf merkt sich bekannte Fragen, Entwürfe aus v2.1 machen keine Angabe", () => {
   const pool = [question("1"), question("2")];
   const known = (saved) => restoreExamEntries({ examKeys: ["1", "2"], ...saved }, pool).entries.map((entry) => entry.known);
@@ -274,5 +282,7 @@ test("Text zu neuen und bekannten Fragen", () => {
   assert.equal(text(6, 25, 34), "6 von 40 gewerteten Fragen kanntest du schon. Von den 34 neuen hast du 25 richtig (74 %).");
   assert.equal(text(0, 25, 40), "Alle 40 gewerteten Fragen waren neu für dich.");
   assert.equal(text(40, 0, 0), "Alle 40 gewerteten Fragen kanntest du schon. Das Ergebnis misst deshalb auch dein Gedächtnis.");
+  assert.equal(text(39, 1, 1), "39 von 40 gewerteten Fragen kanntest du schon. Die eine neue hast du richtig.");
+  assert.equal(text(39, 0, 1), "39 von 40 gewerteten Fragen kanntest du schon. Die eine neue hast du nicht richtig.");
   assert.equal(newQuestionsText(null), "");
 });

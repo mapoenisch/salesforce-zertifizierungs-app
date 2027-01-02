@@ -391,6 +391,15 @@ try {
   await page.locator("button:has-text('Zur Übungsauswahl')").click();
   await page.locator("button:has-text('Foundations starten')").click();
   await page.locator(".exam-question .fall-option").first().click();
+  // Die offenen Fragen der ersten Prüfung gelten jetzt als bekannt, denn ihre Lösung war zu sehen.
+  const seen = await page.evaluate(() => {
+    const results = JSON.parse(localStorage.getItem("salesforce-trainer-exam-results"));
+    const { openIds } = results.find(({ type }) => type === "foundations");
+    const draft = JSON.parse(localStorage.getItem("sfz_full_exam_v1:foundations"));
+    return { open: openIds.length, wronglyNew: draft.examKeys.filter((key) => openIds.includes(key.split("#")[0]) && !draft.knownKeys.includes(key)) };
+  });
+  assert.ok(seen.open >= 40, `nur ${seen.open} offene Fragen gespeichert`);
+  assert.deepEqual(seen.wronglyNew, [], "Offen gelassene Fragen gelten noch als neu");
   await page.locator("button:has-text('Unterbrechen')").click();
   await page.locator("dialog[open] button", { hasText: "Unterbrechen" }).click();
   await page.waitForSelector("button:has-text('Vollprüfung Foundations fortsetzen')");
