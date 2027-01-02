@@ -88,7 +88,7 @@ try {
   await holdLock(helper);
   await second.locator("button:has-text('Verwerfen')").click();
   await second.locator("dialog[open] button:has-text('Versuch verwerfen')").click();
-  await second.waitForTimeout(300);
+  await helper.waitForFunction(async (key) => (await navigator.locks.query()).pending.some(({ name }) => name === key), KEY);
   await helper.evaluate((key) => {
     const saved = JSON.parse(localStorage.getItem(key));
     localStorage.setItem(key, JSON.stringify({ ...saved, revision: saved.revision + 1 }));
@@ -139,7 +139,7 @@ try {
 
   // Wer nur Foundations gewählt hat, sieht Administrator-Inhalte weder im Glossar noch über die Adresse.
   await helper.goto(BASE + "/#/glossary");
-  await helper.locator("input[type=search]").fill("Case Escalation Rule");
+  await helper.locator("input[type=search]").fill("Territory Management");
   await helper.waitForTimeout(400);
   assert.equal(await helper.locator(".glossary-other-paths").count(), 0);
   await helper.goto(BASE + "/#/quiz?domain=adm-automation");

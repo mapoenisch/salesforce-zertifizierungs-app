@@ -156,7 +156,7 @@ Drei Modi für gezieltes Üben abseits der Tageseinheit:
 - **Tempotraining**: 10 Fragen in 10 Minuten, auf Englisch, mit Auflösung am Ende. Die Prüfung stellt genau zehn prüfbare Fragen zusammen — Einzelfragen oder einzelne Reading-Teilfragen, nach Exam-Gewichten aus allen Themen des Lernpfads ausgewählt; die Filter gelten hier nicht. Die Prüfung läuft zehn Minuten. Über die Fragenübersicht kannst du direkt zu einer Frage springen. Nutze **Unterbrechen (Zeit läuft weiter)**, um später fortzusetzen. Die Frist läuft weiter. Ist sie beim Wiederöffnen abgelaufen, wertet der Trainer die gespeicherten Antworten aus. Über die Auswertung kannst du falsche oder offene Fragen gezielt weiterüben.
 - **Vollprüfung**: Umfang und Zeit wie in der echten Prüfung — Foundations mit 40 Fragen in 70 Minuten, Administrator mit 60 Fragen in 105 Minuten. Die Fragen verteilen sich nach den offiziellen Themengewichten; die Filter gelten hier nicht. Ungesehene Fragen kommen zuerst, und die Auswertung nennt, wie viele du schon kanntest. Im Lernpfad „Administrator (inkl. Foundations)“ stehen beide Prüfungen zur Wahl. Die Auswertung zeigt, ob du die offizielle Bestehensgrenze (62 % bzw. 68 %) erreicht hast, und das Ergebnis je Thema. Sie ist ein Lernindikator, keine Bestehensgarantie. Unterbrechen, Fortsetzen und Fragenübersicht funktionieren wie beim Tempotraining. Es kann immer nur eine Prüfung gleichzeitig laufen.
 
-Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Tempotraining und Vollprüfung speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
+Unterstützte Fragetypen: Single Choice und Multiple Select. Foundations-Fragen haben wie die offiziellen Übungsfragen drei Antworten und genau eine richtige. Administrator-Fragen haben vier Antworten, bei etwa jeder fünften sind zwei richtig. Beim Lernen und freien Üben kannst du deine Antwortsicherheit von 1 bis 5 angeben. Die Übungen erklären die Lösungen und erläutern bei Szenarien relevante Signalwörter. In Tempotraining und Vollprüfung speichert der Trainer die Korrektheit tatsächlich beantworteter Fragen. Antwortsicherheit und Antwortzeit bleiben dort leer.
 
 **Filteroptionen** für „Gezielt üben“. Aktive Filter erscheinen als Chips und lassen sich einzeln entfernen:
 
@@ -164,7 +164,7 @@ Unterstützte Fragetypen: Single Choice und Multiple Select. Beim Lernen und fre
 - Prüfungsthema
 - Englisch-Niveau (B1 / B2 / beide)
 - Übungsformat (Vokabel im Kontext / Definitions-Matching / Szenario-Frage / Reading-Passage)
-- Frageart (Mehrere Antworten / Verneinung / Vorgabe oder Einschränkung / Beste Lösung / Situation und Funktion)
+- Frageart (Mehrere Antworten, nur beim Administrator / Verneinung / Vorgabe oder Einschränkung / Beste Lösung / Situation und Funktion)
 - Schwierigkeitsgrad (leicht / mittel / schwer)
 - Lernstatus (zuletzt falsch beantwortet / mit „Vormerken“ markiert / noch nicht geübt)
 
@@ -226,7 +226,7 @@ Die App implementiert bewusst genau drei Übungsformate:
 
 1. **Vokabel im Kontext** — englischer Lückentext, in dem der passende Salesforce-Fachbegriff aus mehreren Optionen ausgewählt wird. Nach der Antwort folgen deutsche Erklärung, Salesforce-Kontext und ein Merksatz.
 2. **Definitions-Matching** — Zuordnung eines Fachbegriffs zur passenden Definition unter mehreren Distraktoren. Vollständig per Tastatur bedienbar (Tab + Enter).
-3. **Szenario lesen und beantworten** — kurzer englischer Szenariotext (Reading-Passage) mit einer oder mehreren Verständnisfragen (Single Choice oder Multiple Select), prüfungsnahen Antwortoptionen, fachlicher Erklärung und Analyse der englischen Signalwörter im Text.
+3. **Szenario lesen und beantworten** — kurzer englischer Szenariotext (Reading-Passage) mit einer oder mehreren Verständnisfragen (Single Choice, beim Administrator auch Multiple Select), prüfungsnahen Antwortoptionen, fachlicher Erklärung und Analyse der englischen Signalwörter im Text.
 
 Jede Szenariofrage ist eindeutig gekennzeichnet als: *"Synthetische, prüfungsähnliche Übungsfrage – keine Originalprüfungsfrage."*
 

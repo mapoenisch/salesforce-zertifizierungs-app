@@ -7,7 +7,7 @@ import { knownContentIds } from "../../learning.js";
 import { openExamEnglishModal } from "../examEnglish.js";
 import { el, clear, shuffle, certLabel, focusContent, confirmDialog, icon } from "../../utils.js";
 import { MINI_EXAM_COUNT, MINI_EXAM_SECONDS, examConfig, fullExamPool, isExamEligible, selectExamEntries } from "../../examSession.js";
-import { PATTERNS } from "../../questionPatterns.js";
+import { PATTERNS, patternsIn } from "../../questionPatterns.js";
 import { allQuizItems, filterPool } from "../../quizPools.js";
 import { startExam } from "./examRun.js";
 import { startFreePractice } from "./practiceRun.js";
@@ -43,6 +43,10 @@ function filterValueLabel(key, value) {
   return FILTER_VALUE_LABELS[key]?.[value] || value;
 }
 
+/** Fragearten, zu denen es im Lernpfad Aufgaben gibt. */
+const offeredPatterns = (certifications) =>
+  patternsIn(allQuizItems().filter(({ content }) => certifications.includes(content.certification)));
+
 function loadExamDraft(draftKey, path) {
   const saved = readDraft(draftKey);
   if (saved?.path !== path || examDraftKey(saved.type, path) !== draftKey || !Number.isFinite(saved.deadline) ||
@@ -76,7 +80,7 @@ export async function render(container, ctx) {
     examDomainId: "all", cefr: "both", format: "all", pattern: "all", difficulty: "all", errorStatus: "all"
   };
   const requestedPattern = queryParams.get("pattern");
-  const validPattern = PATTERNS.some(({ id }) => id === requestedPattern) ? requestedPattern : "all";
+  const validPattern = offeredPatterns(certifications).some(({ id }) => id === requestedPattern) ? requestedPattern : "all";
   const filters = { ...defaultFilters, examDomainId: validDomain, pattern: validPattern };
 
   const status = el("p", { class: "quiz-setup-status", attrs: { role: "status" } });
@@ -409,7 +413,9 @@ function renderFilterForm(host, filters, defaultFilters, activePath, certificati
   selects.push({ key: "format", el: fmtField.querySelector("select") });
   row1.appendChild(fmtField);
 
-  const patternField = selectField(FILTER_KEY_LABELS.pattern, filters, "pattern", Object.entries(FILTER_VALUE_LABELS.pattern));
+  const patternField = selectField(FILTER_KEY_LABELS.pattern, filters, "pattern", [
+    ["all", FILTER_VALUE_LABELS.pattern.all], ...offeredPatterns(certifications).map(({ id, label }) => [id, label])
+  ]);
   selects.push({ key: "pattern", el: patternField.querySelector("select") });
   row1.appendChild(patternField);
 

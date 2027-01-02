@@ -74,21 +74,22 @@ test("Richtige Antworten sind über die Optionspositionen verteilt", () => {
     ...questions,
     ...readingPassages.flatMap((p) => p.questions || [])
   ];
-  const singlePositions = new Map();
+  const single = { 3: [], 4: [] };
   const multiPairs = new Map();
   for (const q of all) {
     const correctIdx = q.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
     if (correctIdx.length === 1) {
-      singlePositions.set(correctIdx[0], (singlePositions.get(correctIdx[0]) || 0) + 1);
+      single[q.options.length].push(correctIdx[0]);
     } else {
       const key = correctIdx.join(",");
       multiPairs.set(key, (multiPairs.get(key) || 0) + 1);
     }
   }
-  const singleTotal = [...singlePositions.values()].reduce((a, b) => a + b, 0);
-  for (const [pos, count] of singlePositions) {
-    const share = count / singleTotal;
-    assert.ok(share >= 0.15 && share <= 0.4, `Single-Choice-Position ${pos} zu oft richtig: ${share.toFixed(2)}`);
+  for (const [size, positions] of Object.entries(single)) {
+    for (let pos = 0; pos < size; pos++) {
+      const share = positions.filter((p) => p === pos).length / positions.length;
+      assert.ok(share >= 0.6 / size && share <= 1.4 / size, `Position ${pos} von ${size}: ${share.toFixed(2)}`);
+    }
   }
   const multiTotal = [...multiPairs.values()].reduce((a, b) => a + b, 0);
   for (const [pair, count] of multiPairs) {

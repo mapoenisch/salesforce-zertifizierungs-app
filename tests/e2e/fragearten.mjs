@@ -60,10 +60,12 @@ try {
   if (process.env.E2E_SHOTS) await page.screenshot({ path: path.join(process.env.E2E_SHOTS, "lesehilfe.png"), fullPage: true });
 
   // Auswertung: Vor der ersten Antwort ist jede Frageart offen, danach ist eine geübt.
+  // Foundations kennt vier Arten, „Mehrere Antworten“ gibt es nur beim Administrator.
   const card = page.locator(".card", { has: page.getByRole("heading", { name: "Fragearten" }) });
   await show(page, "progress", "fortschritt-leer");
   await page.locator("#progress-tab-domains").click();
-  assert.equal(await card.locator("li", { hasText: "Noch nicht geübt" }).count(), 5);
+  assert.equal(await card.locator("li", { hasText: "Noch nicht geübt" }).count(), 4);
+  assert.equal(await card.locator("li", { hasText: "Mehrere Antworten" }).count(), 0);
   await page.goto(`${BASE}/#/learn`);
   await answerFirstQuestion(page);
   await show(page, "progress", "fortschritt");

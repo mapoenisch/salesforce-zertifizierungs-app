@@ -38,9 +38,9 @@ test("Lesetexte haben eine Art je Frage, Vokabeln und Definitionen keine", () =>
 test("Zählung und offene Aufgaben bis zum Ziel je Frageart", () => {
   const items = [question("a", "Which feature supports this?"), question("b", "Which tool is best?"), question("c", "Which tool is best?")];
   const counts = patternCounts(items, (id) => id !== "c");
-  assert.deepEqual(PATTERNS.map(({ id }) => counts.get(id)), [0, 0, 0, 1, 1]);
-  assert.equal(patternGap(patternCounts([], () => true)), 30);
-  assert.equal(patternGap(counts), 28);
+  assert.deepEqual([...counts], [["best", 1], ["plain", 1]]);
+  assert.equal(patternGap(patternCounts(items, () => false)), 12);
+  assert.equal(patternGap(counts), 10);
   assert.equal(patternGap(new Map(PATTERNS.map(({ id }) => [id, 9]))), 0);
 });
 
@@ -52,6 +52,7 @@ test("jede Frageart kommt je Zertifizierung mindestens zehnmal vor", async () =>
   for (const certification of ["foundations", "administrator"]) {
     const counts = patternCounts(items.filter(({ content }) => content.certification === certification), () => true);
     for (const { id, label, tip } of PATTERNS) {
+      if (certification === "foundations" && id === "multi") continue;
       assert.ok(counts.get(id) >= 10, `${certification}: ${label} nur ${counts.get(id)}-mal`);
       assert.ok(label && tip);
     }

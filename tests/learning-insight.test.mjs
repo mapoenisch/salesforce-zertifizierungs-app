@@ -137,10 +137,9 @@ test("Leistung je Frageart zählt erste Versuche, Sprachfehler und geübte Aufga
     { contentId: "alt", ts: at(10), correct: true, contentVersion: "2026-12-01.1" },
     { contentId: "unbekannt", ts: at(10), correct: true }
   ], items, new Map([["alt", "2026-12-23.1"]]));
-  assert.deepEqual(stats.map(({ id }) => id), ["multi", "negation", "constraint", "best", "plain"]);
+  assert.deepEqual(stats.map(({ id }) => id), ["multi", "best", "plain"]);
   const of = (id) => stats.find((entry) => entry.id === id);
   assert.deepEqual(of("best"), { id: "best", practised: 1, rated: 1, firstCorrect: 0, languageSlips: 1 });
   assert.deepEqual(of("multi"), { id: "multi", practised: 1, rated: 0, firstCorrect: 0, languageSlips: 0 });
   assert.equal(of("plain").practised, 1);
-  assert.equal(of("negation").practised, 0);
 });

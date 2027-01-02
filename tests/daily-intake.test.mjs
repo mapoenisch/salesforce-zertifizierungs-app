@@ -83,7 +83,7 @@ for (const [path, minutes, accuracy, loadLimit, minExamStyle] of [
     const examStyle = ofType(seen, "question", "readingPassage").length;
     assert.ok(examStyle >= minExamStyle, `nur ${examStyle} Aufgaben im Prüfungsstil`);
     const counts = patternCounts(seen, () => true);
-    for (const { id, label } of PATTERNS) assert.ok(counts.get(id) >= PATTERN_GOAL, `${label} nur ${counts.get(id)}-mal`);
+    for (const { id, label } of PATTERNS.filter(({ id: pattern }) => path !== "foundations" || pattern !== "multi")) assert.ok(counts.get(id) >= PATTERN_GOAL, `${label} nur ${counts.get(id)}-mal`);
   });
 }
 

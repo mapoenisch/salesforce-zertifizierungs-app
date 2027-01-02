@@ -49,9 +49,15 @@ export function itemPatterns({ content, contentType }) {
   return content.questions.map(({ type, text }) => patternOf({ type, text, scenario: content.scenario }));
 }
 
-/** Wie oft kam jede Frageart in den bekannten Aufgaben vor? `isKnown` prüft die Inhalts-ID. */
+/** Fragearten, die in den Aufgaben vorkommen. Foundations hat keine Fragen mit mehreren Antworten. */
+export function patternsIn(items) {
+  const found = new Set(items.flatMap(itemPatterns));
+  return PATTERNS.filter(({ id }) => found.has(id));
+}
+
+/** Wie oft kam jede Frageart der Aufgaben in den bekannten davon vor? `isKnown` prüft die Inhalts-ID. */
 export function patternCounts(items, isKnown) {
-  const counts = new Map(PATTERNS.map(({ id }) => [id, 0]));
+  const counts = new Map(patternsIn(items).map(({ id }) => [id, 0]));
   for (const item of items) {
     if (!isKnown(item.content.id)) continue;
     for (const id of itemPatterns(item)) counts.set(id, counts.get(id) + 1);
@@ -59,7 +65,7 @@ export function patternCounts(items, isKnown) {
   return counts;
 }
 
-/** Aufgaben, die bis zum Ziel je Frageart noch fehlen. */
+/** Aufgaben, die bis zum Ziel je gezählter Frageart noch fehlen. */
 export function patternGap(counts) {
-  return PATTERNS.reduce((total, { id }) => total + Math.max(0, PATTERN_GOAL - (counts.get(id) ?? 0)), 0);
+  return [...counts.values()].reduce((total, count) => total + Math.max(0, PATTERN_GOAL - count), 0);
 }

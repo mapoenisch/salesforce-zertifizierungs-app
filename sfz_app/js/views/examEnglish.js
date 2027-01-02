@@ -157,7 +157,7 @@ function section2() {
       },
       {
         term: "which two / select two / choose all that apply",
-        text: "Mehrfachauswahl. Wer das überliest und nur eine Antwort ankreuzt, liegt automatisch falsch."
+        text: "Mehrfachauswahl. Wer das überliest und nur eine Antwort ankreuzt, liegt automatisch falsch. Das übst du hier nur für den Administrator; Foundations-Fragen haben drei Antworten und eine richtige."
       },
       {
         term: "based on the requirement",

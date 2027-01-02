@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 
-// Die Antwortlänge darf die Lösung nicht verraten (Zufallstreffer bei vier Optionen: 25 %).
+// Die Antwortlänge darf die Lösung nicht verraten (Zufallstreffer: 25 % bei vier, 33 % bei drei Optionen).
 const load = (f) => JSON.parse(fs.readFileSync(`sfz_app/data/${f}`, "utf8"));
 const pools = {
   Fragen: load("questions.json"),
@@ -31,9 +31,10 @@ for (const [name, pool] of Object.entries(pools)) {
   for (const certification of ["foundations", "administrator"]) {
     const items = pool.filter((q) => q.certification === certification && q.options.filter((o) => o.correct).length === 1);
     test(`${name} ${certification}: Antwortlänge verrät die Lösung nicht`, () => {
+      const chance = items.reduce((sum, q) => sum + 1 / q.options.length, 0) / items.length;
       for (const [label, pick] of [["längste", Math.max], ["kürzeste", Math.min]]) {
         const rate = hitRate(items, pick);
-        assert.ok(rate <= 0.35, `„${label} Option wählen“ trifft ${Math.round(rate * 100)} %`);
+        assert.ok(rate <= chance + 0.1, `„${label} Option wählen“ trifft ${Math.round(rate * 100)} %`);
       }
       // Fachbegriffe sind von Natur aus verschieden lang, dort zählt nur die Trefferquote.
       if (name === "Vokabeln") return;

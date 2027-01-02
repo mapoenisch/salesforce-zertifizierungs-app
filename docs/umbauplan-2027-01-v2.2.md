@@ -338,3 +338,17 @@ Verglichen wird der Begriff ohne Klammerzusatz, als ganzes Wort, ohne Groß- und
 ## Grenzen der Zahlen
 
 Die Simulation nimmt an, dass du jeden Tag genau eine Einheit machst und jede Aufgabe mit gleicher Wahrscheinlichkeit richtig löst. Echte Lernende lassen Tage aus. Die Werte vergleichen Regeln miteinander, sie sagen deinen Lernstand nicht voraus. Im Kombi-Pfad reichen 30 Minuten am Tag nicht aus, sinnvoll sind dort mindestens 45.
+
+---
+
+## Nachtrag vom 02.01.2027: Foundations-Format
+
+**Befund:** Die 16 offiziellen Foundations-Übungsfragen im Trailhead-Modul [Cert Prep](https://trailhead.salesforce.com/content/learn/modules/cert-prep-salesforce-certified-associate) haben drei Antworten und genau eine richtige. Unsere hatten vier Antworten, und 22 % verlangten zwei. Gemessen wurde nur der Aufbau. Der Exam Guide nennt keine Zahl der Antworten, und 16 Fragen sind eine kleine Stichprobe.
+
+**Umsetzung:**
+
+- Alle 260 Foundations-Fragen und 47 Teilfragen der Lesetexte haben drei Antworten und eine richtige.
+- 61 Fragen mit zwei richtigen Antworten sind neu formuliert. `keyChangedIn` verwirft alte Antworten darauf in der Statistik.
+- Filter, Fortschritt und Zeitbedarf zeigen „Mehrere Antworten“ nur, wenn der Lernpfad solche Fragen enthält (`patternsIn`).
+- Ein gutes Drittel der Fragen nennt die handelnde Person „associate“, die Hälfte fragt mit „should“.
+- `tests/foundations-format.test.mjs` sichert das Format ab.
